@@ -9,12 +9,13 @@
  *   bp_profile     profiles (onboarding taps, start shape, plan)
  *   bp_skip        "find my start" was skipped
  *   bp_heard       lessons played in drive mode
+ *   bp_daily       the Daily: each day's picks and self-ratings
  * plus bp_lens and bp_at (lib/store.ts). No free text is ever stored.
  */
 import { useSyncExternalStore } from "react";
 
 const EVT = "bp-store";
-export const KEYS = ["bp_lens", "bp_at", "bp_lessons", "bp_phrases", "bp_challenges", "bp_checkpoints", "bp_drills", "bp_hooks", "bp_activity", "bp_profile", "bp_skip", "bp_heard"] as const;
+export const KEYS = ["bp_lens", "bp_at", "bp_lessons", "bp_phrases", "bp_challenges", "bp_checkpoints", "bp_drills", "bp_hooks", "bp_activity", "bp_profile", "bp_skip", "bp_heard", "bp_daily"] as const;
 
 const raw = (k: string) => {
   try {
@@ -94,6 +95,19 @@ export const itemOf = (packId: string) => packId.split("-")[2];
 export const markHeard = (ids: string[]) => write("bp_heard", [...new Set([...read<string[]>("bp_heard", []), ...ids])]);
 
 export const skipStart = () => write("bp_skip", 1);
+
+// ── the Daily ────────────────────────────────────────────────
+export interface DailyDay {
+  picks: boolean[]; // read the line the way it is read here
+  comeback?: 0 | 1 | 2; // froze, nearly, had it — their own rating
+  done?: boolean;
+}
+export type DailyLog = Record<string, DailyDay>;
+export function saveDaily(day: number, patch: Partial<DailyDay>) {
+  const all = read<DailyLog>("bp_daily", {});
+  const keep = Object.fromEntries(Object.entries(all).filter(([d]) => Number(d) > day - 90));
+  write("bp_daily", { ...keep, [day]: { ...(keep[day] ?? { picks: [] }), ...patch } });
+}
 
 // ── hook answers ─────────────────────────────────────────────
 export const getHook = (packId: string): string | null => read<Record<string, string>>("bp_hooks", {})[packId] ?? null;

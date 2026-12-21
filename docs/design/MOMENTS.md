@@ -25,6 +25,24 @@ same 320 lesson packs, and every session advances the same Path.
 moments a user uses at which hours and offers the likely one first (on device; nothing about
 location is collected — the user taps "Drive", the app never detects driving).
 
+## The Daily (owner, 21 Dec 2026: "still very very dry to use everyday")
+
+About 90 seconds, different every day, first on Today and playable there (`lib/daily.ts`, `components/daily/`).
+1. **Lands or falls flat** — seven lines from the before/after pairs; swipe, tap or arrow keys.
+2. **Comeback** — a colleague says the role-play's curveball; answer out loud in eight seconds, then see the
+   lesson's strong answer and rate yourself. No microphone: nothing is heard or kept.
+3. **The case** — a composite story, a beat at a time, then its lesson.
+
+It selects lesson text and never writes any. Private lessons, whole lessons under legal review, visas and politics
+stay out. One go a day, the last seven days shown, and an empty day is just empty: no streaks. It does not move the
+Presence Map, which only follows evidence from lessons and work.
+
+## Voices
+
+`lib/speech/clips.ts` lists every line read aloud (cards, stories, phrases, lesson titles, comebacks) with one narrator and one
+voice per colleague's portrait. `tools/voice/record.py` records them in en-US with Gemini, transcribes each one back and
+leaves out any that does not match its text; the device's own en-US voice covers those. Text changed → rerun both tools.
+
 ## Drive mode (the podcast)
 
 - **Safety first:** a full-screen dark player with four huge targets (play/pause, back 15 s, next
@@ -36,8 +54,7 @@ location is collected — the user taps "Drive", the app never detects driving).
 - **Listen and repeat:** each phrase is spoken, then a silence long enough to say it back.
 - **Progress counts:** a pack listened to in full marks its *cards and story* heard; the quiz and the
   role-play still wait for an interactive moment (a drive alone never makes an item "Learn"-complete).
-- **Audio today** comes from the device's own voice (free, offline, works now). Natural voices from the
-  TTS vendor (BUILD.md §3, Phase 5) replace it; a **private podcast feed** per user (so episodes play in
+- **Audio** is recorded, in American English (owner, 21 Dec 2026): see "Voices" below. Still to come: a **private podcast feed** per user (so episodes play in
   CarPlay / Android Auto through any podcast app) needs hosted audio and is an owner decision.
 - **Two formats, one decision for the owner:** (a) *Lesson audio*, the pack read as written — ships
   with zero new text; (b) *Drive Time*, a two-voice conversational show built around each law with the

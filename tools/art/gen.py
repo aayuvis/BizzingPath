@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """gen.py — BizzingPath's brand mark and photography, made with a Gemini image model.
 
-Theme: docs/design/THEME.md ("Meridian"). Portraits follow the owner's camera spec.
+Theme: docs/design/THEME.md. Portraits follow the owner's camera spec.
 No image may carry text, logos, readable screens, flags or stereotyped dress — the
 app sets every word itself.
 
@@ -103,6 +103,23 @@ JOBS = {
                              "and empty with a matte wall. "
                              "Wide composition.", LIGHT_L), '16:9'),
 }
+
+# ── the colleagues in the Daily's Comeback round: face to face, waiting for your answer ──
+_WHO = {
+    'face-f1': "an American woman in her fifties, a white vice president with short silver hair, one eyebrow slightly raised, sceptical but fair",
+    'face-f2': "an American woman in her thirties, a Latina recruiter with dark wavy hair, friendly, head tilted, expecting a reply",
+    'face-f3': "a Black American woman in her forties, a director with natural short hair, arms folded, calm and testing",
+    'face-f4': "an American woman in her sixties, a white senior executive with glasses, half-smile, curious",
+    'face-m1': "a white American man in his forties, an engineering manager with light stubble, brow slightly furrowed, impatient but decent",
+    'face-m2': "a Black American man in his thirties, an analyst in a plain shirt, chin up, a little defensive",
+    'face-m3': "an American man in his fifties, a white senior engineer with a grey beard, blunt, unimpressed, not unkind",
+    'face-m4': "a Latino American man in his forties, a senior peer in a navy jacket, confident half-smile, leaning in",
+}
+for _i, (_k, _w) in enumerate(_WHO.items()):
+    JOBS[_k] = (photo(f"Chest-up portrait of {_w}. The person sits across a meeting table and looks straight into the camera, as if they "
+                      "have just said something and are waiting for an answer. Mouth closed. Dark, softly lit modern office behind, almost black at the "
+                      "edges, the face clearly lit. Head in the upper half of the frame, the lower third falls into shadow. ",
+                      LIGHT_L if _i % 2 else LIGHT_R), '4:5')
 
 
 def call(model, prompt, ratio):

@@ -26,6 +26,8 @@ import { useActiveTime } from "@/lib/lesson/useActive";
 import { positionOf, savePosition } from "@/lib/store";
 import { usePath } from "@/lib/usePath";
 import { AxisGain } from "@/components/presence/PresenceMap";
+import { Listen } from "@/components/speech/Listen";
+import { cardSaid, doSaid, storySaid } from "@/lib/speech/clips";
 import { plain, speak, stopSpeaking } from "@/lib/speech/device";
 import { dayNumber } from "@/lib/today";
 
@@ -250,16 +252,13 @@ export function StepView({
 
     case "card": {
       const c = pack.cards[step.i];
-      const say = () => speak(plain([c.title, ...c.body, ...c.bullets].join(" ")));
       return (
         <article>
           <div className="mb-3 flex items-center justify-between">
             <p className="tag">
               Card {step.i + 1} of {pack.cards.length}
             </p>
-            <button type="button" onClick={say} className="inline-flex items-center gap-1.5 rounded-control px-2 py-1 text-[0.85rem] font-semibold text-accent" aria-label="Listen to this card">
-              <Volume2 size={16} aria-hidden /> Listen
-            </button>
+            <Listen key={step.i} label="Listen to this card" lines={[cardSaid(pack, step.i), doSaid(pack, step.i)].filter((x) => x !== null)} />
           </div>
           <H1>
             <Inline text={c.title.replace(/\.$/, "")} />
@@ -364,7 +363,10 @@ export function StepView({
     case "story":
       return (
         <article>
-          <p className="tag mb-3">Composite story</p>
+          <div className="mb-3 flex items-center justify-between">
+            <p className="tag">Composite story</p>
+            <Listen label="Listen to this story" lines={storySaid(pack)} />
+          </div>
           <H1>{pack.story.title}</H1>
           {pack.story.videoUrl && <video src={pack.story.videoUrl} controls className="mb-5 w-full rounded-card" />}
           <Body>

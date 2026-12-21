@@ -12,7 +12,7 @@
     "test": "vitest run",
     "e2e": "ADMIN_BUILD=1 npm run build && playwright test --trace off",
     "typecheck": "tsc --noEmit",
-    "prebuild": "tsx scripts/emit-paths.ts && tsx scripts/emit-version.ts",
+    "prebuild": "tsx scripts/emit-paths.ts && tsx scripts/emit-version.ts && tsx scripts/emit-audio.ts",
     "postbuild": "tsx scripts/postbuild.ts",
     "deploy": "./deploy.sh"
   },

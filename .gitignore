@@ -50,3 +50,5 @@ next-env.d.ts
 /out/
 /public/data/
 /public/version.json
+public/audio/index.json
+public/audio/*.part.mp3

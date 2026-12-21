@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Pause, Play, SkipBack, SkipForward, X } from "lucide-react";
 import type { Line } from "@/lib/sessions/drive";
 import { scriptSeconds } from "@/lib/sessions/drive";
-import { canSpeak, speak, stopSpeaking } from "@/lib/speech/device";
+import { canSpeak, preload, speak, stopSpeaking } from "@/lib/speech/device";
 import { markHeard } from "@/lib/lesson/state";
 import { useActiveTime } from "@/lib/lesson/useActive";
 
@@ -46,6 +46,7 @@ export function DrivePlayer({ lines, titles }: { lines: Line[]; titles: Record<s
     const me = ++run.current;
     (async () => {
       const line = lines[idx];
+      void preload(lines.slice(idx + 1, idx + 6).map((l) => l.text));
       await speak(line.text, rate);
       if (run.current !== me) return;
       await sleep(line.pause / rate);

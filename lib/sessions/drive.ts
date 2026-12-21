@@ -1,11 +1,10 @@
 /**
  * A drive session as a spoken script. Only the pack's own words are read; the
- * few connecting lines ("Lesson.", "Say it after me.") are app chrome, not lesson
- * content. Long passages are cut at sentence ends, because some device voices
- * stop mid-utterance after ~15 seconds.
+ * one connecting line ("Say each one after me.") is app chrome, not lesson content.
  */
 import type { LessonPack } from "../content/schemas";
 import { plain } from "../text";
+import { cardSaid, CHROME, doSaid, storySaid, titleSaid } from "../speech/clips";
 import type { Session } from "./compose";
 
 export interface Line {
@@ -18,25 +17,7 @@ export interface Line {
   section: number;
 }
 
-const MAX = 220;
 const WPM = 150;
-
-export function chunk(text: string): string[] {
-  const s = plain(text);
-  if (s.length <= MAX) return s ? [s] : [];
-  const sentences = s.match(/[^.!?]+[.!?]+["”’)]*\s*|[^.!?]+$/g) ?? [s];
-  const out: string[] = [];
-  let buf = "";
-  for (const x of sentences) {
-    if ((buf + x).length > MAX && buf) {
-      out.push(buf.trim());
-      buf = "";
-    }
-    buf += x;
-  }
-  if (buf.trim()) out.push(buf.trim());
-  return out;
-}
 
 const speakMs = (t: string) => Math.round((t.split(/\s+/).length / WPM) * 60_000);
 
@@ -45,30 +26,27 @@ export function buildScript(session: Session, packs: Record<string, LessonPack>)
   const said = new Set<string>();
   session.units.forEach((u, section) => {
     const p = packs[u.packId];
-    const push = (text: string, kind: Line["kind"] = "say", pause = 450) =>
-      chunk(text).forEach((t) => lines.push({ text: t, pause, kind, packId: p.id, section }));
+    // One line is one recording (lib/speech/clips.ts).
+    const push = (text: string | null, kind: Line["kind"] = "say", pause = 450) => {
+      if (text) lines.push({ text: plain(text), pause, kind, packId: p.id, section });
+    };
     switch (u.kind) {
       case "hook":
-        push(`${p.title}.`, "title", 900);
+        push(titleSaid(p), "title", 900);
         if (p.hook.quote) push(p.hook.quote, "say", 900);
         break;
       case "card": {
-        const c = p.cards[u.index];
-        push(c.title, "title", 600);
-        c.body.forEach((b) => push(b));
-        c.bullets.forEach((b) => push(b, "say", 350));
-        if (c.whatToDo) push(`What to do. ${c.whatToDo}`, "say", 900);
+        push(cardSaid(p, u.index), "say", 700);
+        push(doSaid(p, u.index), "say", 900);
         break;
       }
       case "story":
-        push(`A story. ${p.story.title}.`, "title", 700);
-        p.story.body.forEach((b) => push(b));
-        if (p.story.lesson) push(p.story.lesson, "say", 900);
+        storySaid(p).forEach((t, i) => push(t, i ? "say" : "title", i ? 450 : 700));
         break;
       case "phrase": {
         if (!said.has(p.id)) {
           said.add(p.id);
-          push("Phrases to use. Say each one after me.", "title", 600);
+          push(CHROME[0], "title", 600);
         }
         const t = plain(p.phrases[u.index].text);
         lines.push({ text: t, pause: Math.max(1800, Math.round(speakMs(t) * 1.3) + 1200), kind: "repeat", packId: p.id, section });

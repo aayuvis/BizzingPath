@@ -37,6 +37,17 @@ def photos():
     return done
 
 
+def faces():
+    """Portraits for the Daily: 4:5, one size (720 w)."""
+    done = []
+    for f in sorted(os.listdir(RAW)):
+        if f.startswith('face-') and f.endswith('.png'):
+            im = Image.open(os.path.join(RAW, f)).convert('RGB')
+            im.resize((720, round(im.height * 720 / im.width)), Image.LANCZOS).save(os.path.join(ART, f[:-4] + '.webp'), 'WEBP', quality=74, method=6)
+            done.append(f[:-4])
+    return done
+
+
 def mark_square(margin):
     """Crop the mark to what differs from the navy ground, then centre it on a navy square."""
     im = Image.open(os.path.join(RAW, MARK + '.png')).convert('RGB')
@@ -91,5 +102,6 @@ def brand():
 
 if __name__ == '__main__':
     print('photos:', ', '.join(photos()))
+    print('faces:', ', '.join(faces()))
     brand()
     print('brand:', MARK)

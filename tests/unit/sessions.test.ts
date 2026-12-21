@@ -56,7 +56,8 @@ describe("moments → sessions", () => {
 });
 
 import { advance, driveQueue, resolvePosition } from "../../lib/sessions/advance";
-import { buildScript, chunk, scriptSeconds } from "../../lib/sessions/drive";
+import { buildScript, scriptSeconds } from "../../lib/sessions/drive";
+import { chunk } from "../../lib/speech/device";
 
 describe("advancing along the path", () => {
   it("coffee breaks walk a pack card by card, then move to the next pack", () => {
@@ -93,13 +94,16 @@ describe("drive script", () => {
   const lines = buildScript(s, packs);
 
   it("only reads the packs' own words, plus a few fixed connecting lines", () => {
-    const CHROME = /^(What to do\. |A story\. |Phrases to use\. Say each one after me\.$)/;
+    const CHROME = /^(What to do: |Phrases to use\. Say each one after me\.$)/;
     const corpus = s.packIds.map((id) => JSON.stringify(packs[id])).join(" ").replace(/\\[*_]|\*|\\n/g, "").replace(/\s+/g, " ");
     for (const l of lines) {
       const t = l.text.replace(CHROME, "");
       if (!t) continue;
-      const probe = t.slice(0, 40).replace(/\.$/, "");
-      expect(corpus.includes(probe), `not in source: ${probe}`).toBe(true);
+      // A card is one recording (title, body, bullets): every sentence of it must be the lesson's.
+      for (const x of t.match(/[^.!?]+/g) ?? []) {
+        const probe = x.replace(/^[\s”’")]+/, "").slice(0, 40).trim();
+        expect(corpus.toLowerCase().includes(probe.toLowerCase()), `not in source: ${probe}`).toBe(true);
+      }
     }
   });
 

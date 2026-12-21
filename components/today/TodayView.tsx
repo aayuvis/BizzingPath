@@ -2,19 +2,19 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
-import { Car, Coffee, Mic, Timer, Volume2, type LucideIcon } from "lucide-react";
+import { Car, Coffee, Mic, Timer, type LucideIcon } from "lucide-react";
 import { buttonClass, ButtonLink, Stat } from "@/components/ui/Button";
 import { Inline } from "@/components/content/Inline";
 import { CheckpointScale } from "@/components/lesson/LessonPlayer";
+import { DailyHero } from "@/components/daily/DailyHero";
 import { PresencePanel } from "@/components/presence/PresenceMap";
 import type { LessonPack } from "@/lib/content/schemas";
-import { challengeOutcome, DRILL_DAYS, useKey, type Challenge, type CheckpointRating, type DrillSet, type Lessons } from "@/lib/lesson/state";
+import { challengeOutcome, DRILL_DAYS, useKey, type Challenge, type CheckpointRating, type DailyLog, type DrillSet, type Lessons } from "@/lib/lesson/state";
 import { buildSteps } from "@/lib/lesson/steps";
 import { useEvidence, useProfile } from "@/lib/profile";
 import { compose, MOMENT_META, MOMENTS, type Moment, type Session } from "@/lib/sessions/compose";
 import { driveQueue } from "@/lib/sessions/advance";
 import { buildScript, scriptSeconds } from "@/lib/sessions/drive";
-import { plain, speak } from "@/lib/speech/device";
 import { dayNumber } from "@/lib/today";
 import { usePath } from "@/lib/usePath";
 
@@ -38,6 +38,7 @@ export function TodayView({ photo }: { photo: ReactNode }) {
   const s = usePath();
   const lessons = useKey<Lessons>("bp_lessons", {}) ?? {};
   const heard = useKey<string[]>("bp_heard", []) ?? [];
+  const daily = useKey<DailyLog>("bp_daily", {}) ?? {};
   const ev = useEvidence();
   const profile = useProfile();
   if (!open || !s.ready)
@@ -51,6 +52,7 @@ export function TodayView({ photo }: { photo: ReactNode }) {
   const prog = lessons[cur.id];
   const steps = buildSteps(cur).length;
   const pct = prog && !prog.done ? Math.round((prog.step / steps) * 100) : Math.round(((at.cardsDone + at.quizDone) / (cur.cards.length + cur.quiz.length + 1)) * 100);
+  const played = !!daily[day]?.done;
   const allDone = learned === path.length;
 
   const queue = driveQueue(path, at, heard);
@@ -59,23 +61,18 @@ export function TodayView({ photo }: { photo: ReactNode }) {
     const ss: Session = m === "drive" ? compose(m, queue, { packId: queue[0].id, cardsDone: 0, quizDone: 0 }, day) : compose(m, path, at, day);
     return m === "drive" ? scriptSeconds(buildScript(ss, byId)) : ss.seconds;
   };
-  const phrase = cur.phrases.length ? cur.phrases[day % cur.phrases.length] : null;
 
   return (
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1.25fr_1fr] lg:items-start">
       <div className="flex min-w-0 flex-col gap-4">
-        <div className="grid grid-cols-3 gap-3">
-          <Stat value={learned} unit={`/${path.length}`} label="Lessons" />
-          <Stat value={applied} label="Applied" />
-          <Week day={day} />
-        </div>
+        <DailyHero path={path} day={day} />
 
-        <section className="relative isolate flex min-h-[340px] flex-col justify-end overflow-hidden rounded-card bg-surface p-5 lg:min-h-[380px] lg:p-7">
+        <section className="relative isolate flex min-h-[300px] flex-col justify-end overflow-hidden rounded-card bg-surface p-5 lg:p-7">
           {photo}
           <p className="tag mb-2 text-accent">{allDone ? "Path complete" : pct > 0 ? `Lesson ${learned + 1} · ${pct}% done` : `Lesson ${learned + 1}`}</p>
-          <h1 className="text-[2.6rem] !leading-[0.95] lg:text-[3.6rem]">{cur.title}</h1>
+          <h2 className="text-[2.4rem] !leading-[0.95] lg:text-[3rem]">{cur.title}</h2>
           {profile?.reasons[cur.itemId] && <p className="mt-2 text-[0.95rem] text-ink-muted">{profile.reasons[cur.itemId]}</p>}
-          <ButtonLink href={`/lesson/${cur.id}`} className="mt-5 w-full">
+          <ButtonLink href={`/lesson/${cur.id}`} variant={played ? "primary" : "secondary"} className="mt-5 w-full">
             {allDone ? "Do it again" : pct > 0 ? "Pick up where you left off" : `Start · ${mins(compose("commute", path, { packId: cur.id, cardsDone: 0, quizDone: 0 }, day).seconds)} min`}
           </ButtonLink>
         </section>
@@ -102,17 +99,15 @@ export function TodayView({ photo }: { photo: ReactNode }) {
 
         <Due byId={byId} day={day} />
 
-        {phrase && (
-          <section className="flex items-start gap-3 rounded-card bg-lens-tint p-5">
-            <div className="min-w-0 flex-1">
-              <p className="tag mb-2 text-accent">Say this today</p>
-              <p className="text-[1.25rem] font-semibold leading-snug"><Inline text={phrase.text} /></p>
-            </div>
-            <button type="button" onClick={() => speak(plain(phrase.text))} aria-label="Hear it" className="grid size-11 shrink-0 place-items-center rounded-control text-accent hover:bg-surface-muted"><Volume2 size={20} aria-hidden /></button>
-          </section>
-        )}
       </div>
-      <PresencePanel items={path.map((p) => p.itemId)} />
+      <div className="flex min-w-0 flex-col gap-4">
+        <div className="grid grid-cols-3 gap-3">
+          <Stat value={learned} unit={`/${path.length}`} label="Lessons" />
+          <Stat value={applied} label="Applied" />
+          <Week day={day} />
+        </div>
+        <PresencePanel items={path.map((p) => p.itemId)} />
+      </div>
     </div>
   );
 }
