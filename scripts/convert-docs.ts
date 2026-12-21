@@ -129,7 +129,14 @@ export function convert(): ConvertResult {
         };
         const r = parsePack(input);
         r.pack.flags = detectFlags(r.pack, r.warnings);
-        if (!fwItems.has(itemId)) r.errors.push(`item ${itemId} is not in framework.json`);
+        const fi = fwItems.get(itemId);
+        if (!fi) r.errors.push(`item ${itemId} is not in framework.json`);
+        else {
+          // The app names levels from framework.json; a differing Meta label is worth a look, not a failure.
+          const want = fi.levelKey === "AD" ? String(fi.levelName) : `${fi.level} ${fi.levelName}`;
+          const got = typeof r.pack.meta.level === "string" ? r.pack.meta.level : "";
+          if (got && got.replace(/,/, "") !== want) r.warnings.push(`Meta level reads "${got}" (framework: "${want}")`);
+        }
         if (packs.some((p) => p.id === r.pack.id)) r.errors.push(`duplicate pack id`);
         const ok = LessonPack.safeParse(r.pack);
         if (!ok.success) {

@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+/* Mirrors lib/design/tokens.ts — keep in step (tests/unit/tokens.test.ts). */
+:root {
+  --bg: #F7F4EE;
+  --surface: #FFFDF9;
+  --surface-muted: #EFEBE3;
+  --ink: #0F1B2D;
+  --ink-muted: #4A5568;
+  --line: #DDD6CA;
+  --accent: #1F5F52;
+  --accent-ink: #FFFFFF;
+  --lens-tint: #F1ECE1;
+  --danger: #9B2C2C;
+
+  --pillar-clarity: #2F5E8C;
+  --pillar-power: #8A3A46;
+  --pillar-network: #2E6B4F;
+  --pillar-execution: #94571B;
+  --pillar-strategy: #584880;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0B1320;
+    --surface: #121C2C;
+    --surface-muted: #1A2638;
+    --ink: #ECE7DE;
+    --ink-muted: #A9B1BE;
+    --line: #2A3647;
+    --accent: #6FC2AC;
+    --accent-ink: #0B1320;
+    --lens-tint: #18243A;
+    --danger: #F2A0A0;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0B1320;
+  --surface: #121C2C;
+  --surface-muted: #1A2638;
+  --ink: #ECE7DE;
+  --ink-muted: #A9B1BE;
+  --line: #2A3647;
+  --accent: #6FC2AC;
+  --accent-ink: #0B1320;
+  --lens-tint: #18243A;
+  --danger: #F2A0A0;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-lens-tint: var(--lens-tint);
+  --color-danger: var(--danger);
+  --font-serif: var(--font-serif-face), Georgia, serif;
+  --font-sans: var(--font-sans-face), system-ui, sans-serif;
+}
+
+html {
+  font-size: 17px; /* §10: body ≥ 17px on mobile */
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+}
+h1, h2, h3 {
+  font-family: var(--font-serif);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
