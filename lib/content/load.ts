@@ -5,7 +5,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { cache } from "react";
-import { Framework, LessonPack, PackIndex, type LevelKey } from "./schemas";
+import { Framework, LessonPack, PackIndex } from "./schemas";
 
 const ROOT = join(process.cwd(), "content");
 
@@ -30,16 +30,7 @@ export const loadPack = cache((id: string) => {
 
 export const loadReport = cache(() => readFileSync(join(ROOT, "_report.md"), "utf8"));
 
-export const LEVEL_LABEL: Record<LevelKey, string> = {
-  L0: "Level 0 · Landing",
-  L1: "Level 1 · Contributor",
-  L2: "Level 2 · Career",
-  L3: "Level 3 · Manager",
-  L4: "Level 4 · Executive",
-  AD: "American door",
-};
-
-export const LENS_LABEL = { IN: "India", CN: "China", DE: "Germany", JP: "Japan", KR: "South Korea" } as const;
+export { LEVEL_LABEL, LENS_LABEL } from "./labels";
 
 import { levelLive } from "../flags";
 import { LEVELS as ALL_LEVELS, type Lens as LensT, type LessonPack as Pack } from "./schemas";

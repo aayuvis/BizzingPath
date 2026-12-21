@@ -10,8 +10,10 @@
     "content": "tsx scripts/convert-docs.ts",
     "content:check": "tsx scripts/validate-content.ts",
     "test": "vitest run",
-    "e2e": "playwright test --trace off",
-    "typecheck": "tsc --noEmit"
+    "e2e": "ADMIN_BUILD=1 next build && playwright test --trace off",
+    "typecheck": "tsc --noEmit",
+    "prebuild": "tsx scripts/emit-paths.ts",
+    "deploy": "./deploy.sh"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.5.4",

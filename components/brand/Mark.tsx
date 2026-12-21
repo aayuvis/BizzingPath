@@ -1,3 +1,5 @@
+import { asset } from "@/lib/base";
+
 /**
  * The BizzingPath mark — a route that rises in two steps into an arrow and ends on a brass point.
  * Painted once (tools/art/gen.py `mark-a`), cut and sized by tools/art/process.py.
@@ -5,7 +7,7 @@
 export function Mark({ size = 28, title }: { size?: number; title?: string }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src="/brand/mark.webp" width={size} height={size} alt={title ?? ""} aria-hidden={title ? undefined : true}
+    <img src={asset("/brand/mark.webp")} width={size} height={size} alt={title ?? ""} aria-hidden={title ? undefined : true}
       className="shrink-0 rounded-[22%]" decoding="async" />
   );
 }

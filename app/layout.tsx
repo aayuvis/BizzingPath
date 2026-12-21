@@ -10,7 +10,6 @@ export const metadata: Metadata = {
   title: { default: "BizzingPath", template: "%s · BizzingPath" },
   description: "The unwritten rules of American work nobody tells you.",
   applicationName: "BizzingPath",
-  manifest: "/manifest.webmanifest",
   appleWebApp: { capable: true, title: "BizzingPath", statusBarStyle: "default" },
 };
 

@@ -4,7 +4,6 @@ import type { ReactNode } from "react";
 import { loadPack, loadFramework, loadIndex, LENS_LABEL, LEVEL_LABEL } from "@/lib/content/load";
 import { Inline } from "@/components/content/Inline";
 import { FlagChip } from "@/components/admin/FlagChip";
-import { AdminOnly } from "@/components/admin/AdminOnly";
 import type { Table } from "@/lib/content/schemas";
 
 export const metadata = { title: "Pack" };
@@ -52,12 +51,12 @@ function TableView({ t }: { t: Table }) {
 
 const Muted = ({ children }: { children: ReactNode }) => <span className="text-ink-muted">{children}</span>;
 
+export function generateStaticParams() {
+  return loadIndex().map((p) => ({ packId: p.id }));
+}
+
 export default function PackPage({ params }: { params: Promise<{ packId: string }> }) {
-  return (
-    <AdminOnly>
-      <PackView params={params} />
-    </AdminOnly>
-  );
+  return <PackView params={params} />;
 }
 
 async function PackView({ params }: { params: Promise<{ packId: string }> }) {

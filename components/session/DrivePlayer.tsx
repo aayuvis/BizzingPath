@@ -7,7 +7,7 @@ import type { Line } from "@/lib/sessions/drive";
 import { scriptSeconds } from "@/lib/sessions/drive";
 import type { Position } from "@/lib/sessions/compose";
 import { canSpeak, speak, stopSpeaking } from "@/lib/speech/device";
-import { savePosition } from "@/app/session/actions";
+import { savePosition } from "@/lib/store";
 
 const RATES = [1, 1.15, 1.3] as const;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));

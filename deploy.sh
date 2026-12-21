@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# deploy.sh — build BizzingPath as a static site and publish it to gh-pages,
+# served at https://aayuvis.github.io/BizzingPath/ (the family's way: Maths, India…).
+#
+#   ./deploy.sh          build and deploy (commit and push first; tests are run by the chat before every commit)
+#   ./deploy.sh --test   run unit tests and the content check first
+#   ./deploy.sh --dry    build only, list what would be published
+#
+# The content browser (admin) is never built here: the site is public.
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+WORK="$(mktemp -d)"
+trap 'git -C "$ROOT" worktree remove --force "$WORK" 2>/dev/null || true; rm -rf "$WORK"' EXIT
+cd "$ROOT"
+
+if [ -n "$(git status --porcelain -- app components lib content public scripts next.config.ts package.json)" ]; then
+  echo "REFUSING TO DEPLOY: uncommitted app changes. Commit and push first." >&2; exit 1
+fi
+SHA="$(git rev-parse HEAD)"
+if ! git branch -r --contains "$SHA" | grep -q .; then
+  echo "REFUSING TO DEPLOY: $SHA is not on GitHub. Push first." >&2; exit 1
+fi
+if [ "${1:-}" = "--test" ]; then npx vitest run && npm run content:check; fi
+
+rm -rf out
+BASE_PATH=/BizzingPath ADMIN_BUILD=0 npm run build
+[ -d out/admin ] && { echo "REFUSING TO DEPLOY: the admin browser is in the build." >&2; exit 1; }
+touch out/.nojekyll   # Jekyll would drop _next/
+
+if [ "${1:-}" = "--dry" ]; then echo "would publish:"; find out -type f | sed "s|out/|  |"; exit 0; fi
+
+git fetch origin gh-pages --quiet 2>/dev/null || true
+if git show-ref --verify --quiet refs/remotes/origin/gh-pages; then
+  git worktree add --quiet "$WORK" origin/gh-pages
+  git -C "$WORK" checkout --quiet -B gh-pages
+else
+  git worktree add --quiet --detach "$WORK"
+  git -C "$WORK" checkout --quiet --orphan gh-pages
+fi
+find "$WORK" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+cp -r out/. "$WORK"/
+
+cd "$WORK"
+git add -A
+WANT=$(find "$ROOT/out" -type f | wc -l); GOT=$(git ls-files --cached | wc -l)
+if [ "$WANT" -ne "$GOT" ]; then echo "REFUSING TO DEPLOY: built $WANT files, staged $GOT." >&2; exit 1; fi
+echo "staged $GOT/$WANT files"
+git -c user.name="$(git -C "$ROOT" log -1 --format=%an)" -c user.email="$(git -C "$ROOT" log -1 --format=%ae)" \
+  commit --quiet -m "Built from $SHA" || echo "nothing changed"
+for i in 1 2 3 4; do git push --quiet origin gh-pages && break; sleep $((i * 2)); done
+echo "live in a minute: https://aayuvis.github.io/BizzingPath/"

@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { X, Volume2, Check } from "lucide-react";
 import type { LessonPack } from "@/lib/content/schemas";
 import type { Position, Session, Unit } from "@/lib/sessions/compose";
-import { savePosition } from "@/app/session/actions";
+import { savePosition } from "@/lib/store";
 import { MOMENT_META } from "@/lib/sessions/compose";
 import { Inline } from "@/components/content/Inline";
 import { buttonClass, Eyebrow } from "@/components/ui/Button";

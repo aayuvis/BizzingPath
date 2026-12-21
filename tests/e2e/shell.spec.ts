@@ -22,7 +22,7 @@ async function noSideScroll(page: Page) {
 test("the five tabs, in order, each opening its screen", async ({ page }) => {
   const third = noThirdParty(page);
   await page.goto("/");
-  await expect(page).toHaveURL(/\/today$/);
+  await expect(page).toHaveURL(/\/today\/?$/);
   const nav = page.getByRole("navigation", { name: "Main" }).filter({ visible: true });
   await expect(nav.getByRole("link")).toHaveText(
     // the desktop rail also carries the wordmark
@@ -67,10 +67,10 @@ test("Today offers one primary action and a session for every moment", async ({ 
   expect(third).toEqual([]);
 });
 
-test("a coffee break plays by keyboard, finishes, and moves you along the path", async ({ page, context }) => {
+test("a coffee break plays by keyboard, finishes, and moves you along the path", async ({ page }) => {
   test.skip(test.info().project.name === "phone", "keyboard run once");
-  await context.clearCookies();
   await page.goto("/session/coffee");
+  await expect(page.getByRole("progressbar")).toBeVisible();
   for (let i = 0; i < 12; i++) {
     if (await page.getByText("well spent").isVisible()) break;
     if (await page.getByRole("button", { name: "Choose an answer" }).isVisible()) await page.keyboard.press("1");
@@ -78,10 +78,19 @@ test("a coffee break plays by keyboard, finishes, and moves you along the path",
     await page.keyboard.press("ArrowRight");
   }
   await expect(page.getByText("well spent")).toBeVisible();
-  await expect.poll(async () => (await context.cookies()).find((c) => c.name === "bp_at")?.value ?? "").toContain("cardsDone");
+  // Kept on the device only.
+  expect(await page.evaluate(() => localStorage.getItem("bp_at"))).toContain('"cardsDone":3');
   await page.goto("/today");
   await expect(page.getByRole("link", { name: /Pick up where you left off/ })).toBeVisible();
-  await context.clearCookies();
+});
+
+test("the lens is the user's choice on Me, and Today follows it", async ({ page }) => {
+  await page.goto("/me");
+  await page.getByRole("button", { name: "Japan" }).click();
+  await expect(page.getByRole("button", { name: "Japan" })).toHaveAttribute("aria-pressed", "true");
+  await page.goto("/today");
+  await expect(page.getByText("Lens: Japan")).toBeVisible();
+  expect(await page.evaluate(() => localStorage.getItem("bp_lens"))).toBe("JP");
 });
 
 test("drive mode: huge controls, skip by part, no third-party request", async ({ page }) => {

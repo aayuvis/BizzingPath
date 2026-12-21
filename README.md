@@ -43,3 +43,11 @@ admin opens only in development (or with `ADMIN_OPEN=1` for a private preview).
 | `app/admin/content/` | Internal pack browser with flags, gaps and the converter report |
 | `lib/design/tokens.ts` | Brand tokens (mirrored in `app/globals.css`) |
 | `supabase/migrations/` | Schema with RLS on every table (BUILD.md §8) |
+
+## Live
+
+**https://aayuvis.github.io/BizzingPath/** — a static site on GitHub Pages, like every Bizzing app.
+`./deploy.sh` builds `out/` under `/BizzingPath` and publishes it to `gh-pages`. Your lens and
+place on the path are kept on the device. The server half (Supabase sign-in, the request-time
+admin gate) is parked in `cloud/` for the cloud release. The content browser is local-only:
+`ADMIN_BUILD=1 npm run build`, or `npm run dev`.

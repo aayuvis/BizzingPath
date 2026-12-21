@@ -1,13 +1,14 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import type { ReactNode } from "react";
+import { asset } from "@/lib/base";
 
 /**
  * A midnight band with an optional photograph behind it (public/art/<photo>.webp).
  * Until the photo exists the band stands on its own — nothing waits on an image.
  */
 export function Hero({ photo, children, alt = "" }: { photo?: string; children: ReactNode; alt?: string }) {
-  const src = photo && existsSync(join(process.cwd(), "public/art", `${photo}.webp`)) ? `/art/${photo}.webp` : null;
+  const src = photo && existsSync(join(process.cwd(), "public/art", `${photo}.webp`)) ? asset(`/art/${photo}.webp`) : null;
   return (
     <section className="relative isolate overflow-hidden bg-night text-[#E8EDF6]">
       {src && (

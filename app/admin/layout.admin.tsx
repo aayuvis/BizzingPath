@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export const metadata = { title: "Admin", robots: { index: false, follow: false } };
 
-/** Chrome only. Access is checked by <AdminOnly> inside every admin page. */
+/** Internal content browser: built only with ADMIN_BUILD=1, never published (next.config.ts). */
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-dvh">

@@ -12,11 +12,11 @@ export default defineConfig({
     { name: "desktop", use: { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 } },
   ],
   webServer: {
-    // The built app. ADMIN_OPEN lets the content browser open without Supabase keys.
-    command: `npx next start -p ${PORT}`,
-    url: `http://localhost:${PORT}/path`,
+    // The static export (npm run e2e builds it with ADMIN_BUILD=1), served as GitHub Pages serves it.
+    command: `node tests/e2e/serve.mjs`,
+    url: `http://localhost:${PORT}/path/`,
     reuseExistingServer: false,
-    env: { ADMIN_OPEN: "1" },
+    env: { PORT: String(PORT) },
     timeout: 60_000,
   },
 });
