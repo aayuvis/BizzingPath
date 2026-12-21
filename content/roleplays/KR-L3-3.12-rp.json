@@ -1,0 +1,42 @@
+{
+  "id": "KR-L3-3.12-rp",
+  "packId": "KR-L3-3.12",
+  "lens": "KR",
+  "level": "L3",
+  "itemId": "3.12",
+  "scene": "an all-hands Q&A where a technician asks, “Why do Korean staff get better treatment?”",
+  "goal": "answer honestly, acknowledge what’s real, commit to one change.",
+  "persona": "frustrated but respectful American technician; a skeptical crowd.",
+  "twist": "a second person asks, “Is it true decisions are made in Korean first?”",
+  "pass": "honest, calm answers; one concrete commitment; no defensiveness.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Honesty",
+      "good": "Acknowledges the real part",
+      "bands": null
+    },
+    {
+      "area": "Facts",
+      "good": "Explains what isn’t favoritism",
+      "bands": null
+    },
+    {
+      "area": "Commitment",
+      "good": "One change with a date",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Sometimes, yes. Starting now, decisions go to everyone at once, in English.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

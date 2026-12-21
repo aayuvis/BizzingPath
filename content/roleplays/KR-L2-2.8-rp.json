@@ -1,0 +1,42 @@
+{
+  "id": "KR-L2-2.8-rp",
+  "packId": "KR-L2-2.8",
+  "lens": "KR",
+  "level": "L2",
+  "itemId": "2.8",
+  "scene": "your manager tells you, “You won’t be promoted this cycle.”",
+  "goal": "stay calm, ask what was missing, agree written goals and check-ins.",
+  "persona": "honest, slightly uncomfortable American manager.",
+  "twist": "she says, “Some leaders felt you don’t push back enough.”",
+  "pass": "no apology spiral; plan agreed; one example asked for on the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Composure",
+      "good": "Calm, no long apology",
+      "bands": null
+    },
+    {
+      "area": "Questions",
+      "good": "What was missing, what’s next",
+      "bands": null
+    },
+    {
+      "area": "Plan",
+      "good": "Written goals, check-ins",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Can you give me one example? I’d like to work on that.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

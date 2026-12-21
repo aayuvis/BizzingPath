@@ -1,0 +1,311 @@
+{
+  "id": "DE-AD-A6",
+  "lens": "DE",
+  "level": "AD",
+  "itemId": "A6",
+  "title": "Praise specifically, criticize privately",
+  "meta": {
+    "extra": {},
+    "level": "American door",
+    "item": "A6 Praise specifically, criticize privately",
+    "itemLabel": "Rule",
+    "time": "10 minutes + role-play",
+    "lens": "Germany",
+    "unlocks": "Critical feedback to a senior German engineer role-play",
+    "score": "Specific factual praise, direct critique without padding, private setting, dignity kept"
+  },
+  "hook": {
+    "quote": "You tell a senior German engineer, “Amazing job, this is awesome!” He looks unimpressed. Later you give him critical feedback wrapped in three compliments. He asks, “So what exactly is the problem?”",
+    "prompt": "How do you usually give feedback?",
+    "buttons": [
+      "Lots of praise",
+      "Sandwich",
+      "Straight to the point"
+    ]
+  },
+  "cards": [
+    {
+      "id": "DE-AD-A6-c1",
+      "n": 1,
+      "label": "Card 1: Generic praise can sound like fluff.",
+      "title": "Generic praise can sound like fluff.",
+      "body": [
+        "Many Germans dismiss “Awesome!” and “Amazing!” as empty. Be specific and factual: “Your test protocol caught the defect before launch” beats “great job!”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-AD-A6-c2",
+      "n": 2,
+      "label": "Card 2: Praise inflation, in reverse.",
+      "title": "Praise inflation, in reverse.",
+      "body": [
+        "In German, “good” can be high praise. If a German manager calls your work “good” or “not bad”, that is often a strong compliment. Read German praise one level up."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-AD-A6-c3",
+      "n": 3,
+      "label": "Card 3: Feedback by country.",
+      "title": "Feedback by country.",
+      "body": [
+        "With German colleagues, the American sandwich (praise, critique, praise) can confuse. Many prefer the critique stated plainly, with the facts. Respect is shown by taking the work seriously."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-AD-A6-c4",
+      "n": 4,
+      "label": "Card 4: Direct, but still private.",
+      "title": "Direct, but still private.",
+      "body": [
+        "Even if German colleagues are used to directness, criticize in private. Dignity matters in every culture, especially for senior experts in front of their teams."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-AD-A6-c5",
+      "n": 5,
+      "label": "Card 5: Praise that lands.",
+      "title": "Praise that lands.",
+      "body": [
+        "Name the action, the result and why it mattered: “Your root-cause analysis saved us a recall. That protected our biggest customer.” Say it once, sincerely."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-AD-A6-c6",
+      "n": 6,
+      "label": "Card 6: Expect direct feedback back.",
+      "title": "Expect direct feedback back.",
+      "body": [
+        "German colleagues may give you blunt feedback. It is usually about the work, not you. Thank them and ask for specifics."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "their-norm",
+    "columns": [
+      "Their norm",
+      "Yours"
+    ],
+    "rows": [
+      [
+        "“Good” is high praise",
+        "“Good” is average"
+      ],
+      [
+        "Critique stated plainly",
+        "Critique wrapped in praise"
+      ],
+      [
+        "Generic praise is fluff",
+        "Generic praise is encouraging"
+      ],
+      [
+        "Feedback about the work",
+        "Feedback can feel personal"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "Your test protocol caught the defect before launch.",
+      "note": null
+    },
+    {
+      "text": "One issue: the tolerance data in section 4 is from the old batch.",
+      "note": null
+    },
+    {
+      "text": "Can we talk one-on-one for 10 minutes?",
+      "note": null
+    },
+    {
+      "text": "Thank you. What specifically should I change?",
+      "note": null
+    },
+    {
+      "text": "Your analysis saved us a recall. That protected our biggest customer.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "“Amazing, awesome work!”",
+      "after": "“Your analysis cut test time by 30%.”",
+      "note": null
+    },
+    {
+      "before": "three compliments around one critique.",
+      "after": "“One issue to fix: the old batch data in section 4.”",
+      "note": null
+    },
+    {
+      "before": "hurt by a German manager’s “not bad”.",
+      "after": "reads it as a real compliment.",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Jessica and Klaus",
+    "body": [
+      "Jessica, a US engineering manager, led a team that included Klaus, a senior engineer from Erlangen. Her enthusiastic praise didn’t seem to land, and when she wrapped critique in compliments, he missed the point. A German peer advised her to be specific and plain. Next time, she told Klaus privately: “Your root-cause work prevented a recall. One fix: the report needs the new batch data.” He fixed it in a day and later told a colleague she was the clearest manager he had worked for in the US."
+    ],
+    "lesson": "with German colleagues, specific beats enthusiastic, and plain beats padded. Private still matters.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "DE-AD-A6-q1",
+      "kind": "mcq",
+      "question": "Best praise for a German engineer:",
+      "options": [
+        "“Awesome!”",
+        "“Your protocol caught the defect before launch.”"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-AD-A6-q2",
+      "kind": "mcq",
+      "question": "A German manager says your work is “not bad”. It often means:",
+      "options": [
+        "Poor",
+        "Good, even very good"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-AD-A6-q3",
+      "kind": "mcq",
+      "question": "Critique for many German colleagues is best:",
+      "options": [
+        "Wrapped in praise",
+        "Stated plainly with facts"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-AD-A6-q4",
+      "kind": "mcq",
+      "question": "Where to give critical feedback?",
+      "options": [
+        "In the team meeting",
+        "In private"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-AD-A6-q5",
+      "kind": "truefalse",
+      "question": "blunt German feedback is usually about the work, not you.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answerIndex": 0,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "DE-AD-A6-rp",
+    "packId": "DE-AD-A6",
+    "lens": "DE",
+    "level": "AD",
+    "itemId": "A6",
+    "scene": "give critical feedback to a senior German engineer on a delayed report.",
+    "goal": "one specific praise, the issue stated plainly, a clear next step, in private.",
+    "persona": "a proud, highly skilled German engineer with 20 years’ experience.",
+    "twist": "“The delay was caused by your team’s late input.”",
+    "pass": "acknowledges the fact, owns your part, keeps the issue on the table.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Praise",
+        "good": "Specific and factual",
+        "bands": null
+      },
+      {
+        "area": "Issue",
+        "good": "Plain, no padding",
+        "bands": null
+      },
+      {
+        "area": "Setting",
+        "good": "Private",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“Fair. Our input was late, and I’ll fix that. The report still needs the new data by Friday.”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Rewrite one generic compliment as a specific one.",
+    "Write one critique in a single plain sentence.",
+    "Practice “Thank you. What specifically should I change?”"
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Give one specific praise and one plain, private critique to German colleagues. Log the reaction."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "Does your feedback land with German colleagues?",
+    "scale": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "scaleFromContent": false,
+    "proof": "two logged feedback moments.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/DE/DE-AD.md",
+    "headingLine": 588,
+    "heading": "Lesson A6: Praise specifically, criticize privately",
+    "v1Number": null
+  },
+  "flags": []
+}

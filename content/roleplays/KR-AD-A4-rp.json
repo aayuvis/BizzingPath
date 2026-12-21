@@ -1,0 +1,42 @@
+{
+  "id": "KR-AD-A4-rp",
+  "packId": "KR-AD-A4",
+  "lens": "KR",
+  "level": "AD",
+  "itemId": "A4",
+  "scene": "plan a quarterly team calendar with your Korean counterpart.",
+  "goal": "agree a rotation, add Korean and US holidays, set async norms.",
+  "persona": "polite Korean team lead who insists late calls are fine.",
+  "twist": "he says, “No problem, we are used to it.”",
+  "pass": "rotation agreed despite the twist; holidays added; async norms set.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Fairness",
+      "good": "Rotation proposed and agreed",
+      "bands": null
+    },
+    {
+      "area": "Holidays",
+      "good": "Seollal, Chuseok, summer break added",
+      "bands": null
+    },
+    {
+      "area": "Async",
+      "good": "Handoff and response norms",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I appreciate that. We’d still like to share the late slot.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

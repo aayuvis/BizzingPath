@@ -1,0 +1,42 @@
+{
+  "id": "KR-L1-1.5-rp",
+  "packId": "KR-L1-1.5",
+  "lens": "KR",
+  "level": "L1",
+  "itemId": "1.5",
+  "scene": "a 12-person leadership review on plant performance.",
+  "goal": "make one prepared point before the plant director sums up.",
+  "persona": "fast American leadership team and a decisive director.",
+  "twist": "the director starts summarizing at minute 9.",
+  "pass": "point made before or during the summary, politely.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Preparation",
+      "good": "One sentence, one number",
+      "bands": null
+    },
+    {
+      "area": "Timing",
+      "good": "Before the summary",
+      "bands": null
+    },
+    {
+      "area": "Entry",
+      "good": "“Building on...” or “One addition...”",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Before we close, one data point.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

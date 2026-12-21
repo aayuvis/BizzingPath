@@ -1,0 +1,310 @@
+{
+  "id": "IN-AD-A6",
+  "lens": "IN",
+  "level": "AD",
+  "itemId": "A6",
+  "title": "Praise specifically, criticize privately",
+  "meta": {
+    "extra": {},
+    "level": "American door",
+    "item": "A6 Praise specifically, criticize privately",
+    "itemLabel": "Rule",
+    "time": "9 minutes + role-play",
+    "lens": "India",
+    "unlocks": "Critical feedback to a senior offshore engineer role-play; praise-that-lands drill",
+    "score": "Critique private and respectful, specific praise public, the person’s standing protected"
+  },
+  "hook": {
+    "quote": "In a code review thread visible to 30 people, you write: “This approach is wrong. Redo it.” The author is a senior engineer in Bengaluru with 15 years’ experience. He doesn’t reply. The next day, his lead tells you he’s considering leaving.",
+    "prompt": "Where do you usually give critical feedback?",
+    "buttons": [
+      "In public threads",
+      "In private",
+      "It depends"
+    ]
+  },
+  "cards": [
+    {
+      "id": "IN-AD-A6-c1",
+      "n": 1,
+      "label": "Card 1: Face and dignity.",
+      "title": "Face and dignity.",
+      "body": [
+        "In many Indian workplaces, public criticism causes real loss of face, especially for senior people in front of juniors. A comment you see as routine can feel like a public humiliation. Critique privately and respectfully."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-AD-A6-c2",
+      "n": 2,
+      "label": "Card 2: Feedback by country.",
+      "title": "Feedback by country.",
+      "body": [
+        "Americans often give critique bluntly in public channels and feel it’s efficient. With India teams, move it to a private message or call. Same content, different setting."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-AD-A6-c3",
+      "n": 3,
+      "label": "Card 3: Respect seniority.",
+      "title": "Respect seniority.",
+      "body": [
+        "Many Indian engineers carry their years of experience as part of their professional identity. Acknowledge it: “You know this system better than anyone. I want to talk through one concern.”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-AD-A6-c4",
+      "n": 4,
+      "label": "Card 4: Critique the work, not the person.",
+      "title": "Critique the work, not the person.",
+      "body": [
+        "“The query will time out at scale” is about the work. “This is wrong” can feel like it’s about the person. Pair the issue with a question: “What do you think about caching here?”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-AD-A6-c5",
+      "n": 5,
+      "label": "Card 5: Praise that lands.",
+      "title": "Praise that lands.",
+      "body": [
+        "Specific, public and tied to impact: “Great work on the API, Suresh. The new caching cut response time 40%.” Generic “good job” means little. Public praise with a name means a lot, and is often shared with family and the wider team."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-AD-A6-c6",
+      "n": 6,
+      "label": "Card 6: Praise the team upward.",
+      "title": "Praise the team upward.",
+      "body": [
+        "Name India team members in updates to your leadership. Many offshore engineers rarely get seen by US leaders. Your mention can change their career."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "their-norm",
+    "columns": [
+      "Their norm",
+      "Yours"
+    ],
+    "rows": [
+      [
+        "Criticism in public is humiliating",
+        "Public critique is efficient"
+      ],
+      [
+        "Seniority deserves visible respect",
+        "Ideas compete, regardless of rank"
+      ],
+      [
+        "Praise is rare and meaningful",
+        "Praise is frequent and light"
+      ],
+      [
+        "Feedback goes through the lead",
+        "Feedback goes direct"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "Great work on the API, Suresh. Response time is down 40%.",
+      "note": null
+    },
+    {
+      "text": "Can we talk one-on-one about one part of the design?",
+      "note": null
+    },
+    {
+      "text": "You know this system best. I want to check one concern.",
+      "note": null
+    },
+    {
+      "text": "The query may time out at scale. What do you think about caching?",
+      "note": null
+    },
+    {
+      "text": "I mentioned your work to our VP today.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "“This approach is wrong. Redo it.” in a public thread.",
+      "after": "a private message: “Can we talk through one concern on scale?”",
+      "note": null
+    },
+    {
+      "before": "“Good job, team.”",
+      "after": "“Shout-out to Kavitha: her test suite caught three production bugs.”",
+      "note": null
+    },
+    {
+      "before": "never names offshore engineers upward.",
+      "after": "names two in every monthly leadership update.",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Dan and the code review",
+    "body": [
+      "Dan, a staff engineer in Boston, was known for blunt code reviews, which his US peers liked. When he left a sharp public comment on a pull request from Venkat, a senior engineer in Bengaluru, Venkat went silent and his lead raised it with Dan’s manager. Dan apologized privately and asked Venkat for a call. He opened with Venkat’s experience on the system, then raised the scaling issue as a question. Venkat had already considered it and had a better fix. Dan started praising specific work in public and moving critique to DMs. Venkat later became his go-to reviewer."
+    ],
+    "lesson": "with India teams, the setting of feedback matters as much as the content. Praise in public, critique in private, and respect experience.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "IN-AD-A6-q1",
+      "kind": "mcq",
+      "question": "Where should critique of a senior Indian engineer usually go?",
+      "options": [
+        "Public thread",
+        "Private message or call"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "IN-AD-A6-q2",
+      "kind": "mcq",
+      "question": "Best opener for critique?",
+      "options": [
+        "“This is wrong”",
+        "“You know this best. I want to check one concern”"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "IN-AD-A6-q3",
+      "kind": "mcq",
+      "question": "Praise lands best when it is:",
+      "options": [
+        "generic",
+        "specific, public, with a name"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "IN-AD-A6-q4",
+      "kind": "mcq",
+      "question": "Critique the work by:",
+      "options": [
+        "naming the issue and asking a question",
+        "judging the person"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "IN-AD-A6-q5",
+      "kind": "mcq",
+      "question": "Naming offshore engineers in leadership updates:",
+      "options": [
+        "is unnecessary",
+        "can change their careers"
+      ],
+      "answerIndex": 1,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "IN-AD-A6-rp",
+    "packId": "IN-AD-A6",
+    "lens": "IN",
+    "level": "AD",
+    "itemId": "A6",
+    "scene": "a private video call with an AI senior Indian engineer whose design has a serious flaw.",
+    "goal": "respect his experience, name the issue as a question, agree next steps, keep his standing.",
+    "persona": "proud, highly experienced Indian engineer, polite and guarded.",
+    "twist": "“With respect, I have built this kind of system many times.”",
+    "pass": "you acknowledge his experience sincerely and stay on the specific issue.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Setting",
+        "good": "Private",
+        "bands": null
+      },
+      {
+        "area": "Respect",
+        "good": "Experience acknowledged",
+        "bands": null
+      },
+      {
+        "area": "Issue",
+        "good": "Specific, framed as a question",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“You have, and that’s why I want your view on this one scale case.”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Move one critical comment from a public thread to a private message.",
+    "Post one specific, named praise in a public channel.",
+    "Add one offshore name to your next leadership update."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Give one piece of critical feedback privately and two specific praises publicly to India team members. Log them."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "Does your India team feel respected when you give feedback?",
+    "scale": [
+      "Unsure",
+      "Sometimes",
+      "Usually",
+      "Yes"
+    ],
+    "scaleFromContent": true,
+    "proof": "logged private critique and public praise.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/IN/IN-AD.md",
+    "headingLine": 580,
+    "heading": "Lesson A6: Praise specifically, criticize privately",
+    "v1Number": null
+  },
+  "flags": []
+}

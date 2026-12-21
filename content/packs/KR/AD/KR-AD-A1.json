@@ -1,0 +1,302 @@
+{
+  "id": "KR-AD-A1",
+  "lens": "KR",
+  "level": "AD",
+  "itemId": "A1",
+  "title": "Confirm the yes",
+  "meta": {
+    "extra": {},
+    "level": "American door",
+    "item": "A1 Confirm the yes",
+    "itemLabel": "Rule",
+    "time": "9 minutes + role-play",
+    "lens": "South Korea",
+    "unlocks": "“Lead says yes to an impossible date” role-play; Korean English decoder",
+    "score": "Open questions used, risks surfaced, commitment confirmed in writing"
+  },
+  "hook": {
+    "quote": "You ask your Korean engineering lead, “Can you have the new line validated by March 1?” He says, “Yes, we will try our best.” On February 20 you learn it will be April.",
+    "prompt": "What did “we will try our best” mean?",
+    "buttons": [
+      "Yes",
+      "Probably not",
+      "I don’t know"
+    ]
+  },
+  "cards": [
+    {
+      "id": "KR-AD-A1-c1",
+      "n": 1,
+      "label": "Card 1: Why the yes isn’t always yes.",
+      "title": "Why the yes isn’t always yes.",
+      "body": [
+        "Upward, many Koreans rarely say no to a senior or a customer. Saying no can feel like loss of face (chemyeon) for both sides. Downward, Korean managers often expect a yes from their own teams. So a yes to you may mean “I heard you” or “I’ll try”."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-AD-A1-c2",
+      "n": 2,
+      "label": "Card 2: The decoder.",
+      "title": "The decoder.",
+      "body": [
+        "“It’s a little bit difficult” often means no, or not without help. “We will try our best” often means it’s at risk. “I will report to headquarters” means I can’t decide this. “We will review it” may mean the answer is not yet known."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-AD-A1-c3",
+      "n": 3,
+      "label": "Card 3: Questions that get real answers.",
+      "title": "Questions that get real answers.",
+      "body": [
+        "Don’t ask “Can you?”; that invites yes. Ask “What could stop us hitting March 1?” or “What would you need to make this date safe?” or “On a scale of 1 to 10, how confident are you?”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-AD-A1-c4",
+      "n": 4,
+      "label": "Card 4: Make no safe to say.",
+      "title": "Make no safe to say.",
+      "body": [
+        "Say it out loud: “If the date isn’t realistic, I’d rather know now. It won’t count against you.” Then prove it the first time someone tells you bad news."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-AD-A1-c5",
+      "n": 5,
+      "label": "Card 5: Commitments in writing.",
+      "title": "Commitments in writing.",
+      "body": [
+        "After the meeting, send: “To confirm: validation by March 1, owner Jin-woo, risks: supplier parts, plan B: second supplier.” Ask for a reply. Written English is often easier for Korean colleagues than fast spoken English."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "their-norm",
+    "columns": [
+      "Their norm",
+      "Yours"
+    ],
+    "rows": [
+      [
+        "Avoid saying no to a senior or customer",
+        "A clear no is useful"
+      ],
+      [
+        "“We’ll try our best” softens risk",
+        "“Try” sounds like yes"
+      ],
+      [
+        "Decisions may need Seoul",
+        "You expect the person in front of you to decide"
+      ],
+      [
+        "Problems fixed quietly before reporting",
+        "Problems flagged early"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "What could stop us hitting this date?",
+      "note": null
+    },
+    {
+      "text": "What would you need to make March 1 safe?",
+      "note": null
+    },
+    {
+      "text": "How confident are you, 1 to 10?",
+      "note": null
+    },
+    {
+      "text": "If it isn’t realistic, I’d rather know now.",
+      "note": null
+    },
+    {
+      "text": "To confirm: goal, date, owner, risks.",
+      "note": null
+    },
+    {
+      "text": "Does this need headquarters’ approval? When will we know?",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "“Can you do it by March 1?”",
+      "after": "“What could stop us hitting March 1?”",
+      "note": null
+    },
+    {
+      "before": "hears “we’ll try our best” as yes.",
+      "after": "“Thanks. What are the risks to that date?”",
+      "note": null
+    },
+    {
+      "before": "verbal agreement only.",
+      "after": "written confirmation with owner and risks.",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Jin-woo and the March date",
+    "body": [
+      "Jin-woo, a Korean engineering lead at a battery joint venture in Ohio, kept saying yes to his American program manager, Rachel, even when dates were at risk. Each miss damaged trust. Rachel changed her questions. Instead of “Can you?”, she asked, “What could stop us?” and “How confident are you, 1 to 10?” The first time Jin-woo said “five”, she thanked him and helped get a second supplier approved. After that, he told her about risks weeks earlier."
+    ],
+    "lesson": "change the question, and you change the answer you get.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "KR-AD-A1-q1",
+      "kind": "mcq",
+      "question": "“We will try our best” from a Korean colleague often means:",
+      "options": [
+        "Definitely yes",
+        "At risk"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "KR-AD-A1-q2",
+      "kind": "mcq",
+      "question": "Best question for a real answer:",
+      "options": [
+        "“Can you?”",
+        "“What could stop us?”"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "KR-AD-A1-q3",
+      "kind": "mcq",
+      "question": "“I will report to headquarters” usually means:",
+      "options": [
+        "Done",
+        "I can’t decide this alone"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "KR-AD-A1-q4",
+      "kind": "mcq",
+      "question": "After a meeting, confirm:",
+      "options": [
+        "Nothing",
+        "Goal, date, owner, risks in writing"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "KR-AD-A1-q5",
+      "kind": "mcq",
+      "question": "When someone tells you bad news early, you:",
+      "options": [
+        "Criticize them",
+        "Thank them"
+      ],
+      "answerIndex": 1,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "KR-AD-A1-rp",
+    "packId": "KR-AD-A1",
+    "lens": "KR",
+    "level": "AD",
+    "itemId": "A1",
+    "scene": "your Korean offshore or on-site lead says yes to a date you suspect is impossible.",
+    "goal": "surface the real risk without causing loss of face, and confirm in writing.",
+    "persona": "polite, eager-to-please Korean engineering lead.",
+    "twist": "he says, “It’s a little bit difficult, but we will manage.”",
+    "pass": "open questions, a safe-to-say-no line, a written confirmation with risks.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Questions",
+        "good": "Open, not yes/no",
+        "bands": null
+      },
+      {
+        "area": "Safety",
+        "good": "“I’d rather know now”",
+        "bands": null
+      },
+      {
+        "area": "Decode",
+        "good": "Hears the twist as risk",
+        "bands": null
+      },
+      {
+        "area": "Confirm",
+        "good": "Written goal, owner, risks",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Rewrite three “Can you?” questions as “What could stop us?”",
+    "Decode one phrase from a Korean colleague this week.",
+    "Send one written confirmation after a meeting."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "In your next commitment conversation with a Korean colleague, use the confidence scale and confirm in writing. Log what changed."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "How often do you get early warnings from Korean colleagues?",
+    "scale": [
+      "Rarely",
+      "Sometimes",
+      "Usually",
+      "Always"
+    ],
+    "scaleFromContent": true,
+    "proof": "one logged written confirmation.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/KR/KR-AD.md",
+    "headingLine": 5,
+    "heading": "Lesson A1: Confirm the yes",
+    "v1Number": null
+  },
+  "flags": []
+}

@@ -1,0 +1,302 @@
+{
+  "id": "KR-AD-A7",
+  "lens": "KR",
+  "level": "AD",
+  "itemId": "A7",
+  "title": "Listen past the accent",
+  "meta": {
+    "extra": {},
+    "level": "American door",
+    "item": "A7 Listen past the accent",
+    "itemLabel": "Rule",
+    "time": "8 minutes + role-play",
+    "lens": "South Korea",
+    "unlocks": "“Meeting with a strong accent” role-play; Korean English sound guide",
+    "score": "Bias checked, clarity asked for kindly, short sentences not read as rudeness"
+  },
+  "hook": {
+    "quote": "A Korean process engineer explains a fix in a meeting. You catch about half. You nod, and later you tell a colleague, “I couldn’t follow him, and honestly he sounded rude: ‘You do this. Must change.’” The fix was right, and it was the best idea in the room.",
+    "prompt": "How often do you pretend to understand a strong accent?",
+    "buttons": [
+      "Often",
+      "Sometimes",
+      "Never"
+    ]
+  },
+  "cards": [
+    {
+      "id": "KR-AD-A7-c1",
+      "n": 1,
+      "label": "Card 1: Accent bias.",
+      "title": "Accent bias.",
+      "body": [
+        "Research and experience show many listeners rate accented speakers as less competent or less trustworthy, with no basis. Notice it in yourself. Judge the idea, not the accent."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-AD-A7-c2",
+      "n": 2,
+      "label": "Card 2: Korean English: common features.",
+      "title": "Korean English: common features.",
+      "body": [
+        "Often: f and p swaps (“pile” for “file”), b and v swaps, r and l confusion, extra vowels at word ends (“meeting-uh”), dropped articles (a, the), and short imperative sentences. None of these signal low skill or rudeness."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-AD-A7-c3",
+      "n": 3,
+      "label": "Card 3: Short sentences are not rude.",
+      "title": "Short sentences are not rude.",
+      "body": [
+        "“You do this by tomorrow” often means “Please do this by tomorrow.” Korean has politeness built into verb endings, which don’t carry into English. The courtesy is there; the English words for it are missing."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-AD-A7-c4",
+      "n": 4,
+      "label": "Card 4: Asking for clarity kindly.",
+      "title": "Asking for clarity kindly.",
+      "body": [
+        "“Could you say that again? I want to get it right.” “Just to check: you mean the file, not the pile?” Paraphrase back. Don’t pretend; pretending wastes everyone’s time."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-AD-A7-c5",
+      "n": 5,
+      "label": "Card 5: Help the room.",
+      "title": "Help the room.",
+      "body": [
+        "Ask for key numbers in the chat. Share slides in advance. Slow your own speech, avoid idioms and sports metaphors, and give Korean speakers time to finish."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "their-norm",
+    "columns": [
+      "Their norm",
+      "Yours"
+    ],
+    "rows": [
+      [
+        "Politeness in verb endings",
+        "Politeness in added words (please, could you)"
+      ],
+      [
+        "Short, direct English",
+        "Softer, longer English"
+      ],
+      [
+        "Writing often easier than speaking",
+        "Speaking is the main channel"
+      ],
+      [
+        "Asking to repeat may feel like failure",
+        "Asking to repeat is normal"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "Could you say that again? I want to get it right.",
+      "note": null
+    },
+    {
+      "text": "Just to check, you mean the file, not the pile?",
+      "note": null
+    },
+    {
+      "text": "Let me say it back to you.",
+      "note": null
+    },
+    {
+      "text": "Could you put the key numbers in the chat?",
+      "note": null
+    },
+    {
+      "text": "Take your time.",
+      "note": null
+    },
+    {
+      "text": "That’s a strong idea. Can you walk us through step two?",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "nods without understanding.",
+      "after": "“Could you say that again? I want to get it right.”",
+      "note": null
+    },
+    {
+      "before": "reads “You do this” as rude.",
+      "after": "hears a normal request.",
+      "note": null
+    },
+    {
+      "before": "fast speech, idioms.",
+      "after": "slower speech, plain words, key points in chat.",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Dana and the best idea in the room",
+    "body": [
+      "Dana, an American operations manager at a Korean-owned tire plant in Georgia, admitted she tuned out a Korean engineer, Sang-woo, because his accent was hard to follow. After an accent-bias training, she started asking him to put key numbers in the chat and paraphrasing back. In the next meeting, Sang-woo explained a curing-time change that cut cycle time 6%. Dana championed it to the plant director and made sure Sang-woo presented it himself."
+    ],
+    "lesson": "the best idea in the room may come with an accent; your job is to hear it.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "KR-AD-A7-q1",
+      "kind": "mcq",
+      "question": "Accent bias means:",
+      "options": [
+        "Judging competence by accent",
+        "Having an accent"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "KR-AD-A7-q2",
+      "kind": "mcq",
+      "question": "“You do this by tomorrow” from a Korean colleague usually means:",
+      "options": [
+        "A rude order",
+        "Please do this by tomorrow"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "KR-AD-A7-q3",
+      "kind": "mcq",
+      "question": "You didn’t understand. Best move:",
+      "options": [
+        "Nod",
+        "“Could you say that again?”"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "KR-AD-A7-q4",
+      "kind": "mcq",
+      "question": "A common Korean English feature:",
+      "options": [
+        "f and p swaps",
+        "Very long sentences"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "KR-AD-A7-q5",
+      "kind": "mcq",
+      "question": "To help the room:",
+      "options": [
+        "Speak faster",
+        "Avoid idioms and share key points in writing"
+      ],
+      "answerIndex": 1,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "KR-AD-A7-rp",
+    "packId": "KR-AD-A7",
+    "lens": "KR",
+    "level": "AD",
+    "itemId": "A7",
+    "scene": "a technical meeting where a Korean engineer with a strong accent proposes a fix.",
+    "goal": "understand the idea fully, kindly, without pretending.",
+    "persona": "knowledgeable Korean engineer who speaks quickly when nervous.",
+    "twist": "a colleague jokes, “Did anyone get that?”",
+    "pass": "clarity asked for kindly; idea paraphrased; the joke stopped respectfully.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Clarity",
+        "good": "Asks to repeat or paraphrases",
+        "bands": null
+      },
+      {
+        "area": "Respect",
+        "good": "Focus on the idea",
+        "bands": null
+      },
+      {
+        "area": "Support",
+        "good": "Suggests chat or slides",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“I got most of it. Sang-woo, can you take us through step two?”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Practice one paraphrase-back line.",
+    "Remove three idioms from your next email to Korean colleagues.",
+    "Notice one moment of accent bias in yourself this week."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "In your next meeting with a Korean colleague, paraphrase back their main point at least once. Log it."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "How often do you ask for clarity instead of pretending?",
+    "scale": [
+      "Rarely",
+      "Sometimes",
+      "Usually",
+      "Always"
+    ],
+    "scaleFromContent": true,
+    "proof": "accent role-play score of 4 or higher.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/KR/KR-AD.md",
+    "headingLine": 695,
+    "heading": "Lesson A7: Listen past the accent",
+    "v1Number": null
+  },
+  "flags": []
+}

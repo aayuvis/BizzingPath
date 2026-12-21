@@ -1,0 +1,42 @@
+{
+  "id": "JP-L3-3.8-rp",
+  "packId": "JP-L3-3.8",
+  "lens": "JP",
+  "level": "L3",
+  "itemId": "3.8",
+  "scene": "a 1:1 with Derek, a capable engineer whose work has slipped.",
+  "goal": "give specific feedback, coach with questions, agree a plan and signal his potential.",
+  "persona": "talented, a little defensive American engineer who suspects he’s being sidelined.",
+  "twist": "Derek asks “Is there even a path for Americans here, or are the top jobs for Japan?”",
+  "pass": "specific examples, two coaching questions, a written plan and an honest answer on the path.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Feedback",
+      "good": "Two specific examples",
+      "bands": null
+    },
+    {
+      "area": "Coaching",
+      "good": "Two open questions",
+      "bands": null
+    },
+    {
+      "area": "Plan",
+      "good": "One change, weekly check-ins",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "Honest: “Some roles are reserved today. I’m pushing to change that, and I want you ready.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

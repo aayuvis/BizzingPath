@@ -1,0 +1,310 @@
+{
+  "id": "IN-AD-A8",
+  "lens": "IN",
+  "level": "AD",
+  "itemId": "A8",
+  "title": "Decode before you judge",
+  "meta": {
+    "extra": {},
+    "level": "American door",
+    "item": "A8 Decode before you judge",
+    "itemLabel": "Rule",
+    "time": "10 minutes + role-play",
+    "lens": "India",
+    "unlocks": "“Your head office overrules you” role-play; misread decoder",
+    "score": "Cultural reason considered before judgment, assumption checked, concern raised constructively"
+  },
+  "hook": {
+    "quote": "Your India team over-committed again. You start to think they’re dishonest. Then a colleague who grew up in Pune says, “They’re not lying. They don’t want to disappoint you. Make it safe to say no.” You realize you’ve been reading the same behavior two very different ways.",
+    "prompt": "When an offshore colleague does something confusing, what’s your first guess?",
+    "buttons": [
+      "Bad intent",
+      "A misunderstanding",
+      "A cultural reason"
+    ]
+  },
+  "cards": [
+    {
+      "id": "IN-AD-A8-c1",
+      "n": 1,
+      "label": "Card 1: Look for the reason first.",
+      "title": "Look for the reason first.",
+      "body": [
+        "Before you assume bad intent, ask what a reasonable person from that culture might mean. Most cross-cultural friction is a misread, not malice."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-AD-A8-c2",
+      "n": 2,
+      "label": "Card 2: Common misreads with India teams.",
+      "title": "Common misreads with India teams.",
+      "body": [
+        "Over-commitment is often a desire to please, not dishonesty. Silence in meetings is often respect for hierarchy, not a lack of ideas. Asking for a call after a written brief is often about confirming, not doubting you. “Kindly” and “do the needful” are polite, not stiff. Escalating to the boss is often normal process, not going around you."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-AD-A8-c3",
+      "n": 3,
+      "label": "Card 3: Check the assumption.",
+      "title": "Check the assumption.",
+      "body": [
+        "Ask, privately and with curiosity: “I noticed X. Help me understand.” Then listen. You’ll often find a simple fix."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-AD-A8-c4",
+      "n": 4,
+      "label": "Card 4: Subsidiary and head-office dynamics.",
+      "title": "Subsidiary and head-office dynamics.",
+      "body": [
+        "If you work in the US arm of an Indian-headquartered company, decisions may travel to India for approval and may reflect group priorities. A slow reply is often process, not disrespect. Learn who decides and how."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-AD-A8-c5",
+      "n": 5,
+      "label": "Card 5: M&A integration.",
+      "title": "M&A integration.",
+      "body": [
+        "When an Indian company acquires a US business, or the reverse, expect clashes on hierarchy, speed, hours and communication. Name the norms early, agree a shared way of working, and give both sides a voice."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-AD-A8-c6",
+      "n": 6,
+      "label": "Card 6: When it really is a problem.",
+      "title": "When it really is a problem.",
+      "body": [
+        "Decoding doesn’t mean excusing. If behavior keeps hurting results after you’ve clarified, address it directly and privately, as you would with anyone."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "their-norm",
+    "columns": [
+      "Their norm",
+      "Yours"
+    ],
+    "rows": [
+      [
+        "Yes to please",
+        "Yes to commit"
+      ],
+      [
+        "Approvals travel up to head office",
+        "The local leader decides"
+      ],
+      [
+        "Respect shown through formality",
+        "Respect shown through informality"
+      ],
+      [
+        "Relationships before tasks",
+        "Tasks first, relationships follow"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "I noticed X. Help me understand.",
+      "note": null
+    },
+    {
+      "text": "Is this a decision for head office, or for us?",
+      "note": null
+    },
+    {
+      "text": "What’s the usual process on your side?",
+      "note": null
+    },
+    {
+      "text": "It’s safe to tell me no. I’d rather know.",
+      "note": null
+    },
+    {
+      "text": "Let’s agree how we’ll work together.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "“They keep lying about dates.”",
+      "after": "“They don’t want to disappoint. Let me make no safe.”",
+      "note": null
+    },
+    {
+      "before": "angry that head office takes a week to reply.",
+      "after": "asks how approvals work and plans for it.",
+      "note": null
+    },
+    {
+      "before": "reads “Kindly do the needful” as rude.",
+      "after": "reads it as “Please handle this.”",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Brian and the approval",
+    "body": [
+      "Brian, a US operations director at a company acquired by an Indian manufacturer, had a plan approved by his local CEO, then overruled by head office in Mumbai. He was furious and drafted a resignation. A colleague who had worked in India suggested he first learn how the group made decisions. Brian asked his Indian counterpart, Naveen, to explain. Naveen walked him through the group’s approval process and who influenced it. Brian rebuilt his case in the group’s metrics and pre-wired it with Naveen’s help. The revised plan was approved within a month."
+    ],
+    "lesson": "look for the cultural or structural reason before you judge. Most friction across cultures is a misread, and most misreads have a fix.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "IN-AD-A8-q1",
+      "kind": "mcq",
+      "question": "An India team over-commits. Most likely reason?",
+      "options": [
+        "Dishonesty",
+        "Desire to please"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "IN-AD-A8-q2",
+      "kind": "mcq",
+      "question": "First step when confused by behavior?",
+      "options": [
+        "Assume intent",
+        "Ask privately, with curiosity"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "IN-AD-A8-q3",
+      "kind": "mcq",
+      "question": "Head office in India overrules you. You:",
+      "options": [
+        "resign",
+        "learn the approval process and rebuild the case"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "IN-AD-A8-q4",
+      "kind": "mcq",
+      "question": "In an M&A integration, you should:",
+      "options": [
+        "impose your norms",
+        "name norms early and agree a shared way"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "IN-AD-A8-q5",
+      "kind": "mcq",
+      "question": "Decoding means:",
+      "options": [
+        "excusing everything",
+        "understanding first, then addressing real problems"
+      ],
+      "answerIndex": 1,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "IN-AD-A8-rp",
+    "packId": "IN-AD-A8",
+    "lens": "IN",
+    "level": "AD",
+    "itemId": "A8",
+    "scene": "your plan, approved locally, has been overruled by your company’s India head office. You call your AI Indian counterpart.",
+    "goal": "understand how the decision was made and agree a path to revisit it.",
+    "persona": "senior, diplomatic Indian executive who explains the group’s view.",
+    "twist": "“This is how the group works. It has always been this way.”",
+    "pass": "you respect the process, ask who influences it, and propose a revised case.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Curiosity",
+        "good": "Questions before judgment",
+        "bands": null
+      },
+      {
+        "area": "Respect",
+        "good": "The process acknowledged",
+        "bands": null
+      },
+      {
+        "area": "Path",
+        "good": "A concrete next step",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“Understood. Who should I speak to first, and what would they need to see?”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Write down one behavior that annoyed you this week and one cultural reason it might have.",
+    "Ask one “help me understand” question.",
+    "Read the misread decoder once."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Pick one recurring friction with your India colleagues. Ask about it with curiosity and agree one change. Log it."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "Do you look for the cultural reason before you judge?",
+    "scale": [
+      "Rarely",
+      "Sometimes",
+      "Usually",
+      "Always"
+    ],
+    "scaleFromContent": true,
+    "proof": "one logged “help me understand” conversation.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/IN/IN-AD.md",
+    "headingLine": 810,
+    "heading": "Lesson A8: Decode before you judge",
+    "v1Number": null
+  },
+  "flags": []
+}

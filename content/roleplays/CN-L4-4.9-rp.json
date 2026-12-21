@@ -1,0 +1,42 @@
+{
+  "id": "CN-L4-4.9-rp",
+  "packId": "CN-L4-4.9",
+  "lens": "CN",
+  "level": "L4",
+  "itemId": "4.9",
+  "scene": "an all-hands to announce a restructure.",
+  "goal": "say what, why, what support, what next, in four minutes, with warmth.",
+  "persona": "an anxious workforce, one employee asking “Why are the headquarters people safe?”",
+  "twist": "a reporter’s question is forwarded by communications during the meeting.",
+  "pass": "honest, humane, criteria explained, no legal claims beyond what counsel approved.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Honesty",
+      "good": "What and why, plainly",
+      "bands": null
+    },
+    {
+      "area": "Care",
+      "good": "Support explained",
+      "bands": null
+    },
+    {
+      "area": "Fairness",
+      "good": "Criteria stated",
+      "bands": null
+    },
+    {
+      "area": "Discipline",
+      "good": "Only approved facts",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

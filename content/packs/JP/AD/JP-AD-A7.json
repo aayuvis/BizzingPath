@@ -1,0 +1,318 @@
+{
+  "id": "JP-AD-A7",
+  "lens": "JP",
+  "level": "AD",
+  "itemId": "A7",
+  "title": "Listen past the accent",
+  "meta": {
+    "extra": {},
+    "level": "American door",
+    "item": "A7 Listen past the accent",
+    "itemLabel": "Rule",
+    "time": "8 minutes + role-play",
+    "lens": "Japan",
+    "unlocks": "“Meeting with a strong accent” role-play",
+    "score": "Clarification asked kindly, key points confirmed in writing, no talking over"
+  },
+  "hook": {
+    "quote": "A Japanese engineer explains a design issue on a call. You catch about half of it. You nod and move on, too embarrassed to ask again. Later you realize he was describing the exact risk that caused next month’s recall.",
+    "prompt": "Do you ask Japanese colleagues to repeat when you miss something?",
+    "buttons": [
+      "Usually",
+      "Sometimes",
+      "Rarely"
+    ]
+  },
+  "cards": [
+    {
+      "id": "JP-AD-A7-c1",
+      "n": 1,
+      "label": "Card 1: Accent bias.",
+      "title": "Accent bias.",
+      "body": [
+        "Many people judge competence by accent without noticing. A careful, accented speaker may be the most expert person in the room. Separate how something is said from what is said."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "JP-AD-A7-c2",
+      "n": 2,
+      "label": "Card 2: Japanese English, often heard.",
+      "title": "Japanese English, often heard.",
+      "body": [
+        "Common features include l/r sounds that merge, extra vowels after consonants (“desk-u”, “test-o”), and flat stress with even rhythm. Grammar is often careful and correct. Many native speakers find it easy to follow once they adjust for a few minutes."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "JP-AD-A7-c3",
+      "n": 3,
+      "label": "Card 3: Written is often stronger.",
+      "title": "Written is often stronger.",
+      "body": [
+        "Many Japanese colleagues read and write English more confidently than they speak it, and some worry their English must be perfect before they speak. Follow important points in writing, and invite written input."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "JP-AD-A7-c4",
+      "n": 4,
+      "label": "Card 4: Asking for clarity kindly.",
+      "title": "Asking for clarity kindly.",
+      "body": [
+        "It’s respectful to ask. Take the blame for not catching it: “Sorry, I missed the last part. Could you say it again?” Or paraphrase: “So the risk is in the seal at high temperature. Is that right?”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "JP-AD-A7-c5",
+      "n": 5,
+      "label": "Card 5: Help them be heard.",
+      "title": "Help them be heard.",
+      "body": [
+        "Slow your own speech slightly. Avoid idioms and sports metaphors. Don’t finish their sentences or talk over pauses. Give space; the point is coming."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "JP-AD-A7-c6",
+      "n": 6,
+      "label": "Card 6: Indian, Chinese, German, Japanese and Korean English.",
+      "title": "Indian, Chinese, German, Japanese and Korean English.",
+      "body": [
+        "Each has its own patterns. The skills are the same: patience, paraphrase, writing, and treating the speaker as the expert they are."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "their-norm",
+    "columns": [
+      "Their norm",
+      "Yours"
+    ],
+    "rows": [
+      [
+        "Careful, grammatical English, flat stress",
+        "Fast, idiomatic English"
+      ],
+      [
+        "Stronger in writing than speaking",
+        "Stronger in speaking"
+      ],
+      [
+        "Pause to form sentences",
+        "Fill pauses quickly"
+      ],
+      [
+        "Reluctant to ask others to repeat",
+        "Comfortable to interrupt"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "Sorry, I missed the last part. Could you say it again?",
+      "note": null
+    },
+    {
+      "text": "So the risk is in the seal. Is that right?",
+      "note": null
+    },
+    {
+      "text": "Could you type that in the chat?",
+      "note": null
+    },
+    {
+      "text": "I’ll send a summary. Please correct anything I misunderstood.",
+      "note": null
+    },
+    {
+      "text": "Take your time.",
+      "note": null
+    },
+    {
+      "text": "That’s an important point. Let me make sure I have it.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "(nods without understanding)",
+      "after": "“Sorry, I missed that. Could you say it again?”",
+      "note": null
+    },
+    {
+      "before": "(finishes their sentence)",
+      "after": "(waits) “Take your time.”",
+      "note": null
+    },
+    {
+      "before": "“Let’s touch base and circle back offline.”",
+      "after": "“Let’s talk again on Thursday.”",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Hayashi-san’s warning",
+    "body": [
+      "Mark, a program manager in California, often nodded through Hayashi-san’s explanations on calls. After a recall traced back to a risk Hayashi-san had described, Mark changed his habits. He paraphrased key points back, asked Hayashi-san to type critical details in the chat, and sent a summary after every call. Hayashi-san began speaking up more, knowing he’d be understood. The next quarter, he flagged two risks early, and both were fixed before production."
+    ],
+    "lesson": "the expert with the accent may be the person you most need to hear. Ask, paraphrase, and write it down.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "JP-AD-A7-q1",
+      "kind": "mcq",
+      "question": "Accent bias is?",
+      "options": [
+        "Judging competence by accent",
+        "Learning accents",
+        "Speaking slowly"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "JP-AD-A7-q2",
+      "kind": "mcq",
+      "question": "You missed what was said. Best move?",
+      "options": [
+        "Nod",
+        "“Sorry, I missed that. Could you say it again?”",
+        "Move on"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "JP-AD-A7-q3",
+      "kind": "mcq",
+      "question": "A strong tool for clarity?",
+      "options": [
+        "Paraphrasing back",
+        "Speaking louder",
+        "Interrupting"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "JP-AD-A7-q4",
+      "kind": "mcq",
+      "question": "To help colleagues follow you, avoid?",
+      "options": [
+        "Idioms and sports metaphors",
+        "Short sentences",
+        "Written summaries"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "JP-AD-A7-q5",
+      "kind": "truefalse",
+      "question": "asking someone to repeat is usually rude.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answerIndex": 1,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "JP-AD-A7-rp",
+    "packId": "JP-AD-A7",
+    "lens": "JP",
+    "level": "AD",
+    "itemId": "A7",
+    "scene": "a technical call with a Japanese engineer explaining a design risk with a strong accent.",
+    "goal": "understand the risk fully, using paraphrase, a kind request to repeat, and a written summary.",
+    "persona": "expert, soft-spoken engineer, Hayashi-san, who apologizes for his English.",
+    "twist": "he says “Sorry, my English is not good.”",
+    "pass": "risk understood and paraphrased, a summary sent, and a supportive answer to the twist.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Clarity",
+        "good": "Risk paraphrased correctly",
+        "bands": null
+      },
+      {
+        "area": "Kindness",
+        "good": "Request to repeat framed on you",
+        "bands": null
+      },
+      {
+        "area": "Writing",
+        "good": "Summary or chat used",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“Your English is clear. Your point is important. Please go on.”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Paraphrase one point back in your next call.",
+    "Remove three idioms from an email to Japan.",
+    "Send one post-call summary."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "In your next call with a Japanese colleague, paraphrase every key point and send a written summary. Log what you caught."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "How well do you listen past accents?",
+    "scale": [
+      "Poorly",
+      "Sometimes",
+      "Mostly",
+      "Always"
+    ],
+    "scaleFromContent": true,
+    "proof": "one logged paraphrase and summary.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/JP/JP-AD.md",
+    "headingLine": 713,
+    "heading": "Lesson A7: Listen past the accent",
+    "v1Number": null
+  },
+  "flags": []
+}

@@ -1,0 +1,42 @@
+{
+  "id": "JP-L1-1.1-rp",
+  "packId": "JP-L1-1.1",
+  "lens": "JP",
+  "level": "L1",
+  "itemId": "1.1",
+  "scene": "a VP asks “Where are we on the launch?” in a 40-second elevator ride.",
+  "goal": "answer first, three points, one ask, under 30 seconds.",
+  "persona": "busy VP of operations, checks her phone, interrupts if you ramble.",
+  "twist": "she asks “Why is it two weeks late?”",
+  "pass": "headline in sentence one, one-sentence reason for the twist, no apology.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Headline",
+      "good": "First sentence",
+      "bands": null
+    },
+    {
+      "area": "Structure",
+      "good": "Three short points",
+      "bands": null
+    },
+    {
+      "area": "Time",
+      "good": "Under 30 seconds",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "Main reason in one sentence, then the fix",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

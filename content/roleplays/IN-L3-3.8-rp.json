@@ -1,0 +1,42 @@
+{
+  "id": "IN-L3-3.8-rp",
+  "packId": "IN-L3-3.8",
+  "lens": "IN",
+  "level": "L3",
+  "itemId": "3.8",
+  "scene": "a 1:1 with an AI report who has potential but missed two deadlines.",
+  "goal": "open with specific praise, coach with questions, agree one growth goal, signal belief.",
+  "persona": "talented, discouraged American engineer who expects to be criticized.",
+  "twist": "“Honestly, I don’t think you rate me.”",
+  "pass": "you say plainly what you value, then set the bar.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Praise",
+      "good": "Specific and genuine",
+      "bands": null
+    },
+    {
+      "area": "Coaching",
+      "good": "Two open questions before advice",
+      "bands": null
+    },
+    {
+      "area": "Goal",
+      "good": "One measurable growth goal",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I do. Here’s exactly what I value, and here’s the next step.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

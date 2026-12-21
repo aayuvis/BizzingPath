@@ -1,0 +1,42 @@
+{
+  "id": "KR-L1-1.7-rp",
+  "packId": "KR-L1-1.7",
+  "lens": "KR",
+  "level": "L1",
+  "itemId": "1.7",
+  "scene": "you must give critical feedback to an American peer whose test reports keep missing data.",
+  "goal": "keep the message clear, add warmth, propose a fix together.",
+  "persona": "sensitive, hard-working American engineer.",
+  "twist": "she says, “I feel like you’re always criticizing me.”",
+  "pass": "message unchanged; warmth and one genuine positive; calm reply to the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Message",
+      "good": "Clear issue and standard",
+      "bands": null
+    },
+    {
+      "area": "Warmth",
+      "good": "Name, one positive, “we”",
+      "bands": null
+    },
+    {
+      "area": "No hedges",
+      "good": "No “maybe possibly”",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“That’s not my intent. Your analysis is strong; this one gap matters.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

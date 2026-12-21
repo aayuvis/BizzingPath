@@ -1,0 +1,42 @@
+{
+  "id": "DE-L2-2.2-rp",
+  "packId": "DE-L2-2.2",
+  "lens": "DE",
+  "level": "L2",
+  "itemId": "2.2",
+  "scene": "a 20-minute meeting with an American VP you admire.",
+  "goal": "ask for a stretch project tied to your goal.",
+  "persona": "a warm but busy VP who mentors many people.",
+  "twist": "“I’m happy to give you advice anytime.”",
+  "pass": "thanks them and politely turns it into a concrete project ask.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Goal",
+      "good": "Clear career goal named",
+      "bands": null
+    },
+    {
+      "area": "Ask",
+      "good": "A specific project",
+      "bands": null
+    },
+    {
+      "area": "Value",
+      "good": "What you offer them",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Thank you. Could I also help on the supplier project?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

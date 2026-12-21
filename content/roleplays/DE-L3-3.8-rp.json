@@ -1,0 +1,42 @@
+{
+  "id": "DE-L3-3.8-rp",
+  "packId": "DE-L3-3.8",
+  "lens": "DE",
+  "level": "L3",
+  "itemId": "3.8",
+  "scene": "coach an underperformer with real potential.",
+  "goal": "one specific praise, the gap, coaching questions, an agreed plan.",
+  "persona": "a talented American technician who misses details and is discouraged.",
+  "twist": "“I feel like I can never meet your standards.”",
+  "pass": "names what is going well, keeps the standard, builds a plan together.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Praise",
+      "good": "One specific strength",
+      "bands": null
+    },
+    {
+      "area": "Gap",
+      "good": "Clear, not harsh",
+      "bands": null
+    },
+    {
+      "area": "Coaching",
+      "good": "Two open questions",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Your troubleshooting is the best on the team. Let’s get the checklist there too.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

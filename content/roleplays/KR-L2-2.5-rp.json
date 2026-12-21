@@ -1,0 +1,42 @@
+{
+  "id": "KR-L2-2.5-rp",
+  "packId": "KR-L2-2.5",
+  "lens": "KR",
+  "level": "L2",
+  "itemId": "2.5",
+  "scene": "a recruiter calls with an offer for a senior engineer role.",
+  "goal": "thank, show interest, counter once with a number and reason, ask about total pay.",
+  "persona": "friendly American recruiter who pushes for a quick yes.",
+  "twist": "she says, “This is already at the top of the band.”",
+  "pass": "calm counter; pivots to sign-on bonus or equity on the twist; asks for time.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Enthusiasm",
+      "good": "Genuine interest first",
+      "bands": null
+    },
+    {
+      "area": "Counter",
+      "good": "One number, one reason",
+      "bands": null
+    },
+    {
+      "area": "Total pay",
+      "good": "Asks about bonus, equity, sign-on",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I understand. Could we look at sign-on or equity?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

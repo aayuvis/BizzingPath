@@ -1,0 +1,42 @@
+{
+  "id": "CN-AD-A5-rp",
+  "packId": "CN-AD-A5",
+  "lens": "CN",
+  "level": "AD",
+  "itemId": "A5",
+  "scene": "your first video call with a new team lead in Shanghai.",
+  "goal": "agree the lead’s role, the communication path, and a 1:1 rhythm; build rapport.",
+  "persona": "a careful, formal Chinese lead who answers briefly.",
+  "twist": "he says “My boss will decide that.”",
+  "pass": "warm rapport, clear routing agreed, respect for the hierarchy, a plan to involve his boss.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Rapport",
+      "good": "Personal, warm, patient",
+      "bands": null
+    },
+    {
+      "area": "Routing",
+      "good": "Through the lead, agreed",
+      "bands": null
+    },
+    {
+      "area": "Hierarchy",
+      "good": "His boss respected",
+      "bands": null
+    },
+    {
+      "area": "Rhythm",
+      "good": "Weekly 1:1 set",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

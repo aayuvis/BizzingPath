@@ -1,0 +1,42 @@
+{
+  "id": "KR-L1-1.8-rp",
+  "packId": "KR-L1-1.8",
+  "lens": "KR",
+  "level": "L1",
+  "itemId": "1.8",
+  "scene": "your manager gives feedback on your project plan, wrapped in praise.",
+  "goal": "decode the hidden instruction, ask a clarifying question, agree an action.",
+  "persona": "very positive American manager who never says “you must”.",
+  "twist": "she adds, “Also, the director said you seemed quiet in the review.”",
+  "pass": "both messages decoded; one clarifying question; action and date agreed for each.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Decode",
+      "good": "Hidden instruction named back",
+      "bands": null
+    },
+    {
+      "area": "Clarify",
+      "good": "“Should I treat this as a must?”",
+      "bands": null
+    },
+    {
+      "area": "Action",
+      "good": "What and by when",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "Thanks, asks for an example, plans one fix",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

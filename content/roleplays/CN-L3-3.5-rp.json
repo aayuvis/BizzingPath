@@ -1,0 +1,42 @@
+{
+  "id": "CN-L3-3.5-rp",
+  "packId": "CN-L3-3.5",
+  "lens": "CN",
+  "level": "L3",
+  "itemId": "3.5",
+  "scene": "a review where your boss says “the team missed the date”.",
+  "goal": "own the miss publicly, protect the team, state the scope fact neutrally.",
+  "persona": "a defensive American VP, your boss.",
+  "twist": "in private afterward, he says “Don’t ever contradict me in front of people.”",
+  "pass": "calm ownership in the room; in private, an agreement on scope rules, no apology for the facts.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Ownership",
+      "good": "“The miss is mine”",
+      "bands": null
+    },
+    {
+      "area": "Protection",
+      "good": "Team not blamed",
+      "bands": null
+    },
+    {
+      "area": "Facts",
+      "good": "Scope change stated neutrally",
+      "bands": null
+    },
+    {
+      "area": "Private",
+      "good": "Agreement on future changes",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

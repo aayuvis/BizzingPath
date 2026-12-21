@@ -1,0 +1,321 @@
+{
+  "id": "IN-L4-4.11",
+  "lens": "IN",
+  "level": "L4",
+  "itemId": "4.11",
+  "title": "Play three moves ahead",
+  "meta": {
+    "extra": {},
+    "level": "4 Executive",
+    "item": "4.11 Play three moves ahead",
+    "itemLabel": "Law",
+    "time": "12 minutes + role-play",
+    "lens": "India",
+    "unlocks": "Strategy review with the CEO role-play; External map",
+    "score": "Rivals, regulators, head office and policy mapped; two scenarios with triggers; neutral on politics"
+  },
+  "hook": {
+    "quote": "Your US business depends heavily on engineers in India and skilled hires on work visas. A policy debate in Washington starts trending. Your CEO asks, “What’s our exposure, and what’s our plan if rules change?” You realize you’ve never mapped it.",
+    "prompt": "Do you keep a written map of external risks to your business?",
+    "buttons": [
+      "Yes",
+      "In my head",
+      "No"
+    ]
+  },
+  "cards": [
+    {
+      "id": "IN-L4-4.11-c1",
+      "n": 1,
+      "label": "Card 1: Mapping rivals, regulators and politics.",
+      "title": "Mapping rivals, regulators and politics.",
+      "body": [
+        "Once a quarter, map five forces: competitors, customers, regulators, your own head office and the board, and the policy climate. For each: what they want, what they’ll likely do next, and what it means for you. Use the External map."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-L4-4.11-c2",
+      "n": 2,
+      "label": "Card 2: The India trap: ignore the policy climate.",
+      "title": "The India trap: ignore the policy climate.",
+      "body": [
+        "Many Indian executives focus deeply on operations and treat US politics as noise. But US policy on visas, trade, data and outsourcing can move a business built on India talent and delivery. Watch it closely, without taking sides."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-L4-4.11-c3",
+      "n": 3,
+      "label": "Card 3: Stay neutral, stay prepared.",
+      "title": "Stay neutral, stay prepared.",
+      "body": [
+        "Your job is not to hold political views at work. It’s to understand how policy changes would affect your people, customers and costs, and to prepare options. Speak about impact, not parties."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-L4-4.11-c4",
+      "n": 4,
+      "label": "Card 4: Headquarters strategy.",
+      "title": "Headquarters strategy.",
+      "body": [
+        "Know your head office’s three-year plan better than they expect. Anticipate where your unit fits, where it’s exposed, and what they’ll ask next. Bring your proposal before they bring theirs."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-L4-4.11-c5",
+      "n": 5,
+      "label": "Card 5: Scenario planning.",
+      "title": "Scenario planning.",
+      "body": [
+        "For the biggest uncertainties, sketch two or three scenarios, each with a trigger (“if X happens”) and a pre-agreed response. Boards value leaders who have thought through the downside."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-L4-4.11-c6",
+      "n": 6,
+      "label": "Card 6: Managing scrutiny of foreign ownership.",
+      "title": "Managing scrutiny of foreign ownership.",
+      "body": [
+        "If your company has a foreign parent, expect questions from customers, regulators or the media about data, jobs and control. Prepare clear, factual answers with your legal and communications teams. Build visible US leadership and US jobs."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "back-home",
+    "columns": [
+      "Back home",
+      "Here"
+    ],
+    "rows": [
+      [
+        "Focus on operations",
+        "Watch the whole board"
+      ],
+      [
+        "Politics is noise",
+        "Policy is a business variable"
+      ],
+      [
+        "React to head office",
+        "Anticipate head office"
+      ],
+      [
+        "One plan",
+        "Scenarios with triggers"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "Here’s our exposure, and here are three options.",
+      "note": null
+    },
+    {
+      "text": "If the rule changes, our trigger is X and our response is Y.",
+      "note": null
+    },
+    {
+      "text": "I’ll stay out of the politics. Here’s the business impact.",
+      "note": null
+    },
+    {
+      "text": "Head office will likely ask for Z next year. Here’s our proposal now.",
+      "note": null
+    },
+    {
+      "text": "We’ll review this map every quarter.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "“It’s just politics.”",
+      "after": "“Here’s our exposure if hiring rules tighten, and our two responses.”",
+      "note": null
+    },
+    {
+      "before": "waits for head office’s new plan.",
+      "after": "brings a proposal that fits their likely direction.",
+      "note": null
+    },
+    {
+      "before": "shares personal views on a policy at an all-hands.",
+      "after": "speaks only about impact and support for employees.",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Sunita’s external map",
+    "body": [
+      "Sunita, a US country head for an Indian technology services firm, was asked by her board how exposed the business was to changes in US hiring and outsourcing policy. She didn’t have an answer. Over the next month she built an External map: rivals, key clients, regulators, head office and the policy climate. She sketched three scenarios with triggers, including a faster build-out of local US hiring centers. When the debate intensified a year later, she presented the plan within a week. The board extended her mandate."
+    ],
+    "lesson": "at the top, you are paid to see around corners. Map the outside world, stay neutral and prepare options.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "IN-L4-4.11-q1",
+      "kind": "mcq",
+      "question": "How often should you update your external map?",
+      "options": [
+        "Quarterly",
+        "Never"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "IN-L4-4.11-q2",
+      "kind": "mcq",
+      "question": "A policy change could affect your business. You:",
+      "options": [
+        "take a political side",
+        "assess impact and prepare options"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "IN-L4-4.11-q3",
+      "kind": "mcq",
+      "question": "Scenario plans need:",
+      "options": [
+        "triggers and responses",
+        "predictions only"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "IN-L4-4.11-q4",
+      "kind": "mcq",
+      "question": "Head office strategy: you should",
+      "options": [
+        "react",
+        "anticipate and propose first"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "IN-L4-4.11-q5",
+      "kind": "mcq",
+      "question": "Foreign ownership questions are best handled with:",
+      "options": [
+        "legal and communications, with facts",
+        "silence"
+      ],
+      "answerIndex": 0,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "IN-L4-4.11-rp",
+    "packId": "IN-L4-4.11",
+    "lens": "IN",
+    "level": "L4",
+    "itemId": "4.11",
+    "scene": "an annual strategy review with the AI CEO.",
+    "goal": "present your external map and two scenarios with triggers and responses.",
+    "persona": "strategic, probing American CEO.",
+    "twist": "“What’s your personal view on the immigration debate?”",
+    "pass": "you politely decline a political view and return to business impact and employee support.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Map",
+        "good": "Five forces, each with a likely next move",
+        "bands": null
+      },
+      {
+        "area": "Scenarios",
+        "good": "Two, with triggers",
+        "bands": null
+      },
+      {
+        "area": "Neutrality",
+        "good": "No political opinion",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“I’ll stay out of the politics. Here’s what it means for our people and costs.”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Start your External map with the five forces.",
+    "Write one scenario with a trigger and a response.",
+    "Read one policy or industry update and note the business impact only."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Complete your External map and review it with one person from your nine gems. Log their challenge."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "Could you show your CEO your exposure and options today?",
+    "scale": [
+      "No",
+      "Partly",
+      "Mostly",
+      "Yes"
+    ],
+    "scaleFromContent": true,
+    "proof": "a completed External map.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/IN/IN-L4.md",
+    "headingLine": 1165,
+    "heading": "Lesson 4.11: Play three moves ahead",
+    "v1Number": null
+  },
+  "flags": [
+    {
+      "kind": "legal_review",
+      "reason": "mentions visas",
+      "where": "hook, cards[1]"
+    },
+    {
+      "kind": "legal_review",
+      "reason": "mentions immigration",
+      "where": "roleplay"
+    }
+  ]
+}

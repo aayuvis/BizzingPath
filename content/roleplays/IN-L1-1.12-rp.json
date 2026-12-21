@@ -1,0 +1,42 @@
+{
+  "id": "IN-L1-1.12-rp",
+  "packId": "IN-L1-1.12",
+  "lens": "IN",
+  "level": "L1",
+  "itemId": "1.12",
+  "scene": "a VP review starts in 10 minutes. You have a rough plan.",
+  "goal": "use the prompt library to prep three likely questions and 30-second answers, then face the AI VP.",
+  "persona": "skeptical, sharp American VP.",
+  "twist": "the VP asks a question the AI didn’t predict.",
+  "pass": "a calm bottom-line answer, or “I don’t know yet; I’ll have it by Thursday.”",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Prompt",
+      "good": "Clear, specific, no confidential data",
+      "bands": null
+    },
+    {
+      "area": "Prep",
+      "good": "Three questions with short answers",
+      "bands": null
+    },
+    {
+      "area": "Voice",
+      "good": "Answers sound like you, not a script",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "Honest, calm, with a date",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

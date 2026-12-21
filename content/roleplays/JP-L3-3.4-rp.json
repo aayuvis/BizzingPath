@@ -1,0 +1,42 @@
+{
+  "id": "JP-L3-3.4-rp",
+  "packId": "JP-L3-3.4",
+  "lens": "JP",
+  "level": "L3",
+  "itemId": "3.4",
+  "scene": "you want to move a product line between two US plants. Pre-wire three stakeholders before the leadership meeting.",
+  "goal": "in each pre-meeting, share the draft, ask for concerns, and adapt the framing.",
+  "persona": "a cost-focused CFO, a worried plant manager, and an HR director concerned about layoffs.",
+  "twist": "the plant manager says “Has Tokyo already decided this?”",
+  "pass": "three pre-meetings, a concern surfaced in each, a tailored frame, and an honest answer to the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Map",
+      "good": "All three stakeholders covered",
+      "bands": null
+    },
+    {
+      "area": "Listening",
+      "good": "One concern drawn out each",
+      "bands": null
+    },
+    {
+      "area": "Framing",
+      "good": "Tailored to each person",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“No. I want your input before I recommend anything to Tokyo.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

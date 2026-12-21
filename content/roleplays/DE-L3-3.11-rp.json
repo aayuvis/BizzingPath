@@ -1,0 +1,42 @@
+{
+  "id": "DE-L3-3.11-rp",
+  "packId": "DE-L3-3.11",
+  "lens": "DE",
+  "level": "L3",
+  "itemId": "3.11",
+  "scene": "headquarters demands a policy your US staff will reject. Two calls: your team, then headquarters.",
+  "goal": "explain the why to the team; propose a local fit to headquarters.",
+  "persona": "an angry American sales lead; a formal German board member.",
+  "twist": "the board member says, “The rule applies to all subsidiaries. No exceptions.”",
+  "pass": "proposes a time-boxed pilot with reporting, respectfully.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Team call",
+      "good": "Why, local plan, a date",
+      "bands": null
+    },
+    {
+      "area": "HQ call",
+      "good": "Data, risk, proposal",
+      "bands": null
+    },
+    {
+      "area": "Balance",
+      "good": "Credible to both sides",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Understood. Could we pilot a US limit for three months and report monthly?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

@@ -1,0 +1,42 @@
+{
+  "id": "DE-L1-1.9-rp",
+  "packId": "DE-L1-1.9",
+  "lens": "DE",
+  "level": "L1",
+  "itemId": "1.9",
+  "scene": "write a one-page proposal for a budget request, then defend it in two minutes.",
+  "goal": "decision subject line, recommendation first, cost and payback.",
+  "persona": "a time-pressed American director who reads on a phone.",
+  "twist": "“Why not just do it with the current team?”",
+  "pass": "a one-line answer with a number.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Subject",
+      "good": "Decision and date",
+      "bands": null
+    },
+    {
+      "area": "Length",
+      "good": "One page",
+      "bands": null
+    },
+    {
+      "area": "Recommendation",
+      "good": "First paragraph",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“The team is at 110% load. This frees 400 hours a year.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

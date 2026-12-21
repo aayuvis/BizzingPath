@@ -1,0 +1,42 @@
+{
+  "id": "IN-L4-4.8-rp",
+  "packId": "IN-L4-4.8",
+  "lens": "IN",
+  "level": "L4",
+  "itemId": "4.8",
+  "scene": "a skip-level lunch with eight AI frontline staff.",
+  "goal": "learn names, ask before talking, surface one real issue, commit to a follow-up.",
+  "persona": "polite but guarded American employees; one blunt veteran.",
+  "twist": "“We’ve done these lunches before. Nothing ever changes.”",
+  "pass": "you acknowledge the history and make one specific, dated commitment.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Names",
+      "good": "Used naturally",
+      "bands": null
+    },
+    {
+      "area": "Ratio",
+      "good": "They talk more than you",
+      "bands": null
+    },
+    {
+      "area": "Issue",
+      "good": "One concrete problem surfaced",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Fair. Here’s what I’ll fix by the 30th, and I’ll tell you myself.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

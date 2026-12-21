@@ -1,0 +1,317 @@
+{
+  "id": "DE-L3-3.6",
+  "lens": "DE",
+  "level": "L3",
+  "itemId": "3.6",
+  "title": "Give before you ask",
+  "meta": {
+    "extra": {},
+    "level": "3 Manager",
+    "item": "3.6 Give before you ask",
+    "itemLabel": "Law",
+    "time": "10 minutes + role-play",
+    "lens": "Germany",
+    "unlocks": "Ask a peer for resources role-play",
+    "score": "Prior give made, ask framed in their interest, no public competition, alliance built"
+  },
+  "hook": {
+    "quote": "You need two engineers from a peer’s team for a month. You send a formal request with the business case. She declines politely. A week later, she lends three engineers to another manager who often has lunch with her and helped her last quarter.",
+    "prompt": "How do you usually ask peers for help?",
+    "buttons": [
+      "A formal request",
+      "A favor",
+      "Through my boss"
+    ]
+  },
+  "cards": [
+    {
+      "id": "DE-L3-3.6-c1",
+      "n": 1,
+      "label": "Card 1: Germans keep favors formal.",
+      "title": "Germans keep favors formal.",
+      "body": [
+        "Many German managers handle peer requests through process: business case, request, approval. Americans build alliances through generosity and personal touch. Help given earlier makes help received later much easier."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L3-3.6-c2",
+      "n": 2,
+      "label": "Card 2: The peers’ five rules (King’s Playbook).",
+      "title": "The peers’ five rules (King’s Playbook).",
+      "body": [
+        "Peers control your present: information, how fast other functions move for you, and your reputation. 1) Give before you ask. 2) Be reliable at the margins: small promises, always kept. 3) Never compete publicly. 4) Know their problems, and bring solutions, not requests. 5) Make things easier: cut friction and connect people."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L3-3.6-c3",
+      "n": 3,
+      "label": "Card 3: Reciprocity.",
+      "title": "Reciprocity.",
+      "body": [
+        "Small gives add up: an introduction, a useful article, a data set, a spare hour of an expert. “Saw this and thought of your project.” Keep a mental note of who helped you, and return it."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L3-3.6-c4",
+      "n": 4,
+      "label": "Card 4: Never compete publicly.",
+      "title": "Never compete publicly.",
+      "body": [
+        "Disagree with peers in private. In meetings, support where you can. Winning against a peer in front of the boss makes an enemy for years."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L3-3.6-c5",
+      "n": 5,
+      "label": "Card 5: Building cross-group alliances.",
+      "title": "Building cross-group alliances.",
+      "body": [
+        "Have lunch or coffee with each key peer once a quarter. Ask what they are trying to achieve. Accept some informal invitations: turning down every lunch or happy hour isolates you."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L3-3.6-c6",
+      "n": 6,
+      "label": "Card 6: The ask.",
+      "title": "The ask.",
+      "body": [
+        "Frame it in their interest: “If I can borrow two engineers in March, your team gets the test rig first in April.”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "back-home",
+    "columns": [
+      "Back home",
+      "Here"
+    ],
+    "rows": [
+      [
+        "Formal request and approval",
+        "Relationship, then request"
+      ],
+      [
+        "Favors are transactional",
+        "Favors build alliances"
+      ],
+      [
+        "Lunch is private time",
+        "Lunch is relationship time"
+      ],
+      [
+        "Win the argument with peers",
+        "Never compete publicly"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "Saw this article and thought of your project.",
+      "note": null
+    },
+    {
+      "text": "What’s the one thing you’re trying to get done this quarter?",
+      "note": null
+    },
+    {
+      "text": "If I can borrow two engineers in March, your team gets the rig first in April.",
+      "note": null
+    },
+    {
+      "text": "Thanks for the help last month. Anything I can do for you?",
+      "note": null
+    },
+    {
+      "text": "Can we sort this out between us before the staff meeting?",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "a formal resource request with no prior relationship.",
+      "after": "three months of small gives, then a framed ask.",
+      "note": null
+    },
+    {
+      "before": "argues with a peer in front of the VP.",
+      "after": "settles it privately first.",
+      "note": null
+    },
+    {
+      "before": "declines every lunch.",
+      "after": "one lunch per key peer per quarter.",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Dirk’s resource request",
+    "body": [
+      "Dirk, a German engineering manager at a defense supplier in Arizona, kept losing resource requests to peers with better relationships. He started small: shared his test data with a peer’s team, introduced another to a supplier, joined the monthly managers’ lunch. Three months later, he asked a peer for two engineers and offered first access to his new rig. She agreed in one call, and later backed his budget request in the staff meeting."
+    ],
+    "lesson": "in the US, the help you give is the help you can ask for.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "DE-L3-3.6-q1",
+      "kind": "mcq",
+      "question": "Best start for a peer relationship:",
+      "options": [
+        "A formal request",
+        "A small give"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-L3-3.6-q2",
+      "kind": "mcq",
+      "question": "Disagreeing with a peer:",
+      "options": [
+        "In front of the boss",
+        "In private first"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-L3-3.6-q3",
+      "kind": "mcq",
+      "question": "Frame the ask in:",
+      "options": [
+        "Your interest",
+        "Their interest"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-L3-3.6-q4",
+      "kind": "mcq",
+      "question": "Declining every lunch and happy hour:",
+      "options": [
+        "Saves time",
+        "Isolates you"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-L3-3.6-q5",
+      "kind": "truefalse",
+      "question": "small gives like an introduction count.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answerIndex": 0,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "DE-L3-3.6-rp",
+    "packId": "DE-L3-3.6",
+    "lens": "DE",
+    "level": "L3",
+    "itemId": "3.6",
+    "scene": "ask a peer manager for two people for a month.",
+    "goal": "refer to a past give, frame the ask in their interest, agree terms.",
+    "persona": "a friendly but protective American peer under her own deadline.",
+    "twist": "“I really can’t spare anyone in March.”",
+    "pass": "stays warm, offers a trade or a later date, keeps the relationship.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Give",
+        "good": "Past help mentioned lightly",
+        "bands": null
+      },
+      {
+        "area": "Framing",
+        "good": "Benefit to her team",
+        "bands": null
+      },
+      {
+        "area": "Flexibility",
+        "good": "Trade or alternative date",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“Understood. What about one person in April, and I lend you my analyst now?”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Do one small give for a peer today.",
+    "Write what each key peer needs to win this quarter.",
+    "Accept one informal invitation this week."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Make two gives to two peers before you ask anyone for anything."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "Would your peers help you at short notice?",
+    "scale": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "scaleFromContent": false,
+    "proof": "two gives logged.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/DE/DE-L3.md",
+    "headingLine": 574,
+    "heading": "Lesson 3.6: Give before you ask",
+    "v1Number": null
+  },
+  "flags": [
+    {
+      "kind": "kings_playbook_check",
+      "reason": "card mentions the King's Playbook",
+      "where": "cards[1]"
+    }
+  ]
+}

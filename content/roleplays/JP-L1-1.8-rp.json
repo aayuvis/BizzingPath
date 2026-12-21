@@ -1,0 +1,42 @@
+{
+  "id": "JP-L1-1.8-rp",
+  "packId": "JP-L1-1.8",
+  "lens": "JP",
+  "level": "L1",
+  "itemId": "1.8",
+  "scene": "your director reviews your quarterly plan and gives praise with three soft suggestions.",
+  "goal": "find the hidden requests, confirm priority, commit to dates.",
+  "persona": "warm, upbeat American director who never says “must”.",
+  "twist": "she adds bluntly “Honestly, the timeline section is weak.”",
+  "pass": "all three requests found, priority confirmed, calm response to the blunt line.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Decode",
+      "good": "All three requests spotted",
+      "bands": null
+    },
+    {
+      "area": "Confirm",
+      "good": "“Must-have or nice-to-have?”",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Thanks. What would make it strong?”",
+      "bands": null
+    },
+    {
+      "area": "Next step",
+      "good": "Dates for each change",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

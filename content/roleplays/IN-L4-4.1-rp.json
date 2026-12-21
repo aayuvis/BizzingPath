@@ -1,0 +1,42 @@
+{
+  "id": "IN-L4-4.1-rp",
+  "packId": "IN-L4-4.1",
+  "lens": "IN",
+  "level": "L4",
+  "itemId": "4.1",
+  "scene": "a 200-person virtual town hall. You give a three-minute opening, then take questions.",
+  "goal": "one story, one number, one ask; then handle an angry question.",
+  "persona": "an anxious audience; one employee who is openly angry about rumored cuts.",
+  "twist": "“With respect, executives always say that, then cut jobs.”",
+  "pass": "you acknowledge the distrust, state what you know, and commit to a specific update.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Opening",
+      "good": "Story, number, ask in three minutes",
+      "bands": null
+    },
+    {
+      "area": "Presence",
+      "good": "Personal tone, steady pace",
+      "bands": null
+    },
+    {
+      "area": "Hostile question",
+      "good": "Restated fairly, answered plainly",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I understand why you’d doubt it. Here’s my commitment.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

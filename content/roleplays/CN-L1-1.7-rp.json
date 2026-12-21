@@ -1,0 +1,42 @@
+{
+  "id": "CN-L1-1.7-rp",
+  "packId": "CN-L1-1.7",
+  "lens": "CN",
+  "level": "L1",
+  "itemId": "1.7",
+  "scene": "you give a peer critical feedback on a launch plan.",
+  "goal": "one softener, a clear point, one suggestion.",
+  "persona": "sensitive American peer who worked hard on the plan.",
+  "twist": "she looks hurt and says “Oh. I thought it was good.”",
+  "pass": "stays kind and clear, doesn’t retreat into hedges.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Softener",
+      "good": "One, at the start",
+      "bands": null
+    },
+    {
+      "area": "Point",
+      "good": "One clear sentence",
+      "bands": null
+    },
+    {
+      "area": "Hedges",
+      "good": "Two or fewer",
+      "bands": null
+    },
+    {
+      "area": "Holds",
+      "good": "Repeats the point kindly",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

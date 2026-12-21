@@ -1,0 +1,42 @@
+{
+  "id": "CN-L0-0.10-rp",
+  "packId": "CN-L0-0.10",
+  "lens": "CN",
+  "level": "L0",
+  "itemId": "0.10",
+  "scene": "a meeting with an HR partner about booking Lunar New Year and understanding the gift policy.",
+  "goal": "ask clear, specific questions and confirm the answers in writing.",
+  "persona": "friendly HR generalist who uses acronyms (PTO, 401(k), FSA).",
+  "twist": "HR uses a term you don’t know.",
+  "pass": "specific questions, asks what the acronym means, closes with “Can you confirm in writing?”",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Specificity",
+      "good": "Dates, policy names",
+      "bands": null
+    },
+    {
+      "area": "Clarifying",
+      "good": "Asks what unknown terms mean",
+      "bands": null
+    },
+    {
+      "area": "Close",
+      "good": "Asks for written confirmation",
+      "bands": null
+    },
+    {
+      "area": "Tone",
+      "good": "Calm, no apology for asking",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

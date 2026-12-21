@@ -1,0 +1,42 @@
+{
+  "id": "CN-L0-0.9-rp",
+  "packId": "CN-L0-0.9",
+  "lens": "CN",
+  "level": "L0",
+  "itemId": "0.9",
+  "scene": "write a status email to an American client about a two-week delay.",
+  "goal": "point first, impact, options, next step, in five lines.",
+  "persona": "busy client who skims emails on a phone.",
+  "twist": "the client replies “Why am I only hearing this now?”",
+  "pass": "delay in line one, two options, no stop-words, a calm, owning reply to the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Structure",
+      "good": "Point, facts, next step in five lines",
+      "bands": null
+    },
+    {
+      "area": "Clarity",
+      "good": "Active verbs, short sentences",
+      "bands": null
+    },
+    {
+      "area": "Stop-words",
+      "good": "None from the China list",
+      "bands": null
+    },
+    {
+      "area": "Reply",
+      "good": "Owns the timing, offers a call",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

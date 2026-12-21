@@ -1,0 +1,42 @@
+{
+  "id": "CN-L2-2.8-rp",
+  "packId": "CN-L2-2.8",
+  "lens": "CN",
+  "level": "L2",
+  "itemId": "2.8",
+  "scene": "your manager tells you “You won’t be promoted this cycle.”",
+  "goal": "stay calm, get specifics, agree a written plan.",
+  "persona": "uncomfortable American manager who gives vague reasons.",
+  "twist": "he says “Honestly, some people just don’t see you as a leader yet.”",
+  "pass": "calm tone, asks “Who, and what did they see?”, leaves with two specific gaps and a check-in date.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Composure",
+      "good": "Calm, no silence, no argument",
+      "bands": null
+    },
+    {
+      "area": "Specifics",
+      "good": "Two concrete gaps",
+      "bands": null
+    },
+    {
+      "area": "Plan",
+      "good": "Written, with dates",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "Asks for examples, not reassurance",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

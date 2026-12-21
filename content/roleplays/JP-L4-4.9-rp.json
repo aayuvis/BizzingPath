@@ -1,0 +1,42 @@
+{
+  "id": "JP-L4-4.9-rp",
+  "packId": "JP-L4-4.9",
+  "lens": "JP",
+  "level": "L4",
+  "itemId": "4.9",
+  "scene": "announce a plant restructure to 200 employees, after informing affected staff privately.",
+  "goal": "own the decision, explain why, describe support, and say what comes next.",
+  "persona": "a shocked, angry audience; one long-tenured employee who asks emotional questions.",
+  "twist": "“Would a Japanese company do this to Japanese workers?”",
+  "pass": "ownership, reason, concrete support, and a respectful, honest answer to the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Ownership",
+      "good": "“This decision is mine”",
+      "bands": null
+    },
+    {
+      "area": "Reason",
+      "good": "Clear, with numbers",
+      "bands": null
+    },
+    {
+      "area": "Support",
+      "good": "Severance, benefits, outplacement named",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Japanese companies face hard choices too. I made this one to protect the rest of our US business.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

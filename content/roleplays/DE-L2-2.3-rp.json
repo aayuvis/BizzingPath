@@ -1,0 +1,42 @@
+{
+  "id": "DE-L2-2.3-rp",
+  "packId": "DE-L2-2.3",
+  "lens": "DE",
+  "level": "L2",
+  "itemId": "2.3",
+  "scene": "a senior leader asks “Tell me about yourself” at a leadership offsite.",
+  "goal": "a 60-second story with one number and a forward-looking close.",
+  "persona": "an American SVP who has heard 20 intros today.",
+  "twist": "“Why did you leave Germany?”",
+  "pass": "a positive, forward-looking answer; no complaints about Germany.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Hook",
+      "good": "One clear line",
+      "bands": null
+    },
+    {
+      "area": "Proof",
+      "good": "A number",
+      "bands": null
+    },
+    {
+      "area": "Asset",
+      "good": "Background framed positively",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I wanted to build something fast. The US is the place for that.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

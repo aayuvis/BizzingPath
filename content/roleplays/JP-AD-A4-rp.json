@@ -1,0 +1,42 @@
+{
+  "id": "JP-AD-A4-rp",
+  "packId": "JP-AD-A4",
+  "lens": "JP",
+  "level": "AD",
+  "itemId": "A4",
+  "scene": "plan next quarter’s calendar for a US-Japan team.",
+  "goal": "set a fair rotation, mark Japanese and US holidays, and agree async norms.",
+  "persona": "a polite Japanese team lead, Ito-san, who says any time is fine.",
+  "twist": "Ito-san says “Please don’t worry about us. We can do any time.”",
+  "pass": "rotation agreed, holidays marked, async norms set, and a kind but firm response to the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Rotation",
+      "good": "Fair, written",
+      "bands": null
+    },
+    {
+      "area": "Holidays",
+      "good": "Both countries marked",
+      "bands": null
+    },
+    {
+      "area": "Async",
+      "good": "Written updates agreed",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Thank you. I’d still like to share the late hours fairly.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

@@ -1,0 +1,42 @@
+{
+  "id": "IN-L3-3.10-rp",
+  "packId": "IN-L3-3.10",
+  "lens": "IN",
+  "level": "L3",
+  "itemId": "3.10",
+  "scene": "a formal performance conversation with an AI report, with notes.",
+  "goal": "name the gap, the bar, the date and your support; stay calm; reference HR process.",
+  "persona": "defensive American engineer who says the deadlines were unfair.",
+  "twist": "“Is this because I pushed back on your plan last month?”",
+  "pass": "you calmly separate the two, stick to documented facts, and offer to include HR.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Specific",
+      "good": "Dates, examples, impact",
+      "bands": null
+    },
+    {
+      "area": "Bar",
+      "good": "Measurable goal and timeline",
+      "bands": null
+    },
+    {
+      "area": "Tone",
+      "good": "Calm, respectful, no personal remarks",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“No. This is about these three releases. HR can join if you’d like.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

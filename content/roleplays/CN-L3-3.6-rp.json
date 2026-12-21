@@ -1,0 +1,42 @@
+{
+  "id": "CN-L3-3.6-rp",
+  "packId": "CN-L3-3.6",
+  "lens": "CN",
+  "level": "L3",
+  "itemId": "3.6",
+  "scene": "you ask a peer director for two analysts for a month.",
+  "goal": "reference past help, frame the ask in their goals, offer something in return.",
+  "persona": "a guarded American director whose team is stretched.",
+  "twist": "she says “What’s in it for my team?”",
+  "pass": "a clear return offer, shared credit, no pressure through the boss.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Give first",
+      "good": "Past or offered help",
+      "bands": null
+    },
+    {
+      "area": "Framing",
+      "good": "Their goals",
+      "bands": null
+    },
+    {
+      "area": "Return",
+      "good": "A concrete offer",
+      "bands": null
+    },
+    {
+      "area": "Tone",
+      "good": "Peer to peer, warm",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

@@ -1,0 +1,42 @@
+{
+  "id": "IN-L2-2.7-rp",
+  "packId": "IN-L2-2.7",
+  "lens": "IN",
+  "level": "L2",
+  "itemId": "2.7",
+  "scene": "a promotion conversation with your AI manager.",
+  "goal": "get the rubric, two specific examples of the gap, and agree a plan with dates.",
+  "persona": "supportive but vague American manager who says “presence” and “executive maturity”.",
+  "twist": "“It’s more of a feeling the leadership team has.”",
+  "pass": "you politely press for one observable behavior and a way to show it.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Rubric",
+      "good": "Asked for by name",
+      "bands": null
+    },
+    {
+      "area": "Specifics",
+      "good": "Two concrete examples",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“What’s one thing they’d need to see?”",
+      "bands": null
+    },
+    {
+      "area": "Close",
+      "good": "A plan and a written follow-up",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

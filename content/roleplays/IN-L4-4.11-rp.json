@@ -1,0 +1,42 @@
+{
+  "id": "IN-L4-4.11-rp",
+  "packId": "IN-L4-4.11",
+  "lens": "IN",
+  "level": "L4",
+  "itemId": "4.11",
+  "scene": "an annual strategy review with the AI CEO.",
+  "goal": "present your external map and two scenarios with triggers and responses.",
+  "persona": "strategic, probing American CEO.",
+  "twist": "“What’s your personal view on the immigration debate?”",
+  "pass": "you politely decline a political view and return to business impact and employee support.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Map",
+      "good": "Five forces, each with a likely next move",
+      "bands": null
+    },
+    {
+      "area": "Scenarios",
+      "good": "Two, with triggers",
+      "bands": null
+    },
+    {
+      "area": "Neutrality",
+      "good": "No political opinion",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I’ll stay out of the politics. Here’s what it means for our people and costs.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

@@ -1,0 +1,42 @@
+{
+  "id": "CN-L3-3.10-rp",
+  "packId": "CN-L3-3.10",
+  "lens": "CN",
+  "level": "L3",
+  "itemId": "3.10",
+  "scene": "deliver a first performance warning to an American report.",
+  "goal": "be direct, specific and kind; set expectations and a check-in; follow the HR checklist.",
+  "persona": "a likeable report who says “Nobody ever told me this was a problem.”",
+  "twist": "he says “Is this because I’m not one of your people?”",
+  "pass": "facts and impact only, the standard stated, a calm, non-defensive answer to the twist, HR process followed.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Directness",
+      "good": "The problem in the first minute",
+      "bands": null
+    },
+    {
+      "area": "Specifics",
+      "good": "Two examples, the standard",
+      "bands": null
+    },
+    {
+      "area": "Legal safety",
+      "good": "No protected topics",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "Calm, facts, offers HR as a channel",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

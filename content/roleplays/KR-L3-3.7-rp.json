@@ -1,0 +1,42 @@
+{
+  "id": "KR-L3-3.7-rp",
+  "packId": "KR-L3-3.7",
+  "lens": "KR",
+  "level": "L3",
+  "itemId": "3.7",
+  "scene": "an American supervisor tells you she feels excluded because Korean managers speak Korean in meetings.",
+  "goal": "listen, acknowledge, agree a concrete norm.",
+  "persona": "frustrated but fair American supervisor.",
+  "twist": "she adds, “And we never get invited to the Korean dinners.”",
+  "pass": "no defensiveness; one norm and one inclusion step agreed; follow-up date set.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Listen",
+      "good": "Lets her finish, asks one question",
+      "bands": null
+    },
+    {
+      "area": "Acknowledge",
+      "good": "“You’re right, that’s a problem.”",
+      "bands": null
+    },
+    {
+      "area": "Fix",
+      "good": "Concrete norm with a date",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "Offers an inclusive team event on company time",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

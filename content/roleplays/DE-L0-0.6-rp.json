@@ -1,0 +1,42 @@
+{
+  "id": "DE-L0-0.6-rp",
+  "packId": "DE-L0-0.6",
+  "lens": "DE",
+  "level": "L0",
+  "itemId": "0.6",
+  "scene": "a six-person video meeting on a delayed product launch. AI voices overlap and move fast.",
+  "goal": "one first reaction before minute 10, one refined point later.",
+  "persona": "a fast, upbeat American product team.",
+  "twist": "someone talks over you halfway through your point.",
+  "pass": "two clear points; handles the interruption with “Let me just finish this thought.”",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Timing",
+      "good": "First point before minute 10",
+      "bands": null
+    },
+    {
+      "area": "Framing",
+      "good": "“First reaction” label used",
+      "bands": null
+    },
+    {
+      "area": "Tone",
+      "good": "Warm, steady, falling tone at the end",
+      "bands": null
+    },
+    {
+      "area": "Interruption",
+      "good": "Calm, finishes the point",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

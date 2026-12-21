@@ -1,0 +1,315 @@
+{
+  "id": "KR-L1-1.11",
+  "lens": "KR",
+  "level": "L1",
+  "itemId": "1.11",
+  "title": "Work across time zones",
+  "meta": {
+    "extra": {},
+    "level": "1 Trusted Contributor",
+    "item": "1.11 Work across time zones",
+    "itemLabel": "Habit",
+    "time": "8 minutes + role-play",
+    "lens": "South Korea",
+    "unlocks": "Handoff role-play with a Seoul team; fixed headquarters call window",
+    "score": "Async message complete, definition of done clear, fair call time proposed"
+  },
+  "hook": {
+    "quote": "It’s 11pm in Georgia. Your phone buzzes: a KakaoTalk call from Seoul about tomorrow’s shipment. It’s the fourth late-night call this week. You start the next day’s 7am meeting exhausted, and your American manager asks if you’re OK.",
+    "prompt": "How many late-night headquarters calls do you take a week?",
+    "buttons": [
+      "0 to 1",
+      "2 to 3",
+      "4 or more"
+    ]
+  },
+  "cards": [
+    {
+      "id": "KR-L1-1.11-c1",
+      "n": 1,
+      "label": "Card 1: The gap is real.",
+      "title": "The gap is real.",
+      "body": [
+        "Korea is 13 to 17 hours ahead of the US, depending on the US time zone and daylight saving. Seoul’s morning is your evening. Without rules, you will work both days."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-L1-1.11-c2",
+      "n": 2,
+      "label": "Card 2: Async-first writing.",
+      "title": "Async-first writing.",
+      "body": [
+        "Write messages that need no reply to be useful: context, the question, options, your recommendation, and the deadline. A complete message at 5pm US time gets a complete answer by your 7am."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-L1-1.11-c3",
+      "n": 3,
+      "label": "Card 3: Definition of done.",
+      "title": "Definition of done.",
+      "body": [
+        "Spell out what “done” means in every handoff. “Test report done” can mean draft or signed-off. Agree on the deliverable, the format and the date in both time zones."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-L1-1.11-c4",
+      "n": 4,
+      "label": "Card 4: Fair meeting times.",
+      "title": "Fair meeting times.",
+      "body": [
+        "Agree a fixed window for headquarters calls, such as 7 to 8pm US Eastern (9 to 10am Seoul next day). Rotate the inconvenient slot when you can. Protect your nights for emergencies only."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-L1-1.11-c5",
+      "n": 5,
+      "label": "Card 5: Handoffs across the globe.",
+      "title": "Handoffs across the globe.",
+      "body": [
+        "End your day with a handoff note: what’s done, what’s blocked, what Seoul needs to do overnight. Start your day by reading Seoul’s note. Use the same template both ways."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-L1-1.11-c6",
+      "n": 6,
+      "label": "Card 6: Protect your hours.",
+      "title": "Protect your hours.",
+      "body": [
+        "Many Korean managers in the US describe the bridge role as isolating, with calls at 1 or 2am. Tell your US manager about the load, agree the window with Seoul, and build US allies so you’re not the only bridge."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "back-home",
+    "columns": [
+      "Back home",
+      "Here"
+    ],
+    "rows": [
+      [
+        "Calls at any hour are loyalty",
+        "Fixed windows protect performance"
+      ],
+      [
+        "Context shared in person",
+        "Context written in the message"
+      ],
+      [
+        "“Done” is understood",
+        "“Done” is defined"
+      ],
+      [
+        "One bridge person carries everything",
+        "Several people share the bridge"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "Can we keep headquarters calls to 7 to 8pm Eastern?",
+      "note": null
+    },
+    {
+      "text": "Context, question, my recommendation, need by Tuesday 9am Seoul.",
+      "note": null
+    },
+    {
+      "text": "‘Done’ means signed-off report, not draft.",
+      "note": null
+    },
+    {
+      "text": "Handoff: done X, blocked on Y, need Z overnight.",
+      "note": null
+    },
+    {
+      "text": "Unless it’s a safety or customer emergency, let’s use email after 9pm.",
+      "note": null
+    },
+    {
+      "text": "Can we rotate the late slot monthly?",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "answers KakaoTalk calls at midnight.",
+      "after": "agrees a fixed window and an emergency-only rule.",
+      "note": null
+    },
+    {
+      "before": "“Please check.”",
+      "after": "“Context, question, options, recommendation, deadline in both time zones.”",
+      "note": null
+    },
+    {
+      "before": "“Report done.”",
+      "after": "“Signed-off report uploaded; Seoul to approve by 9am Korean time.”",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Joon-ho and the 1am calls",
+    "body": [
+      "Joon-ho, a planning manager at a Korean battery plant in Michigan, took calls from Seoul most nights at 1am. His work in the US day suffered, and his American boss noticed. Joon-ho was afraid to push back on headquarters. His boss helped him draft a proposal: a fixed 7 to 8pm call, an async handoff template, and an emergency-only rule. Seoul agreed within a week. Joon-ho’s US manager later said his performance “looked like a different person”."
+    ],
+    "lesson": "a fixed window with headquarters protects you and the work on both sides.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "KR-L1-1.11-q1",
+      "kind": "mcq",
+      "question": "Korea is how far ahead of the US?",
+      "options": [
+        "3 to 5 hours",
+        "13 to 17 hours"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "KR-L1-1.11-q2",
+      "kind": "mcq",
+      "question": "An async message includes:",
+      "options": [
+        "“Please check”",
+        "Context, question, recommendation, deadline"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "KR-L1-1.11-q3",
+      "kind": "mcq",
+      "question": "Best way to handle constant late calls:",
+      "options": [
+        "Accept them",
+        "Agree a fixed window and an emergency rule"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "KR-L1-1.11-q4",
+      "kind": "mcq",
+      "question": "“Definition of done” means:",
+      "options": [
+        "Agreeing what finished looks like",
+        "The deadline only"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "KR-L1-1.11-q5",
+      "kind": "mcq",
+      "question": "Deadline in a message to Seoul should be:",
+      "options": [
+        "In US time only",
+        "In both time zones"
+      ],
+      "answerIndex": 1,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "KR-L1-1.11-rp",
+    "packId": "KR-L1-1.11",
+    "lens": "KR",
+    "level": "L1",
+    "itemId": "1.11",
+    "scene": "a call with a Seoul team lead who wants daily calls at 10pm US time.",
+    "goal": "propose a fixed window, an async template and an emergency rule.",
+    "persona": "demanding, polite Korean team leader (bujang) at headquarters.",
+    "twist": "he says, “Your predecessor always took calls at night.”",
+    "pass": "respectful, firm proposal; reply to the twist that focuses on results.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Respect",
+        "good": "Polite opening, honorific tone where fitting",
+        "bands": null
+      },
+      {
+        "area": "Proposal",
+        "good": "Window, template, emergency rule",
+        "bands": null
+      },
+      {
+        "area": "Results",
+        "good": "Links the change to better outcomes",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“I understand. With this, you’ll get faster, complete answers.”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Write today’s handoff note in the template.",
+    "Rewrite one “please check” message as a complete async message.",
+    "Add both time zones to one deadline."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Propose a fixed headquarters call window to your US manager and Seoul. Log the outcome."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "How many late-night calls did you take this week? (Track weekly; aim to cut by half in a month.)",
+    "scale": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "scaleFromContent": false,
+    "proof": "one logged handoff note per day for a week.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/KR/KR-L1.md",
+    "headingLine": 1155,
+    "heading": "Lesson 1.11: Work across time zones",
+    "v1Number": null
+  },
+  "flags": []
+}

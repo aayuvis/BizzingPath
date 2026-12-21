@@ -1,0 +1,42 @@
+{
+  "id": "IN-AD-A2-rp",
+  "packId": "IN-AD-A2",
+  "lens": "IN",
+  "level": "AD",
+  "itemId": "A2",
+  "scene": "a video design review with an AI India team of five: one senior lead, four juniors.",
+  "goal": "get at least two juniors to give real input.",
+  "persona": "a confident senior lead who answers for everyone; quiet but capable juniors.",
+  "twist": "the senior lead answers your question to a junior on her behalf.",
+  "pass": "you thank him and return to the junior by name.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Invitation",
+      "good": "Named, specific questions",
+      "bands": null
+    },
+    {
+      "area": "Order",
+      "good": "Juniors before the lead",
+      "bands": null
+    },
+    {
+      "area": "Pause",
+      "good": "You wait after asking",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Thanks, Srinivas. Lavanya, I’d love your view too.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

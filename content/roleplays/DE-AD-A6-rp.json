@@ -1,0 +1,42 @@
+{
+  "id": "DE-AD-A6-rp",
+  "packId": "DE-AD-A6",
+  "lens": "DE",
+  "level": "AD",
+  "itemId": "A6",
+  "scene": "give critical feedback to a senior German engineer on a delayed report.",
+  "goal": "one specific praise, the issue stated plainly, a clear next step, in private.",
+  "persona": "a proud, highly skilled German engineer with 20 years’ experience.",
+  "twist": "“The delay was caused by your team’s late input.”",
+  "pass": "acknowledges the fact, owns your part, keeps the issue on the table.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Praise",
+      "good": "Specific and factual",
+      "bands": null
+    },
+    {
+      "area": "Issue",
+      "good": "Plain, no padding",
+      "bands": null
+    },
+    {
+      "area": "Setting",
+      "good": "Private",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Fair. Our input was late, and I’ll fix that. The report still needs the new data by Friday.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

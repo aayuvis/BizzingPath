@@ -1,0 +1,42 @@
+{
+  "id": "IN-L3-3.6-rp",
+  "packId": "IN-L3-3.6",
+  "lens": "IN",
+  "level": "L3",
+  "itemId": "3.6",
+  "scene": "you ask an AI peer director for two engineers for one month.",
+  "goal": "reference past help, frame the ask in her interest, offer something in return.",
+  "persona": "friendly but protective American director with a stretched team.",
+  "twist": "“What’s in it for my team?”",
+  "pass": "a concrete benefit for her team and a specific return offer.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "History",
+      "good": "Prior help referenced, lightly",
+      "bands": null
+    },
+    {
+      "area": "Framing",
+      "good": "Her goal, not just yours",
+      "bands": null
+    },
+    {
+      "area": "Return",
+      "good": "A specific offer",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "One clear benefit for her team",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

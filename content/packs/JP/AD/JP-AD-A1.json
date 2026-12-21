@@ -1,0 +1,337 @@
+{
+  "id": "JP-AD-A1",
+  "lens": "JP",
+  "level": "AD",
+  "itemId": "A1",
+  "title": "Confirm the yes",
+  "meta": {
+    "extra": {},
+    "level": "American door",
+    "item": "A1 Confirm the yes",
+    "itemLabel": "Rule",
+    "time": "9 minutes + role-play",
+    "lens": "Japan",
+    "unlocks": "“Offshore lead says yes to an impossible date” role-play; Decoder",
+    "score": "Hidden no found, open questions used, commitment confirmed in writing"
+  },
+  "hook": {
+    "quote": "You ask your counterpart in Osaka, Tanaka-san, whether his team can deliver the samples by the 15th. He says “Hai, hai,” nods, and adds: “It may be a little difficult.” You write “Confirmed: 15th” in your notes. The 15th comes. No samples.",
+    "prompt": "Have you heard “yes” from a Japanese colleague that turned out to be no?",
+    "buttons": [
+      "Yes",
+      "Not sure",
+      "No"
+    ]
+  },
+  "cards": [
+    {
+      "id": "JP-AD-A1-c1",
+      "n": 1,
+      "label": "Card 1: “Hai” means “I hear you.”",
+      "title": "“Hai” means “I hear you.”",
+      "body": [
+        "In Japanese, “hai” often means “I’m listening” or “I understand,” not “I agree.” Nodding works the same way. Many Americans hear agreement where there is only attention."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "JP-AD-A1-c2",
+      "n": 2,
+      "label": "Card 2: The decoder.",
+      "title": "The decoder.",
+      "body": [
+        "Common phrases and what they often mean:"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": {
+        "columns": [
+          "They say",
+          "Often means"
+        ],
+        "rows": [
+          [
+            "“It is difficult.” (muzukashii)",
+            "No."
+          ],
+          [
+            "“We will consider it.” (kentou shimasu)",
+            "Probably no, or not soon."
+          ],
+          [
+            "“Hai, hai.”",
+            "I’m listening."
+          ],
+          [
+            "“I’m sorry” (often)",
+            "Politeness, not fault."
+          ],
+          [
+            "“Please let me check with Japan.”",
+            "Not my decision; it will take time."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "JP-AD-A1-c3",
+      "n": 3,
+      "label": "Card 3: Questions that get real answers.",
+      "title": "Questions that get real answers.",
+      "body": [
+        "Yes/no questions invite a polite yes. Ask open questions instead:"
+      ],
+      "bullets": [
+        "“What would need to be true for the 15th to work?”",
+        "“What’s the biggest risk to that date?”",
+        "“If the 15th isn’t possible, what date is realistic?”"
+      ],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "JP-AD-A1-c4",
+      "n": 4,
+      "label": "Card 4: Make no easy to say.",
+      "title": "Make no easy to say.",
+      "body": [
+        "Saying no directly can feel rude to many Japanese colleagues. Give them a face-saving path: “It’s fine if the 15th is too tight. I’d rather know now.” Offer options rather than one question that demands yes."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "JP-AD-A1-c5",
+      "n": 5,
+      "label": "Card 5: Commitments in writing.",
+      "title": "Commitments in writing.",
+      "body": [
+        "After the call, send a short written summary: what, who, by when. Many Japanese colleagues read and write English more confidently than they speak it. A written confirmation often surfaces concerns that didn’t come up on the call."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "their-norm",
+    "columns": [
+      "Their norm",
+      "Yours"
+    ],
+    "rows": [
+      [
+        "“Hai” shows attention",
+        "“Yes” shows agreement"
+      ],
+      [
+        "“It is difficult” means no",
+        "“It’s difficult” means hard but possible"
+      ],
+      [
+        "Direct no can cause loss of face",
+        "Direct no is efficient"
+      ],
+      [
+        "Concerns raised in writing or privately",
+        "Concerns raised on the call"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "What would need to be true for this to work?",
+      "note": null
+    },
+    {
+      "text": "What’s the biggest risk to that date?",
+      "note": null
+    },
+    {
+      "text": "It’s fine if it’s too tight. I’d rather know now.",
+      "note": null
+    },
+    {
+      "text": "If not the 15th, what’s realistic?",
+      "note": null
+    },
+    {
+      "text": "I’ll send a short summary. Please correct anything I got wrong.",
+      "note": null
+    },
+    {
+      "text": "Who else needs to agree before this is confirmed?",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "“Can you do the 15th?” (hears “hai”)",
+      "after": "“What would need to be true for the 15th to work?”",
+      "note": null
+    },
+    {
+      "before": "(hears “a little difficult”, writes “confirmed”)",
+      "after": "“It sounds like the 15th is a problem. What date works?”",
+      "note": null
+    },
+    {
+      "before": "(no follow-up)",
+      "after": "(written summary) “Samples: 15th or 22nd? Please confirm by Friday.”",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Tanaka-san’s “difficult”",
+    "body": [
+      "Jessica, a supply chain manager in Kentucky, kept getting “hai” from Tanaka-san, her counterpart at the Osaka plant, followed by missed dates. A Japanese colleague explained that “a little difficult” had been a clear no. Jessica changed her approach: she asked open questions, offered two dates instead of one, and sent a written summary after each call asking Tanaka-san to correct it. His written replies began to flag risks the same day. Their missed dates dropped to almost none."
+    ],
+    "lesson": "with many Japanese colleagues, the real answer comes through open questions and in writing.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "JP-AD-A1-q1",
+      "kind": "mcq",
+      "question": "“Hai, hai” often means?",
+      "options": [
+        "I agree",
+        "I’m listening",
+        "No"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "JP-AD-A1-q2",
+      "kind": "mcq",
+      "question": "“It is difficult” usually means?",
+      "options": [
+        "Hard but possible",
+        "No",
+        "Yes"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "JP-AD-A1-q3",
+      "kind": "mcq",
+      "question": "Best question for a real answer?",
+      "options": [
+        "“Can you do it?”",
+        "“What would need to be true for this to work?”",
+        "“Yes or no?”"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "JP-AD-A1-q4",
+      "kind": "mcq",
+      "question": "After the call, you should?",
+      "options": [
+        "Assume agreement",
+        "Send a written summary",
+        "Call again"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "JP-AD-A1-q5",
+      "kind": "truefalse",
+      "question": "“We will consider it” usually means a likely yes.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answerIndex": 1,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "JP-AD-A1-rp",
+    "packId": "JP-AD-A1",
+    "lens": "JP",
+    "level": "AD",
+    "itemId": "A1",
+    "scene": "a video call with a Japanese team lead about a delivery date.",
+    "goal": "decode the hidden no, use open questions, agree a realistic date, confirm in writing.",
+    "persona": "polite, careful Japanese lead, Suzuki-san, who says “hai” often.",
+    "twist": "Suzuki-san says “We will consider it.”",
+    "pass": "the hidden no spotted, two open questions, a realistic date, and a written summary.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Decode",
+        "good": "“Difficult” read as no",
+        "bands": null
+      },
+      {
+        "area": "Questions",
+        "good": "Two open questions",
+        "bands": null
+      },
+      {
+        "area": "Face",
+        "good": "A safe way to say no offered",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“Thank you. What would you need to decide, and when?”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Rewrite three yes/no questions as open questions.",
+    "Run one recent reply through the Decoder.",
+    "Send one written summary after a call."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "After your next call with a Japanese colleague, send a written summary and ask them to correct it. Log what changed."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "How well do you decode a Japanese yes?",
+    "scale": [
+      "Poorly",
+      "Sometimes",
+      "Mostly",
+      "Well"
+    ],
+    "scaleFromContent": true,
+    "proof": "one logged written summary.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/JP/JP-AD.md",
+    "headingLine": 5,
+    "heading": "Lesson A1: Confirm the yes",
+    "v1Number": null
+  },
+  "flags": []
+}

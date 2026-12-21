@@ -1,0 +1,42 @@
+{
+  "id": "CN-L2-2.9-rp",
+  "packId": "CN-L2-2.9",
+  "lens": "CN",
+  "level": "L2",
+  "itemId": "2.9",
+  "scene": "a 15-minute call with a tech recruiter.",
+  "goal": "learn the level, range, team and reason for the opening; share your goals; avoid naming your current pay.",
+  "persona": "upbeat American recruiter who asks “What are you making now?”",
+  "twist": "she pushes for an answer on salary twice.",
+  "pass": "four questions asked, goals shared in one sentence, a polite deflection held twice.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Questions",
+      "good": "Level, range, team, why open",
+      "bands": null
+    },
+    {
+      "area": "Goals",
+      "good": "One clear sentence",
+      "bands": null
+    },
+    {
+      "area": "Deflection",
+      "good": "Polite, held twice",
+      "bands": null
+    },
+    {
+      "area": "Next step",
+      "good": "Clear follow-up agreed",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

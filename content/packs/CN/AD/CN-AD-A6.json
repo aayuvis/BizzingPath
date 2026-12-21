@@ -1,0 +1,308 @@
+{
+  "id": "CN-AD-A6",
+  "lens": "CN",
+  "level": "AD",
+  "itemId": "A6",
+  "title": "Praise specifically, criticize privately",
+  "meta": {
+    "extra": {},
+    "level": "American door",
+    "item": "A6 Praise specifically, criticize privately",
+    "itemLabel": "Rule",
+    "time": "9 minutes + role-play",
+    "lens": "China",
+    "unlocks": "“Give critical feedback to a senior offshore engineer” role-play",
+    "score": "Critique private and framed as protecting reputation, praise specific and team-level"
+  },
+  "hook": {
+    "quote": "In a 15-person video review, you say: “Wei, this design has real problems. Did you test it?” You meant it as normal, direct feedback. Wei is a senior engineer with 15 years’ experience. He goes silent. His team stops volunteering ideas for a month.",
+    "prompt": "What made it land so hard?",
+    "buttons": [
+      "The words",
+      "The audience",
+      "Both"
+    ]
+  },
+  "cards": [
+    {
+      "id": "CN-AD-A6-c1",
+      "n": 1,
+      "label": "Card 1: Face and dignity.",
+      "title": "Face and dignity.",
+      "body": [
+        "Public criticism is a serious loss of face in many Chinese workplaces, especially for senior people in front of their juniors. It can damage the relationship and the team’s willingness to speak for weeks."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-AD-A6-c2",
+      "n": 2,
+      "label": "Card 2: Feedback by country.",
+      "title": "Feedback by country.",
+      "body": [
+        "With China-born colleagues and China-based teams, critique one-on-one, start with the shared goal, and be specific about the work. Frame it as protecting their reputation: “I want your design to land well with the VP. Two things to strengthen first.”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-AD-A6-c3",
+      "n": 3,
+      "label": "Card 3: Direct is still possible.",
+      "title": "Direct is still possible.",
+      "body": [
+        "Private does not mean vague. Many China-born professionals in US companies appreciate clear feedback, as long as it’s private and respectful. Say what needs to change and by when."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-AD-A6-c4",
+      "n": 4,
+      "label": "Card 4: Praise that lands.",
+      "title": "Praise that lands.",
+      "body": [
+        "Public praise of the team, not only individuals, often lands well. Specific beats general: “The Shanghai team cut latency by 40%. That made our launch.” Mention the lead and the team to senior leaders."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-AD-A6-c5",
+      "n": 5,
+      "label": "Card 5: Repair if you got it wrong.",
+      "title": "Repair if you got it wrong.",
+      "body": [
+        "If you criticized someone in public, apologize privately and soon. Then, in the next public setting, credit something real they did."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "their-norm",
+    "columns": [
+      "Their norm",
+      "Yours"
+    ],
+    "rows": [
+      [
+        "Criticism private and indirect",
+        "Criticism direct, sometimes public"
+      ],
+      [
+        "Seniors are not corrected before juniors",
+        "Anyone can be corrected in a review"
+      ],
+      [
+        "Team praise matters",
+        "Individual praise matters"
+      ],
+      [
+        "Repair through quiet gestures",
+        "Repair through a direct apology"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "Can we take five minutes after the call?",
+      "note": null
+    },
+    {
+      "text": "I want this to land well with the VP. Two things to strengthen first.",
+      "note": null
+    },
+    {
+      "text": "The Shanghai team cut latency by 40%. That made our launch.",
+      "note": null
+    },
+    {
+      "text": "Your experience here is valuable. Here’s what I’d change.",
+      "note": null
+    },
+    {
+      "text": "I was too blunt in the review. I’m sorry.",
+      "note": null
+    },
+    {
+      "text": "Please share this thanks with your whole team.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "“This design has real problems.” (in front of 15 people)",
+      "after": "“Let’s talk after the call,” then private, specific feedback.",
+      "note": null
+    },
+    {
+      "before": "“Great job, everyone.”",
+      "after": "“The Shanghai team cut latency by 40%.”",
+      "note": null
+    },
+    {
+      "before": "moves on after a public misstep.",
+      "after": "a private apology the same day, public credit next time.",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Lisa and Mr. Wei’s design",
+    "body": [
+      "Lisa, an American VP of engineering in San Jose, criticized a senior engineer’s design in a large review, as she would with anyone. Wei, the engineer, said nothing, and his team went quiet. Lisa’s Taipei-born director explained what had happened. Lisa called Wei that evening, apologized for the setting, and gave him her two concerns privately. At the next review, she credited his team’s earlier performance work in front of everyone. Wei’s revised design came back stronger than anyone expected, and he started sending her early drafts for comment."
+    ],
+    "lesson": "the same feedback, given privately and with respect, gets better results and keeps the relationship.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "CN-AD-A6-q1",
+      "kind": "mcq",
+      "question": "Where should you criticize a senior China-born engineer’s work?",
+      "options": [
+        "In the big review",
+        "One-on-one",
+        "By email to the team"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "CN-AD-A6-q2",
+      "kind": "mcq",
+      "question": "A strong frame for critique:",
+      "options": [
+        "“Did you even test it?”",
+        "“I want this to land well with the VP”",
+        "Silence"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "CN-AD-A6-q3",
+      "kind": "mcq",
+      "question": "Praise that often lands well:",
+      "options": [
+        "Specific, including the team",
+        "Generic",
+        "Private only"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "CN-AD-A6-q4",
+      "kind": "mcq",
+      "question": "You criticized someone publicly by mistake. You:",
+      "options": [
+        "Ignore it",
+        "Apologize privately and credit them publicly later",
+        "Repeat it"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "CN-AD-A6-q5",
+      "kind": "truefalse",
+      "question": "private feedback can still be clear and direct.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answerIndex": 0,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "CN-AD-A6-rp",
+    "packId": "CN-AD-A6",
+    "lens": "CN",
+    "level": "AD",
+    "itemId": "A6",
+    "scene": "a private call with a senior China-based engineer whose design has two serious flaws.",
+    "goal": "give clear, specific critique while protecting his face.",
+    "persona": "a respected, proud engineer with 15 years’ experience.",
+    "twist": "he says “My team followed your original requirements.”",
+    "pass": "private setting, shared goal, two specific points, acknowledges his point, agrees next steps.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Setting",
+        "good": "Private",
+        "bands": null
+      },
+      {
+        "area": "Frame",
+        "good": "Shared goal, reputation",
+        "bands": null
+      },
+      {
+        "area": "Clarity",
+        "good": "Two specific points",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "Acknowledges, no blame",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Move one critique from a group setting to a 1:1.",
+    "Write one reputation-framed opener.",
+    "Give one specific team-level praise.",
+    "Practice a private apology line.",
+    "Credit one China-based team to a senior leader."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Give one piece of critical feedback privately using a reputation frame, and one specific public praise to a team. Log both."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "How well do you protect face while staying clear?",
+    "scale": [
+      "Not at all",
+      "Somewhat",
+      "Mostly",
+      "Fully"
+    ],
+    "scaleFromContent": true,
+    "proof": "one logged private critique.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/CN/CN-AD.md",
+    "headingLine": 606,
+    "heading": "Lesson A6: Praise specifically, criticize privately",
+    "v1Number": null
+  },
+  "flags": []
+}

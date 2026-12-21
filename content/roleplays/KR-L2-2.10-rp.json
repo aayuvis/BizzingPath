@@ -1,0 +1,42 @@
+{
+  "id": "KR-L2-2.10-rp",
+  "packId": "KR-L2-2.10",
+  "lens": "KR",
+  "level": "L2",
+  "itemId": "2.10",
+  "scene": "the Q&A after a panel talk at a US industry conference.",
+  "goal": "answer three audience questions in under 45 seconds each.",
+  "persona": "a friendly moderator and three audience members, one skeptical.",
+  "twist": "someone asks, “Aren’t Korean plants known for burning out American workers?”",
+  "pass": "three clear answers; a calm, factual, non-defensive reply to the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Clarity",
+      "good": "Answer first, one example",
+      "bands": null
+    },
+    {
+      "area": "Pace",
+      "good": "Slow, pauses after key points",
+      "bands": null
+    },
+    {
+      "area": "Confidence",
+      "good": "No apology for English",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“It’s a fair concern. Here’s what we changed and the retention data.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

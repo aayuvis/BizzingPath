@@ -1,0 +1,42 @@
+{
+  "id": "CN-L1-1.11-rp",
+  "packId": "CN-L1-1.11",
+  "lens": "CN",
+  "level": "L1",
+  "itemId": "1.11",
+  "scene": "hand off a feature to a team in Shenzhen at the end of your day.",
+  "goal": "write a handoff with context, definition of done and blockers, then propose a fair call rotation.",
+  "persona": "a fast Shenzhen team lead who executes exactly what’s written, and your US manager.",
+  "twist": "the team lead asks in Mandarin to “just call tonight”.",
+  "pass": "complete brief, done defined, rotation proposed, English kept in the shared channel.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Brief",
+      "good": "Context, goal, done, blockers",
+      "bands": null
+    },
+    {
+      "area": "Done",
+      "good": "Measurable",
+      "bands": null
+    },
+    {
+      "area": "Fairness",
+      "good": "A rotation proposed",
+      "bands": null
+    },
+    {
+      "area": "Inclusion",
+      "good": "Shared channel in English",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

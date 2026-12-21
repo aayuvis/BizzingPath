@@ -1,0 +1,42 @@
+{
+  "id": "JP-L4-4.6-rp",
+  "packId": "JP-L4-4.6",
+  "lens": "JP",
+  "level": "L4",
+  "itemId": "4.6",
+  "scene": "a private meeting with a peer executive who resists your plan.",
+  "goal": "state your position, acknowledge his view, hold firm, and propose joint escalation if needed.",
+  "persona": "experienced, confident American COO who pushes back hard.",
+  "twist": "he says “You’re being unusually aggressive about this.”",
+  "pass": "position held, warmth shown, joint escalation offered, and a calm response to the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Position",
+      "good": "Stated clearly with a reason",
+      "bands": null
+    },
+    {
+      "area": "Warmth",
+      "good": "Respect for him acknowledged",
+      "bands": null
+    },
+    {
+      "area": "Escalation",
+      "good": "Joint, not around him",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I’m being direct because this matters. I respect you, and I’m not changing my view without new data.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

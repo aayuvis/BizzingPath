@@ -1,0 +1,42 @@
+{
+  "id": "DE-L3-3.10-rp",
+  "packId": "DE-L3-3.10",
+  "lens": "DE",
+  "level": "L3",
+  "itemId": "3.10",
+  "scene": "deliver a first formal performance warning, with HR’s agreed script.",
+  "goal": "warm opener, specific examples, clear expectations, support, next date.",
+  "persona": "a long-serving American employee who is surprised and defensive.",
+  "twist": "“Is this because I’m older than everyone else?”",
+  "pass": "stays calm, returns to behaviors and results, notes it for HR.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Opener",
+      "good": "Warm, sincere",
+      "bands": null
+    },
+    {
+      "area": "Specifics",
+      "good": "Dated examples",
+      "bands": null
+    },
+    {
+      "area": "Language",
+      "good": "Behaviors only",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“No. This is about the three missed reports. I’ll make sure HR hears your concern.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

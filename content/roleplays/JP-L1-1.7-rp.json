@@ -1,0 +1,42 @@
+{
+  "id": "JP-L1-1.7-rp",
+  "packId": "JP-L1-1.7",
+  "lens": "JP",
+  "level": "L1",
+  "itemId": "1.7",
+  "scene": "give critical feedback to a peer, Jenna, whose report has wrong numbers.",
+  "goal": "warm line, clear problem, next step, with no hedge words.",
+  "persona": "capable, a little defensive American peer.",
+  "twist": "Jenna says “Are you saying the whole report is bad?”",
+  "pass": "message clear in one sentence, zero hedges, calm clarification for the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Warm line",
+      "good": "Sincere, one sentence",
+      "bands": null
+    },
+    {
+      "area": "Message",
+      "good": "Problem named with a fact",
+      "bands": null
+    },
+    {
+      "area": "Hedges",
+      "good": "Zero",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“No. The structure is good. Two numbers in section 3 are wrong.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

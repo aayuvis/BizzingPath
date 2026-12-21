@@ -1,0 +1,42 @@
+{
+  "id": "IN-L1-1.5-rp",
+  "packId": "IN-L1-1.5",
+  "lens": "IN",
+  "level": "L1",
+  "itemId": "1.5",
+  "scene": "a 12-person leadership review on video. AI directors debate a churn problem.",
+  "goal": "get one prepared point in during the first ten minutes by building on someone.",
+  "persona": "fast-talking, overlapping American directors; one dominates.",
+  "twist": "a director cuts you off mid-sentence.",
+  "pass": "you return to your point within a minute: “To finish my thought…”",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Timing",
+      "good": "First contribution before minute 10",
+      "bands": null
+    },
+    {
+      "area": "Length",
+      "good": "One point under 30 seconds",
+      "bands": null
+    },
+    {
+      "area": "Bridge",
+      "good": "Connected to what was just said",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "Reclaims the floor calmly",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

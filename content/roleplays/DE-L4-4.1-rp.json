@@ -1,0 +1,42 @@
+{
+  "id": "DE-L4-4.1-rp",
+  "packId": "DE-L4-4.1",
+  "lens": "DE",
+  "level": "L4",
+  "itemId": "4.1",
+  "scene": "a town hall with 400 employees after a tough year.",
+  "goal": "personal opening, three messages, one ask, open Q&A.",
+  "persona": "a mixed audience, one angry shift lead.",
+  "twist": "“Why should we believe you when headquarters always decides anyway?”",
+  "pass": "honest acknowledgment and one concrete local commitment.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Opening",
+      "good": "Personal story",
+      "bands": null
+    },
+    {
+      "area": "Messages",
+      "good": "Three, repeated",
+      "bands": null
+    },
+    {
+      "area": "Q&A",
+      "good": "Calm, thankful, direct",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Fair. Here’s a decision I made here, for this plant, last month.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

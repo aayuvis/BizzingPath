@@ -1,0 +1,302 @@
+{
+  "id": "KR-AD-A3",
+  "lens": "KR",
+  "level": "AD",
+  "itemId": "A3",
+  "title": "Write the explicit brief",
+  "meta": {
+    "extra": {},
+    "level": "American door",
+    "item": "A3 Write the explicit brief",
+    "itemLabel": "Rule",
+    "time": "8 minutes + writing task",
+    "lens": "South Korea",
+    "unlocks": "“Hand a feature to a Korean team” task; brief template",
+    "score": "Context and goal stated, definition of done, understanding confirmed"
+  },
+  "hook": {
+    "quote": "At 11pm you get a two-line email from Seoul: “Please prepare cost reduction plan for Line 2. Report by Friday.” No target, no format, no context. You spend two days on a 20-page plan. Seoul replies that they wanted one table with three options.",
+    "prompt": "How often are requests from Korean headquarters unclear to you?",
+    "buttons": [
+      "Often",
+      "Sometimes",
+      "Rarely"
+    ]
+  },
+  "cards": [
+    {
+      "id": "KR-AD-A3-c1",
+      "n": 1,
+      "label": "Card 1: Fast, short requests are normal.",
+      "title": "Fast, short requests are normal.",
+      "body": [
+        "Seoul’s requests can arrive fast and short, written in ppalli-ppalli style for a Korean reader who knows the context. It isn’t rudeness. Context lives in the Korean side’s heads, not the email."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-AD-A3-c2",
+      "n": 2,
+      "label": "Card 2: Ask for context and goal.",
+      "title": "Ask for context and goal.",
+      "body": [
+        "Reply quickly: “Happy to. To make sure we deliver what you need: what’s the target, who’s the audience, and what decision will this support?” Ask in writing; it’s easier for many Korean colleagues to answer."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-AD-A3-c3",
+      "n": 3,
+      "label": "Card 3: Definition of done.",
+      "title": "Definition of done.",
+      "body": [
+        "Agree format, length, level of detail and date in both time zones. “One table, three options, cost and payback, by Friday 9am Seoul time (Thursday 7pm Eastern).”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-AD-A3-c4",
+      "n": 4,
+      "label": "Card 4: Brief your Korean team the same way.",
+      "title": "Brief your Korean team the same way.",
+      "body": [
+        "When you hand work to Korean colleagues, use the brief template: context, goal, owner, deadline, constraints, definition of done. Avoid idioms (“ballpark”, “move the needle”). Short sentences translate better."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-AD-A3-c5",
+      "n": 5,
+      "label": "Card 5: Confirming understanding.",
+      "title": "Confirming understanding.",
+      "body": [
+        "Reply with “To confirm: goal, date, owner.” Ask the other side to restate it. Use a quick call for anything complex, then follow up in writing."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "their-norm",
+    "columns": [
+      "Their norm",
+      "Yours"
+    ],
+    "rows": [
+      [
+        "Short requests, context assumed",
+        "Context spelled out"
+      ],
+      [
+        "Format known from Korean templates",
+        "Format agreed each time"
+      ],
+      [
+        "Deadlines in Korean time",
+        "Deadlines in both time zones"
+      ],
+      [
+        "Asking questions may look slow",
+        "Asking questions saves time"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "Happy to. What’s the target and who’s it for?",
+      "note": null
+    },
+    {
+      "text": "What decision will this support?",
+      "note": null
+    },
+    {
+      "text": "To confirm: goal, date, owner.",
+      "note": null
+    },
+    {
+      "text": "Format: one table, three options. Is that right?",
+      "note": null
+    },
+    {
+      "text": "Deadline: Friday 9am Seoul, Thursday 7pm Eastern.",
+      "note": null
+    },
+    {
+      "text": "Could you share an example of a past report you liked?",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "guesses and writes 20 pages.",
+      "after": "three quick questions first, then one table.",
+      "note": null
+    },
+    {
+      "before": "“Can you ballpark this?”",
+      "after": "“Please give a rough estimate, within 10%.”",
+      "note": null
+    },
+    {
+      "before": "deadline in US time only.",
+      "after": "both time zones.",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Alyssa and the two-line request",
+    "body": [
+      "Alyssa, an American finance manager at a Korean appliance plant in Tennessee, kept getting short requests from Seoul and kept guessing wrong. A Korean colleague, Dae-jung, suggested she ask for a past example and reply with three questions in writing. The next request came in: “Prepare headcount plan.” Alyssa wrote back within an hour: target, format, deadline. Seoul replied with a template from last year. Her report was accepted first time, and the Seoul finance team started copying her on requests earlier."
+    ],
+    "lesson": "a three-question reply turns a short request into a clear brief.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "KR-AD-A3-q1",
+      "kind": "mcq",
+      "question": "A short request from Seoul usually means:",
+      "options": [
+        "Rudeness",
+        "Context assumed"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "KR-AD-A3-q2",
+      "kind": "mcq",
+      "question": "Best first response:",
+      "options": [
+        "Guess",
+        "Ask for target, audience and decision"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "KR-AD-A3-q3",
+      "kind": "mcq",
+      "question": "Deadlines should be stated:",
+      "options": [
+        "In US time",
+        "In both time zones"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "KR-AD-A3-q4",
+      "kind": "mcq",
+      "question": "When briefing a Korean team, avoid:",
+      "options": [
+        "Short sentences",
+        "Idioms like “ballpark”"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "KR-AD-A3-q5",
+      "kind": "mcq",
+      "question": "Confirm understanding by:",
+      "options": [
+        "“To confirm: goal, date, owner”",
+        "Assuming"
+      ],
+      "answerIndex": 0,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "KR-AD-A3-rp",
+    "packId": "KR-AD-A3",
+    "lens": "KR",
+    "level": "AD",
+    "itemId": "A3",
+    "scene": "hand a feature or project task to a Korean team in Seoul by video and email.",
+    "goal": "give context, goal, definition of done, and confirm understanding.",
+    "persona": "polite Korean team lead who says “yes, understood” quickly.",
+    "twist": "he asks only one question: “When is deadline?”",
+    "pass": "complete brief; a say-back requested; written follow-up sent.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Context",
+        "good": "Why this matters",
+        "bands": null
+      },
+      {
+        "area": "Done",
+        "good": "Format, length, date",
+        "bands": null
+      },
+      {
+        "area": "Clarity",
+        "good": "No idioms, short sentences",
+        "bands": null
+      },
+      {
+        "area": "Confirm",
+        "good": "Say-back and written recap",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Fill in the brief template for one task.",
+    "Remove idioms from one email to a Korean colleague.",
+    "Write one three-question reply to a short request."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Reply to your next short request from Korea with three clarifying questions within an hour. Log the result."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "How often do you deliver what Seoul wanted the first time?",
+    "scale": [
+      "Rarely",
+      "Sometimes",
+      "Usually",
+      "Always"
+    ],
+    "scaleFromContent": true,
+    "proof": "one brief written with the template.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/KR/KR-AD.md",
+    "headingLine": 235,
+    "heading": "Lesson A3: Write the explicit brief",
+    "v1Number": null
+  },
+  "flags": []
+}

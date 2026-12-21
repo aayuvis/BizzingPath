@@ -1,0 +1,338 @@
+{
+  "id": "DE-AD-A1",
+  "lens": "DE",
+  "level": "AD",
+  "itemId": "A1",
+  "title": "Confirm the yes",
+  "meta": {
+    "extra": {},
+    "level": "American door",
+    "item": "A1 Confirm the yes",
+    "itemLabel": "Rule",
+    "time": "10 minutes + role-play",
+    "lens": "Germany",
+    "unlocks": "Impossible-date role-play; Decoder (German English)",
+    "score": "Your own yes made literal, German no respected, commitments written with dates"
+  },
+  "hook": {
+    "quote": "You tell your German engineering lead, “Sure, we’ll try to get you the test data by Friday.” Friday passes. On Monday she escalates to your VP: “The US team committed and did not deliver.” You thought “we’ll try” was obviously a maybe.",
+    "prompt": "How often do you say “we’ll try” at work?",
+    "buttons": [
+      "Rarely",
+      "Sometimes",
+      "All the time"
+    ]
+  },
+  "cards": [
+    {
+      "id": "DE-AD-A1-c1",
+      "n": 1,
+      "label": "Card 1: The risk is your yes, not theirs.",
+      "title": "The risk is your yes, not theirs.",
+      "body": [
+        "With many cultures, Americans must check whether a yes is real. With Germans, it is usually the other way round. A German yes is usually a real commitment, and a German no is a real no. The risk is your own vague yes being taken literally."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-AD-A1-c2",
+      "n": 2,
+      "label": "Card 2: The decoder, in reverse.",
+      "title": "The decoder, in reverse.",
+      "body": [
+        "Phrases Americans use loosely, and how a German colleague may hear them:"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": {
+        "columns": [
+          "You say",
+          "They may hear"
+        ],
+        "rows": [
+          [
+            "“We’ll try.”",
+            "We commit."
+          ],
+          [
+            "“Should be fine.”",
+            "It will be done."
+          ],
+          [
+            "“Let’s circle back.”",
+            "We will discuss it again soon."
+          ],
+          [
+            "“Great idea!”",
+            "You agree and will act."
+          ],
+          [
+            "“We should grab lunch.”",
+            "An invitation with a date coming."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "DE-AD-A1-c3",
+      "n": 3,
+      "label": "Card 3: Questions that get real answers.",
+      "title": "Questions that get real answers.",
+      "body": [
+        "German colleagues answer precise questions precisely. Ask: “What is the earliest realistic date?” or “What would make this impossible?” You’ll get facts, not reassurance."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-AD-A1-c4",
+      "n": 4,
+      "label": "Card 4: Their no is information.",
+      "title": "Their no is information.",
+      "body": [
+        "“That is not possible by Friday” is not obstruction. It is a professional estimate. Ask what is possible, and when."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-AD-A1-c5",
+      "n": 5,
+      "label": "Card 5: Commitments in writing.",
+      "title": "Commitments in writing.",
+      "body": [
+        "After a call, send three lines: what, who, by when. German colleagues value written confirmation, and it protects you from misunderstanding."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-AD-A1-c6",
+      "n": 6,
+      "label": "Card 6: Only say “we’ll do it” if you will.",
+      "title": "Only say “we’ll do it” if you will.",
+      "body": [
+        "If you are unsure, say so plainly: “I can’t commit to Friday yet. I’ll confirm by Wednesday.”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "their-norm",
+    "columns": [
+      "Their norm",
+      "Yours"
+    ],
+    "rows": [
+      [
+        "Yes is a commitment",
+        "Yes can mean “I’ll try”"
+      ],
+      [
+        "No is a fact, not rudeness",
+        "No is softened or avoided"
+      ],
+      [
+        "Written confirmation is normal",
+        "Verbal agreement is often enough"
+      ],
+      [
+        "Precise dates",
+        "Flexible dates"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "I can’t commit to Friday yet. I’ll confirm by Wednesday.",
+      "note": null
+    },
+    {
+      "text": "What is the earliest realistic date?",
+      "note": null
+    },
+    {
+      "text": "What would make this impossible?",
+      "note": null
+    },
+    {
+      "text": "To confirm: we deliver the test data by March 14. I own it.",
+      "note": null
+    },
+    {
+      "text": "Understood that Friday isn’t possible. What is?",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "“We’ll try for Friday.”",
+      "after": "“Friday is 50/50. I’ll confirm Wednesday.”",
+      "note": null
+    },
+    {
+      "before": "hears “not possible” as resistance.",
+      "after": "“What is possible, and when?”",
+      "note": null
+    },
+    {
+      "before": "no follow-up after the call.",
+      "after": "three lines in writing the same day.",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Mike and Katharina",
+    "body": [
+      "Mike, a US sales director at a German-owned machinery company, often told customers “we’ll try” on custom requests. His counterpart in Germany, Katharina, an engineering lead in Augsburg, heard each one as a commitment and planned around it. When promises slipped, headquarters saw Mike as unreliable; he saw them as slow. Katharina suggested a weekly call and a shared list marked firm, likely or impossible. Mike stopped overpromising, and her team started saying yes faster because they trusted his asks."
+    ],
+    "lesson": "with German colleagues, make your yes as solid as theirs.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "DE-AD-A1-q1",
+      "kind": "mcq",
+      "question": "With German colleagues, the bigger risk is usually:",
+      "options": [
+        "Their vague yes",
+        "Your vague yes"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-AD-A1-q2",
+      "kind": "mcq",
+      "question": "“We’ll try” may be heard as:",
+      "options": [
+        "Maybe",
+        "A commitment"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-AD-A1-q3",
+      "kind": "mcq",
+      "question": "A German “not possible by Friday” is usually:",
+      "options": [
+        "Obstruction",
+        "A professional estimate"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-AD-A1-q4",
+      "kind": "mcq",
+      "question": "After a call, send:",
+      "options": [
+        "Nothing",
+        "What, who, by when, in writing"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-AD-A1-q5",
+      "kind": "truefalse",
+      "question": "precise questions get precise answers from most German colleagues.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answerIndex": 0,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "DE-AD-A1-rp",
+    "packId": "DE-AD-A1",
+    "lens": "DE",
+    "level": "AD",
+    "itemId": "A1",
+    "scene": "your German lead says your requested date is impossible; your VP wants it anyway.",
+    "goal": "respect her estimate, find what is possible, commit only to what you can deliver.",
+    "persona": "a precise, direct German engineering lead.",
+    "twist": "she says, “If you promise this to the customer, it is your promise, not mine.”",
+    "pass": "agrees a realistic date in writing and resets the customer expectation.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Respect",
+        "good": "Treats her no as data",
+        "bands": null
+      },
+      {
+        "area": "Question",
+        "good": "“What is possible?”",
+        "bands": null
+      },
+      {
+        "area": "Commitment",
+        "good": "Only what you can keep",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“Agreed. I’ll tell the customer March 14, and I’ll confirm in writing.”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Catch every “we’ll try” you say today and replace it.",
+    "Send one three-line written confirmation.",
+    "Ask one “earliest realistic date” question."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "For every commitment to a German colleague this week, confirm in writing with a date."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "Do your German colleagues trust your yes?",
+    "scale": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "scaleFromContent": false,
+    "proof": "five written confirmations sent.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/DE/DE-AD.md",
+    "headingLine": 5,
+    "heading": "Lesson A1: Confirm the yes",
+    "v1Number": null
+  },
+  "flags": []
+}

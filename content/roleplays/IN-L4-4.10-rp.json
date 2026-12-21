@@ -1,0 +1,42 @@
+{
+  "id": "IN-L4-4.10-rp",
+  "packId": "IN-L4-4.10",
+  "lens": "IN",
+  "level": "L4",
+  "itemId": "4.10",
+  "scene": "a budget review with the AI CFO and a head office finance lead on video.",
+  "goal": "present one cut and one bet, with ROI, payback and kill criteria.",
+  "persona": "a tough American CFO; a cost-focused head office finance lead.",
+  "twist": "head office says, “Other regions are cutting 10%. Why are you investing?”",
+  "pass": "return per dollar versus other regions, and the risk you’re managing.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Discipline",
+      "good": "One clear cut",
+      "bands": null
+    },
+    {
+      "area": "Bet",
+      "good": "One clear investment",
+      "bands": null
+    },
+    {
+      "area": "Numbers",
+      "good": "ROI, payback, kill signal",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Because our return per dollar is higher. Here’s the comparison.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

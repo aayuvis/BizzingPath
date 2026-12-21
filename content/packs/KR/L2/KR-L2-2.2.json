@@ -1,0 +1,302 @@
+{
+  "id": "KR-L2-2.2",
+  "lens": "KR",
+  "level": "L2",
+  "itemId": "2.2",
+  "title": "Win a sponsor",
+  "meta": {
+    "extra": {},
+    "level": "2 Rising Professional",
+    "item": "2.2 Win a sponsor",
+    "itemLabel": "Move",
+    "time": "9 minutes + role-play",
+    "lens": "South Korea",
+    "unlocks": "“Asking a VP to sponsor you” role-play",
+    "score": "Clear ask, specific goal, value offered, follow-up plan"
+  },
+  "hook": {
+    "quote": "Your Korean mentor, a senior jujaewon, has guided you for years. He returns to Seoul next month. You realize nobody among the American leaders would put your name forward for anything.",
+    "prompt": "Who would speak for you in a room you’re not in?",
+    "buttons": [
+      "A Korean senior",
+      "An American leader",
+      "Nobody yet"
+    ]
+  },
+  "cards": [
+    {
+      "id": "KR-L2-2.2-c1",
+      "n": 1,
+      "label": "Card 1: Mentor vs sponsor.",
+      "title": "Mentor vs sponsor.",
+      "body": [
+        "A mentor gives advice. A sponsor uses their influence for you: names you for projects, defends you in calibration, opens doors. You need both. Many Korean professionals have strong mentors and no sponsors."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-L2-2.2-c2",
+      "n": 2,
+      "label": "Card 2: Finding a sponsor.",
+      "title": "Finding a sponsor.",
+      "body": [
+        "Look for a leader one or two levels up, with influence, who has seen your work. Loyalty to one senior (sunbae) is familiar from Korea. In the US, sponsors are chosen for influence and earned through wins, and you can have more than one."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-L2-2.2-c3",
+      "n": 3,
+      "label": "Card 3: The ask.",
+      "title": "The ask.",
+      "body": [
+        "Earn it first with a result they care about. Then ask clearly: “I’d like to grow into a plant engineering manager role in two years. Would you be willing to advise me and keep me in mind for stretch projects?”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-L2-2.2-c4",
+      "n": 4,
+      "label": "Card 4: Keeping a sponsor.",
+      "title": "Keeping a sponsor.",
+      "body": [
+        "Make them look good. Deliver on what they give you. Update them every quarter with results. Thank them specifically."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-L2-2.2-c5",
+      "n": 5,
+      "label": "Card 5: When your sponsor rotates.",
+      "title": "When your sponsor rotates.",
+      "body": [
+        "Jujaewon sponsors leave every few years. Build at least one American sponsor and one in Seoul, so a rotation doesn’t reset your career."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "back-home",
+    "columns": [
+      "Back home",
+      "Here"
+    ],
+    "rows": [
+      [
+        "One senior protects you",
+        "Several sponsors advocate for you"
+      ],
+      [
+        "Loyalty earns sponsorship",
+        "Results earn sponsorship"
+      ],
+      [
+        "Asking feels presumptuous",
+        "Asking clearly is normal"
+      ],
+      [
+        "The sponsor relationship is implicit",
+        "It’s discussed openly"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "I’d value your advice on my next two years.",
+      "note": null
+    },
+    {
+      "text": "Would you keep me in mind for a stretch project?",
+      "note": null
+    },
+    {
+      "text": "My goal is to lead a team by 2028.",
+      "note": null
+    },
+    {
+      "text": "What would you need to see from me?",
+      "note": null
+    },
+    {
+      "text": "Quick quarterly update: three results since we spoke.",
+      "note": null
+    },
+    {
+      "text": "Thanks for putting me forward. Here’s how it went.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "relies on one Korean senior who’s leaving.",
+      "after": "one American and one Seoul sponsor.",
+      "note": null
+    },
+    {
+      "before": "hopes to be noticed.",
+      "after": "“Would you keep me in mind for the Line 5 launch?”",
+      "note": null
+    },
+    {
+      "before": "never updates the sponsor.",
+      "after": "a quarterly three-result email.",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Chang-wook and the stretch project",
+    "body": [
+      "Chang-wook, a maintenance engineer at a Korean tire plant in Tennessee, relied on his Korean senior manager for every career step. When the manager rotated back to Korea, Chang-wook had no American advocate. He picked the plant’s American operations director, who had praised his downtime analysis, and asked for 20 minutes. He said, “I want to lead maintenance for a new line. Would you keep me in mind?” Six months later the director named him lead for the new curing line."
+    ],
+    "lesson": "in the US, sponsors are earned with results and won with a clear ask.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "KR-L2-2.2-q1",
+      "kind": "mcq",
+      "question": "A sponsor:",
+      "options": [
+        "Gives advice only",
+        "Uses influence for you"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "KR-L2-2.2-q2",
+      "kind": "mcq",
+      "question": "Best time to ask:",
+      "options": [
+        "Before any result",
+        "After a result they care about"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "KR-L2-2.2-q3",
+      "kind": "mcq",
+      "question": "Your Korean sponsor rotates home. You should:",
+      "options": [
+        "Wait for the next one",
+        "Have built an American sponsor too"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "KR-L2-2.2-q4",
+      "kind": "mcq",
+      "question": "A good ask includes:",
+      "options": [
+        "A specific goal",
+        "A gift"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "KR-L2-2.2-q5",
+      "kind": "mcq",
+      "question": "Keeping a sponsor means:",
+      "options": [
+        "Quarterly results updates",
+        "Only asking for favors"
+      ],
+      "answerIndex": 0,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "KR-L2-2.2-rp",
+    "packId": "KR-L2-2.2",
+    "lens": "KR",
+    "level": "L2",
+    "itemId": "2.2",
+    "scene": "a 20-minute meeting with an American VP who knows your work.",
+    "goal": "ask for sponsorship with a specific goal and offer value.",
+    "persona": "warm but direct VP who doesn’t commit easily.",
+    "twist": "she says, “I don’t know you well enough yet.”",
+    "pass": "clear ask; asks what she’d need to see; agrees a follow-up.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Goal",
+        "good": "Specific role and time frame",
+        "bands": null
+      },
+      {
+        "area": "Ask",
+        "good": "One clear sentence",
+        "bands": null
+      },
+      {
+        "area": "Value",
+        "good": "What you’ll deliver for her",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“Fair. What could I do in the next quarter to change that?”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "List three possible sponsors and one result each has seen.",
+    "Write your sponsor ask in one sentence.",
+    "Draft a quarterly update email."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Choose one possible American sponsor and book a 20-minute advice chat. Log it."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "Do you have a sponsor outside the Korean chain?",
+    "scale": [
+      "No",
+      "Maybe",
+      "Yes, one",
+      "Yes, two or more"
+    ],
+    "scaleFromContent": true,
+    "proof": "one logged sponsor conversation.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/KR/KR-L2.md",
+    "headingLine": 120,
+    "heading": "Lesson 2.2: Win a sponsor",
+    "v1Number": null
+  },
+  "flags": []
+}

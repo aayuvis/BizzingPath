@@ -1,0 +1,42 @@
+{
+  "id": "JP-L3-3.3-rp",
+  "packId": "JP-L3-3.3",
+  "lens": "JP",
+  "level": "L3",
+  "itemId": "3.3",
+  "scene": "your team is split between two suppliers in a 30-minute meeting.",
+  "goal": "hear both views, decide in the room, explain the reason, name reversibility and the Tokyo step.",
+  "persona": "two persuasive managers on each side and one who wants you to wait.",
+  "twist": "one manager says “Shouldn’t Tokyo decide this?”",
+  "pass": "decision made in the room, reason clear, and you own the Tokyo step.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Decision",
+      "good": "Made before the meeting ends",
+      "bands": null
+    },
+    {
+      "area": "Reason",
+      "good": "One main reason stated",
+      "bands": null
+    },
+    {
+      "area": "Reversibility",
+      "good": "Named, with a review date",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Tokyo approves the contract. The recommendation is mine, and I’ll carry it.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

@@ -1,0 +1,302 @@
+{
+  "id": "KR-AD-A2",
+  "lens": "KR",
+  "level": "AD",
+  "itemId": "A2",
+  "title": "Make silence safe",
+  "meta": {
+    "extra": {},
+    "level": "American door",
+    "item": "A2 Make silence safe",
+    "itemLabel": "Rule",
+    "time": "8 minutes + role-play",
+    "lens": "South Korea",
+    "unlocks": "“Run a meeting with a quiet team” role-play",
+    "score": "Juniors invited by name, written channel used, pause left"
+  },
+  "hook": {
+    "quote": "You run a design review with six Korean engineers. You ask, “Any concerns?” Silence. The senior Korean manager says, “No problem.” Two weeks later, a junior engineer tells you privately that he saw the flaw from day one.",
+    "prompt": "How often do Korean juniors speak in your meetings?",
+    "buttons": [
+      "Often",
+      "Sometimes",
+      "Rarely"
+    ]
+  },
+  "cards": [
+    {
+      "id": "KR-AD-A2-c1",
+      "n": 1,
+      "label": "Card 1: Why juniors stay quiet.",
+      "title": "Why juniors stay quiet.",
+      "body": [
+        "In many Korean teams, juniors speak after seniors, if at all. Contradicting a senior in public can feel disrespectful. Silence is often respect, not lack of ideas. English in fast meetings adds another barrier."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-AD-A2-c2",
+      "n": 2,
+      "label": "Card 2: Inviting by name.",
+      "title": "Inviting by name.",
+      "body": [
+        "Ask the most junior person first, with a specific question: “Min-ho, from the test side, what risk do you see?” Asking juniors before seniors removes the pressure to agree with the senior."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-AD-A2-c3",
+      "n": 3,
+      "label": "Card 3: Written input channels.",
+      "title": "Written input channels.",
+      "body": [
+        "Send questions before the meeting and collect answers in writing. Use a shared doc or chat during the meeting. Many Korean professionals use English more confidently in writing."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-AD-A2-c4",
+      "n": 4,
+      "label": "Card 4: Leaving a pause.",
+      "title": "Leaving a pause.",
+      "body": [
+        "After a question, wait five to eight seconds. Americans fill silence fast; Koreans may be translating or waiting for a senior. The pause is where the real answer lives."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-AD-A2-c5",
+      "n": 5,
+      "label": "Card 5: Work with the senior.",
+      "title": "Work with the senior.",
+      "body": [
+        "Before the meeting, ask the Korean senior: “I’d like to hear from the junior engineers directly. Is that OK with you?” This respects the hierarchy and opens the door."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "their-norm",
+    "columns": [
+      "Their norm",
+      "Yours"
+    ],
+    "rows": [
+      [
+        "Juniors speak after seniors",
+        "Anyone speaks any time"
+      ],
+      [
+        "Silence is respect",
+        "Silence means agreement"
+      ],
+      [
+        "Disagreeing in public is risky",
+        "Disagreeing is normal"
+      ],
+      [
+        "Writing is easier than fast speech",
+        "Talk it out live"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "Min-ho, from the test side, what risk do you see?",
+      "note": null
+    },
+    {
+      "text": "Let’s go around, starting with the newest team member.",
+      "note": null
+    },
+    {
+      "text": "Drop your concerns in the chat; I’ll read them all.",
+      "note": null
+    },
+    {
+      "text": "(pause for eight seconds)",
+      "note": null
+    },
+    {
+      "text": "There are no wrong answers here.",
+      "note": null
+    },
+    {
+      "text": "To the senior beforehand: “I’d like to hear from your engineers directly. Is that OK?”",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "“Any concerns?” then moves on.",
+      "after": "asks the junior by name, then waits.",
+      "note": null
+    },
+    {
+      "before": "verbal discussion only.",
+      "after": "questions sent the day before; written answers collected.",
+      "note": null
+    },
+    {
+      "before": "asks the senior first.",
+      "after": "asks juniors first, senior last.",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Hyun-jin and the silent review",
+    "body": [
+      "Hyun-jin, a junior Korean test engineer at a US-Korean joint venture in Michigan, noticed a thermal issue in a design but stayed silent because her senior had approved it. Her American project lead, Mark, started sending review questions a day early and collecting answers in a shared doc. Hyun-jin wrote three lines about the thermal risk. Mark raised it in the meeting, credited her and asked her to explain. The design was fixed before tooling, saving about $400,000."
+    ],
+    "lesson": "silence is often a hidden answer; give it a safe way out.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "KR-AD-A2-q1",
+      "kind": "mcq",
+      "question": "Silence from Korean juniors often means:",
+      "options": [
+        "No ideas",
+        "Respect for seniors"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "KR-AD-A2-q2",
+      "kind": "mcq",
+      "question": "Who should you ask first?",
+      "options": [
+        "The senior",
+        "The most junior person"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "KR-AD-A2-q3",
+      "kind": "mcq",
+      "question": "After asking a question, wait about:",
+      "options": [
+        "One second",
+        "Five to eight seconds"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "KR-AD-A2-q4",
+      "kind": "mcq",
+      "question": "A written input channel helps because:",
+      "options": [
+        "Writing is often easier than fast spoken English",
+        "It’s faster"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "KR-AD-A2-q5",
+      "kind": "mcq",
+      "question": "Before inviting juniors directly:",
+      "options": [
+        "Ignore the senior",
+        "Check with the senior respectfully"
+      ],
+      "answerIndex": 1,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "KR-AD-A2-rp",
+    "packId": "KR-AD-A2",
+    "lens": "KR",
+    "level": "AD",
+    "itemId": "A2",
+    "scene": "a design review with a mixed Korean team: one senior manager, three junior engineers.",
+    "goal": "get at least two juniors to share a concern.",
+    "persona": "polite Korean senior who answers for the team; quiet juniors.",
+    "twist": "the senior says, “My team agrees. No problem.”",
+    "pass": "juniors invited by name, pause used, a written channel offered; the senior’s face preserved.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Invite",
+        "good": "Juniors by name, specific questions",
+        "bands": null
+      },
+      {
+        "area": "Pause",
+        "good": "Five to eight seconds",
+        "bands": null
+      },
+      {
+        "area": "Channel",
+        "good": "Written option offered",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“Thanks. I’d still love to hear the test view from Min-ho.”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Write three specific questions for named team members.",
+    "Practice an eight-second pause in your next conversation.",
+    "Set up a shared doc for written input."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "In one meeting with Korean colleagues, ask the most junior person first and collect written input. Log what you heard."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "Do junior Korean colleagues share concerns with you?",
+    "scale": [
+      "Rarely",
+      "Sometimes",
+      "Usually",
+      "Always"
+    ],
+    "scaleFromContent": true,
+    "proof": "one logged meeting with written input.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/KR/KR-AD.md",
+    "headingLine": 120,
+    "heading": "Lesson A2: Make silence safe",
+    "v1Number": null
+  },
+  "flags": []
+}

@@ -1,0 +1,42 @@
+{
+  "id": "KR-L4-4.7-rp",
+  "packId": "KR-L4-4.7",
+  "lens": "KR",
+  "level": "L4",
+  "itemId": "4.7",
+  "scene": "ask a retired American CEO to become an informal adviser.",
+  "goal": "explain why you, why them, what you ask, what rhythm.",
+  "persona": "generous but selective retired US executive.",
+  "twist": "he asks, “Will your headquarters actually let you act on outside advice?”",
+  "pass": "clear ask, respect for his time, honest answer to the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Ask",
+      "good": "Specific and time-bound",
+      "bands": null
+    },
+    {
+      "area": "Why them",
+      "good": "One specific reason",
+      "bands": null
+    },
+    {
+      "area": "Rhythm",
+      "good": "Quarterly, light",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I have room to act locally. Where I don’t, your advice helps me make the case.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

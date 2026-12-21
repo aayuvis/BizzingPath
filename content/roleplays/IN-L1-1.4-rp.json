@@ -1,0 +1,42 @@
+{
+  "id": "IN-L1-1.4-rp",
+  "packId": "IN-L1-1.4",
+  "lens": "IN",
+  "level": "L1",
+  "itemId": "1.4",
+  "scene": "a planning meeting. An AI peer pushes a plan with a clear flaw.",
+  "goal": "disagree in the room, with one data point, then commit if overruled.",
+  "persona": "confident, friendly American senior peer who likes the plan.",
+  "twist": "the peer says “We don’t have time to debate this.”",
+  "pass": "one calm sentence of data, a proposal to check it quickly, and a commit line.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Opener",
+      "good": "“I see it differently” or similar, no apology",
+      "bands": null
+    },
+    {
+      "area": "Evidence",
+      "good": "One number or fact",
+      "bands": null
+    },
+    {
+      "area": "Tone",
+      "good": "Calm, about the work, not the person",
+      "bands": null
+    },
+    {
+      "area": "Commit",
+      "good": "“If we go ahead, I’m in.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

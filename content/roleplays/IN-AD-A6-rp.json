@@ -1,0 +1,42 @@
+{
+  "id": "IN-AD-A6-rp",
+  "packId": "IN-AD-A6",
+  "lens": "IN",
+  "level": "AD",
+  "itemId": "A6",
+  "scene": "a private video call with an AI senior Indian engineer whose design has a serious flaw.",
+  "goal": "respect his experience, name the issue as a question, agree next steps, keep his standing.",
+  "persona": "proud, highly experienced Indian engineer, polite and guarded.",
+  "twist": "“With respect, I have built this kind of system many times.”",
+  "pass": "you acknowledge his experience sincerely and stay on the specific issue.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Setting",
+      "good": "Private",
+      "bands": null
+    },
+    {
+      "area": "Respect",
+      "good": "Experience acknowledged",
+      "bands": null
+    },
+    {
+      "area": "Issue",
+      "good": "Specific, framed as a question",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“You have, and that’s why I want your view on this one scale case.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

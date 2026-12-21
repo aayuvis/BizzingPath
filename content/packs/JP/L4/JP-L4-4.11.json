@@ -1,0 +1,318 @@
+{
+  "id": "JP-L4-4.11",
+  "lens": "JP",
+  "level": "L4",
+  "itemId": "4.11",
+  "title": "Play three moves ahead",
+  "meta": {
+    "extra": {},
+    "level": "4 Global executive",
+    "item": "4.11 Play three moves ahead",
+    "itemLabel": "Law",
+    "time": "12 minutes + role-play",
+    "lens": "Japan",
+    "unlocks": "Strategy review with the CEO role-play; External map",
+    "score": "Three scenarios, a plan in each, local ownership of external risk, neutral framing"
+  },
+  "hook": {
+    "quote": "A tariff change on imported components is announced. Your US business is exposed. Tokyo asks what your plan is. You realize you’ve treated US policy as something headquarters’ government relations team handles. You have no scenarios ready.",
+    "prompt": "Do you plan for US policy and political risk?",
+    "buttons": [
+      "Yes",
+      "A little",
+      "No"
+    ]
+  },
+  "cards": [
+    {
+      "id": "JP-L4-4.11-c1",
+      "n": 1,
+      "label": "Card 1: Mapping rivals, regulators and politics.",
+      "title": "Mapping rivals, regulators and politics.",
+      "body": [
+        "Use the External map: competitors and their next moves, regulators that affect you (trade, safety, environment, labor), state and local governments, unions, and communities. Update it quarterly."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "JP-L4-4.11-c2",
+      "n": 2,
+      "label": "Card 2: US politics is a local issue.",
+      "title": "US politics is a local issue.",
+      "body": [
+        "Tariffs, trade rules, union drives and state incentives for plants affect your US business directly. Treating US politics as a headquarters issue rather than a local one leaves you unprepared. Build relationships with state economic development offices, industry associations and local officials, in a neutral, non-partisan way."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "JP-L4-4.11-c3",
+      "n": 3,
+      "label": "Card 3: Managing scrutiny of foreign ownership.",
+      "title": "Managing scrutiny of foreign ownership.",
+      "body": [
+        "Acquisitions by foreign companies can face national security review by CFIUS, and public debate. The review of Nippon Steel’s bid for U.S. Steel showed how visible and political such reviews can become. Plan early, use experienced US counsel, and show local commitment with facts: jobs, investment, community ties."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "JP-L4-4.11-c4",
+      "n": 4,
+      "label": "Card 4: Headquarters strategy.",
+      "title": "Headquarters strategy.",
+      "body": [
+        "Know Tokyo’s medium-term plan and where the US fits. Shape it: bring US market insight to Tokyo before the plan is fixed, through nemawashi with strategy and planning teams."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "JP-L4-4.11-c5",
+      "n": 5,
+      "label": "Card 5: Scenario planning.",
+      "title": "Scenario planning.",
+      "body": [
+        "For each major uncertainty, prepare three scenarios: base, upside, downside. For each, a plan and a trigger that tells you which one is happening. “Here are three tariff scenarios and our plan in each.”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "JP-L4-4.11-c6",
+      "n": 6,
+      "label": "Card 6: Stay neutral.",
+      "title": "Stay neutral.",
+      "body": [
+        "As a foreign-owned company’s leader, avoid public political positions. Focus on facts: jobs, investment, supply chains, customers. Let industry associations carry policy views where appropriate."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "back-home",
+    "columns": [
+      "Back home",
+      "Here"
+    ],
+    "rows": [
+      [
+        "Government relations handled centrally",
+        "US policy risk managed locally too"
+      ],
+      [
+        "Long-term stable planning",
+        "Scenario planning with triggers"
+      ],
+      [
+        "Acquisitions as business decisions",
+        "Acquisitions can face political review"
+      ],
+      [
+        "Headquarters sets strategy",
+        "The US shapes strategy before it’s fixed"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "Here are three scenarios and our plan in each.",
+      "note": null
+    },
+    {
+      "text": "The trigger for the downside plan is...",
+      "note": null
+    },
+    {
+      "text": "We employ 3,000 people in this state.",
+      "note": null
+    },
+    {
+      "text": "I’d like to bring US market data into the medium-term plan.",
+      "note": null
+    },
+    {
+      "text": "Our position is about jobs and investment, not politics.",
+      "note": null
+    },
+    {
+      "text": "What would our competitors do in this scenario?",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "“Tokyo’s government relations team will handle it.”",
+      "after": "“Here’s our local plan for three tariff scenarios.”",
+      "note": null
+    },
+    {
+      "before": "(one forecast)",
+      "after": "(base, upside, downside, each with a trigger)",
+      "note": null
+    },
+    {
+      "before": "(comments publicly on a political debate)",
+      "after": "“Our focus is our 3,000 jobs and our customers.”",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Kazuo’s three scenarios",
+    "body": [
+      "Kazuo, CEO of a Japanese machinery maker’s US subsidiary, was caught unprepared by a tariff change in his first year. The next year, he built an External map and three scenarios for trade policy, each with a supply plan and a trigger. When a new change came, he moved to the prepared plan within a week, while competitors scrambled. Tokyo asked him to lead scenario planning for all overseas units."
+    ],
+    "lesson": "you can’t control US politics, but you can be the executive who planned for it.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "JP-L4-4.11-q1",
+      "kind": "mcq",
+      "question": "US policy risk should be managed?",
+      "options": [
+        "Only by Tokyo",
+        "Locally too",
+        "Ignored"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "JP-L4-4.11-q2",
+      "kind": "mcq",
+      "question": "CFIUS reviews?",
+      "options": [
+        "Product safety",
+        "Foreign acquisitions for national security",
+        "Taxes"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "JP-L4-4.11-q3",
+      "kind": "mcq",
+      "question": "A good scenario plan includes?",
+      "options": [
+        "One forecast",
+        "Three scenarios with triggers",
+        "Only the best case"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "JP-L4-4.11-q4",
+      "kind": "mcq",
+      "question": "A foreign-owned company’s leader should generally?",
+      "options": [
+        "Take political sides",
+        "Stay neutral and focus on facts",
+        "Avoid all officials"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "JP-L4-4.11-q5",
+      "kind": "truefalse",
+      "question": "shaping Tokyo’s strategy before it’s fixed is part of the US executive’s job.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answerIndex": 0,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "JP-L4-4.11-rp",
+    "packId": "JP-L4-4.11",
+    "lens": "JP",
+    "level": "L4",
+    "itemId": "4.11",
+    "scene": "a strategy review with your US CEO and a Tokyo strategy director on video.",
+    "goal": "present three scenarios for one external risk, with a plan and trigger for each.",
+    "persona": "a demanding US CEO and a cautious Tokyo director.",
+    "twist": "the Tokyo director asks “Should we just wait to see what happens?”",
+    "pass": "three scenarios, a plan each, triggers, and a clear case against waiting.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Scenarios",
+        "good": "Base, upside, downside",
+        "bands": null
+      },
+      {
+        "area": "Plans",
+        "good": "One per scenario",
+        "bands": null
+      },
+      {
+        "area": "Triggers",
+        "good": "Clear and measurable",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“Waiting costs us three months of lead time. The triggers let us act early without overreacting.”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Add three entries to your External map.",
+    "Write one trigger for your downside scenario.",
+    "Read one US policy update relevant to your industry."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Build three scenarios for your biggest external risk. Share with your leadership team. Log their questions."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "How prepared are you for external shocks?",
+    "scale": [
+      "Not at all",
+      "A little",
+      "Mostly",
+      "Fully"
+    ],
+    "scaleFromContent": true,
+    "proof": "one completed scenario plan.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/JP/JP-L4.md",
+    "headingLine": 1175,
+    "heading": "Lesson 4.11: Play three moves ahead",
+    "v1Number": null
+  },
+  "flags": []
+}

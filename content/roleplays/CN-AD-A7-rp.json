@@ -1,0 +1,42 @@
+{
+  "id": "CN-AD-A7-rp",
+  "packId": "CN-AD-A7",
+  "lens": "CN",
+  "level": "AD",
+  "itemId": "A7",
+  "scene": "a technical meeting with a colleague with a strong Mandarin accent.",
+  "goal": "understand and test her proposal, using paraphrase and clarifying questions.",
+  "persona": "a brilliant, fast-talking Chinese engineer with a strong accent.",
+  "twist": "another American in the meeting says “I didn’t catch any of that.”",
+  "pass": "paraphrase used, kind clarifying questions, the idea judged on merit, the colleague protected from embarrassment.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Paraphrase",
+      "good": "Used at least twice",
+      "bands": null
+    },
+    {
+      "area": "Kindness",
+      "good": "No sighs, no “what?”",
+      "bands": null
+    },
+    {
+      "area": "Merit",
+      "good": "Idea discussed seriously",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "Redirects with a summary",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

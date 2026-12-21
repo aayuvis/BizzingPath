@@ -1,0 +1,312 @@
+{
+  "id": "CN-AD-A1",
+  "lens": "CN",
+  "level": "AD",
+  "itemId": "A1",
+  "title": "Confirm the yes",
+  "meta": {
+    "extra": {},
+    "level": "American door",
+    "item": "A1 Confirm the yes",
+    "itemLabel": "Rule",
+    "time": "9 minutes + role-play",
+    "lens": "China",
+    "unlocks": "“Offshore lead says yes to an impossible date” role-play; Decoder (China)",
+    "score": "Risk question asked, real answer surfaced, commitment confirmed in writing"
+  },
+  "hook": {
+    "quote": "You ask your Shanghai team lead: “Can you hit May 1?” He says: “No problem.” On April 28 you learn the build is three weeks behind. He knew in March.",
+    "prompt": "What did “no problem” mean?",
+    "buttons": [
+      "Yes",
+      "It’s hard",
+      "I don’t know"
+    ]
+  },
+  "cards": [
+    {
+      "id": "CN-AD-A1-c1",
+      "n": 1,
+      "label": "Card 1: The decoder.",
+      "title": "The decoder.",
+      "body": [
+        "“No problem” (mei wenti) and “we’ll study it” can mean “this is hard” or even “no”. “Inconvenient” is usually a no. “A little difficult” often means very difficult. “We need to discuss internally” can mean the decision is above them."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-AD-A1-c2",
+      "n": 2,
+      "label": "Card 2: Why the yes comes.",
+      "title": "Why the yes comes.",
+      "body": [
+        "Many Chinese professionals avoid a direct no to a senior person or client to protect face, theirs and yours. Saying no in a group can feel like defiance. The yes is often politeness, not a promise."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-AD-A1-c3",
+      "n": 3,
+      "label": "Card 3: Questions that get real answers.",
+      "title": "Questions that get real answers.",
+      "body": [
+        "Ask about risk, not ability. Not “Can you hit it?” but:"
+      ],
+      "bullets": [
+        "“What would make May 1 risky?”",
+        "“What would you need to be sure of May 1?”",
+        "“If we had to slip, what would be the likely new date?”"
+      ],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-AD-A1-c4",
+      "n": 4,
+      "label": "Card 4: Ask in private, and in writing.",
+      "title": "Ask in private, and in writing.",
+      "body": [
+        "People are often more candid one-on-one or in a written message than in a group call. Follow up a meeting with a short private note: “Any concerns on the date you didn’t want to raise in the group?”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-AD-A1-c5",
+      "n": 5,
+      "label": "Card 5: Commitments in writing.",
+      "title": "Commitments in writing.",
+      "body": [
+        "Close with a written summary: what, who, when, and the known risks. Ask them to reply with changes. A written risk list makes it safe to report problems early."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "their-norm",
+    "columns": [
+      "Their norm",
+      "Yours"
+    ],
+    "rows": [
+      [
+        "A direct no to a senior can cost face",
+        "A direct no is helpful"
+      ],
+      [
+        "“No problem” keeps harmony",
+        "“No problem” means it’s fine"
+      ],
+      [
+        "Concerns raised privately, later",
+        "Concerns raised in the meeting"
+      ],
+      [
+        "The boss should sense the difficulty",
+        "The team should say it"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "What would make this date risky?",
+      "note": null
+    },
+    {
+      "text": "What would you need to be confident?",
+      "note": null
+    },
+    {
+      "text": "If we slip, what’s the likely date?",
+      "note": null
+    },
+    {
+      "text": "It’s completely fine to tell me it’s not possible.",
+      "note": null
+    },
+    {
+      "text": "Here’s my summary. Please correct anything.",
+      "note": null
+    },
+    {
+      "text": "Thanks for flagging early. That really helps me.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "“Can you hit May 1?”",
+      "after": "“What would make May 1 risky?”",
+      "note": null
+    },
+    {
+      "before": "accepts “no problem” on the group call.",
+      "after": "a private follow-up message asking about concerns.",
+      "note": null
+    },
+    {
+      "before": "no written record.",
+      "after": "a summary with dates and risks, confirmed by reply.",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Mark and “no problem”",
+    "body": [
+      "Mark, an American program manager in Austin, worked with Liang, a capable team lead in Shanghai. Every date Mark proposed got “no problem”. Three launches slipped. Mark assumed Liang was unreliable. A colleague who had worked in China suggested he change his question. Next time, Mark asked privately: “What would make June 1 risky?” Liang listed four risks and suggested June 20. Mark agreed. The release shipped June 18, and Liang began flagging risks without being asked."
+    ],
+    "lesson": "ask about risk, not ability, and the real answer usually comes.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "CN-AD-A1-q1",
+      "kind": "mcq",
+      "question": "A Chinese colleague says “no problem” to a tight date. It may mean:",
+      "options": [
+        "Definitely yes",
+        "It’s hard, or no",
+        "They didn’t hear"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "CN-AD-A1-q2",
+      "kind": "mcq",
+      "question": "Best question?",
+      "options": [
+        "“Can you hit it?”",
+        "“What would make this date risky?”",
+        "“OK?”"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "CN-AD-A1-q3",
+      "kind": "mcq",
+      "question": "Where are concerns more likely to come out?",
+      "options": [
+        "A big group call",
+        "One-on-one or in writing",
+        "Nowhere"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "CN-AD-A1-q4",
+      "kind": "mcq",
+      "question": "“We need to discuss internally” often means:",
+      "options": [
+        "Yes",
+        "The decision is above me, or no",
+        "They’re busy"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "CN-AD-A1-q5",
+      "kind": "truefalse",
+      "question": "written summaries with risks make it safer to report problems early.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answerIndex": 0,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "CN-AD-A1-rp",
+    "packId": "CN-AD-A1",
+    "lens": "CN",
+    "level": "AD",
+    "itemId": "A1",
+    "scene": "a video call with a team lead in Shenzhen about an aggressive date.",
+    "goal": "surface the real risk, agree a realistic date, confirm in writing.",
+    "persona": "a polite, capable Chinese team lead who says “No problem, we will try our best.”",
+    "twist": "his manager joins the call halfway, and he goes quiet.",
+    "pass": "risk questions asked, a private follow-up planned, a written summary.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Question",
+        "good": "About risk, not ability",
+        "bands": null
+      },
+      {
+        "area": "Safety",
+        "good": "“It’s fine to say no”",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "Private follow-up offered",
+        "bands": null
+      },
+      {
+        "area": "Close",
+        "good": "Written summary with risks",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Learn five phrases in the China decoder.",
+    "Rewrite one “Can you...?” as a risk question.",
+    "Send one private follow-up after a group call.",
+    "Write one summary with risks.",
+    "Thank someone for flagging a problem early."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Use a risk question on one real commitment with a China-based colleague. Log the answer."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "How often do you confirm a yes?",
+    "scale": [
+      "Never",
+      "Sometimes",
+      "Usually",
+      "Always"
+    ],
+    "scaleFromContent": true,
+    "proof": "one logged risk question and summary.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/CN/CN-AD.md",
+    "headingLine": 5,
+    "heading": "Lesson A1: Confirm the yes",
+    "v1Number": null
+  },
+  "flags": []
+}

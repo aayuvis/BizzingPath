@@ -1,0 +1,42 @@
+{
+  "id": "CN-L1-1.9-rp",
+  "packId": "CN-L1-1.9",
+  "lens": "CN",
+  "level": "L1",
+  "itemId": "1.9",
+  "scene": "write a one-page proposal for a budget request, then answer the director’s reply.",
+  "goal": "three-line summary, the ask in bold, detail in an appendix.",
+  "persona": "busy American director reading on a phone between meetings.",
+  "twist": "she replies “What happens if we don’t do this?”",
+  "pass": "one page, ask in line one, a one-line answer to the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Summary",
+      "good": "Ask, why, next in three lines",
+      "bands": null
+    },
+    {
+      "area": "Length",
+      "good": "One page",
+      "bands": null
+    },
+    {
+      "area": "Style",
+      "good": "Active verbs, about 15 words per sentence",
+      "bands": null
+    },
+    {
+      "area": "Reply",
+      "good": "Cost of inaction in one line",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

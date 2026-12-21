@@ -1,0 +1,42 @@
+{
+  "id": "CN-L4-4.2-rp",
+  "packId": "CN-L4-4.2",
+  "lens": "CN",
+  "level": "L4",
+  "itemId": "4.2",
+  "scene": "the CFO reviews your forecast.",
+  "goal": "lead with the driver, answer three drill-down questions, translate one number for the board.",
+  "persona": "a sharp American CFO who asks “why?” five times.",
+  "twist": "he asks a number you don’t have.",
+  "pass": "driver first, deep answers, “about X, exact by 5pm” for the gap.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Lead",
+      "good": "Driver in sentence one",
+      "bands": null
+    },
+    {
+      "area": "Depth",
+      "good": "Level-5 answers",
+      "bands": null
+    },
+    {
+      "area": "Gap",
+      "good": "Estimate plus a time",
+      "bands": null
+    },
+    {
+      "area": "Story",
+      "good": "One memorable line",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

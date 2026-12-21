@@ -1,0 +1,325 @@
+{
+  "id": "IN-L2-2.9",
+  "lens": "IN",
+  "level": "L2",
+  "itemId": "2.9",
+  "title": "Change jobs well",
+  "meta": {
+    "extra": {},
+    "level": "2 Career",
+    "item": "2.9 Change jobs well",
+    "itemLabel": "Move",
+    "time": "10 minutes + role-play",
+    "lens": "India",
+    "unlocks": "Recruiter call role-play; 90-day ready plan",
+    "score": "Clear about what you want, no oversharing, next step agreed, legal questions routed to an attorney"
+  },
+  "hook": {
+    "quote": "A recruiter messages you on LinkedIn about a great role. You’ve been at your company six years, partly because changing jobs felt too risky. You reply “Not looking, thanks.” Then you wonder if you’ve stayed too long.",
+    "prompt": "How do you feel about changing jobs?",
+    "buttons": [
+      "Ready",
+      "Curious",
+      "Too risky"
+    ]
+  },
+  "cards": [
+    {
+      "id": "IN-L2-2.9-c1",
+      "n": 1,
+      "label": "Card 1: When to move.",
+      "title": "When to move.",
+      "body": [
+        "Good signs: you’ve stopped learning, your scope hasn’t grown in two years, promotion keeps slipping with no clear reason, or the company is shrinking. In the US, moving every three to five years is common and not seen as disloyal."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-L2-2.9-c2",
+      "n": 2,
+      "label": "Card 2: Why many stay too long.",
+      "title": "Why many stay too long.",
+      "body": [
+        "Many Indian professionals value loyalty and stability, and changing jobs on a work visa takes planning. That caution is sensible. It shouldn’t become paralysis. Plan the move; don’t avoid it."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-L2-2.9-c3",
+      "n": 3,
+      "label": "Card 3: Visa-safe job changes.",
+      "title": "Visa-safe job changes.",
+      "body": [
+        "Job changes on a visa involve timing and paperwork that only an immigration attorney can advise on for your case. Before you accept an offer or resign, talk to an attorney. The app does not give immigration advice and does not ask about your status."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-L2-2.9-c4",
+      "n": 4,
+      "label": "Card 4: Working with recruiters.",
+      "title": "Working with recruiters.",
+      "body": [
+        "Take the call even if you’re not looking. Ask about the role, the team, the level and the range. Share what you want, not your current salary if you’d rather not. Recruiters are a market signal."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-L2-2.9-c5",
+      "n": 5,
+      "label": "Card 5: Internal transfers.",
+      "title": "Internal transfers.",
+      "body": [
+        "Moving teams inside your company can grow your scope with less risk. Talk to the hiring manager first, then tell your current manager before you apply formally. Never let your manager hear it from someone else."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-L2-2.9-c6",
+      "n": 6,
+      "label": "Card 6: Resigning gracefully.",
+      "title": "Resigning gracefully.",
+      "body": [
+        "Tell your manager first, in person or on video, then confirm in writing. Offer a clean handoff. Thank people. Don’t criticize the company on the way out; American industries are small."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "back-home",
+    "columns": [
+      "Back home",
+      "Here"
+    ],
+    "rows": [
+      [
+        "Loyalty means staying",
+        "Moving every few years is normal"
+      ],
+      [
+        "Ignore recruiters",
+        "Take the call; learn the market"
+      ],
+      [
+        "Resign by email",
+        "Tell your manager first, then write"
+      ],
+      [
+        "Ask friends about visa steps",
+        "Ask an immigration attorney"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "I’m not actively looking, but I’m open to hearing about it.",
+      "note": null
+    },
+    {
+      "text": "What level is this, and what’s the range?",
+      "note": null
+    },
+    {
+      "text": "I’m looking for broader scope in platform work.",
+      "note": null
+    },
+    {
+      "text": "I’d rather focus on the range for this role than my current pay.",
+      "note": null
+    },
+    {
+      "text": "I’ve decided to accept another role. I want to make the handoff smooth.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "“Not looking, thanks.”",
+      "after": "“Not actively looking, but happy to hear about it.”",
+      "note": null
+    },
+    {
+      "before": "resigns by email on Friday evening.",
+      "after": "tells the manager on a call, then confirms in writing with a handoff plan.",
+      "note": null
+    },
+    {
+      "before": "accepts an offer, then asks friends about visa steps.",
+      "after": "speaks to an attorney before accepting.",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Arvind’s ready plan",
+    "body": [
+      "Arvind, a senior developer in Columbus, stayed in one role for seven years. He liked the team but had stopped growing. Each time a recruiter called, he said no, because changing jobs felt like too much risk. A mentor suggested a 90-day ready plan: update the resume, have three network conversations, and book an attorney consultation to understand his options. With the facts in hand, the fear shrank. He took two recruiter calls, chose an internal transfer to a cloud team first, and told his manager before applying. A year later he had twice the scope."
+    ],
+    "lesson": "in the US, staying ready is part of a career. Plan the move with facts, and get legal advice before you act.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "IN-L2-2.9-q1",
+      "kind": "mcq",
+      "question": "A recruiter calls and you’re not looking. Best reply?",
+      "options": [
+        "“No thanks”",
+        "“Not actively looking, but open to hearing about it”"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "IN-L2-2.9-q2",
+      "kind": "mcq",
+      "question": "Before you accept an offer on a work visa, you should:",
+      "options": [
+        "ask friends",
+        "speak to an immigration attorney"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "IN-L2-2.9-q3",
+      "kind": "mcq",
+      "question": "Internal transfer: who hears first?",
+      "options": [
+        "Your current manager, before you apply formally",
+        "HR only"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "IN-L2-2.9-q4",
+      "kind": "mcq",
+      "question": "How should you resign?",
+      "options": [
+        "Email only",
+        "Tell your manager first, then confirm in writing"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "IN-L2-2.9-q5",
+      "kind": "truefalse",
+      "question": "moving every three to five years is usually seen as disloyal in the US.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answerIndex": 1,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "IN-L2-2.9-rp",
+    "packId": "IN-L2-2.9",
+    "lens": "IN",
+    "level": "L2",
+    "itemId": "2.9",
+    "scene": "a 15-minute call with an AI tech recruiter about a senior role.",
+    "goal": "learn the level, range and team; say what you want; agree a next step.",
+    "persona": "upbeat, persistent American recruiter.",
+    "twist": "“What’s your current salary, and do you need sponsorship?”",
+    "pass": "you redirect salary to the role’s range and give a short, factual answer on work authorization only as far as you choose; for anything legal you say you’ll confirm with your attorney.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Questions",
+        "good": "Level, range, team, scope",
+        "bands": null
+      },
+      {
+        "area": "Your ask",
+        "good": "What you want in one sentence",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "Redirects calmly, no oversharing",
+        "bands": null
+      },
+      {
+        "area": "Next step",
+        "good": "A clear follow-up agreed",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Update one section of your resume with numbers.",
+    "List three people you’d call if you started looking.",
+    "Practice the salary redirect line out loud."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Build your 90-day ready plan: resume, three contacts, and where you’d get legal advice. Log it."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "If the right role came tomorrow, are you ready?",
+    "scale": [
+      "No",
+      "Partly",
+      "Mostly",
+      "Fully"
+    ],
+    "scaleFromContent": true,
+    "proof": "a completed 90-day ready plan.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/IN/IN-L2.md",
+    "headingLine": 927,
+    "heading": "Lesson 2.9: Change jobs well",
+    "v1Number": null
+  },
+  "flags": [
+    {
+      "kind": "legal_review",
+      "reason": "item 2.9 (whole item under review)"
+    },
+    {
+      "kind": "legal_review",
+      "reason": "mentions visas",
+      "where": "cards[1], cards[2], compare, beforeAfter[2], quiz[1]"
+    },
+    {
+      "kind": "legal_review",
+      "reason": "mentions immigration",
+      "where": "cards[2], compare, quiz[1]"
+    }
+  ]
+}

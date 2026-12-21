@@ -1,0 +1,42 @@
+{
+  "id": "KR-AD-A8-rp",
+  "packId": "KR-AD-A8",
+  "lens": "KR",
+  "level": "AD",
+  "itemId": "A8",
+  "scene": "your Korean headquarters overrules a plan you built with your local Korean boss.",
+  "goal": "understand Seoul’s reason, keep the relationship, shape the next decision.",
+  "persona": "your Korean boss, apologetic but loyal to headquarters.",
+  "twist": "he says, “In Korea, we don’t question headquarters.”",
+  "pass": "curiosity, no blame; asks what Seoul optimizes for; agrees how to influence next time.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Decode",
+      "good": "Seeks the cultural and business reason",
+      "bands": null
+    },
+    {
+      "area": "Relationship",
+      "good": "No blame on the boss",
+      "bands": null
+    },
+    {
+      "area": "Influence",
+      "good": "A plan for next time",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I understand. Can we bring Seoul the data earlier next time, together?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

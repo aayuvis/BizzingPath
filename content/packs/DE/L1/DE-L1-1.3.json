@@ -1,0 +1,299 @@
+{
+  "id": "DE-L1-1.3",
+  "lens": "DE",
+  "level": "L1",
+  "itemId": "1.3",
+  "title": "No surprises",
+  "meta": {
+    "extra": {},
+    "level": "1 Contributor",
+    "item": "1.3 No surprises",
+    "itemLabel": "Habit",
+    "time": "8 minutes + role-play",
+    "lens": "Germany",
+    "unlocks": "“Friday is at risk” role-play",
+    "score": "Flag within 24 hours, short and informal, plan B offered, no blame"
+  },
+  "hook": {
+    "quote": "On Tuesday you learn the test lab is booked until next week. You prepare a full written risk assessment with three options and send it on Thursday. Your manager replies: “Why am I hearing this two days later?”",
+    "prompt": "How do you flag a risk back home?",
+    "buttons": [
+      "Formal report",
+      "Quick message",
+      "I fix it first, then report"
+    ]
+  },
+  "cards": [
+    {
+      "id": "DE-L1-1.3-c1",
+      "n": 1,
+      "label": "Card 1: Flag within 24 hours.",
+      "title": "Flag within 24 hours.",
+      "body": [
+        "Germans are good at seeing risks. The gap is speed. In the US, a fast informal heads-up beats a perfect assessment two days later. Your manager needs time to react and to tell their boss."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L1-1.3-c2",
+      "n": 2,
+      "label": "Card 2: Short, then complete.",
+      "title": "Short, then complete.",
+      "body": [
+        "First message: three lines on chat or email. “Heads-up: Friday is at risk. Test lab is booked. Working on plan B, more by 3pm.” The full analysis can follow."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L1-1.3-c3",
+      "n": 3,
+      "label": "Card 3: Plan B framing.",
+      "title": "Plan B framing.",
+      "body": [
+        "Never bring only the problem. Bring one or two options and a recommendation: “Plan B: use the supplier’s lab. Costs $2,000, keeps Friday.” This makes a risk sound like control."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L1-1.3-c4",
+      "n": 4,
+      "label": "Card 4: Escalating without blame.",
+      "title": "Escalating without blame.",
+      "body": [
+        "Describe what happened, not who failed. “The lab booking overlapped” beats “Purchasing forgot to book.” Blame in writing travels fast in US companies."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L1-1.3-c5",
+      "n": 5,
+      "label": "Card 5: The bad-news tone.",
+      "title": "The bad-news tone.",
+      "body": [
+        "Calm, matter-of-fact, a little positive. “Not ideal, but manageable.” Avoid both alarm and formality."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "back-home",
+    "columns": [
+      "Back home",
+      "Here"
+    ],
+    "rows": [
+      [
+        "Full risk report, then share",
+        "Quick flag, then details"
+      ],
+      [
+        "Fix it first, report later",
+        "Report early, fix together"
+      ],
+      [
+        "Name the cause precisely",
+        "Describe the event, not the person"
+      ],
+      [
+        "Formal language for problems",
+        "Calm, informal heads-up"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "Heads-up: Friday is at risk. Here’s plan B.",
+      "note": null
+    },
+    {
+      "text": "Not ideal, but manageable. Two options below.",
+      "note": null
+    },
+    {
+      "text": "I recommend option A. Can you approve by noon?",
+      "note": null
+    },
+    {
+      "text": "I’ll send the full detail by 3pm.",
+      "note": null
+    },
+    {
+      "text": "The booking overlapped. Here’s how we avoid it next time.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "a 4-page risk report two days later.",
+      "after": "a 3-line heads-up the same hour, the report next day.",
+      "note": null
+    },
+    {
+      "before": "“Purchasing did not book the lab.”",
+      "after": "“The lab booking overlapped with another project.”",
+      "note": null
+    },
+    {
+      "before": "“The date cannot be met.”",
+      "after": "“Friday is at risk. Plan B keeps it for $2,000.”",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Niklas and the late flag",
+    "body": [
+      "Niklas, a test engineer from Darmstadt at a semiconductor firm in Arizona, found a calibration issue on Monday. He spent two days analyzing it so his report would be complete. On Wednesday his director heard about it from another team and was upset. Niklas learned to send a short heads-up the same day. The next time, he wrote: “Heads-up, one tool is out of calibration. Plan B: use tool 2, half a day lost. Details tomorrow.” His director replied with a thumbs-up and a thank-you."
+    ],
+    "lesson": "in the US, early and rough beats late and perfect.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "DE-L1-1.3-q1",
+      "kind": "mcq",
+      "question": "You see a risk to Friday’s deadline. When do you flag it?",
+      "options": [
+        "When the analysis is done",
+        "Within 24 hours"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-L1-1.3-q2",
+      "kind": "mcq",
+      "question": "First message should be:",
+      "options": [
+        "A full report",
+        "A short heads-up with plan B"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-L1-1.3-q3",
+      "kind": "mcq",
+      "question": "Best wording?",
+      "options": [
+        "“Purchasing forgot.”",
+        "“The booking overlapped.”"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-L1-1.3-q4",
+      "kind": "mcq",
+      "question": "Bad news tone:",
+      "options": [
+        "Alarmed",
+        "Calm and matter-of-fact"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-L1-1.3-q5",
+      "kind": "truefalse",
+      "question": "bringing a plan B makes a risk sound like control.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answerIndex": 0,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "DE-L1-1.3-rp",
+    "packId": "DE-L1-1.3",
+    "lens": "DE",
+    "level": "L1",
+    "itemId": "1.3",
+    "scene": "a quick call to tell your manager Friday is at risk.",
+    "goal": "flag, plan B, recommendation, ask, in under a minute.",
+    "persona": "an American manager under pressure from her VP.",
+    "twist": "she asks, “Whose fault is this?”",
+    "pass": "stays on facts and fix, no blame.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Speed",
+        "good": "Flag in the first sentence",
+        "bands": null
+      },
+      {
+        "area": "Plan B",
+        "good": "One concrete option with cost",
+        "bands": null
+      },
+      {
+        "area": "Tone",
+        "good": "Calm, a little positive",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“A scheduling overlap. I’ll fix the process after Friday.”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Write one 3-line heads-up for a small current risk.",
+    "Rewrite one blaming sentence as an event.",
+    "Practice “Not ideal, but manageable” aloud."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Flag one risk within 24 hours with a plan B. Log the response."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "Does your manager ever hear bad news from someone else first?",
+    "scale": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "scaleFromContent": false,
+    "proof": "one logged same-day flag.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/DE/DE-L1.md",
+    "headingLine": 233,
+    "heading": "Lesson 1.3: No surprises",
+    "v1Number": null
+  },
+  "flags": []
+}

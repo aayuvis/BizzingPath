@@ -1,0 +1,308 @@
+{
+  "id": "CN-AD-A8",
+  "lens": "CN",
+  "level": "AD",
+  "itemId": "A8",
+  "title": "Decode before you judge",
+  "meta": {
+    "extra": {},
+    "level": "American door",
+    "item": "A8 Decode before you judge",
+    "itemLabel": "Rule",
+    "time": "11 minutes + role-play",
+    "lens": "China",
+    "unlocks": "“Your Chinese headquarters overrules you” role-play",
+    "score": "Cultural reason sought first, subsidiary dynamics read, influence path found"
+  },
+  "hook": {
+    "quote": "You join a Chinese-owned EV supplier in Michigan as a product director. Your first proposal is “approved” in a meeting, then never funded. A month later a colleague tells you: approval meant the chairman hadn’t objected yet, not that he had agreed.",
+    "prompt": "What did you assume?",
+    "buttons": [
+      "Approved means approved",
+      "Something else was going on",
+      "Not sure"
+    ]
+  },
+  "cards": [
+    {
+      "id": "CN-AD-A8-c1",
+      "n": 1,
+      "label": "Card 1: Common misreads.",
+      "title": "Common misreads.",
+      "body": [
+        "Silence is often respect, not disengagement. Questions about your salary, age or family are often friendliness, not rudeness. “You look tired” or “you gained weight” can be care. “Teacher” or “Boss” for a senior is respect, not sarcasm. Ask “How would you handle this at home?” before you assume intent."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-AD-A8-c2",
+      "n": 2,
+      "label": "Card 2: Subsidiary and headquarters dynamics.",
+      "title": "Subsidiary and headquarters dynamics.",
+      "body": [
+        "In many Chinese-owned firms, real decisions sit with the chairman or headquarters, and formal meetings confirm what has already been agreed. Find who prepares the chairman’s decisions, often a chief of staff or a senior dispatched executive."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-AD-A8-c3",
+      "n": 3,
+      "label": "Card 3: Influence through pre-meetings.",
+      "title": "Influence through pre-meetings.",
+      "body": [
+        "Pre-meet the decision-maker’s team. Send a one-page summary in English and Chinese. Show how your proposal serves the group’s strategy, not only the US market."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-AD-A8-c4",
+      "n": 4,
+      "label": "Card 4: M&A integration.",
+      "title": "M&A integration.",
+      "body": [
+        "After a Chinese acquisition, expect new reporting lines, more data requests and dispatched staff. Many integrations go well when Americans explain US norms early and patiently, with numbers, and headquarters explains its goals."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-AD-A8-c5",
+      "n": 5,
+      "label": "Card 5: Working for a foreign-owned company.",
+      "title": "Working for a foreign-owned company.",
+      "body": [
+        "Learn the group’s strategy and calendar, visit headquarters if you can, and build one trusted relationship there. Know your company’s rules on data, export controls and compliance, and follow them. For questions about your own rights, talk to HR or an employment attorney."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "their-norm",
+    "columns": [
+      "Their norm",
+      "Yours"
+    ],
+    "rows": [
+      [
+        "Meetings confirm prior agreement",
+        "Meetings decide"
+      ],
+      [
+        "“No objection” is not yet approval",
+        "Approval in the room is final"
+      ],
+      [
+        "Personal questions show care",
+        "Personal questions are private"
+      ],
+      [
+        "Authority sits at headquarters",
+        "Authority sits with the US title"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "How would you handle this at home?",
+      "note": null
+    },
+    {
+      "text": "Who prepares the chairman’s decisions on this?",
+      "note": null
+    },
+    {
+      "text": "I’ve attached a one-page summary in English and Chinese.",
+      "note": null
+    },
+    {
+      "text": "This supports the group’s strategy in three ways.",
+      "note": null
+    },
+    {
+      "text": "Can you help me understand how headquarters sees this?",
+      "note": null
+    },
+    {
+      "text": "I’d like to visit headquarters to learn how decisions are made.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "takes in-meeting approval as final.",
+      "after": "confirms funding with the chief of staff the same day.",
+      "note": null
+    },
+    {
+      "before": "offended by a salary question.",
+      "after": "answers lightly or redirects with a smile.",
+      "note": null
+    },
+    {
+      "before": "argues the US case only.",
+      "after": "links the US case to group strategy.",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Dana and the chairman",
+    "body": [
+      "Dana, an American product director, joined a Chinese-owned EV supplier in Michigan. Her first proposal was approved in a meeting, then quietly never funded. A colleague, Mr. Sun, explained that approval in the meeting meant the chairman hadn’t objected yet, not that he’d agreed. Dana started pre-meeting the chairman’s chief of staff and sending a one-page summary in Chinese and English, linked to the group plan. Her next proposal was funded within a week, and Mr. Sun invited her to join the next headquarters visit."
+    ],
+    "lesson": "before you judge a decision, find where it is really made.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "CN-AD-A8-q1",
+      "kind": "mcq",
+      "question": "A Chinese colleague asks your salary. Most likely meaning?",
+      "options": [
+        "Rudeness",
+        "Friendly interest",
+        "A test"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "CN-AD-A8-q2",
+      "kind": "mcq",
+      "question": "In many Chinese-owned firms, the formal meeting usually:",
+      "options": [
+        "Decides everything",
+        "Confirms what was agreed before",
+        "Doesn’t matter"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "CN-AD-A8-q3",
+      "kind": "mcq",
+      "question": "Best first step when headquarters overrules you?",
+      "options": [
+        "Escalate angrily",
+        "Learn who prepares the decision and why",
+        "Quit"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "CN-AD-A8-q4",
+      "kind": "mcq",
+      "question": "A strong proposal to headquarters links to:",
+      "options": [
+        "The US market only",
+        "The group’s strategy",
+        "Your title"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "CN-AD-A8-q5",
+      "kind": "truefalse",
+      "question": "asking “How would you handle this at home?” can prevent misreads.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answerIndex": 0,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "CN-AD-A8-rp",
+    "packId": "CN-AD-A8",
+    "lens": "CN",
+    "level": "AD",
+    "itemId": "A8",
+    "scene": "headquarters overrules your US pricing plan on a video call.",
+    "goal": "understand the reason, find the decision path, and propose a revised plan linked to group strategy.",
+    "persona": "a senior headquarters executive, polite and brief, speaking through an interpreter.",
+    "twist": "he says “The chairman has already decided.”",
+    "pass": "no frustration shown, reason asked respectfully, a path to the chief of staff found, a revised plan offered.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Composure",
+        "good": "Calm, respectful",
+        "bands": null
+      },
+      {
+        "area": "Curiosity",
+        "good": "Asks the reason",
+        "bands": null
+      },
+      {
+        "area": "Path",
+        "good": "Finds who prepares the decision",
+        "bands": null
+      },
+      {
+        "area": "Proposal",
+        "good": "Linked to group strategy",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Ask one “How would you handle this at home?” question.",
+    "Map who prepares decisions at your headquarters.",
+    "Write a one-page summary linked to group strategy.",
+    "Learn three phrases in the China decoder.",
+    "Note one behavior you judged too fast this week."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Find out who prepares headquarters’ decisions in your area and meet them. Log what you learned."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "How often do you decode before judging?",
+    "scale": [
+      "Never",
+      "Sometimes",
+      "Usually",
+      "Always"
+    ],
+    "scaleFromContent": true,
+    "proof": "one logged decoded misread.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/CN/CN-AD.md",
+    "headingLine": 844,
+    "heading": "Lesson A8: Decode before you judge",
+    "v1Number": null
+  },
+  "flags": []
+}

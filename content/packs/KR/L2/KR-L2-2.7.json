@@ -1,0 +1,314 @@
+{
+  "id": "KR-L2-2.7",
+  "lens": "KR",
+  "level": "L2",
+  "itemId": "2.7",
+  "title": "Read the promotion system",
+  "meta": {
+    "extra": {},
+    "level": "2 Rising Professional",
+    "item": "2.7 Read the promotion system",
+    "itemLabel": "Move",
+    "time": "9 minutes + role-play",
+    "lens": "South Korea",
+    "unlocks": "Promotion conversation role-play; presence decoder",
+    "score": "Written criteria asked for, gap named, timing agreed"
+  },
+  "hook": {
+    "quote": "You have been a senior engineer for five years, longer than anyone on your team. You assume promotion is next, as it would be in Korea after enough years. Instead, a 31-year-old American colleague with three years in role is promoted. Your manager says she “operates at the next level already”.",
+    "prompt": "How do you think promotion works where you are?",
+    "buttons": [
+      "Years and seniority",
+      "Performance",
+      "Not sure"
+    ]
+  },
+  "cards": [
+    {
+      "id": "KR-L2-2.7-c1",
+      "n": 1,
+      "label": "Card 1: Levels and rubrics.",
+      "title": "Levels and rubrics.",
+      "body": [
+        "US companies often have written levels (Engineer II, Senior, Staff, Principal) with criteria for each: scope, impact, leadership, influence. Promotion is by performance and visibility against these criteria, not age or tenure. Ask for the written criteria for the next level."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-L2-2.7-c2",
+      "n": 2,
+      "label": "Card 2: Calibration explained.",
+      "title": "Calibration explained.",
+      "body": [
+        "Managers meet to compare people at the same level and agree ratings and promotions. Your manager must argue for you with evidence. Your brag doc and visibility with other leaders give her ammunition."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-L2-2.7-c3",
+      "n": 3,
+      "label": "Card 3: Promotion timing.",
+      "title": "Promotion timing.",
+      "body": [
+        "Most firms promote once or twice a year. The case is built months before. Ask your manager six months ahead: “What would I need to show by the next cycle?”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-L2-2.7-c4",
+      "n": 4,
+      "label": "Card 4: Operate at the next level first.",
+      "title": "Operate at the next level first.",
+      "body": [
+        "In the US, you are often promoted after you already do the next-level job. Take on next-level scope before the title."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-L2-2.7-c5",
+      "n": 5,
+      "label": "Card 5: Decoding “needs more presence”.",
+      "title": "Decoding “needs more presence”.",
+      "body": [
+        "Common feedback for Korean and other Asian professionals. It usually means: speak up earlier in meetings, share views without waiting for seniors, present your own work, and be known beyond your team. Ask for one specific example and one behavior to change."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-L2-2.7-c6",
+      "n": 6,
+      "label": "Card 6: Two systems in one company.",
+      "title": "Two systems in one company.",
+      "body": [
+        "In Korean-owned US units, local promotions may follow US rubrics while jujaewon follow Seoul’s rank system. Ask HR which system applies to you."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "back-home",
+    "columns": [
+      "Back home",
+      "Here"
+    ],
+    "rows": [
+      [
+        "Promotion by years and rank",
+        "Promotion by criteria and impact"
+      ],
+      [
+        "Your boss decides",
+        "A calibration group decides"
+      ],
+      [
+        "Title first, then scope",
+        "Scope first, then title"
+      ],
+      [
+        "Criteria are implicit",
+        "Criteria are written"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "Could I see the written criteria for the next level?",
+      "note": null
+    },
+    {
+      "text": "What’s the biggest gap between me and the next level?",
+      "note": null
+    },
+    {
+      "text": "What would I need to show by the next cycle?",
+      "note": null
+    },
+    {
+      "text": "Can you give me a specific example of ‘more presence’?",
+      "note": null
+    },
+    {
+      "text": "What one behavior should I change first?",
+      "note": null
+    },
+    {
+      "text": "Which promotion system applies to my role?",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "waits for seniority.",
+      "after": "asks for the written criteria and the gap.",
+      "note": null
+    },
+    {
+      "before": "hears “more presence” and feels hurt.",
+      "after": "“Can you give me one example and one change?”",
+      "note": null
+    },
+    {
+      "before": "asks at review time.",
+      "after": "asks six months ahead.",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Kwang-min and the presence feedback",
+    "body": [
+      "Kwang-min, a senior hardware engineer from a Korean electronics firm, was passed over twice at a US company in San Diego. Each time he heard “needs more presence”. He finally asked his manager for one example. She said that in design reviews, he waited for the principal engineer to speak, then agreed. Kwang-min started opening reviews with his own recommendation. He also asked for the staff-engineer rubric and took on a cross-team project that matched it. He was promoted in the next cycle."
+    ],
+    "lesson": "in the US, promotion goes to people who already work at the next level, visibly.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "KR-L2-2.7-q1",
+      "kind": "mcq",
+      "question": "US promotion is mostly based on:",
+      "options": [
+        "Years in role",
+        "Impact against written criteria"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "KR-L2-2.7-q2",
+      "kind": "mcq",
+      "question": "Calibration is:",
+      "options": [
+        "A salary formula",
+        "Managers comparing people to agree ratings"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "KR-L2-2.7-q3",
+      "kind": "mcq",
+      "question": "When should you ask what’s needed for promotion?",
+      "options": [
+        "At the review",
+        "About six months ahead"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "KR-L2-2.7-q4",
+      "kind": "mcq",
+      "question": "“Needs more presence” often means:",
+      "options": [
+        "Dress better",
+        "Speak up earlier and be visible"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "KR-L2-2.7-q5",
+      "kind": "mcq",
+      "question": "In the US you are often promoted:",
+      "options": [
+        "Before taking on scope",
+        "After already doing the next-level work"
+      ],
+      "answerIndex": 1,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "KR-L2-2.7-rp",
+    "packId": "KR-L2-2.7",
+    "lens": "KR",
+    "level": "L2",
+    "itemId": "2.7",
+    "scene": "a promotion conversation with your manager, six months before the cycle.",
+    "goal": "ask for criteria, name your gap, agree what to show and by when.",
+    "persona": "supportive American manager who gives vague feedback.",
+    "twist": "she says, “You just need more presence.”",
+    "pass": "written criteria requested; vague feedback turned into one example and one behavior.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Criteria",
+        "good": "Asks for the written rubric",
+        "bands": null
+      },
+      {
+        "area": "Gap",
+        "good": "Names one gap clearly",
+        "bands": null
+      },
+      {
+        "area": "Plan",
+        "good": "What, by when, check-ins",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“Can you give me one example and one change?”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Read the next-level criteria and mark your gaps.",
+    "Run one piece of feedback through the presence decoder.",
+    "Pick one next-level task you can take on this month."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Ask your manager for the written criteria for the next level and the one biggest gap. Log it."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "Do you know what it takes to reach the next level?",
+    "scale": [
+      "No",
+      "Vaguely",
+      "Mostly",
+      "Clearly"
+    ],
+    "scaleFromContent": true,
+    "proof": "written criteria saved and gap plan logged.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/KR/KR-L2.md",
+    "headingLine": 695,
+    "heading": "Lesson 2.7: Read the promotion system",
+    "v1Number": null
+  },
+  "flags": []
+}

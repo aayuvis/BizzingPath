@@ -1,0 +1,42 @@
+{
+  "id": "JP-L0-0.7-rp",
+  "packId": "JP-L0-0.7",
+  "lens": "JP",
+  "level": "L0",
+  "itemId": "0.7",
+  "scene": "welcome reception for new managers. Three Americans introduce themselves to you in turn.",
+  "goal": "handshake, eye contact, your intro in one line, and one question back each time.",
+  "persona": "a friendly HR director, a fast-talking sales VP, and a quiet engineer.",
+  "twist": "the sales VP asks “So how long are you here for?”",
+  "pass": "three clean intros, one question each, and a relaxed answer on assignment length.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Greeting",
+      "good": "Handshake, eye contact, smile",
+      "bands": null
+    },
+    {
+      "area": "Intro",
+      "good": "Name, role, one line",
+      "bands": null
+    },
+    {
+      "area": "Question back",
+      "good": "One per person",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Three years. I want to build a strong team in that time.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

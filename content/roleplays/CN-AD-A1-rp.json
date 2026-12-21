@@ -1,0 +1,42 @@
+{
+  "id": "CN-AD-A1-rp",
+  "packId": "CN-AD-A1",
+  "lens": "CN",
+  "level": "AD",
+  "itemId": "A1",
+  "scene": "a video call with a team lead in Shenzhen about an aggressive date.",
+  "goal": "surface the real risk, agree a realistic date, confirm in writing.",
+  "persona": "a polite, capable Chinese team lead who says “No problem, we will try our best.”",
+  "twist": "his manager joins the call halfway, and he goes quiet.",
+  "pass": "risk questions asked, a private follow-up planned, a written summary.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Question",
+      "good": "About risk, not ability",
+      "bands": null
+    },
+    {
+      "area": "Safety",
+      "good": "“It’s fine to say no”",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "Private follow-up offered",
+      "bands": null
+    },
+    {
+      "area": "Close",
+      "good": "Written summary with risks",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

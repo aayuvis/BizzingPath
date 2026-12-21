@@ -1,0 +1,42 @@
+{
+  "id": "JP-L3-3.2-rp",
+  "packId": "JP-L3-3.2",
+  "lens": "JP",
+  "level": "L3",
+  "itemId": "3.2",
+  "scene": "quarterly kickoff with 40 employees on video.",
+  "goal": "name three priorities, tell one story for one of them, and ask two people to say them back.",
+  "persona": "an audience of varied staff, some distracted.",
+  "twist": "someone asks “Last quarter you said cost was the top priority. What happened?”",
+  "pass": "three clear priorities, one story, two check-backs, and an honest answer on the change.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Three",
+      "good": "Named simply",
+      "bands": null
+    },
+    {
+      "area": "Story",
+      "good": "One example of progress",
+      "bands": null
+    },
+    {
+      "area": "Check-back",
+      "good": "Two people repeat them",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Cost is still in there. Delivery moved up because we lost a customer. Here’s why.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

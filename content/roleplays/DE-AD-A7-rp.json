@@ -1,0 +1,42 @@
+{
+  "id": "DE-AD-A7-rp",
+  "packId": "DE-AD-A7",
+  "lens": "DE",
+  "level": "AD",
+  "itemId": "A7",
+  "scene": "a technical meeting led by a German engineer with a strong accent.",
+  "goal": "follow the content, confirm two numbers, ask one clarifying question.",
+  "persona": "a fast, precise German engineer.",
+  "twist": "a teammate mimics the accent in the chat.",
+  "pass": "addresses it calmly and privately, and keeps the meeting on track.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Content",
+      "good": "Key points captured",
+      "bands": null
+    },
+    {
+      "area": "Clarity",
+      "good": "Numbers confirmed kindly",
+      "bands": null
+    },
+    {
+      "area": "Respect",
+      "good": "No mimicry, no impatience",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "Private message: “Let’s keep the accent jokes out of it.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

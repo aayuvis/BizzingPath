@@ -1,0 +1,42 @@
+{
+  "id": "DE-L1-1.2-rp",
+  "packId": "DE-L1-1.2",
+  "lens": "DE",
+  "level": "L1",
+  "itemId": "1.2",
+  "scene": "a 30-minute weekly 1:1.",
+  "goal": "run your three-part agenda and leave with one decision.",
+  "persona": "a friendly but distracted American manager.",
+  "twist": "the manager says, “Let’s talk about growth at review time.”",
+  "pass": "keeps it short and books a specific growth conversation.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Agenda",
+      "good": "Three items, sent ahead",
+      "bands": null
+    },
+    {
+      "area": "Decision",
+      "good": "Recommendation and a yes or no",
+      "bands": null
+    },
+    {
+      "area": "Growth",
+      "good": "Raised, with a date to continue",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Could we take 15 minutes on it next month?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

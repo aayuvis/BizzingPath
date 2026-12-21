@@ -1,0 +1,42 @@
+{
+  "id": "KR-L1-1.11-rp",
+  "packId": "KR-L1-1.11",
+  "lens": "KR",
+  "level": "L1",
+  "itemId": "1.11",
+  "scene": "a call with a Seoul team lead who wants daily calls at 10pm US time.",
+  "goal": "propose a fixed window, an async template and an emergency rule.",
+  "persona": "demanding, polite Korean team leader (bujang) at headquarters.",
+  "twist": "he says, “Your predecessor always took calls at night.”",
+  "pass": "respectful, firm proposal; reply to the twist that focuses on results.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Respect",
+      "good": "Polite opening, honorific tone where fitting",
+      "bands": null
+    },
+    {
+      "area": "Proposal",
+      "good": "Window, template, emergency rule",
+      "bands": null
+    },
+    {
+      "area": "Results",
+      "good": "Links the change to better outcomes",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I understand. With this, you’ll get faster, complete answers.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

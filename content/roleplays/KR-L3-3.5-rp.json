@@ -1,0 +1,42 @@
+{
+  "id": "KR-L3-3.5-rp",
+  "packId": "KR-L3-3.5",
+  "lens": "KR",
+  "level": "L3",
+  "itemId": "3.5",
+  "scene": "your Korean boss calls and wants you to discipline the American shift that had a yield drop.",
+  "goal": "protect the team with data, propose the fix, keep the boss’s trust.",
+  "persona": "senior Korean executive (sangmu-nim), angry and in a hurry.",
+  "twist": "he says, “In Korea, the supervisor would be removed.”",
+  "pass": "respectful tone, data-led defense, fix proposed, US process explained.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Respect",
+      "good": "Polite, calm, honorific tone",
+      "bands": null
+    },
+    {
+      "area": "Data",
+      "good": "Cause shown with numbers",
+      "bands": null
+    },
+    {
+      "area": "Fix",
+      "good": "Plan and date",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Here, that would risk a legal claim and our best people. This fix works faster.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

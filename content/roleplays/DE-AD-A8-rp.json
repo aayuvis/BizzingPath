@@ -1,0 +1,42 @@
+{
+  "id": "DE-AD-A8-rp",
+  "packId": "DE-AD-A8",
+  "lens": "DE",
+  "level": "AD",
+  "itemId": "A8",
+  "scene": "your German headquarters overrules your US pricing plan.",
+  "goal": "decode the objection, find the decision-maker, propose a data-based path.",
+  "persona": "a formal German division head in Munich.",
+  "twist": "“The group has one global price policy. Why should the US be different?”",
+  "pass": "respects the policy, presents US data, proposes a time-boxed test.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Decode",
+      "good": "Objection understood",
+      "bands": null
+    },
+    {
+      "area": "Process",
+      "good": "Decision path named",
+      "bands": null
+    },
+    {
+      "area": "Case",
+      "good": "Data, not frustration",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Understood. Could we test a US variant for one quarter and report the results?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

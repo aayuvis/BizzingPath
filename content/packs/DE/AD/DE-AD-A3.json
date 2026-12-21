@@ -1,0 +1,311 @@
+{
+  "id": "DE-AD-A3",
+  "lens": "DE",
+  "level": "AD",
+  "itemId": "A3",
+  "title": "Write the explicit brief",
+  "meta": {
+    "extra": {},
+    "level": "American door",
+    "item": "A3 Write the explicit brief",
+    "itemLabel": "Rule",
+    "time": "10 minutes + writing task",
+    "lens": "Germany",
+    "unlocks": "Hand a feature to a Germany team role-play; Brief template",
+    "score": "Context and goal, requirements, edge cases, acceptance criteria, understanding confirmed"
+  },
+  "hook": {
+    "quote": "You hand a feature to the engineering team in Munich with a short note: “Make the dashboard faster and more user-friendly. You guys figure out the details.” Their lead replies with 14 questions and a polite remark about “unclear planning”.",
+    "prompt": "How detailed are your briefs?",
+    "buttons": [
+      "A few lines",
+      "A page",
+      "Full spec"
+    ]
+  },
+  "cards": [
+    {
+      "id": "DE-AD-A3-c1",
+      "n": 1,
+      "label": "Card 1: “Figure it out” reads as poor planning.",
+      "title": "“Figure it out” reads as poor planning.",
+      "body": [
+        "Many American teams value autonomy and loose briefs. Many German teams expect complete specifications. To them, a vague brief signals the requester hasn’t done the work."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-AD-A3-c2",
+      "n": 2,
+      "label": "Card 2: Context and goal.",
+      "title": "Context and goal.",
+      "body": [
+        "Start with why: who the users are, what problem they have, what business result you need. German engineers often build better solutions when they understand the purpose."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-AD-A3-c3",
+      "n": 3,
+      "label": "Card 3: Requirements and edge cases.",
+      "title": "Requirements and edge cases.",
+      "body": [
+        "List what it must do, with numbers: “Dashboard loads in under 2 seconds for 10,000 records.” Name the edge cases: empty data, slow networks, user roles."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-AD-A3-c4",
+      "n": 4,
+      "label": "Card 4: Definition of done.",
+      "title": "Definition of done.",
+      "body": [
+        "Acceptance criteria in writing: tested on which data, who signs off, what documentation. “Done” means the same thing on both sides."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-AD-A3-c5",
+      "n": 5,
+      "label": "Card 5: Confirming understanding.",
+      "title": "Confirming understanding.",
+      "body": [
+        "Ask the lead to play back the brief in their words, or review a short technical plan before work starts. Answer their questions fully; they are a sign of care, not resistance."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-AD-A3-c6",
+      "n": 6,
+      "label": "Card 6: Changes go through the brief.",
+      "title": "Changes go through the brief.",
+      "body": [
+        "If requirements change, update the brief in writing and say what it affects. Many German teams find frequent verbal changes frustrating and see them as unreliable."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "their-norm",
+    "columns": [
+      "Their norm",
+      "Yours"
+    ],
+    "rows": [
+      [
+        "Complete specification first",
+        "Start, then iterate"
+      ],
+      [
+        "Questions show diligence",
+        "Questions can feel like pushback"
+      ],
+      [
+        "Changes in writing",
+        "Changes in a quick call"
+      ],
+      [
+        "Purpose plus precise requirements",
+        "Purpose plus trust"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "Here’s the context, the goal and the acceptance criteria.",
+      "note": null
+    },
+    {
+      "text": "Must load in under 2 seconds for 10,000 records.",
+      "note": null
+    },
+    {
+      "text": "Could you play back the brief in your words?",
+      "note": null
+    },
+    {
+      "text": "Thanks for the questions. Answers inline below.",
+      "note": null
+    },
+    {
+      "text": "Change to the brief: here’s what moves and what it affects.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "“Make it faster.”",
+      "after": "“Under 2 seconds at 10,000 records, tested on production-like data.”",
+      "note": null
+    },
+    {
+      "before": "“You guys figure it out.”",
+      "after": "goal and constraints, with the method open to the team’s proposal.",
+      "note": null
+    },
+    {
+      "before": "changes requirements on a call.",
+      "after": "updates the brief and notes the impact.",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Kevin and the 14 questions",
+    "body": [
+      "Kevin, a US product manager, sent the Munich team a two-line feature request. The lead, Tobias, replied with 14 questions. Kevin felt slowed down. A colleague suggested the Brief template. Kevin rewrote the request: context, users, requirements with numbers, edge cases, acceptance criteria. Tobias replied with two questions and a technical plan the next day. The feature shipped on time with almost no rework, and Tobias asked Kevin to share the template with other US teams."
+    ],
+    "lesson": "with German teams, a complete brief is a sign of respect, and it is faster.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "DE-AD-A3-q1",
+      "kind": "mcq",
+      "question": "“You guys figure it out” often reads to German teams as:",
+      "options": [
+        "Trust",
+        "Poor planning"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-AD-A3-q2",
+      "kind": "mcq",
+      "question": "A good brief starts with:",
+      "options": [
+        "The deadline",
+        "Context and goal"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-AD-A3-q3",
+      "kind": "mcq",
+      "question": "Requirements should be:",
+      "options": [
+        "General",
+        "Measurable"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-AD-A3-q4",
+      "kind": "mcq",
+      "question": "Many questions back from a German lead mean:",
+      "options": [
+        "Resistance",
+        "Diligence"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-AD-A3-q5",
+      "kind": "mcq",
+      "question": "Requirement changes should be:",
+      "options": [
+        "Verbal",
+        "Written, with impact noted"
+      ],
+      "answerIndex": 1,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "DE-AD-A3-rp",
+    "packId": "DE-AD-A3",
+    "lens": "DE",
+    "level": "AD",
+    "itemId": "A3",
+    "scene": "hand a new feature to a German engineering lead on a video call.",
+    "goal": "walk through context, requirements, edge cases and acceptance criteria; confirm understanding.",
+    "persona": "a thorough German tech lead who asks many questions.",
+    "twist": "“What happens if the user has no data yet?”",
+    "pass": "answers or commits to a written answer by a date; adds it to the brief.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Context",
+        "good": "Users and problem clear",
+        "bands": null
+      },
+      {
+        "area": "Requirements",
+        "good": "Measurable",
+        "bands": null
+      },
+      {
+        "area": "Done",
+        "good": "Acceptance criteria stated",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“Good catch. Empty state shows a guide. I’ll add it to the brief today.”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Rewrite one request as a full brief in the template.",
+    "Add numbers to three vague requirements.",
+    "List two edge cases for your current project."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Send your next request to a German team as a full brief. Count the follow-up questions."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "Do German teams start work without a round of questions?",
+    "scale": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "scaleFromContent": false,
+    "proof": "one full brief sent.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/DE/DE-AD.md",
+    "headingLine": 243,
+    "heading": "Lesson A3: Write the explicit brief",
+    "v1Number": null
+  },
+  "flags": []
+}

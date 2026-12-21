@@ -1,0 +1,42 @@
+{
+  "id": "CN-L1-1.5-rp",
+  "packId": "CN-L1-1.5",
+  "lens": "CN",
+  "level": "L1",
+  "itemId": "1.5",
+  "scene": "a 12-person leadership review with four VPs.",
+  "goal": "make one prepared point before minute 10, linked to someone else’s comment.",
+  "persona": "senior, fast-moving American leaders; the host rarely pauses.",
+  "twist": "a VP asks you a follow-up question you didn’t prepare.",
+  "pass": "spoke before minute 10, under 30 seconds, no apology, calm follow-up answer.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Timing",
+      "good": "Before minute 10",
+      "bands": null
+    },
+    {
+      "area": "Link",
+      "good": "Built on someone’s point",
+      "bands": null
+    },
+    {
+      "area": "Length",
+      "good": "Under 30 seconds",
+      "bands": null
+    },
+    {
+      "area": "Follow-up",
+      "good": "“Good question. Short answer... I’ll send detail.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

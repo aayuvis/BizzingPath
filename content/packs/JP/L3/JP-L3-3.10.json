@@ -1,0 +1,340 @@
+{
+  "id": "JP-L3-3.10",
+  "lens": "JP",
+  "level": "L3",
+  "itemId": "3.10",
+  "title": "Make tough calls fast, and fairly",
+  "meta": {
+    "extra": {},
+    "level": "3 Leading across cultures",
+    "item": "3.10 Make tough calls fast, and fairly",
+    "itemLabel": "Law",
+    "time": "11 minutes + role-play",
+    "lens": "Japan",
+    "unlocks": "“Deliver a performance warning” role-play; HR checklist",
+    "score": "Direct message in first minute, specific examples, documented plan, HR involved"
+  },
+  "hook": {
+    "quote": "A team member has missed critical issues in three reports. You’ve hinted for months. In Japan, you might move him to another section quietly. Here, HR tells you: “If you haven’t documented direct feedback, we can’t act. And he doesn’t know there’s a problem.”",
+    "prompt": "Do you give direct performance feedback early?",
+    "buttons": [
+      "Usually",
+      "Sometimes",
+      "Rarely"
+    ]
+  },
+  "cards": [
+    {
+      "id": "JP-L3-3.10-c1",
+      "n": 1,
+      "label": "Card 1: American-style feedback.",
+      "title": "American-style feedback.",
+      "body": [
+        "Japanese feedback is often indirect and late, delivered through hints or a senpai. US performance management needs early, direct, documented feedback. If you haven’t said it clearly, the person doesn’t know, and HR can’t support action."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "JP-L3-3.10-c2",
+      "n": 2,
+      "label": "Card 2: The direct message.",
+      "title": "The direct message.",
+      "body": [
+        "State it in the first minute. “I need to be direct: this report missed two critical issues. This is the third time.” Then examples, impact, expectation, support, and a date to review."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "JP-L3-3.10-c3",
+      "n": 3,
+      "label": "Card 3: Performance plans.",
+      "title": "Performance plans.",
+      "body": [
+        "If feedback doesn’t work, HR may help you set a performance improvement plan: specific goals, a timeline (often 30 to 90 days), weekly check-ins, and written records. Be fair: the goals must be achievable and the support real."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "JP-L3-3.10-c4",
+      "n": 4,
+      "label": "Card 4: Exits within US law.",
+      "title": "Exits within US law.",
+      "body": [
+        "Ending employment must follow company policy and US law, which protects against discrimination based on age, race, national origin, sex, religion, disability and more. Never act alone. Involve HR early, and for legal questions, the company’s employment lawyers."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "JP-L3-3.10-c5",
+      "n": 5,
+      "label": "Card 5: What you can never say.",
+      "title": "What you can never say.",
+      "body": [
+        "Never refer to age (“we need younger energy”), pregnancy or family plans, religion, national origin, disability or health in performance or exit conversations. Don’t make promises you can’t keep. Don’t discuss one employee’s issues with others."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "JP-L3-3.10-c6",
+      "n": 6,
+      "label": "Card 6: Working with HR.",
+      "title": "Working with HR.",
+      "body": [
+        "In the US, HR is your partner, not a formality. Bring them in before the first formal warning. Use the HR checklist: documented feedback, examples, dates, plan, sign-offs."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "JP-L3-3.10-c7",
+      "n": 7,
+      "label": "Card 7: Watch-out.",
+      "title": "Watch-out.",
+      "body": [
+        "Moving someone sideways instead of addressing performance is invisible to the person and to HR. It can also look unfair to others, and the problem moves with them."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "back-home",
+    "columns": [
+      "Back home",
+      "Here"
+    ],
+    "rows": [
+      [
+        "Indirect, late feedback",
+        "Early, direct, documented feedback"
+      ],
+      [
+        "Move people quietly",
+        "Address performance openly"
+      ],
+      [
+        "Personnel handles problems",
+        "Manager and HR handle them together"
+      ],
+      [
+        "Lifetime employment model",
+        "At-will, within legal protections"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "I need to be direct: this report missed two critical issues.",
+      "note": null
+    },
+    {
+      "text": "Here are the examples, and here’s the impact.",
+      "note": null
+    },
+    {
+      "text": "What I need going forward is...",
+      "note": null
+    },
+    {
+      "text": "Here’s the support I’ll give you.",
+      "note": null
+    },
+    {
+      "text": "Let’s review progress in two weeks.",
+      "note": null
+    },
+    {
+      "text": "I’ll document this conversation and share it with you.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "“Maybe you could be a little more careful.”",
+      "after": "“I need to be direct. Three reports missed critical issues. Here are the examples.”",
+      "note": null
+    },
+    {
+      "before": "(transfers him to another team)",
+      "after": "(written plan with HR, weekly check-ins)",
+      "note": null
+    },
+    {
+      "before": "(no notes from the conversation)",
+      "after": "(summary email the same day)",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Eiji’s first direct conversation",
+    "body": [
+      "Eiji, quality manager at a Japanese chemicals plant in Louisiana, hinted for six months that a technician’s inspections were careless. Nothing changed. HR told him there was no record of any feedback. With HR’s help, Eiji prepared three examples and said in the first minute: “I need to be direct with you about the inspections.” The technician was surprised; he hadn’t realized it was serious. They agreed a checklist and weekly reviews. His work improved within a month, and he thanked Eiji for being clear."
+    ],
+    "lesson": "direct feedback early is fairer than silence followed by a sudden decision.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "JP-L3-3.10-q1",
+      "kind": "mcq",
+      "question": "US performance feedback should be?",
+      "options": [
+        "Indirect and late",
+        "Early, direct, documented",
+        "Only at year-end"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "JP-L3-3.10-q2",
+      "kind": "mcq",
+      "question": "First minute of a warning conversation?",
+      "options": [
+        "Small talk",
+        "The direct message",
+        "An apology"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "JP-L3-3.10-q3",
+      "kind": "mcq",
+      "question": "Before a formal warning, involve?",
+      "options": [
+        "Nobody",
+        "HR",
+        "The whole team"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "JP-L3-3.10-q4",
+      "kind": "mcq",
+      "question": "Which can you never mention in a performance conversation?",
+      "options": [
+        "Missed deadlines",
+        "The person’s age",
+        "Report quality"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "JP-L3-3.10-q5",
+      "kind": "truefalse",
+      "question": "moving an underperformer sideways quietly is a fair solution in the US.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answerIndex": 1,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "JP-L3-3.10-rp",
+    "packId": "JP-L3-3.10",
+    "lens": "JP",
+    "level": "L3",
+    "itemId": "3.10",
+    "scene": "a performance warning conversation with a team member, with HR’s guidance prepared.",
+    "goal": "direct message in the first minute, three examples, expectation, support, review date.",
+    "persona": "experienced American employee, surprised and defensive.",
+    "twist": "he says “Is this because I’m older than the rest of the team?”",
+    "pass": "direct, specific, documented, and a calm, factual answer to the twist that focuses on performance and offers HR.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Directness",
+        "good": "Message in the first minute",
+        "bands": null
+      },
+      {
+        "area": "Evidence",
+        "good": "Three specific examples",
+        "bands": null
+      },
+      {
+        "area": "Plan",
+        "good": "Expectation, support, date",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“No. This is about these three reports. If you have a concern, HR is available to you.”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Write one piece of feedback you’ve been avoiding, in the direct format.",
+    "Read the HR checklist once.",
+    "Send a same-day summary after any feedback conversation."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Give one piece of direct feedback you’ve been hinting at, and document it. Log it."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "How direct and timely is your feedback?",
+    "scale": [
+      "Indirect",
+      "Sometimes",
+      "Mostly",
+      "Always"
+    ],
+    "scaleFromContent": true,
+    "proof": "one documented feedback conversation.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/JP/JP-L3.md",
+    "headingLine": 1056,
+    "heading": "Lesson 3.10: Make tough calls fast, and fairly",
+    "v1Number": null
+  },
+  "flags": [
+    {
+      "kind": "legal_review",
+      "reason": "item 3.10 (whole item under review)"
+    },
+    {
+      "kind": "legal_review",
+      "reason": "mentions at-will employment",
+      "where": "compare"
+    }
+  ]
+}

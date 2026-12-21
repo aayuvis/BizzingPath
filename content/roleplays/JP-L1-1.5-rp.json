@@ -1,0 +1,42 @@
+{
+  "id": "JP-L1-1.5-rp",
+  "packId": "JP-L1-1.5",
+  "lens": "JP",
+  "level": "L1",
+  "itemId": "1.5",
+  "scene": "a 12-person leadership review on quarterly results. AI leaders speak quickly.",
+  "goal": "make one prepared point in the first ten minutes by building on someone else’s comment.",
+  "persona": "a CFO, a sales VP, an operations VP and nine others; nobody invites you in.",
+  "twist": "the CFO challenges your number: “Where’s that from?”",
+  "pass": "point made early, linked to another speaker, a calm source for the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Timing",
+      "good": "Within 10 minutes",
+      "bands": null
+    },
+    {
+      "area": "Build",
+      "good": "Links to a named speaker",
+      "bands": null
+    },
+    {
+      "area": "Delivery",
+      "good": "Spoken to one person, clear volume",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“From the warranty system, last 90 days.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

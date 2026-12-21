@@ -1,0 +1,42 @@
+{
+  "id": "CN-L0-0.6-rp",
+  "packId": "CN-L0-0.6",
+  "lens": "CN",
+  "level": "L0",
+  "itemId": "0.6",
+  "scene": "a 6-person video meeting on a product launch. Four AI voices talk quickly.",
+  "goal": "make one prepared point in the first 10 minutes and interrupt politely once.",
+  "persona": "energetic American team that overlaps and moves fast.",
+  "twist": "someone talks over you halfway through your point.",
+  "pass": "spoke early, used a bridge phrase, finished the point after being cut off.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Timing",
+      "good": "First contribution before minute 10",
+      "bands": null
+    },
+    {
+      "area": "Entry",
+      "good": "A polite bridge phrase",
+      "bands": null
+    },
+    {
+      "area": "Recovery",
+      "good": "“Let me finish this one point”",
+      "bands": null
+    },
+    {
+      "area": "Voice",
+      "good": "Clear, steady pace, endings audible",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

@@ -1,0 +1,42 @@
+{
+  "id": "JP-L4-4.4-rp",
+  "packId": "JP-L4-4.4",
+  "lens": "JP",
+  "level": "L4",
+  "itemId": "4.4",
+  "scene": "a board meeting on your $60 million expansion request.",
+  "goal": "five-minute opening with the ask first, then handle Q&A from three directors.",
+  "persona": "a supportive chair, a finance-focused director, and a tough independent director.",
+  "twist": "the tough director says “This looks like a Tokyo decision dressed up as a US one.”",
+  "pass": "ask first, three points, risk addressed, and a calm, factual response to the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Opening",
+      "good": "Ask in the first sentence",
+      "bands": null
+    },
+    {
+      "area": "Case",
+      "good": "Three points, one risk",
+      "bands": null
+    },
+    {
+      "area": "Q&A",
+      "good": "Direct answers, follow-ups dated",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“It’s my recommendation, based on US demand data. Here it is.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

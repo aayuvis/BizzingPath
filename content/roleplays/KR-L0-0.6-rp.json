@@ -1,0 +1,42 @@
+{
+  "id": "KR-L0-0.6-rp",
+  "packId": "KR-L0-0.6",
+  "lens": "KR",
+  "level": "L0",
+  "itemId": "0.6",
+  "scene": "a six-person video meeting about a delayed line start. Five AI voices talk quickly and overlap.",
+  "goal": "make one prepared point in the first ten minutes and one reactive point later.",
+  "persona": "a fast, friendly American project team, plus a quiet Korean senior.",
+  "twist": "someone talks over you halfway through your point.",
+  "pass": "two clear points; handles the interruption calmly.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Timing",
+      "good": "First point before minute 10",
+      "bands": null
+    },
+    {
+      "area": "Clarity",
+      "good": "Point in one sentence",
+      "bands": null
+    },
+    {
+      "area": "Delivery",
+      "good": "Clear volume, falling tone, steady pace",
+      "bands": null
+    },
+    {
+      "area": "Interruption",
+      "good": "“Let me just finish this thought.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

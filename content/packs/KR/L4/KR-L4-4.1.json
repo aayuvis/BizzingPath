@@ -1,0 +1,321 @@
+{
+  "id": "KR-L4-4.1",
+  "lens": "KR",
+  "level": "L4",
+  "itemId": "4.1",
+  "title": "Own the stage",
+  "meta": {
+    "extra": {},
+    "level": "4 Global Executive",
+    "item": "4.1 Own the stage",
+    "itemLabel": "Law",
+    "time": "12 minutes + role-play",
+    "lens": "South Korea",
+    "unlocks": "“Town hall with an angry question” role-play; talk builder",
+    "score": "Visible, local and personal; calm under hostile questions; one clear message"
+  },
+  "hook": {
+    "quote": "Your company’s $4 billion battery plant in Georgia is behind on hiring. Local news runs a story about Korean managers and long hours. The governor’s office asks who will speak for the company. Seoul suggests a press release in translation.",
+    "prompt": "Who is the public face of your US operation?",
+    "buttons": [
+      "Me",
+      "A US executive",
+      "Headquarters",
+      "Nobody yet"
+    ]
+  },
+  "cards": [
+    {
+      "id": "KR-L4-4.1-c1",
+      "n": 1,
+      "label": "Card 1: The town hall.",
+      "title": "The town hall.",
+      "body": [
+        "Communities, employees and governors want a face for the plant. Hold quarterly all-shift town halls. Open with one message, three facts and one thank-you. Leave half the time for questions."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-L4-4.1-c2",
+      "n": 2,
+      "label": "Card 2: The keynote.",
+      "title": "The keynote.",
+      "body": [
+        "One idea, three stories, one ask. Speak to the community’s interest: jobs, wages, training, safety. “We came to Georgia to stay. Here’s what we owe this community.”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-L4-4.1-c3",
+      "n": 3,
+      "label": "Card 3: Investor and customer presentations.",
+      "title": "Investor and customer presentations.",
+      "body": [
+        "Lead with the outcome the customer cares about: delivery dates, quality, cost. Seoul’s corporate deck rarely works as is; build a US version."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-L4-4.1-c4",
+      "n": 4,
+      "label": "Card 4: Handling hostile questions.",
+      "title": "Handling hostile questions.",
+      "body": [
+        "Listen fully, acknowledge, answer with facts, bridge to your message. Don’t argue. In public, anger gets recorded and shared. “That’s a fair concern. Here’s what we’ve changed.”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-L4-4.1-c5",
+      "n": 5,
+      "label": "Card 5: Media interviews.",
+      "title": "Media interviews.",
+      "body": [
+        "Prepare three messages. Answer briefly, then bridge. Avoid speculating about immigration enforcement, politics or litigation; say what you know, and refer the rest to counsel or communications. Have PR prepare you; local reporters ask local questions."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-L4-4.1-c6",
+      "n": 6,
+      "label": "Card 6: Be visible, local and personal.",
+      "title": "Be visible, local and personal.",
+      "body": [
+        "Attend the high school football game. Speak at the Rotary club. Mention your family living in the town. Press releases from Seoul do not build trust; people do."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "back-home",
+    "columns": [
+      "Back home",
+      "Here"
+    ],
+    "rows": [
+      [
+        "The company speaks through press releases",
+        "A leader speaks in person"
+      ],
+      [
+        "Executives are distant",
+        "Executives are visible and local"
+      ],
+      [
+        "Tough questions are filtered",
+        "Tough questions are live"
+      ],
+      [
+        "Speak for headquarters",
+        "Speak for the plant and the town"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "We came to Georgia to stay.",
+      "note": null
+    },
+    {
+      "text": "Here’s what we owe this community.",
+      "note": null
+    },
+    {
+      "text": "That’s a fair concern. Here’s what we’ve changed.",
+      "note": null
+    },
+    {
+      "text": "I can’t speak to an ongoing legal matter, but here’s what I can tell you.",
+      "note": null
+    },
+    {
+      "text": "Three facts: 1,200 jobs, wages above the county average, a training center opening in May.",
+      "note": null
+    },
+    {
+      "text": "Thank you to the night shift, who made this possible.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "a translated Seoul press release.",
+      "after": "the CEO speaks at a town meeting with three local facts.",
+      "note": null
+    },
+    {
+      "before": "argues with a hostile questioner.",
+      "after": "“Fair question. Here’s what we’ve done.”",
+      "note": null
+    },
+    {
+      "before": "reads a 40-slide corporate deck to a customer.",
+      "after": "a 10-slide US version led by delivery dates.",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Eun-mi at the county meeting",
+    "body": [
+      "Eun-mi, the Korean CEO of a battery joint venture in Tennessee, was asked to speak at a county commission meeting after complaints about traffic and hiring. Seoul advised her to send a statement. She went in person, with an American plant manager beside her. A resident asked angrily whether the jobs were going to Koreans. Eun-mi acknowledged the concern, gave the local hiring numbers, and announced a community-college partnership. The local paper’s headline was about the partnership, not the complaint."
+    ],
+    "lesson": "in the US, a present, local leader beats any statement from headquarters.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "KR-L4-4.1-q1",
+      "kind": "mcq",
+      "question": "A community wants to hear from the company. Best channel:",
+      "options": [
+        "Translated press release",
+        "The leader, in person"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "KR-L4-4.1-q2",
+      "kind": "mcq",
+      "question": "A hostile question:",
+      "options": [
+        "Argue",
+        "Acknowledge, facts, bridge"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "KR-L4-4.1-q3",
+      "kind": "mcq",
+      "question": "A reporter asks about an immigration investigation. You:",
+      "options": [
+        "Speculate",
+        "Say what you can, refer the rest to counsel"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "KR-L4-4.1-q4",
+      "kind": "mcq",
+      "question": "A keynote structure:",
+      "options": [
+        "One idea, three stories, one ask",
+        "Every product spec"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "KR-L4-4.1-q5",
+      "kind": "mcq",
+      "question": "Seoul’s corporate deck for a US customer:",
+      "options": [
+        "Use as is",
+        "Build a US version"
+      ],
+      "answerIndex": 1,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "KR-L4-4.1-rp",
+    "packId": "KR-L4-4.1",
+    "lens": "KR",
+    "level": "L4",
+    "itemId": "4.1",
+    "scene": "an all-shift town hall after news reports about the plant’s working conditions.",
+    "goal": "one message, three facts, a thank-you, and calm answers to three questions.",
+    "persona": "a crowd of American employees, one angry technician, one union-curious worker, one supportive lead.",
+    "twist": "the angry technician says, “You people only care about Seoul’s numbers.”",
+    "pass": "composure, acknowledgment, facts, one concrete commitment.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Message",
+        "good": "One clear message, repeated",
+        "bands": null
+      },
+      {
+        "area": "Facts",
+        "good": "Three local facts",
+        "bands": null
+      },
+      {
+        "area": "Composure",
+        "good": "No defensiveness or anger",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“I hear the frustration. Here’s what we’re changing, and when.”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Draft your one message and three facts in the talk builder.",
+    "Practice a bridge line for three hard questions.",
+    "Record a 60-second community message and play it back."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Schedule your next town hall or a local community appearance. Log the date and your one message."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "How visible are you to employees and the community?",
+    "scale": [
+      "Invisible",
+      "Occasional",
+      "Regular",
+      "Known"
+    ],
+    "scaleFromContent": true,
+    "proof": "town hall role-play score of 4 or higher.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/KR/KR-L4.md",
+    "headingLine": 5,
+    "heading": "Lesson 4.1: Own the stage",
+    "v1Number": null
+  },
+  "flags": [
+    {
+      "kind": "legal_review",
+      "reason": "mentions immigration",
+      "where": "cards[4], quiz[2]"
+    }
+  ]
+}

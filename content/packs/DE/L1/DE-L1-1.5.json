@@ -1,0 +1,299 @@
+{
+  "id": "DE-L1-1.5",
+  "lens": "DE",
+  "level": "L1",
+  "itemId": "1.5",
+  "title": "One point in ten minutes",
+  "meta": {
+    "extra": {},
+    "level": "1 Contributor",
+    "item": "1.5 One point in ten minutes",
+    "itemLabel": "Habit",
+    "time": "8 minutes + role-play",
+    "lens": "Germany",
+    "unlocks": "12-person leadership review role-play",
+    "score": "One prepared point before minute 10, built on someone, short, senior-ready"
+  },
+  "hook": {
+    "quote": "A leadership review with 12 people. You have five strong points and plan to give them all together at the end, as a complete argument. The VP closes the topic at minute 15. Your points are still on your notepad.",
+    "prompt": "How many points do you usually prepare for a big meeting?",
+    "buttons": [
+      "One",
+      "Two or three",
+      "As many as I find"
+    ]
+  },
+  "cards": [
+    {
+      "id": "DE-L1-1.5-c1",
+      "n": 1,
+      "label": "Card 1: One strong point, early.",
+      "title": "One strong point, early.",
+      "body": [
+        "Germans often save points for the full argument. In big US meetings, the window is short. Prepare one point and make it in the first ten minutes: “One thing to add: the test data shows a 4% failure rate.”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L1-1.5-c2",
+      "n": 2,
+      "label": "Card 2: Prepare one point.",
+      "title": "Prepare one point.",
+      "body": [
+        "Before every meeting, write your single most useful point with one number. If you get only one chance, this is it."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L1-1.5-c3",
+      "n": 3,
+      "label": "Card 3: Building on others.",
+      "title": "Building on others.",
+      "body": [
+        "The easiest way in is to connect: “Building on Mark’s point, the test data shows…” It sounds collaborative, not combative, and it gets you heard."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L1-1.5-c4",
+      "n": 4,
+      "label": "Card 4: Big meetings vs small.",
+      "title": "Big meetings vs small.",
+      "body": [
+        "In a meeting of four, discuss. In a meeting of twelve, make one sharp contribution and send the detail afterwards. Long explanations in big rooms lose people."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L1-1.5-c5",
+      "n": 5,
+      "label": "Card 5: Speaking to senior rooms.",
+      "title": "Speaking to senior rooms.",
+      "body": [
+        "Senior leaders want the “so what”: impact on cost, customers, or timing. Translate technical detail into business impact: “That 4% means about $300,000 in warranty cost.”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "back-home",
+    "columns": [
+      "Back home",
+      "Here"
+    ],
+    "rows": [
+      [
+        "Save points for the full argument",
+        "One point early"
+      ],
+      [
+        "All points at once",
+        "Best point first, rest in writing"
+      ],
+      [
+        "Technical detail for credibility",
+        "Business impact for credibility"
+      ],
+      [
+        "Speak when you have the floor",
+        "Build on someone to get the floor"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "One thing to add: the test data shows a 4% failure rate.",
+      "note": null
+    },
+    {
+      "text": "Building on Mark’s point…",
+      "note": null
+    },
+    {
+      "text": "The business impact is about $300,000 a year.",
+      "note": null
+    },
+    {
+      "text": "I’ll send the details after the meeting.",
+      "note": null
+    },
+    {
+      "text": "One quick data point before we move on.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "five points saved for the end.",
+      "after": "the best one at minute 7, the rest in a follow-up email.",
+      "note": null
+    },
+    {
+      "before": "“The Weibull analysis indicates…”",
+      "after": "“That failure rate means $300,000 in warranty cost.”",
+      "note": null
+    },
+    {
+      "before": "waits for a formal turn.",
+      "after": "“Building on Mark’s point, one data point.”",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Svenja’s notepad",
+    "body": [
+      "Svenja, a reliability engineer from Bremen at an aerospace firm in Washington State, came to every leadership review with a page of points. She rarely got to make them. Her manager suggested one point per meeting, said early. At the next review, Svenja said at minute five: “Building on the schedule point, our test data shows a 4% failure rate, about $300,000 a year in warranty cost.” The VP asked her to present the full analysis at the next meeting."
+    ],
+    "lesson": "in big US meetings, one early, clear point opens the door to the rest.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "DE-L1-1.5-q1",
+      "kind": "mcq",
+      "question": "How many points to prepare for a 12-person review?",
+      "options": [
+        "Five",
+        "One strong one"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-L1-1.5-q2",
+      "kind": "mcq",
+      "question": "When to make it?",
+      "options": [
+        "At the end",
+        "In the first ten minutes"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-L1-1.5-q3",
+      "kind": "mcq",
+      "question": "Easiest way in:",
+      "options": [
+        "“Building on X’s point…”",
+        "Wait to be asked"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "DE-L1-1.5-q4",
+      "kind": "mcq",
+      "question": "Senior leaders most want:",
+      "options": [
+        "Method detail",
+        "Business impact"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-L1-1.5-q5",
+      "kind": "truefalse",
+      "question": "send extra detail after the meeting.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answerIndex": 0,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "DE-L1-1.5-rp",
+    "packId": "DE-L1-1.5",
+    "lens": "DE",
+    "level": "L1",
+    "itemId": "1.5",
+    "scene": "a 12-person leadership review on a product launch.",
+    "goal": "one point before minute 10, built on someone else, with business impact.",
+    "persona": "a fast-moving VP and eleven AI voices.",
+    "twist": "the VP asks, “So what does that mean for the launch?”",
+    "pass": "a one-line business answer.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Timing",
+        "good": "Before minute 10",
+        "bands": null
+      },
+      {
+        "area": "Link",
+        "good": "Builds on another speaker",
+        "bands": null
+      },
+      {
+        "area": "Impact",
+        "good": "A business number",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“We can launch, with a fix on part 3 by May.”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Write your one point before each meeting today.",
+    "Translate one technical fact into business impact.",
+    "Practice “Building on…” with the voice coach."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "In your biggest meeting this week, make one prepared point before minute 10. Log it."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "Do you get heard in big meetings?",
+    "scale": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "scaleFromContent": false,
+    "proof": "two logged early points.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/DE/DE-L1.md",
+    "headingLine": 461,
+    "heading": "Lesson 1.5: One point in ten minutes",
+    "v1Number": null
+  },
+  "flags": []
+}

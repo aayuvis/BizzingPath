@@ -1,0 +1,42 @@
+{
+  "id": "IN-L2-2.4-rp",
+  "packId": "IN-L2-2.4",
+  "lens": "IN",
+  "level": "L2",
+  "itemId": "2.4",
+  "scene": "a review conversation. Your AI manager questions your “exceeds” self-rating.",
+  "goal": "defend it with evidence, calmly, and agree on what next half should show.",
+  "persona": "fair but skeptical American manager with a calibration budget.",
+  "twist": "“Everyone on the team worked hard on that project.”",
+  "pass": "credits others and still names your specific part and number.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Evidence",
+      "good": "Three results with numbers",
+      "bands": null
+    },
+    {
+      "area": "Tone",
+      "good": "Calm, not defensive",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“They did. My part was X, which led to Y.”",
+      "bands": null
+    },
+    {
+      "area": "Close",
+      "good": "Agreed criteria for next half",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

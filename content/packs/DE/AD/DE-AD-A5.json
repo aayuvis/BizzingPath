@@ -1,0 +1,311 @@
+{
+  "id": "DE-AD-A5",
+  "lens": "DE",
+  "level": "AD",
+  "itemId": "A5",
+  "title": "Grow the local lead",
+  "meta": {
+    "extra": {},
+    "level": "American door",
+    "item": "A5 Grow the local lead",
+    "itemLabel": "Rule",
+    "time": "10 minutes + role-play",
+    "lens": "Germany",
+    "unlocks": "First call with a new local lead role-play",
+    "score": "Right lead chosen, trust built through reliability, works council question asked early, work routed through the lead"
+  },
+  "hook": {
+    "quote": "You roll out a new productivity-tracking tool to the team in Germany. It works in the US. Two weeks later, the German site manager tells you it has been stopped: the works council was never consulted.",
+    "prompt": "Have you worked with a works council before?",
+    "buttons": [
+      "Yes",
+      "Heard of it",
+      "What’s that?"
+    ]
+  },
+  "cards": [
+    {
+      "id": "DE-AD-A5-c1",
+      "n": 1,
+      "label": "Card 1: Choosing the lead.",
+      "title": "Choosing the lead.",
+      "body": [
+        "Pick a German lead with technical respect from the team and good English. In Germany, authority often follows expertise. A lead the engineers respect will move the team faster than a lead chosen for title alone."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-AD-A5-c2",
+      "n": 2,
+      "label": "Card 2: Building trust.",
+      "title": "Building trust.",
+      "body": [
+        "Trust with German colleagues is often built through reliability more than warmth: do what you said, by when you said, and share full information. Small talk helps, but kept promises matter most."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-AD-A5-c3",
+      "n": 3,
+      "label": "Card 3: Works councils (Betriebsrat).",
+      "title": "Works councils (Betriebsrat).",
+      "body": [
+        "In many German companies, an elected works council must be consulted on, or must agree to, certain changes: working hours, some software tools, anything that can monitor employees, and some reorganizations. The rules are detailed; your German HR and legal teams know them."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-AD-A5-c4",
+      "n": 4,
+      "label": "Card 4: Ask early.",
+      "title": "Ask early.",
+      "body": [
+        "Ask your German lead at the start: “Does this need works council approval?” Build their timeline into your plan. Rolling out first and asking later can stop the project entirely."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-AD-A5-c5",
+      "n": 5,
+      "label": "Card 5: Working through the lead.",
+      "title": "Working through the lead.",
+      "body": [
+        "Don’t bypass the lead to task individual engineers. Route requests through them, copy them on decisions, and back their judgment in front of the team."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-AD-A5-c6",
+      "n": 6,
+      "label": "Card 6: Data protection.",
+      "title": "Data protection.",
+      "body": [
+        "Many German teams are careful about personal data and monitoring, and the rules there are strict. Involve your German lead, HR and data-protection contacts before sharing employee data across the Atlantic."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "their-norm",
+    "columns": [
+      "Their norm",
+      "Yours"
+    ],
+    "rows": [
+      [
+        "Works council co-decides some changes",
+        "Management decides"
+      ],
+      [
+        "Authority follows expertise",
+        "Authority follows title"
+      ],
+      [
+        "Trust through reliability",
+        "Trust through warmth first"
+      ],
+      [
+        "Strong data-protection habits",
+        "Data shared more freely"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "Does this need works council approval?",
+      "note": null
+    },
+    {
+      "text": "What timeline should we plan for the works council?",
+      "note": null
+    },
+    {
+      "text": "I’ll route requests through you and copy you on decisions.",
+      "note": null
+    },
+    {
+      "text": "What would your team need to trust this tool?",
+      "note": null
+    },
+    {
+      "text": "I’ll check with data protection before we share anything.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "rolls out a tracking tool in Germany as in the US.",
+      "after": "asks the German lead about works council approval in week one.",
+      "note": null
+    },
+    {
+      "before": "tasks German engineers directly.",
+      "after": "routes work through the local lead.",
+      "note": null
+    },
+    {
+      "before": "promises a date casually.",
+      "after": "promises only what it can keep, then keeps it.",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Dana and the works council",
+    "body": [
+      "Dana, a US operations VP, launched a time-tracking tool across sites. The German plant stopped it after two weeks because the works council had not been consulted. Her German site lead, Stefan, explained the process. For the next rollout, Dana asked Stefan on day one what approvals were needed, built eight weeks into the plan, and joined one works council meeting by video to explain the purpose. The council approved with two changes, and the German site adopted the tool faster than two US sites."
+    ],
+    "lesson": "in Germany, the fastest path often starts by asking who must agree.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "DE-AD-A5-q1",
+      "kind": "mcq",
+      "question": "A works council in Germany may need to agree to:",
+      "options": [
+        "Nothing",
+        "Some tools, hours and monitoring changes"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-AD-A5-q2",
+      "kind": "mcq",
+      "question": "When to ask about works council approval?",
+      "options": [
+        "After rollout",
+        "At the start"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-AD-A5-q3",
+      "kind": "mcq",
+      "question": "Trust with German colleagues is often built mainly through:",
+      "options": [
+        "Warmth",
+        "Reliability"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-AD-A5-q4",
+      "kind": "mcq",
+      "question": "Tasking German engineers directly, bypassing the lead:",
+      "options": [
+        "Efficient",
+        "Undermines the lead"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-AD-A5-q5",
+      "kind": "truefalse",
+      "question": "involve German HR and legal on works council rules.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answerIndex": 0,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "DE-AD-A5-rp",
+    "packId": "DE-AD-A5",
+    "lens": "DE",
+    "level": "AD",
+    "itemId": "A5",
+    "scene": "first call with a new German local lead for a cross-site project.",
+    "goal": "agree how you’ll work, ask about approvals, set a rhythm.",
+    "persona": "an experienced, cautious German team lead.",
+    "twist": "“This tool will need works council approval. That takes time.”",
+    "pass": "welcomes the information and plans for it.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Respect",
+        "good": "Treats the lead as the expert",
+        "bands": null
+      },
+      {
+        "area": "Approvals",
+        "good": "Asked early",
+        "bands": null
+      },
+      {
+        "area": "Rhythm",
+        "good": "Weekly call agreed",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“Thanks for flagging it. How long should we plan, and how can I help?”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "List any change in your project that could affect German employees.",
+    "Write your works council question for the next call.",
+    "Route one request through your local lead."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Ask your German lead which approvals your project needs and add them to the plan."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "Would a works council surprise you?",
+    "scale": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "scaleFromContent": false,
+    "proof": "approvals listed in your project plan.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/DE/DE-AD.md",
+    "headingLine": 473,
+    "heading": "Lesson A5: Grow the local lead",
+    "v1Number": null
+  },
+  "flags": []
+}

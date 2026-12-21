@@ -1,0 +1,42 @@
+{
+  "id": "DE-L4-4.2-rp",
+  "packId": "DE-L4-4.2",
+  "lens": "DE",
+  "level": "L4",
+  "itemId": "4.2",
+  "scene": "the CFO grills your full-year forecast.",
+  "goal": "three drivers, the fix for each, and answers five levels down.",
+  "persona": "a sharp, impatient American CFO.",
+  "twist": "“What’s your confidence in that number, honestly?”",
+  "pass": "a percentage, the main risk, and the mitigation.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Drivers",
+      "good": "Three, 80% of the gap",
+      "bands": null
+    },
+    {
+      "area": "Depth",
+      "good": "Five levels on one driver",
+      "bands": null
+    },
+    {
+      "area": "Precision",
+      "good": "Rounded right",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“About 80%. The risk is steel; we’ve hedged half.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

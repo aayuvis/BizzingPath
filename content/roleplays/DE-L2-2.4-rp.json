@@ -1,0 +1,42 @@
+{
+  "id": "DE-L2-2.4-rp",
+  "packId": "DE-L2-2.4",
+  "lens": "DE",
+  "level": "L2",
+  "itemId": "2.4",
+  "scene": "the self-review conversation with your manager.",
+  "goal": "present three results with numbers and state your rating.",
+  "persona": "a fair but busy American manager.",
+  "twist": "“I had you as ‘meets’. Why ‘exceeds’?”",
+  "pass": "calm, evidence-based answer; no defensiveness.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Results",
+      "good": "Three, each with a number",
+      "bands": null
+    },
+    {
+      "area": "Rating",
+      "good": "Stated clearly",
+      "bands": null
+    },
+    {
+      "area": "Growth",
+      "good": "One area, with a plan",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Goal 1 target was $500K; I delivered $900K.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

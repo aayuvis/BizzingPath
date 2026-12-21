@@ -1,0 +1,42 @@
+{
+  "id": "CN-L3-3.9-rp",
+  "packId": "CN-L3-3.9",
+  "lens": "CN",
+  "level": "L3",
+  "itemId": "3.9",
+  "scene": "a report asks for a week off two weeks before a launch.",
+  "goal": "respond positively, plan coverage, keep the launch outcome clear.",
+  "persona": "a high-performing American engineer who expects a no.",
+  "twist": "she says “I haven’t had a break in six months.”",
+  "pass": "leave supported, coverage planned together, workload checked, no guilt.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Response",
+      "good": "Supportive first",
+      "bands": null
+    },
+    {
+      "area": "Planning",
+      "good": "Coverage agreed together",
+      "bands": null
+    },
+    {
+      "area": "Outcome",
+      "good": "Launch result still clear",
+      "bands": null
+    },
+    {
+      "area": "Care",
+      "good": "Workload conversation opened",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

@@ -1,0 +1,321 @@
+{
+  "id": "DE-L3-3.10",
+  "lens": "DE",
+  "level": "L3",
+  "itemId": "3.10",
+  "title": "Make tough calls fast, and fairly",
+  "meta": {
+    "extra": {},
+    "level": "3 Manager",
+    "item": "3.10 Make tough calls fast, and fairly",
+    "itemLabel": "Law",
+    "time": "12 minutes + role-play",
+    "lens": "Germany",
+    "unlocks": "Performance warning role-play; HR checklist",
+    "score": "Direct and warm, specific examples, documented, HR involved, no protected-trait language"
+  },
+  "hook": {
+    "quote": "An underperformer has missed targets for six months. In Germany, you would involve the works council and follow a long formal process. Here, there is no works council. Your HR partner asks, “Have you documented any of this?” You haven’t.",
+    "prompt": "How comfortable are you giving a formal warning?",
+    "buttons": [
+      "Comfortable",
+      "Unsure of the US rules",
+      "Uncomfortable"
+    ]
+  },
+  "cards": [
+    {
+      "id": "DE-L3-3.10-c1",
+      "n": 1,
+      "label": "Card 1: American-style feedback.",
+      "title": "American-style feedback.",
+      "body": [
+        "German directness helps here. Add warmth and a clear path: “I want you to succeed here, and right now these two things need to change.” Direct about the issue, respectful to the person."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L3-3.10-c2",
+      "n": 2,
+      "label": "Card 2: Document as you go.",
+      "title": "Document as you go.",
+      "body": [
+        "US performance management is documented. Write down dates, examples and what you agreed after each conversation. Short, factual, no opinions about the person."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L3-3.10-c3",
+      "n": 3,
+      "label": "Card 3: Performance plans.",
+      "title": "Performance plans.",
+      "body": [
+        "A performance improvement plan sets clear goals, support and a timeline. Write it with HR. Meet weekly. Make it a real chance to succeed, not a formality."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L3-3.10-c4",
+      "n": 4,
+      "label": "Card 4: HR is your partner.",
+      "title": "HR is your partner.",
+      "body": [
+        "No works council means HR is the main partner for warnings, plans and exits. Involve them early, before the first formal step. For legal questions, HR will involve employment counsel."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L3-3.10-c5",
+      "n": 5,
+      "label": "Card 5: Exits within US law.",
+      "title": "Exits within US law.",
+      "body": [
+        "At-will employment makes exits faster than in Germany, but discrimination law, retaliation rules and company policy still apply. Follow HR’s process exactly. Treat the person with dignity on the way out."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L3-3.10-c6",
+      "n": 6,
+      "label": "Card 6: What you can never say.",
+      "title": "What you can never say.",
+      "body": [
+        "Never refer to age, nationality, race, religion, gender, pregnancy, disability or other protected traits. Avoid coded words like “too old-school” or “not a culture fit”. Talk only about behaviors and results."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "back-home",
+    "columns": [
+      "Back home",
+      "Here"
+    ],
+    "rows": [
+      [
+        "Works council co-decides",
+        "HR partners with you"
+      ],
+      [
+        "Long formal process",
+        "Faster, but documented"
+      ],
+      [
+        "Strong dismissal protection",
+        "At-will, with legal limits"
+      ],
+      [
+        "Direct critique",
+        "Direct critique plus warmth and a path"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "I want you to succeed here, and right now these two things need to change.",
+      "note": null
+    },
+    {
+      "text": "Here are three examples from the last month.",
+      "note": null
+    },
+    {
+      "text": "What support do you need from me?",
+      "note": null
+    },
+    {
+      "text": "We’ll meet every Friday to review progress.",
+      "note": null
+    },
+    {
+      "text": "I’ll send a summary of what we agreed today.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "six months of frustration, no notes.",
+      "after": "notes after every conversation, HR involved early.",
+      "note": null
+    },
+    {
+      "before": "“Your work is not acceptable.”",
+      "after": "“Three reports were late this month. I need them on time from now on. What gets in the way?”",
+      "note": null
+    },
+    {
+      "before": "“You’re a bit old-school for this team.”",
+      "after": "“The new system is required. Let’s get you trained by the 15th.”",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Claudia’s first warning",
+    "body": [
+      "Claudia, a German finance director at a US logistics subsidiary in Georgia, waited months with an underperforming analyst, expecting a formal process like at home. When she finally acted, HR said there was no record to support it. She started again: specific feedback, written notes, a 60-day plan built with HR, and weekly check-ins. She opened each meeting with “I want you to succeed here” and meant it. The analyst improved on two of three goals and moved to a role that fit better. Claudia now documents from the first concern."
+    ],
+    "lesson": "in the US, fairness means fast, documented, warm and done with HR.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "DE-L3-3.10-q1",
+      "kind": "mcq",
+      "question": "In most US companies, your partner for warnings is:",
+      "options": [
+        "A works council",
+        "HR"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-L3-3.10-q2",
+      "kind": "mcq",
+      "question": "After each performance conversation:",
+      "options": [
+        "Rely on memory",
+        "Write short factual notes"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-L3-3.10-q3",
+      "kind": "mcq",
+      "question": "Which phrase is risky?",
+      "options": [
+        "“Three reports were late.”",
+        "“You’re too old-school.”"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-L3-3.10-q4",
+      "kind": "mcq",
+      "question": "At-will employment means:",
+      "options": [
+        "No rules apply",
+        "Faster exits, but discrimination and retaliation law still apply"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-L3-3.10-q5",
+      "kind": "mcq",
+      "question": "Best opener for a warning:",
+      "options": [
+        "“This is unacceptable.”",
+        "“I want you to succeed, and two things need to change.”"
+      ],
+      "answerIndex": 1,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "DE-L3-3.10-rp",
+    "packId": "DE-L3-3.10",
+    "lens": "DE",
+    "level": "L3",
+    "itemId": "3.10",
+    "scene": "deliver a first formal performance warning, with HR’s agreed script.",
+    "goal": "warm opener, specific examples, clear expectations, support, next date.",
+    "persona": "a long-serving American employee who is surprised and defensive.",
+    "twist": "“Is this because I’m older than everyone else?”",
+    "pass": "stays calm, returns to behaviors and results, notes it for HR.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Opener",
+        "good": "Warm, sincere",
+        "bands": null
+      },
+      {
+        "area": "Specifics",
+        "good": "Dated examples",
+        "bands": null
+      },
+      {
+        "area": "Language",
+        "good": "Behaviors only",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“No. This is about the three missed reports. I’ll make sure HR hears your concern.”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Read the HR checklist once.",
+    "Rewrite one judgment about a person as a behavior.",
+    "Write notes from today’s hardest conversation in three lines."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "If you have a performance concern, meet your HR partner and agree the steps. Start notes today."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "Could you defend a performance decision with records?",
+    "scale": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "scaleFromContent": false,
+    "proof": "HR checklist completed.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/DE/DE-L3.md",
+    "headingLine": 1032,
+    "heading": "Lesson 3.10: Make tough calls fast, and fairly",
+    "v1Number": null
+  },
+  "flags": [
+    {
+      "kind": "legal_review",
+      "reason": "item 3.10 (whole item under review)"
+    },
+    {
+      "kind": "legal_review",
+      "reason": "mentions at-will employment",
+      "where": "cards[4], compare, quiz[3]"
+    }
+  ]
+}

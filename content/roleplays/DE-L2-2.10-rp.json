@@ -1,0 +1,42 @@
+{
+  "id": "DE-L2-2.10-rp",
+  "packId": "DE-L2-2.10",
+  "lens": "DE",
+  "level": "L2",
+  "itemId": "2.10",
+  "scene": "a three-person industry panel, then audience Q&A.",
+  "goal": "a strong opening line, one story, and calm answers.",
+  "persona": "a lively American moderator and a skeptical audience member.",
+  "twist": "“Isn’t German engineering just slow and expensive?”",
+  "pass": "smiles, agrees with what’s fair, reframes with a result.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Opening",
+      "good": "One clear brand line",
+      "bands": null
+    },
+    {
+      "area": "Story",
+      "good": "One result with a number",
+      "bands": null
+    },
+    {
+      "area": "Accent",
+      "good": "Confident, steady pace",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Sometimes slower up front. Then zero recalls. Here’s an example.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

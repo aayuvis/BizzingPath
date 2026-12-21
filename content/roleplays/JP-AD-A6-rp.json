@@ -1,0 +1,42 @@
+{
+  "id": "JP-AD-A6-rp",
+  "packId": "JP-AD-A6",
+  "lens": "JP",
+  "level": "AD",
+  "itemId": "A6",
+  "scene": "a private video call with a senior Japanese engineer whose report missed a critical issue.",
+  "goal": "give clear feedback, framed around the process, respectful of his experience, and agree a change.",
+  "persona": "senior, proud, very experienced engineer, Yamamoto-san.",
+  "twist": "he apologizes deeply and says it was entirely his fault.",
+  "pass": "private setting, process framing, respect shown, a change agreed, and a gracious response to the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Setting",
+      "good": "Private",
+      "bands": null
+    },
+    {
+      "area": "Framing",
+      "good": "Process, not person",
+      "bands": null
+    },
+    {
+      "area": "Respect",
+      "good": "Experience acknowledged",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Thank you. This is a process gap, not a personal one. Let’s fix it together.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

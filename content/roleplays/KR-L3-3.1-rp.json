@@ -1,0 +1,42 @@
+{
+  "id": "KR-L3-3.1-rp",
+  "packId": "KR-L3-3.1",
+  "lens": "KR",
+  "level": "L3",
+  "itemId": "3.1",
+  "scene": "your first kickoff with a new American team of supervisors.",
+  "goal": "set goal, owner, date and why; delegate the how; check understanding.",
+  "persona": "experienced, skeptical American shift supervisors.",
+  "twist": "one asks, “Is this target from you, or from Korea?”",
+  "pass": "all four parts; one say-back; an honest, unifying reply to the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Clarity",
+      "good": "Goal, owner, date, why",
+      "bands": null
+    },
+    {
+      "area": "Delegation",
+      "good": "Asks for their plan",
+      "bands": null
+    },
+    {
+      "area": "Check",
+      "good": "Say-back requested",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“It’s from headquarters, and I agree with it. Here’s why.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

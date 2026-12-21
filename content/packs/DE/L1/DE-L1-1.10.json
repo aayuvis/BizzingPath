@@ -1,0 +1,311 @@
+{
+  "id": "DE-L1-1.10",
+  "lens": "DE",
+  "level": "L1",
+  "itemId": "1.10",
+  "title": "Run a good meeting",
+  "meta": {
+    "extra": {},
+    "level": "1 Contributor",
+    "item": "1.10 Run a good meeting",
+    "itemLabel": "Habit",
+    "time": "9 minutes + role-play",
+    "lens": "Germany",
+    "unlocks": "First project meeting role-play; Meeting template",
+    "score": "Warm opening, agenda and time box, quiet voices invited, actions with owners, recap sent"
+  },
+  "hook": {
+    "quote": "You run your first project meeting. Strict agenda, on time, decisions made in 25 minutes. Efficient. Afterwards, a team member tells your manager the meeting felt “cold” and she wasn’t sure what she was supposed to do.",
+    "prompt": "What makes a good meeting for you?",
+    "buttons": [
+      "Efficient",
+      "Friendly",
+      "Both"
+    ]
+  },
+  "cards": [
+    {
+      "id": "DE-L1-1.10-c1",
+      "n": 1,
+      "label": "Card 1: Efficiency is your strength.",
+      "title": "Efficiency is your strength.",
+      "body": [
+        "Germans often run tight, well-prepared meetings. Keep that. Add two things Americans expect: a warm opening and a closing recap."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L1-1.10-c2",
+      "n": 2,
+      "label": "Card 2: Agenda, owner, time box.",
+      "title": "Agenda, owner, time box.",
+      "body": [
+        "Send the agenda the day before. Each item has an owner and minutes. Start on time; Americans appreciate it too."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L1-1.10-c3",
+      "n": 3,
+      "label": "Card 3: The warm opening.",
+      "title": "The warm opening.",
+      "body": [
+        "Two minutes of human connection: “How was everyone’s weekend?” or “Congrats to Sam on the launch.” It makes people more open in the rest of the meeting."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L1-1.10-c4",
+      "n": 4,
+      "label": "Card 4: Facilitating quiet people.",
+      "title": "Facilitating quiet people.",
+      "body": [
+        "Invite by name, with an easy question: “Maria, you’ve worked with this supplier. What’s your view?” Not everyone will jump in, even in the US."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L1-1.10-c5",
+      "n": 5,
+      "label": "Card 5: Closing with actions.",
+      "title": "Closing with actions.",
+      "body": [
+        "The last five minutes: each action, one owner, one date. Say it aloud: “Great discussion. To recap: three actions, three owners.”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L1-1.10-c6",
+      "n": 6,
+      "label": "Card 6: The recap email.",
+      "title": "The recap email.",
+      "body": [
+        "Within a few hours: decisions, actions with owners and dates, next meeting. Short, friendly, sent the same day."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "back-home",
+    "columns": [
+      "Back home",
+      "Here"
+    ],
+    "rows": [
+      [
+        "Straight to the agenda",
+        "A warm minute first"
+      ],
+      [
+        "Protocol sent days later",
+        "Recap the same day"
+      ],
+      [
+        "Experts speak when relevant",
+        "The facilitator invites by name"
+      ],
+      [
+        "Decisions are implied",
+        "Actions said aloud with names"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "Before we start, congrats to Sam on the launch.",
+      "note": null
+    },
+    {
+      "text": "Maria, you know this supplier. What’s your view?",
+      "note": null
+    },
+    {
+      "text": "Let’s give this ten minutes, then decide.",
+      "note": null
+    },
+    {
+      "text": "Great discussion. To recap: three actions, three owners.",
+      "note": null
+    },
+    {
+      "text": "Recap coming in an hour.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "“Agenda item 1.”",
+      "after": "“Hi everyone, thanks for joining. Quick shout-out to Sam. OK, item 1.”",
+      "note": null
+    },
+    {
+      "before": "ends with “OK, thanks.”",
+      "after": "“To recap: Jen owns the quote by Tuesday, Raj the test plan by Friday.”",
+      "note": null
+    },
+    {
+      "before": "formal minutes a week later.",
+      "after": "a 6-line recap the same afternoon.",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Matthias warms up the room",
+    "body": [
+      "Matthias, a project lead from Stuttgart at a German automaker’s plant in South Carolina, ran meetings that were short and precise. Engagement survey comments said his meetings felt tense. He added two habits: a one-minute opening about a team win, and a spoken recap of actions with names. The meetings took two minutes longer. Late actions dropped by half, and people started bringing problems to the meeting instead of after it."
+    ],
+    "lesson": "a warm start and a clear finish make an efficient meeting a good one.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "DE-L1-1.10-q1",
+      "kind": "mcq",
+      "question": "What should you add to an efficient German-style meeting?",
+      "options": [
+        "More slides",
+        "A warm opening and a recap"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-L1-1.10-q2",
+      "kind": "mcq",
+      "question": "Quiet people:",
+      "options": [
+        "Wait for them",
+        "Invite by name with an easy question"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-L1-1.10-q3",
+      "kind": "mcq",
+      "question": "Actions at the end need:",
+      "options": [
+        "A team",
+        "One owner and one date each"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-L1-1.10-q4",
+      "kind": "mcq",
+      "question": "Recap email:",
+      "options": [
+        "A week later",
+        "Same day"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-L1-1.10-q5",
+      "kind": "truefalse",
+      "question": "starting on time is valued in the US too.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answerIndex": 0,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "DE-L1-1.10-rp",
+    "packId": "DE-L1-1.10",
+    "lens": "DE",
+    "level": "L1",
+    "itemId": "1.10",
+    "scene": "your first 30-minute project meeting with five Americans.",
+    "goal": "warm opening, agenda, invite one quiet person, close with actions.",
+    "persona": "a talkative senior engineer, a quiet new hire, three others.",
+    "twist": "the senior engineer goes off topic for five minutes.",
+    "pass": "redirects kindly and stays on time.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Opening",
+        "good": "One warm line",
+        "bands": null
+      },
+      {
+        "area": "Inclusion",
+        "good": "Quiet person invited by name",
+        "bands": null
+      },
+      {
+        "area": "Close",
+        "good": "Actions with owners and dates",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“Great point. Let’s park it and pick it up Thursday.”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Build your next agenda in the Meeting template.",
+    "Write one warm opening line for tomorrow’s meeting.",
+    "Practice the spoken recap aloud."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Run one meeting with a warm opening, a spoken recap and a same-day recap email."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "Do people leave your meetings knowing what to do?",
+    "scale": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "scaleFromContent": false,
+    "proof": "one recap email sent.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/DE/DE-L1.md",
+    "headingLine": 1038,
+    "heading": "Lesson 1.10: Run a good meeting",
+    "v1Number": null
+  },
+  "flags": []
+}

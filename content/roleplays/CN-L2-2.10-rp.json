@@ -1,0 +1,42 @@
+{
+  "id": "CN-L2-2.10-rp",
+  "packId": "CN-L2-2.10",
+  "lens": "CN",
+  "level": "L2",
+  "itemId": "2.10",
+  "scene": "a 30-minute industry panel, Q&A section.",
+  "goal": "answer three audience questions in under 45 seconds each, point first.",
+  "persona": "a curious engineer, a skeptical customer, and an audience member who asks about US-China competition.",
+  "twist": "you don’t know the answer to one question.",
+  "pass": "point-first answers, a clean “I don’t know, here’s how I’d find out”, a neutral steer on the political question.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Clarity",
+      "good": "Point first, under 45 seconds",
+      "bands": null
+    },
+    {
+      "area": "Honesty",
+      "good": "“I don’t know” handled well",
+      "bands": null
+    },
+    {
+      "area": "Neutrality",
+      "good": "Calm steer back to expertise",
+      "bands": null
+    },
+    {
+      "area": "Voice",
+      "good": "Clear endings, steady pace",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

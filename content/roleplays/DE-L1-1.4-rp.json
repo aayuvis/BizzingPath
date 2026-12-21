@@ -1,0 +1,42 @@
+{
+  "id": "DE-L1-1.4-rp",
+  "packId": "DE-L1-1.4",
+  "lens": "DE",
+  "level": "L1",
+  "itemId": "1.4",
+  "scene": "a peer pushes a launch plan with an unrealistic test schedule.",
+  "goal": "disagree with bridge, data and an alternative.",
+  "persona": "a confident American program manager with VP support.",
+  "twist": "the peer says, “We don’t have time for German-style testing.”",
+  "pass": "no defensiveness; reframes on customer risk; offers a shorter test.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Bridge",
+      "good": "Shared goal stated first",
+      "bands": null
+    },
+    {
+      "area": "Data",
+      "good": "One specific fact",
+      "bands": null
+    },
+    {
+      "area": "Alternative",
+      "good": "A concrete proposal",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Fair. Let’s do a three-day test on the riskiest part.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

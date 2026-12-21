@@ -1,0 +1,42 @@
+{
+  "id": "CN-L1-1.12-rp",
+  "packId": "CN-L1-1.12",
+  "lens": "CN",
+  "level": "L1",
+  "itemId": "1.12",
+  "scene": "you have 10 minutes before a budget meeting. Use the AI coach to prepare.",
+  "goal": "get three likely questions, draft your one point, and say it aloud.",
+  "persona": "the in-app AI assistant, then a skeptical American finance partner in the meeting.",
+  "twist": "the finance partner asks a question the AI didn’t predict.",
+  "pass": "prep done in 10 minutes, point said in your words, a calm answer to the surprise.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Prep",
+      "good": "Three questions, one point",
+      "bands": null
+    },
+    {
+      "area": "Voice",
+      "good": "Sounds like you, not a machine",
+      "bands": null
+    },
+    {
+      "area": "Safety",
+      "good": "No confidential data in the prompt",
+      "bands": null
+    },
+    {
+      "area": "Recovery",
+      "good": "“Good question. Here’s what I know.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

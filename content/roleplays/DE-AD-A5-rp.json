@@ -1,0 +1,42 @@
+{
+  "id": "DE-AD-A5-rp",
+  "packId": "DE-AD-A5",
+  "lens": "DE",
+  "level": "AD",
+  "itemId": "A5",
+  "scene": "first call with a new German local lead for a cross-site project.",
+  "goal": "agree how you’ll work, ask about approvals, set a rhythm.",
+  "persona": "an experienced, cautious German team lead.",
+  "twist": "“This tool will need works council approval. That takes time.”",
+  "pass": "welcomes the information and plans for it.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Respect",
+      "good": "Treats the lead as the expert",
+      "bands": null
+    },
+    {
+      "area": "Approvals",
+      "good": "Asked early",
+      "bands": null
+    },
+    {
+      "area": "Rhythm",
+      "good": "Weekly call agreed",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Thanks for flagging it. How long should we plan, and how can I help?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

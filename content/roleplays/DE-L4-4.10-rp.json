@@ -1,0 +1,42 @@
+{
+  "id": "DE-L4-4.10-rp",
+  "packId": "DE-L4-4.10",
+  "lens": "DE",
+  "level": "L4",
+  "itemId": "4.10",
+  "scene": "defend your US budget to the group CFO from Germany.",
+  "goal": "show savings, then the investment case with payback.",
+  "persona": "a precise, cost-focused German CFO.",
+  "twist": "“Our European units grow without this marketing spend.”",
+  "pass": "calm, data-based answer on US market differences.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Savings",
+      "good": "Shown first",
+      "bands": null
+    },
+    {
+      "area": "Case",
+      "good": "Payback and risks",
+      "bands": null
+    },
+    {
+      "area": "Rigor",
+      "good": "Assumptions and sensitivities",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Europe has distributor reach we don’t. Here’s the US data.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

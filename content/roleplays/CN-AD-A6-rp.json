@@ -1,0 +1,42 @@
+{
+  "id": "CN-AD-A6-rp",
+  "packId": "CN-AD-A6",
+  "lens": "CN",
+  "level": "AD",
+  "itemId": "A6",
+  "scene": "a private call with a senior China-based engineer whose design has two serious flaws.",
+  "goal": "give clear, specific critique while protecting his face.",
+  "persona": "a respected, proud engineer with 15 years’ experience.",
+  "twist": "he says “My team followed your original requirements.”",
+  "pass": "private setting, shared goal, two specific points, acknowledges his point, agrees next steps.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Setting",
+      "good": "Private",
+      "bands": null
+    },
+    {
+      "area": "Frame",
+      "good": "Shared goal, reputation",
+      "bands": null
+    },
+    {
+      "area": "Clarity",
+      "good": "Two specific points",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "Acknowledges, no blame",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

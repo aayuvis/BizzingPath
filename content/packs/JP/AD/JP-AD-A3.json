@@ -1,0 +1,318 @@
+{
+  "id": "JP-AD-A3",
+  "lens": "JP",
+  "level": "AD",
+  "itemId": "A3",
+  "title": "Write the explicit brief",
+  "meta": {
+    "extra": {},
+    "level": "American door",
+    "item": "A3 Write the explicit brief",
+    "itemLabel": "Rule",
+    "time": "9 minutes + exercise",
+    "lens": "Japan",
+    "unlocks": "“Hand a feature to an offshore team” exercise; Brief template",
+    "score": "Context, goal, spec, quality standard, definition of done, understanding confirmed in writing"
+  },
+  "hook": {
+    "quote": "You tell your Tokyo team on a call: “Build a quick prototype of the dashboard, nothing fancy.” Three weeks later, they deliver a polished, fully tested product, two weeks later than you wanted. They had followed their own quality standard, because you didn’t state one.",
+    "prompt": "Do you brief Japanese teams verbally or in writing?",
+    "buttons": [
+      "Verbally",
+      "Both",
+      "In writing"
+    ]
+  },
+  "cards": [
+    {
+      "id": "JP-AD-A3-c1",
+      "n": 1,
+      "label": "Card 1: Japanese teams excel with detailed specs.",
+      "title": "Japanese teams excel with detailed specs.",
+      "body": [
+        "Many Japanese teams are outstanding at execution when the spec is clear and written. Vague direction often leads to either long clarification cycles or work built to a higher standard than you needed. Be explicit."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "JP-AD-A3-c2",
+      "n": 2,
+      "label": "Card 2: Context and goal.",
+      "title": "Context and goal.",
+      "body": [
+        "Start with why: the customer, the problem, the business goal. Japanese colleagues value understanding the purpose, and it helps them make good choices when the spec doesn’t cover something."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "JP-AD-A3-c3",
+      "n": 3,
+      "label": "Card 3: Definition of done.",
+      "title": "Definition of done.",
+      "body": [
+        "State exactly what “done” means: scope, quality level, test coverage, format, deadline in their time zone. “Prototype” means different things to different teams. “Done = clickable mockup, no testing, by Friday 5pm Japan time.”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "JP-AD-A3-c4",
+      "n": 4,
+      "label": "Card 4: Quality standards.",
+      "title": "Quality standards.",
+      "body": [
+        "Say which level of quality you need. If you want speed over polish, say so explicitly, or the team may default to a higher standard. “For this phase, 80% is enough. We’ll polish later.”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "JP-AD-A3-c5",
+      "n": 5,
+      "label": "Card 5: Confirming understanding.",
+      "title": "Confirming understanding.",
+      "body": [
+        "Ask the team to send back their understanding in writing, or a short plan. Don’t ask “Is that clear?” (the answer will be yes). Ask “Could you send me your plan by Wednesday?”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "JP-AD-A3-c6",
+      "n": 6,
+      "label": "Card 6: Send it in writing.",
+      "title": "Send it in writing.",
+      "body": [
+        "Always follow a call with the written brief. Written English is often easier for Japanese colleagues, and it can be translated and circulated internally for approval."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "their-norm",
+    "columns": [
+      "Their norm",
+      "Yours"
+    ],
+    "rows": [
+      [
+        "Detailed written spec expected",
+        "Quick verbal brief is normal"
+      ],
+      [
+        "High default quality standard",
+        "“Good enough” for early phases"
+      ],
+      [
+        "Purpose helps guide choices",
+        "Task-first instructions"
+      ],
+      [
+        "Confirm through a written plan",
+        "“Is that clear?”"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "The goal is to test the idea with three customers.",
+      "note": null
+    },
+    {
+      "text": "Done means: clickable mockup, no testing, by Friday 5pm Japan time.",
+      "note": null
+    },
+    {
+      "text": "For this phase, 80% is enough.",
+      "note": null
+    },
+    {
+      "text": "Could you send me your plan by Wednesday?",
+      "note": null
+    },
+    {
+      "text": "Here’s the written brief from our call.",
+      "note": null
+    },
+    {
+      "text": "If anything is unclear, please list questions and I’ll answer within a day.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "“Build a quick prototype, nothing fancy.”",
+      "after": "“Done = clickable mockup, no testing, by Friday 5pm Japan time.”",
+      "note": null
+    },
+    {
+      "before": "“Is that clear?” (“Hai.”)",
+      "after": "“Could you send me your plan by Wednesday?”",
+      "note": null
+    },
+    {
+      "before": "(verbal brief only)",
+      "after": "(one-page written brief after every call)",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Kobayashi-san’s polished prototype",
+    "body": [
+      "Ryan, a product manager in Austin, kept getting beautiful but late deliveries from Kobayashi-san’s team in Tokyo. He realized his briefs never stated a quality level. He started using a one-page brief: goal, customer, scope, quality level, definition of done, deadline in Japan time. He asked Kobayashi-san to reply with a short plan. The next prototype arrived on time and exactly as rough as he needed. Kobayashi-san told him the brief saved his team a week of guessing."
+    ],
+    "lesson": "a written, explicit brief lets a strong Japanese team deliver exactly what you need.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "JP-AD-A3-q1",
+      "kind": "mcq",
+      "question": "Japanese teams often excel with?",
+      "options": [
+        "Vague direction",
+        "Detailed written specs",
+        "No direction"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "JP-AD-A3-q2",
+      "kind": "mcq",
+      "question": "If you want speed over polish, you should?",
+      "options": [
+        "Assume they know",
+        "Say so explicitly",
+        "Say nothing"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "JP-AD-A3-q3",
+      "kind": "mcq",
+      "question": "Best way to confirm understanding?",
+      "options": [
+        "“Is that clear?”",
+        "Ask for a written plan",
+        "Assume"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "JP-AD-A3-q4",
+      "kind": "mcq",
+      "question": "A definition of done includes?",
+      "options": [
+        "Scope, quality, format, deadline in their time zone",
+        "“ASAP”",
+        "Only a title"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "JP-AD-A3-q5",
+      "kind": "truefalse",
+      "question": "“prototype” means the same thing to every team.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answerIndex": 1,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "JP-AD-A3-rp",
+    "packId": "JP-AD-A3",
+    "lens": "JP",
+    "level": "AD",
+    "itemId": "A3",
+    "scene": "hand a new feature to a Japanese engineering team on a video call, then write the brief.",
+    "goal": "give context, goal, scope, quality level, definition of done, and ask for a plan.",
+    "persona": "careful team lead, Kobayashi-san, who asks detailed questions.",
+    "twist": "“What should we do if the spec doesn’t cover a case?”",
+    "pass": "complete written brief, quality level stated, plan requested, a clear rule for the twist.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Context",
+        "good": "Purpose stated",
+        "bands": null
+      },
+      {
+        "area": "Done",
+        "good": "Scope, quality, deadline",
+        "bands": null
+      },
+      {
+        "area": "Confirmation",
+        "good": "Written plan requested",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“Choose what best serves the goal, note it, and tell me in the daily update.”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Rewrite one recent verbal request as a one-page brief.",
+    "Add a quality level to one brief.",
+    "Replace one “Is that clear?” with a request for a plan."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Send your next request to a Japanese team as a written brief using the template. Log the turnaround."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "How explicit are your briefs?",
+    "scale": [
+      "Vague",
+      "Sometimes",
+      "Mostly",
+      "Always"
+    ],
+    "scaleFromContent": true,
+    "proof": "one sent brief.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/JP/JP-AD.md",
+    "headingLine": 251,
+    "heading": "Lesson A3: Write the explicit brief",
+    "v1Number": null
+  },
+  "flags": []
+}

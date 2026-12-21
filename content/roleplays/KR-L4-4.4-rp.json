@@ -1,0 +1,42 @@
+{
+  "id": "KR-L4-4.4-rp",
+  "packId": "KR-L4-4.4",
+  "lens": "KR",
+  "level": "L4",
+  "itemId": "4.4",
+  "scene": "board Q&A on a $600 million expansion.",
+  "goal": "open in five minutes, handle three tough questions, secure support.",
+  "persona": "one supportive Korean director, one skeptical US partner director, one independent director focused on risk.",
+  "twist": "the US partner director says, “It feels like this was decided in Seoul.”",
+  "pass": "clear opening; data-based answers; respectful answer to the twist that shows partnership.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Opening",
+      "good": "Decision, three reasons, risk",
+      "bands": null
+    },
+    {
+      "area": "Answers",
+      "good": "Short, data-based",
+      "bands": null
+    },
+    {
+      "area": "Partnership",
+      "good": "Partner’s input visible in the plan",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Seoul supports it; the board decides. Here’s how your input shaped it.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

@@ -1,0 +1,42 @@
+{
+  "id": "DE-L4-4.5-rp",
+  "packId": "DE-L4-4.5",
+  "lens": "DE",
+  "level": "L4",
+  "itemId": "4.5",
+  "scene": "negotiate a three-year supply deal with a US partner.",
+  "goal": "anchor, trade concessions, hold your walk-away, keep warmth.",
+  "persona": "a tough, friendly American procurement VP with a deadline.",
+  "twist": "“We need an answer by 5pm or we go with your competitor.”",
+  "pass": "stays calm, tests the deadline, holds the walk-away.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Anchor",
+      "good": "Ambitious, value-based",
+      "bands": null
+    },
+    {
+      "area": "Trades",
+      "good": "Each concession conditional",
+      "bands": null
+    },
+    {
+      "area": "Silence",
+      "good": "Used after key asks",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“We want this deal. If the 5pm is firm, here’s our final offer with the volume.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

@@ -1,0 +1,42 @@
+{
+  "id": "IN-L1-1.1-rp",
+  "packId": "IN-L1-1.1",
+  "lens": "IN",
+  "level": "L1",
+  "itemId": "1.1",
+  "scene": "an elevator ride with an AI VP. She asks “Where are we on the migration?”",
+  "goal": "bottom line plus up to three points in under 30 seconds.",
+  "persona": "busy, warm, distracted American VP who checks her phone if you ramble.",
+  "twist": "she asks “Why?” after your answer.",
+  "pass": "answer in the first sentence, one clear reason for the twist, total under 45 seconds.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Bottom line",
+      "good": "Status in the first sentence",
+      "bands": null
+    },
+    {
+      "area": "Structure",
+      "good": "Three points or fewer",
+      "bands": null
+    },
+    {
+      "area": "Time",
+      "good": "Under 30 seconds before the twist",
+      "bands": null
+    },
+    {
+      "area": "Why",
+      "good": "One main reason, not a timeline",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

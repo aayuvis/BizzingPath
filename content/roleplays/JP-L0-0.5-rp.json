@@ -1,0 +1,42 @@
+{
+  "id": "JP-L0-0.5-rp",
+  "packId": "JP-L0-0.5",
+  "lens": "JP",
+  "level": "L0",
+  "itemId": "0.5",
+  "scene": "the subsidiary CEO stops you in the hallway and asks how things are going.",
+  "goal": "in 60 seconds, use his first name, give one result and make one ask.",
+  "persona": "friendly, fast American CEO who will walk away after a minute.",
+  "twist": "he asks “What would you change here if you could?”",
+  "pass": "first name, result with a number, a clear ask, and one honest suggestion for the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Name",
+      "good": "First name, no -san, no title",
+      "bands": null
+    },
+    {
+      "area": "Point",
+      "good": "One result with a number",
+      "bands": null
+    },
+    {
+      "area": "Ask",
+      "good": "One specific request",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "One concrete change, stated calmly",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

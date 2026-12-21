@@ -1,0 +1,326 @@
+{
+  "id": "CN-L2-2.5",
+  "lens": "CN",
+  "level": "L2",
+  "itemId": "2.5",
+  "title": "Ask, and negotiate",
+  "meta": {
+    "extra": {},
+    "level": "2 Career",
+    "item": "2.5 Ask, and negotiate",
+    "itemLabel": "Move",
+    "time": "10 minutes + role-play",
+    "lens": "China",
+    "unlocks": "“Counter an offer” role-play; Comp calculator",
+    "score": "One warm counter with market data, total pay understood, no extreme anchor"
+  },
+  "hook": {
+    "quote": "A recruiter offers you $145,000. You either say “Thank you, I accept” on the spot, grateful, or you push hard three times like a market bargain, and the recruiter goes quiet. Neither feels right.",
+    "prompt": "What did you do last time you got an offer?",
+    "buttons": [
+      "Accepted",
+      "Countered once",
+      "Haggled hard"
+    ]
+  },
+  "cards": [
+    {
+      "id": "CN-L2-2.5-c1",
+      "n": 1,
+      "label": "Card 1: Negotiating an offer.",
+      "title": "Negotiating an offer.",
+      "body": [
+        "Most US offers have room. Expect to counter once, warmly, with data. Many China-born professionals either don’t negotiate at all, or haggle hard in rounds, which can sour the relationship here. One good counter is the norm."
+      ],
+      "bullets": [
+        "“I’m excited about this role. Based on market data for this level in Seattle, I was expecting closer to $165K. Can we get there?”"
+      ],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-L2-2.5-c2",
+      "n": 2,
+      "label": "Card 2: Total pay: base, bonus, equity.",
+      "title": "Total pay: base, bonus, equity.",
+      "body": [
+        "Compare the whole package. Base salary, target bonus, equity (RSUs and a vesting schedule, often over four years), sign-on bonus, and benefits. A lower base with more equity may be worth more, or less. Use the Comp calculator."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-L2-2.5-c3",
+      "n": 3,
+      "label": "Card 3: Asking for a raise.",
+      "title": "Asking for a raise.",
+      "body": [
+        "Ask before budgets are set, often two to three months before the review cycle. Bring evidence and a market number. Say what you want, then stop talking."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-L2-2.5-c4",
+      "n": 4,
+      "label": "Card 4: Asking for a role.",
+      "title": "Asking for a role.",
+      "body": [
+        "Want to lead a project or move teams? Ask directly with a reason: “I’d like to lead the next launch. Here’s why I’m ready.”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-L2-2.5-c5",
+      "n": 5,
+      "label": "Card 5: Visa-safe tactics.",
+      "title": "Visa-safe tactics.",
+      "body": [
+        "If your work authorization depends on your employer, the stakes of a negotiation can feel higher. Negotiating politely is normal and rarely costs an offer. For anything about how a job change or offer affects your status, speak to an immigration attorney before you decide. This app does not ask about or store your visa status."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "back-home",
+    "columns": [
+      "Back home",
+      "Here"
+    ],
+    "rows": [
+      [
+        "Accept to show gratitude, or haggle hard",
+        "Counter once, warmly, with data"
+      ],
+      [
+        "Salary rarely discussed openly",
+        "Market data is easy to find"
+      ],
+      [
+        "Bonus at year end",
+        "Base, bonus, equity, vesting"
+      ],
+      [
+        "Raises come from the boss",
+        "Raises are asked for, with evidence"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "I’m excited about the role. Can we discuss the package?",
+      "note": null
+    },
+    {
+      "text": "Market data for this level suggests $160K to $170K.",
+      "note": null
+    },
+    {
+      "text": "Is there flexibility on base or sign-on?",
+      "note": null
+    },
+    {
+      "text": "Can you walk me through the equity and vesting?",
+      "note": null
+    },
+    {
+      "text": "I’d like to discuss my pay ahead of the cycle. Here’s my case.",
+      "note": null
+    },
+    {
+      "text": "I’d like to lead the next launch. Here’s why I’m ready.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "“Thank you so much, I accept.”",
+      "after": "“Thank you. I’m excited. Based on market data, I was hoping for $165K. Can we get there?”",
+      "note": null
+    },
+    {
+      "before": "three rounds of hard counters.",
+      "after": "one counter with data, then a decision.",
+      "note": null
+    },
+    {
+      "before": "compares only base salary.",
+      "after": "compares base, bonus, four-year equity and sign-on.",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Xin and the counter",
+    "body": [
+      "Xin, a software engineer from Hefei, got her first senior offer from a fintech in New York. Her instinct was to accept at once; the money was more than she had expected, and asking felt ungrateful. A friend from her alumni group urged her to haggle hard. A mentor suggested a middle path: one counter, warm, with data. Xin wrote: “I’m excited to join. For this level in New York, market data suggests $185K. Can we get closer?” The recruiter came back with $178K and a $20K sign-on. Xin accepted the same day, and the relationship started well."
+    ],
+    "lesson": "one warm, data-backed counter is normal, safe and expected.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "CN-L2-2.5-q1",
+      "kind": "mcq",
+      "question": "You get a fair offer. Best first move?",
+      "options": [
+        "Accept immediately",
+        "One warm counter with data",
+        "Three hard counters"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "CN-L2-2.5-q2",
+      "kind": "mcq",
+      "question": "Total pay includes:",
+      "options": [
+        "Base only",
+        "Base, bonus, equity, sign-on, benefits",
+        "Base and holidays"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "CN-L2-2.5-q3",
+      "kind": "mcq",
+      "question": "When should you ask for a raise?",
+      "options": [
+        "After the review",
+        "Before budgets are set",
+        "Never"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "CN-L2-2.5-q4",
+      "kind": "mcq",
+      "question": "After stating your number, you:",
+      "options": [
+        "Explain at length",
+        "Stop and listen",
+        "Apologize"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "CN-L2-2.5-q5",
+      "kind": "mcq",
+      "question": "Who answers how an offer affects your visa?",
+      "options": [
+        "The recruiter",
+        "An immigration attorney",
+        "This app"
+      ],
+      "answerIndex": 1,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "CN-L2-2.5-rp",
+    "packId": "CN-L2-2.5",
+    "lens": "CN",
+    "level": "L2",
+    "itemId": "2.5",
+    "scene": "a recruiter call with a written offer.",
+    "goal": "counter once, warmly, on total pay, with one market data point.",
+    "persona": "friendly American recruiter who says “This is already at the top of the band.”",
+    "twist": "she asks “What’s your current salary?” (In many US states, employers may not ask; a polite deflection works anywhere.)",
+    "pass": "warm tone, one clear number, a polite deflection, questions about equity.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Counter",
+        "good": "One number, with data",
+        "bands": null
+      },
+      {
+        "area": "Tone",
+        "good": "Warm and excited",
+        "bands": null
+      },
+      {
+        "area": "Deflection",
+        "good": "“I’d rather focus on the value of this role”",
+        "bands": null
+      },
+      {
+        "area": "Total pay",
+        "good": "Asked about equity and bonus",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Look up market pay for your level and city.",
+    "Run one offer through the Comp calculator.",
+    "Say your counter line aloud three times.",
+    "Practice stopping after your number.",
+    "Write your raise case in five bullets."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Find your market range and write your counter or raise script. Log it."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "How confident are you negotiating pay?",
+    "scale": [
+      "Not at all",
+      "Somewhat",
+      "Mostly",
+      "Fully"
+    ],
+    "scaleFromContent": true,
+    "proof": "a saved script and a market range.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/CN/CN-L2.md",
+    "headingLine": 485,
+    "heading": "Lesson 2.5: Ask, and negotiate",
+    "v1Number": null
+  },
+  "flags": [
+    {
+      "kind": "legal_review",
+      "reason": "item 2.5 (whole item under review)"
+    },
+    {
+      "kind": "legal_review",
+      "reason": "mentions visas",
+      "where": "cards[4], quiz[4]"
+    },
+    {
+      "kind": "legal_review",
+      "reason": "mentions immigration",
+      "where": "cards[4], quiz[4]"
+    }
+  ]
+}

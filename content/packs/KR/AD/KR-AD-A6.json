@@ -1,0 +1,302 @@
+{
+  "id": "KR-AD-A6",
+  "lens": "KR",
+  "level": "AD",
+  "itemId": "A6",
+  "title": "Praise specifically, criticize privately",
+  "meta": {
+    "extra": {},
+    "level": "American door",
+    "item": "A6 Praise specifically, criticize privately",
+    "itemLabel": "Rule",
+    "time": "8 minutes + role-play",
+    "lens": "South Korea",
+    "unlocks": "“Give critical feedback to a senior Korean engineer” role-play",
+    "score": "Critique private, face preserved, specific praise, clear standard"
+  },
+  "hook": {
+    "quote": "In a team meeting with 12 people, you point out errors in a Korean senior engineer’s analysis. He goes silent. Afterwards he avoids you for weeks, and a Korean colleague tells you he “lost face badly”.",
+    "prompt": "Where do you usually give critical feedback?",
+    "buttons": [
+      "In the meeting",
+      "One-on-one",
+      "In writing"
+    ]
+  },
+  "cards": [
+    {
+      "id": "KR-AD-A6-c1",
+      "n": 1,
+      "label": "Card 1: Face and dignity.",
+      "title": "Face and dignity.",
+      "body": [
+        "Face (chemyeon) matters a lot in Korean work culture, especially for senior people. Public criticism can feel humiliating, not just uncomfortable. It can damage the relationship for a long time."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-AD-A6-c2",
+      "n": 2,
+      "label": "Card 2: Feedback for Korean colleagues.",
+      "title": "Feedback for Korean colleagues.",
+      "body": [
+        "Critique one-on-one. Start with respect for their experience. Be clear about the issue and the standard. Frame it as a shared problem: “I think we can strengthen this together.”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-AD-A6-c3",
+      "n": 3,
+      "label": "Card 3: Praise that lands.",
+      "title": "Praise that lands.",
+      "body": [
+        "Praise the team in public, and name individuals specifically. For senior Koreans, praise in front of their own boss or Seoul can be especially valuable. Specific beats general: “Your root-cause analysis saved us two weeks.”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-AD-A6-c4",
+      "n": 4,
+      "label": "Card 4: Use the hierarchy wisely.",
+      "title": "Use the hierarchy wisely.",
+      "body": [
+        "For a junior Korean colleague, consider whether to involve their Korean manager. Sometimes the feedback lands better through them. Ask the manager first."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-AD-A6-c5",
+      "n": 5,
+      "label": "Card 5: Expect less pushback, not less feeling.",
+      "title": "Expect less pushback, not less feeling.",
+      "body": [
+        "A Korean colleague may accept feedback quietly. That doesn’t mean it didn’t hurt or that they agree. Check in a day later."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "their-norm",
+    "columns": [
+      "Their norm",
+      "Yours"
+    ],
+    "rows": [
+      [
+        "Public criticism means loss of face",
+        "Public critique is normal"
+      ],
+      [
+        "Praise in front of seniors matters",
+        "Praise is casual"
+      ],
+      [
+        "Quiet acceptance",
+        "Visible debate"
+      ],
+      [
+        "Feedback often through the hierarchy",
+        "Feedback directly"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "Do you have ten minutes, just us?",
+      "note": null
+    },
+    {
+      "text": "Your experience here is valuable. I’d like your view on one gap.",
+      "note": null
+    },
+    {
+      "text": "I think we can strengthen this together.",
+      "note": null
+    },
+    {
+      "text": "Your root-cause analysis saved us two weeks.",
+      "note": "in public"
+    },
+    {
+      "text": "I mentioned your work to the VP yesterday.",
+      "note": null
+    },
+    {
+      "text": "How did you feel about our conversation yesterday?",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "points out errors in a 12-person meeting.",
+      "after": "a private conversation the same day.",
+      "note": null
+    },
+    {
+      "before": "“Great job, team.”",
+      "after": "“Ji-sung’s analysis saved two weeks.”",
+      "note": null
+    },
+    {
+      "before": "takes silence as agreement.",
+      "after": "checks in the next day.",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Kevin and the senior engineer",
+    "body": [
+      "Kevin, an American quality director at a Korean-owned plant in Alabama, publicly questioned a senior Korean engineer’s data in a review. The engineer, Ji-sung, stopped sharing information with Kevin’s team. A Korean HR manager explained the face issue. Kevin apologized privately, asked for Ji-sung’s help understanding the data, and later praised his work in front of the plant president. Ji-sung became one of Kevin’s most reliable partners."
+    ],
+    "lesson": "praise in public, critique in private, and the relationship survives the hard conversations.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "KR-AD-A6-q1",
+      "kind": "mcq",
+      "question": "Critical feedback to a senior Korean colleague should be:",
+      "options": [
+        "In the meeting",
+        "One-on-one"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "KR-AD-A6-q2",
+      "kind": "mcq",
+      "question": "Face (chemyeon) means:",
+      "options": [
+        "Dignity and reputation",
+        "Appearance"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "KR-AD-A6-q3",
+      "kind": "mcq",
+      "question": "Praise that lands for a senior Korean colleague:",
+      "options": [
+        "Specific, in front of their boss",
+        "General"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "KR-AD-A6-q4",
+      "kind": "mcq",
+      "question": "Quiet acceptance of feedback means:",
+      "options": [
+        "Full agreement",
+        "Check in later"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "KR-AD-A6-q5",
+      "kind": "mcq",
+      "question": "For a junior Korean colleague, consider:",
+      "options": [
+        "Involving their Korean manager",
+        "Public criticism"
+      ],
+      "answerIndex": 0,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "KR-AD-A6-rp",
+    "packId": "KR-AD-A6",
+    "lens": "KR",
+    "level": "AD",
+    "itemId": "A6",
+    "scene": "give critical feedback to a senior Korean engineer whose report has a major error.",
+    "goal": "private, respectful, clear on the standard, shared fix.",
+    "persona": "proud, experienced Korean senior engineer.",
+    "twist": "he says, “In Korea, this method was always accepted.”",
+    "pass": "face preserved; standard clear; respectful reply to the twist.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Privacy",
+        "good": "One-on-one",
+        "bands": null
+      },
+      {
+        "area": "Respect",
+        "good": "Acknowledges experience",
+        "bands": null
+      },
+      {
+        "area": "Clarity",
+        "good": "Issue and standard stated",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“I respect that. Here, the customer requires X. Can we adapt it together?”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Give one specific public praise to a Korean colleague.",
+    "Plan one private feedback conversation.",
+    "Write one shared-problem opener."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Praise one Korean colleague specifically in front of their boss. Log the reaction."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "Do you critique privately and praise publicly?",
+    "scale": [
+      "Rarely",
+      "Sometimes",
+      "Usually",
+      "Always"
+    ],
+    "scaleFromContent": true,
+    "proof": "one logged private feedback conversation.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/KR/KR-AD.md",
+    "headingLine": 580,
+    "heading": "Lesson A6: Praise specifically, criticize privately",
+    "v1Number": null
+  },
+  "flags": []
+}

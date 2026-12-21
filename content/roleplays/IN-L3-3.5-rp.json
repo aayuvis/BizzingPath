@@ -1,0 +1,42 @@
+{
+  "id": "IN-L3-3.5-rp",
+  "packId": "IN-L3-3.5",
+  "lens": "IN",
+  "level": "L3",
+  "itemId": "3.5",
+  "scene": "a 1:1 with your AI boss after a missed milestone. She wants to name your junior engineer in the VP update.",
+  "goal": "take accountability, protect the engineer, propose a fix, keep your boss on side.",
+  "persona": "stressed, results-driven American director.",
+  "twist": "“If I don’t name someone, it looks like I’m covering.”",
+  "pass": "you offer to own it in the update yourself, with the fix, and explain why that protects her too.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Ownership",
+      "good": "“It’s mine” said early",
+      "bands": null
+    },
+    {
+      "area": "Shield",
+      "good": "Junior not named upward",
+      "bands": null
+    },
+    {
+      "area": "Fix",
+      "good": "A specific process change",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "Frames it as protecting the boss",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

@@ -1,0 +1,42 @@
+{
+  "id": "DE-L1-1.5-rp",
+  "packId": "DE-L1-1.5",
+  "lens": "DE",
+  "level": "L1",
+  "itemId": "1.5",
+  "scene": "a 12-person leadership review on a product launch.",
+  "goal": "one point before minute 10, built on someone else, with business impact.",
+  "persona": "a fast-moving VP and eleven AI voices.",
+  "twist": "the VP asks, “So what does that mean for the launch?”",
+  "pass": "a one-line business answer.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Timing",
+      "good": "Before minute 10",
+      "bands": null
+    },
+    {
+      "area": "Link",
+      "good": "Builds on another speaker",
+      "bands": null
+    },
+    {
+      "area": "Impact",
+      "good": "A business number",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“We can launch, with a fix on part 3 by May.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

@@ -1,0 +1,316 @@
+{
+  "id": "DE-L2-2.5",
+  "lens": "DE",
+  "level": "L2",
+  "itemId": "2.5",
+  "title": "Ask, and negotiate",
+  "meta": {
+    "extra": {},
+    "level": "2 Career",
+    "item": "2.5 Ask, and negotiate",
+    "itemLabel": "Move",
+    "time": "12 minutes + role-play",
+    "lens": "Germany",
+    "unlocks": "Counter-offer role-play; Comp calculator",
+    "score": "Counter made once, politely, with data; total pay considered; warm tone kept"
+  },
+  "hook": {
+    "quote": "You get a US job offer. The salary is fine, so you accept the same day, as you would with a fixed band at home. A month later, a colleague hired at the same level mentions he negotiated a $15,000 signing bonus and more equity.",
+    "prompt": "Have you ever negotiated an offer?",
+    "buttons": [
+      "Never",
+      "Once",
+      "Always"
+    ]
+  },
+  "cards": [
+    {
+      "id": "DE-L2-2.5-c1",
+      "n": 1,
+      "label": "Card 1: US offers are negotiable.",
+      "title": "US offers are negotiable.",
+      "body": [
+        "Many Germans expect fixed salary bands and tariff tables, especially in companies with collective agreements. Most US offers have room in base, bonus, equity, signing bonus or start date. Recruiters often expect one counter."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L2-2.5-c2",
+      "n": 2,
+      "label": "Card 2: Total pay: base, bonus, equity.",
+      "title": "Total pay: base, bonus, equity.",
+      "body": [
+        "Compare the full package: base salary, target bonus, equity (stock or RSUs, with a vesting schedule), signing bonus, 401(k) match, health plan cost and PTO. Use the Comp calculator to see the total. For tax questions, ask a tax adviser."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L2-2.5-c3",
+      "n": 3,
+      "label": "Card 3: Negotiating an offer.",
+      "title": "Negotiating an offer.",
+      "body": [
+        "Thank them, show enthusiasm, then counter once with data: “I’m excited about the role. Based on market data for this level in Atlanta, I was expecting closer to $150,000. Is there flexibility?” Then stop talking."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L2-2.5-c4",
+      "n": 4,
+      "label": "Card 4: Asking for a raise.",
+      "title": "Asking for a raise.",
+      "body": [
+        "Time it after a visible win or before budget season. Bring your brag doc and market data. Ask for a number, not “something more”."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L2-2.5-c5",
+      "n": 5,
+      "label": "Card 5: Asking for a role.",
+      "title": "Asking for a role.",
+      "body": [
+        "Germans often wait to be offered the next role. In the US, ask: “I’d like to be considered for the plant manager role. What would you need to see?”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L2-2.5-c6",
+      "n": 6,
+      "label": "Card 6: Warm and firm.",
+      "title": "Warm and firm.",
+      "body": [
+        "German negotiation is often factual and fair, which is good. Add warmth: enthusiasm for the job, appreciation for the offer. Hard facts plus a friendly tone works best."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "back-home",
+    "columns": [
+      "Back home",
+      "Here"
+    ],
+    "rows": [
+      [
+        "Fixed bands, little negotiation",
+        "One counter is expected"
+      ],
+      [
+        "Salary is the package",
+        "Base, bonus, equity, signing bonus"
+      ],
+      [
+        "Wait to be offered a role",
+        "Ask to be considered"
+      ],
+      [
+        "Raise follows the tariff cycle",
+        "Raise follows a well-timed ask"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "I’m excited about the role. Is there flexibility on the base?",
+      "note": null
+    },
+    {
+      "text": "Based on market data, I was expecting closer to $150,000.",
+      "note": null
+    },
+    {
+      "text": "If the base is fixed, could we look at a signing bonus or equity?",
+      "note": null
+    },
+    {
+      "text": "I’d like to be considered for the plant manager role.",
+      "note": null
+    },
+    {
+      "text": "Given the results this year, I’d like to discuss a raise to $135,000.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "accepts on the spot.",
+      "after": "thanks them, asks for a day, counters once with data.",
+      "note": null
+    },
+    {
+      "before": "compares only base salary.",
+      "after": "compares total pay in the Comp calculator.",
+      "note": null
+    },
+    {
+      "before": "“Maybe I could get a bit more?”",
+      "after": "“I’d like to discuss a raise to $135,000. Here’s why.”",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Jana’s counter",
+    "body": [
+      "Jana, a data engineer from Leipzig, got an offer from a logistics company in Atlanta. Used to fixed bands, she planned to accept. A friend suggested one polite counter. Jana thanked the recruiter, said how much she wanted the job, and asked about the base with market data in hand. The recruiter came back with $8,000 more and a $10,000 signing bonus. Jana started with a better package and no damage to the relationship."
+    ],
+    "lesson": "in the US, one polite, data-based counter is part of saying yes.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "DE-L2-2.5-q1",
+      "kind": "mcq",
+      "question": "Most US offers are:",
+      "options": [
+        "Fixed",
+        "Negotiable"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-L2-2.5-q2",
+      "kind": "mcq",
+      "question": "Best counter:",
+      "options": [
+        "“I need more.”",
+        "“Based on market data, I was expecting X. Is there flexibility?”"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-L2-2.5-q3",
+      "kind": "mcq",
+      "question": "If the base is fixed, ask about:",
+      "options": [
+        "Nothing",
+        "Signing bonus or equity"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-L2-2.5-q4",
+      "kind": "mcq",
+      "question": "Best time to ask for a raise:",
+      "options": [
+        "Randomly",
+        "After a visible win or before budget season"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-L2-2.5-q5",
+      "kind": "truefalse",
+      "question": "countering once usually harms the relationship.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answerIndex": 1,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "DE-L2-2.5-rp",
+    "packId": "DE-L2-2.5",
+    "lens": "DE",
+    "level": "L2",
+    "itemId": "2.5",
+    "scene": "a recruiter calls with an offer below your target.",
+    "goal": "thank, show enthusiasm, counter once with data, discuss total pay.",
+    "persona": "a friendly American recruiter with a fixed budget for base.",
+    "twist": "“The base is the top of the band.”",
+    "pass": "pivots calmly to signing bonus, equity or a 6-month review.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Warmth",
+        "good": "Enthusiasm stated first",
+        "bands": null
+      },
+      {
+        "area": "Data",
+        "good": "Market number cited",
+        "bands": null
+      },
+      {
+        "area": "Silence",
+        "good": "Stops talking after the ask",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“Understood. Could we look at a signing bonus?”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Look up market pay for your role and city.",
+    "Put your current package into the Comp calculator.",
+    "Practice your counter line aloud three times."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Write your raise or role ask in three sentences, with data. Book the conversation."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "Could you counter an offer calmly?",
+    "scale": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "scaleFromContent": false,
+    "proof": "Comp calculator completed and counter rehearsed.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/DE/DE-L2.md",
+    "headingLine": 461,
+    "heading": "Lesson 2.5: Ask, and negotiate",
+    "v1Number": null
+  },
+  "flags": [
+    {
+      "kind": "legal_review",
+      "reason": "item 2.5 (whole item under review)"
+    }
+  ]
+}

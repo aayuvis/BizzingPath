@@ -1,0 +1,308 @@
+{
+  "id": "CN-AD-A5",
+  "lens": "CN",
+  "level": "AD",
+  "itemId": "A5",
+  "title": "Grow the local lead",
+  "meta": {
+    "extra": {},
+    "level": "American door",
+    "item": "A5 Grow the local lead",
+    "itemLabel": "Rule",
+    "time": "9 minutes + role-play",
+    "lens": "China",
+    "unlocks": "“First call with a new local lead” role-play",
+    "score": "Lead chosen well, trust built, requests routed through the lead, lead credited in front of their team"
+  },
+  "hook": {
+    "quote": "You need a bug fixed fast, so you message a junior engineer in Shanghai directly, skipping her team lead. She fixes it. The next week, the team lead is cool and formal with you, and the junior engineer stops answering your messages.",
+    "prompt": "What did you break?",
+    "buttons": [
+      "The process",
+      "The lead’s face",
+      "Nothing"
+    ]
+  },
+  "cards": [
+    {
+      "id": "CN-AD-A5-c1",
+      "n": 1,
+      "label": "Card 1: Authority flows through one person.",
+      "title": "Authority flows through one person.",
+      "body": [
+        "In many Chinese teams, authority and communication run through one trusted lead. Bypassing them can cause loss of face for the lead, and puts the junior person in a hard spot."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-AD-A5-c2",
+      "n": 2,
+      "label": "Card 2: Choosing the lead.",
+      "title": "Choosing the lead.",
+      "body": [
+        "Look for someone with technical respect, good English or a good translator, and the trust of the team. Ask the team’s senior manager who that person is. Agree the role explicitly."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-AD-A5-c3",
+      "n": 3,
+      "label": "Card 3: Building trust.",
+      "title": "Building trust.",
+      "body": [
+        "Relationships matter more than process at first. A regular 1:1 with the lead, small talk about their city and family (if they share), and a visit in person if you can. Keep every promise; trust is built slowly and lost fast."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-AD-A5-c4",
+      "n": 4,
+      "label": "Card 4: Working through the lead.",
+      "title": "Working through the lead.",
+      "body": [
+        "Route requests through the lead, even urgent ones: “Urgent: can your team fix this today? Who’s best placed?” Let the lead assign. If you must contact someone directly, copy the lead."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-AD-A5-c5",
+      "n": 5,
+      "label": "Card 5: Crediting the lead.",
+      "title": "Crediting the lead.",
+      "body": [
+        "Thank the lead in front of their team and their boss. Public credit for the team, not only the individual, lands well. It makes the lead stronger, which makes your work faster."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "their-norm",
+    "columns": [
+      "Their norm",
+      "Yours"
+    ],
+    "rows": [
+      [
+        "Requests go through the lead",
+        "Go to whoever can do it"
+      ],
+      [
+        "Bypassing = loss of face",
+        "Bypassing = efficiency"
+      ],
+      [
+        "Trust before process",
+        "Process before trust"
+      ],
+      [
+        "Team credit matters",
+        "Individual credit matters"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "Urgent one: can your team fix this today? Who’s best placed?",
+      "note": null
+    },
+    {
+      "text": "I’ll route everything through you. Is that the best way?",
+      "note": null
+    },
+    {
+      "text": "Thank you, and please thank the team for me.",
+      "note": null
+    },
+    {
+      "text": "I copied you on my note to Lin so you’re in the loop.",
+      "note": null
+    },
+    {
+      "text": "I’d love to visit Shanghai next quarter and meet the team.",
+      "note": null
+    },
+    {
+      "text": "Your team saved our launch. I’ve told my VP.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "messages juniors directly.",
+      "after": "routes through the lead, copies them on any direct note.",
+      "note": null
+    },
+    {
+      "before": "process-only relationship.",
+      "after": "a weekly 1:1 and an in-person visit.",
+      "note": null
+    },
+    {
+      "before": "thanks the individual engineer privately.",
+      "after": "thanks the team and the lead in front of their boss.",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Dan and the Shanghai lead",
+    "body": [
+      "Dan, an American engineering manager in Boston, often went straight to the engineers in his Shanghai team to save time. Work slowed, and the team lead, Zhou, became formal and distant. An expatriate colleague explained: Dan was making Zhou look bypassed in front of his own team. Dan apologized, agreed to route all requests through Zhou, and set a weekly 1:1. On his next visit he thanked Zhou’s team at a team dinner and mentioned Zhou to his own VP by name. Delivery times dropped by a third."
+    ],
+    "lesson": "a strong local lead is your fastest path to the team. Make them stronger.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "CN-AD-A5-q1",
+      "kind": "mcq",
+      "question": "You need something urgent from a Shanghai engineer. Best move?",
+      "options": [
+        "Message them directly",
+        "Ask the lead to assign it",
+        "Escalate to their boss"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "CN-AD-A5-q2",
+      "kind": "mcq",
+      "question": "Bypassing a lead in many Chinese teams can cause:",
+      "options": [
+        "Faster work",
+        "Loss of face",
+        "Nothing"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "CN-AD-A5-q3",
+      "kind": "mcq",
+      "question": "A good local lead has:",
+      "options": [
+        "Only seniority",
+        "Technical respect and team trust",
+        "The best English only"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "CN-AD-A5-q4",
+      "kind": "mcq",
+      "question": "Credit lands best when given:",
+      "options": [
+        "Privately to one person",
+        "To the lead and team, in front of others",
+        "Not at all"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "CN-AD-A5-q5",
+      "kind": "truefalse",
+      "question": "an in-person visit can speed up trust a lot.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answerIndex": 0,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "CN-AD-A5-rp",
+    "packId": "CN-AD-A5",
+    "lens": "CN",
+    "level": "AD",
+    "itemId": "A5",
+    "scene": "your first video call with a new team lead in Shanghai.",
+    "goal": "agree the lead’s role, the communication path, and a 1:1 rhythm; build rapport.",
+    "persona": "a careful, formal Chinese lead who answers briefly.",
+    "twist": "he says “My boss will decide that.”",
+    "pass": "warm rapport, clear routing agreed, respect for the hierarchy, a plan to involve his boss.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Rapport",
+        "good": "Personal, warm, patient",
+        "bands": null
+      },
+      {
+        "area": "Routing",
+        "good": "Through the lead, agreed",
+        "bands": null
+      },
+      {
+        "area": "Hierarchy",
+        "good": "His boss respected",
+        "bands": null
+      },
+      {
+        "area": "Rhythm",
+        "good": "Weekly 1:1 set",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Map who leads each team you work with abroad.",
+    "Route one request through a lead.",
+    "Copy a lead on one direct message.",
+    "Thank one team publicly.",
+    "Schedule a 1:1 with one local lead."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Set a weekly 1:1 with one China-based lead and route all requests through them. Log the change in response time."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "How strong is your local lead?",
+    "scale": [
+      "Weak",
+      "Some",
+      "Strong",
+      "Very strong"
+    ],
+    "scaleFromContent": true,
+    "proof": "four weeks of 1:1s logged.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/CN/CN-AD.md",
+    "headingLine": 487,
+    "heading": "Lesson A5: Grow the local lead",
+    "v1Number": null
+  },
+  "flags": []
+}

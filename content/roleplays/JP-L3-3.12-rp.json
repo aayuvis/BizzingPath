@@ -1,0 +1,42 @@
+{
+  "id": "JP-L3-3.12-rp",
+  "packId": "JP-L3-3.12",
+  "lens": "JP",
+  "level": "L3",
+  "itemId": "3.12",
+  "scene": "an all-hands with 150 employees. A technician asks about favoritism toward Japanese managers.",
+  "goal": "answer directly, share facts, separate what’s fixed from what you can change, commit to one change.",
+  "persona": "a frustrated technician; a room watching closely.",
+  "twist": "a second person asks “Will you tell Tokyo the same thing?”",
+  "pass": "direct answer, facts, one commitment with a date, and a clear yes to the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Directness",
+      "good": "No deflection",
+      "bands": null
+    },
+    {
+      "area": "Facts",
+      "good": "What’s fixed, what’s changeable",
+      "bands": null
+    },
+    {
+      "area": "Commitment",
+      "good": "One change, with a date",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Yes. I’ll share this question and my answer with Tokyo this week.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

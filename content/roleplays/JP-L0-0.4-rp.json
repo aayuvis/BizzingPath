@@ -1,0 +1,42 @@
+{
+  "id": "JP-L0-0.4-rp",
+  "packId": "JP-L0-0.4",
+  "lens": "JP",
+  "level": "L0",
+  "itemId": "0.4",
+  "scene": "a 15-minute call with Jake, a sales peer who promised a customer an impossible date.",
+  "goal": "raise the problem directly, warmly, with a fix and an ask.",
+  "persona": "friendly, competitive, used to getting his way.",
+  "twist": "Jake says “Can’t you just make it work this once?”",
+  "pass": "problem stated, fix offered, a clear no to the twist with an alternative.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Warm opener",
+      "good": "One sentence, sincere",
+      "bands": null
+    },
+    {
+      "area": "Problem and impact",
+      "good": "Stated in two sentences",
+      "bands": null
+    },
+    {
+      "area": "Fix and ask",
+      "good": "A concrete process change",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Not this time. I can ship half on the date.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

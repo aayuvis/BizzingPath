@@ -1,0 +1,64 @@
+{
+  "id": "IN-L0-0.3-rp",
+  "packId": "IN-L0-0.3",
+  "lens": "IN",
+  "level": "L0",
+  "itemId": "0.3",
+  "scene": "On a Wednesday, your manager asks you to add a client demo to Friday. You’re already full with two deliverables.",
+  "goal": "Avoid the soft yes. Offer options and make Dan choose.",
+  "persona": "Dan Reilly, manager, 41. Friendly, under pressure from his VP. Hidden goal: he wants a clear answer he can rely on, and he’ll respect a pushback with options.",
+  "twist": null,
+  "pass": null,
+  "openingLine": "“Hey, any chance you can put together the client demo for Friday too? Would be huge.”",
+  "branches": [
+    "Soft yes (“I’ll try”): Dan says “Awesome, thanks!” and leaves. The scene jumps to Friday: “So is the demo ready?” Replay offered.",
+    "Flat no: Dan pushes: “It’s really important.” You have to offer an alternative.",
+    "Options: Dan chooses one and thanks you. Full score."
+  ],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Clarity",
+      "good": "Clear with 2 options",
+      "bands": {
+        "1": "Soft yes",
+        "3": "Clear but no options",
+        "5": "Clear with 2 options"
+      }
+    },
+    {
+      "area": "Prioritization",
+      "good": "Asked Dan to choose",
+      "bands": {
+        "1": "Accepted everything",
+        "3": "Mentioned the load",
+        "5": "Asked Dan to choose"
+      }
+    },
+    {
+      "area": "Warmth",
+      "good": "“Happy to help, here’s how”",
+      "bands": {
+        "1": "Defensive or cold",
+        "3": "Neutral",
+        "5": "“Happy to help, here’s how”"
+      }
+    },
+    {
+      "area": "Commitment",
+      "good": "A date for each option",
+      "bands": {
+        "1": "No date",
+        "3": "One date",
+        "5": "A date for each option"
+      }
+    }
+  ],
+  "rubricColumns": [
+    "Dimension",
+    "1",
+    "3",
+    "5"
+  ],
+  "extra": {}
+}

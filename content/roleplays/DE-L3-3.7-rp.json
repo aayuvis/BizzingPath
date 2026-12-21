@@ -1,0 +1,42 @@
+{
+  "id": "DE-L3-3.7-rp",
+  "packId": "DE-L3-3.7",
+  "lens": "DE",
+  "level": "L3",
+  "itemId": "3.7",
+  "scene": "an American team member tells you she feels excluded by German conversations.",
+  "goal": "listen, acknowledge, commit to clear norms.",
+  "persona": "a respected American supervisor, upset but professional.",
+  "twist": "“It feels like the real decisions happen in German.”",
+  "pass": "no defensiveness, a specific change, and a follow-up date.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Listening",
+      "good": "Lets her finish, asks one question",
+      "bands": null
+    },
+    {
+      "area": "Acknowledgment",
+      "good": "“You’re right to raise it.”",
+      "bands": null
+    },
+    {
+      "area": "Change",
+      "good": "Concrete norm",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“From Monday, leadership decisions are in English and shared with you.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

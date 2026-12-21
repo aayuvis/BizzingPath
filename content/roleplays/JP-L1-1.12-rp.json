@@ -1,0 +1,42 @@
+{
+  "id": "JP-L1-1.12-rp",
+  "packId": "JP-L1-1.12",
+  "lens": "JP",
+  "level": "L1",
+  "itemId": "1.12",
+  "scene": "use the app’s AI coach to prepare for a pushback meeting with your VP, in 10 minutes.",
+  "goal": "get three likely questions, write your one point, rehearse the opening out loud.",
+  "persona": "the AI plays a tough, fast American VP.",
+  "twist": "the AI VP asks a question you didn’t prepare for.",
+  "pass": "prep complete in 10 minutes, a calm answer to the surprise question, no confidential data used.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Speed",
+      "good": "Prep in 10 minutes",
+      "bands": null
+    },
+    {
+      "area": "Rehearsal",
+      "good": "Opening said out loud",
+      "bands": null
+    },
+    {
+      "area": "Data safety",
+      "good": "Nothing confidential pasted",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Good question. Here’s what I know, and I’ll confirm the rest by Friday.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

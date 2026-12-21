@@ -1,0 +1,42 @@
+{
+  "id": "CN-L3-3.7-rp",
+  "packId": "CN-L3-3.7",
+  "lens": "CN",
+  "level": "L3",
+  "itemId": "3.7",
+  "scene": "an American report tells you in a 1:1 that she feels excluded by Mandarin conversations.",
+  "goal": "listen, thank her, avoid defensiveness, agree a concrete fix.",
+  "persona": "a respected American senior engineer, nervous about raising it.",
+  "twist": "she adds “Some people think you favor the Chinese engineers.”",
+  "pass": "no defensiveness, a specific team norm proposed, a plan to tell the whole team.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Listening",
+      "good": "Thanks her, asks for examples",
+      "bands": null
+    },
+    {
+      "area": "Defensiveness",
+      "good": "None",
+      "bands": null
+    },
+    {
+      "area": "Fix",
+      "good": "A specific norm",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "Takes it seriously, plans action",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

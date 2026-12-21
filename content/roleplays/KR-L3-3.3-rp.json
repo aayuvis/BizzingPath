@@ -1,0 +1,42 @@
+{
+  "id": "KR-L3-3.3-rp",
+  "packId": "KR-L3-3.3",
+  "lens": "KR",
+  "level": "L3",
+  "itemId": "3.3",
+  "scene": "your team is split between two options for a line layout.",
+  "goal": "gather views in under ten minutes, decide in the room, explain.",
+  "persona": "two vocal American engineers on opposite sides and one quiet supervisor.",
+  "twist": "the losing side says, “Seoul will overrule this anyway.”",
+  "pass": "views heard, decision made, reason given, twist answered with clarity on who decides.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Consult",
+      "good": "Views heard, quiet person included",
+      "bands": null
+    },
+    {
+      "area": "Decide",
+      "good": "Clear call in the room",
+      "bands": null
+    },
+    {
+      "area": "Explain",
+      "good": "Reason, what you heard, next step",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“This is my decision. I’ll brief Seoul; it stands.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

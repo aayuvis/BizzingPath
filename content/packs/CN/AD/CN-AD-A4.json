@@ -1,0 +1,308 @@
+{
+  "id": "CN-AD-A4",
+  "lens": "CN",
+  "level": "AD",
+  "itemId": "A4",
+  "title": "Share the bad hours",
+  "meta": {
+    "extra": {},
+    "level": "American door",
+    "item": "A4 Share the bad hours",
+    "itemLabel": "Rule",
+    "time": "8 minutes + role-play",
+    "lens": "China",
+    "unlocks": "“Plan a global team calendar” role-play; Time-zone planner",
+    "score": "Fair rotation, async-first norms, Lunar New Year and Golden Week planned around"
+  },
+  "hook": {
+    "quote": "Your weekly sync with Beijing is at 9am in New York: 9pm or 10pm in Beijing. It has been that way for two years. Nobody in Beijing has complained. You plan a launch for the second week of February.",
+    "prompt": "What’s wrong with this plan?",
+    "buttons": [
+      "The call time",
+      "The launch date",
+      "Both"
+    ]
+  },
+  "cards": [
+    {
+      "id": "CN-AD-A4-c1",
+      "n": 1,
+      "label": "Card 1: The time gap.",
+      "title": "The time gap.",
+      "body": [
+        "Mainland China, Taiwan and Hong Kong are 12 to 16 hours ahead of the continental US, depending on your zone and daylight saving. There is no good overlap. Someone always takes a bad hour."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-AD-A4-c2",
+      "n": 2,
+      "label": "Card 2: Rotation schedules.",
+      "title": "Rotation schedules.",
+      "body": [
+        "Alternate the bad hour. One week the US takes 7pm or 8pm, the next week China takes 7am or 8am. A China-based team may not complain about night calls; that doesn’t mean they’re fine."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-AD-A4-c3",
+      "n": 3,
+      "label": "Card 3: Async norms.",
+      "title": "Async norms.",
+      "body": [
+        "Move most work to writing: handoff notes, recorded demos, a shared decision log. Keep live calls for decisions and relationships, not status."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-AD-A4-c4",
+      "n": 4,
+      "label": "Card 4: Respecting holidays.",
+      "title": "Respecting holidays.",
+      "body": [
+        "Lunar New Year (late January or February) shuts down much of mainland China for one to two weeks, and many people travel home. Golden Week (October 1 to 7) is another national holiday week. Taiwan and Hong Kong have their own calendars. Don’t plan launches, audits or deadlines in these weeks."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-AD-A4-c5",
+      "n": 5,
+      "label": "Card 5: The bridge person’s hours.",
+      "title": "The bridge person’s hours.",
+      "body": [
+        "China-born colleagues in the US often take extra night calls as unofficial bridges. Notice it, count it, and include it in their goals or rebalance it."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "their-norm",
+    "columns": [
+      "Their norm",
+      "Yours"
+    ],
+    "rows": [
+      [
+        "Night calls accepted silently",
+        "Fair rotation expected"
+      ],
+      [
+        "Lunar New Year is the year’s main break",
+        "Year-end holidays are the main break"
+      ],
+      [
+        "WeChat any hour",
+        "Messages in work hours"
+      ],
+      [
+        "Complaining upward is rare",
+        "Raising concerns is normal"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "Let’s alternate the call time every week.",
+      "note": null
+    },
+    {
+      "text": "No call needed. Everything’s in the doc.",
+      "note": null
+    },
+    {
+      "text": "We’ll avoid launches during Lunar New Year and Golden Week.",
+      "note": null
+    },
+    {
+      "text": "Happy New Year! Enjoy the time with family.",
+      "note": "Xin nian kuai le"
+    },
+    {
+      "text": "Is this time really OK for your team? Honest answer, please.",
+      "note": null
+    },
+    {
+      "text": "Your bridging work is real work. Let’s count it.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "the same 9pm Beijing call for two years.",
+      "after": "a weekly rotation.",
+      "note": null
+    },
+    {
+      "before": "a launch in Lunar New Year week.",
+      "after": "the launch moved to early March.",
+      "note": null
+    },
+    {
+      "before": "status meetings live.",
+      "after": "async status notes, live calls for decisions only.",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Rachel and the February launch",
+    "body": [
+      "Rachel, an American operations director in Chicago, set a February 12 launch with her manufacturing partner in Dongguan. The plant manager, Mr. Huang, said “we will try”. The plant closed for Lunar New Year, and the launch slipped a month. Rachel learned the calendar the hard way. The next year she built the time-zone planner first: launches outside the holiday weeks, rotating call times, and async weekly reports. Mr. Huang’s team delivered the next product two weeks early, and he sent her a New Year greeting card."
+    ],
+    "lesson": "a team’s calendar is part of the plan. Respect it and the work moves faster.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "CN-AD-A4-q1",
+      "kind": "mcq",
+      "question": "China is roughly how far ahead of the continental US?",
+      "options": [
+        "3 to 5 hours",
+        "12 to 16 hours",
+        "20 hours"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "CN-AD-A4-q2",
+      "kind": "mcq",
+      "question": "A China team never complains about night calls. That means:",
+      "options": [
+        "They’re fine",
+        "Not necessarily; rotate anyway",
+        "Schedule more"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "CN-AD-A4-q3",
+      "kind": "mcq",
+      "question": "Lunar New Year usually falls in:",
+      "options": [
+        "December",
+        "Late January or February",
+        "June"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "CN-AD-A4-q4",
+      "kind": "mcq",
+      "question": "Golden Week is:",
+      "options": [
+        "October 1 to 7",
+        "July 4",
+        "A sale"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "CN-AD-A4-q5",
+      "kind": "truefalse",
+      "question": "most status updates can move to async writing.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answerIndex": 0,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "CN-AD-A4-rp",
+    "packId": "CN-AD-A4",
+    "lens": "CN",
+    "level": "AD",
+    "itemId": "A4",
+    "scene": "plan next year’s calendar with a China-based partner.",
+    "goal": "set a call rotation, async norms, and launch dates outside the holiday weeks.",
+    "persona": "an agreeable Chinese program lead who says “any time is fine for us”.",
+    "twist": "your VP wants a launch in Lunar New Year week.",
+    "pass": "fair rotation set, holidays protected, the VP given a data-backed alternative date.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Rotation",
+        "good": "Bad hours shared",
+        "bands": null
+      },
+      {
+        "area": "Holidays",
+        "good": "Lunar New Year and Golden Week protected",
+        "bands": null
+      },
+      {
+        "area": "Async",
+        "good": "Status moved to writing",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "Alternative date with reasons",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Put Lunar New Year and Golden Week in your calendar.",
+    "Set up the Time-zone planner.",
+    "Move one status call to async.",
+    "Ask one China-based colleague privately if the call time works.",
+    "Count the bridge hours your China-born colleagues take."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Propose a rotating call schedule and a holiday-aware launch calendar. Log the team’s response."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "How fairly do you share the bad hours?",
+    "scale": [
+      "Not at all",
+      "Somewhat",
+      "Mostly",
+      "Fully"
+    ],
+    "scaleFromContent": true,
+    "proof": "a rotation in place for one month.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/CN/CN-AD.md",
+    "headingLine": 368,
+    "heading": "Lesson A4: Share the bad hours",
+    "v1Number": null
+  },
+  "flags": []
+}

@@ -1,0 +1,42 @@
+{
+  "id": "KR-AD-A1-rp",
+  "packId": "KR-AD-A1",
+  "lens": "KR",
+  "level": "AD",
+  "itemId": "A1",
+  "scene": "your Korean offshore or on-site lead says yes to a date you suspect is impossible.",
+  "goal": "surface the real risk without causing loss of face, and confirm in writing.",
+  "persona": "polite, eager-to-please Korean engineering lead.",
+  "twist": "he says, “It’s a little bit difficult, but we will manage.”",
+  "pass": "open questions, a safe-to-say-no line, a written confirmation with risks.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Questions",
+      "good": "Open, not yes/no",
+      "bands": null
+    },
+    {
+      "area": "Safety",
+      "good": "“I’d rather know now”",
+      "bands": null
+    },
+    {
+      "area": "Decode",
+      "good": "Hears the twist as risk",
+      "bands": null
+    },
+    {
+      "area": "Confirm",
+      "good": "Written goal, owner, risks",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

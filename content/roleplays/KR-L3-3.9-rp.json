@@ -1,0 +1,42 @@
+{
+  "id": "KR-L3-3.9-rp",
+  "packId": "KR-L3-3.9",
+  "lens": "KR",
+  "level": "L3",
+  "itemId": "3.9",
+  "scene": "in crunch week, a strong American engineer asks for two days off for a family reason.",
+  "goal": "respond supportively, plan cover, keep the outcome on track.",
+  "persona": "anxious, loyal American engineer who expects a no.",
+  "twist": "Seoul calls during the conversation demanding weekend work from the whole team.",
+  "pass": "leave approved with a cover plan; Seoul’s request handled with voluntary, paid overtime and HR check.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Support",
+      "good": "Immediate, warm yes",
+      "bands": null
+    },
+    {
+      "area": "Plan",
+      "good": "Cover and handover agreed",
+      "bands": null
+    },
+    {
+      "area": "Law",
+      "good": "Overtime handled lawfully",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“We’ll offer paid, voluntary Saturday shifts. I’ll confirm with HR.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

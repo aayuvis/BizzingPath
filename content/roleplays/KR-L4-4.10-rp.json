@@ -1,0 +1,42 @@
+{
+  "id": "KR-L4-4.10-rp",
+  "packId": "KR-L4-4.10",
+  "lens": "KR",
+  "level": "L4",
+  "itemId": "4.10",
+  "scene": "defend your budget to a headquarters CFO who wants a 15% cut.",
+  "goal": "offer real cuts, protect people investments with data.",
+  "persona": "precise, cost-focused Korean CFO (on video from Seoul).",
+  "twist": "he says, “Other US plants cut training. Why can’t you?”",
+  "pass": "15% found in the right places; training defended with turnover and incentive data.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Cuts",
+      "good": "Real, in waste areas",
+      "bands": null
+    },
+    {
+      "area": "Defense",
+      "good": "Payback and turnover numbers",
+      "bands": null
+    },
+    {
+      "area": "Commitments",
+      "good": "Incentive terms cited",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Their turnover is double ours. Here’s the cost.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

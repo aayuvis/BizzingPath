@@ -1,0 +1,42 @@
+{
+  "id": "JP-AD-A8-rp",
+  "packId": "JP-AD-A8",
+  "lens": "JP",
+  "level": "AD",
+  "itemId": "A8",
+  "scene": "a private meeting with the Japanese coordinator after Tokyo overruled your plan.",
+  "goal": "learn the reasoning, avoid accusation, reframe your plan around headquarters’ goals, agree a pre-wire path.",
+  "persona": "polite, careful coordinator, Mori-san, who is uncomfortable discussing Tokyo’s decisions.",
+  "twist": "he says “It is Tokyo’s decision. I cannot change it.”",
+  "pass": "reasoning surfaced, no blame, a reframed proposal idea, and a plan to pre-wire next time.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Curiosity",
+      "good": "Open question about the concern",
+      "bands": null
+    },
+    {
+      "area": "Tone",
+      "good": "No accusation",
+      "bands": null
+    },
+    {
+      "area": "Reframe",
+      "good": "Case built on headquarters’ goals",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I understand. Could you help me understand the concern, so my next proposal addresses it?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

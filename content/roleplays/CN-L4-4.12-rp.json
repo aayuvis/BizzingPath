@@ -1,0 +1,42 @@
+{
+  "id": "CN-L4-4.12-rp",
+  "packId": "CN-L4-4.12",
+  "lens": "CN",
+  "level": "L4",
+  "itemId": "4.12",
+  "scene": "you negotiate your own executive package with the parent company’s HR head.",
+  "goal": "clarify equity, severance and recall terms; ask once, warmly, with market data.",
+  "persona": "a polite, formal headquarters HR director who says “This is our standard package.”",
+  "twist": "she says “Asking for this may look disloyal.”",
+  "pass": "clarity questions asked, market data used, counsel named, loyalty reframed as long-term commitment.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Clarity",
+      "good": "Vesting, severance, recall",
+      "bands": null
+    },
+    {
+      "area": "Ask",
+      "good": "One, warm, with data",
+      "bands": null
+    },
+    {
+      "area": "Counsel",
+      "good": "Independent review named",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "Calm reframe",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

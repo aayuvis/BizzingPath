@@ -1,0 +1,42 @@
+{
+  "id": "JP-L1-1.2-rp",
+  "packId": "JP-L1-1.2",
+  "lens": "JP",
+  "level": "L1",
+  "itemId": "1.2",
+  "scene": "weekly 30-minute 1:1 with your American manager.",
+  "goal": "run the agenda: update, one decision, one growth topic.",
+  "persona": "supportive, direct manager who says “What’s on your mind?” and then waits.",
+  "twist": "she says “I’m not sure you’re ready to lead a project yet.”",
+  "pass": "all three items covered and a calm question back on the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Agenda",
+      "good": "Three items, in order",
+      "bands": null
+    },
+    {
+      "area": "Decision",
+      "good": "Recommendation plus “Do you agree?”",
+      "bands": null
+    },
+    {
+      "area": "Growth",
+      "good": "A specific goal named",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“What would you need to see from me in the next three months?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

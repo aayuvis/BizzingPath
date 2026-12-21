@@ -1,0 +1,336 @@
+{
+  "id": "DE-AD-A8",
+  "lens": "DE",
+  "level": "AD",
+  "itemId": "A8",
+  "title": "Decode before you judge",
+  "meta": {
+    "extra": {},
+    "level": "American door",
+    "item": "A8 Decode before you judge",
+    "itemLabel": "Rule",
+    "time": "12 minutes + role-play",
+    "lens": "Germany",
+    "unlocks": "German headquarters overrules you role-play; Decoder (German English)",
+    "score": "Common misreads decoded, critique heard as engagement, HQ dynamics understood, precise “good enough” list obtained"
+  },
+  "hook": {
+    "quote": "Your German manager reviews your plan: “This is not good. We have to discuss this.” You spend the weekend updating your resume. On Monday, she walks you through four fixes and says the rest is fine.",
+    "prompt": "How do you feel when a German colleague is blunt?",
+    "buttons": [
+      "Attacked",
+      "Confused",
+      "Fine with it"
+    ]
+  },
+  "cards": [
+    {
+      "id": "DE-AD-A8-c1",
+      "n": 1,
+      "label": "Card 1: The core misread.",
+      "title": "The core misread.",
+      "body": [
+        "Americans often hear German directness as hostility. Germans often hear American enthusiasm as insincere, and American flexibility as unreliable. Both are usually wrong about the other."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-AD-A8-c2",
+      "n": 2,
+      "label": "Card 2: Blunt critique is engagement.",
+      "title": "Blunt critique is engagement.",
+      "body": [
+        "A German colleague who critiques your work in detail is taking it seriously. Silence or vague praise would worry them more. Ask: “What would make this good enough for you?” You’ll get a precise list."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-AD-A8-c3",
+      "n": 3,
+      "label": "Card 3: The German English decoder.",
+      "title": "The German English decoder.",
+      "body": [],
+      "bullets": [],
+      "whatToDo": null,
+      "table": {
+        "columns": [
+          "They say",
+          "Often means"
+        ],
+        "rows": [
+          [
+            "“This is not good.”",
+            "This needs fixing. Not a personal attack."
+          ],
+          [
+            "“Interesting.” / “Not bad.”",
+            "Positive, sometimes high praise."
+          ],
+          [
+            "“We have to discuss this.”",
+            "I have serious objections."
+          ],
+          [
+            "“Why?” (repeatedly)",
+            "I want to understand the logic, not challenge your authority."
+          ],
+          [
+            "“I will check it.”",
+            "I will actually check and come back."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "DE-AD-A8-c4",
+      "n": 4,
+      "label": "Card 4: Subsidiary and headquarters dynamics.",
+      "title": "Subsidiary and headquarters dynamics.",
+      "body": [
+        "In German-owned companies, many decisions run through headquarters, and dispatched Germans may sit between you and the decision. Learn who in Germany decides your area. Build a direct relationship there, with your manager’s knowledge."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-AD-A8-c5",
+      "n": 5,
+      "label": "Card 5: M&A integration.",
+      "title": "M&A integration.",
+      "body": [
+        "After a German acquisition, expect more process, more documentation and slower approvals at first. Explain US market speed with data, not frustration. Ask early which processes are fixed and which can flex."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-AD-A8-c6",
+      "n": 6,
+      "label": "Card 6: Working for a foreign-owned company.",
+      "title": "Working for a foreign-owned company.",
+      "body": [
+        "Long-term thinking, engineering depth and stability are real strengths. Learn the group strategy, visit headquarters if you can, and learn a few words of German. It is noticed and appreciated."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "their-norm",
+    "columns": [
+      "Their norm",
+      "Yours"
+    ],
+    "rows": [
+      [
+        "Critique shows respect",
+        "Critique feels like an attack"
+      ],
+      [
+        "“Why?” seeks logic",
+        "“Why?” can feel like a challenge"
+      ],
+      [
+        "Decisions through process and HQ",
+        "Decisions by the local boss, fast"
+      ],
+      [
+        "Enthusiasm is suspect",
+        "Enthusiasm is expected"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "What would make this good enough for you?",
+      "note": null
+    },
+    {
+      "text": "Help me understand your main objection.",
+      "note": null
+    },
+    {
+      "text": "Here’s the logic, step by step.",
+      "note": null
+    },
+    {
+      "text": "Who in Germany decides on this, and can I meet them?",
+      "note": null
+    },
+    {
+      "text": "Which parts of the process are fixed, and which can flex?",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "hears “This is not good” as a threat.",
+      "after": "“What would make it good enough?”",
+      "note": null
+    },
+    {
+      "before": "answers repeated “why?” with irritation.",
+      "after": "walks through the logic calmly.",
+      "note": null
+    },
+    {
+      "before": "complains that “Germany is slow”.",
+      "after": "brings data on US market timing to the decision-maker.",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Mia and the overrule",
+    "body": [
+      "Mia, a US marketing director at a German-owned consumer brand, saw her launch plan overruled by headquarters in Munich. She felt ignored. Her German manager, Sabine, explained that the brand council in Munich had not seen the US data. Mia asked Sabine to introduce her to the council lead, sent a two-page case with test-market numbers, and joined their next meeting by video. The council approved a US-specific variant, and asked Mia to brief other subsidiaries on how she built the case."
+    ],
+    "lesson": "before you judge German colleagues or headquarters, decode the words and find the process.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "DE-AD-A8-q1",
+      "kind": "mcq",
+      "question": "“This is not good” from a German manager usually means:",
+      "options": [
+        "You’re in trouble",
+        "This needs fixing"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-AD-A8-q2",
+      "kind": "mcq",
+      "question": "Repeated “why?” usually means:",
+      "options": [
+        "A challenge to your authority",
+        "A wish to understand the logic"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-AD-A8-q3",
+      "kind": "mcq",
+      "question": "“We have to discuss this” means:",
+      "options": [
+        "A casual chat",
+        "Serious objections"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-AD-A8-q4",
+      "kind": "mcq",
+      "question": "Headquarters overrules you. First step:",
+      "options": [
+        "Complain",
+        "Find who decides and bring data"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-AD-A8-q5",
+      "kind": "truefalse",
+      "question": "“I will check it” from a German colleague usually means they will.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answerIndex": 0,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "DE-AD-A8-rp",
+    "packId": "DE-AD-A8",
+    "lens": "DE",
+    "level": "AD",
+    "itemId": "A8",
+    "scene": "your German headquarters overrules your US pricing plan.",
+    "goal": "decode the objection, find the decision-maker, propose a data-based path.",
+    "persona": "a formal German division head in Munich.",
+    "twist": "“The group has one global price policy. Why should the US be different?”",
+    "pass": "respects the policy, presents US data, proposes a time-boxed test.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Decode",
+        "good": "Objection understood",
+        "bands": null
+      },
+      {
+        "area": "Process",
+        "good": "Decision path named",
+        "bands": null
+      },
+      {
+        "area": "Case",
+        "good": "Data, not frustration",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“Understood. Could we test a US variant for one quarter and report the results?”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Run three German colleague phrases through the Decoder.",
+    "Ask “What would make this good enough?” once this week.",
+    "Write down who in Germany decides one thing you care about."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Pick one recent German comment you found harsh. Decode it and follow up with one precise question."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "Do you decode before you react to German directness?",
+    "scale": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "scaleFromContent": false,
+    "proof": "Decoder quiz score and one follow-up logged.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/DE/DE-AD.md",
+    "headingLine": 826,
+    "heading": "Lesson A8: Decode before you judge",
+    "v1Number": null
+  },
+  "flags": []
+}

@@ -1,0 +1,42 @@
+{
+  "id": "JP-AD-A3-rp",
+  "packId": "JP-AD-A3",
+  "lens": "JP",
+  "level": "AD",
+  "itemId": "A3",
+  "scene": "hand a new feature to a Japanese engineering team on a video call, then write the brief.",
+  "goal": "give context, goal, scope, quality level, definition of done, and ask for a plan.",
+  "persona": "careful team lead, Kobayashi-san, who asks detailed questions.",
+  "twist": "“What should we do if the spec doesn’t cover a case?”",
+  "pass": "complete written brief, quality level stated, plan requested, a clear rule for the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Context",
+      "good": "Purpose stated",
+      "bands": null
+    },
+    {
+      "area": "Done",
+      "good": "Scope, quality, deadline",
+      "bands": null
+    },
+    {
+      "area": "Confirmation",
+      "good": "Written plan requested",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Choose what best serves the goal, note it, and tell me in the daily update.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

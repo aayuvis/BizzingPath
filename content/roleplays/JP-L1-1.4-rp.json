@@ -1,0 +1,42 @@
+{
+  "id": "JP-L1-1.4-rp",
+  "packId": "JP-L1-1.4",
+  "lens": "JP",
+  "level": "L1",
+  "itemId": "1.4",
+  "scene": "a project meeting. Your peer, Brad, pushes a plan that skips a validation step.",
+  "goal": "disagree in the meeting with data, propose an alternative, and commit to the outcome.",
+  "persona": "confident, persuasive, senior American engineer.",
+  "twist": "Brad says “We’ve always done it this way and it’s been fine.”",
+  "pass": "disagreement voiced, data used, a clear commit line at the end.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Voice",
+      "good": "Disagreement stated in the room",
+      "bands": null
+    },
+    {
+      "area": "Data",
+      "good": "One fact or number",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“It has been fine. The new material changes the risk.”",
+      "bands": null
+    },
+    {
+      "area": "Commit",
+      "good": "“Whatever we decide, I’m on board.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

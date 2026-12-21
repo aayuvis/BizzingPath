@@ -1,0 +1,42 @@
+{
+  "id": "KR-L2-2.2-rp",
+  "packId": "KR-L2-2.2",
+  "lens": "KR",
+  "level": "L2",
+  "itemId": "2.2",
+  "scene": "a 20-minute meeting with an American VP who knows your work.",
+  "goal": "ask for sponsorship with a specific goal and offer value.",
+  "persona": "warm but direct VP who doesn’t commit easily.",
+  "twist": "she says, “I don’t know you well enough yet.”",
+  "pass": "clear ask; asks what she’d need to see; agrees a follow-up.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Goal",
+      "good": "Specific role and time frame",
+      "bands": null
+    },
+    {
+      "area": "Ask",
+      "good": "One clear sentence",
+      "bands": null
+    },
+    {
+      "area": "Value",
+      "good": "What you’ll deliver for her",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Fair. What could I do in the next quarter to change that?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

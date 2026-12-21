@@ -1,0 +1,42 @@
+{
+  "id": "JP-L4-4.8-rp",
+  "packId": "JP-L4-4.8",
+  "lens": "JP",
+  "level": "L4",
+  "itemId": "4.8",
+  "scene": "lunch with six frontline employees in the cafeteria.",
+  "goal": "use names, ask open questions, listen, and commit to fixing one issue with a date.",
+  "persona": "shy, skeptical frontline staff, one vocal about a safety concern.",
+  "twist": "“Last president promised things too. Nothing happened.”",
+  "pass": "names used, questions asked, one commitment with a date, and a credible answer to the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Names",
+      "good": "Used for each person",
+      "bands": null
+    },
+    {
+      "area": "Questions",
+      "good": "Open, not leading",
+      "bands": null
+    },
+    {
+      "area": "Commitment",
+      "good": "One issue, one date",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Fair. Hold me to it. I’ll report back at the town hall on the 15th.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

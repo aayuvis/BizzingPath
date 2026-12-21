@@ -1,0 +1,42 @@
+{
+  "id": "IN-L4-4.5-rp",
+  "packId": "IN-L4-4.5",
+  "lens": "IN",
+  "level": "L4",
+  "itemId": "4.5",
+  "scene": "a negotiation with an AI US distribution partner over margin and terms.",
+  "goal": "anchor first, use silence, trade every concession, stay above your walk-away.",
+  "persona": "friendly, experienced American dealmaker who pushes hard on timing.",
+  "twist": "“We need an answer today, or we’ll go with your competitor.”",
+  "pass": "you don’t concede under time pressure; you name your alternative or ask for 24 hours.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Anchor",
+      "good": "First offer, with reasoning",
+      "bands": null
+    },
+    {
+      "area": "Silence",
+      "good": "Holds a pause after the offer",
+      "bands": null
+    },
+    {
+      "area": "Trades",
+      "good": "No free concessions",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“We’d rather get it right. I’ll come back tomorrow morning.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

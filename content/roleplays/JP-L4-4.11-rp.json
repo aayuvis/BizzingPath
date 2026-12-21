@@ -1,0 +1,42 @@
+{
+  "id": "JP-L4-4.11-rp",
+  "packId": "JP-L4-4.11",
+  "lens": "JP",
+  "level": "L4",
+  "itemId": "4.11",
+  "scene": "a strategy review with your US CEO and a Tokyo strategy director on video.",
+  "goal": "present three scenarios for one external risk, with a plan and trigger for each.",
+  "persona": "a demanding US CEO and a cautious Tokyo director.",
+  "twist": "the Tokyo director asks “Should we just wait to see what happens?”",
+  "pass": "three scenarios, a plan each, triggers, and a clear case against waiting.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Scenarios",
+      "good": "Base, upside, downside",
+      "bands": null
+    },
+    {
+      "area": "Plans",
+      "good": "One per scenario",
+      "bands": null
+    },
+    {
+      "area": "Triggers",
+      "good": "Clear and measurable",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Waiting costs us three months of lead time. The triggers let us act early without overreacting.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

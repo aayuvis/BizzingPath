@@ -1,0 +1,42 @@
+{
+  "id": "DE-L2-2.9-rp",
+  "packId": "DE-L2-2.9",
+  "lens": "DE",
+  "level": "L2",
+  "itemId": "2.9",
+  "scene": "a recruiter calls about a director role at a competitor.",
+  "goal": "stay friendly, ask the four questions, state what you want.",
+  "persona": "an enthusiastic American recruiter who pushes for a fast interview.",
+  "twist": "“What’s your current salary?”",
+  "pass": "redirects to the role’s range and your expectations, politely.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Questions",
+      "good": "Role, level, range, why open",
+      "bands": null
+    },
+    {
+      "area": "Goals",
+      "good": "One clear sentence",
+      "bands": null
+    },
+    {
+      "area": "Tone",
+      "good": "Warm, unhurried",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“What’s the range for the role? I’m targeting the upper half.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

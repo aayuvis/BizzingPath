@@ -1,0 +1,321 @@
+{
+  "id": "DE-L2-2.9",
+  "lens": "DE",
+  "level": "L2",
+  "itemId": "2.9",
+  "title": "Change jobs well",
+  "meta": {
+    "extra": {},
+    "level": "2 Career",
+    "item": "2.9 Change jobs well",
+    "itemLabel": "Move",
+    "time": "12 minutes + role-play",
+    "lens": "Germany",
+    "unlocks": "Recruiter call role-play",
+    "score": "Clear goals stated, recruiter qualified, legal questions sent to an attorney, graceful resignation plan"
+  },
+  "hook": {
+    "quote": "You are 30 months into a three-year assignment from Germany. You love your US life. HR tells you the assignment ends in six months, and a local contract was never discussed. Suddenly, everything is urgent.",
+    "prompt": "When did you last think about your next role?",
+    "buttons": [
+      "This month",
+      "This year",
+      "Not yet"
+    ]
+  },
+  "cards": [
+    {
+      "id": "DE-L2-2.9-c1",
+      "n": 1,
+      "label": "Card 1: When to move.",
+      "title": "When to move.",
+      "body": [
+        "In the US, people change jobs more often than in Germany, and two to four years in a role is common. Move when you have stopped learning, your sponsor has left, or the next level is blocked. Don’t move only because of one bad month."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L2-2.9-c2",
+      "n": 2,
+      "label": "Card 2: Dispatched staff: the assignment ceiling.",
+      "title": "Dispatched staff: the assignment ceiling.",
+      "body": [
+        "If you are on assignment from a German parent, your US role may end with the assignment. If you want to stay, ask HR about localization (a local US contract) early: around month 12, not month 30. Anything about your immigration status goes to an immigration attorney, not to colleagues or forums."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L2-2.9-c3",
+      "n": 3,
+      "label": "Card 3: Recruiters.",
+      "title": "Recruiters.",
+      "body": [
+        "Recruiters call often in the US. Take the call, be friendly, and ask: “What’s the role, the level, the pay range, and why is it open?” You don’t have to be job hunting to listen."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L2-2.9-c4",
+      "n": 4,
+      "label": "Card 4: Internal transfers.",
+      "title": "Internal transfers.",
+      "body": [
+        "Many US companies prefer to move people internally. Tell your manager early if you are interested in another team; it is usually seen as ambition, not disloyalty."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L2-2.9-c5",
+      "n": 5,
+      "label": "Card 5: Job changes and status.",
+      "title": "Job changes and status.",
+      "body": [
+        "If your right to work in the US depends on a specific employer or role, a job change may affect it. The app does not ask about or store your status. Before you accept or resign, speak to an immigration attorney."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L2-2.9-c6",
+      "n": 6,
+      "label": "Card 6: Resigning gracefully.",
+      "title": "Resigning gracefully.",
+      "body": [
+        "Tell your manager first, in person or on video, then confirm in writing. Two weeks’ notice is common, but check your contract. Offer a handover plan. Leave on good terms; US industries are small and references matter."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "back-home",
+    "columns": [
+      "Back home",
+      "Here"
+    ],
+    "rows": [
+      [
+        "Long tenure is normal",
+        "Two to four years per role is common"
+      ],
+      [
+        "Long notice periods",
+        "Two weeks is common; check your contract"
+      ],
+      [
+        "Recruiter calls are rare",
+        "Recruiter calls are routine"
+      ],
+      [
+        "Transfers are formal",
+        "Internal moves are encouraged"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "What’s the role, the level, the pay range, and why is it open?",
+      "note": null
+    },
+    {
+      "text": "I’m happy where I am, but open to hearing about strong roles.",
+      "note": null
+    },
+    {
+      "text": "Could we talk about localization options before my assignment ends?",
+      "note": null
+    },
+    {
+      "text": "I’ve decided to accept another role. I want to make the handover smooth.",
+      "note": null
+    },
+    {
+      "text": "Thank you for everything. I’d love to stay in touch.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "asks about localization at month 30.",
+      "after": "asks at month 12.",
+      "note": null
+    },
+    {
+      "before": "ignores recruiter calls.",
+      "after": "takes the call and asks four questions.",
+      "note": null
+    },
+    {
+      "before": "resigns by email.",
+      "after": "tells the manager live, confirms in writing, offers a handover plan.",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Oliver’s month 12",
+    "body": [
+      "Oliver, a sales manager from Frankfurt, was dispatched to his company’s US unit in New Jersey for three years. A German colleague who had been caught out at month 30 warned him to start early. At month 12, Oliver asked HR how localization worked and what the business would need to see. He built the case with his US president and spoke to an immigration attorney about his options. When the assignment ended, the local contract was ready."
+    ],
+    "lesson": "for dispatched staff, the next step is planned in year one, not year three.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "DE-L2-2.9-q1",
+      "kind": "mcq",
+      "question": "When should dispatched staff ask about localization?",
+      "options": [
+        "Month 30",
+        "Around month 12"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-L2-2.9-q2",
+      "kind": "mcq",
+      "question": "A recruiter calls. You:",
+      "options": [
+        "Hang up",
+        "Listen and ask four questions"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-L2-2.9-q3",
+      "kind": "mcq",
+      "question": "Questions about your immigration status go to:",
+      "options": [
+        "A colleague",
+        "An immigration attorney"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-L2-2.9-q4",
+      "kind": "mcq",
+      "question": "How do you resign?",
+      "options": [
+        "Email only",
+        "Tell your manager live, then confirm in writing"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-L2-2.9-q5",
+      "kind": "truefalse",
+      "question": "internal transfers are often seen as ambition in the US.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answerIndex": 0,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "DE-L2-2.9-rp",
+    "packId": "DE-L2-2.9",
+    "lens": "DE",
+    "level": "L2",
+    "itemId": "2.9",
+    "scene": "a recruiter calls about a director role at a competitor.",
+    "goal": "stay friendly, ask the four questions, state what you want.",
+    "persona": "an enthusiastic American recruiter who pushes for a fast interview.",
+    "twist": "“What’s your current salary?”",
+    "pass": "redirects to the role’s range and your expectations, politely.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Questions",
+        "good": "Role, level, range, why open",
+        "bands": null
+      },
+      {
+        "area": "Goals",
+        "good": "One clear sentence",
+        "bands": null
+      },
+      {
+        "area": "Tone",
+        "good": "Warm, unhurried",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“What’s the range for the role? I’m targeting the upper half.”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Write your next-role goal in one sentence.",
+    "Practice the four recruiter questions aloud.",
+    "If you are dispatched, note your assignment end date and month 12."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Have one career conversation: with HR about options, with a recruiter, or with your manager about an internal move."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "Do you have a plan for your next role?",
+    "scale": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "scaleFromContent": false,
+    "proof": "one logged career conversation.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/DE/DE-L2.md",
+    "headingLine": 926,
+    "heading": "Lesson 2.9: Change jobs well",
+    "v1Number": null
+  },
+  "flags": [
+    {
+      "kind": "legal_review",
+      "reason": "item 2.9 (whole item under review)"
+    },
+    {
+      "kind": "legal_review",
+      "reason": "mentions immigration",
+      "where": "cards[1], cards[4], story, quiz[2]"
+    }
+  ]
+}

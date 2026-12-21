@@ -1,0 +1,42 @@
+{
+  "id": "DE-L4-4.7-rp",
+  "packId": "DE-L4-4.7",
+  "lens": "DE",
+  "level": "L4",
+  "itemId": "4.7",
+  "scene": "ask a respected retired American CEO to advise you.",
+  "goal": "a specific, modest ask and an offer back.",
+  "persona": "a generous but busy former Fortune 500 CEO.",
+  "twist": "“Why me? You have a whole headquarters to advise you.”",
+  "pass": "honest answer about needing a US perspective.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Ask",
+      "good": "Specific frequency and topic",
+      "bands": null
+    },
+    {
+      "area": "Reason",
+      "good": "Why this person",
+      "bands": null
+    },
+    {
+      "area": "Offer",
+      "good": "Something back",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Headquarters knows Germany. I need someone who knows America.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

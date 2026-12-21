@@ -1,0 +1,42 @@
+{
+  "id": "KR-L0-0.3-rp",
+  "packId": "KR-L0-0.3",
+  "lens": "KR",
+  "level": "L0",
+  "itemId": "0.3",
+  "scene": "your manager stops by and adds an urgent customer request to your already full week.",
+  "goal": "give a clean answer and ask the priority question.",
+  "persona": "warm, fast American manager who assumes yes unless told otherwise.",
+  "twist": "she says, “Both are important. Can’t you just do both?”",
+  "pass": "holds the line politely and offers a realistic plan with dates.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Clarity",
+      "good": "Yes, no or not-yet, stated in the first sentence",
+      "bands": null
+    },
+    {
+      "area": "Priority question",
+      "good": "Names the two items and asks which moves",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I can do both by next Friday, not this one.”",
+      "bands": null
+    },
+    {
+      "area": "Tone",
+      "good": "Polite, calm, no hint-only phrases",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

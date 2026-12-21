@@ -1,0 +1,310 @@
+{
+  "id": "IN-AD-A1",
+  "lens": "IN",
+  "level": "AD",
+  "itemId": "A1",
+  "title": "Confirm the yes",
+  "meta": {
+    "extra": {},
+    "level": "American door",
+    "item": "A1 Confirm the yes",
+    "itemLabel": "Rule",
+    "time": "9 minutes + role-play",
+    "lens": "India",
+    "unlocks": "“Offshore lead says yes to an impossible date” role-play; Indian English decoder",
+    "score": "Open questions asked, risks surfaced, a realistic date agreed in writing"
+  },
+  "hook": {
+    "quote": "You ask your India team lead, “Can we ship the integration by Friday?” He says, “Yes, sure, we will try our best.” You tell your VP it’s on track. On Thursday night, an email arrives: “Small delay, need two more days.”",
+    "prompt": "Has a “yes” from an offshore team turned into a miss?",
+    "buttons": [
+      "Often",
+      "Sometimes",
+      "Never"
+    ]
+  },
+  "cards": [
+    {
+      "id": "IN-AD-A1-c1",
+      "n": 1,
+      "label": "Card 1: “I’ll try” is a maybe.",
+      "title": "“I’ll try” is a maybe.",
+      "body": [
+        "In many Indian workplaces, saying no to a client or senior person directly feels rude, and pleasing the client is a strong habit from IT services. “Yes”, “I’ll try”, “should be possible” and “no problem” can all mean “I’ll do my best, but I’m not sure.”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-AD-A1-c2",
+      "n": 2,
+      "label": "Card 2: Don’t ask “OK?”",
+      "title": "Don’t ask “OK?”",
+      "body": [
+        "Closed questions (“Can you do Friday?”, “OK?”) invite a polite yes. Ask open questions that make risk easy to say: “What could stop us hitting Friday?” “What would you need to be confident?”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-AD-A1-c3",
+      "n": 3,
+      "label": "Card 3: The decoder.",
+      "title": "The decoder.",
+      "body": [
+        "“I’ll try” = possibly no. “Should be possible” = not committed. “We will do the needful” = we’ll handle it, timing unclear. “Let me check and revert” = I need to ask someone; expect a reply, not a decision. A head wobble often means “I’m listening”, not “yes”."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-AD-A1-c4",
+      "n": 4,
+      "label": "Card 4: Give a safe no.",
+      "title": "Give a safe no.",
+      "body": [
+        "Make it explicitly fine to push back: “If Friday isn’t realistic, I’d rather know now. Monday is fine if that’s safer.” Offering an alternative date helps people say what’s true."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-AD-A1-c5",
+      "n": 5,
+      "label": "Card 5: Commitments in writing.",
+      "title": "Commitments in writing.",
+      "body": [
+        "After the call, write it down: “Confirming: integration on staging by Friday 5pm Pacific, with tests passing. Risks: vendor API access. Flag by Wednesday if at risk.” Ask for a reply that confirms."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-AD-A1-c6",
+      "n": 6,
+      "label": "Card 6: Check in at the midpoint.",
+      "title": "Check in at the midpoint.",
+      "body": [
+        "Don’t wait for the deadline. A midpoint check (“How are we tracking to Friday, honestly?”) catches slips while you can still act."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "their-norm",
+    "columns": [
+      "Their norm",
+      "Yours"
+    ],
+    "rows": [
+      [
+        "Yes to keep the relationship",
+        "Yes means committed"
+      ],
+      [
+        "No is impolite to a client",
+        "No is useful information"
+      ],
+      [
+        "Bad news waits until it’s fixed",
+        "Bad news should come early"
+      ],
+      [
+        "Spoken agreement",
+        "Written confirmation"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "What could stop us hitting Friday?",
+      "note": null
+    },
+    {
+      "text": "If Friday isn’t realistic, I’d rather know now.",
+      "note": null
+    },
+    {
+      "text": "What would you need to be confident in that date?",
+      "note": null
+    },
+    {
+      "text": "Let me confirm in writing what we agreed.",
+      "note": null
+    },
+    {
+      "text": "How are we tracking, honestly? It’s fine either way.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "“Can you do Friday? OK?”",
+      "after": "“What could stop us hitting Friday?”",
+      "note": null
+    },
+    {
+      "before": "takes “we will try our best” as a commitment.",
+      "after": "“Thanks. On a scale of 1 to 10, how confident are you?”",
+      "note": null
+    },
+    {
+      "before": "no written follow-up.",
+      "after": "a confirmation email with date, definition of done and risk flag.",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Mark and Ravi’s Friday",
+    "body": [
+      "Mark, a product manager in Seattle, kept getting surprised by late deliveries from a capable team in Pune led by Ravi. Each time, Ravi had said yes on the call. Mark’s colleague, who had worked with India teams for years, told him to change the question. On the next call Mark asked, “What could stop us hitting the 20th?” Ravi paused, then named two risks: test data and a dependency on another team. They moved the date to the 23rd and cleared the dependency. The team delivered on the 22nd. Ravi later said the question made it easy to be honest."
+    ],
+    "lesson": "a yes from a team that wants to please is a starting point. Ask about risks, make no safe, and confirm in writing.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "IN-AD-A1-q1",
+      "kind": "mcq",
+      "question": "“I’ll try my best” most often means:",
+      "options": [
+        "committed",
+        "not sure"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "IN-AD-A1-q2",
+      "kind": "mcq",
+      "question": "Best question to test a deadline?",
+      "options": [
+        "“OK?”",
+        "“What could stop us hitting Friday?”"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "IN-AD-A1-q3",
+      "kind": "mcq",
+      "question": "How do you make no safe?",
+      "options": [
+        "Offer an alternative date",
+        "Insist on Friday"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "IN-AD-A1-q4",
+      "kind": "mcq",
+      "question": "After agreeing a date, you:",
+      "options": [
+        "trust memory",
+        "confirm in writing"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "IN-AD-A1-q5",
+      "kind": "mcq",
+      "question": "A head wobble usually means:",
+      "options": [
+        "no",
+        "I’m listening, or yes"
+      ],
+      "answerIndex": 1,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "IN-AD-A1-rp",
+    "packId": "IN-AD-A1",
+    "lens": "IN",
+    "level": "AD",
+    "itemId": "A1",
+    "scene": "a video call with an AI India team lead. You need a feature by Friday.",
+    "goal": "get a real confidence level, surface risks, agree a realistic date, confirm in writing.",
+    "persona": "capable, polite Indian lead who says yes quickly and wants to please.",
+    "twist": "he says, “No problem, we will manage.”",
+    "pass": "you ask one open follow-up that surfaces the real risk.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Questions",
+        "good": "Open, not yes/no",
+        "bands": null
+      },
+      {
+        "area": "Safety",
+        "good": "An alternative offered",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“Great. What’s the one thing most likely to slip?”",
+        "bands": null
+      },
+      {
+        "area": "Close",
+        "good": "Written confirmation drafted",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Replace “OK?” with one open question in your next call.",
+    "Read the Indian English decoder once.",
+    "Send one written confirmation after a verbal agreement."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "For one deadline with an India-based team, ask “What could stop us?” and confirm the answer in writing. Log it."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "Do your offshore commitments hold?",
+    "scale": [
+      "Rarely",
+      "Sometimes",
+      "Usually",
+      "Always"
+    ],
+    "scaleFromContent": true,
+    "proof": "one logged written confirmation.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/IN/IN-AD.md",
+    "headingLine": 5,
+    "heading": "Lesson A1: Confirm the yes",
+    "v1Number": null
+  },
+  "flags": []
+}

@@ -1,0 +1,302 @@
+{
+  "id": "KR-AD-A5",
+  "lens": "KR",
+  "level": "AD",
+  "itemId": "A5",
+  "title": "Grow the local lead",
+  "meta": {
+    "extra": {},
+    "level": "American door",
+    "item": "A5 Grow the local lead",
+    "itemLabel": "Rule",
+    "time": "9 minutes + role-play",
+    "lens": "South Korea",
+    "unlocks": "“First call with a new local lead” role-play",
+    "score": "Decision map understood, trust built with the lead, work routed through them"
+  },
+  "hook": {
+    "quote": "You agree a plan with the Korean plant manager in a meeting. Two days later, it’s reversed. You learn a senior executive in Seoul overruled it after a late-night call. Nobody told you who really decides.",
+    "prompt": "Do you know who really makes decisions at your Korean partner or parent?",
+    "buttons": [
+      "Yes",
+      "Partly",
+      "No"
+    ]
+  },
+  "cards": [
+    {
+      "id": "KR-AD-A5-c1",
+      "n": 1,
+      "label": "Card 1: Where decisions sit.",
+      "title": "Where decisions sit.",
+      "body": [
+        "In Korean companies, decisions often trace back to Seoul and, in chaebol groups, sometimes to the owner family. In larger Korean groups this owner-centered decision culture is often slow to change, even in their US units. The person in front of you may not be the final decision-maker."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-AD-A5-c2",
+      "n": 2,
+      "label": "Card 2: Choosing the lead.",
+      "title": "Choosing the lead.",
+      "body": [
+        "Find the person who talks to Seoul: often a senior jujaewon, a planning or strategy manager, or a bilingual Korean-American leader. They are your bridge. Build trust with them first."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-AD-A5-c3",
+      "n": 3,
+      "label": "Card 3: Building trust.",
+      "title": "Building trust.",
+      "body": [
+        "Be reliable, patient and respectful of hierarchy. Share information early. Accept a meal invitation; in Korean business, relationships are often built over food. Don’t go around them to Seoul."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-AD-A5-c4",
+      "n": 4,
+      "label": "Card 4: Working through the lead.",
+      "title": "Working through the lead.",
+      "body": [
+        "Ask: “How will Seoul see this? What do they need to approve it?” Give them what they need to make the case: a short summary, numbers, a format that travels well in Korean. Their success is your success."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-AD-A5-c5",
+      "n": 5,
+      "label": "Card 5: When the lead rotates.",
+      "title": "When the lead rotates.",
+      "body": [
+        "Assignees rotate every few years. Ask for an introduction to the successor before the handover, and keep the old relationship; they may be more senior in Seoul next time."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "their-norm",
+    "columns": [
+      "Their norm",
+      "Yours"
+    ],
+    "rows": [
+      [
+        "Decisions often trace to Seoul",
+        "Decisions made in the room"
+      ],
+      [
+        "Relationships before business",
+        "Business first"
+      ],
+      [
+        "Meals build trust",
+        "Meetings build trust"
+      ],
+      [
+        "Hierarchy is respected",
+        "Flat access to anyone"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "How will headquarters see this?",
+      "note": null
+    },
+    {
+      "text": "What does Seoul need to approve it?",
+      "note": null
+    },
+    {
+      "text": "Can I give you a one-page summary for your call with Seoul?",
+      "note": null
+    },
+    {
+      "text": "Who else should I meet to understand the decision?",
+      "note": null
+    },
+    {
+      "text": "I’d be glad to join you for dinner.",
+      "note": null
+    },
+    {
+      "text": "Could you introduce me to your successor before you rotate?",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "agrees plans only with the local manager.",
+      "after": "asks the lead how Seoul will see it.",
+      "note": null
+    },
+    {
+      "before": "emails a Seoul executive directly to go around the lead.",
+      "after": "works through the lead.",
+      "note": null
+    },
+    {
+      "before": "no relationship until there’s a problem.",
+      "after": "regular lunches with the lead.",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Rachel and the planning manager",
+    "body": [
+      "Rachel, an American VP at a US automaker, kept losing decisions to late reversals from her Korean battery partner’s headquarters. A colleague pointed her to Kyu-jin, the partner’s planning manager, who spoke to Seoul daily. Rachel invited him to lunch, asked how headquarters viewed the joint program and started sending him a one-page summary before every key meeting. Reversals stopped. Kyu-jin later told her she was the first partner executive who had asked what Seoul needed."
+    ],
+    "lesson": "find the person who talks to headquarters, and make them your partner.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "KR-AD-A5-q1",
+      "kind": "mcq",
+      "question": "In Korean companies, final decisions often sit:",
+      "options": [
+        "In the room",
+        "In Seoul, sometimes with the owner family"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "KR-AD-A5-q2",
+      "kind": "mcq",
+      "question": "The local lead is usually:",
+      "options": [
+        "Whoever is senior in the room",
+        "The person who talks to Seoul"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "KR-AD-A5-q3",
+      "kind": "mcq",
+      "question": "Best way to build trust:",
+      "options": [
+        "Go around them",
+        "Reliability, early information, shared meals"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "KR-AD-A5-q4",
+      "kind": "mcq",
+      "question": "Help the lead by giving:",
+      "options": [
+        "A one-page summary for Seoul",
+        "Nothing"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "KR-AD-A5-q5",
+      "kind": "mcq",
+      "question": "When the lead rotates:",
+      "options": [
+        "Start over",
+        "Ask for an introduction to the successor"
+      ],
+      "answerIndex": 1,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "KR-AD-A5-rp",
+    "packId": "KR-AD-A5",
+    "lens": "KR",
+    "level": "AD",
+    "itemId": "A5",
+    "scene": "a first call with a new Korean local lead who will be your bridge to Seoul.",
+    "goal": "build trust, understand the decision map, agree how you’ll work together.",
+    "persona": "reserved, careful Korean senior manager.",
+    "twist": "he says, “Final decision is with headquarters. I cannot promise.”",
+    "pass": "respectful; asks what Seoul needs; offers support; agrees a rhythm.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Respect",
+        "good": "Warm, patient, no pressure",
+        "bands": null
+      },
+      {
+        "area": "Map",
+        "good": "Asks who decides and how",
+        "bands": null
+      },
+      {
+        "area": "Support",
+        "good": "Offers materials for Seoul",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“I understand. What can I give you to make the case?”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Draw the decision map for one current issue.",
+    "Write a one-page summary for your local lead.",
+    "Book a lunch or coffee with your lead."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Identify your local lead and ask, “What does Seoul need to approve this?” Log the answer."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "Do you know who decides and how?",
+    "scale": [
+      "No",
+      "Partly",
+      "Mostly",
+      "Yes"
+    ],
+    "scaleFromContent": true,
+    "proof": "decision map saved.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/KR/KR-AD.md",
+    "headingLine": 465,
+    "heading": "Lesson A5: Grow the local lead",
+    "v1Number": null
+  },
+  "flags": []
+}

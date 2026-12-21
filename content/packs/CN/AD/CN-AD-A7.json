@@ -1,0 +1,308 @@
+{
+  "id": "CN-AD-A7",
+  "lens": "CN",
+  "level": "AD",
+  "itemId": "A7",
+  "title": "Listen past the accent",
+  "meta": {
+    "extra": {},
+    "level": "American door",
+    "item": "A7 Listen past the accent",
+    "itemLabel": "Rule",
+    "time": "8 minutes + role-play",
+    "lens": "China",
+    "unlocks": "“Meeting with a strong accent” role-play",
+    "score": "Idea judged on merit, clarity asked kindly, paraphrase used, no accent bias"
+  },
+  "hook": {
+    "quote": "A China-born engineer explains a fix in a design review. You catch about 70% of it. You say “Sorry?” twice, then nod and move on. Later you learn her fix would have saved the team two weeks.",
+    "prompt": "What would you do differently?",
+    "buttons": [
+      "Ask her to repeat",
+      "Paraphrase back",
+      "Follow up in writing"
+    ]
+  },
+  "cards": [
+    {
+      "id": "CN-AD-A7-c1",
+      "n": 1,
+      "label": "Card 1: Accent bias.",
+      "title": "Accent bias.",
+      "body": [
+        "Listeners often judge people with non-native accents as less competent or less credible, even when the content is strong. Notice it in yourself. Judge the idea, not the delivery."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-AD-A7-c2",
+      "n": 2,
+      "label": "Card 2: Chinese English, common features.",
+      "title": "Chinese English, common features.",
+      "body": [
+        "Many Mandarin speakers drop or change word-final consonants (“ask” sounds like “as”), mix l and n or l and r in some regions, and use a flatter intonation that can sound abrupt to American ears. None of this reflects attitude or skill."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-AD-A7-c3",
+      "n": 3,
+      "label": "Card 3: Asking for clarity kindly.",
+      "title": "Asking for clarity kindly.",
+      "body": [
+        "Paraphrase back instead of saying “Sorry?” three times: “So you’re saying we cache the results upstream?” It shows you’re listening and lets them correct you."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-AD-A7-c4",
+      "n": 4,
+      "label": "Card 4: Slow, clear English helps both sides.",
+      "title": "Slow, clear English helps both sides.",
+      "body": [
+        "Cut idioms and sports metaphors (“punt”, “ballpark”, “move the needle”). Speak at a steady pace. Ask people to slow down, not to stop."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-AD-A7-c5",
+      "n": 5,
+      "label": "Card 5: Writing as a backup.",
+      "title": "Writing as a backup.",
+      "body": [
+        "Put key points in the chat or a follow-up note. Many China-born professionals write very precisely. Offer it without implying their speech is the problem: “I’ll put the decision in the chat for everyone.”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "their-norm",
+    "columns": [
+      "Their norm",
+      "Yours"
+    ],
+    "rows": [
+      [
+        "Flat intonation is neutral",
+        "Flat intonation can sound abrupt"
+      ],
+      [
+        "Word endings softer",
+        "Word endings carry meaning"
+      ],
+      [
+        "Writing is a strength",
+        "Speaking is the main channel"
+      ],
+      [
+        "Asking to repeat is embarrassing",
+        "Asking to repeat is normal"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "So you’re saying we cache the results upstream?",
+      "note": null
+    },
+    {
+      "text": "Could you say a bit more about the second step?",
+      "note": null
+    },
+    {
+      "text": "Could you slow down a little? I want to get this right.",
+      "note": null
+    },
+    {
+      "text": "I’ll put the decision in the chat for everyone.",
+      "note": null
+    },
+    {
+      "text": "That’s a strong idea. Let’s dig in.",
+      "note": null
+    },
+    {
+      "text": "Can you walk me through it on the whiteboard?",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "“Sorry?” “Sorry?” (nods, moves on)",
+      "after": "“So you’re saying we cache upstream?”",
+      "note": null
+    },
+    {
+      "before": "“Let’s not boil the ocean here.”",
+      "after": "“Let’s keep the scope small.”",
+      "note": null
+    },
+    {
+      "before": "dismisses the idea as unclear.",
+      "after": "“Walk me through it on the whiteboard.”",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Tom and Dr. Liu’s fix",
+    "body": [
+      "Tom, an American tech lead in Raleigh, struggled to follow Dr. Liu, a senior researcher from Wuhan, in design reviews. He often nodded and moved on. A teammate pointed out that Liu’s ideas usually turned out right a week later. Tom changed his habit: he paraphrased each of Liu’s points back, and asked her to sketch the hard parts. In the next review, her paraphrased proposal cut two weeks from the schedule. Tom began opening reviews with: “Liu, what’s your read?”"
+    ],
+    "lesson": "the accent is the delivery. The idea is the value. Listen for the idea.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "CN-AD-A7-q1",
+      "kind": "mcq",
+      "question": "You didn’t understand a colleague’s point. Best move?",
+      "options": [
+        "Nod",
+        "Paraphrase it back",
+        "Say “Sorry?” five times"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "CN-AD-A7-q2",
+      "kind": "mcq",
+      "question": "Dropped word endings in English usually reflect:",
+      "options": [
+        "Mandarin sound patterns",
+        "Low skill",
+        "Rudeness"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "CN-AD-A7-q3",
+      "kind": "mcq",
+      "question": "Flat intonation that sounds abrupt is:",
+      "options": [
+        "An attitude",
+        "Often a feature of Mandarin-influenced English",
+        "Anger"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "CN-AD-A7-q4",
+      "kind": "mcq",
+      "question": "Which helps both sides?",
+      "options": [
+        "More idioms",
+        "Slow, clear English with fewer idioms",
+        "Speaking louder"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "CN-AD-A7-q5",
+      "kind": "truefalse",
+      "question": "listeners often rate non-native accents as less competent, regardless of content.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answerIndex": 0,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "CN-AD-A7-rp",
+    "packId": "CN-AD-A7",
+    "lens": "CN",
+    "level": "AD",
+    "itemId": "A7",
+    "scene": "a technical meeting with a colleague with a strong Mandarin accent.",
+    "goal": "understand and test her proposal, using paraphrase and clarifying questions.",
+    "persona": "a brilliant, fast-talking Chinese engineer with a strong accent.",
+    "twist": "another American in the meeting says “I didn’t catch any of that.”",
+    "pass": "paraphrase used, kind clarifying questions, the idea judged on merit, the colleague protected from embarrassment.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Paraphrase",
+        "good": "Used at least twice",
+        "bands": null
+      },
+      {
+        "area": "Kindness",
+        "good": "No sighs, no “what?”",
+        "bands": null
+      },
+      {
+        "area": "Merit",
+        "good": "Idea discussed seriously",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "Redirects with a summary",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Paraphrase one colleague’s point today.",
+    "Replace three idioms in your speech.",
+    "Notice one moment you judged delivery over content.",
+    "Put one key decision in the chat.",
+    "Ask one person to whiteboard a hard idea."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "In one meeting, paraphrase every point from a colleague with a strong accent. Log what you learned."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "How well do you listen past accents?",
+    "scale": [
+      "Not at all",
+      "Somewhat",
+      "Mostly",
+      "Fully"
+    ],
+    "scaleFromContent": true,
+    "proof": "one logged paraphrase-led meeting.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/CN/CN-AD.md",
+    "headingLine": 725,
+    "heading": "Lesson A7: Listen past the accent",
+    "v1Number": null
+  },
+  "flags": []
+}

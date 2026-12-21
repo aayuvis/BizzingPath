@@ -1,0 +1,42 @@
+{
+  "id": "CN-L2-2.5-rp",
+  "packId": "CN-L2-2.5",
+  "lens": "CN",
+  "level": "L2",
+  "itemId": "2.5",
+  "scene": "a recruiter call with a written offer.",
+  "goal": "counter once, warmly, on total pay, with one market data point.",
+  "persona": "friendly American recruiter who says “This is already at the top of the band.”",
+  "twist": "she asks “What’s your current salary?” (In many US states, employers may not ask; a polite deflection works anywhere.)",
+  "pass": "warm tone, one clear number, a polite deflection, questions about equity.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Counter",
+      "good": "One number, with data",
+      "bands": null
+    },
+    {
+      "area": "Tone",
+      "good": "Warm and excited",
+      "bands": null
+    },
+    {
+      "area": "Deflection",
+      "good": "“I’d rather focus on the value of this role”",
+      "bands": null
+    },
+    {
+      "area": "Total pay",
+      "good": "Asked about equity and bonus",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

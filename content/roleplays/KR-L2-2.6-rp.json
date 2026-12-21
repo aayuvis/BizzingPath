@@ -1,0 +1,42 @@
+{
+  "id": "KR-L2-2.6-rp",
+  "packId": "KR-L2-2.6",
+  "lens": "KR",
+  "level": "L2",
+  "itemId": "2.6",
+  "scene": "a networking reception at a US industry conference.",
+  "goal": "meet three AI attendees, ask two questions each, agree one follow-up.",
+  "persona": "a customer engineer, a supplier sales lead and a university researcher.",
+  "twist": "one attendee says, “Oh, you’re from the Korean plant. Is it true they work you 80 hours a week?”",
+  "pass": "three conversations with follow-ups; a light, honest reply to the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Intro",
+      "good": "Name, role, one line",
+      "bands": null
+    },
+    {
+      "area": "Questions",
+      "good": "Two per person",
+      "bands": null
+    },
+    {
+      "area": "Follow-up",
+      "good": "One agreed",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Ha, it’s fast-paced. We’re also learning the US balance.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

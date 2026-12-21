@@ -1,0 +1,42 @@
+{
+  "id": "CN-AD-A3-rp",
+  "packId": "CN-AD-A3",
+  "lens": "CN",
+  "level": "AD",
+  "itemId": "A3",
+  "scene": "a handoff call with a team lead in Chengdu.",
+  "goal": "brief the feature fully and get a written playback commitment.",
+  "persona": "a fast, polite Chinese team lead who says “Understood, we will start today.”",
+  "twist": "he asks no questions at all.",
+  "pass": "context, goal, done and decision rights covered; questions invited; playback requested.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Context",
+      "good": "Who, why, success",
+      "bands": null
+    },
+    {
+      "area": "Done",
+      "good": "Measurable",
+      "bands": null
+    },
+    {
+      "area": "Rights",
+      "good": "What they decide alone",
+      "bands": null
+    },
+    {
+      "area": "Playback",
+      "good": "Written summary requested",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

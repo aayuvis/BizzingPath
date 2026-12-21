@@ -1,0 +1,310 @@
+{
+  "id": "CN-L1-1.3",
+  "lens": "CN",
+  "level": "L1",
+  "itemId": "1.3",
+  "title": "No surprises",
+  "meta": {
+    "extra": {},
+    "level": "1 Contributor",
+    "item": "1.3 No surprises",
+    "itemLabel": "Habit",
+    "time": "8 minutes + role-play",
+    "lens": "China",
+    "unlocks": "“Friday is at risk” role-play; risk-flag template in Practice",
+    "score": "Risk flagged early, Plan B offered, no blame"
+  },
+  "hook": {
+    "quote": "Tuesday you realize the Friday release will slip. You decide to fix it yourself first, quietly, so nobody loses face. Thursday night you still can’t. Friday morning you tell your manager. She says: “Why am I hearing this now?”",
+    "prompt": "When would you have told her?",
+    "buttons": [
+      "Tuesday",
+      "Thursday",
+      "After fixing it"
+    ]
+  },
+  "cards": [
+    {
+      "id": "CN-L1-1.3-c1",
+      "n": 1,
+      "label": "Card 1: Flag within 24 hours.",
+      "title": "Flag within 24 hours.",
+      "body": [
+        "At home, raising a problem before it is solved can feel like losing face, for you and your boss. Here, the opposite is true: flagging early builds face. Your manager needs time to protect you and the plan."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-L1-1.3-c2",
+      "n": 2,
+      "label": "Card 2: The risk flag.",
+      "title": "The risk flag.",
+      "body": [
+        "Four parts: what, impact, plan, ask."
+      ],
+      "bullets": [
+        "“Heads-up: Friday’s release is at risk. The payment test fails on one bank. My plan: patch by Wednesday. I need QA time Thursday.”"
+      ],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-L1-1.3-c3",
+      "n": 3,
+      "label": "Card 3: Plan B framing.",
+      "title": "Plan B framing.",
+      "body": [
+        "Always bring a second option: “If the patch fails, we ship without that bank and add it Monday.” A problem with a Plan B sounds like leadership."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-L1-1.3-c4",
+      "n": 4,
+      "label": "Card 4: Escalating without blame.",
+      "title": "Escalating without blame.",
+      "body": [
+        "If someone else caused the delay, state the facts, not the fault. “The vendor API changed on Monday” works. “The vendor team is careless” does not."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-L1-1.3-c5",
+      "n": 5,
+      "label": "Card 5: Bad news travels up fast here.",
+      "title": "Bad news travels up fast here.",
+      "body": [
+        "American managers often say “I hate surprises.” They mean it. A small risk shared early is forgotten. A small risk hidden becomes a trust problem."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "back-home",
+    "columns": [
+      "Back home",
+      "Here"
+    ],
+    "rows": [
+      [
+        "Fix first, then report",
+        "Report early, fix in parallel"
+      ],
+      [
+        "Bad news hurts face",
+        "Hidden bad news hurts trust"
+      ],
+      [
+        "Protect the boss from worry",
+        "Give the boss time to act"
+      ],
+      [
+        "Blame stays hidden",
+        "Facts, not fault"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "Heads-up: Friday is at risk.",
+      "note": null
+    },
+    {
+      "text": "Here’s my plan, and what I need from you.",
+      "note": null
+    },
+    {
+      "text": "Plan B: we ship without X and add it Monday.",
+      "note": null
+    },
+    {
+      "text": "The vendor API changed Monday. That’s the cause.",
+      "note": null
+    },
+    {
+      "text": "I’ll update you by 3pm tomorrow either way.",
+      "note": null
+    },
+    {
+      "text": "Flagging early so there are no surprises.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "(silence until Friday)",
+      "after": "Tuesday, 10am: “Heads-up: Friday is at risk. Plan and ask below.”",
+      "note": null
+    },
+    {
+      "before": "“There may be some small issue.”",
+      "after": "“The payment test fails on one bank. Here’s the fix.”",
+      "note": null
+    },
+    {
+      "before": "“The vendor team made a mistake.”",
+      "after": "“The vendor API changed Monday. We’re adapting.”",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Kai’s Tuesday",
+    "body": [
+      "Kai, a mobile engineer from Hangzhou at a retail company in Seattle, found a crash bug three days before launch. He worked two late nights to fix it alone, telling nobody. It didn’t work. On launch morning he told his manager, who had to call the VP and delay. In the retro the manager said, kindly: “I’d rather know on Tuesday with no plan than Friday with a bad one.” On the next project Kai sent a risk flag within an hour of finding a problem. His manager moved a second engineer to help, and the release shipped on time."
+    ],
+    "lesson": "early bad news is a gift to your manager. Late bad news is a surprise.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "CN-L1-1.3-q1",
+      "kind": "mcq",
+      "question": "You find a risk Tuesday for a Friday deadline. When do you flag it?",
+      "options": [
+        "Friday",
+        "Within 24 hours",
+        "After fixing it"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "CN-L1-1.3-q2",
+      "kind": "mcq",
+      "question": "A good risk flag includes:",
+      "options": [
+        "What, impact, plan, ask",
+        "An apology",
+        "Who is at fault"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "CN-L1-1.3-q3",
+      "kind": "mcq",
+      "question": "Plan B means:",
+      "options": [
+        "A second option if the fix fails",
+        "Giving up",
+        "Asking someone else"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "CN-L1-1.3-q4",
+      "kind": "mcq",
+      "question": "Best way to name the cause?",
+      "options": [
+        "“They were careless”",
+        "“The API changed Monday”",
+        "Say nothing"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "CN-L1-1.3-q5",
+      "kind": "truefalse",
+      "question": "in most US teams, flagging a risk before you solve it looks weak.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answerIndex": 1,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "CN-L1-1.3-rp",
+    "packId": "CN-L1-1.3",
+    "lens": "CN",
+    "level": "L1",
+    "itemId": "1.3",
+    "scene": "you tell your manager that Friday’s delivery is at risk.",
+    "goal": "risk flag with impact, plan, Plan B and ask, in under a minute.",
+    "persona": "stressed American manager who has promised the date to a VP.",
+    "twist": "she asks “Whose fault is this?”",
+    "pass": "early, structured flag; facts, not blame; calm under pressure.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Timing",
+        "good": "Flag framed as early",
+        "bands": null
+      },
+      {
+        "area": "Structure",
+        "good": "What, impact, plan, ask",
+        "bands": null
+      },
+      {
+        "area": "Plan B",
+        "good": "A real second option",
+        "bands": null
+      },
+      {
+        "area": "Blame",
+        "good": "Facts only",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "List one risk on each project, even if small.",
+    "Write one risk flag in the four-part format.",
+    "Add a Plan B to one plan.",
+    "Rewrite one blame sentence as a fact sentence.",
+    "Say “Heads-up: ... is at risk” out loud five times."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Flag one real risk to your manager within 24 hours of seeing it, with a plan. Log her reaction."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "How soon do you flag risks?",
+    "scale": [
+      "After the miss",
+      "When fixed",
+      "Within days",
+      "Within 24 hours"
+    ],
+    "scaleFromContent": true,
+    "proof": "one logged risk flag.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/CN/CN-L1.md",
+    "headingLine": 247,
+    "heading": "Lesson 1.3: No surprises",
+    "v1Number": null
+  },
+  "flags": []
+}

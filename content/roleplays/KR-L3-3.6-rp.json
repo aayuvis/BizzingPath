@@ -1,0 +1,42 @@
+{
+  "id": "KR-L3-3.6-rp",
+  "packId": "KR-L3-3.6",
+  "lens": "KR",
+  "level": "L3",
+  "itemId": "3.6",
+  "scene": "you need two engineers from a peer’s team for a week.",
+  "goal": "offer value first, then make a clear, private ask.",
+  "persona": "busy, wary American peer manager.",
+  "twist": "he says, “Your team never helped us when we were short.”",
+  "pass": "acknowledges the history, offers help, makes a fair ask.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Give",
+      "good": "Specific offer first",
+      "bands": null
+    },
+    {
+      "area": "Ask",
+      "good": "Clear, time-bound",
+      "bands": null
+    },
+    {
+      "area": "Tone",
+      "good": "Private, respectful",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“That’s fair. Let me fix that. Here’s what we can do for you now.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

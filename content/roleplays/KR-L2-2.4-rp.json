@@ -1,0 +1,42 @@
+{
+  "id": "KR-L2-2.4-rp",
+  "packId": "KR-L2-2.4",
+  "lens": "KR",
+  "level": "L2",
+  "itemId": "2.4",
+  "scene": "a self-review conversation with your manager.",
+  "goal": "present three wins with numbers and an honest rating.",
+  "persona": "fair but busy American manager.",
+  "twist": "she says, “I think ‘exceeds’ is a stretch.”",
+  "pass": "three results; calm evidence-based defense; asks what would make it “exceeds”.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Wins",
+      "good": "Three, each with a number",
+      "bands": null
+    },
+    {
+      "area": "Rating",
+      "good": "Honest, linked to criteria",
+      "bands": null
+    },
+    {
+      "area": "Tone",
+      "good": "Confident, not defensive",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Here’s the data on goal 2. What would ‘exceeds’ look like to you?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

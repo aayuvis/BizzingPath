@@ -1,0 +1,42 @@
+{
+  "id": "DE-L1-1.1-rp",
+  "packId": "DE-L1-1.1",
+  "lens": "DE",
+  "level": "L1",
+  "itemId": "1.1",
+  "scene": "an elevator ride with the VP. 30 seconds.",
+  "goal": "bottom line, three points, one ask.",
+  "persona": "a brisk American VP who checks her phone.",
+  "twist": "she asks, “Why not just push the supplier harder?”",
+  "pass": "a one-line answer to “why”, then the ask again.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "First sentence",
+      "good": "The answer",
+      "bands": null
+    },
+    {
+      "area": "Structure",
+      "good": "Three points",
+      "bands": null
+    },
+    {
+      "area": "Time",
+      "good": "Under 30 seconds",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“We did; they’re at capacity. Overtime is faster.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

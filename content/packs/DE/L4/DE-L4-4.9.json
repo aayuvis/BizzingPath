@@ -1,0 +1,326 @@
+{
+  "id": "DE-L4-4.9",
+  "lens": "DE",
+  "level": "L4",
+  "itemId": "4.9",
+  "title": "Make tough choices fast",
+  "meta": {
+    "extra": {},
+    "level": "4 Executive",
+    "item": "4.9 Make tough choices fast",
+    "itemLabel": "Law",
+    "time": "15 minutes + role-play",
+    "lens": "Germany",
+    "unlocks": "Announce a restructure role-play; Restructure checklist",
+    "score": "Decision made in time, counsel and HR involved, what-why-how message, dignity for those leaving"
+  },
+  "hook": {
+    "quote": "The US market has dropped 15%. You know you need to close one line. In Germany, this would take months of works council talks. Here, your US CFO says, “We can announce next month.” You hesitate, and the losses grow.",
+    "prompt": "How fast do you move on a hard decision?",
+    "buttons": [
+      "Slowly, to be sure",
+      "When the case is clear",
+      "Fast"
+    ]
+  },
+  "cards": [
+    {
+      "id": "DE-L4-4.9-c1",
+      "n": 1,
+      "label": "Card 1: US restructuring is faster.",
+      "title": "US restructuring is faster.",
+      "body": [
+        "No works council and at-will employment make US cuts much faster than in Germany. That speed is a tool, not permission to be careless. Waiting too long can cost more jobs later."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L4-4.9-c2",
+      "n": 2,
+      "label": "Card 2: Layoffs within US law.",
+      "title": "Layoffs within US law.",
+      "body": [
+        "The WARN Act often requires advance notice for plant closings and mass layoffs. Discrimination law applies to who is selected. Some states add their own rules, and some sites have unions. Follow US employment counsel and HR on every step."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L4-4.9-c3",
+      "n": 3,
+      "label": "Card 3: Severance logic.",
+      "title": "Severance logic.",
+      "body": [
+        "Applying German severance logic, or none at all, both create problems. US practice varies by company and level. Agree the package with HR and counsel, and make it consistent."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L4-4.9-c4",
+      "n": 4,
+      "label": "Card 4: Cutting products.",
+      "title": "Cutting products.",
+      "body": [
+        "Decide on data: margin, growth, strategic fit. Tell customers early, with a transition plan. Don’t let a product live for years because nobody wants to make the call."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L4-4.9-c5",
+      "n": 5,
+      "label": "Card 5: Communicating hard decisions.",
+      "title": "Communicating hard decisions.",
+      "body": [
+        "“Here’s what we’re doing, why, and how we’ll treat people on the way out.” Tell affected people first, in person, with HR present. Then the wider team, the same day. Then customers and the community."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L4-4.9-c6",
+      "n": 6,
+      "label": "Card 6: Two audiences.",
+      "title": "Two audiences.",
+      "body": [
+        "Germany may see fast US cuts as harsh; US staff may see slow German process as indecision. Explain US speed and legal steps to headquarters, and explain the decision to the US team as one leader, not as headquarters’ messenger."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "back-home",
+    "columns": [
+      "Back home",
+      "Here"
+    ],
+    "rows": [
+      [
+        "Works council negotiation",
+        "Management decides, with legal limits"
+      ],
+      [
+        "Months to restructure",
+        "Weeks, with notice rules"
+      ],
+      [
+        "Social plan (Sozialplan)",
+        "Company severance policy"
+      ],
+      [
+        "Announcement after agreement",
+        "Affected people first, same-day communication"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "Here’s what we’re doing, why, and how we’ll treat people on the way out.",
+      "note": null
+    },
+    {
+      "text": "This decision is mine, and I own it.",
+      "note": null
+    },
+    {
+      "text": "You’ll have support: severance, benefits guidance and job placement help.",
+      "note": null
+    },
+    {
+      "text": "We’re telling affected colleagues first, today.",
+      "note": null
+    },
+    {
+      "text": "For headquarters: US notice rules apply; here’s the timeline counsel set.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "waits six months for certainty.",
+      "after": "decides when the case is clear, with counsel and HR.",
+      "note": null
+    },
+    {
+      "before": "applies a German-style social plan by default.",
+      "after": "agrees a consistent US package with HR and counsel.",
+      "note": null
+    },
+    {
+      "before": "an all-hands email first.",
+      "after": "affected people first, in person, then the wider team the same day.",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Helmut closes a line",
+    "body": [
+      "Helmut, a German president of a US packaging business in Wisconsin, delayed closing an unprofitable line for months, as he would at home. Losses forced a bigger cut later. On the next decision, he moved within four weeks: he worked with US counsel on notice timing, agreed a consistent severance package with HR, told affected employees in person, and spoke to the whole site the same afternoon. Local press called the process “respectful”, and remaining employees told HR they trusted leadership more, not less."
+    ],
+    "lesson": "in the US, a fast decision delivered with dignity is the kind one.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "DE-L4-4.9-q1",
+      "kind": "mcq",
+      "question": "US restructuring compared with Germany is usually:",
+      "options": [
+        "Slower",
+        "Faster, with legal limits"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-L4-4.9-q2",
+      "kind": "mcq",
+      "question": "The WARN Act is about:",
+      "options": [
+        "Taxes",
+        "Advance notice for closings and mass layoffs"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-L4-4.9-q3",
+      "kind": "mcq",
+      "question": "Who guides you on layoffs?",
+      "options": [
+        "Your instincts",
+        "US employment counsel and HR"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-L4-4.9-q4",
+      "kind": "mcq",
+      "question": "Who hears first?",
+      "options": [
+        "Customers",
+        "Affected employees, in person"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-L4-4.9-q5",
+      "kind": "truefalse",
+      "question": "waiting too long can cost more jobs later.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answerIndex": 0,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "DE-L4-4.9-rp",
+    "packId": "DE-L4-4.9",
+    "lens": "DE",
+    "level": "L4",
+    "itemId": "4.9",
+    "scene": "announce a restructure to a site of 300 people, after affected staff have been told.",
+    "goal": "what, why, how people are treated, what’s next, then Q&A.",
+    "persona": "a shocked American workforce; one angry long-tenured employee.",
+    "twist": "“Would headquarters ever do this to a plant in Germany?”",
+    "pass": "honest, owns the decision, no blame on Germany or the US team.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Message",
+        "good": "What, why, how, next",
+        "bands": null
+      },
+      {
+        "area": "Ownership",
+        "good": "“This is my decision”",
+        "bands": null
+      },
+      {
+        "area": "Dignity",
+        "good": "Support named clearly",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“The rules differ there. This decision is mine, based on this market.”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Read the Restructure checklist once.",
+    "Write your what-why-how message for one hard decision.",
+    "List who must hear first, second and third."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "For one decision you have delayed, set a decision date and book counsel and HR."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "Are you delaying a hard decision?",
+    "scale": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "scaleFromContent": false,
+    "proof": "a dated decision plan with counsel and HR booked.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/DE/DE-L4.md",
+    "headingLine": 923,
+    "heading": "Lesson 4.9: Make tough choices fast",
+    "v1Number": null
+  },
+  "flags": [
+    {
+      "kind": "legal_review",
+      "reason": "item 4.9 (whole item under review)"
+    },
+    {
+      "kind": "legal_review",
+      "reason": "mentions at-will employment",
+      "where": "cards[0]"
+    },
+    {
+      "kind": "legal_review",
+      "reason": "mentions WARN Act",
+      "where": "cards[1], quiz[1]"
+    }
+  ]
+}

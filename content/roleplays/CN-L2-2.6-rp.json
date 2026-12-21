@@ -1,0 +1,42 @@
+{
+  "id": "CN-L2-2.6-rp",
+  "packId": "CN-L2-2.6",
+  "lens": "CN",
+  "level": "L2",
+  "itemId": "2.6",
+  "scene": "a company networking event with 40 people.",
+  "goal": "meet two people outside your team and language group, learn one thing from each, and arrange a follow-up.",
+  "persona": "a friendly sales director, and a busy marketing VP.",
+  "twist": "a Chinese colleague invites you to join their group in the corner, in Mandarin.",
+  "pass": "two new contacts, warm exits, a follow-up arranged, a kind “later” to the colleague.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Reach",
+      "good": "Two people outside your circle",
+      "bands": null
+    },
+    {
+      "area": "Curiosity",
+      "good": "One question about their work",
+      "bands": null
+    },
+    {
+      "area": "Exit",
+      "good": "“Great to meet you. Can I follow up?”",
+      "bands": null
+    },
+    {
+      "area": "Follow-up",
+      "good": "Note sent within 24 hours",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

@@ -1,0 +1,42 @@
+{
+  "id": "CN-L2-2.1-rp",
+  "packId": "CN-L2-2.1",
+  "lens": "CN",
+  "level": "L2",
+  "itemId": "2.1",
+  "scene": "a 20-minute coffee with your skip-level director.",
+  "goal": "share one result with impact, ask about priorities, and learn one thing about how promotions work.",
+  "persona": "friendly, busy American director who asks “So tell me what you’re working on.”",
+  "twist": "she asks “What would you change about our team?”",
+  "pass": "result first with a number, a thoughtful question, an honest, constructive answer to the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Result",
+      "good": "One outcome with a number",
+      "bands": null
+    },
+    {
+      "area": "Curiosity",
+      "good": "A real question about priorities",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "Constructive, not a complaint",
+      "bands": null
+    },
+    {
+      "area": "Follow-up",
+      "good": "A thank-you note the same day",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

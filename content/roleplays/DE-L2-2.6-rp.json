@@ -1,0 +1,42 @@
+{
+  "id": "DE-L2-2.6-rp",
+  "packId": "DE-L2-2.6",
+  "lens": "DE",
+  "level": "L2",
+  "itemId": "2.6",
+  "scene": "an industry networking evening with mostly Americans.",
+  "goal": "open three conversations, ask, share, ask, and leave each politely.",
+  "persona": "three AI guests: a talkative salesperson, a shy engineer, a senior director.",
+  "twist": "the director asks, “So what are you looking for?”",
+  "pass": "a clear, modest but specific answer, then a follow-up ask.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Opening",
+      "good": "Natural, friendly",
+      "bands": null
+    },
+    {
+      "area": "Ask, share, ask",
+      "good": "In each conversation",
+      "bands": null
+    },
+    {
+      "area": "Exit",
+      "good": "Polite, with a connect",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I want to move into a plant leadership role in two years.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

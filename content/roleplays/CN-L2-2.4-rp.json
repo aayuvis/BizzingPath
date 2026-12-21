@@ -1,0 +1,42 @@
+{
+  "id": "CN-L2-2.4-rp",
+  "packId": "CN-L2-2.4",
+  "lens": "CN",
+  "level": "L2",
+  "itemId": "2.4",
+  "scene": "your annual review conversation.",
+  "goal": "present three results, defend an honest self-rating, ask what the next level needs.",
+  "persona": "fair but busy American manager who says “I had you at a 3.”",
+  "twist": "she says “Your peers rated themselves higher, but you seem more modest.”",
+  "pass": "calm, evidence-based case, no apology, a clear question about the next level.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Evidence",
+      "good": "Three results with numbers",
+      "bands": null
+    },
+    {
+      "area": "Rating",
+      "good": "Defended calmly",
+      "bands": null
+    },
+    {
+      "area": "Tone",
+      "good": "Confident, not aggressive",
+      "bands": null
+    },
+    {
+      "area": "Next level",
+      "good": "“What would a 5 look like?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

@@ -1,0 +1,42 @@
+{
+  "id": "IN-L3-3.12-rp",
+  "packId": "IN-L3-3.12",
+  "lens": "IN",
+  "level": "L3",
+  "itemId": "3.12",
+  "scene": "an all-hands Q&A with 60 people. An anonymous favoritism question appears.",
+  "goal": "answer calmly, share facts or the process, commit to something specific.",
+  "persona": "an attentive, skeptical audience; one follow-up from a senior American engineer.",
+  "twist": "“But the last two promotions were both from your old team.”",
+  "pass": "acknowledge the fact, explain the criteria, commit to an audit, no defensiveness.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Tone",
+      "good": "Calm, grateful for the question",
+      "bands": null
+    },
+    {
+      "area": "Facts",
+      "good": "Real data, not denial",
+      "bands": null
+    },
+    {
+      "area": "Commitment",
+      "good": "A specific action and date",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“That’s true. I’ll review both against our criteria and share what I find.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

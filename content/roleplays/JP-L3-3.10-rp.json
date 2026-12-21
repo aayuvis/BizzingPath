@@ -1,0 +1,42 @@
+{
+  "id": "JP-L3-3.10-rp",
+  "packId": "JP-L3-3.10",
+  "lens": "JP",
+  "level": "L3",
+  "itemId": "3.10",
+  "scene": "a performance warning conversation with a team member, with HR’s guidance prepared.",
+  "goal": "direct message in the first minute, three examples, expectation, support, review date.",
+  "persona": "experienced American employee, surprised and defensive.",
+  "twist": "he says “Is this because I’m older than the rest of the team?”",
+  "pass": "direct, specific, documented, and a calm, factual answer to the twist that focuses on performance and offers HR.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Directness",
+      "good": "Message in the first minute",
+      "bands": null
+    },
+    {
+      "area": "Evidence",
+      "good": "Three specific examples",
+      "bands": null
+    },
+    {
+      "area": "Plan",
+      "good": "Expectation, support, date",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“No. This is about these three reports. If you have a concern, HR is available to you.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

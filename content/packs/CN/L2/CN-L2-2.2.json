@@ -1,0 +1,310 @@
+{
+  "id": "CN-L2-2.2",
+  "lens": "CN",
+  "level": "L2",
+  "itemId": "2.2",
+  "title": "Win a sponsor",
+  "meta": {
+    "extra": {},
+    "level": "2 Career",
+    "item": "2.2 Win a sponsor",
+    "itemLabel": "Move",
+    "time": "9 minutes + role-play",
+    "lens": "China",
+    "unlocks": "“Ask a VP to sponsor you” role-play",
+    "score": "Clear ask, evidence offered, specific help requested"
+  },
+  "hook": {
+    "quote": "You have a mentor, a kind senior engineer who gives great advice. But when your promotion is discussed, nobody in the room argues for you. Your mentor wasn’t in the meeting.",
+    "prompt": "Who argues for you when you’re not there?",
+    "buttons": [
+      "My manager",
+      "Someone senior",
+      "Nobody yet"
+    ]
+  },
+  "cards": [
+    {
+      "id": "CN-L2-2.2-c1",
+      "n": 1,
+      "label": "Card 1: Mentor vs sponsor.",
+      "title": "Mentor vs sponsor.",
+      "body": [
+        "A mentor gives advice. A sponsor uses their power for you: names you for projects, speaks for you in calibration, and puts their reputation behind you. You need both."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-L2-2.2-c2",
+      "n": 2,
+      "label": "Card 2: Beyond one patron.",
+      "title": "Beyond one patron.",
+      "body": [
+        "At home, careers often grow under one senior patron, guanxi-style, with loyalty in return. Here, you need several sponsors, including Americans who sit in the decision rooms. One patron who leaves the company takes your path with them."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-L2-2.2-c3",
+      "n": 3,
+      "label": "Card 3: Finding a sponsor.",
+      "title": "Finding a sponsor.",
+      "body": [
+        "Look for leaders one or two levels up who have seen your work, care about your area, and attend promotion discussions. Earn them first: solve one of their problems."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-L2-2.2-c4",
+      "n": 4,
+      "label": "Card 4: The ask.",
+      "title": "The ask.",
+      "body": [
+        "Sponsors are rarely asked directly in China. Here, a respectful, direct ask works."
+      ],
+      "bullets": [
+        "“I’m aiming for senior next cycle. Would you be willing to advocate for me if you think I’m ready?”"
+      ],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-L2-2.2-c5",
+      "n": 5,
+      "label": "Card 5: Keeping a sponsor.",
+      "title": "Keeping a sponsor.",
+      "body": [
+        "Make them look good. Send a short update each quarter with results they can repeat. Thank them specifically when they help. Never surprise them."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "back-home",
+    "columns": [
+      "Back home",
+      "Here"
+    ],
+    "rows": [
+      [
+        "One patron, long loyalty",
+        "Several sponsors"
+      ],
+      [
+        "Sponsorship is implied",
+        "Sponsorship is asked for"
+      ],
+      [
+        "Gifts and meals build ties",
+        "Results and updates build ties"
+      ],
+      [
+        "The patron’s circle is your network",
+        "Sponsors across groups and backgrounds"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "I’d value your advice, and over time, your support.",
+      "note": null
+    },
+    {
+      "text": "Would you be willing to advocate for me if you think I’m ready?",
+      "note": null
+    },
+    {
+      "text": "Here are three results you could point to.",
+      "note": null
+    },
+    {
+      "text": "Is there a problem on your team I could help with?",
+      "note": null
+    },
+    {
+      "text": "Quick quarterly update: two wins and what’s next.",
+      "note": null
+    },
+    {
+      "text": "Thank you for naming me for that project. It made a difference.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "relies on one senior Chinese colleague for everything.",
+      "after": "two sponsors, one in product and one in engineering.",
+      "note": null
+    },
+    {
+      "before": "hopes the VP will notice.",
+      "after": "“Would you be willing to advocate for me?”",
+      "note": null
+    },
+    {
+      "before": "thanks a sponsor with an expensive gift.",
+      "after": "thanks them with a specific note and a result they can share.",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Chao and the two sponsors",
+    "body": [
+      "Chao, a finance manager from Changsha at a retailer in Minneapolis, had one patron: a senior director from his home province who had hired him. When that director left, Chao’s promotion stalled. Chao mapped who attended the finance calibration. He led an analysis for the VP of Supply Chain, then asked her directly: “Would you be willing to advocate for me if you think I’m ready?” She said yes, and told him what she’d need to see. A year later two sponsors, one American and one from his old network, both spoke for him. He was promoted."
+    ],
+    "lesson": "one patron is a risk. Several sponsors are a career.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "CN-L2-2.2-q1",
+      "kind": "mcq",
+      "question": "A sponsor:",
+      "options": [
+        "Gives advice",
+        "Uses their influence to advance you",
+        "Reviews your code"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "CN-L2-2.2-q2",
+      "kind": "mcq",
+      "question": "How many sponsors should you aim for?",
+      "options": [
+        "One loyal patron",
+        "Two or more",
+        "None"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "CN-L2-2.2-q3",
+      "kind": "mcq",
+      "question": "Best first step to earn a sponsor?",
+      "options": [
+        "A gift",
+        "Solve one of their problems",
+        "Flattery"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "CN-L2-2.2-q4",
+      "kind": "mcq",
+      "question": "The ask sounds like:",
+      "options": [
+        "“Please promote me”",
+        "“Would you advocate for me if you think I’m ready?”",
+        "Hinting at dinner"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "CN-L2-2.2-q5",
+      "kind": "truefalse",
+      "question": "asking a leader to sponsor you directly is normal in many US companies.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answerIndex": 0,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "CN-L2-2.2-rp",
+    "packId": "CN-L2-2.2",
+    "lens": "CN",
+    "level": "L2",
+    "itemId": "2.2",
+    "scene": "a 1:1 with a VP whose project you helped deliver.",
+    "goal": "ask for sponsorship clearly and learn what she would need to see.",
+    "persona": "warm but careful American VP who doesn’t commit lightly.",
+    "twist": "she says “I don’t know your work well enough yet.”",
+    "pass": "clear ask, three results offered, a plan to earn her support.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Ask",
+        "good": "Direct and respectful",
+        "bands": null
+      },
+      {
+        "area": "Evidence",
+        "good": "Three results",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“What would you need to see?”",
+        "bands": null
+      },
+      {
+        "area": "Follow-up",
+        "good": "Quarterly update promised",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "List three possible sponsors outside your own circle.",
+    "Write three results a sponsor could repeat.",
+    "Practice the sponsorship ask aloud three times.",
+    "Find one problem a possible sponsor has.",
+    "Draft your quarterly sponsor update."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Identify two possible sponsors and help one of them with a real problem. Log it."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "How many sponsors do you have?",
+    "scale": [
+      "None",
+      "One",
+      "Two",
+      "Three or more"
+    ],
+    "scaleFromContent": true,
+    "proof": "one logged sponsorship ask, within 90 days.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/CN/CN-L2.md",
+    "headingLine": 124,
+    "heading": "Lesson 2.2: Win a sponsor",
+    "v1Number": null
+  },
+  "flags": []
+}

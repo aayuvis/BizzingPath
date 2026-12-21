@@ -1,0 +1,42 @@
+{
+  "id": "DE-L0-0.10-rp",
+  "packId": "DE-L0-0.10",
+  "lens": "DE",
+  "level": "L0",
+  "itemId": "0.10",
+  "scene": "a short call with an HR business partner.",
+  "goal": "ask two clear questions about PTO and health enrollment, and get the policy in writing.",
+  "persona": "a helpful, busy American HR partner.",
+  "twist": "HR says, “It depends on your contract type.”",
+  "pass": "asks what the options are and where to find them, without asking HR for legal advice.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Clarity",
+      "good": "Two short, specific questions",
+      "bands": null
+    },
+    {
+      "area": "Record",
+      "good": "Asks for the policy link",
+      "bands": null
+    },
+    {
+      "area": "Assumptions",
+      "good": "No German rules assumed",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Which contract applies to me, and where is that written?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

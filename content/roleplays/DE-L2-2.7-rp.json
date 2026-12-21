@@ -1,0 +1,42 @@
+{
+  "id": "DE-L2-2.7-rp",
+  "packId": "DE-L2-2.7",
+  "lens": "DE",
+  "level": "L2",
+  "itemId": "2.7",
+  "scene": "a promotion conversation with your manager.",
+  "goal": "get the rubric, decode the feedback, agree a 90-day plan.",
+  "persona": "a supportive American manager who uses vague words.",
+  "twist": "“You’re close. Just a bit more presence.”",
+  "pass": "asks for examples and a single specific behavior.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Rubric",
+      "good": "Asked for it",
+      "bands": null
+    },
+    {
+      "area": "Decode",
+      "good": "Two examples requested",
+      "bands": null
+    },
+    {
+      "area": "Plan",
+      "good": "One behavior, 90 days",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Could you give me an example from last month?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

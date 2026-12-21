@@ -1,0 +1,42 @@
+{
+  "id": "DE-AD-A4-rp",
+  "packId": "DE-AD-A4",
+  "lens": "DE",
+  "level": "AD",
+  "itemId": "A4",
+  "scene": "plan a quarterly calendar for a team in Germany, New York and California.",
+  "goal": "fair meeting times, rotation, holidays and vacations planned.",
+  "persona": "a German team lead who has been asked for evening calls too often.",
+  "twist": "“Why are we always the ones staying late?”",
+  "pass": "acknowledges it and proposes a rotation with dates.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Times",
+      "good": "Inside German working hours where possible",
+      "bands": null
+    },
+    {
+      "area": "Rotation",
+      "good": "Fair and dated",
+      "bands": null
+    },
+    {
+      "area": "Holidays",
+      "good": "August and public holidays planned",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Fair point. From now on we rotate monthly, starting with us.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

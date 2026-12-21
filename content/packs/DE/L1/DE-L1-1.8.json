@@ -1,0 +1,326 @@
+{
+  "id": "DE-L1-1.8",
+  "lens": "DE",
+  "level": "L1",
+  "itemId": "1.8",
+  "title": "Hunt for the “maybe consider”",
+  "meta": {
+    "extra": {},
+    "level": "1 Contributor",
+    "item": "1.8 Hunt for the “maybe consider”",
+    "itemLabel": "Habit",
+    "time": "9 minutes + role-play",
+    "lens": "Germany",
+    "unlocks": "“This is great, maybe consider…” role-play; Feedback decoder",
+    "score": "Hidden instruction found, praise read one level down, follow-up question, action named"
+  },
+  "hook": {
+    "quote": "Your manager reviews your proposal: “This is great! You might want to consider adding a cost section.” You read it as optional and skip it. At the next review, he asks where the cost section is.",
+    "prompt": "What does “you might want to consider” mean?",
+    "buttons": [
+      "Optional",
+      "A suggestion",
+      "An instruction"
+    ]
+  },
+  "cards": [
+    {
+      "id": "DE-L1-1.8-c1",
+      "n": 1,
+      "label": "Card 1: The “maybe consider” is the message.",
+      "title": "The “maybe consider” is the message.",
+      "body": [
+        "Germans read “maybe consider” as optional. In US feedback, it is often the actual instruction, wrapped in politeness. Treat “you might want to” as “please do”."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L1-1.8-c2",
+      "n": 2,
+      "label": "Card 2: Praise inflation, in reverse.",
+      "title": "Praise inflation, in reverse.",
+      "body": [
+        "In German, “good” can mean excellent. In American English, “good” can mean average. Read American praise one level down: “amazing” often means good; “good” can mean not quite enough."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": {
+        "columns": [
+          "They say",
+          "Often means"
+        ],
+        "rows": [
+          [
+            "“This is amazing.”",
+            "This is good."
+          ],
+          [
+            "“This is good.”",
+            "It’s OK, needs more."
+          ],
+          [
+            "“A great start.”",
+            "Needs a lot of work."
+          ],
+          [
+            "“You might want to…”",
+            "Please do."
+          ],
+          [
+            "“One small thing…”",
+            "The main point."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "DE-L1-1.8-c3",
+      "n": 3,
+      "label": "Card 3: Second-hand and skip-level feedback.",
+      "title": "Second-hand and skip-level feedback.",
+      "body": [
+        "Americans may tell your manager instead of you. If your manager says “I’ve heard you can be a bit tough in meetings”, that is serious. Ask for an example and a suggestion."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L1-1.8-c4",
+      "n": 4,
+      "label": "Card 4: Asking for feedback.",
+      "title": "Asking for feedback.",
+      "body": [
+        "“Any feedback?” gets “Looks great!” Ask a precise question: “What’s one thing that would make this stronger?” You get a real answer."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L1-1.8-c5",
+      "n": 5,
+      "label": "Card 5: Responding to criticism.",
+      "title": "Responding to criticism.",
+      "body": [
+        "Don’t defend line by line, even if you’re right. Say thanks, ask one question, name your action: “Thanks, that’s fair. I’ll add the cost section by Friday.”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "back-home",
+    "columns": [
+      "Back home",
+      "Here"
+    ],
+    "rows": [
+      [
+        "“Good” means very good",
+        "“Good” can mean average"
+      ],
+      [
+        "Suggestions are optional",
+        "Suggestions are often instructions"
+      ],
+      [
+        "Feedback is direct, to your face",
+        "Feedback can arrive second-hand"
+      ],
+      [
+        "Defend your reasoning",
+        "Thank, ask, act"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "Thanks. Just to check: should I add the cost section before Friday?",
+      "note": null
+    },
+    {
+      "text": "What’s one thing that would make this stronger?",
+      "note": null
+    },
+    {
+      "text": "Can you give me an example?",
+      "note": null
+    },
+    {
+      "text": "That’s fair. Here’s what I’ll change.",
+      "note": null
+    },
+    {
+      "text": "If you had to change one thing, what would it be?",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "skips the “maybe consider”.",
+      "after": "does it, then confirms: “Added the cost section, as you suggested.”",
+      "note": null
+    },
+    {
+      "before": "“Any feedback?”",
+      "after": "“What’s one thing that would make this stronger?”",
+      "note": null
+    },
+    {
+      "before": "argues point by point.",
+      "after": "“Thanks, that’s fair. I’ll fix it by Friday.”",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Carolin reads one level down",
+    "body": [
+      "Carolin, a product manager from Hamburg at a software company in New York, heard her VP call her roadmap “good”. In Hamburg that was strong praise. A month later, the VP gave the roadmap to someone else to rework. Carolin asked a trusted peer, who explained that “good” here can mean “not there yet”. She started asking, “What would make this great?” The VP gave her three specific changes. She made them, and the next version was called “exactly what we needed”."
+    ],
+    "lesson": "read American praise one level down, and ask what would make it great.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "DE-L1-1.8-q1",
+      "kind": "mcq",
+      "question": "“You might want to add a summary” means:",
+      "options": [
+        "Optional",
+        "Please add a summary"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-L1-1.8-q2",
+      "kind": "mcq",
+      "question": "Your manager calls your work “good”. It may mean:",
+      "options": [
+        "Excellent",
+        "OK, needs more"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-L1-1.8-q3",
+      "kind": "mcq",
+      "question": "Best feedback question:",
+      "options": [
+        "“Any feedback?”",
+        "“What’s one thing that would make this stronger?”"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-L1-1.8-q4",
+      "kind": "mcq",
+      "question": "Second-hand feedback from your manager is:",
+      "options": [
+        "Minor gossip",
+        "Serious; ask for an example"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-L1-1.8-q5",
+      "kind": "mcq",
+      "question": "Best response to criticism:",
+      "options": [
+        "Defend line by line",
+        "Thank, ask, act"
+      ],
+      "answerIndex": 1,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "DE-L1-1.8-rp",
+    "packId": "DE-L1-1.8",
+    "lens": "DE",
+    "level": "L1",
+    "itemId": "1.8",
+    "scene": "your manager reviews your project plan.",
+    "goal": "find the hidden instruction and confirm your action.",
+    "persona": "a positive American manager who never says “no” directly.",
+    "twist": "“This is great. Maybe consider looping in sales earlier, but up to you.”",
+    "pass": "treats it as an instruction and confirms a date.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Decode",
+        "good": "Spots the “maybe consider”",
+        "bands": null
+      },
+      {
+        "area": "Question",
+        "good": "One precise follow-up",
+        "bands": null
+      },
+      {
+        "area": "Action",
+        "good": "Named, with a date",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“Good idea. I’ll set up a sales review this week.”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Run three pieces of feedback through the Feedback decoder.",
+    "Ask one precise feedback question today.",
+    "Practice “Thanks, that’s fair” aloud until it feels easy."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Find one “maybe consider” in this week’s feedback and act on it. Log it."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "Do you catch the instruction inside US praise?",
+    "scale": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "scaleFromContent": false,
+    "proof": "Feedback decoder score.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/DE/DE-L1.md",
+    "headingLine": 802,
+    "heading": "Lesson 1.8: Hunt for the “maybe consider”",
+    "v1Number": null
+  },
+  "flags": []
+}

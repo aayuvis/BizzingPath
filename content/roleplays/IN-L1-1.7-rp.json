@@ -1,0 +1,42 @@
+{
+  "id": "IN-L1-1.7-rp",
+  "packId": "IN-L1-1.7",
+  "lens": "IN",
+  "level": "L1",
+  "itemId": "1.7",
+  "scene": "a one-on-one call. You must tell a peer their code review comments were rude to a junior.",
+  "goal": "one warm line, a clear message, a specific ask.",
+  "persona": "blunt, well-meaning American senior engineer.",
+  "twist": "the peer says “I’m just direct. That’s how I am.”",
+  "pass": "stays warm, repeats the ask without adding hedges.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Softener",
+      "good": "One genuine warm line",
+      "bands": null
+    },
+    {
+      "area": "Message",
+      "good": "Clear in one sentence",
+      "bands": null
+    },
+    {
+      "area": "Hedges",
+      "good": "Zero “just”, “maybe”, “sorry”",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Direct is fine. The ask is to keep it about the code.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

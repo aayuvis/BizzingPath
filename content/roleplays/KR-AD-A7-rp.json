@@ -1,0 +1,42 @@
+{
+  "id": "KR-AD-A7-rp",
+  "packId": "KR-AD-A7",
+  "lens": "KR",
+  "level": "AD",
+  "itemId": "A7",
+  "scene": "a technical meeting where a Korean engineer with a strong accent proposes a fix.",
+  "goal": "understand the idea fully, kindly, without pretending.",
+  "persona": "knowledgeable Korean engineer who speaks quickly when nervous.",
+  "twist": "a colleague jokes, “Did anyone get that?”",
+  "pass": "clarity asked for kindly; idea paraphrased; the joke stopped respectfully.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Clarity",
+      "good": "Asks to repeat or paraphrases",
+      "bands": null
+    },
+    {
+      "area": "Respect",
+      "good": "Focus on the idea",
+      "bands": null
+    },
+    {
+      "area": "Support",
+      "good": "Suggests chat or slides",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I got most of it. Sang-woo, can you take us through step two?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

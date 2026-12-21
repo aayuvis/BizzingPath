@@ -1,0 +1,298 @@
+{
+  "id": "IN-L0-0.10",
+  "lens": "IN",
+  "level": "L0",
+  "itemId": "0.10",
+  "title": "Know the system",
+  "meta": {
+    "extra": {},
+    "level": "0 Landing",
+    "item": "0.10 Know the system",
+    "itemLabel": "Rule",
+    "time": "10 minutes",
+    "lens": "India",
+    "unlocks": "US work basics card; “Ask HR about a benefit” role-play",
+    "score": "Quiz plus completed basics card"
+  },
+  "hook": {
+    "quote": "Open enrollment email: PPO, HMO, HSA, FSA, 401(k) match, vesting. You have two weeks to choose and no idea what any of it means.",
+    "prompt": "How confident are you about your benefits?",
+    "buttons": [
+      "Confident",
+      "Somewhat",
+      "Lost"
+    ]
+  },
+  "cards": [
+    {
+      "id": "IN-L0-0.10-c1",
+      "n": 1,
+      "label": "Card 1: At-will employment.",
+      "title": "At-will employment.",
+      "body": [
+        "Most US jobs can end at any time, for any legal reason, without notice. It cuts both ways: you can leave too. It is why visible performance and documentation matter."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-L0-0.10-c2",
+      "n": 2,
+      "label": "Card 2: Time off.",
+      "title": "Time off.",
+      "body": [
+        "Typical US paid time off is 10–20 days a year plus about 10 public holidays. Book vacations weeks ahead and tell your manager. Taking your full PTO is normal and healthy."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-L0-0.10-c3",
+      "n": 3,
+      "label": "Card 3: Health insurance.",
+      "title": "Health insurance.",
+      "body": [
+        "Usually through your employer. PPO: more choice, higher cost. HMO: lower cost, stay in-network. HSA/FSA: pre-tax money for medical costs. Pick the plan for your family’s real needs; HR will explain."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-L0-0.10-c4",
+      "n": 4,
+      "label": "Card 4: Retirement.",
+      "title": "Retirement.",
+      "body": [
+        "The 401(k) is a retirement account with pre-tax contributions. If your employer matches (say, 4%), contribute at least that much: it is part of your pay. Check vesting before you change jobs."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-L0-0.10-c5",
+      "n": 5,
+      "label": "Card 5: The review calendar.",
+      "title": "The review calendar.",
+      "body": [
+        "Most companies run annual or twice-yearly reviews, with goal setting at the start and calibration before ratings. Know the dates; your self-review matters."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-L0-0.10-c6",
+      "n": 6,
+      "label": "Card 6: Working with HR.",
+      "title": "Working with HR.",
+      "body": [
+        "HR handles benefits, policies, leave, complaints and immigration paperwork through the company’s attorneys. HR works for the company, but is the right first stop for most questions."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-L0-0.10-c7",
+      "n": 7,
+      "label": "Card 7: Visa basics, and where they stop.",
+      "title": "Visa basics, and where they stop.",
+      "body": [
+        "If you’re on a visa, your status is usually tied to your employer and role. Never assume; any visa question goes to an immigration attorney. This app gives no immigration advice."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "back-home",
+    "columns": [
+      "Back home",
+      "Here"
+    ],
+    "rows": [
+      [
+        "Notice periods of one to three months",
+        "At-will: none required either side (two weeks is customary)"
+      ],
+      [
+        "Provident fund is automatic",
+        "401(k) is opt-in; take the match"
+      ],
+      [
+        "Leave accumulates freely",
+        "PTO policies vary; ask"
+      ],
+      [
+        "Medical costs are lower and direct",
+        "Insurance plan choice drives costs"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "Could you explain the difference between the PPO and HMO for a family of three?",
+      "note": null
+    },
+    {
+      "text": "What’s the 401(k) match, and when does it vest?",
+      "note": null
+    },
+    {
+      "text": "When is the review cycle, and when is the self-review due?",
+      "note": null
+    },
+    {
+      "text": "How far ahead should I request vacation?",
+      "note": null
+    }
+  ],
+  "beforeAfter": [],
+  "story": {
+    "title": "Vivek and the unclaimed match",
+    "body": [
+      "Vivek didn’t sign up for the 401(k) in his first year, thinking it was optional savings. A colleague mentioned the company matched 5%. Vivek had left about $5,000 of employer money on the table. He signed up the same day and set a calendar reminder for open enrollment every November."
+    ],
+    "lesson": "benefits are part of your pay. Learn them in month one.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "IN-L0-0.10-q1",
+      "kind": "mcq",
+      "question": "At-will employment means:",
+      "options": [
+        "You have a contract for three years",
+        "Either side can end employment at any time for a legal reason"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "IN-L0-0.10-q2",
+      "kind": "mcq",
+      "question": "Your employer matches 4% in the 401(k). You should contribute at least:",
+      "options": [
+        "0%",
+        "4%"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "IN-L0-0.10-q3",
+      "kind": "mcq",
+      "question": "A visa question goes to:",
+      "options": [
+        "A colleague",
+        "This app",
+        "An immigration attorney"
+      ],
+      "answerIndex": 2,
+      "why": null
+    },
+    {
+      "id": "IN-L0-0.10-q4",
+      "kind": "mcq",
+      "question": "Who handles benefits questions first?",
+      "options": [
+        "Your manager",
+        "HR"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "IN-L0-0.10-q5",
+      "kind": "truefalse",
+      "question": "taking all your PTO looks lazy.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answerIndex": 1,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "IN-L0-0.10-rp",
+    "packId": "IN-L0-0.10",
+    "lens": "IN",
+    "level": "L0",
+    "itemId": "0.10",
+    "scene": "a call with an AI HR partner during open enrollment.",
+    "goal": "get clear answers on health plan choice, 401(k) match and vesting, and the review calendar.",
+    "persona": null,
+    "twist": null,
+    "pass": "three questions asked clearly, answers summarized back in one sentence each.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [],
+    "rubricColumns": [],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Fill in one field of your US work basics card each day: PTO, holidays, plan, match, vesting, review dates, HR contact."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Complete your US work basics card and confirm your 401(k) contribution covers the full match."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "Could you explain your benefits to a friend?",
+    "scale": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "scaleFromContent": false,
+    "proof": "completed basics card.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [
+    "beforeAfter: none",
+    "roleplay.persona: none (pick from _personas, §7.2)",
+    "roleplay.rubric: no scoring table"
+  ],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/IN/IN-L0.md",
+    "headingLine": 1486,
+    "heading": "Lesson v2 0.10: Know the system",
+    "v1Number": null
+  },
+  "flags": [
+    {
+      "kind": "legal_review",
+      "reason": "mentions at-will employment",
+      "where": "cards[0], compare, quiz[0]"
+    },
+    {
+      "kind": "legal_review",
+      "reason": "mentions immigration",
+      "where": "cards[5], cards[6], quiz[2]"
+    },
+    {
+      "kind": "legal_review",
+      "reason": "mentions visas",
+      "where": "cards[6], quiz[2]"
+    }
+  ]
+}

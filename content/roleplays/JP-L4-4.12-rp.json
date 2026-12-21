@@ -1,0 +1,42 @@
+{
+  "id": "JP-L4-4.12-rp",
+  "packId": "JP-L4-4.12",
+  "lens": "JP",
+  "level": "L4",
+  "itemId": "4.12",
+  "scene": "negotiate your package for a local US executive role after your assignment.",
+  "goal": "understand all elements, ask for the full picture, negotiate one or two key terms, and ask for adviser review.",
+  "persona": "a friendly but firm board compensation committee chair.",
+  "twist": "“Most of our executives accept the standard package.”",
+  "pass": "all elements discussed, one negotiated term, adviser review requested, calm answer to the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Full picture",
+      "good": "Base, bonus, long-term incentives, severance",
+      "bands": null
+    },
+    {
+      "area": "Negotiation",
+      "good": "One term improved with a reason",
+      "bands": null
+    },
+    {
+      "area": "Advisers",
+      "good": "Review requested before signing",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I understand. This role carries specific risks, so I’d like to discuss severance terms.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

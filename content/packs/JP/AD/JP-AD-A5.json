@@ -1,0 +1,306 @@
+{
+  "id": "JP-AD-A5",
+  "lens": "JP",
+  "level": "AD",
+  "itemId": "A5",
+  "title": "Grow the local lead",
+  "meta": {
+    "extra": {},
+    "level": "American door",
+    "item": "A5 Grow the local lead",
+    "itemLabel": "Rule",
+    "time": "9 minutes + role-play",
+    "lens": "Japan",
+    "unlocks": "“First call with a new local lead” role-play",
+    "score": "Consensus-builder identified, trust built, decision path mapped, work routed through the lead"
+  },
+  "hook": {
+    "quote": "You need a decision from the Japanese parent on a new product. You email the most senior executive you know, a managing director in Tokyo. He replies politely. Nothing happens for two months. A colleague tells you: “You went to the wrong person. You needed the kacho who runs the ringi.”",
+    "prompt": "Do you know who builds consensus on your Japanese counterpart’s side?",
+    "buttons": [
+      "Yes",
+      "Not sure",
+      "No"
+    ]
+  },
+  "cards": [
+    {
+      "id": "JP-AD-A5-c1",
+      "n": 1,
+      "label": "Card 1: Decisions go through nemawashi and ringi.",
+      "title": "Decisions go through nemawashi and ringi.",
+      "body": [
+        "In many Japanese companies, decisions are built through informal consensus (nemawashi) and a formal written approval circulated for stamps (ringi). The senior person often approves what has already been agreed below. Going straight to the top can slow things down."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "JP-AD-A5-c2",
+      "n": 2,
+      "label": "Card 2: Choosing the lead.",
+      "title": "Choosing the lead.",
+      "body": [
+        "Find the person who drafts the ringi and builds consensus, often a section manager (kacho) or a project lead. They may not be the most senior, but they move the decision. Ask: “Who else should I talk to before this goes to Tokyo?”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "JP-AD-A5-c3",
+      "n": 3,
+      "label": "Card 3: Building trust.",
+      "title": "Building trust.",
+      "body": [
+        "Trust in Japanese business is often built over time, through reliability, consistency and personal connection. Keep every small promise. Visit in person when you can. Meals and informal time matter. Remember details about their team and work."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "JP-AD-A5-c4",
+      "n": 4,
+      "label": "Card 4: Working through the lead.",
+      "title": "Working through the lead.",
+      "body": [
+        "Once you have a trusted lead, route your requests through them. Share drafts early so they can walk them through the right people. Don’t bypass them to go to their boss; it can cause them to lose face."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "JP-AD-A5-c5",
+      "n": 5,
+      "label": "Card 5: Map the decision path.",
+      "title": "Map the decision path.",
+      "body": [
+        "Ask the lead, privately: who needs to agree, in what order, and how long it takes. Plan your timeline around it instead of fighting it."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "their-norm",
+    "columns": [
+      "Their norm",
+      "Yours"
+    ],
+    "rows": [
+      [
+        "Consensus built below, approved above",
+        "Decision-maker decides"
+      ],
+      [
+        "Ringi circulates for stamps",
+        "One approver signs"
+      ],
+      [
+        "Trust built over time",
+        "Trust built quickly"
+      ],
+      [
+        "Bypassing a contact causes loss of face",
+        "Escalating to the top is efficient"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "Who else should I talk to before this goes to Tokyo?",
+      "note": null
+    },
+    {
+      "text": "How does this decision usually get made?",
+      "note": null
+    },
+    {
+      "text": "I’d like to share a draft early so you can get input.",
+      "note": null
+    },
+    {
+      "text": "What timeline is realistic for approval?",
+      "note": null
+    },
+    {
+      "text": "How can I help you build support internally?",
+      "note": null
+    },
+    {
+      "text": "I’ll be in Tokyo next month. Could we have lunch?",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "(emails the managing director directly)",
+      "after": "(works with the kacho who drafts the ringi)",
+      "note": null
+    },
+    {
+      "before": "(proposal arrives as a surprise)",
+      "after": "(draft shared two weeks early through the lead)",
+      "note": null
+    },
+    {
+      "before": "“Why is this taking so long?”",
+      "after": "“Who needs to agree, and in what order?”",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Nakamura-san and the ringi",
+    "body": [
+      "Rachel, a marketing director at a Japanese electronics firm’s US office, kept proposing campaigns that stalled in Tokyo. A colleague introduced her to Nakamura-san, a section manager who drafted planning ringi. Rachel shared drafts with him two weeks early. He walked them through the right people and told her which concerns to address. Her next campaign was approved in one meeting, and she was invited to the Tokyo planning session for the first time."
+    ],
+    "lesson": "in Japanese companies, the right partner is often the consensus-builder, not the most senior person.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "JP-AD-A5-q1",
+      "kind": "mcq",
+      "question": "Ringi is?",
+      "options": [
+        "A meeting",
+        "A circulated written approval",
+        "A contract"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "JP-AD-A5-q2",
+      "kind": "mcq",
+      "question": "Who often moves the decision?",
+      "options": [
+        "Only the president",
+        "The person who builds consensus and drafts the ringi",
+        "The lawyer"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "JP-AD-A5-q3",
+      "kind": "mcq",
+      "question": "Going straight to the top often?",
+      "options": [
+        "Speeds things up",
+        "Slows things down",
+        "Has no effect"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "JP-AD-A5-q4",
+      "kind": "mcq",
+      "question": "Bypassing your lead to go to their boss can?",
+      "options": [
+        "Make them lose face",
+        "Help them",
+        "Be expected"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "JP-AD-A5-q5",
+      "kind": "truefalse",
+      "question": "the most senior executive usually decides alone in a Japanese company.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answerIndex": 1,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "JP-AD-A5-rp",
+    "packId": "JP-AD-A5",
+    "lens": "JP",
+    "level": "AD",
+    "itemId": "A5",
+    "scene": "first video call with a new Japanese counterpart who will help get your proposal approved.",
+    "goal": "build rapport, learn the decision path, and agree how to share drafts.",
+    "persona": "friendly, reserved section manager, Nakamura-san.",
+    "twist": "he says “It may take some time.”",
+    "pass": "decision path mapped, a draft-sharing plan agreed, and a respectful question on the timeline.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Rapport",
+        "good": "A personal question, warm tone",
+        "bands": null
+      },
+      {
+        "area": "Decision path",
+        "good": "Who and in what order",
+        "bands": null
+      },
+      {
+        "area": "Plan",
+        "good": "Early drafts through him",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“Thank you. What timeline would be realistic, so I can plan around it?”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Identify the consensus-builder for one current project.",
+    "Write three questions to map a decision path.",
+    "Keep one small promise to a Japanese colleague today."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Ask your Japanese counterpart to walk you through how your next proposal will be approved. Log the path."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "How well do you work through the local lead?",
+    "scale": [
+      "Not at all",
+      "A little",
+      "Mostly",
+      "Fully"
+    ],
+    "scaleFromContent": true,
+    "proof": "a mapped decision path.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/JP/JP-AD.md",
+    "headingLine": 483,
+    "heading": "Lesson A5: Grow the local lead",
+    "v1Number": null
+  },
+  "flags": []
+}

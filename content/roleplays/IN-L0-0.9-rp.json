@@ -1,0 +1,62 @@
+{
+  "id": "IN-L0-0.9-rp",
+  "packId": "IN-L0-0.9",
+  "lens": "IN",
+  "level": "L0",
+  "itemId": "0.9",
+  "scene": "Write and send a status email to a US client, then read their reply.",
+  "goal": "Write a 5-line status email with no Indian English, then handle her follow-up question by voice.",
+  "persona": "Linda Torres, operations director at a Texas client, 55. Practical, busy, from the Midwest. Hidden goal: she wants a clear status and a clear ask in under 30 seconds of reading.",
+  "twist": null,
+  "pass": null,
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Stop phrases",
+      "good": "None",
+      "bands": {
+        "1": "4 or more",
+        "3": "1 to 3",
+        "5": "None"
+      }
+    },
+    {
+      "area": "Ask",
+      "good": "Ask in line 1 with a date",
+      "bands": {
+        "1": "No ask",
+        "3": "Ask buried",
+        "5": "Ask in line 1 with a date"
+      }
+    },
+    {
+      "area": "Length",
+      "good": "Under 80",
+      "bands": {
+        "1": "Over 150 words",
+        "3": "80 to 150",
+        "5": "Under 80"
+      }
+    },
+    {
+      "area": "Tone",
+      "good": "Warm, first name",
+      "bands": {
+        "1": "Formal, “Dear Sir”",
+        "3": "Polite",
+        "5": "Warm, first name"
+      }
+    }
+  ],
+  "rubricColumns": [
+    "Dimension",
+    "1",
+    "3",
+    "5"
+  ],
+  "extra": {
+    "Flow": "You write the email in the app. The AI marks any “stop” phrase in red with a suggested swap. You fix them and send. Linda replies with a question. You answer by voice in 30 seconds."
+  }
+}

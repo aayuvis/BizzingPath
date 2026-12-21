@@ -1,0 +1,42 @@
+{
+  "id": "KR-L1-1.4-rp",
+  "packId": "KR-L1-1.4",
+  "lens": "KR",
+  "level": "L1",
+  "itemId": "1.4",
+  "scene": "a design review where an American peer pushes a plan you think is flawed.",
+  "goal": "disagree clearly with data and propose an alternative.",
+  "persona": "confident, persuasive American engineer who is senior to you.",
+  "twist": "the group votes for his plan anyway.",
+  "pass": "disagreement stated with data; a clear disagree-and-commit line after the vote.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Opening",
+      "good": "“I see it differently” or similar",
+      "bands": null
+    },
+    {
+      "area": "Data",
+      "good": "At least two angles",
+      "bands": null
+    },
+    {
+      "area": "Tone",
+      "good": "About the work, not the person",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I disagreed, but I’m in. Let’s track X.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

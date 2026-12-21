@@ -1,0 +1,42 @@
+{
+  "id": "IN-AD-A7-rp",
+  "packId": "IN-AD-A7",
+  "lens": "IN",
+  "level": "AD",
+  "itemId": "A7",
+  "scene": "a client prep call with an AI Indian architect who speaks fast with a strong accent.",
+  "goal": "understand his three key points, ask for clarity kindly, confirm understanding.",
+  "persona": "brilliant, fast-speaking Indian solutions architect, slightly nervous.",
+  "twist": "he apologizes: “Sorry, my English is not so good.”",
+  "pass": "you reassure him sincerely and keep focus on his ideas.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Clarification",
+      "good": "Kind, about your listening",
+      "bands": null
+    },
+    {
+      "area": "Check",
+      "good": "Playback of his points",
+      "bands": null
+    },
+    {
+      "area": "Credit",
+      "good": "He presents his own idea",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Your English is great. I just want to catch every detail.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

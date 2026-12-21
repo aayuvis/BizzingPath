@@ -1,0 +1,306 @@
+{
+  "id": "JP-AD-A4",
+  "lens": "JP",
+  "level": "AD",
+  "itemId": "A4",
+  "title": "Share the bad hours",
+  "meta": {
+    "extra": {},
+    "level": "American door",
+    "item": "A4 Share the bad hours",
+    "itemLabel": "Rule",
+    "time": "8 minutes + exercise",
+    "lens": "Japan",
+    "unlocks": "“Plan a global team calendar” exercise; Time-zone planner",
+    "score": "Fair rotation, holidays marked, async norms agreed"
+  },
+  "hook": {
+    "quote": "Every weekly call with your Nagoya team is at 9am in Michigan, which is 10pm or 11pm in Japan. You never thought about it. Then a Japanese engineer mentions, politely, that he hasn’t eaten dinner with his kids on a Tuesday in two years.",
+    "prompt": "Who takes the bad hours on your calls with Japan?",
+    "buttons": [
+      "Mostly them",
+      "Shared",
+      "Mostly us"
+    ]
+  },
+  "cards": [
+    {
+      "id": "JP-AD-A4-c1",
+      "n": 1,
+      "label": "Card 1: The time gap.",
+      "title": "The time gap.",
+      "body": [
+        "Japan is 13 to 17 hours ahead of the US, depending on season and time zone. There is no comfortable overlap. US morning is Japanese late evening; US evening is Japanese morning. Someone always takes a bad hour."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "JP-AD-A4-c2",
+      "n": 2,
+      "label": "Card 2: Rotation schedules.",
+      "title": "Rotation schedules.",
+      "body": [
+        "Share the pain. Alternate: one month US early morning, the next month US evening (Japanese morning). Record calls for those who can’t attend. Use the Time-zone planner."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "JP-AD-A4-c3",
+      "n": 3,
+      "label": "Card 3: Async norms.",
+      "title": "Async norms.",
+      "body": [
+        "Reduce the number of live calls. Agree that updates, decisions and questions go in writing, with a reply within one business day. Save live calls for discussion and decisions."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "JP-AD-A4-c4",
+      "n": 4,
+      "label": "Card 4: Respecting holidays.",
+      "title": "Respecting holidays.",
+      "body": [
+        "Japan has near-total shutdowns: Golden Week (late April to early May), Obon (mid-August) and New Year (about December 29 to January 3). Don’t schedule launches, deadlines or audits in those weeks. Put them in the shared calendar at the start of the year."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "JP-AD-A4-c5",
+      "n": 5,
+      "label": "Card 5: Don’t expect after-hours replies.",
+      "title": "Don’t expect after-hours replies.",
+      "body": [
+        "Japanese colleagues may feel obliged to reply late at night if you message them. Use scheduled send. Say clearly: “No reply needed until your morning.”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "their-norm",
+    "columns": [
+      "Their norm",
+      "Yours"
+    ],
+    "rows": [
+      [
+        "Late-night calls accepted silently",
+        "Morning calls feel normal"
+      ],
+      [
+        "Golden Week, Obon, New Year shutdowns",
+        "Thanksgiving, July 4th, December holidays"
+      ],
+      [
+        "Reply out of obligation, even late",
+        "Reply when convenient"
+      ],
+      [
+        "Hesitant to ask for a time change",
+        "Comfortable to ask"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "Let’s rotate: US early this month, US evening next month.",
+      "note": null
+    },
+    {
+      "text": "No reply needed until your morning.",
+      "note": null
+    },
+    {
+      "text": "Let’s handle updates in writing and keep calls for decisions.",
+      "note": null
+    },
+    {
+      "text": "I’ve added Golden Week and Obon to the team calendar.",
+      "note": null
+    },
+    {
+      "text": "Is this time hard for your team? Please tell me.",
+      "note": null
+    },
+    {
+      "text": "I’ll record the call for anyone who can’t join.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "(every call at 10pm Japan time)",
+      "after": "(rotating monthly)",
+      "note": null
+    },
+    {
+      "before": "(launch scheduled for the first week of May)",
+      "after": "(launch moved to avoid Golden Week)",
+      "note": null
+    },
+    {
+      "before": "(messages at 3pm US time, expects quick replies)",
+      "after": "(scheduled send, “no reply needed until your morning”)",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Ito-san’s Tuesday dinners",
+    "body": [
+      "Karen, a program manager in Michigan, learned from Ito-san, an engineer in Nagoya, that her weekly 9am call meant he missed dinner with his family every Tuesday. She was embarrassed she had never asked. She set up a monthly rotation, moved status updates to a shared written log, and cut the weekly call to every other week. She added Golden Week, Obon and New Year to the team calendar. Ito-san’s team began joining calls with more energy, and two engineers who had asked to leave the project stayed."
+    ],
+    "lesson": "sharing the bad hours is a small act of respect that builds a lot of trust.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "JP-AD-A4-q1",
+      "kind": "mcq",
+      "question": "Japan is how far ahead of the US?",
+      "options": [
+        "3 to 5 hours",
+        "13 to 17 hours",
+        "Same time"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "JP-AD-A4-q2",
+      "kind": "mcq",
+      "question": "Fair meeting times means?",
+      "options": [
+        "Japan always adjusts",
+        "Rotate the bad hours",
+        "Never meet"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "JP-AD-A4-q3",
+      "kind": "mcq",
+      "question": "Which is a near-total shutdown in Japan?",
+      "options": [
+        "Thanksgiving",
+        "Golden Week",
+        "July 4th"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "JP-AD-A4-q4",
+      "kind": "mcq",
+      "question": "To avoid late replies, you?",
+      "options": [
+        "Message anytime",
+        "Use scheduled send and say no reply needed",
+        "Call instead"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "JP-AD-A4-q5",
+      "kind": "truefalse",
+      "question": "Japanese colleagues will usually tell you if a meeting time is hard for them.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answerIndex": 1,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "JP-AD-A4-rp",
+    "packId": "JP-AD-A4",
+    "lens": "JP",
+    "level": "AD",
+    "itemId": "A4",
+    "scene": "plan next quarter’s calendar for a US-Japan team.",
+    "goal": "set a fair rotation, mark Japanese and US holidays, and agree async norms.",
+    "persona": "a polite Japanese team lead, Ito-san, who says any time is fine.",
+    "twist": "Ito-san says “Please don’t worry about us. We can do any time.”",
+    "pass": "rotation agreed, holidays marked, async norms set, and a kind but firm response to the twist.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Rotation",
+        "good": "Fair, written",
+        "bands": null
+      },
+      {
+        "area": "Holidays",
+        "good": "Both countries marked",
+        "bands": null
+      },
+      {
+        "area": "Async",
+        "good": "Written updates agreed",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“Thank you. I’d still like to share the late hours fairly.”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Check the Japan time for your next call.",
+    "Add Japanese holidays to your team calendar.",
+    "Schedule one message to arrive in their morning."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Set up a rotating meeting schedule with your Japan team. Log their response."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "How fairly are bad hours shared?",
+    "scale": [
+      "Not at all",
+      "A little",
+      "Mostly",
+      "Fully"
+    ],
+    "scaleFromContent": true,
+    "proof": "a shared rotation calendar.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/JP/JP-AD.md",
+    "headingLine": 368,
+    "heading": "Lesson A4: Share the bad hours",
+    "v1Number": null
+  },
+  "flags": []
+}

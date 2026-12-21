@@ -1,0 +1,42 @@
+{
+  "id": "IN-AD-A4-rp",
+  "packId": "IN-AD-A4",
+  "lens": "IN",
+  "level": "AD",
+  "itemId": "A4",
+  "scene": "a planning call to set the next quarter’s meeting calendar with an AI India lead.",
+  "goal": "agree rotation, async defaults and a holiday calendar.",
+  "persona": "polite Indian lead who says “Any time is fine for us.”",
+  "twist": "“Really, we don’t mind the late calls.”",
+  "pass": "you gently insist on fairness and offer a specific rotation.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Rotation",
+      "good": "A specific alternating schedule",
+      "bands": null
+    },
+    {
+      "area": "Async",
+      "good": "Two meetings moved to writing",
+      "bands": null
+    },
+    {
+      "area": "Holidays",
+      "good": "Key dates added",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I appreciate that. Let’s share it anyway. We’ll take alternate weeks.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

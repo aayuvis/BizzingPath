@@ -1,0 +1,3030 @@
+[
+  {
+    "id": "IN-L0-0.1",
+    "lens": "IN",
+    "level": "L0",
+    "itemId": "0.1",
+    "title": "How American work culture actually works",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 3
+  },
+  {
+    "id": "IN-L0-0.2",
+    "lens": "IN",
+    "level": "L0",
+    "itemId": "0.2",
+    "title": "One name on every task",
+    "flags": [],
+    "warnings": 1
+  },
+  {
+    "id": "IN-L0-0.3",
+    "lens": "IN",
+    "level": "L0",
+    "itemId": "0.3",
+    "title": "Yes, no and maybe",
+    "flags": [],
+    "warnings": 4
+  },
+  {
+    "id": "IN-L0-0.4",
+    "lens": "IN",
+    "level": "L0",
+    "itemId": "0.4",
+    "title": "Direct, but positive",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "IN-L0-0.5",
+    "lens": "IN",
+    "level": "L0",
+    "itemId": "0.5",
+    "title": "Names, titles and hierarchy",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 5
+  },
+  {
+    "id": "IN-L0-0.6",
+    "lens": "IN",
+    "level": "L0",
+    "itemId": "0.6",
+    "title": "Show up, speak up",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "IN-L0-0.7",
+    "lens": "IN",
+    "level": "L0",
+    "itemId": "0.7",
+    "title": "Look the part",
+    "flags": [],
+    "warnings": 2
+  },
+  {
+    "id": "IN-L0-0.8",
+    "lens": "IN",
+    "level": "L0",
+    "itemId": "0.8",
+    "title": "Read the room",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 1
+  },
+  {
+    "id": "IN-L0-0.9",
+    "lens": "IN",
+    "level": "L0",
+    "itemId": "0.9",
+    "title": "Words to stop, words to start",
+    "flags": [],
+    "warnings": 6
+  },
+  {
+    "id": "IN-L0-0.10",
+    "lens": "IN",
+    "level": "L0",
+    "itemId": "0.10",
+    "title": "Know the system",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 4
+  },
+  {
+    "id": "IN-L1-1.1",
+    "lens": "IN",
+    "level": "L1",
+    "itemId": "1.1",
+    "title": "Answer first",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "IN-L1-1.2",
+    "lens": "IN",
+    "level": "L1",
+    "itemId": "1.2",
+    "title": "Own your 1:1",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "IN-L1-1.3",
+    "lens": "IN",
+    "level": "L1",
+    "itemId": "1.3",
+    "title": "No surprises",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "IN-L1-1.4",
+    "lens": "IN",
+    "level": "L1",
+    "itemId": "1.4",
+    "title": "Disagree about the work",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "IN-L1-1.5",
+    "lens": "IN",
+    "level": "L1",
+    "itemId": "1.5",
+    "title": "One point in ten minutes",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "IN-L1-1.6",
+    "lens": "IN",
+    "level": "L1",
+    "itemId": "1.6",
+    "title": "Credit specifically",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "IN-L1-1.7",
+    "lens": "IN",
+    "level": "L1",
+    "itemId": "1.7",
+    "title": "Soften the person, not the message",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "IN-L1-1.8",
+    "lens": "IN",
+    "level": "L1",
+    "itemId": "1.8",
+    "title": "Hunt for the “maybe consider”",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "IN-L1-1.9",
+    "lens": "IN",
+    "level": "L1",
+    "itemId": "1.9",
+    "title": "Write for busy readers",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "IN-L1-1.10",
+    "lens": "IN",
+    "level": "L1",
+    "itemId": "1.10",
+    "title": "Run a good meeting",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "IN-L1-1.11",
+    "lens": "IN",
+    "level": "L1",
+    "itemId": "1.11",
+    "title": "Work across time zones",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "IN-L1-1.12",
+    "lens": "IN",
+    "level": "L1",
+    "itemId": "1.12",
+    "title": "Use AI shamelessly, and well",
+    "flags": [
+      "cosmetic"
+    ],
+    "warnings": 1
+  },
+  {
+    "id": "IN-L2-2.1",
+    "lens": "IN",
+    "level": "L2",
+    "itemId": "2.1",
+    "title": "See and be seen",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "IN-L2-2.2",
+    "lens": "IN",
+    "level": "L2",
+    "itemId": "2.2",
+    "title": "Win a sponsor",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "IN-L2-2.3",
+    "lens": "IN",
+    "level": "L2",
+    "itemId": "2.3",
+    "title": "Tell your story",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "IN-L2-2.4",
+    "lens": "IN",
+    "level": "L2",
+    "itemId": "2.4",
+    "title": "Keep the receipts",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "IN-L2-2.5",
+    "lens": "IN",
+    "level": "L2",
+    "itemId": "2.5",
+    "title": "Ask, and negotiate",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "IN-L2-2.6",
+    "lens": "IN",
+    "level": "L2",
+    "itemId": "2.6",
+    "title": "Build a broad network",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "IN-L2-2.7",
+    "lens": "IN",
+    "level": "L2",
+    "itemId": "2.7",
+    "title": "Read the promotion system",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "IN-L2-2.8",
+    "lens": "IN",
+    "level": "L2",
+    "itemId": "2.8",
+    "title": "Handle setbacks",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "IN-L2-2.9",
+    "lens": "IN",
+    "level": "L2",
+    "itemId": "2.9",
+    "title": "Change jobs well",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "IN-L2-2.10",
+    "lens": "IN",
+    "level": "L2",
+    "itemId": "2.10",
+    "title": "Build your brand",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "IN-L3-3.1",
+    "lens": "IN",
+    "level": "L3",
+    "itemId": "3.1",
+    "title": "Provide ruthless clarity",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "IN-L3-3.2",
+    "lens": "IN",
+    "level": "L3",
+    "itemId": "3.2",
+    "title": "Repeat three things thrice",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "IN-L3-3.3",
+    "lens": "IN",
+    "level": "L3",
+    "itemId": "3.3",
+    "title": "Decide at seventy percent",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "IN-L3-3.4",
+    "lens": "IN",
+    "level": "L3",
+    "itemId": "3.4",
+    "title": "Pre-wire every decision",
+    "flags": [
+      "kings_playbook_check"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "IN-L3-3.5",
+    "lens": "IN",
+    "level": "L3",
+    "itemId": "3.5",
+    "title": "Impress up, protect down",
+    "flags": [
+      "kings_playbook_check"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "IN-L3-3.6",
+    "lens": "IN",
+    "level": "L3",
+    "itemId": "3.6",
+    "title": "Give before you ask",
+    "flags": [
+      "kings_playbook_check"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "IN-L3-3.7",
+    "lens": "IN",
+    "level": "L3",
+    "itemId": "3.7",
+    "title": "Include everyone, in English",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "IN-L3-3.8",
+    "lens": "IN",
+    "level": "L3",
+    "itemId": "3.8",
+    "title": "Build the bench",
+    "flags": [
+      "kings_playbook_check"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "IN-L3-3.9",
+    "lens": "IN",
+    "level": "L3",
+    "itemId": "3.9",
+    "title": "Lead by outcomes, not hours",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "IN-L3-3.10",
+    "lens": "IN",
+    "level": "L3",
+    "itemId": "3.10",
+    "title": "Make tough calls fast, and fairly",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "IN-L3-3.11",
+    "lens": "IN",
+    "level": "L3",
+    "itemId": "3.11",
+    "title": "Bridge headquarters and the room",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "IN-L3-3.12",
+    "lens": "IN",
+    "level": "L3",
+    "itemId": "3.12",
+    "title": "Be the same person in every room",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "IN-L4-4.1",
+    "lens": "IN",
+    "level": "L4",
+    "itemId": "4.1",
+    "title": "Own the stage",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "IN-L4-4.2",
+    "lens": "IN",
+    "level": "L4",
+    "itemId": "4.2",
+    "title": "Know your numbers at driver level",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "IN-L4-4.3",
+    "lens": "IN",
+    "level": "L4",
+    "itemId": "4.3",
+    "title": "Bring the bad news first",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "IN-L4-4.4",
+    "lens": "IN",
+    "level": "L4",
+    "itemId": "4.4",
+    "title": "Win the board before the meeting",
+    "flags": [
+      "kings_playbook_check"
+    ],
+    "warnings": 1
+  },
+  {
+    "id": "IN-L4-4.5",
+    "lens": "IN",
+    "level": "L4",
+    "itemId": "4.5",
+    "title": "Hold aces up your sleeve",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "IN-L4-4.6",
+    "lens": "IN",
+    "level": "L4",
+    "itemId": "4.6",
+    "title": "Push hard, stay warm",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "IN-L4-4.7",
+    "lens": "IN",
+    "level": "L4",
+    "itemId": "4.7",
+    "title": "Keep your nine gems",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "IN-L4-4.8",
+    "lens": "IN",
+    "level": "L4",
+    "itemId": "4.8",
+    "title": "Make the company follow you",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "IN-L4-4.9",
+    "lens": "IN",
+    "level": "L4",
+    "itemId": "4.9",
+    "title": "Make tough choices fast",
+    "flags": [
+      "kings_playbook_check",
+      "legal_review"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "IN-L4-4.10",
+    "lens": "IN",
+    "level": "L4",
+    "itemId": "4.10",
+    "title": "Spend like a miser, invest like an owner",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "IN-L4-4.11",
+    "lens": "IN",
+    "level": "L4",
+    "itemId": "4.11",
+    "title": "Play three moves ahead",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "IN-L4-4.12",
+    "lens": "IN",
+    "level": "L4",
+    "itemId": "4.12",
+    "title": "Make a mark",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "IN-AD-A1",
+    "lens": "IN",
+    "level": "AD",
+    "itemId": "A1",
+    "title": "Confirm the yes",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "IN-AD-A2",
+    "lens": "IN",
+    "level": "AD",
+    "itemId": "A2",
+    "title": "Make silence safe",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "IN-AD-A3",
+    "lens": "IN",
+    "level": "AD",
+    "itemId": "A3",
+    "title": "Write the explicit brief",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "IN-AD-A4",
+    "lens": "IN",
+    "level": "AD",
+    "itemId": "A4",
+    "title": "Share the bad hours",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "IN-AD-A5",
+    "lens": "IN",
+    "level": "AD",
+    "itemId": "A5",
+    "title": "Grow the local lead",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "IN-AD-A6",
+    "lens": "IN",
+    "level": "AD",
+    "itemId": "A6",
+    "title": "Praise specifically, criticize privately",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "IN-AD-A7",
+    "lens": "IN",
+    "level": "AD",
+    "itemId": "A7",
+    "title": "Listen past the accent",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "IN-AD-A8",
+    "lens": "IN",
+    "level": "AD",
+    "itemId": "A8",
+    "title": "Decode before you judge",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L0-0.1",
+    "lens": "CN",
+    "level": "L0",
+    "itemId": "0.1",
+    "title": "Outcomes beat effort",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L0-0.2",
+    "lens": "CN",
+    "level": "L0",
+    "itemId": "0.2",
+    "title": "One name on every task",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L0-0.3",
+    "lens": "CN",
+    "level": "L0",
+    "itemId": "0.3",
+    "title": "Say what you mean",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L0-0.4",
+    "lens": "CN",
+    "level": "L0",
+    "itemId": "0.4",
+    "title": "Direct, but positive",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L0-0.5",
+    "lens": "CN",
+    "level": "L0",
+    "itemId": "0.5",
+    "title": "Flat talk, real hierarchy",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L0-0.6",
+    "lens": "CN",
+    "level": "L0",
+    "itemId": "0.6",
+    "title": "Show up, speak up",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L0-0.7",
+    "lens": "CN",
+    "level": "L0",
+    "itemId": "0.7",
+    "title": "Look the part",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L0-0.8",
+    "lens": "CN",
+    "level": "L0",
+    "itemId": "0.8",
+    "title": "Read the room",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L0-0.9",
+    "lens": "CN",
+    "level": "L0",
+    "itemId": "0.9",
+    "title": "Write like an American",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L0-0.10",
+    "lens": "CN",
+    "level": "L0",
+    "itemId": "0.10",
+    "title": "Know the system",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L1-1.1",
+    "lens": "CN",
+    "level": "L1",
+    "itemId": "1.1",
+    "title": "Answer first",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L1-1.2",
+    "lens": "CN",
+    "level": "L1",
+    "itemId": "1.2",
+    "title": "Own your 1:1",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L1-1.3",
+    "lens": "CN",
+    "level": "L1",
+    "itemId": "1.3",
+    "title": "No surprises",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L1-1.4",
+    "lens": "CN",
+    "level": "L1",
+    "itemId": "1.4",
+    "title": "Disagree about the work",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L1-1.5",
+    "lens": "CN",
+    "level": "L1",
+    "itemId": "1.5",
+    "title": "One point in ten minutes",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L1-1.6",
+    "lens": "CN",
+    "level": "L1",
+    "itemId": "1.6",
+    "title": "Credit specifically",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L1-1.7",
+    "lens": "CN",
+    "level": "L1",
+    "itemId": "1.7",
+    "title": "Soften the person, not the message",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L1-1.8",
+    "lens": "CN",
+    "level": "L1",
+    "itemId": "1.8",
+    "title": "Hunt for the “maybe consider”",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L1-1.9",
+    "lens": "CN",
+    "level": "L1",
+    "itemId": "1.9",
+    "title": "Write for busy readers",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L1-1.10",
+    "lens": "CN",
+    "level": "L1",
+    "itemId": "1.10",
+    "title": "Run a good meeting",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L1-1.11",
+    "lens": "CN",
+    "level": "L1",
+    "itemId": "1.11",
+    "title": "Work across time zones",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L1-1.12",
+    "lens": "CN",
+    "level": "L1",
+    "itemId": "1.12",
+    "title": "Use AI shamelessly, and well",
+    "flags": [
+      "cosmetic"
+    ],
+    "warnings": 1
+  },
+  {
+    "id": "CN-L2-2.1",
+    "lens": "CN",
+    "level": "L2",
+    "itemId": "2.1",
+    "title": "See and be seen",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L2-2.2",
+    "lens": "CN",
+    "level": "L2",
+    "itemId": "2.2",
+    "title": "Win a sponsor",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L2-2.3",
+    "lens": "CN",
+    "level": "L2",
+    "itemId": "2.3",
+    "title": "Tell your story",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L2-2.4",
+    "lens": "CN",
+    "level": "L2",
+    "itemId": "2.4",
+    "title": "Keep the receipts",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L2-2.5",
+    "lens": "CN",
+    "level": "L2",
+    "itemId": "2.5",
+    "title": "Ask, and negotiate",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L2-2.6",
+    "lens": "CN",
+    "level": "L2",
+    "itemId": "2.6",
+    "title": "Build a broad network",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L2-2.7",
+    "lens": "CN",
+    "level": "L2",
+    "itemId": "2.7",
+    "title": "Read the promotion system",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L2-2.8",
+    "lens": "CN",
+    "level": "L2",
+    "itemId": "2.8",
+    "title": "Handle setbacks",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L2-2.9",
+    "lens": "CN",
+    "level": "L2",
+    "itemId": "2.9",
+    "title": "Change jobs well",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L2-2.10",
+    "lens": "CN",
+    "level": "L2",
+    "itemId": "2.10",
+    "title": "Build your brand",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L3-3.1",
+    "lens": "CN",
+    "level": "L3",
+    "itemId": "3.1",
+    "title": "Provide ruthless clarity",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L3-3.2",
+    "lens": "CN",
+    "level": "L3",
+    "itemId": "3.2",
+    "title": "Repeat three things thrice",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L3-3.3",
+    "lens": "CN",
+    "level": "L3",
+    "itemId": "3.3",
+    "title": "Decide at seventy percent",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L3-3.4",
+    "lens": "CN",
+    "level": "L3",
+    "itemId": "3.4",
+    "title": "Pre-wire every decision",
+    "flags": [
+      "kings_playbook_check"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L3-3.5",
+    "lens": "CN",
+    "level": "L3",
+    "itemId": "3.5",
+    "title": "Impress up, protect down",
+    "flags": [
+      "kings_playbook_check"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L3-3.6",
+    "lens": "CN",
+    "level": "L3",
+    "itemId": "3.6",
+    "title": "Give before you ask",
+    "flags": [
+      "kings_playbook_check"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L3-3.7",
+    "lens": "CN",
+    "level": "L3",
+    "itemId": "3.7",
+    "title": "Include everyone, in English",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L3-3.8",
+    "lens": "CN",
+    "level": "L3",
+    "itemId": "3.8",
+    "title": "Build the bench",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L3-3.9",
+    "lens": "CN",
+    "level": "L3",
+    "itemId": "3.9",
+    "title": "Lead by outcomes, not hours",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L3-3.10",
+    "lens": "CN",
+    "level": "L3",
+    "itemId": "3.10",
+    "title": "Make tough calls fast, and fairly",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L3-3.11",
+    "lens": "CN",
+    "level": "L3",
+    "itemId": "3.11",
+    "title": "Bridge headquarters and the room",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L3-3.12",
+    "lens": "CN",
+    "level": "L3",
+    "itemId": "3.12",
+    "title": "Be the same person in every room",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L4-4.1",
+    "lens": "CN",
+    "level": "L4",
+    "itemId": "4.1",
+    "title": "Own the stage",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L4-4.2",
+    "lens": "CN",
+    "level": "L4",
+    "itemId": "4.2",
+    "title": "Know your numbers at driver level",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L4-4.3",
+    "lens": "CN",
+    "level": "L4",
+    "itemId": "4.3",
+    "title": "Bring the bad news first",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L4-4.4",
+    "lens": "CN",
+    "level": "L4",
+    "itemId": "4.4",
+    "title": "Win the board before the meeting",
+    "flags": [
+      "kings_playbook_check"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L4-4.5",
+    "lens": "CN",
+    "level": "L4",
+    "itemId": "4.5",
+    "title": "Hold aces up your sleeve",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L4-4.6",
+    "lens": "CN",
+    "level": "L4",
+    "itemId": "4.6",
+    "title": "Push hard, stay warm",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L4-4.7",
+    "lens": "CN",
+    "level": "L4",
+    "itemId": "4.7",
+    "title": "Keep your nine gems",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L4-4.8",
+    "lens": "CN",
+    "level": "L4",
+    "itemId": "4.8",
+    "title": "Make the company follow you",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L4-4.9",
+    "lens": "CN",
+    "level": "L4",
+    "itemId": "4.9",
+    "title": "Make tough choices fast",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L4-4.10",
+    "lens": "CN",
+    "level": "L4",
+    "itemId": "4.10",
+    "title": "Spend like a miser, invest like an owner",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L4-4.11",
+    "lens": "CN",
+    "level": "L4",
+    "itemId": "4.11",
+    "title": "Play three moves ahead",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "CN-L4-4.12",
+    "lens": "CN",
+    "level": "L4",
+    "itemId": "4.12",
+    "title": "Make a mark",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "CN-AD-A1",
+    "lens": "CN",
+    "level": "AD",
+    "itemId": "A1",
+    "title": "Confirm the yes",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "CN-AD-A2",
+    "lens": "CN",
+    "level": "AD",
+    "itemId": "A2",
+    "title": "Make silence safe",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "CN-AD-A3",
+    "lens": "CN",
+    "level": "AD",
+    "itemId": "A3",
+    "title": "Write the explicit brief",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "CN-AD-A4",
+    "lens": "CN",
+    "level": "AD",
+    "itemId": "A4",
+    "title": "Share the bad hours",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "CN-AD-A5",
+    "lens": "CN",
+    "level": "AD",
+    "itemId": "A5",
+    "title": "Grow the local lead",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "CN-AD-A6",
+    "lens": "CN",
+    "level": "AD",
+    "itemId": "A6",
+    "title": "Praise specifically, criticize privately",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "CN-AD-A7",
+    "lens": "CN",
+    "level": "AD",
+    "itemId": "A7",
+    "title": "Listen past the accent",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "CN-AD-A8",
+    "lens": "CN",
+    "level": "AD",
+    "itemId": "A8",
+    "title": "Decode before you judge",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L0-0.1",
+    "lens": "DE",
+    "level": "L0",
+    "itemId": "0.1",
+    "title": "Outcomes beat effort",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L0-0.2",
+    "lens": "DE",
+    "level": "L0",
+    "itemId": "0.2",
+    "title": "One name on every task",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L0-0.3",
+    "lens": "DE",
+    "level": "L0",
+    "itemId": "0.3",
+    "title": "Say what you mean",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L0-0.4",
+    "lens": "DE",
+    "level": "L0",
+    "itemId": "0.4",
+    "title": "Direct, but positive",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L0-0.5",
+    "lens": "DE",
+    "level": "L0",
+    "itemId": "0.5",
+    "title": "Flat talk, real hierarchy",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L0-0.6",
+    "lens": "DE",
+    "level": "L0",
+    "itemId": "0.6",
+    "title": "Show up, speak up",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L0-0.7",
+    "lens": "DE",
+    "level": "L0",
+    "itemId": "0.7",
+    "title": "Look the part",
+    "flags": [],
+    "warnings": 2
+  },
+  {
+    "id": "DE-L0-0.8",
+    "lens": "DE",
+    "level": "L0",
+    "itemId": "0.8",
+    "title": "Read the room",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L0-0.9",
+    "lens": "DE",
+    "level": "L0",
+    "itemId": "0.9",
+    "title": "Write like an American",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L0-0.10",
+    "lens": "DE",
+    "level": "L0",
+    "itemId": "0.10",
+    "title": "Know the system",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L1-1.1",
+    "lens": "DE",
+    "level": "L1",
+    "itemId": "1.1",
+    "title": "Answer first",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L1-1.2",
+    "lens": "DE",
+    "level": "L1",
+    "itemId": "1.2",
+    "title": "Own your 1:1",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L1-1.3",
+    "lens": "DE",
+    "level": "L1",
+    "itemId": "1.3",
+    "title": "No surprises",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L1-1.4",
+    "lens": "DE",
+    "level": "L1",
+    "itemId": "1.4",
+    "title": "Disagree about the work",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L1-1.5",
+    "lens": "DE",
+    "level": "L1",
+    "itemId": "1.5",
+    "title": "One point in ten minutes",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L1-1.6",
+    "lens": "DE",
+    "level": "L1",
+    "itemId": "1.6",
+    "title": "Credit specifically",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L1-1.7",
+    "lens": "DE",
+    "level": "L1",
+    "itemId": "1.7",
+    "title": "Soften the person, not the message",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L1-1.8",
+    "lens": "DE",
+    "level": "L1",
+    "itemId": "1.8",
+    "title": "Hunt for the “maybe consider”",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L1-1.9",
+    "lens": "DE",
+    "level": "L1",
+    "itemId": "1.9",
+    "title": "Write for busy readers",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L1-1.10",
+    "lens": "DE",
+    "level": "L1",
+    "itemId": "1.10",
+    "title": "Run a good meeting",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L1-1.11",
+    "lens": "DE",
+    "level": "L1",
+    "itemId": "1.11",
+    "title": "Work across time zones",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L1-1.12",
+    "lens": "DE",
+    "level": "L1",
+    "itemId": "1.12",
+    "title": "Use AI shamelessly, and well",
+    "flags": [
+      "cosmetic"
+    ],
+    "warnings": 1
+  },
+  {
+    "id": "DE-L2-2.1",
+    "lens": "DE",
+    "level": "L2",
+    "itemId": "2.1",
+    "title": "See and be seen",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L2-2.2",
+    "lens": "DE",
+    "level": "L2",
+    "itemId": "2.2",
+    "title": "Win a sponsor",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L2-2.3",
+    "lens": "DE",
+    "level": "L2",
+    "itemId": "2.3",
+    "title": "Tell your story",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L2-2.4",
+    "lens": "DE",
+    "level": "L2",
+    "itemId": "2.4",
+    "title": "Keep the receipts",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L2-2.5",
+    "lens": "DE",
+    "level": "L2",
+    "itemId": "2.5",
+    "title": "Ask, and negotiate",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L2-2.6",
+    "lens": "DE",
+    "level": "L2",
+    "itemId": "2.6",
+    "title": "Build a broad network",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L2-2.7",
+    "lens": "DE",
+    "level": "L2",
+    "itemId": "2.7",
+    "title": "Read the promotion system",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L2-2.8",
+    "lens": "DE",
+    "level": "L2",
+    "itemId": "2.8",
+    "title": "Handle setbacks",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L2-2.9",
+    "lens": "DE",
+    "level": "L2",
+    "itemId": "2.9",
+    "title": "Change jobs well",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L2-2.10",
+    "lens": "DE",
+    "level": "L2",
+    "itemId": "2.10",
+    "title": "Build your brand",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L3-3.1",
+    "lens": "DE",
+    "level": "L3",
+    "itemId": "3.1",
+    "title": "Provide ruthless clarity",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L3-3.2",
+    "lens": "DE",
+    "level": "L3",
+    "itemId": "3.2",
+    "title": "Repeat three things thrice",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L3-3.3",
+    "lens": "DE",
+    "level": "L3",
+    "itemId": "3.3",
+    "title": "Decide at seventy percent",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L3-3.4",
+    "lens": "DE",
+    "level": "L3",
+    "itemId": "3.4",
+    "title": "Pre-wire every decision",
+    "flags": [
+      "kings_playbook_check"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L3-3.5",
+    "lens": "DE",
+    "level": "L3",
+    "itemId": "3.5",
+    "title": "Impress up, protect down",
+    "flags": [
+      "kings_playbook_check"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L3-3.6",
+    "lens": "DE",
+    "level": "L3",
+    "itemId": "3.6",
+    "title": "Give before you ask",
+    "flags": [
+      "kings_playbook_check"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L3-3.7",
+    "lens": "DE",
+    "level": "L3",
+    "itemId": "3.7",
+    "title": "Include everyone, in English",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L3-3.8",
+    "lens": "DE",
+    "level": "L3",
+    "itemId": "3.8",
+    "title": "Build the bench",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L3-3.9",
+    "lens": "DE",
+    "level": "L3",
+    "itemId": "3.9",
+    "title": "Lead by outcomes, not hours",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L3-3.10",
+    "lens": "DE",
+    "level": "L3",
+    "itemId": "3.10",
+    "title": "Make tough calls fast, and fairly",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L3-3.11",
+    "lens": "DE",
+    "level": "L3",
+    "itemId": "3.11",
+    "title": "Bridge headquarters and the room",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L3-3.12",
+    "lens": "DE",
+    "level": "L3",
+    "itemId": "3.12",
+    "title": "Be the same person in every room",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L4-4.1",
+    "lens": "DE",
+    "level": "L4",
+    "itemId": "4.1",
+    "title": "Own the stage",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L4-4.2",
+    "lens": "DE",
+    "level": "L4",
+    "itemId": "4.2",
+    "title": "Know your numbers at driver level",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L4-4.3",
+    "lens": "DE",
+    "level": "L4",
+    "itemId": "4.3",
+    "title": "Bring the bad news first",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L4-4.4",
+    "lens": "DE",
+    "level": "L4",
+    "itemId": "4.4",
+    "title": "Win the board before the meeting",
+    "flags": [
+      "kings_playbook_check"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L4-4.5",
+    "lens": "DE",
+    "level": "L4",
+    "itemId": "4.5",
+    "title": "Hold aces up your sleeve",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L4-4.6",
+    "lens": "DE",
+    "level": "L4",
+    "itemId": "4.6",
+    "title": "Push hard, stay warm",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L4-4.7",
+    "lens": "DE",
+    "level": "L4",
+    "itemId": "4.7",
+    "title": "Keep your nine gems",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L4-4.8",
+    "lens": "DE",
+    "level": "L4",
+    "itemId": "4.8",
+    "title": "Make the company follow you",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L4-4.9",
+    "lens": "DE",
+    "level": "L4",
+    "itemId": "4.9",
+    "title": "Make tough choices fast",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L4-4.10",
+    "lens": "DE",
+    "level": "L4",
+    "itemId": "4.10",
+    "title": "Spend like a miser, invest like an owner",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L4-4.11",
+    "lens": "DE",
+    "level": "L4",
+    "itemId": "4.11",
+    "title": "Play three moves ahead",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "DE-L4-4.12",
+    "lens": "DE",
+    "level": "L4",
+    "itemId": "4.12",
+    "title": "Make a mark",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "DE-AD-A1",
+    "lens": "DE",
+    "level": "AD",
+    "itemId": "A1",
+    "title": "Confirm the yes",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "DE-AD-A2",
+    "lens": "DE",
+    "level": "AD",
+    "itemId": "A2",
+    "title": "Make silence safe",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "DE-AD-A3",
+    "lens": "DE",
+    "level": "AD",
+    "itemId": "A3",
+    "title": "Write the explicit brief",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "DE-AD-A4",
+    "lens": "DE",
+    "level": "AD",
+    "itemId": "A4",
+    "title": "Share the bad hours",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "DE-AD-A5",
+    "lens": "DE",
+    "level": "AD",
+    "itemId": "A5",
+    "title": "Grow the local lead",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "DE-AD-A6",
+    "lens": "DE",
+    "level": "AD",
+    "itemId": "A6",
+    "title": "Praise specifically, criticize privately",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "DE-AD-A7",
+    "lens": "DE",
+    "level": "AD",
+    "itemId": "A7",
+    "title": "Listen past the accent",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "DE-AD-A8",
+    "lens": "DE",
+    "level": "AD",
+    "itemId": "A8",
+    "title": "Decode before you judge",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L0-0.1",
+    "lens": "JP",
+    "level": "L0",
+    "itemId": "0.1",
+    "title": "Outcomes beat effort",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L0-0.2",
+    "lens": "JP",
+    "level": "L0",
+    "itemId": "0.2",
+    "title": "One name on every task",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L0-0.3",
+    "lens": "JP",
+    "level": "L0",
+    "itemId": "0.3",
+    "title": "Say what you mean",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L0-0.4",
+    "lens": "JP",
+    "level": "L0",
+    "itemId": "0.4",
+    "title": "Direct, but positive",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L0-0.5",
+    "lens": "JP",
+    "level": "L0",
+    "itemId": "0.5",
+    "title": "Flat talk, real hierarchy",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L0-0.6",
+    "lens": "JP",
+    "level": "L0",
+    "itemId": "0.6",
+    "title": "Show up, speak up",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L0-0.7",
+    "lens": "JP",
+    "level": "L0",
+    "itemId": "0.7",
+    "title": "Look the part",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L0-0.8",
+    "lens": "JP",
+    "level": "L0",
+    "itemId": "0.8",
+    "title": "Read the room",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L0-0.9",
+    "lens": "JP",
+    "level": "L0",
+    "itemId": "0.9",
+    "title": "Write like an American",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L0-0.10",
+    "lens": "JP",
+    "level": "L0",
+    "itemId": "0.10",
+    "title": "Know the system",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L1-1.1",
+    "lens": "JP",
+    "level": "L1",
+    "itemId": "1.1",
+    "title": "Answer first",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L1-1.2",
+    "lens": "JP",
+    "level": "L1",
+    "itemId": "1.2",
+    "title": "Own your 1:1",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L1-1.3",
+    "lens": "JP",
+    "level": "L1",
+    "itemId": "1.3",
+    "title": "No surprises",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L1-1.4",
+    "lens": "JP",
+    "level": "L1",
+    "itemId": "1.4",
+    "title": "Disagree about the work",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L1-1.5",
+    "lens": "JP",
+    "level": "L1",
+    "itemId": "1.5",
+    "title": "One point in ten minutes",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L1-1.6",
+    "lens": "JP",
+    "level": "L1",
+    "itemId": "1.6",
+    "title": "Credit specifically",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L1-1.7",
+    "lens": "JP",
+    "level": "L1",
+    "itemId": "1.7",
+    "title": "Soften the person, not the message",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L1-1.8",
+    "lens": "JP",
+    "level": "L1",
+    "itemId": "1.8",
+    "title": "Hunt for the “maybe consider”",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L1-1.9",
+    "lens": "JP",
+    "level": "L1",
+    "itemId": "1.9",
+    "title": "Write for busy readers",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L1-1.10",
+    "lens": "JP",
+    "level": "L1",
+    "itemId": "1.10",
+    "title": "Run a good meeting",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L1-1.11",
+    "lens": "JP",
+    "level": "L1",
+    "itemId": "1.11",
+    "title": "Work across time zones",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L1-1.12",
+    "lens": "JP",
+    "level": "L1",
+    "itemId": "1.12",
+    "title": "Use AI shamelessly, and well",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L2-2.1",
+    "lens": "JP",
+    "level": "L2",
+    "itemId": "2.1",
+    "title": "See and be seen",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L2-2.2",
+    "lens": "JP",
+    "level": "L2",
+    "itemId": "2.2",
+    "title": "Win a sponsor",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L2-2.3",
+    "lens": "JP",
+    "level": "L2",
+    "itemId": "2.3",
+    "title": "Tell your story",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L2-2.4",
+    "lens": "JP",
+    "level": "L2",
+    "itemId": "2.4",
+    "title": "Keep the receipts",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L2-2.5",
+    "lens": "JP",
+    "level": "L2",
+    "itemId": "2.5",
+    "title": "Ask, and negotiate",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L2-2.6",
+    "lens": "JP",
+    "level": "L2",
+    "itemId": "2.6",
+    "title": "Build a broad network",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L2-2.7",
+    "lens": "JP",
+    "level": "L2",
+    "itemId": "2.7",
+    "title": "Read the promotion system",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L2-2.8",
+    "lens": "JP",
+    "level": "L2",
+    "itemId": "2.8",
+    "title": "Handle setbacks",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L2-2.9",
+    "lens": "JP",
+    "level": "L2",
+    "itemId": "2.9",
+    "title": "Change jobs well",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L2-2.10",
+    "lens": "JP",
+    "level": "L2",
+    "itemId": "2.10",
+    "title": "Build your brand",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L3-3.1",
+    "lens": "JP",
+    "level": "L3",
+    "itemId": "3.1",
+    "title": "Provide ruthless clarity",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L3-3.2",
+    "lens": "JP",
+    "level": "L3",
+    "itemId": "3.2",
+    "title": "Repeat three things thrice",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L3-3.3",
+    "lens": "JP",
+    "level": "L3",
+    "itemId": "3.3",
+    "title": "Decide at seventy percent",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L3-3.4",
+    "lens": "JP",
+    "level": "L3",
+    "itemId": "3.4",
+    "title": "Pre-wire every decision",
+    "flags": [
+      "kings_playbook_check"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L3-3.5",
+    "lens": "JP",
+    "level": "L3",
+    "itemId": "3.5",
+    "title": "Impress up, protect down",
+    "flags": [
+      "kings_playbook_check"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L3-3.6",
+    "lens": "JP",
+    "level": "L3",
+    "itemId": "3.6",
+    "title": "Give before you ask",
+    "flags": [
+      "kings_playbook_check"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L3-3.7",
+    "lens": "JP",
+    "level": "L3",
+    "itemId": "3.7",
+    "title": "Include everyone, in English",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L3-3.8",
+    "lens": "JP",
+    "level": "L3",
+    "itemId": "3.8",
+    "title": "Build the bench",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L3-3.9",
+    "lens": "JP",
+    "level": "L3",
+    "itemId": "3.9",
+    "title": "Lead by outcomes, not hours",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L3-3.10",
+    "lens": "JP",
+    "level": "L3",
+    "itemId": "3.10",
+    "title": "Make tough calls fast, and fairly",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L3-3.11",
+    "lens": "JP",
+    "level": "L3",
+    "itemId": "3.11",
+    "title": "Bridge headquarters and the room",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L3-3.12",
+    "lens": "JP",
+    "level": "L3",
+    "itemId": "3.12",
+    "title": "Be the same person in every room",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L4-4.1",
+    "lens": "JP",
+    "level": "L4",
+    "itemId": "4.1",
+    "title": "Own the stage",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L4-4.2",
+    "lens": "JP",
+    "level": "L4",
+    "itemId": "4.2",
+    "title": "Know your numbers at driver level",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L4-4.3",
+    "lens": "JP",
+    "level": "L4",
+    "itemId": "4.3",
+    "title": "Bring the bad news first",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L4-4.4",
+    "lens": "JP",
+    "level": "L4",
+    "itemId": "4.4",
+    "title": "Win the board before the meeting",
+    "flags": [
+      "kings_playbook_check"
+    ],
+    "warnings": 2
+  },
+  {
+    "id": "JP-L4-4.5",
+    "lens": "JP",
+    "level": "L4",
+    "itemId": "4.5",
+    "title": "Hold aces up your sleeve",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L4-4.6",
+    "lens": "JP",
+    "level": "L4",
+    "itemId": "4.6",
+    "title": "Push hard, stay warm",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L4-4.7",
+    "lens": "JP",
+    "level": "L4",
+    "itemId": "4.7",
+    "title": "Keep your nine gems",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L4-4.8",
+    "lens": "JP",
+    "level": "L4",
+    "itemId": "4.8",
+    "title": "Make the company follow you",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L4-4.9",
+    "lens": "JP",
+    "level": "L4",
+    "itemId": "4.9",
+    "title": "Make tough choices fast",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L4-4.10",
+    "lens": "JP",
+    "level": "L4",
+    "itemId": "4.10",
+    "title": "Spend like a miser, invest like an owner",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L4-4.11",
+    "lens": "JP",
+    "level": "L4",
+    "itemId": "4.11",
+    "title": "Play three moves ahead",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "JP-L4-4.12",
+    "lens": "JP",
+    "level": "L4",
+    "itemId": "4.12",
+    "title": "Make a mark",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "JP-AD-A1",
+    "lens": "JP",
+    "level": "AD",
+    "itemId": "A1",
+    "title": "Confirm the yes",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "JP-AD-A2",
+    "lens": "JP",
+    "level": "AD",
+    "itemId": "A2",
+    "title": "Make silence safe",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "JP-AD-A3",
+    "lens": "JP",
+    "level": "AD",
+    "itemId": "A3",
+    "title": "Write the explicit brief",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "JP-AD-A4",
+    "lens": "JP",
+    "level": "AD",
+    "itemId": "A4",
+    "title": "Share the bad hours",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "JP-AD-A5",
+    "lens": "JP",
+    "level": "AD",
+    "itemId": "A5",
+    "title": "Grow the local lead",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "JP-AD-A6",
+    "lens": "JP",
+    "level": "AD",
+    "itemId": "A6",
+    "title": "Praise specifically, criticize privately",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "JP-AD-A7",
+    "lens": "JP",
+    "level": "AD",
+    "itemId": "A7",
+    "title": "Listen past the accent",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "JP-AD-A8",
+    "lens": "JP",
+    "level": "AD",
+    "itemId": "A8",
+    "title": "Decode before you judge",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L0-0.1",
+    "lens": "KR",
+    "level": "L0",
+    "itemId": "0.1",
+    "title": "Outcomes beat effort",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L0-0.2",
+    "lens": "KR",
+    "level": "L0",
+    "itemId": "0.2",
+    "title": "One name on every task",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L0-0.3",
+    "lens": "KR",
+    "level": "L0",
+    "itemId": "0.3",
+    "title": "Say what you mean",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L0-0.4",
+    "lens": "KR",
+    "level": "L0",
+    "itemId": "0.4",
+    "title": "Direct, but positive",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L0-0.5",
+    "lens": "KR",
+    "level": "L0",
+    "itemId": "0.5",
+    "title": "Flat talk, real hierarchy",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L0-0.6",
+    "lens": "KR",
+    "level": "L0",
+    "itemId": "0.6",
+    "title": "Show up, speak up",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L0-0.7",
+    "lens": "KR",
+    "level": "L0",
+    "itemId": "0.7",
+    "title": "Look the part",
+    "flags": [],
+    "warnings": 1
+  },
+  {
+    "id": "KR-L0-0.8",
+    "lens": "KR",
+    "level": "L0",
+    "itemId": "0.8",
+    "title": "Read the room",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L0-0.9",
+    "lens": "KR",
+    "level": "L0",
+    "itemId": "0.9",
+    "title": "Write like an American",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L0-0.10",
+    "lens": "KR",
+    "level": "L0",
+    "itemId": "0.10",
+    "title": "Know the system",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L1-1.1",
+    "lens": "KR",
+    "level": "L1",
+    "itemId": "1.1",
+    "title": "Answer first",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L1-1.2",
+    "lens": "KR",
+    "level": "L1",
+    "itemId": "1.2",
+    "title": "Own your 1:1",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L1-1.3",
+    "lens": "KR",
+    "level": "L1",
+    "itemId": "1.3",
+    "title": "No surprises",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L1-1.4",
+    "lens": "KR",
+    "level": "L1",
+    "itemId": "1.4",
+    "title": "Disagree about the work",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L1-1.5",
+    "lens": "KR",
+    "level": "L1",
+    "itemId": "1.5",
+    "title": "One point in ten minutes",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L1-1.6",
+    "lens": "KR",
+    "level": "L1",
+    "itemId": "1.6",
+    "title": "Credit specifically",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L1-1.7",
+    "lens": "KR",
+    "level": "L1",
+    "itemId": "1.7",
+    "title": "Soften the person, not the message",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L1-1.8",
+    "lens": "KR",
+    "level": "L1",
+    "itemId": "1.8",
+    "title": "Hunt for the “maybe consider”",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L1-1.9",
+    "lens": "KR",
+    "level": "L1",
+    "itemId": "1.9",
+    "title": "Write for busy readers",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L1-1.10",
+    "lens": "KR",
+    "level": "L1",
+    "itemId": "1.10",
+    "title": "Run a good meeting",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L1-1.11",
+    "lens": "KR",
+    "level": "L1",
+    "itemId": "1.11",
+    "title": "Work across time zones",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L1-1.12",
+    "lens": "KR",
+    "level": "L1",
+    "itemId": "1.12",
+    "title": "Use AI shamelessly, and well",
+    "flags": [
+      "cosmetic"
+    ],
+    "warnings": 1
+  },
+  {
+    "id": "KR-L2-2.1",
+    "lens": "KR",
+    "level": "L2",
+    "itemId": "2.1",
+    "title": "See and be seen",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L2-2.2",
+    "lens": "KR",
+    "level": "L2",
+    "itemId": "2.2",
+    "title": "Win a sponsor",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L2-2.3",
+    "lens": "KR",
+    "level": "L2",
+    "itemId": "2.3",
+    "title": "Tell your story",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L2-2.4",
+    "lens": "KR",
+    "level": "L2",
+    "itemId": "2.4",
+    "title": "Keep the receipts",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L2-2.5",
+    "lens": "KR",
+    "level": "L2",
+    "itemId": "2.5",
+    "title": "Ask, and negotiate",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L2-2.6",
+    "lens": "KR",
+    "level": "L2",
+    "itemId": "2.6",
+    "title": "Build a broad network",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L2-2.7",
+    "lens": "KR",
+    "level": "L2",
+    "itemId": "2.7",
+    "title": "Read the promotion system",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L2-2.8",
+    "lens": "KR",
+    "level": "L2",
+    "itemId": "2.8",
+    "title": "Handle setbacks",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L2-2.9",
+    "lens": "KR",
+    "level": "L2",
+    "itemId": "2.9",
+    "title": "Change jobs well",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L2-2.10",
+    "lens": "KR",
+    "level": "L2",
+    "itemId": "2.10",
+    "title": "Build your brand",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L3-3.1",
+    "lens": "KR",
+    "level": "L3",
+    "itemId": "3.1",
+    "title": "Provide ruthless clarity",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L3-3.2",
+    "lens": "KR",
+    "level": "L3",
+    "itemId": "3.2",
+    "title": "Repeat three things thrice",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L3-3.3",
+    "lens": "KR",
+    "level": "L3",
+    "itemId": "3.3",
+    "title": "Decide at seventy percent",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L3-3.4",
+    "lens": "KR",
+    "level": "L3",
+    "itemId": "3.4",
+    "title": "Pre-wire every decision",
+    "flags": [
+      "kings_playbook_check"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L3-3.5",
+    "lens": "KR",
+    "level": "L3",
+    "itemId": "3.5",
+    "title": "Impress up, protect down",
+    "flags": [
+      "kings_playbook_check"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L3-3.6",
+    "lens": "KR",
+    "level": "L3",
+    "itemId": "3.6",
+    "title": "Give before you ask",
+    "flags": [
+      "kings_playbook_check"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L3-3.7",
+    "lens": "KR",
+    "level": "L3",
+    "itemId": "3.7",
+    "title": "Include everyone, in English",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L3-3.8",
+    "lens": "KR",
+    "level": "L3",
+    "itemId": "3.8",
+    "title": "Build the bench",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L3-3.9",
+    "lens": "KR",
+    "level": "L3",
+    "itemId": "3.9",
+    "title": "Lead by outcomes, not hours",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L3-3.10",
+    "lens": "KR",
+    "level": "L3",
+    "itemId": "3.10",
+    "title": "Make tough calls fast, and fairly",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L3-3.11",
+    "lens": "KR",
+    "level": "L3",
+    "itemId": "3.11",
+    "title": "Bridge headquarters and the room",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L3-3.12",
+    "lens": "KR",
+    "level": "L3",
+    "itemId": "3.12",
+    "title": "Be the same person in every room",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L4-4.1",
+    "lens": "KR",
+    "level": "L4",
+    "itemId": "4.1",
+    "title": "Own the stage",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L4-4.2",
+    "lens": "KR",
+    "level": "L4",
+    "itemId": "4.2",
+    "title": "Know your numbers at driver level",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L4-4.3",
+    "lens": "KR",
+    "level": "L4",
+    "itemId": "4.3",
+    "title": "Bring the bad news first",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L4-4.4",
+    "lens": "KR",
+    "level": "L4",
+    "itemId": "4.4",
+    "title": "Win the board before the meeting",
+    "flags": [
+      "kings_playbook_check"
+    ],
+    "warnings": 1
+  },
+  {
+    "id": "KR-L4-4.5",
+    "lens": "KR",
+    "level": "L4",
+    "itemId": "4.5",
+    "title": "Hold aces up your sleeve",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L4-4.6",
+    "lens": "KR",
+    "level": "L4",
+    "itemId": "4.6",
+    "title": "Push hard, stay warm",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L4-4.7",
+    "lens": "KR",
+    "level": "L4",
+    "itemId": "4.7",
+    "title": "Keep your nine gems",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L4-4.8",
+    "lens": "KR",
+    "level": "L4",
+    "itemId": "4.8",
+    "title": "Make the company follow you",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L4-4.9",
+    "lens": "KR",
+    "level": "L4",
+    "itemId": "4.9",
+    "title": "Make tough choices fast",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L4-4.10",
+    "lens": "KR",
+    "level": "L4",
+    "itemId": "4.10",
+    "title": "Spend like a miser, invest like an owner",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L4-4.11",
+    "lens": "KR",
+    "level": "L4",
+    "itemId": "4.11",
+    "title": "Play three moves ahead",
+    "flags": [
+      "legal_review",
+      "sensitive_story"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "KR-L4-4.12",
+    "lens": "KR",
+    "level": "L4",
+    "itemId": "4.12",
+    "title": "Make a mark",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "KR-AD-A1",
+    "lens": "KR",
+    "level": "AD",
+    "itemId": "A1",
+    "title": "Confirm the yes",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "KR-AD-A2",
+    "lens": "KR",
+    "level": "AD",
+    "itemId": "A2",
+    "title": "Make silence safe",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "KR-AD-A3",
+    "lens": "KR",
+    "level": "AD",
+    "itemId": "A3",
+    "title": "Write the explicit brief",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "KR-AD-A4",
+    "lens": "KR",
+    "level": "AD",
+    "itemId": "A4",
+    "title": "Share the bad hours",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "KR-AD-A5",
+    "lens": "KR",
+    "level": "AD",
+    "itemId": "A5",
+    "title": "Grow the local lead",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "KR-AD-A6",
+    "lens": "KR",
+    "level": "AD",
+    "itemId": "A6",
+    "title": "Praise specifically, criticize privately",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "KR-AD-A7",
+    "lens": "KR",
+    "level": "AD",
+    "itemId": "A7",
+    "title": "Listen past the accent",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "KR-AD-A8",
+    "lens": "KR",
+    "level": "AD",
+    "itemId": "A8",
+    "title": "Decode before you judge",
+    "flags": [],
+    "warnings": 0
+  }
+]

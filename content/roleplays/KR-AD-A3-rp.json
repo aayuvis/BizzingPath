@@ -1,0 +1,42 @@
+{
+  "id": "KR-AD-A3-rp",
+  "packId": "KR-AD-A3",
+  "lens": "KR",
+  "level": "AD",
+  "itemId": "A3",
+  "scene": "hand a feature or project task to a Korean team in Seoul by video and email.",
+  "goal": "give context, goal, definition of done, and confirm understanding.",
+  "persona": "polite Korean team lead who says “yes, understood” quickly.",
+  "twist": "he asks only one question: “When is deadline?”",
+  "pass": "complete brief; a say-back requested; written follow-up sent.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Context",
+      "good": "Why this matters",
+      "bands": null
+    },
+    {
+      "area": "Done",
+      "good": "Format, length, date",
+      "bands": null
+    },
+    {
+      "area": "Clarity",
+      "good": "No idioms, short sentences",
+      "bands": null
+    },
+    {
+      "area": "Confirm",
+      "good": "Say-back and written recap",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

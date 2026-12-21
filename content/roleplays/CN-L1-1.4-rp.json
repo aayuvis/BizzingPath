@@ -1,0 +1,42 @@
+{
+  "id": "CN-L1-1.4-rp",
+  "packId": "CN-L1-1.4",
+  "lens": "CN",
+  "level": "L1",
+  "itemId": "1.4",
+  "scene": "a planning meeting where a senior peer pushes a plan you think is flawed.",
+  "goal": "disagree once in the room with data, then commit to the decision.",
+  "persona": "confident American senior engineer who likes his plan.",
+  "twist": "he says “I’ve done this ten times. Trust me.”",
+  "pass": "soft opener, clear point, data, calm when challenged, commitment at the end.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Voice",
+      "good": "Said in the room",
+      "bands": null
+    },
+    {
+      "area": "Data",
+      "good": "One specific number",
+      "bands": null
+    },
+    {
+      "area": "Tone",
+      "good": "Respectful, firm",
+      "bands": null
+    },
+    {
+      "area": "Commit",
+      "good": "“I’m in” after the decision",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

@@ -1,0 +1,311 @@
+{
+  "id": "DE-L1-1.7",
+  "lens": "DE",
+  "level": "L1",
+  "itemId": "1.7",
+  "title": "Soften the person, not the message",
+  "meta": {
+    "extra": {},
+    "level": "1 Contributor",
+    "item": "1.7 Soften the person, not the message",
+    "itemLabel": "Habit",
+    "time": "9 minutes + role-play",
+    "lens": "Germany",
+    "unlocks": "Critical feedback role-play",
+    "score": "Warmth first, message intact, no hedges that blur it, confident words"
+  },
+  "hook": {
+    "quote": "You review a junior colleague’s report: “Section 3 is wrong. The numbers don’t add up.” Accurate and efficient. She avoids you for a week, and your manager hears she felt attacked.",
+    "prompt": "When you give critical feedback, what do you change for the listener?",
+    "buttons": [
+      "Nothing",
+      "The words",
+      "The timing"
+    ]
+  },
+  "cards": [
+    {
+      "id": "DE-L1-1.7-c1",
+      "n": 1,
+      "label": "Card 1: The core German habit to add.",
+      "title": "The core German habit to add.",
+      "body": [
+        "Your message is usually right. Keep it. Add warmth for the person first: “You clearly put a lot into this. The numbers in section 3 don’t add up yet.” Soft on the person, firm on the content."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L1-1.7-c2",
+      "n": 2,
+      "label": "Card 2: Softeners vs hedges.",
+      "title": "Softeners vs hedges.",
+      "body": [
+        "A softener protects the person: “I can see the effort here.” A hedge weakens the message: “Maybe possibly it could be a bit off?” Use softeners. Avoid hedges; Americans won’t know what you mean."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L1-1.7-c3",
+      "n": 3,
+      "label": "Card 3: The word “yet”.",
+      "title": "The word “yet”.",
+      "body": [
+        "“This doesn’t work” closes a door. “This doesn’t work yet” invites a fix. One word changes the feeling."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L1-1.7-c4",
+      "n": 4,
+      "label": "Card 4: Warmth for direct cultures.",
+      "title": "Warmth for direct cultures.",
+      "body": [
+        "You don’t have to sound American. A short, genuine line is enough: thanks for the effort, a specific good part, or a shared goal. Fake enthusiasm lands worse than none."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L1-1.7-c5",
+      "n": 5,
+      "label": "Card 5: Cutting “just” and “sorry”.",
+      "title": "Cutting “just” and “sorry”.",
+      "body": [
+        "Some Germans over-correct in English and start apologizing. “Sorry, just a small thing…” makes a real issue sound unimportant. Warm, then clear, no apology."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L1-1.7-c6",
+      "n": 6,
+      "label": "Card 6: Confidence words.",
+      "title": "Confidence words.",
+      "body": [
+        "“I recommend”, “I’m confident”, “The priority is”. These keep the message firm while your tone stays warm."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "back-home",
+    "columns": [
+      "Back home",
+      "Here"
+    ],
+    "rows": [
+      [
+        "Message only, no wrapper",
+        "Warm wrapper, same message"
+      ],
+      [
+        "“This is wrong.”",
+        "“This doesn’t work yet.”"
+      ],
+      [
+        "Feedback shows respect for the work",
+        "Feedback must show respect for the person"
+      ],
+      [
+        "Praise is unnecessary",
+        "One genuine positive is expected"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "You clearly put a lot into this. The numbers in section 3 don’t add up yet.",
+      "note": null
+    },
+    {
+      "text": "The structure is strong. Two fixes before it goes to the client.",
+      "note": null
+    },
+    {
+      "text": "I recommend we rerun the model with the new data.",
+      "note": null
+    },
+    {
+      "text": "This doesn’t work yet for the client. Here’s what would.",
+      "note": null
+    },
+    {
+      "text": "I want this to land well with the VP, so here’s my honest view.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "“Section 3 is wrong.”",
+      "after": "“Great structure. Section 3 doesn’t add up yet; let’s check the source data.”",
+      "note": null
+    },
+    {
+      "before": "“Sorry, maybe just a small issue possibly…”",
+      "after": "“One important fix: the totals are off by $40,000.”",
+      "note": null
+    },
+    {
+      "before": "“Amazing, fantastic work!” (then three big problems)",
+      "after": "“The analysis is solid. Three fixes will make it ready.”",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Benedikt and the junior analyst",
+    "body": [
+      "Benedikt, a senior analyst from Leipzig at a consulting firm in Chicago, returned a junior colleague’s model with short, correct comments. She cried in the bathroom and asked to switch teams. Benedikt was shocked; at home this was normal mentoring. He changed one thing: each review started with one specific strength and ended with confidence in her. The comments stayed as sharp. Six months later she named him as her best mentor in the firm survey."
+    ],
+    "lesson": "warmth for the person makes a sharp message easier to hear.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "DE-L1-1.7-q1",
+      "kind": "mcq",
+      "question": "A softener:",
+      "options": [
+        "Protects the person",
+        "Weakens the message"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "DE-L1-1.7-q2",
+      "kind": "mcq",
+      "question": "Best wording:",
+      "options": [
+        "“This is wrong.”",
+        "“This doesn’t work yet.”"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-L1-1.7-q3",
+      "kind": "mcq",
+      "question": "“Sorry, just a small thing” before a big issue:",
+      "options": [
+        "Polite",
+        "Makes it sound unimportant"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-L1-1.7-q4",
+      "kind": "mcq",
+      "question": "Warmth should be:",
+      "options": [
+        "Big enthusiasm",
+        "Short and genuine"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-L1-1.7-q5",
+      "kind": "truefalse",
+      "question": "you need to drop the critical point to sound warm.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answerIndex": 1,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "DE-L1-1.7-rp",
+    "packId": "DE-L1-1.7",
+    "lens": "DE",
+    "level": "L1",
+    "itemId": "1.7",
+    "scene": "give a peer critical feedback on a client presentation due tomorrow.",
+    "goal": "one warm line, the main issue clearly, one fix, confidence.",
+    "persona": "a hard-working American consultant, a little sensitive about deadlines.",
+    "twist": "the peer says, “I stayed up all night on this.”",
+    "pass": "acknowledges the effort sincerely and keeps the issue on the table.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Warmth",
+        "good": "One specific, genuine line",
+        "bands": null
+      },
+      {
+        "area": "Message",
+        "good": "Issue stated, not hedged",
+        "bands": null
+      },
+      {
+        "area": "Fix",
+        "good": "A clear next step",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“It shows. One fix and it’s ready.”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Add “yet” to three critical sentences you wrote this week.",
+    "Remove every “just” and “sorry” from one email.",
+    "Write one specific strength for a colleague’s work."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Give one piece of critical feedback with a warm opener and a clear message. Log the reaction."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "Do people seek your feedback?",
+    "scale": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "scaleFromContent": false,
+    "proof": "one logged feedback conversation.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/DE/DE-L1.md",
+    "headingLine": 687,
+    "heading": "Lesson 1.7: Soften the person, not the message",
+    "v1Number": null
+  },
+  "flags": []
+}

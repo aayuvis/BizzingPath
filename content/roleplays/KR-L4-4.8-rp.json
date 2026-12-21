@@ -1,0 +1,42 @@
+{
+  "id": "KR-L4-4.8-rp",
+  "packId": "KR-L4-4.8",
+  "lens": "KR",
+  "level": "L4",
+  "itemId": "4.8",
+  "scene": "a skip-level lunch with six frontline employees from different shifts.",
+  "goal": "listen, ask the one-thing question, commit to one action.",
+  "persona": "cautious American technicians, one outspoken, one silent.",
+  "twist": "the outspoken one says, “Honestly, we think the Koreans upstairs don’t care about us.”",
+  "pass": "listens without defending; draws out the silent person; one concrete commitment.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Listening",
+      "good": "Most talk from them",
+      "bands": null
+    },
+    {
+      "area": "Inclusion",
+      "good": "Silent person invited",
+      "bands": null
+    },
+    {
+      "area": "Action",
+      "good": "One commitment with a date",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I hear that. That’s why I’m here. Tell me what would change your mind.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

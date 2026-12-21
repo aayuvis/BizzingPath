@@ -1,0 +1,64 @@
+{
+  "id": "IN-L0-0.1-rp",
+  "packId": "IN-L0-0.1",
+  "lens": "IN",
+  "level": "L0",
+  "itemId": "0.1",
+  "scene": "Your first 1:1 with your new manager, in week two.",
+  "goal": "In 4 minutes, (1) name what you’ll own in your first 90 days, (2) ask what great looks like, (3) agree how you’ll update her.",
+  "persona": "Jen Morales, engineering manager, 38. Friendly, busy, direct. Hidden goal: she wants to know if you’ll be a self-starter and whether you’ll tell her about problems early.",
+  "twist": null,
+  "pass": null,
+  "openingLine": "“Hey! Great to finally sit down. So how’s the first couple weeks been?”",
+  "branches": [
+    "If you only answer politely (“Good, thank you”) and wait: Jen fills the silence, then says “Anything you want to cover?” The scoring flags low initiative.",
+    "If you propose ownership: Jen engages: “Love that. What do you need from me?”",
+    "If you say “I’ll try” to anything: Jen asks “So is that a yes for Friday?” to test clarity."
+  ],
+  "feedbackTemplates": "“You named what you’d own. Great. Next time add a date.” / “You said ‘I’ll try’ twice. Jen heard a commitment. Try ‘yes, by Friday’ or ‘not by Friday, by Tuesday’.”",
+  "rubric": [
+    {
+      "area": "Ownership",
+      "good": "“I’ll own X by date Y”",
+      "bands": {
+        "1": "No task named",
+        "3": "A task named, vague",
+        "5": "“I’ll own X by date Y”"
+      }
+    },
+    {
+      "area": "Clarity",
+      "good": "Clean yes, no or date",
+      "bands": {
+        "1": "Hedged, “try”",
+        "3": "Mostly clear",
+        "5": "Clean yes, no or date"
+      }
+    },
+    {
+      "area": "Initiative",
+      "good": "Drove the agenda",
+      "bands": {
+        "1": "Waited to be asked",
+        "3": "Asked one question",
+        "5": "Drove the agenda"
+      }
+    },
+    {
+      "area": "Tone",
+      "good": "Warm, first name, relaxed",
+      "bands": {
+        "1": "Formal, “sir”",
+        "3": "Polite",
+        "5": "Warm, first name, relaxed"
+      }
+    }
+  ],
+  "rubricColumns": [
+    "Dimension",
+    "1",
+    "3",
+    "5"
+  ],
+  "extra": {}
+}

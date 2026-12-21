@@ -1,0 +1,42 @@
+{
+  "id": "KR-L4-4.5-rp",
+  "packId": "KR-L4-4.5",
+  "lens": "KR",
+  "level": "L4",
+  "itemId": "4.5",
+  "scene": "a price negotiation with an American automaker’s purchasing VP.",
+  "goal": "anchor, hold your walk-away, trade one concession for a commitment.",
+  "persona": "calm, tough American purchasing VP who uses silence.",
+  "twist": "she says, “Your competitor offered 8% lower.”",
+  "pass": "calm; no unpaid concession; walk-away stated; trade proposed.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Preparation",
+      "good": "Walk-away and anchor stated",
+      "bands": null
+    },
+    {
+      "area": "Composure",
+      "good": "Calm voice, no threats",
+      "bands": null
+    },
+    {
+      "area": "Trading",
+      "good": "Concession for commitment",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Then let’s compare total cost and quality. Here’s ours.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

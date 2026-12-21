@@ -1,0 +1,42 @@
+{
+  "id": "CN-L1-1.6-rp",
+  "packId": "CN-L1-1.6",
+  "lens": "CN",
+  "level": "L1",
+  "itemId": "1.6",
+  "scene": "a review where a peer presents your analysis as “we”.",
+  "goal": "add your part calmly in the meeting, then send a short follow-up note.",
+  "persona": "a friendly American peer, not malicious, and a busy VP.",
+  "twist": "the VP asks your peer the technical question, not you.",
+  "pass": "your part named with facts, no accusation, a clear follow-up note.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Own part",
+      "good": "“I built...” with a number",
+      "bands": null
+    },
+    {
+      "area": "Tone",
+      "good": "Calm, no blame",
+      "bands": null
+    },
+    {
+      "area": "Others",
+      "good": "Peer credited too",
+      "bands": null
+    },
+    {
+      "area": "Follow-up",
+      "good": "Short note to the VP",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

@@ -1,0 +1,316 @@
+{
+  "id": "DE-L4-4.12",
+  "lens": "DE",
+  "level": "L4",
+  "itemId": "4.12",
+  "title": "Make a mark",
+  "meta": {
+    "extra": {},
+    "level": "4 Executive",
+    "item": "4.12 Make a mark",
+    "itemLabel": "Law",
+    "time": "15 minutes + role-play",
+    "lens": "Germany",
+    "unlocks": "Negotiate your own executive package role-play; Package checklist",
+    "score": "American successor plan, promotion signals read, legacy defined, own package reviewed with US counsel"
+  },
+  "hook": {
+    "quote": "Your US management team asks, privately, whether an American will ever run the business. Every president for 20 years has been dispatched from Germany. Your best American VP has just accepted an offer from a competitor.",
+    "prompt": "Who will run your business after you?",
+    "buttons": [
+      "Another German",
+      "An American",
+      "Not decided"
+    ]
+  },
+  "cards": [
+    {
+      "id": "DE-L4-4.12-c1",
+      "n": 1,
+      "label": "Card 1: Succession and localization.",
+      "title": "Succession and localization.",
+      "body": [
+        "Many German subsidiaries keep every top job for dispatched Germans, and US talent notices. Build an American successor: “My goal is that the next president of this business is American.” Say it, and build the plan with headquarters."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L4-4.12-c2",
+      "n": 2,
+      "label": "Card 2: Promotion patterns as signals.",
+      "title": "Promotion patterns as signals.",
+      "body": [
+        "Every senior appointment tells people who can rise. If all top roles go to dispatched staff, ambitious Americans leave. Track the mix and share the plan."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L4-4.12-c3",
+      "n": 3,
+      "label": "Card 3: Legacy.",
+      "title": "Legacy.",
+      "body": [
+        "Decide what you want people to say when you leave: a stronger team, a plant that runs without you, a successor ready. Write it in one line and review it yearly."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L4-4.12-c4",
+      "n": 4,
+      "label": "Card 4: Your own pay: equity and deal incentives.",
+      "title": "Your own pay: equity and deal incentives.",
+      "body": [
+        "US executive pay often includes a larger bonus share, equity or long-term incentives, and deal bonuses. These differ from German contracts. Understand the terms before you sign."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L4-4.12-c5",
+      "n": 5,
+      "label": "Card 5: Severance and contracts.",
+      "title": "Severance and contracts.",
+      "body": [
+        "US executive contracts often set severance, change-of-control and non-compete terms. German protections usually do not apply. Get your own US counsel to review any package; for tax questions, a tax adviser."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L4-4.12-c6",
+      "n": 6,
+      "label": "Card 6: Leave it better.",
+      "title": "Leave it better.",
+      "body": [
+        "Hand over with care: a clear transition plan, introductions for your successor, and visible support after you leave."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "back-home",
+    "columns": [
+      "Back home",
+      "Here"
+    ],
+    "rows": [
+      [
+        "Top jobs for headquarters talent",
+        "Local successors expected"
+      ],
+      [
+        "Fixed salary contracts",
+        "Pay tied to bonus, equity, deals"
+      ],
+      [
+        "Strong statutory protection",
+        "Contract-defined severance"
+      ],
+      [
+        "Legacy through the institution",
+        "Legacy through people developed"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "My goal is that the next president of this business is American.",
+      "note": null
+    },
+    {
+      "text": "Here’s the two-year development plan for our three successor candidates.",
+      "note": null
+    },
+    {
+      "text": "Before I sign, my counsel will review the package.",
+      "note": null
+    },
+    {
+      "text": "Can we discuss the long-term incentive and the change-of-control terms?",
+      "note": null
+    },
+    {
+      "text": "When I leave, I want this team to run without me.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "no successor named.",
+      "after": "three candidates, two American, with development plans.",
+      "note": null
+    },
+    {
+      "before": "signs a US package without review.",
+      "after": "US counsel reviews severance, equity and non-compete.",
+      "note": null
+    },
+    {
+      "before": "senior roles filled by dispatch by default.",
+      "after": "open slates with local candidates.",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Annette names her successor",
+    "body": [
+      "Annette, a German president of a US consumer-goods subsidiary in Ohio, noticed her best American leaders leaving for roles with “no glass ceiling”. She told headquarters her goal: an American successor within three years. She named three candidates, gave them stretch roles and board exposure, and opened senior slates to local talent. When she returned to Germany, an American VP she had developed took over. Turnover among US senior managers fell by half during her last two years."
+    ],
+    "lesson": "your mark in a US subsidiary is the American leader you leave behind.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "DE-L4-4.12-q1",
+      "kind": "mcq",
+      "question": "A strong legacy in a German subsidiary includes:",
+      "options": [
+        "Another dispatched successor by default",
+        "A developed local successor"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-L4-4.12-q2",
+      "kind": "mcq",
+      "question": "Senior appointments are read as:",
+      "options": [
+        "Admin",
+        "Signals of who can rise"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-L4-4.12-q3",
+      "kind": "mcq",
+      "question": "US executive packages often include:",
+      "options": [
+        "Salary only",
+        "Bonus, equity, long-term incentives"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-L4-4.12-q4",
+      "kind": "mcq",
+      "question": "Before signing a US executive contract:",
+      "options": [
+        "Sign quickly",
+        "Have your own US counsel review it"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-L4-4.12-q5",
+      "kind": "truefalse",
+      "question": "German statutory protections usually apply to US executive contracts.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answerIndex": 1,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "DE-L4-4.12-rp",
+    "packId": "DE-L4-4.12",
+    "lens": "DE",
+    "level": "L4",
+    "itemId": "4.12",
+    "scene": "negotiate your own executive package with the US board chair.",
+    "goal": "clarify bonus, equity, severance and change-of-control terms; reserve counsel review.",
+    "persona": "a friendly, experienced American board chair.",
+    "twist": "“This is our standard package. Most people just sign.”",
+    "pass": "polite, firm: thanks them and asks for time for counsel review.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Terms",
+        "good": "Key items named",
+        "bands": null
+      },
+      {
+        "area": "Counsel",
+        "good": "Review reserved",
+        "bands": null
+      },
+      {
+        "area": "Tone",
+        "good": "Warm, unhurried",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“Thank you. I’ll have my counsel review it and come back this week.”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Write your legacy in one line.",
+    "List successor candidates for your role and two key roles.",
+    "Read the Package checklist once."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Share a succession plan with headquarters that includes local candidates."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "Is there an American who could run your business in three years?",
+    "scale": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "scaleFromContent": false,
+    "proof": "succession plan shared.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/DE/DE-L4.md",
+    "headingLine": 1268,
+    "heading": "Lesson 4.12: Make a mark",
+    "v1Number": null
+  },
+  "flags": [
+    {
+      "kind": "legal_review",
+      "reason": "item 4.12 (whole item under review)"
+    }
+  ]
+}

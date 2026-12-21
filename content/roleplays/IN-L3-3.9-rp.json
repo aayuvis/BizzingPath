@@ -1,0 +1,42 @@
+{
+  "id": "IN-L3-3.9-rp",
+  "packId": "IN-L3-3.9",
+  "lens": "IN",
+  "level": "L3",
+  "itemId": "3.9",
+  "scene": "an AI report asks for a planned week of leave during crunch time.",
+  "goal": "say yes, protect the outcome with a coverage plan, avoid guilt.",
+  "persona": "high-performing American engineer, nervous about asking.",
+  "twist": "“I know the timing is bad. I can be on Slack if needed.”",
+  "pass": "you decline the offer to be online and agree a clean handoff.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Yes",
+      "good": "Approved without hesitation",
+      "bands": null
+    },
+    {
+      "area": "Plan",
+      "good": "Coverage and handoff agreed",
+      "bands": null
+    },
+    {
+      "area": "Guilt",
+      "good": "None applied",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Please don’t. Take the week. We’ll cover it.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

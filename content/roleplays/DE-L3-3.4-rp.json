@@ -1,0 +1,42 @@
+{
+  "id": "DE-L3-3.4-rp",
+  "packId": "DE-L3-3.4",
+  "lens": "DE",
+  "level": "L3",
+  "itemId": "3.4",
+  "scene": "pre-wire a cross-functional process change with three stakeholders, one at a time.",
+  "goal": "get input, adjust, and secure support or neutral before the review.",
+  "persona": "a skeptical finance director, a busy sales VP, a friendly ops lead.",
+  "twist": "the finance director says, “Why are you lobbying me before the meeting?”",
+  "pass": "honest, warm answer about wanting input, not votes.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Map",
+      "good": "Three stakeholders, concerns named",
+      "bands": null
+    },
+    {
+      "area": "Framing",
+      "good": "Each in their own terms",
+      "bands": null
+    },
+    {
+      "area": "Adjustment",
+      "good": "One change made from input",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I’d rather hear your concerns now and fix them.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

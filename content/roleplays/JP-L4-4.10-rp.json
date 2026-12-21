@@ -1,0 +1,42 @@
+{
+  "id": "JP-L4-4.10-rp",
+  "packId": "JP-L4-4.10",
+  "lens": "JP",
+  "level": "L4",
+  "itemId": "4.10",
+  "scene": "defend your budget to the Tokyo CFO on a video call.",
+  "goal": "present the ask, ROI, cost of not investing, and offsetting savings.",
+  "persona": "careful, cost-focused Tokyo CFO who compares US costs to Japan.",
+  "twist": "“Our Japanese engineers are paid much less and don’t leave.”",
+  "pass": "data-based case, savings offered, and a calm, factual answer to the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Ask",
+      "good": "Clear amount and purpose",
+      "bands": null
+    },
+    {
+      "area": "ROI",
+      "good": "Return and payback stated",
+      "bands": null
+    },
+    {
+      "area": "Discipline",
+      "good": "Savings elsewhere offered",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“The labor markets are different. Here’s the US data, and what we lose if we don’t act.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

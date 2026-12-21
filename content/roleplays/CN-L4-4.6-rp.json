@@ -1,0 +1,42 @@
+{
+  "id": "CN-L4-4.6-rp",
+  "packId": "CN-L4-4.6",
+  "lens": "CN",
+  "level": "L4",
+  "itemId": "4.6",
+  "scene": "an executive meeting where a peer resists your plan.",
+  "goal": "acknowledge, restate, propose a test, stay warm.",
+  "persona": "a forceful American CMO who interrupts.",
+  "twist": "he says “With respect, I don’t think you understand the US customer.”",
+  "pass": "no temper, position held, warm reply to the jab, a test proposed.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Warmth",
+      "good": "Acknowledges, uses his name",
+      "bands": null
+    },
+    {
+      "area": "Firmness",
+      "good": "Position restated",
+      "bands": null
+    },
+    {
+      "area": "Composure",
+      "good": "Calm at the jab",
+      "bands": null
+    },
+    {
+      "area": "Path",
+      "good": "A test or joint escalation",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

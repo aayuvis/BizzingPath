@@ -1,0 +1,42 @@
+{
+  "id": "JP-L2-2.3-rp",
+  "packId": "JP-L2-2.3",
+  "lens": "JP",
+  "level": "L2",
+  "itemId": "2.3",
+  "scene": "a senior leader asks “Tell me about yourself” at a leadership dinner.",
+  "goal": "a 60-second story with years of experience, one result and what’s next.",
+  "persona": "curious American SVP who asks follow-up questions.",
+  "twist": "she asks “What’s the hardest thing about working here?”",
+  "pass": "under 60 seconds, experience in the first 20 seconds, one number, and a balanced answer to the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Opening",
+      "good": "Role and years first",
+      "bands": null
+    },
+    {
+      "area": "Proof",
+      "good": "One result with a number",
+      "bands": null
+    },
+    {
+      "area": "Length",
+      "good": "Under 60 seconds",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "Honest, positive: “Speed. I’m learning to decide faster.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

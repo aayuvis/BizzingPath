@@ -1,0 +1,312 @@
+{
+  "id": "KR-L4-4.9",
+  "lens": "KR",
+  "level": "L4",
+  "itemId": "4.9",
+  "title": "Make tough choices fast",
+  "meta": {
+    "extra": {},
+    "level": "4 Global Executive",
+    "item": "4.9 Make tough choices fast",
+    "itemLabel": "Law",
+    "time": "12 minutes + role-play",
+    "lens": "South Korea",
+    "unlocks": "“Announce a restructure” role-play; restructure checklist",
+    "score": "Legal process followed, decision and reason clear, support stated, tone humane"
+  },
+  "hook": {
+    "quote": "EV demand slows. Seoul orders a 20% headcount cut at your US plant, effective in two weeks. Your American HR head says, “We can’t do it that way. There are federal notice rules, and we have a union contract.”",
+    "prompt": "How familiar are you with US rules for layoffs?",
+    "buttons": [
+      "Very",
+      "Somewhat",
+      "Not at all"
+    ]
+  },
+  "cards": [
+    {
+      "id": "KR-L4-4.9-c1",
+      "n": 1,
+      "label": "Card 1: Restructuring.",
+      "title": "Restructuring.",
+      "body": [
+        "Decide fast, but follow the process. Speed that skips legal process becomes a federal case. Build the plan with HR and employment counsel from day one."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-L4-4.9-c2",
+      "n": 2,
+      "label": "Card 2: Layoffs within US law.",
+      "title": "Layoffs within US law.",
+      "body": [
+        "The federal WARN Act generally requires advance written notice (often 60 days) for mass layoffs or plant closings at covered employers. Some states add their own rules. Where there’s a union, changes may need bargaining. Selection criteria must be documented and non-discriminatory. Counsel decides the specifics; the app does not give legal advice."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-L4-4.9-c3",
+      "n": 3,
+      "label": "Card 3: Cutting products or lines.",
+      "title": "Cutting products or lines.",
+      "body": [
+        "Use data: margin, demand, strategic fit. Tell customers and partners before the public. Consider redeploying people before cutting them."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-L4-4.9-c4",
+      "n": 4,
+      "label": "Card 4: Communicating hard decisions.",
+      "title": "Communicating hard decisions.",
+      "body": [
+        "Decision, reason, support. “Here’s the decision, the reason, and the support we’re giving.” Say it in person, to everyone affected, on the same day. No rumors first. No messages in Korean before English."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-L4-4.9-c5",
+      "n": 5,
+      "label": "Card 5: Telling Seoul the timeline.",
+      "title": "Telling Seoul the timeline.",
+      "body": [
+        "Headquarters may expect Korean-style speed. Explain the legal steps and timeline clearly, with what can happen fast (hiring freezes, overtime cuts, attrition) and what can’t."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "back-home",
+    "columns": [
+      "Back home",
+      "Here"
+    ],
+    "rows": [
+      [
+        "Headquarters sets the date",
+        "Law sets the minimum timeline"
+      ],
+      [
+        "Quiet transfers and early retirement",
+        "Formal notice and documented criteria"
+      ],
+      [
+        "Union consultation varies",
+        "Bargaining duties where there’s a union"
+      ],
+      [
+        "Announce through managers",
+        "Leaders announce in person, same day"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "Here’s the decision, the reason, and the support we’re giving.",
+      "note": null
+    },
+    {
+      "text": "This is hard news, and I wanted you to hear it from me.",
+      "note": null
+    },
+    {
+      "text": "Everyone affected will get notice, severance details and job-search support.",
+      "note": null
+    },
+    {
+      "text": "To Seoul: “Legally, the earliest date is X. Here’s what we can do now.”",
+      "note": null
+    },
+    {
+      "text": "Counsel and HR have reviewed every step.",
+      "note": null
+    },
+    {
+      "text": "I’ll stay for every question.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "two-week layoff from Seoul’s order.",
+      "after": "counsel-reviewed plan with lawful notice.",
+      "note": null
+    },
+    {
+      "before": "managers tell teams one by one, rumors spread.",
+      "after": "all-hands in person, same day.",
+      "note": null
+    },
+    {
+      "before": "cuts first.",
+      "after": "freeze, attrition, overtime cuts, redeployment, then cuts if still needed.",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Il-woo and the slowdown",
+    "body": [
+      "Il-woo, the Korean president of a battery module plant in Georgia, received an order from Seoul to cut 300 jobs within a month after a customer delayed its EV program. His HR head and employment counsel laid out the federal notice rules and the union contract. Il-woo went back to Seoul with a two-step plan: an immediate hiring freeze and overtime cut, then a lawful notice process for 180 roles, with redeployment for the rest. He announced it in person to all shifts. A local reporter later wrote that the plant had handled it “by the book and with respect”."
+    ],
+    "lesson": "in the US, fast decisions and lawful process go together, or the decision unravels.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "KR-L4-4.9-q1",
+      "kind": "mcq",
+      "question": "A mass layoff at a covered employer often requires:",
+      "options": [
+        "No notice",
+        "Advance notice under the WARN Act"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "KR-L4-4.9-q2",
+      "kind": "mcq",
+      "question": "Who should design the plan with you?",
+      "options": [
+        "Seoul alone",
+        "HR and employment counsel"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "KR-L4-4.9-q3",
+      "kind": "mcq",
+      "question": "Communicating a restructure:",
+      "options": [
+        "Decision, reason, support",
+        "A memo in Korean first"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "KR-L4-4.9-q4",
+      "kind": "mcq",
+      "question": "What can usually happen fast?",
+      "options": [
+        "Hiring freeze and overtime cuts",
+        "Immediate mass layoffs"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "KR-L4-4.9-q5",
+      "kind": "mcq",
+      "question": "Selection criteria must be:",
+      "options": [
+        "Informal",
+        "Documented and non-discriminatory"
+      ],
+      "answerIndex": 1,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "KR-L4-4.9-rp",
+    "packId": "KR-L4-4.9",
+    "lens": "KR",
+    "level": "L4",
+    "itemId": "4.9",
+    "scene": "announce a restructure to all shifts at a town hall.",
+    "goal": "decision, reason, support, then questions.",
+    "persona": "shocked employees, a union steward, a long-serving technician.",
+    "twist": "the steward asks, “Are Korean assignees being cut too, or just us?”",
+    "pass": "clear and humane; lawful process referenced; honest, factual answer to the twist.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Clarity",
+        "good": "Decision and reason in two minutes",
+        "bands": null
+      },
+      {
+        "area": "Support",
+        "good": "Notice, severance, job help",
+        "bands": null
+      },
+      {
+        "area": "Tone",
+        "good": "Humane, present, stays for questions",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "Facts on how roles were chosen, the same criteria for all",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Read the restructure checklist.",
+    "Write a three-line decision, reason, support statement.",
+    "List what can be done fast vs what needs legal process."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Meet HR and counsel to walk through your site’s restructuring rules before you need them. Log what you learned."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "Could you lead a lawful, humane restructure?",
+    "scale": [
+      "No",
+      "With help",
+      "Mostly",
+      "Yes"
+    ],
+    "scaleFromContent": true,
+    "proof": "restructure role-play score of 4 or higher.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/KR/KR-L4.md",
+    "headingLine": 931,
+    "heading": "Lesson 4.9: Make tough choices fast",
+    "v1Number": null
+  },
+  "flags": [
+    {
+      "kind": "legal_review",
+      "reason": "item 4.9 (whole item under review)"
+    },
+    {
+      "kind": "legal_review",
+      "reason": "mentions WARN Act",
+      "where": "cards[1], quiz[0]"
+    }
+  ]
+}

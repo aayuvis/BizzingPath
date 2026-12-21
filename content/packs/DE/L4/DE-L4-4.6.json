@@ -1,0 +1,299 @@
+{
+  "id": "DE-L4-4.6",
+  "lens": "DE",
+  "level": "L4",
+  "itemId": "4.6",
+  "title": "Push hard, stay warm",
+  "meta": {
+    "extra": {},
+    "level": "4 Executive",
+    "item": "4.6 Push hard, stay warm",
+    "itemLabel": "Law",
+    "time": "12 minutes + role-play",
+    "lens": "Germany",
+    "unlocks": "Peer executive resists your plan role-play",
+    "score": "Position held, warmth shown, no sarcasm, escalation without drama"
+  },
+  "hook": {
+    "quote": "A peer executive blocks your plan in the leadership meeting. You reply with a dry remark: “I’m sure your team will find another reason to wait.” A few people laugh nervously. The CEO calls you afterwards about “tone”.",
+    "prompt": "What is your humor like at work?",
+    "buttons": [
+      "Dry and ironic",
+      "Light",
+      "I avoid it"
+    ]
+  },
+  "cards": [
+    {
+      "id": "DE-L4-4.6-c1",
+      "n": 1,
+      "label": "Card 1: Firm without aggressive.",
+      "title": "Firm without aggressive.",
+      "body": [
+        "Firmness is often natural for German executives. Warmth is the add. Use names, humor that includes, and genuine curiosity about the other side’s view."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L4-4.6-c2",
+      "n": 2,
+      "label": "Card 2: Holding a position.",
+      "title": "Holding a position.",
+      "body": [
+        "Say what you won’t move on and where you can flex: “I hear you, and I’m not moving on safety. Let’s find another way on cost.” Repeat calmly. You don’t need to raise your voice."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L4-4.6-c3",
+      "n": 3,
+      "label": "Card 3: Sarcasm and dry humor.",
+      "title": "Sarcasm and dry humor.",
+      "body": [
+        "Dry German humor and sarcasm often land as contempt in the US, especially from a senior person. Drop it in tense moments. Use self-deprecating humor instead."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L4-4.6-c4",
+      "n": 4,
+      "label": "Card 4: Escalation without drama.",
+      "title": "Escalation without drama.",
+      "body": [
+        "If you can’t agree with a peer, escalate together: “Let’s take both options to the CEO with the trade-offs.” Never escalate behind their back."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-L4-4.6-c5",
+      "n": 5,
+      "label": "Card 5: The double bind.",
+      "title": "The double bind.",
+      "body": [
+        "Many leaders face a double bind: too soft and they seem weak, too firm and they seem harsh. Women leaders often face it most. German leaders may be labeled harsh by default. The way out is the same: firm on substance, visibly warm in manner, consistent over time."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "back-home",
+    "columns": [
+      "Back home",
+      "Here"
+    ],
+    "rows": [
+      [
+        "Firmness is respected",
+        "Firmness needs warmth"
+      ],
+      [
+        "Dry irony shows intelligence",
+        "Irony can read as contempt"
+      ],
+      [
+        "Debate until one wins",
+        "Hold, flex, then escalate together"
+      ],
+      [
+        "Tone is secondary",
+        "Tone is judged"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "I hear you, and I’m not moving on safety. Let’s find another way on cost.",
+      "note": null
+    },
+    {
+      "text": "Help me understand what worries you most.",
+      "note": null
+    },
+    {
+      "text": "Let’s take both options to the CEO with the trade-offs.",
+      "note": null
+    },
+    {
+      "text": "I know I’m pushing hard. It’s because I think this matters for both our teams.",
+      "note": null
+    },
+    {
+      "text": "Fair point, Mike. Here’s where I can flex.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "a sarcastic reply in the meeting.",
+      "after": "“Help me understand what worries you most.”",
+      "note": null
+    },
+    {
+      "before": "repeats the argument louder.",
+      "after": "states the non-negotiable and the flex.",
+      "note": null
+    },
+    {
+      "before": "complains to the CEO alone.",
+      "after": "escalates jointly with the peer.",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Gerhard’s dry humor",
+    "body": [
+      "Gerhard, a German COO at a US chemicals subsidiary in Texas, was known for sharp, ironic comments. Peers called him brilliant and hard to work with. After a 360 review, his coach asked him to drop sarcasm for 90 days and replace it with one question. When the sales president resisted his plant consolidation, Gerhard asked what worried her most. It was customer service during the move. He held on the consolidation and added a service guarantee. She backed the plan in the next leadership meeting."
+    ],
+    "lesson": "in the US, you can push hard on the plan if people feel you’re on their side.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "DE-L4-4.6-q1",
+      "kind": "mcq",
+      "question": "Dry sarcasm from a senior leader in the US often lands as:",
+      "options": [
+        "Wit",
+        "Contempt"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-L4-4.6-q2",
+      "kind": "mcq",
+      "question": "Holding a position means:",
+      "options": [
+        "Never flexing",
+        "Naming what won’t move and where you can flex"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-L4-4.6-q3",
+      "kind": "mcq",
+      "question": "Can’t agree with a peer?",
+      "options": [
+        "Escalate behind their back",
+        "Escalate together"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-L4-4.6-q4",
+      "kind": "mcq",
+      "question": "A good question in conflict:",
+      "options": [
+        "“Why are you blocking this?”",
+        "“What worries you most?”"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-L4-4.6-q5",
+      "kind": "truefalse",
+      "question": "firm on substance, warm in manner is the way out of the double bind.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answerIndex": 0,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "DE-L4-4.6-rp",
+    "packId": "DE-L4-4.6",
+    "lens": "DE",
+    "level": "L4",
+    "itemId": "4.6",
+    "scene": "a peer executive resists your restructuring plan.",
+    "goal": "hold your core, flex on one point, keep the relationship.",
+    "persona": "a popular American sales president, protective of her team.",
+    "twist": "“You Germans just don’t get how customers work here.”",
+    "pass": "no sarcasm, no defense of Germany; curiosity, then a concrete flex.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Core",
+        "good": "Held calmly",
+        "bands": null
+      },
+      {
+        "area": "Flex",
+        "good": "One real concession",
+        "bands": null
+      },
+      {
+        "area": "Warmth",
+        "good": "Names, curiosity",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“Teach me. What would customers need during the move?”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Replace one sarcastic thought today with a question.",
+    "Write your non-negotiable and your flex for one live issue.",
+    "Practice the hold-and-flex line aloud."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "In one tense discussion, use “What worries you most?” before restating your position. Log the result."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "Do peers describe you as firm and fair?",
+    "scale": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "scaleFromContent": false,
+    "proof": "one logged tense conversation without sarcasm.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/DE/DE-L4.md",
+    "headingLine": 580,
+    "heading": "Lesson 4.6: Push hard, stay warm",
+    "v1Number": null
+  },
+  "flags": []
+}

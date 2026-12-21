@@ -1,0 +1,42 @@
+{
+  "id": "CN-AD-A4-rp",
+  "packId": "CN-AD-A4",
+  "lens": "CN",
+  "level": "AD",
+  "itemId": "A4",
+  "scene": "plan next year’s calendar with a China-based partner.",
+  "goal": "set a call rotation, async norms, and launch dates outside the holiday weeks.",
+  "persona": "an agreeable Chinese program lead who says “any time is fine for us”.",
+  "twist": "your VP wants a launch in Lunar New Year week.",
+  "pass": "fair rotation set, holidays protected, the VP given a data-backed alternative date.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Rotation",
+      "good": "Bad hours shared",
+      "bands": null
+    },
+    {
+      "area": "Holidays",
+      "good": "Lunar New Year and Golden Week protected",
+      "bands": null
+    },
+    {
+      "area": "Async",
+      "good": "Status moved to writing",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "Alternative date with reasons",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

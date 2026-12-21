@@ -1,0 +1,42 @@
+{
+  "id": "DE-L3-3.3-rp",
+  "packId": "DE-L3-3.3",
+  "lens": "DE",
+  "level": "L3",
+  "itemId": "3.3",
+  "scene": "your team is split 50/50 on two software tools.",
+  "goal": "hear both sides, decide in the room, set a review date, explain.",
+  "persona": "two passionate American leads and a quiet analyst.",
+  "twist": "the analyst says, “I could have more data in two weeks.”",
+  "pass": "asks whether that data would likely change the decision, then decides.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Input",
+      "good": "Both sides heard",
+      "bands": null
+    },
+    {
+      "area": "Decision",
+      "good": "Made in the room",
+      "bands": null
+    },
+    {
+      "area": "Review",
+      "good": "Date and trigger set",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Would it change the answer? If not, we decide today.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

@@ -1,0 +1,42 @@
+{
+  "id": "JP-L2-2.10-rp",
+  "packId": "JP-L2-2.10",
+  "lens": "JP",
+  "level": "L2",
+  "itemId": "2.10",
+  "scene": "a 45-minute industry panel on lean manufacturing. You speak, then take audience questions.",
+  "goal": "a 2-minute opening story with one result and one lesson, then answer two questions.",
+  "persona": "a friendly moderator and two audience members, one skeptical.",
+  "twist": "the skeptic asks “Doesn’t lean only work in Japanese culture?”",
+  "pass": "clear story, short answers with examples, a confident and respectful answer to the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Story",
+      "good": "One result, one lesson",
+      "bands": null
+    },
+    {
+      "area": "Q&A",
+      "good": "Repeat, answer, example",
+      "bands": null
+    },
+    {
+      "area": "Pace",
+      "good": "Slow, clear, pauses",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“It works here too. Our Ohio team cut changeover 60%. Here’s how.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

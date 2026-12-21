@@ -1,0 +1,42 @@
+{
+  "id": "CN-L1-1.8-rp",
+  "packId": "CN-L1-1.8",
+  "lens": "CN",
+  "level": "L1",
+  "itemId": "1.8",
+  "scene": "your manager reviews your deck with heavy praise and one buried suggestion.",
+  "goal": "find the hidden criticism, ask how important it is, commit to a change.",
+  "persona": "very positive American manager who never says “wrong”.",
+  "twist": "a second hidden criticism comes at the end: “One small thing...”",
+  "pass": "both criticisms spotted, clarifying question asked, plan with a date.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Decoding",
+      "good": "Both hidden points spotted",
+      "bands": null
+    },
+    {
+      "area": "Question",
+      "good": "“How important is that?”",
+      "bands": null
+    },
+    {
+      "area": "Response",
+      "good": "Thanks and a plan, no defense",
+      "bands": null
+    },
+    {
+      "area": "Date",
+      "good": "A specific next step",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

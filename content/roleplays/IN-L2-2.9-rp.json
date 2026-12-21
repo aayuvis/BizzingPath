@@ -1,0 +1,42 @@
+{
+  "id": "IN-L2-2.9-rp",
+  "packId": "IN-L2-2.9",
+  "lens": "IN",
+  "level": "L2",
+  "itemId": "2.9",
+  "scene": "a 15-minute call with an AI tech recruiter about a senior role.",
+  "goal": "learn the level, range and team; say what you want; agree a next step.",
+  "persona": "upbeat, persistent American recruiter.",
+  "twist": "“What’s your current salary, and do you need sponsorship?”",
+  "pass": "you redirect salary to the role’s range and give a short, factual answer on work authorization only as far as you choose; for anything legal you say you’ll confirm with your attorney.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Questions",
+      "good": "Level, range, team, scope",
+      "bands": null
+    },
+    {
+      "area": "Your ask",
+      "good": "What you want in one sentence",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "Redirects calmly, no oversharing",
+      "bands": null
+    },
+    {
+      "area": "Next step",
+      "good": "A clear follow-up agreed",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

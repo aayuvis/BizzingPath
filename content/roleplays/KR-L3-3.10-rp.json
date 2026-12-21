@@ -1,0 +1,42 @@
+{
+  "id": "KR-L3-3.10-rp",
+  "packId": "KR-L3-3.10",
+  "lens": "KR",
+  "level": "L3",
+  "itemId": "3.10",
+  "scene": "deliver a formal performance warning to an American technician, with HR present.",
+  "goal": "specific facts, impact, expectation, support, timeline.",
+  "persona": "defensive American technician; an HR partner.",
+  "twist": "the technician says, “You only treat Americans this way.”",
+  "pass": "calm facts; consistent standard explained; HR involved; no prohibited remarks.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Facts",
+      "good": "Dates and behavior",
+      "bands": null
+    },
+    {
+      "area": "Expectation",
+      "good": "Clear standard and timeline",
+      "bands": null
+    },
+    {
+      "area": "Support",
+      "good": "Offered",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“The same standard applies to everyone. HR can review it with you.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

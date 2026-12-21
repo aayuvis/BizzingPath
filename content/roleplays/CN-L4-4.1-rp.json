@@ -1,0 +1,42 @@
+{
+  "id": "CN-L4-4.1-rp",
+  "packId": "CN-L4-4.1",
+  "lens": "CN",
+  "level": "L4",
+  "itemId": "4.1",
+  "scene": "a 200-person town hall, then live Q&A.",
+  "goal": "deliver a 3-minute opening (story, number, ask) and handle two questions.",
+  "persona": "a supportive room, plus one angry employee asking “Is headquarters going to close us?”",
+  "twist": "a second person asks “What do you think about the tariffs?”",
+  "pass": "conviction in the first line, a calm answer to the anger, a neutral business bridge on tariffs.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Opening",
+      "good": "Conviction in sentence one",
+      "bands": null
+    },
+    {
+      "area": "Structure",
+      "good": "Story, number, ask",
+      "bands": null
+    },
+    {
+      "area": "Hostile Q",
+      "good": "Thanks, restates, answers, bridges",
+      "bands": null
+    },
+    {
+      "area": "Neutrality",
+      "good": "No political comment",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

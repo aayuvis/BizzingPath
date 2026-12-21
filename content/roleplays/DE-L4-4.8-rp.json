@@ -1,0 +1,42 @@
+{
+  "id": "DE-L4-4.8-rp",
+  "packId": "DE-L4-4.8",
+  "lens": "DE",
+  "level": "L4",
+  "itemId": "4.8",
+  "scene": "a skip-level lunch with eight frontline employees.",
+  "goal": "listen, ask, follow up on one concrete issue.",
+  "persona": "cautious American operators, one outspoken.",
+  "twist": "“Are they going to move our jobs to Germany or Mexico?”",
+  "pass": "honest, calm, no promises you can’t keep, a commitment to share what you can.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Listening",
+      "good": "Most of the time",
+      "bands": null
+    },
+    {
+      "area": "Questions",
+      "good": "Open, curious",
+      "bands": null
+    },
+    {
+      "area": "Follow-up",
+      "good": "One concrete action",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“There’s no plan to move these jobs. If that ever changes, you’ll hear it from me first.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

@@ -1,0 +1,42 @@
+{
+  "id": "DE-L1-1.12-rp",
+  "packId": "DE-L1-1.12",
+  "lens": "DE",
+  "level": "L1",
+  "itemId": "1.12",
+  "scene": "you have 10 minutes before a budget review with an American VP.",
+  "goal": "use AI to predict three questions and rehearse one-line answers.",
+  "persona": "the AI plays a skeptical American VP.",
+  "twist": "the VP asks a question you didn’t prepare: “What happens if we do nothing?”",
+  "pass": "a calm one-line answer with a number.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Prep",
+      "good": "Three likely questions found",
+      "bands": null
+    },
+    {
+      "area": "Answers",
+      "good": "One line each",
+      "bands": null
+    },
+    {
+      "area": "Safety",
+      "good": "No confidential data used",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“We lose about $200,000 a year in rework.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

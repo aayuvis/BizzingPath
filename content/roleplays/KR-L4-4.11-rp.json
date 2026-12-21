@@ -1,0 +1,42 @@
+{
+  "id": "KR-L4-4.11-rp",
+  "packId": "KR-L4-4.11",
+  "lens": "KR",
+  "level": "L4",
+  "itemId": "4.11",
+  "scene": "a strategy review with your American JV partner CEO and Seoul on video.",
+  "goal": "present the external map, three scenarios and the visa compliance plan.",
+  "persona": "strategic American CEO and a demanding Seoul strategy head.",
+  "twist": "the Seoul strategy head asks, “Why do we need lawyers for every specialist? It slows us down.”",
+  "pass": "clear map and scenarios; calm, factual case for compliance without legal advice of your own.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Map",
+      "good": "Key players and their moves",
+      "bands": null
+    },
+    {
+      "area": "Scenarios",
+      "good": "Three, with triggers",
+      "bands": null
+    },
+    {
+      "area": "Compliance",
+      "good": "Counsel-led visa plan",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“It protects our people and the project. Delays from enforcement cost far more.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

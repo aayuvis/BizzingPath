@@ -1,0 +1,42 @@
+{
+  "id": "KR-L0-0.1-rp",
+  "packId": "KR-L0-0.1",
+  "lens": "KR",
+  "level": "L0",
+  "itemId": "0.1",
+  "scene": "your first 1:1 with a new American manager, two weeks after you arrived.",
+  "goal": "describe what you have delivered so far with at least two numbers, and agree how you will update her.",
+  "persona": "friendly, busy American engineering manager who values results and dislikes long background.",
+  "twist": "she asks, “You’re here very late. Is everything OK?”",
+  "pass": "two results with numbers, an update rhythm agreed, and a calm answer to the twist that shifts from hours to outcomes.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Results",
+      "good": "Two outcomes, each with a number",
+      "bands": null
+    },
+    {
+      "area": "Brevity",
+      "good": "Each point under 30 seconds",
+      "bands": null
+    },
+    {
+      "area": "Rhythm",
+      "good": "“I’ll send a three-line update every Friday”",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I’m fine. I’ll focus on results and leave earlier.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

@@ -1,0 +1,42 @@
+{
+  "id": "JP-L2-2.2-rp",
+  "packId": "JP-L2-2.2",
+  "lens": "JP",
+  "level": "L2",
+  "itemId": "2.2",
+  "scene": "a 20-minute meeting with a VP who has seen your work.",
+  "goal": "ask her to sponsor you for a specific role, with evidence and a timeframe.",
+  "persona": "direct American VP who respects ambition and wants proof.",
+  "twist": "she says “I’m not sure you’re visible enough yet.”",
+  "pass": "specific goal, evidence, a clear ask, and a concrete plan in response to the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Goal",
+      "good": "A named role and timeframe",
+      "bands": null
+    },
+    {
+      "area": "Evidence",
+      "good": "Two results with numbers",
+      "bands": null
+    },
+    {
+      "area": "Ask",
+      "good": "Direct and polite",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“What would visibility look like to you? I’ll start this quarter.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

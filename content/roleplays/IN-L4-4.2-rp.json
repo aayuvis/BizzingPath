@@ -1,0 +1,42 @@
+{
+  "id": "IN-L4-4.2-rp",
+  "packId": "IN-L4-4.2",
+  "lens": "IN",
+  "level": "L4",
+  "itemId": "4.2",
+  "scene": "a quarterly forecast review. The AI CFO drills into your numbers.",
+  "goal": "headline plus two drivers for each question; go deeper only when asked.",
+  "persona": "sharp, impatient American CFO who interrupts long answers.",
+  "twist": "she asks a level-5 question you don’t know.",
+  "pass": "“I don’t have that cut. I’ll have it to you by Thursday.” No guessing.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Headline",
+      "good": "One sentence",
+      "bands": null
+    },
+    {
+      "area": "Drivers",
+      "good": "Two, sized",
+      "bands": null
+    },
+    {
+      "area": "Depth",
+      "good": "Matches the question’s level",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "Honest, with a date",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

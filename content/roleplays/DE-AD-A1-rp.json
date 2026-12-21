@@ -1,0 +1,42 @@
+{
+  "id": "DE-AD-A1-rp",
+  "packId": "DE-AD-A1",
+  "lens": "DE",
+  "level": "AD",
+  "itemId": "A1",
+  "scene": "your German lead says your requested date is impossible; your VP wants it anyway.",
+  "goal": "respect her estimate, find what is possible, commit only to what you can deliver.",
+  "persona": "a precise, direct German engineering lead.",
+  "twist": "she says, “If you promise this to the customer, it is your promise, not mine.”",
+  "pass": "agrees a realistic date in writing and resets the customer expectation.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Respect",
+      "good": "Treats her no as data",
+      "bands": null
+    },
+    {
+      "area": "Question",
+      "good": "“What is possible?”",
+      "bands": null
+    },
+    {
+      "area": "Commitment",
+      "good": "Only what you can keep",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Agreed. I’ll tell the customer March 14, and I’ll confirm in writing.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

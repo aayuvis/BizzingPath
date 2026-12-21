@@ -1,0 +1,42 @@
+{
+  "id": "DE-L4-4.9-rp",
+  "packId": "DE-L4-4.9",
+  "lens": "DE",
+  "level": "L4",
+  "itemId": "4.9",
+  "scene": "announce a restructure to a site of 300 people, after affected staff have been told.",
+  "goal": "what, why, how people are treated, what’s next, then Q&A.",
+  "persona": "a shocked American workforce; one angry long-tenured employee.",
+  "twist": "“Would headquarters ever do this to a plant in Germany?”",
+  "pass": "honest, owns the decision, no blame on Germany or the US team.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Message",
+      "good": "What, why, how, next",
+      "bands": null
+    },
+    {
+      "area": "Ownership",
+      "good": "“This is my decision”",
+      "bands": null
+    },
+    {
+      "area": "Dignity",
+      "good": "Support named clearly",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“The rules differ there. This decision is mine, based on this market.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

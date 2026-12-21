@@ -1,0 +1,42 @@
+{
+  "id": "IN-L2-2.8-rp",
+  "packId": "IN-L2-2.8",
+  "lens": "IN",
+  "level": "L2",
+  "itemId": "2.8",
+  "scene": "your AI manager tells you you won’t be promoted this cycle.",
+  "goal": "stay calm, get specifics, agree next steps, and draft the written follow-up.",
+  "persona": "uncomfortable American manager who wants the meeting to end quickly.",
+  "twist": "“Honestly, it’s just not your time yet.”",
+  "pass": "one calm question that turns the vague answer into a specific gap.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Calm",
+      "good": "Steady voice, no apology spiral",
+      "bands": null
+    },
+    {
+      "area": "Specifics",
+      "good": "What was missing, in concrete terms",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“What would ‘my time’ look like in practice?”",
+      "bands": null
+    },
+    {
+      "area": "Follow-up",
+      "good": "A written summary drafted",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

@@ -1,0 +1,42 @@
+{
+  "id": "DE-L0-0.9-rp",
+  "packId": "DE-L0-0.9",
+  "lens": "DE",
+  "level": "L0",
+  "itemId": "0.9",
+  "scene": "a client asks whether their order will arrive on time. It will be three days late.",
+  "goal": "a 5-line status email: answer, reason, fix, next step.",
+  "persona": "a busy American buyer who reads on a phone.",
+  "twist": "the buyer replies, “That’s a problem. What can you do?”",
+  "pass": "a warm, concrete reply with an option, under five lines.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Line 1",
+      "good": "The answer: three days late",
+      "bands": null
+    },
+    {
+      "area": "Length",
+      "good": "Five lines or fewer",
+      "bands": null
+    },
+    {
+      "area": "Tone",
+      "good": "“Hi”, “Thanks”, no German-isms",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“We can ship half on time and the rest Monday.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

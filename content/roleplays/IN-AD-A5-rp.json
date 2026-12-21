@@ -1,0 +1,42 @@
+{
+  "id": "IN-AD-A5-rp",
+  "packId": "IN-AD-A5",
+  "lens": "IN",
+  "level": "AD",
+  "itemId": "A5",
+  "scene": "your first call with a newly named AI India team lead.",
+  "goal": "agree the role, decision rights, update rhythm and one trust step.",
+  "persona": "capable, slightly hesitant Indian senior engineer, unsure how much authority she has.",
+  "twist": "“What if the team members still message you directly?”",
+  "pass": "you commit to redirecting them to her, and say how you’ll explain it to the team.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Role",
+      "good": "Clear in writing",
+      "bands": null
+    },
+    {
+      "area": "Rights",
+      "good": "What she decides alone",
+      "bands": null
+    },
+    {
+      "area": "Trust",
+      "good": "A weekly 1:1 and shared context",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I’ll point them to you, and I’ll tell the team on Monday.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

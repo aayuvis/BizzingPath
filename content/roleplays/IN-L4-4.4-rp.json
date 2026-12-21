@@ -1,0 +1,42 @@
+{
+  "id": "IN-L4-4.4-rp",
+  "packId": "IN-L4-4.4",
+  "lens": "IN",
+  "level": "L4",
+  "itemId": "4.4",
+  "scene": "a board meeting. You ask for $25 million for expansion.",
+  "goal": "five-minute opening from a one-page story; handle Q&A from three AI directors.",
+  "persona": "a supportive chair, a neutral audit chair, and a skeptical former CFO director.",
+  "twist": "the skeptical director says, “I don’t believe your Year 2 revenue.”",
+  "pass": "one calm sentence on the key assumption, an offer to share the sensitivity analysis, no defensiveness.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Opening",
+      "good": "Ask in the first 30 seconds, under five minutes total",
+      "bands": null
+    },
+    {
+      "area": "Structure",
+      "good": "Conclusion, three drivers, ask",
+      "bands": null
+    },
+    {
+      "area": "Q&A",
+      "good": "Brief, certain answers",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“The key assumption is 12% share. I’ll send the downside case this week.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

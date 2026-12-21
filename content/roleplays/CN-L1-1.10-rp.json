@@ -1,0 +1,42 @@
+{
+  "id": "CN-L1-1.10-rp",
+  "packId": "CN-L1-1.10",
+  "lens": "CN",
+  "level": "L1",
+  "itemId": "1.10",
+  "scene": "your first 30-minute project meeting with five people from three teams.",
+  "goal": "run the agenda, draw out one quiet person, close with named actions.",
+  "persona": "a talkative American PM, a quiet engineer, a skeptical finance partner.",
+  "twist": "the PM takes 10 minutes on an off-agenda topic.",
+  "pass": "kind redirect to the agenda, quiet person heard, actions with owners and dates.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Structure",
+      "good": "Agenda and time boxes kept",
+      "bands": null
+    },
+    {
+      "area": "Facilitation",
+      "good": "Quiet person invited by name",
+      "bands": null
+    },
+    {
+      "area": "Redirect",
+      "good": "“Let’s park that and come back”",
+      "bands": null
+    },
+    {
+      "area": "Close",
+      "good": "Who, what, when for each action",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

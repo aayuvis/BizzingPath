@@ -1,0 +1,42 @@
+{
+  "id": "KR-L1-1.1-rp",
+  "packId": "KR-L1-1.1",
+  "lens": "KR",
+  "level": "L1",
+  "itemId": "1.1",
+  "scene": "a VP asks “Where are we?” in an elevator. You have 30 seconds.",
+  "goal": "answer first, three points, a next step.",
+  "persona": "friendly, impatient American VP.",
+  "twist": "he asks “Why?” after your answer.",
+  "pass": "answer in sentence one; total under 30 seconds; one-reason, one-data reply to the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Answer",
+      "good": "In the first sentence",
+      "bands": null
+    },
+    {
+      "area": "Support",
+      "good": "Three points or fewer",
+      "bands": null
+    },
+    {
+      "area": "Time",
+      "good": "Under 30 seconds",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "One reason plus one data point",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

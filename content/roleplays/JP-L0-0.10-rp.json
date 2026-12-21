@@ -1,0 +1,42 @@
+{
+  "id": "JP-L0-0.10-rp",
+  "packId": "JP-L0-0.10",
+  "lens": "JP",
+  "level": "L0",
+  "itemId": "0.10",
+  "scene": "a call with your HR partner about benefits for your family and the team’s holiday calendar.",
+  "goal": "ask two clear questions and request written confirmation.",
+  "persona": "helpful, precise American HR business partner.",
+  "twist": "she says “That depends on your assignment letter from Japan. Do you have it?”",
+  "pass": "clear questions, a request in writing, and a next step for the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Questions",
+      "good": "Two specific questions",
+      "bands": null
+    },
+    {
+      "area": "Right source",
+      "good": "HR for policy; adviser for tax",
+      "bands": null
+    },
+    {
+      "area": "Written follow-up",
+      "good": "“Can you send that in writing?”",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I’ll send it today. Can we review it Thursday?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

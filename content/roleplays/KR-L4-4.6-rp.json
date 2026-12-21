@@ -1,0 +1,42 @@
+{
+  "id": "KR-L4-4.6-rp",
+  "packId": "KR-L4-4.6",
+  "lens": "KR",
+  "level": "L4",
+  "itemId": "4.6",
+  "scene": "an American peer executive resists your plan in an executive meeting.",
+  "goal": "hold your position with data, stay warm, agree a path.",
+  "persona": "confident American VP who frames your plan as harmful to people.",
+  "twist": "she says, “This is how things are done in Korea, not here.”",
+  "pass": "position held; warmth; no defensiveness on the twist; joint path agreed.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Position",
+      "good": "Clear and repeated calmly",
+      "bands": null
+    },
+    {
+      "area": "Warmth",
+      "good": "Acknowledges her concern",
+      "bands": null
+    },
+    {
+      "area": "Evidence",
+      "good": "New data, not louder tone",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Fair challenge. Here’s why it fits here, and what we’ll adapt.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

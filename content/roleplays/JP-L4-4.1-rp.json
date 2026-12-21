@@ -1,0 +1,42 @@
+{
+  "id": "JP-L4-4.1-rp",
+  "packId": "JP-L4-4.1",
+  "lens": "JP",
+  "level": "L4",
+  "itemId": "4.1",
+  "scene": "a town hall for 400 employees after a weak quarter.",
+  "goal": "a 3-minute opening with a personal story and three messages, then take questions.",
+  "persona": "an audience that includes an angry line worker and a skeptical engineer.",
+  "twist": "“Are you going to close this plant?”",
+  "pass": "no script, a personal story, three clear messages, and an honest, calm answer to the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Opening",
+      "good": "Personal story in the first minute",
+      "bands": null
+    },
+    {
+      "area": "Messages",
+      "good": "Three, clear",
+      "bands": null
+    },
+    {
+      "area": "Hostile question",
+      "good": "Pause, acknowledge, answer",
+      "bands": null
+    },
+    {
+      "area": "Delivery",
+      "good": "Eye contact, no reading",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

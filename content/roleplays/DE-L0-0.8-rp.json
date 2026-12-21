@@ -1,0 +1,42 @@
+{
+  "id": "DE-L0-0.8-rp",
+  "packId": "DE-L0-0.8",
+  "lens": "DE",
+  "level": "L0",
+  "itemId": "0.8",
+  "scene": "five short coffee-line chats with AI colleagues from New York, Georgia, Ohio, California and Texas.",
+  "goal": "ask, share, ask in each, adjusting speed and warmth.",
+  "persona": "five friendly Americans with different regional styles.",
+  "twist": "one colleague asks, “So what do you think of America, honestly?”",
+  "pass": "a warm, honest, positive answer with no criticism of the US.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Ask, share, ask",
+      "good": "All three steps in each chat",
+      "bands": null
+    },
+    {
+      "area": "Topics",
+      "good": "Stays on safe ground",
+      "bands": null
+    },
+    {
+      "area": "Regional fit",
+      "good": "Slower and warmer in the South",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I love how open people are. Still learning the sports.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

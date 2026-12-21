@@ -1,0 +1,42 @@
+{
+  "id": "JP-L3-3.9-rp",
+  "packId": "JP-L3-3.9",
+  "lens": "JP",
+  "level": "L3",
+  "itemId": "3.9",
+  "scene": "your lead engineer asks for a week off three weeks before launch.",
+  "goal": "respond positively, agree what’s done before she leaves, plan coverage, and confirm policy with HR if needed.",
+  "persona": "high-performing, slightly nervous American engineer.",
+  "twist": "she adds “I’ve been working weekends for a month and I’m exhausted.”",
+  "pass": "no guilt, a clear handoff plan, and a supportive response to the twist that offers workload help and points to resources.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Response",
+      "good": "Positive, no guilt",
+      "bands": null
+    },
+    {
+      "area": "Plan",
+      "good": "Handoff and coverage agreed",
+      "bands": null
+    },
+    {
+      "area": "Outcome focus",
+      "good": "What must be done is clear",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Thank you for telling me. Let’s take two things off your plate, and HR can share support options.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

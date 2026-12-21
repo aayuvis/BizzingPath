@@ -1,0 +1,42 @@
+{
+  "id": "IN-L1-1.9-rp",
+  "packId": "IN-L1-1.9",
+  "lens": "IN",
+  "level": "L1",
+  "itemId": "1.9",
+  "scene": "a writing task. You get a messy three-page draft proposal about switching vendors.",
+  "goal": "turn it into a one-page proposal for a VP.",
+  "persona": "the AI plays a time-pressed VP who replies in one line to whatever you send.",
+  "twist": "the VP replies “What do you need from me?”",
+  "pass": "the ask is in line two of your rewrite, and your reply to the twist is one sentence.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Top",
+      "good": "Recommendation and ask in the first two lines",
+      "bands": null
+    },
+    {
+      "area": "Scan",
+      "good": "Headings, bullets, under one page",
+      "bands": null
+    },
+    {
+      "area": "Plain English",
+      "good": "No PFA, revert, needful",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Approval for vendor B by Friday.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

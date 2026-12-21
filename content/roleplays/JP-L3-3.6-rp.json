@@ -1,0 +1,42 @@
+{
+  "id": "JP-L3-3.6-rp",
+  "packId": "JP-L3-3.6",
+  "lens": "JP",
+  "level": "L3",
+  "itemId": "3.6",
+  "scene": "ask your peer, the American VP of sales, to lend two people for a customer project.",
+  "goal": "recall or offer something you can give, frame the ask in her interest, agree terms.",
+  "persona": "busy, protective of her team, fair.",
+  "twist": "she says “Last quarter your team didn’t help mine with the trade show.”",
+  "pass": "a give, an ask framed in her interest, and an honest response to the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Give",
+      "good": "A concrete offer",
+      "bands": null
+    },
+    {
+      "area": "Ask",
+      "good": "Framed in her goals",
+      "bands": null
+    },
+    {
+      "area": "Terms",
+      "good": "Who, how long, what she gets",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“You’re right. Let’s fix that. What do you need for the spring show?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

@@ -1,0 +1,42 @@
+{
+  "id": "CN-L1-1.2-rp",
+  "packId": "CN-L1-1.2",
+  "lens": "CN",
+  "level": "L1",
+  "itemId": "1.2",
+  "scene": "a 20-minute weekly 1:1 on video.",
+  "goal": "run your four-part agenda, get one decision, raise one growth goal.",
+  "persona": "kind, busy American manager who says “so what’s up?”",
+  "twist": "the manager is running late and says “we only have 10 minutes”.",
+  "pass": "agenda led by you, decision secured, growth raised, all in 10 minutes.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Ownership",
+      "good": "You open with the agenda",
+      "bands": null
+    },
+    {
+      "area": "Decision",
+      "good": "A recommendation and an ask",
+      "bands": null
+    },
+    {
+      "area": "Growth",
+      "good": "A specific goal named",
+      "bands": null
+    },
+    {
+      "area": "Time",
+      "good": "Priorities first when time is cut",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

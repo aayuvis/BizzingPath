@@ -1,0 +1,42 @@
+{
+  "id": "IN-L4-4.9-rp",
+  "packId": "IN-L4-4.9",
+  "lens": "IN",
+  "level": "L4",
+  "itemId": "4.9",
+  "scene": "an all-hands where you announce a restructure. Affected people were told privately earlier.",
+  "goal": "explain why now, what changes, what doesn’t, and what support exists.",
+  "persona": "shocked, anxious employees; one asks pointed questions.",
+  "twist": "“We’re growing. Why cut now? Is this about profits for head office?”",
+  "pass": "a clear strategic why, honesty about the trade-off, no defensiveness, no legal promises beyond what HR has approved.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Why",
+      "good": "Strategy in two sentences",
+      "bands": null
+    },
+    {
+      "area": "Dignity",
+      "good": "Affected people respected in every word",
+      "bands": null
+    },
+    {
+      "area": "Clarity",
+      "good": "What changes and what doesn’t",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Because the market is changing. Acting now protects the most jobs long-term.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

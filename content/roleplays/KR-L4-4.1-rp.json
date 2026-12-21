@@ -1,0 +1,42 @@
+{
+  "id": "KR-L4-4.1-rp",
+  "packId": "KR-L4-4.1",
+  "lens": "KR",
+  "level": "L4",
+  "itemId": "4.1",
+  "scene": "an all-shift town hall after news reports about the plant’s working conditions.",
+  "goal": "one message, three facts, a thank-you, and calm answers to three questions.",
+  "persona": "a crowd of American employees, one angry technician, one union-curious worker, one supportive lead.",
+  "twist": "the angry technician says, “You people only care about Seoul’s numbers.”",
+  "pass": "composure, acknowledgment, facts, one concrete commitment.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Message",
+      "good": "One clear message, repeated",
+      "bands": null
+    },
+    {
+      "area": "Facts",
+      "good": "Three local facts",
+      "bands": null
+    },
+    {
+      "area": "Composure",
+      "good": "No defensiveness or anger",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I hear the frustration. Here’s what we’re changing, and when.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

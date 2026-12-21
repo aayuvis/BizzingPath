@@ -1,0 +1,42 @@
+{
+  "id": "DE-L4-4.4-rp",
+  "packId": "DE-L4-4.4",
+  "lens": "DE",
+  "level": "L4",
+  "itemId": "4.4",
+  "scene": "board Q&A on a $40 million ask, after your five-minute opening.",
+  "goal": "answer concisely, hold the ask, handle a difficult director.",
+  "persona": "a skeptical independent director; a headquarters representative.",
+  "twist": "the headquarters representative says, “The Vorstand has not seen these numbers.”",
+  "pass": "calm, factual; commits to a briefing before any vote.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Opening",
+      "good": "Five minutes, one ask",
+      "bands": null
+    },
+    {
+      "area": "Q&A",
+      "good": "Short, data-based",
+      "bands": null
+    },
+    {
+      "area": "Director",
+      "good": "Handled without argument",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I’ll brief the Vorstand this week. We vote only after that.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

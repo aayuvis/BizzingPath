@@ -1,0 +1,42 @@
+{
+  "id": "KR-L1-1.12-rp",
+  "packId": "KR-L1-1.12",
+  "lens": "KR",
+  "level": "L1",
+  "itemId": "1.12",
+  "scene": "you have 10 minutes to prepare for a meeting where your American director will challenge your plan.",
+  "goal": "use AI to list the hardest questions and draft short answers, then rehearse.",
+  "persona": "AI coach, then a skeptical American director.",
+  "twist": "the director asks a question the AI didn’t predict.",
+  "pass": "three prepared answers delivered in under 30 seconds each; a calm “I’ll confirm by noon” for the surprise.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Prompt",
+      "good": "Clear role, goal and format",
+      "bands": null
+    },
+    {
+      "area": "Voice",
+      "good": "Answers sound like you, not a script",
+      "bands": null
+    },
+    {
+      "area": "Safety",
+      "good": "No confidential data in the prompt",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "Honest, short, follow-up promised",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

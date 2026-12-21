@@ -1,0 +1,42 @@
+{
+  "id": "CN-AD-A8-rp",
+  "packId": "CN-AD-A8",
+  "lens": "CN",
+  "level": "AD",
+  "itemId": "A8",
+  "scene": "headquarters overrules your US pricing plan on a video call.",
+  "goal": "understand the reason, find the decision path, and propose a revised plan linked to group strategy.",
+  "persona": "a senior headquarters executive, polite and brief, speaking through an interpreter.",
+  "twist": "he says “The chairman has already decided.”",
+  "pass": "no frustration shown, reason asked respectfully, a path to the chief of staff found, a revised plan offered.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Composure",
+      "good": "Calm, respectful",
+      "bands": null
+    },
+    {
+      "area": "Curiosity",
+      "good": "Asks the reason",
+      "bands": null
+    },
+    {
+      "area": "Path",
+      "good": "Finds who prepares the decision",
+      "bands": null
+    },
+    {
+      "area": "Proposal",
+      "good": "Linked to group strategy",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

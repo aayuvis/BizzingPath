@@ -1,0 +1,42 @@
+{
+  "id": "DE-L0-0.5-rp",
+  "packId": "DE-L0-0.5",
+  "lens": "DE",
+  "level": "L0",
+  "itemId": "0.5",
+  "scene": "you share an elevator with the CEO. You have 60 seconds.",
+  "goal": "introduce yourself by first name, say your role in one line, make one point about your work.",
+  "persona": "a friendly American CEO who asks “So what are you working on?”",
+  "twist": "the CEO asks, “How’s it different from Germany?”",
+  "pass": "a warm, positive, specific answer; no complaints about the US.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Name",
+      "good": "First name, clear pronunciation",
+      "bands": null
+    },
+    {
+      "area": "Role",
+      "good": "One line on scope",
+      "bands": null
+    },
+    {
+      "area": "Point",
+      "good": "One result with a number",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Faster decisions here. I like it.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

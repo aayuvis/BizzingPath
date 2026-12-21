@@ -1,0 +1,42 @@
+{
+  "id": "JP-L2-2.8-rp",
+  "packId": "JP-L2-2.8",
+  "lens": "JP",
+  "level": "L2",
+  "itemId": "2.8",
+  "scene": "your manager tells you that you won’t be promoted this cycle.",
+  "goal": "respond calmly, ask for specific gaps, propose a written plan with check-ins.",
+  "persona": "kind but direct American manager who is uncomfortable delivering bad news.",
+  "twist": "she says “Some people in calibration didn’t know your work.”",
+  "pass": "no apology, two specific questions, a plan, and a visibility action for the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Tone",
+      "good": "Calm, no apology",
+      "bands": null
+    },
+    {
+      "area": "Questions",
+      "good": "Two specific",
+      "bands": null
+    },
+    {
+      "area": "Plan",
+      "good": "Written, with check-ins",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Who should I meet before the next cycle?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

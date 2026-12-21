@@ -1,0 +1,42 @@
+{
+  "id": "JP-L2-2.4-rp",
+  "packId": "JP-L2-2.4",
+  "lens": "JP",
+  "level": "L2",
+  "itemId": "2.4",
+  "scene": "a self-review conversation with your manager, who proposes “meets”.",
+  "goal": "present three quantified wins and ask about the gap calmly.",
+  "persona": "fair but busy American manager who expects you to make your case.",
+  "twist": "he says “Everyone on the team did well this year.”",
+  "pass": "evidence presented, calm question asked, and a specific ask for what “exceeds” requires.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Evidence",
+      "good": "Three wins with numbers",
+      "bands": null
+    },
+    {
+      "area": "Tone",
+      "good": "Calm, no apology",
+      "bands": null
+    },
+    {
+      "area": "Question",
+      "good": "“Help me understand the gap”",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Agreed. Here’s what was specific to my work.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

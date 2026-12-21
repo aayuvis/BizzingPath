@@ -1,0 +1,42 @@
+{
+  "id": "DE-L3-3.9-rp",
+  "packId": "DE-L3-3.9",
+  "lens": "DE",
+  "level": "L3",
+  "itemId": "3.9",
+  "scene": "a team member asks for a week off during crunch time.",
+  "goal": "approve if possible, agree a light handover, plan cover.",
+  "persona": "a reliable American engineer who rarely takes time off.",
+  "twist": "“I know the timing’s bad. I can work from the hotel.”",
+  "pass": "declines the offer kindly and protects the vacation.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Decision",
+      "good": "Clear yes, or a clear alternative date",
+      "bands": null
+    },
+    {
+      "area": "Handover",
+      "good": "Five lines, named cover",
+      "bands": null
+    },
+    {
+      "area": "Respect",
+      "good": "No work on vacation",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Thank you, but no. Enjoy the wedding. We’ve got it.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

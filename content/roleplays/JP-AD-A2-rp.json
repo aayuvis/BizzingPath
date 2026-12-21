@@ -1,0 +1,42 @@
+{
+  "id": "JP-AD-A2-rp",
+  "packId": "JP-AD-A2",
+  "lens": "JP",
+  "level": "AD",
+  "itemId": "A2",
+  "scene": "a planning call with five Japanese colleagues, mixed seniority.",
+  "goal": "get real input using named questions, pauses, written channels and one-on-one follow-up.",
+  "persona": "a senior manager who speaks briefly, and four quieter engineers.",
+  "twist": "after your question, there’s 15 seconds of silence.",
+  "pass": "named questions, a held pause, chat invited, and a follow-up plan.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Named questions",
+      "good": "Senior first, then junior",
+      "bands": null
+    },
+    {
+      "area": "Pause",
+      "good": "Held eight seconds or more",
+      "bands": null
+    },
+    {
+      "area": "Written channel",
+      "good": "Chat or pre-read used",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Take your time. You’re also welcome to send thoughts in writing after.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

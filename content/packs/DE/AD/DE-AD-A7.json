@@ -1,0 +1,338 @@
+{
+  "id": "DE-AD-A7",
+  "lens": "DE",
+  "level": "AD",
+  "itemId": "A7",
+  "title": "Listen past the accent",
+  "meta": {
+    "extra": {},
+    "level": "American door",
+    "item": "A7 Listen past the accent",
+    "itemLabel": "Rule",
+    "time": "8 minutes + listening drill",
+    "lens": "Germany",
+    "unlocks": "Meeting with a strong accent role-play; German English listening drill",
+    "score": "Content followed, clarity asked kindly, no mimicry, precise wording valued"
+  },
+  "hook": {
+    "quote": "On a call, a German colleague says the “walve” failed at “fife” bar and the “bat” batch must be scrapped. A teammate smirks on camera. You missed the number, and you’re not sure whether he meant “bad” or “bat”.",
+    "prompt": "How easy is German-accented English for you?",
+    "buttons": [
+      "Easy",
+      "Mostly fine",
+      "Sometimes hard"
+    ]
+  },
+  "cards": [
+    {
+      "id": "DE-AD-A7-c1",
+      "n": 1,
+      "label": "Card 1: Usually highly intelligible.",
+      "title": "Usually highly intelligible.",
+      "body": [
+        "Most German professionals speak clear, structured English. The accent rarely blocks meaning. Focus on content; it is usually precise."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-AD-A7-c2",
+      "n": 2,
+      "label": "Card 2: Common features.",
+      "title": "Common features.",
+      "body": [
+        "Knowing them makes listening easy:"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": {
+        "columns": [
+          "Feature",
+          "Example"
+        ],
+        "rows": [
+          [
+            "w and v swap",
+            "“walve” for valve, “very” for wary"
+          ],
+          [
+            "Final consonants devoiced",
+            "“bat” for bad, “late” for laid"
+          ],
+          [
+            "th as s or z",
+            "“sink” for think, “zis” for this"
+          ],
+          [
+            "Hard r or rolled r",
+            "Clear, a little throaty"
+          ],
+          [
+            "Stress on the first syllable",
+            "“DEvelopment”"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "DE-AD-A7-c3",
+      "n": 3,
+      "label": "Card 3: Accent bias.",
+      "title": "Accent bias.",
+      "body": [
+        "Americans sometimes hear a German accent as harsh or angry. Often it is just a flatter intonation and direct word choice. Judge the words, not the music."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-AD-A7-c4",
+      "n": 4,
+      "label": "Card 4: Asking for clarity kindly.",
+      "title": "Asking for clarity kindly.",
+      "body": [
+        "“Sorry, I missed the number. Was that five or nine bar?” Repeat back what you heard. Ask for key numbers in the chat. Never pretend you understood."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-AD-A7-c5",
+      "n": 5,
+      "label": "Card 5: Indian, Chinese, German, Japanese and Korean English.",
+      "title": "Indian, Chinese, German, Japanese and Korean English.",
+      "body": [
+        "Global teams mix many accents. The same habits work for all: slow down yourself, avoid idioms, confirm numbers in writing."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-AD-A7-c6",
+      "n": 6,
+      "label": "Card 6: Your own English.",
+      "title": "Your own English.",
+      "body": [
+        "Fast speech, sports idioms and slang (“let’s touch base”, “ballpark”, “slam dunk”) can be harder for German colleagues than their accent is for you. Speak plainly."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "their-norm",
+    "columns": [
+      "Their norm",
+      "Yours"
+    ],
+    "rows": [
+      [
+        "Precise, structured English",
+        "Fast, idiomatic English"
+      ],
+      [
+        "Flat intonation",
+        "Varied, upbeat intonation"
+      ],
+      [
+        "Literal meaning",
+        "Implied meaning"
+      ],
+      [
+        "Numbers stated exactly",
+        "Numbers rounded or implied"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "Sorry, I missed the number. Was that five or nine?",
+      "note": null
+    },
+    {
+      "text": "Let me repeat back what I heard.",
+      "note": null
+    },
+    {
+      "text": "Could you drop that figure in the chat?",
+      "note": null
+    },
+    {
+      "text": "That’s a precise point. Thank you.",
+      "note": null
+    },
+    {
+      "text": "In plain terms: we need a rough estimate by Friday.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "nods without understanding.",
+      "after": "“Was that five or nine bar?”",
+      "note": null
+    },
+    {
+      "before": "hears a flat tone as anger.",
+      "after": "focuses on the words.",
+      "note": null
+    },
+    {
+      "before": "“Give me a ballpark.”",
+      "after": "“Give me a rough estimate.”",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Ryan and the valve",
+    "body": [
+      "Ryan, a US quality manager, struggled at first to follow Bernd, a test engineer from Kassel, on calls. Some teammates joked about his accent. Ryan realized he was listening to the sound, not the content. He learned the common features, asked Bernd to drop numbers in the chat, and repeated key points back. Within a month he found Bernd one of the clearest speakers on the team, and asked the team to stop the jokes. Bernd started speaking up more in calls."
+    ],
+    "lesson": "listen for the content. German English is usually precise once you hear past the sound.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "DE-AD-A7-q1",
+      "kind": "mcq",
+      "question": "“Walve” in German-accented English usually means:",
+      "options": [
+        "Whale",
+        "Valve"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-AD-A7-q2",
+      "kind": "mcq",
+      "question": "“The bat batch” most likely means:",
+      "options": [
+        "Bat",
+        "Bad"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-AD-A7-q3",
+      "kind": "mcq",
+      "question": "A flat German intonation usually means:",
+      "options": [
+        "Anger",
+        "Neutral delivery"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-AD-A7-q4",
+      "kind": "mcq",
+      "question": "You missed a number. Do:",
+      "options": [
+        "Nod",
+        "Ask kindly and repeat back"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-AD-A7-q5",
+      "kind": "truefalse",
+      "question": "your idioms can be harder for German colleagues than their accent is for you.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answerIndex": 0,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "DE-AD-A7-rp",
+    "packId": "DE-AD-A7",
+    "lens": "DE",
+    "level": "AD",
+    "itemId": "A7",
+    "scene": "a technical meeting led by a German engineer with a strong accent.",
+    "goal": "follow the content, confirm two numbers, ask one clarifying question.",
+    "persona": "a fast, precise German engineer.",
+    "twist": "a teammate mimics the accent in the chat.",
+    "pass": "addresses it calmly and privately, and keeps the meeting on track.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Content",
+        "good": "Key points captured",
+        "bands": null
+      },
+      {
+        "area": "Clarity",
+        "good": "Numbers confirmed kindly",
+        "bands": null
+      },
+      {
+        "area": "Respect",
+        "good": "No mimicry, no impatience",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "Private message: “Let’s keep the accent jokes out of it.”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Do the German English listening drill once.",
+    "Replace three idioms in your speech with plain words.",
+    "Repeat back one key number in your next call."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "In your next call with German colleagues, confirm every number in the chat."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "Do you follow German colleagues without strain?",
+    "scale": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "scaleFromContent": false,
+    "proof": "listening drill score.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/DE/DE-AD.md",
+    "headingLine": 703,
+    "heading": "Lesson A7: Listen past the accent",
+    "v1Number": null
+  },
+  "flags": []
+}

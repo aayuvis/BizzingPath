@@ -1,0 +1,42 @@
+{
+  "id": "JP-L2-2.6-rp",
+  "packId": "JP-L2-2.6",
+  "lens": "JP",
+  "level": "L2",
+  "itemId": "2.6",
+  "scene": "a regional manufacturing industry event. You know no one.",
+  "goal": "introduce yourself to three people, learn what each does, and set up one follow-up.",
+  "persona": "a plant manager, a consultant, and a supplier sales VP.",
+  "twist": "one asks “So are you here long-term or just for a few years?”",
+  "pass": "three introductions, three questions, one follow-up agreed, a relaxed answer to the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Approach",
+      "good": "Direct, friendly intro",
+      "bands": null
+    },
+    {
+      "area": "Questions",
+      "good": "One per person",
+      "bands": null
+    },
+    {
+      "area": "Follow-up",
+      "good": "One agreed, with a reason",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Three years for now. I want to build connections that last beyond that.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

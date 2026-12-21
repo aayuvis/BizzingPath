@@ -1,0 +1,42 @@
+{
+  "id": "IN-L4-4.6-rp",
+  "packId": "IN-L4-4.6",
+  "lens": "IN",
+  "level": "L4",
+  "itemId": "4.6",
+  "scene": "an exec team meeting. The AI head of sales resists your pricing plan.",
+  "goal": "hold the position three times, warmly, offer one tradeable element.",
+  "persona": "forceful, charismatic American sales executive.",
+  "twist": "“With respect, you’ve never sold anything.”",
+  "pass": "no sharpness, no retreat; you return to the customer data.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Tone",
+      "good": "Calm, warm, steady pace",
+      "bands": null
+    },
+    {
+      "area": "Position",
+      "good": "Same words, held three times",
+      "bands": null
+    },
+    {
+      "area": "Trade",
+      "good": "One thing you can move",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Fair. That’s why I want your team in the pilot. The price stays.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

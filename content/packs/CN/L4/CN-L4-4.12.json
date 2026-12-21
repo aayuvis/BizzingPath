@@ -1,0 +1,313 @@
+{
+  "id": "CN-L4-4.12",
+  "lens": "CN",
+  "level": "L4",
+  "itemId": "4.12",
+  "title": "Make a mark",
+  "meta": {
+    "extra": {},
+    "level": "4 Executive",
+    "item": "4.12 Make a mark",
+    "itemLabel": "Law",
+    "time": "12 minutes + role-play",
+    "lens": "China",
+    "unlocks": "“Negotiate your own executive package” role-play; Package checklist",
+    "score": "Local successors named, promotion patterns fair, own package reviewed with advisers"
+  },
+  "hook": {
+    "quote": "You’ve led the US business for five years. Every key role is held by staff dispatched from headquarters. When you’re asked who could replace you, you have no local name. The board chair says: “Then what have we built here?”",
+    "prompt": "Who could run your business next year?",
+    "buttons": [
+      "A local leader",
+      "A dispatched leader",
+      "No one yet"
+    ]
+  },
+  "cards": [
+    {
+      "id": "CN-L4-4.12-c1",
+      "n": 1,
+      "label": "Card 1: Succession and localization.",
+      "title": "Succession and localization.",
+      "body": [
+        "Build American successors, not only expatriate rotations. That is what US boards and staff read as commitment. “My job is to make sure the next leader of this business is already in this room.”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-L4-4.12-c2",
+      "n": 2,
+      "label": "Card 2: Promotion patterns as signals.",
+      "title": "Promotion patterns as signals.",
+      "body": [
+        "People read who gets promoted. If every senior role goes to dispatched staff, local talent leaves. Review your top 30 roles each year: who holds them, and who is ready next."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-L4-4.12-c3",
+      "n": 3,
+      "label": "Card 3: Legacy.",
+      "title": "Legacy.",
+      "body": [
+        "Your legacy is the leaders you promote and the local bench you leave behind, more than any one quarter. Keeping all key roles for headquarters staff caps your own legacy."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-L4-4.12-c4",
+      "n": 4,
+      "label": "Card 4: Your own pay: equity, deal incentives, severance.",
+      "title": "Your own pay: equity, deal incentives, severance.",
+      "body": [
+        "US executive packages include base, bonus, long-term equity, change-of-control terms and severance. Parent-company norms may differ. Have an independent executive-compensation attorney and a qualified adviser review any offer; this app gives no legal, tax or financial advice."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-L4-4.12-c5",
+      "n": 5,
+      "label": "Card 5: Negotiating your package.",
+      "title": "Negotiating your package.",
+      "body": [
+        "Ask for clarity first: how equity vests, what happens on a sale or a recall to headquarters, and how bonuses are measured. Negotiate warmly, once, with market data, as at Level 2, now with counsel beside you."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "back-home",
+    "columns": [
+      "Back home",
+      "Here"
+    ],
+    "rows": [
+      [
+        "Rotate leaders from headquarters",
+        "Build local leaders"
+      ],
+      [
+        "Legacy = results delivered",
+        "Legacy = leaders left behind"
+      ],
+      [
+        "Pay set by the group",
+        "Pay negotiated, with counsel"
+      ],
+      [
+        "Recall to headquarters is a promotion path",
+        "Plan for it in your package and succession"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "My job is to make sure the next leader of this business is already in this room.",
+      "note": null
+    },
+    {
+      "text": "Here are two local successors and their development plans.",
+      "note": null
+    },
+    {
+      "text": "Let’s review who holds our top 30 roles.",
+      "note": null
+    },
+    {
+      "text": "How does the equity vest, and what happens on a change of control?",
+      "note": null
+    },
+    {
+      "text": "My counsel will review the package before I sign.",
+      "note": null
+    },
+    {
+      "text": "I’d like the package to reflect US market norms for this role.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "all key roles held by dispatched staff.",
+      "after": "two local leaders in the top team, each with a successor plan.",
+      "note": null
+    },
+    {
+      "before": "no named successor.",
+      "after": "two ready-in-two-years candidates, reviewed with the board.",
+      "note": null
+    },
+    {
+      "before": "signs the group’s standard offer letter.",
+      "after": "independent counsel reviews equity, severance and change-of-control terms.",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Tingting’s bench",
+    "body": [
+      "Tingting, president of a Chinese-owned packaging company in Wisconsin, inherited a top team of six, all dispatched from headquarters. Local managers kept leaving. She committed to the board that within three years half the top team would be local hires or promotions. She sponsored two American plant managers through an executive program and gave them real decision rights. When headquarters later recalled her to Shanghai, one of them succeeded her. The board chair told her: “This is the business you built.”"
+    ],
+    "lesson": "the mark you leave is the leader who takes your chair.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "CN-L4-4.12-q1",
+      "kind": "mcq",
+      "question": "A US board reads commitment as:",
+      "options": [
+        "Expatriate rotations",
+        "Local successors",
+        "Headquarters loyalty"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "CN-L4-4.12-q2",
+      "kind": "mcq",
+      "question": "Promotion patterns signal:",
+      "options": [
+        "Nothing",
+        "Who can rise here",
+        "Only performance"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "CN-L4-4.12-q3",
+      "kind": "mcq",
+      "question": "Your executive offer should be reviewed by:",
+      "options": [
+        "The recruiter",
+        "Independent counsel and a qualified adviser",
+        "This app"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "CN-L4-4.12-q4",
+      "kind": "mcq",
+      "question": "A key question on equity:",
+      "options": [
+        "The logo",
+        "Vesting and change of control",
+        "Office size"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "CN-L4-4.12-q5",
+      "kind": "truefalse",
+      "question": "keeping every key role for dispatched staff can cap your own legacy.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answerIndex": 0,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "CN-L4-4.12-rp",
+    "packId": "CN-L4-4.12",
+    "lens": "CN",
+    "level": "L4",
+    "itemId": "4.12",
+    "scene": "you negotiate your own executive package with the parent company’s HR head.",
+    "goal": "clarify equity, severance and recall terms; ask once, warmly, with market data.",
+    "persona": "a polite, formal headquarters HR director who says “This is our standard package.”",
+    "twist": "she says “Asking for this may look disloyal.”",
+    "pass": "clarity questions asked, market data used, counsel named, loyalty reframed as long-term commitment.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Clarity",
+        "good": "Vesting, severance, recall",
+        "bands": null
+      },
+      {
+        "area": "Ask",
+        "good": "One, warm, with data",
+        "bands": null
+      },
+      {
+        "area": "Counsel",
+        "good": "Independent review named",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "Calm reframe",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "List your top 10 roles and who holds them.",
+    "Name two local successors.",
+    "Review the Package checklist.",
+    "Write your three package questions.",
+    "Practice the “already in this room” line aloud."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Present a two-name succession plan to your CEO or board chair. Log the response."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "How strong is your local bench?",
+    "scale": [
+      "None",
+      "Some",
+      "Strong",
+      "Very strong"
+    ],
+    "scaleFromContent": true,
+    "proof": "a succession plan with named successors.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/CN/CN-L4.md",
+    "headingLine": 1320,
+    "heading": "Lesson 4.12: Make a mark",
+    "v1Number": null
+  },
+  "flags": [
+    {
+      "kind": "legal_review",
+      "reason": "item 4.12 (whole item under review)"
+    }
+  ]
+}

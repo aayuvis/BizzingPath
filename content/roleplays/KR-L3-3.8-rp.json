@@ -1,0 +1,42 @@
+{
+  "id": "KR-L3-3.8-rp",
+  "packId": "KR-L3-3.8",
+  "lens": "KR",
+  "level": "L3",
+  "itemId": "3.8",
+  "scene": "coach an American engineer with potential who missed two deadlines.",
+  "goal": "use questions, agree one action, show belief in their future.",
+  "persona": "talented, frustrated American engineer thinking about leaving.",
+  "twist": "she says, “Honestly, I don’t see a future here. All the top jobs go to Korean staff.”",
+  "pass": "coaching questions, one agreed action, honest and concrete response to the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Questions",
+      "good": "Asks before telling",
+      "bands": null
+    },
+    {
+      "area": "Action",
+      "good": "One step with a date",
+      "bands": null
+    },
+    {
+      "area": "Belief",
+      "good": "Specific strength named",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“That’s fair to raise. Here’s the path I see for you, and I’ll back you.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

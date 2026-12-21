@@ -1,0 +1,42 @@
+{
+  "id": "DE-AD-A3-rp",
+  "packId": "DE-AD-A3",
+  "lens": "DE",
+  "level": "AD",
+  "itemId": "A3",
+  "scene": "hand a new feature to a German engineering lead on a video call.",
+  "goal": "walk through context, requirements, edge cases and acceptance criteria; confirm understanding.",
+  "persona": "a thorough German tech lead who asks many questions.",
+  "twist": "“What happens if the user has no data yet?”",
+  "pass": "answers or commits to a written answer by a date; adds it to the brief.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Context",
+      "good": "Users and problem clear",
+      "bands": null
+    },
+    {
+      "area": "Requirements",
+      "good": "Measurable",
+      "bands": null
+    },
+    {
+      "area": "Done",
+      "good": "Acceptance criteria stated",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Good catch. Empty state shows a guide. I’ll add it to the brief today.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

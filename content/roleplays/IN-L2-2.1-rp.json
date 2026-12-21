@@ -1,0 +1,42 @@
+{
+  "id": "IN-L2-2.1-rp",
+  "packId": "IN-L2-2.1",
+  "lens": "IN",
+  "level": "L2",
+  "itemId": "2.1",
+  "scene": "a 20-minute coffee with your AI skip-level director.",
+  "goal": "share one result in 30 seconds, learn her top priority, offer help, agree a follow-up.",
+  "persona": "friendly, busy American director who asks “So what are you working on?”",
+  "twist": "she asks “What would you change about how our org works?”",
+  "pass": "one constructive, specific idea, no complaining about your manager.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Result",
+      "good": "One result with a number",
+      "bands": null
+    },
+    {
+      "area": "Curiosity",
+      "good": "A question about her priorities",
+      "bands": null
+    },
+    {
+      "area": "Offer",
+      "good": "A specific way you could help",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "Constructive, not a complaint",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

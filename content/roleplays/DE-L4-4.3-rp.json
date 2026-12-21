@@ -1,0 +1,42 @@
+{
+  "id": "DE-L4-4.3-rp",
+  "packId": "DE-L4-4.3",
+  "lens": "DE",
+  "level": "L4",
+  "itemId": "4.3",
+  "scene": "tell the CEO you’ll miss the quarter.",
+  "goal": "number, plan, confidence, causes in two lines.",
+  "persona": "a calm but demanding American CEO facing investors next week.",
+  "twist": "“Why didn’t you see this coming?”",
+  "pass": "owns it, names the early signal you missed, states the new early-warning step.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Line 1",
+      "good": "The number",
+      "bands": null
+    },
+    {
+      "area": "Plan",
+      "good": "Three actions, values, dates",
+      "bands": null
+    },
+    {
+      "area": "Confidence",
+      "good": "Stated plainly",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I should have flagged the port risk in April. We now track it weekly.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

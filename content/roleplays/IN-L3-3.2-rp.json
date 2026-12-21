@@ -1,0 +1,42 @@
+{
+  "id": "IN-L3-3.2-rp",
+  "packId": "IN-L3-3.2",
+  "lens": "IN",
+  "level": "L3",
+  "itemId": "3.2",
+  "scene": "your quarterly team kickoff with eight AI team members.",
+  "goal": "present three priorities, explain the why, handle a push to add more.",
+  "persona": "an eager American product manager who wants a fourth priority added.",
+  "twist": "“But the CEO mentioned this in the all-hands.”",
+  "pass": "you either fit it under one of the three or name what drops, calmly.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Focus",
+      "good": "Exactly three priorities",
+      "bands": null
+    },
+    {
+      "area": "Why",
+      "good": "One reason each",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "Fits it or trades it, not just adds it",
+      "bands": null
+    },
+    {
+      "area": "Check",
+      "good": "Ends by asking the team to say them back",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

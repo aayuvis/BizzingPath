@@ -1,0 +1,308 @@
+{
+  "id": "CN-AD-A3",
+  "lens": "CN",
+  "level": "AD",
+  "itemId": "A3",
+  "title": "Write the explicit brief",
+  "meta": {
+    "extra": {},
+    "level": "American door",
+    "item": "A3 Write the explicit brief",
+    "itemLabel": "Rule",
+    "time": "9 minutes + role-play",
+    "lens": "China",
+    "unlocks": "“Hand a feature to an offshore team” role-play; Brief template",
+    "score": "Context, goal, constraints, definition of done, decision rights, playback confirmed"
+  },
+  "hook": {
+    "quote": "You hand a feature to your team in Chengdu with a three-line note: “Build the new export. Make it clean. Thanks!” They ship it in four days, exactly as written, with three choices you’d never have made. They had guessed what you, the boss, would want.",
+    "prompt": "What was missing from your note?",
+    "buttons": [
+      "The goal",
+      "The definition of done",
+      "What they could decide"
+    ]
+  },
+  "cards": [
+    {
+      "id": "CN-AD-A3-c1",
+      "n": 1,
+      "label": "Card 1: Fast execution needs explicit input.",
+      "title": "Fast execution needs explicit input.",
+      "body": [
+        "Teams in China often execute exactly what is written, very fast. Ambiguity gets filled with the boss’s assumed preference, not with independent judgment. The brief is the product."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-AD-A3-c2",
+      "n": 2,
+      "label": "Card 2: Context and goal.",
+      "title": "Context and goal.",
+      "body": [
+        "Why this matters, who uses it, and what success looks like in one sentence. “Finance analysts export monthly reports; success is a one-click export under 5 seconds.”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-AD-A3-c3",
+      "n": 3,
+      "label": "Card 3: Definition of done.",
+      "title": "Definition of done.",
+      "body": [
+        "Measurable and complete: formats, performance, tests, edge cases, who signs off. “Done = CSV and Excel, under 5 seconds for 100K rows, tests green, Sarah approves.”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-AD-A3-c4",
+      "n": 4,
+      "label": "Card 4: What they can decide alone.",
+      "title": "What they can decide alone.",
+      "body": [
+        "Spell out decision rights: “You choose the library and the UI layout. Check with me on anything that changes the data model.” Without this, many teams wait for you, or guess."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-AD-A3-c5",
+      "n": 5,
+      "label": "Card 5: Confirming understanding.",
+      "title": "Confirming understanding.",
+      "body": [
+        "Ask for a playback in their words, in writing. Not “Clear?” (the answer will be yes), but “Can you send me a short summary of the plan and any questions?”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "their-norm",
+    "columns": [
+      "Their norm",
+      "Yours"
+    ],
+    "rows": [
+      [
+        "Execute exactly what is written",
+        "Use judgment to fill gaps"
+      ],
+      [
+        "Fill gaps with the boss’s preference",
+        "Fill gaps with the user’s need"
+      ],
+      [
+        "Asking questions can look incompetent",
+        "Asking questions is expected"
+      ],
+      [
+        "Speed is the main signal of quality",
+        "Fit to the goal is the signal"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "Here’s the context, the goal and the definition of done.",
+      "note": null
+    },
+    {
+      "text": "You can decide X on your own. Check with me on Y.",
+      "note": null
+    },
+    {
+      "text": "Questions are very welcome. They save us time.",
+      "note": null
+    },
+    {
+      "text": "Can you send a short summary of the plan and any questions?",
+      "note": null
+    },
+    {
+      "text": "If anything is unclear, please assume I’d rather you ask.",
+      "note": null
+    },
+    {
+      "text": "Done means: tested, under 5 seconds, Sarah approves.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "“Build the new export. Make it clean.”",
+      "after": "a one-page brief with context, goal, done and decision rights.",
+      "note": null
+    },
+    {
+      "before": "“Clear?”",
+      "after": "“Send me your plan and questions by tomorrow.”",
+      "note": null
+    },
+    {
+      "before": "frustration when the team guesses wrong.",
+      "after": "the brief fixed, and thanks for the speed.",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Kevin and the Chengdu team",
+    "body": [
+      "Kevin, a product manager in Denver, worked with a strong engineering team in Chengdu led by Yang. Features came back fast and often wrong. Kevin assumed weak product sense. Yang told him, politely, that the team built exactly what the tickets said. Kevin started using the Brief template: context, goal, done, decision rights. He asked Yang for a written playback before work started. The next three features shipped on the first try, and Yang’s team began suggesting improvements Kevin hadn’t asked for."
+    ],
+    "lesson": "a fast team with an explicit brief is a great team. A fast team with a vague brief is a guessing team.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "CN-AD-A3-q1",
+      "kind": "mcq",
+      "question": "Teams in China often fill ambiguity with:",
+      "options": [
+        "Their own judgment",
+        "The boss’s assumed preference",
+        "Nothing"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "CN-AD-A3-q2",
+      "kind": "mcq",
+      "question": "A definition of done should be:",
+      "options": [
+        "“Make it clean”",
+        "Measurable, with a sign-off",
+        "Left open"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "CN-AD-A3-q3",
+      "kind": "mcq",
+      "question": "Decision rights mean:",
+      "options": [
+        "What they can decide alone",
+        "Who gets paid",
+        "Who attends"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "CN-AD-A3-q4",
+      "kind": "mcq",
+      "question": "Best check of understanding:",
+      "options": [
+        "“Clear?”",
+        "A written playback of the plan",
+        "Silence"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "CN-AD-A3-q5",
+      "kind": "truefalse",
+      "question": "“Clear?” usually gets an honest “no” when something is unclear.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answerIndex": 1,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "CN-AD-A3-rp",
+    "packId": "CN-AD-A3",
+    "lens": "CN",
+    "level": "AD",
+    "itemId": "A3",
+    "scene": "a handoff call with a team lead in Chengdu.",
+    "goal": "brief the feature fully and get a written playback commitment.",
+    "persona": "a fast, polite Chinese team lead who says “Understood, we will start today.”",
+    "twist": "he asks no questions at all.",
+    "pass": "context, goal, done and decision rights covered; questions invited; playback requested.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Context",
+        "good": "Who, why, success",
+        "bands": null
+      },
+      {
+        "area": "Done",
+        "good": "Measurable",
+        "bands": null
+      },
+      {
+        "area": "Rights",
+        "good": "What they decide alone",
+        "bands": null
+      },
+      {
+        "area": "Playback",
+        "good": "Written summary requested",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Rewrite one ticket in the Brief template.",
+    "Add a definition of done to one task.",
+    "Add one line of decision rights.",
+    "Replace “Clear?” with a playback request.",
+    "Thank the team for one fast delivery."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Send one full brief to a China-based team and request a written playback. Log what changed."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "How explicit are your briefs?",
+    "scale": [
+      "Not at all",
+      "Somewhat",
+      "Mostly",
+      "Fully"
+    ],
+    "scaleFromContent": true,
+    "proof": "three briefs in the template.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/CN/CN-AD.md",
+    "headingLine": 249,
+    "heading": "Lesson A3: Write the explicit brief",
+    "v1Number": null
+  },
+  "flags": []
+}

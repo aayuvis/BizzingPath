@@ -1,0 +1,42 @@
+{
+  "id": "CN-L4-4.8-rp",
+  "packId": "CN-L4-4.8",
+  "lens": "CN",
+  "level": "L4",
+  "itemId": "4.8",
+  "scene": "a skip-level lunch with eight frontline employees.",
+  "goal": "learn names, ask two good questions, commit to one fix.",
+  "persona": "a quiet group, one outspoken shift lead who says “Nobody from upstairs ever listens.”",
+  "twist": "someone asks “Are the Chinese managers going to replace us?”",
+  "pass": "warm, curious, a specific commitment, a calm and honest answer to the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Warmth",
+      "good": "Names used, eye contact",
+      "bands": null
+    },
+    {
+      "area": "Curiosity",
+      "good": "Two open questions",
+      "bands": null
+    },
+    {
+      "area": "Commitment",
+      "good": "One fix with a date",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "Honest, calm, specific",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

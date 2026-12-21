@@ -1,0 +1,42 @@
+{
+  "id": "KR-AD-A5-rp",
+  "packId": "KR-AD-A5",
+  "lens": "KR",
+  "level": "AD",
+  "itemId": "A5",
+  "scene": "a first call with a new Korean local lead who will be your bridge to Seoul.",
+  "goal": "build trust, understand the decision map, agree how you’ll work together.",
+  "persona": "reserved, careful Korean senior manager.",
+  "twist": "he says, “Final decision is with headquarters. I cannot promise.”",
+  "pass": "respectful; asks what Seoul needs; offers support; agrees a rhythm.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Respect",
+      "good": "Warm, patient, no pressure",
+      "bands": null
+    },
+    {
+      "area": "Map",
+      "good": "Asks who decides and how",
+      "bands": null
+    },
+    {
+      "area": "Support",
+      "good": "Offers materials for Seoul",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I understand. What can I give you to make the case?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

@@ -1,0 +1,42 @@
+{
+  "id": "DE-L3-3.5-rp",
+  "packId": "DE-L3-3.5",
+  "lens": "DE",
+  "level": "L3",
+  "itemId": "3.5",
+  "scene": "a missed shipment. Your VP wants to name your team in the incident report.",
+  "goal": "own it as the manager, protect the team, offer the fix.",
+  "persona": "an under-pressure American VP whose boss is angry.",
+  "twist": "“Just tell me which person messed up.”",
+  "pass": "owns it, describes the process failure, commits to a fix; handles any individual issue privately.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Ownership",
+      "good": "“That’s on me”",
+      "bands": null
+    },
+    {
+      "area": "Protection",
+      "good": "No names in public",
+      "bands": null
+    },
+    {
+      "area": "Fix",
+      "good": "Concrete, dated",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“It was a process gap. I’ll handle individual feedback directly.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

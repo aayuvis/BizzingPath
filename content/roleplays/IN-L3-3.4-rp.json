@@ -1,0 +1,42 @@
+{
+  "id": "IN-L3-3.4-rp",
+  "packId": "IN-L3-3.4",
+  "lens": "IN",
+  "level": "L3",
+  "itemId": "3.4",
+  "scene": "a 15-minute pre-meeting with an AI head of support before your proposal goes to staff.",
+  "goal": "share the proposal, surface her concern, adjust, and ask if you can mention her support.",
+  "persona": "protective, practical American support leader.",
+  "twist": "“Why didn’t you come to me before your VP?”",
+  "pass": "you own it, explain, and commit to consulting earlier next time.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Framing",
+      "good": "In her terms: customers, tickets",
+      "bands": null
+    },
+    {
+      "area": "Listening",
+      "good": "Her concern restated accurately",
+      "bands": null
+    },
+    {
+      "area": "Adjustment",
+      "good": "A specific change offered",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Fair. I should have. That’s why I’m here before the meeting.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

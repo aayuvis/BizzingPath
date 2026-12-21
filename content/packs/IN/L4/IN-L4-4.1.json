@@ -1,0 +1,314 @@
+{
+  "id": "IN-L4-4.1",
+  "lens": "IN",
+  "level": "L4",
+  "itemId": "4.1",
+  "title": "Own the stage",
+  "meta": {
+    "extra": {},
+    "level": "4 Executive",
+    "item": "4.1 Own the stage",
+    "itemLabel": "Law",
+    "time": "12 minutes + role-play",
+    "lens": "India",
+    "unlocks": "Town hall with an angry question role-play; Talk builder",
+    "score": "One story, one number, one ask; hostile question handled calmly and briefly"
+  },
+  "hook": {
+    "quote": "Your first town hall as general manager. You present 30 slides of results in a formal tone. Halfway through, people are on their phones. In Q&A, someone asks, “Why should we believe the layoff rumors are false?” You read a prepared statement. The Slack channel afterwards is brutal.",
+    "prompt": "How do you usually prepare for a big talk?",
+    "buttons": [
+      "Slides first",
+      "Story first",
+      "I wing it"
+    ]
+  },
+  "cards": [
+    {
+      "id": "IN-L4-4.1-c1",
+      "n": 1,
+      "label": "Card 1: One story, one number, one ask.",
+      "title": "One story, one number, one ask.",
+      "body": [
+        "Every town hall, keynote or investor talk needs one story people will repeat, one number they’ll remember and one thing you want them to do. Everything else is optional."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-L4-4.1-c2",
+      "n": 2,
+      "label": "Card 2: The India trap: slides read aloud.",
+      "title": "The India trap: slides read aloud.",
+      "body": [
+        "Many Indian executives came up through review cultures where thoroughness proved rigor: every chart, every detail, a formal tone. American audiences expect a leader who speaks to them, not through slides. Cut the slides, tell the story."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-L4-4.1-c3",
+      "n": 3,
+      "label": "Card 3: The town hall.",
+      "title": "The town hall.",
+      "body": [
+        "Open with a person, not a chart: a customer, an employee, a moment. Then the number. Then the ask. Leave half the time for questions. Rehearse twice, out loud."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-L4-4.1-c4",
+      "n": 4,
+      "label": "Card 4: The keynote, investor and customer talks.",
+      "title": "The keynote, investor and customer talks.",
+      "body": [
+        "Same spine, different stakes. Investors want the thesis and the risk. Customers want their problem, solved. Know your audience’s question before you write a slide."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-L4-4.1-c5",
+      "n": 5,
+      "label": "Card 5: Handling hostile questions.",
+      "title": "Handling hostile questions.",
+      "body": [
+        "Pause. Restate the question fairly. Answer what you can, plainly. Say what you can’t share and why. Never attack the questioner. “That’s a fair question. Here’s what I can tell you today.”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-L4-4.1-c6",
+      "n": 6,
+      "label": "Card 6: Media interviews.",
+      "title": "Media interviews.",
+      "body": [
+        "Three messages, prepared. Bridge back to them: “What matters most here is…” Short answers. Assume every sentence will be quoted alone. Work with your communications team before any interview."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "back-home",
+    "columns": [
+      "Back home",
+      "Here"
+    ],
+    "rows": [
+      [
+        "Thorough slides show rigor",
+        "A clear story shows command"
+      ],
+      [
+        "Formal, prepared tone",
+        "Personal, direct tone"
+      ],
+      [
+        "Q&A is a formality",
+        "Q&A is the main event"
+      ],
+      [
+        "Defend against hard questions",
+        "Welcome them, answer plainly"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "Let me start with one customer.",
+      "note": null
+    },
+    {
+      "text": "If you remember one number, it’s this.",
+      "note": null
+    },
+    {
+      "text": "Here’s what I’m asking of each of you.",
+      "note": null
+    },
+    {
+      "text": "That’s a fair question. Here’s what I can tell you today.",
+      "note": null
+    },
+    {
+      "text": "I can’t share that yet. I’ll update you by the 15th.",
+      "note": null
+    },
+    {
+      "text": "What matters most here is…",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "30 slides, read in order.",
+      "after": "one customer story, one number, one ask, ten slides.",
+      "note": null
+    },
+    {
+      "before": "reads a prepared statement to a hostile question.",
+      "after": "“Fair question. No layoffs are planned. If that changes, you’ll hear it from me first.”",
+      "note": null
+    },
+    {
+      "before": "rehearses by reading slides silently.",
+      "after": "rehearses twice out loud, timed.",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Anjali’s second town hall",
+    "body": [
+      "Anjali, newly appointed president of a US business unit, gave her first town hall like a board review: dense, formal, thorough. The employee survey called her distant. For her second, she used the Talk builder. She opened with the story of a warehouse lead who had saved a major account, gave one number (on-time delivery up 9 points) and one ask (one customer idea from every team). She took 25 minutes of questions, including a tough one on bonuses, and answered it plainly. The Slack channel lit up with thanks."
+    ],
+    "lesson": "in the US, the stage rewards a leader who speaks to people. Story, number, ask, then real questions.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "IN-L4-4.1-q1",
+      "kind": "mcq",
+      "question": "The three parts of every big talk:",
+      "options": [
+        "agenda, data, thanks",
+        "one story, one number, one ask"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "IN-L4-4.1-q2",
+      "kind": "mcq",
+      "question": "A town hall should open with:",
+      "options": [
+        "a chart",
+        "a person or story"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "IN-L4-4.1-q3",
+      "kind": "mcq",
+      "question": "A hostile question: first move?",
+      "options": [
+        "Pause and restate it fairly",
+        "Defend immediately"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "IN-L4-4.1-q4",
+      "kind": "mcq",
+      "question": "You can’t share an answer yet. Say:",
+      "options": [
+        "“No comment”",
+        "“I can’t share that yet. I’ll update you by the 15th”"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "IN-L4-4.1-q5",
+      "kind": "mcq",
+      "question": "How much of a town hall should be Q&A?",
+      "options": [
+        "Almost none",
+        "About half"
+      ],
+      "answerIndex": 1,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "IN-L4-4.1-rp",
+    "packId": "IN-L4-4.1",
+    "lens": "IN",
+    "level": "L4",
+    "itemId": "4.1",
+    "scene": "a 200-person virtual town hall. You give a three-minute opening, then take questions.",
+    "goal": "one story, one number, one ask; then handle an angry question.",
+    "persona": "an anxious audience; one employee who is openly angry about rumored cuts.",
+    "twist": "“With respect, executives always say that, then cut jobs.”",
+    "pass": "you acknowledge the distrust, state what you know, and commit to a specific update.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Opening",
+        "good": "Story, number, ask in three minutes",
+        "bands": null
+      },
+      {
+        "area": "Presence",
+        "good": "Personal tone, steady pace",
+        "bands": null
+      },
+      {
+        "area": "Hostile question",
+        "good": "Restated fairly, answered plainly",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“I understand why you’d doubt it. Here’s my commitment.”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Fill the Talk builder for your next talk: story, number, ask.",
+    "Cut your next deck by half.",
+    "Practice “That’s a fair question” with a two-second pause before it."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Rehearse your next big talk twice, out loud and timed, with the Talk builder. Log the story, number and ask."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "Do your audiences remember your story, number and ask?",
+    "scale": [
+      "Rarely",
+      "Sometimes",
+      "Usually",
+      "Always"
+    ],
+    "scaleFromContent": true,
+    "proof": "one logged talk with post-talk feedback.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/IN/IN-L4.md",
+    "headingLine": 5,
+    "heading": "Lesson 4.1: Own the stage",
+    "v1Number": null
+  },
+  "flags": []
+}

@@ -1,0 +1,42 @@
+{
+  "id": "IN-L3-3.11-rp",
+  "packId": "IN-L3-3.11",
+  "lens": "IN",
+  "level": "L3",
+  "itemId": "3.11",
+  "scene": "a video call with your AI boss at the India head office about a new policy.",
+  "goal": "share the goal, show the US cost with data, propose an alternative or a pilot.",
+  "persona": "senior, formal, results-focused Indian executive who expects compliance.",
+  "twist": "“Other country heads have accepted it. Why can’t you?”",
+  "pass": "you stay respectful, hold the US case with facts, and offer a time-boxed pilot.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Respect",
+      "good": "Shares the goal first",
+      "bands": null
+    },
+    {
+      "area": "Data",
+      "good": "Attrition, cost or customer impact",
+      "bands": null
+    },
+    {
+      "area": "Alternative",
+      "good": "A concrete option or pilot",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“The US labor market is different. A pilot will show us.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

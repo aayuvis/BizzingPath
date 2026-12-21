@@ -1,0 +1,42 @@
+{
+  "id": "DE-L1-1.7-rp",
+  "packId": "DE-L1-1.7",
+  "lens": "DE",
+  "level": "L1",
+  "itemId": "1.7",
+  "scene": "give a peer critical feedback on a client presentation due tomorrow.",
+  "goal": "one warm line, the main issue clearly, one fix, confidence.",
+  "persona": "a hard-working American consultant, a little sensitive about deadlines.",
+  "twist": "the peer says, “I stayed up all night on this.”",
+  "pass": "acknowledges the effort sincerely and keeps the issue on the table.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Warmth",
+      "good": "One specific, genuine line",
+      "bands": null
+    },
+    {
+      "area": "Message",
+      "good": "Issue stated, not hedged",
+      "bands": null
+    },
+    {
+      "area": "Fix",
+      "good": "A clear next step",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“It shows. One fix and it’s ready.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

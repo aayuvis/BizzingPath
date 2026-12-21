@@ -1,0 +1,42 @@
+{
+  "id": "JP-L3-3.1-rp",
+  "packId": "JP-L3-3.1",
+  "lens": "JP",
+  "level": "L3",
+  "itemId": "3.1",
+  "scene": "kickoff with your new American leadership team of five.",
+  "goal": "give two priorities with goal, owner, date and why; set decision rights; check understanding.",
+  "persona": "capable, skeptical managers who have seen leaders come and go from Tokyo.",
+  "twist": "one asks “Is this your priority, or Tokyo’s?”",
+  "pass": "all four parts for both priorities, decision rights stated, and an honest answer to the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Priorities",
+      "good": "Goal, owner, date, why",
+      "bands": null
+    },
+    {
+      "area": "Decision rights",
+      "good": "Clear limits stated",
+      "bands": null
+    },
+    {
+      "area": "Check-back",
+      "good": "Team restates in their words",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Both. Here’s why I agree with it.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

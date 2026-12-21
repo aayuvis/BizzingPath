@@ -1,0 +1,310 @@
+{
+  "id": "IN-AD-A4",
+  "lens": "IN",
+  "level": "AD",
+  "itemId": "A4",
+  "title": "Share the bad hours",
+  "meta": {
+    "extra": {},
+    "level": "American door",
+    "item": "A4 Share the bad hours",
+    "itemLabel": "Rule",
+    "time": "8 minutes + role-play",
+    "lens": "India",
+    "unlocks": "Plan a global team calendar role-play; Time-zone planner",
+    "score": "Fair rotation set, async default agreed, Indian holidays on the calendar"
+  },
+  "hook": {
+    "quote": "Your weekly sync is at 9am Pacific. For your Bengaluru team, that’s 10:30pm. They’ve joined every week for a year without complaint. One of them tells a colleague she hasn’t had dinner with her family on a Tuesday since she joined.",
+    "prompt": "Who takes the inconvenient meeting slot on your team?",
+    "buttons": [
+      "Always them",
+      "We rotate",
+      "Always us"
+    ]
+  },
+  "cards": [
+    {
+      "id": "IN-AD-A4-c1",
+      "n": 1,
+      "label": "Card 1: The bad hours fall one way.",
+      "title": "The bad hours fall one way.",
+      "body": [
+        "India is 9.5 to 12.5 hours ahead of the US. By default, US-led teams put meetings in US mornings, which means late nights in India. India-based teams often accept it as normal and rarely ask for change."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-AD-A4-c2",
+      "n": 2,
+      "label": "Card 2: Rotate meeting times.",
+      "title": "Rotate meeting times.",
+      "body": [
+        "Alternate the slot: one week US-early (7am Pacific is 8:30pm IST), the next week India-friendly. Or split into two calls. Fairness is visible, and it builds trust."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-AD-A4-c3",
+      "n": 3,
+      "label": "Card 3: Async norms.",
+      "title": "Async norms.",
+      "body": [
+        "Many meetings can be written updates. Agree what’s async by default: status, handoffs, simple decisions. Keep live time for debate and relationships."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-AD-A4-c4",
+      "n": 4,
+      "label": "Card 4: Don’t always push calls to 10pm IST.",
+      "title": "Don’t always push calls to 10pm IST.",
+      "body": [
+        "If a call must be late for India, keep it short, put it on the calendar early, and don’t stack it with others. Thank people for the time, and take the next early slot yourself."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-AD-A4-c5",
+      "n": 5,
+      "label": "Card 5: Respect holidays.",
+      "title": "Respect holidays.",
+      "body": [
+        "Put Indian public holidays and major festivals on the team calendar: Diwali, Holi, Independence Day (August 15), and regional festivals like Pongal or Durga Puja depending on the city. Avoid deadlines that week. Ask the team which matter in their location."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-AD-A4-c6",
+      "n": 6,
+      "label": "Card 6: Ask, don’t assume.",
+      "title": "Ask, don’t assume.",
+      "body": [
+        "Ask the team privately what times work. Many won’t volunteer a complaint. An anonymous poll often gets the honest answer."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "their-norm",
+    "columns": [
+      "Their norm",
+      "Yours"
+    ],
+    "rows": [
+      [
+        "Accept late calls as part of the job",
+        "Expect meetings in working hours"
+      ],
+      [
+        "Rarely complain upward",
+        "Raise problems openly"
+      ],
+      [
+        "Availability shows commitment",
+        "Boundaries are normal"
+      ],
+      [
+        "Diwali week is a major holiday",
+        "Diwali may not be on your radar"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "This week we’ll take the early call.",
+      "note": null
+    },
+    {
+      "text": "Can this be an async update instead?",
+      "note": null
+    },
+    {
+      "text": "What time actually works for you? Please be honest.",
+      "note": null
+    },
+    {
+      "text": "Diwali is next week. Let’s move the deadline.",
+      "note": null
+    },
+    {
+      "text": "Thanks for joining late. Next one is on us.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "every sync at 9am Pacific.",
+      "after": "alternating 7am and 9am Pacific weeks.",
+      "note": null
+    },
+    {
+      "before": "a release date in Diwali week.",
+      "after": "release moved, holiday on the team calendar.",
+      "note": null
+    },
+    {
+      "before": "four live meetings a week.",
+      "after": "two live, two async written updates.",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Lisa rotates the sync",
+    "body": [
+      "Lisa, a VP of engineering in Austin, ran a weekly sync at 9am Central, 8:30pm in Pune, and assumed it was fine because nobody objected. A team member, Swati, mentioned in a skip-level that people were exhausted. Lisa ran an anonymous poll. Most of the Pune team asked for earlier calls. She moved to alternating weeks, took 7am Central herself every other week, and made two of four weekly meetings async. She also put Diwali and regional holidays on the shared calendar. Attrition on the Pune team dropped that year."
+    ],
+    "lesson": "India teams often absorb the bad hours silently. Share them, ask privately, and respect their calendar.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "IN-AD-A4-q1",
+      "kind": "mcq",
+      "question": "9am Pacific is roughly what time in India?",
+      "options": [
+        "Morning",
+        "Late evening, around 9:30 to 10:30pm"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "IN-AD-A4-q2",
+      "kind": "mcq",
+      "question": "Best way to share bad hours?",
+      "options": [
+        "Rotate the slot",
+        "Keep US mornings"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "IN-AD-A4-q3",
+      "kind": "mcq",
+      "question": "How do you learn the real preference?",
+      "options": [
+        "Ask the group live",
+        "Ask privately or anonymously"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "IN-AD-A4-q4",
+      "kind": "mcq",
+      "question": "Diwali week, you should:",
+      "options": [
+        "avoid deadlines",
+        "ignore it"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "IN-AD-A4-q5",
+      "kind": "mcq",
+      "question": "Which can usually be async?",
+      "options": [
+        "Status updates",
+        "Hard debates"
+      ],
+      "answerIndex": 0,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "IN-AD-A4-rp",
+    "packId": "IN-AD-A4",
+    "lens": "IN",
+    "level": "AD",
+    "itemId": "A4",
+    "scene": "a planning call to set the next quarter’s meeting calendar with an AI India lead.",
+    "goal": "agree rotation, async defaults and a holiday calendar.",
+    "persona": "polite Indian lead who says “Any time is fine for us.”",
+    "twist": "“Really, we don’t mind the late calls.”",
+    "pass": "you gently insist on fairness and offer a specific rotation.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Rotation",
+        "good": "A specific alternating schedule",
+        "bands": null
+      },
+      {
+        "area": "Async",
+        "good": "Two meetings moved to writing",
+        "bands": null
+      },
+      {
+        "area": "Holidays",
+        "good": "Key dates added",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“I appreciate that. Let’s share it anyway. We’ll take alternate weeks.”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Check your recurring meetings in the Time-zone planner.",
+    "Add Indian public holidays to your team calendar.",
+    "Turn one live meeting into an async update."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Set a rotation for one recurring meeting and announce it. Log the team’s response."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "Are bad hours shared fairly on your team?",
+    "scale": [
+      "No",
+      "Partly",
+      "Mostly",
+      "Yes"
+    ],
+    "scaleFromContent": true,
+    "proof": "a published rotation and holiday calendar.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/IN/IN-AD.md",
+    "headingLine": 350,
+    "heading": "Lesson A4: Share the bad hours",
+    "v1Number": null
+  },
+  "flags": []
+}

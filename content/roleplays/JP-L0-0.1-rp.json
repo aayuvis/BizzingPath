@@ -1,0 +1,42 @@
+{
+  "id": "JP-L0-0.1-rp",
+  "packId": "JP-L0-0.1",
+  "lens": "JP",
+  "level": "L0",
+  "itemId": "0.1",
+  "scene": "first 1:1 with your new American manager, 30 minutes, video.",
+  "goal": "give a 60-second update with two results, one number each, and one next step.",
+  "persona": "friendly, busy plant manager named Mike who asks “So what does that mean for us?”",
+  "twist": "Mike asks “Why are you here so late every night?”",
+  "pass": "results lead, numbers present, and a calm answer on hours that points back to output.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Result first",
+      "good": "Opens with an outcome, not activity",
+      "bands": null
+    },
+    {
+      "area": "Numbers",
+      "good": "At least two numbers in 60 seconds",
+      "bands": null
+    },
+    {
+      "area": "Next step",
+      "good": "One clear next step with a date",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I’m finishing the changeover plan. I’ll adjust my hours.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

@@ -1,0 +1,320 @@
+{
+  "id": "JP-AD-A8",
+  "lens": "JP",
+  "level": "AD",
+  "itemId": "A8",
+  "title": "Decode before you judge",
+  "meta": {
+    "extra": {},
+    "level": "American door",
+    "item": "A8 Decode before you judge",
+    "itemLabel": "Rule",
+    "time": "10 minutes + role-play",
+    "lens": "Japan",
+    "unlocks": "“Your Japanese headquarters overrules you” role-play",
+    "score": "Reasoning asked, misread avoided, pushback framed in headquarters’ goals, path forward agreed"
+  },
+  "hook": {
+    "quote": "You’re a VP at a Japanese-owned company in the US. You spent two months on a pricing plan. In the final meeting, the Japanese coordinator beside your CEO says Tokyo has decided differently. No explanation. You feel your authority has been erased, and you start updating your resume.",
+    "prompt": "Has headquarters overruled you without explanation?",
+    "buttons": [
+      "Yes",
+      "Once",
+      "No"
+    ]
+  },
+  "cards": [
+    {
+      "id": "JP-AD-A8-c1",
+      "n": 1,
+      "label": "Card 1: Common misreads.",
+      "title": "Common misreads.",
+      "body": [
+        "Americans often read slow Japanese decisions as disinterest, silence as agreement, indirectness as evasion, and a Tokyo override as distrust. Usually they mean thoroughness, thinking, politeness and a process you can’t see. Decode first, then decide how to respond."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "JP-AD-A8-c2",
+      "n": 2,
+      "label": "Card 2: Long decisions, fast execution.",
+      "title": "Long decisions, fast execution.",
+      "body": [
+        "Japanese decisions often take longer because consensus is built first. Once decided, execution is usually fast and reliable. Ask about the approval timeline at the start of a project and plan for it."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "JP-AD-A8-c3",
+      "n": 3,
+      "label": "Card 3: Subsidiary and headquarters dynamics.",
+      "title": "Subsidiary and headquarters dynamics.",
+      "body": [
+        "Many Japanese subsidiaries have a parallel structure: a Japanese coordinator or adviser beside each American executive, and major decisions routed to Tokyo. It’s often about headquarters’ accountability, not about you. Ask openly: “Which decisions are made here, and which in Tokyo?”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "JP-AD-A8-c4",
+      "n": 4,
+      "label": "Card 4: When headquarters overrules you.",
+      "title": "When headquarters overrules you.",
+      "body": [
+        "Ask for the reasoning, privately and respectfully. Then reframe your case around headquarters’ goals, with data. Work through your Japanese counterpart to pre-wire Tokyo next time."
+      ],
+      "bullets": [
+        "“I’d like to understand Tokyo’s concern, so my next proposal addresses it.”"
+      ],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "JP-AD-A8-c5",
+      "n": 5,
+      "label": "Card 5: M&A integration.",
+      "title": "M&A integration.",
+      "body": [
+        "After a Japanese acquisition, expect more reporting, slower decisions at first, and long-term commitment. Many Japanese acquirers keep management and invest patiently. Learn hourenso: frequent short reports build Tokyo’s trust and buy you autonomy."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "JP-AD-A8-c6",
+      "n": 6,
+      "label": "Card 6: Working for a foreign-owned company.",
+      "title": "Working for a foreign-owned company.",
+      "body": [
+        "Japanese-owned firms are among the largest employers of Americans among Asian-owned companies. Benefits: stability, long-term thinking, quality focus. Costs: slower decisions, less local authority, sometimes lower pay. Know the trade-off and manage it actively."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "their-norm",
+    "columns": [
+      "Their norm",
+      "Yours"
+    ],
+    "rows": [
+      [
+        "Decisions built by consensus, then fast execution",
+        "Fast decisions, then adjust"
+      ],
+      [
+        "Headquarters holds final accountability",
+        "Local executives decide"
+      ],
+      [
+        "Frequent short reporting (hourenso)",
+        "Reporting feels like micromanagement"
+      ],
+      [
+        "Overrides explained privately, if at all",
+        "Overrides explained in the meeting"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "I’d like to understand Tokyo’s concern.",
+      "note": null
+    },
+    {
+      "text": "Which decisions are made here, and which in Tokyo?",
+      "note": null
+    },
+    {
+      "text": "What’s the approval timeline for this?",
+      "note": null
+    },
+    {
+      "text": "How can I frame this so it meets headquarters’ goals?",
+      "note": null
+    },
+    {
+      "text": "Could you help me share this with Tokyo early next time?",
+      "note": null
+    },
+    {
+      "text": "I’ll send a short weekly update to Tokyo.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "“They never trust us.”",
+      "after": "“I’d like to understand Tokyo’s concern so I can address it.”",
+      "note": null
+    },
+    {
+      "before": "(proposal arrives in Tokyo as a surprise)",
+      "after": "(draft pre-wired through the Japanese counterpart)",
+      "note": null
+    },
+    {
+      "before": "(resents reporting)",
+      "after": "(short weekly update that builds Tokyo’s confidence)",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Mori-san explains the override",
+    "body": [
+      "Laura, VP of sales at a Japanese machinery subsidiary in Illinois, was overruled on pricing by Tokyo. She asked Mori-san, the Japanese coordinator, for a private coffee and asked what Tokyo’s concern was. He explained: headquarters feared a price war in Asia if US prices dropped. Laura rebuilt her plan with regional price fences and asked Mori-san to share a draft with Tokyo two weeks early. The revised plan was approved. Laura now sends Tokyo a short weekly update, and her decisions are overruled far less often."
+    ],
+    "lesson": "an override usually has a reason you can’t see. Decode it, then design around it.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "JP-AD-A8-q1",
+      "kind": "mcq",
+      "question": "Slow Japanese decisions usually mean?",
+      "options": [
+        "Disinterest",
+        "Thoroughness and consensus-building",
+        "Rejection"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "JP-AD-A8-q2",
+      "kind": "mcq",
+      "question": "Tokyo overrules you. First step?",
+      "options": [
+        "Quit",
+        "Ask privately for the reasoning",
+        "Complain publicly"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "JP-AD-A8-q3",
+      "kind": "mcq",
+      "question": "A parallel coordinator structure is usually about?",
+      "options": [
+        "Distrust of you personally",
+        "Headquarters’ accountability",
+        "Nothing"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "JP-AD-A8-q4",
+      "kind": "mcq",
+      "question": "Hourenso-style updates can?",
+      "options": [
+        "Build Tokyo’s trust and buy autonomy",
+        "Waste time only",
+        "Reduce trust"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "JP-AD-A8-q5",
+      "kind": "truefalse",
+      "question": "once a Japanese company decides, execution is usually slow.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answerIndex": 1,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "JP-AD-A8-rp",
+    "packId": "JP-AD-A8",
+    "lens": "JP",
+    "level": "AD",
+    "itemId": "A8",
+    "scene": "a private meeting with the Japanese coordinator after Tokyo overruled your plan.",
+    "goal": "learn the reasoning, avoid accusation, reframe your plan around headquarters’ goals, agree a pre-wire path.",
+    "persona": "polite, careful coordinator, Mori-san, who is uncomfortable discussing Tokyo’s decisions.",
+    "twist": "he says “It is Tokyo’s decision. I cannot change it.”",
+    "pass": "reasoning surfaced, no blame, a reframed proposal idea, and a plan to pre-wire next time.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Curiosity",
+        "good": "Open question about the concern",
+        "bands": null
+      },
+      {
+        "area": "Tone",
+        "good": "No accusation",
+        "bands": null
+      },
+      {
+        "area": "Reframe",
+        "good": "Case built on headquarters’ goals",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“I understand. Could you help me understand the concern, so my next proposal addresses it?”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "List one recent misread you made about a Japanese colleague, and the likely real meaning.",
+    "Ask one question about which decisions are local.",
+    "Draft a three-line weekly update to Tokyo."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Ask your Japanese counterpart to explain one recent headquarters decision and its reasoning. Log what you learned."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "How well do you decode before judging?",
+    "scale": [
+      "Poorly",
+      "Sometimes",
+      "Mostly",
+      "Always"
+    ],
+    "scaleFromContent": true,
+    "proof": "one logged decoding conversation.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/JP/JP-AD.md",
+    "headingLine": 830,
+    "heading": "Lesson A8: Decode before you judge",
+    "v1Number": null
+  },
+  "flags": []
+}

@@ -1,0 +1,42 @@
+{
+  "id": "CN-L0-0.7-rp",
+  "packId": "CN-L0-0.7",
+  "lens": "CN",
+  "level": "L0",
+  "itemId": "0.7",
+  "scene": "a networking reception with your new team. Voice-led, with posture tips on screen.",
+  "goal": "introduce yourself to three people with a handshake line, your name and one fact about your work.",
+  "persona": "three Americans: a chatty sales lead, a reserved engineer, a senior VP.",
+  "twist": "the VP goes for a hug or a fist bump instead of a handshake.",
+  "pass": "confident intro each time, adapts to the greeting, keeps space.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Greeting",
+      "good": "Clear name, smile, handshake line",
+      "bands": null
+    },
+    {
+      "area": "Eye contact",
+      "good": "Steady, not staring",
+      "bands": null
+    },
+    {
+      "area": "Adaptation",
+      "good": "Follows the other person’s greeting",
+      "bands": null
+    },
+    {
+      "area": "Content",
+      "good": "One fact about your work",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

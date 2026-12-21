@@ -1,0 +1,42 @@
+{
+  "id": "DE-L2-2.5-rp",
+  "packId": "DE-L2-2.5",
+  "lens": "DE",
+  "level": "L2",
+  "itemId": "2.5",
+  "scene": "a recruiter calls with an offer below your target.",
+  "goal": "thank, show enthusiasm, counter once with data, discuss total pay.",
+  "persona": "a friendly American recruiter with a fixed budget for base.",
+  "twist": "“The base is the top of the band.”",
+  "pass": "pivots calmly to signing bonus, equity or a 6-month review.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Warmth",
+      "good": "Enthusiasm stated first",
+      "bands": null
+    },
+    {
+      "area": "Data",
+      "good": "Market number cited",
+      "bands": null
+    },
+    {
+      "area": "Silence",
+      "good": "Stops talking after the ask",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Understood. Could we look at a signing bonus?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

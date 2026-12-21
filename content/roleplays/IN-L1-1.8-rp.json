@@ -1,0 +1,42 @@
+{
+  "id": "IN-L1-1.8-rp",
+  "packId": "IN-L1-1.8",
+  "lens": "IN",
+  "level": "L1",
+  "itemId": "1.8",
+  "scene": "your AI manager reviews your proposal with warm, vague feedback.",
+  "goal": "find the real issue and agree on a fix and a date.",
+  "persona": "kind, conflict-averse American manager who says “maybe consider” three times.",
+  "twist": "when you ask directly, the manager says “Oh, it’s fine, really.”",
+  "pass": "one more specific question that gets the real issue out.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Decode",
+      "good": "Spots the “maybe consider” as the instruction",
+      "bands": null
+    },
+    {
+      "area": "Question",
+      "good": "“Is that a must-fix?” or “What would good look like?”",
+      "bands": null
+    },
+    {
+      "area": "Response",
+      "good": "Thanks, no defending",
+      "bands": null
+    },
+    {
+      "area": "Plan",
+      "good": "A fix and a date",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

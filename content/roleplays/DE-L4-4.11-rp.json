@@ -1,0 +1,42 @@
+{
+  "id": "DE-L4-4.11-rp",
+  "packId": "DE-L4-4.11",
+  "lens": "DE",
+  "level": "L4",
+  "itemId": "4.11",
+  "scene": "a strategy review with the group CEO.",
+  "goal": "present the External map, three scenarios and your recommended moves.",
+  "persona": "a long-term-minded German group CEO.",
+  "twist": "“Why should we plan around US politics? It changes every few years.”",
+  "pass": "a calm case for scenarios, linked to group results.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Map",
+      "good": "Key external forces named",
+      "bands": null
+    },
+    {
+      "area": "Scenarios",
+      "good": "Three, with triggers",
+      "bands": null
+    },
+    {
+      "area": "Link",
+      "good": "Impact on group plans",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“That’s exactly why. We can’t predict it, so we prepare for each case.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

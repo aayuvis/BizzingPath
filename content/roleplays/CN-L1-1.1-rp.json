@@ -1,0 +1,42 @@
+{
+  "id": "CN-L1-1.1-rp",
+  "packId": "CN-L1-1.1",
+  "lens": "CN",
+  "level": "L1",
+  "itemId": "1.1",
+  "scene": "a 45-second elevator ride with a VP.",
+  "goal": "give status, one number and one risk before the doors open.",
+  "persona": "friendly, distracted American VP checking a phone.",
+  "twist": "she asks “Why the risk?” with 15 seconds left.",
+  "pass": "bottom line in sentence one, a one-sentence why, under 30 seconds.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Bottom line",
+      "good": "First sentence",
+      "bands": null
+    },
+    {
+      "area": "Structure",
+      "good": "Up to three points, numbered",
+      "bands": null
+    },
+    {
+      "area": "Length",
+      "good": "Under 30 seconds",
+      "bands": null
+    },
+    {
+      "area": "Why",
+      "good": "Main reason first",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

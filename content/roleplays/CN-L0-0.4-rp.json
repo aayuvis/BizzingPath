@@ -1,0 +1,42 @@
+{
+  "id": "CN-L0-0.4-rp",
+  "packId": "CN-L0-0.4",
+  "lens": "CN",
+  "level": "L0",
+  "itemId": "0.4",
+  "scene": "a private chat with a peer whose late data broke your report twice.",
+  "goal": "name the problem, the impact and a fix, with a warm opener.",
+  "persona": "friendly but defensive American analyst who says “it’s been crazy busy”.",
+  "twist": "the peer says “It wasn’t really my fault.”",
+  "pass": "stays on the work, offers the fix again, no blame, no hint-only language.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Opener",
+      "good": "One warm line",
+      "bands": null
+    },
+    {
+      "area": "Problem and impact",
+      "good": "Named in one or two sentences",
+      "bands": null
+    },
+    {
+      "area": "Fix",
+      "good": "A concrete suggestion",
+      "bands": null
+    },
+    {
+      "area": "Blame",
+      "good": "“I” and “we”, not “you always”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

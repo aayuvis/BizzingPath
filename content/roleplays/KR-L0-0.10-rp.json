@@ -1,0 +1,42 @@
+{
+  "id": "KR-L0-0.10-rp",
+  "packId": "KR-L0-0.10",
+  "lens": "KR",
+  "level": "L0",
+  "itemId": "0.10",
+  "scene": "a 15-minute call with an HR partner about benefits and team overtime rules.",
+  "goal": "ask three clear questions: your benefits as a new hire or assignee, the exempt status of your team, and the overtime process.",
+  "persona": "friendly, precise American HR business partner.",
+  "twist": "the HR partner asks, “Did anyone ask your team to work unpaid last weekend?”",
+  "pass": "three clear questions; an honest, calm answer to the twist; agrees next steps.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Questions",
+      "good": "Three specific questions",
+      "bands": null
+    },
+    {
+      "area": "Vocabulary",
+      "good": "Exempt, non-exempt, PTO used correctly",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "Honest answer, no blame, asks how to fix it",
+      "bands": null
+    },
+    {
+      "area": "Next step",
+      "good": "A written follow-up agreed",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

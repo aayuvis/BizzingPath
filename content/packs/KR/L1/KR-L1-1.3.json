@@ -1,0 +1,302 @@
+{
+  "id": "KR-L1-1.3",
+  "lens": "KR",
+  "level": "L1",
+  "itemId": "1.3",
+  "title": "No surprises",
+  "meta": {
+    "extra": {},
+    "level": "1 Trusted Contributor",
+    "item": "1.3 No surprises",
+    "itemLabel": "Habit",
+    "time": "8 minutes + role-play",
+    "lens": "South Korea",
+    "unlocks": "“Telling the boss Friday is at risk” role-play",
+    "score": "Risk flagged early, Plan B offered, no blame"
+  },
+  "hook": {
+    "quote": "On Monday you learn the cell supplier will ship late. You and your Korean colleagues work nights to recover quietly, hoping nobody notices. On Thursday the American program manager finds out from the customer. She is angrier about the silence than about the delay.",
+    "prompt": "When do you usually flag a risk?",
+    "buttons": [
+      "Right away",
+      "When I have a fix",
+      "When it’s too late to hide"
+    ]
+  },
+  "cards": [
+    {
+      "id": "KR-L1-1.3-c1",
+      "n": 1,
+      "label": "Card 1: Flag within 24 hours.",
+      "title": "Flag within 24 hours.",
+      "body": [
+        "Ppalli-ppalli culture often tries to fix problems fast and quietly before the boss sees them. In the US, a late surprise breaks trust more than the problem itself. Flag a real risk within one working day."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-L1-1.3-c2",
+      "n": 2,
+      "label": "Card 2: Plan B framing.",
+      "title": "Plan B framing.",
+      "body": [
+        "Flag the risk with an option. “Risk: supplier delay of five days. Plan B: second source, ready in three days, 4% higher cost. I recommend Plan B.”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-L1-1.3-c3",
+      "n": 3,
+      "label": "Card 3: Escalating without blame.",
+      "title": "Escalating without blame.",
+      "body": [
+        "Say what happened, not who failed. “The shipment slipped” not “Mr. Park’s team failed.” Americans hear blame as a warning sign about you."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-L1-1.3-c4",
+      "n": 4,
+      "label": "Card 4: Two bosses, one message.",
+      "title": "Two bosses, one message.",
+      "body": [
+        "Many Korean staff in US units report to both Seoul and a US manager. Tell both the same thing at the same time. If Seoul hears first and the US team hears late, you lose the US team’s trust."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-L1-1.3-c5",
+      "n": 5,
+      "label": "Card 5: Green, yellow, red.",
+      "title": "Green, yellow, red.",
+      "body": [
+        "Use simple status colors. Yellow means “at risk, I have a plan.” Americans like yellow; it shows you’re watching. Going from green to red overnight is the real surprise."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "back-home",
+    "columns": [
+      "Back home",
+      "Here"
+    ],
+    "rows": [
+      [
+        "Fix it quietly before the boss knows",
+        "Flag it within 24 hours"
+      ],
+      [
+        "Report when solved",
+        "Report with Plan B"
+      ],
+      [
+        "Seoul hears first",
+        "Both sides hear together"
+      ],
+      [
+        "Delay is loss of face",
+        "Silence is loss of trust"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "Heads-up: Friday is at risk.",
+      "note": null
+    },
+    {
+      "text": "Risk: X. Impact: Y. Plan B: Z.",
+      "note": null
+    },
+    {
+      "text": "I recommend Plan B. I need your OK by noon.",
+      "note": null
+    },
+    {
+      "text": "We’re yellow on this. Here’s why and what I’m doing.",
+      "note": null
+    },
+    {
+      "text": "No blame here, just facts: the shipment slipped.",
+      "note": null
+    },
+    {
+      "text": "I’ve told Seoul the same thing.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "works nights to hide a delay.",
+      "after": "“Heads-up: five-day supplier delay. Plan B ready.”",
+      "note": null
+    },
+    {
+      "before": "“The Korean supplier team failed.”",
+      "after": "“The shipment slipped five days.”",
+      "note": null
+    },
+    {
+      "before": "green on Monday, red on Thursday.",
+      "after": "yellow on Monday with a plan.",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Woo-jin and the quiet recovery",
+    "body": [
+      "Woo-jin, a supply chain lead at a Korean appliance plant in South Carolina, learned that a key motor shipment from Korea would be a week late. He and two jujaewon colleagues spent four nights reworking the schedule without telling the US planning team. The fix almost worked, but a customer order still slipped, and the American plant manager learned of it from Walmart. In the debrief he told Woo-jin, “I could have helped if I’d known on day one.” On the next delay, Woo-jin sent a yellow status the same afternoon with two options. The plant manager approved air freight in an hour."
+    ],
+    "lesson": "in the US, the early flag is what earns you help.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "KR-L1-1.3-q1",
+      "kind": "mcq",
+      "question": "You learn of a risk Monday. When do you flag it?",
+      "options": [
+        "When fixed",
+        "Within 24 hours"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "KR-L1-1.3-q2",
+      "kind": "mcq",
+      "question": "A good risk flag includes:",
+      "options": [
+        "Blame",
+        "Impact and Plan B"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "KR-L1-1.3-q3",
+      "kind": "mcq",
+      "question": "You report to Seoul and a US manager. Who hears first?",
+      "options": [
+        "Seoul",
+        "Both, at the same time"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "KR-L1-1.3-q4",
+      "kind": "mcq",
+      "question": "“Yellow” status means:",
+      "options": [
+        "Failure",
+        "At risk, with a plan"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "KR-L1-1.3-q5",
+      "kind": "truefalse",
+      "question": "Americans are more upset by delays than by late surprises.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answerIndex": 1,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "KR-L1-1.3-rp",
+    "packId": "KR-L1-1.3",
+    "lens": "KR",
+    "level": "L1",
+    "itemId": "1.3",
+    "scene": "you must tell your American manager that Friday’s delivery is at risk.",
+    "goal": "flag the risk, give Plan B, ask for a decision.",
+    "persona": "calm but demanding American manager.",
+    "twist": "she asks, “How long have you known?” The honest answer is two days.",
+    "pass": "clear risk and plan; honest answer to the twist with a commitment to flag faster.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Timing",
+        "good": "Risk in the first sentence",
+        "bands": null
+      },
+      {
+        "area": "Plan B",
+        "good": "One option, cost and date",
+        "bands": null
+      },
+      {
+        "area": "No blame",
+        "good": "Facts, no names",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“Two days. I should have told you sooner. Next time, same day.”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Write today’s top risk in the Risk, Impact, Plan B format.",
+    "Rate each of your tasks green, yellow or red.",
+    "Say “Heads-up: Friday is at risk” out loud three times."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Flag one risk early, with Plan B, to your US manager and to Seoul at the same time. Log it."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "How fast do you flag risks?",
+    "scale": [
+      "After the fact",
+      "Late",
+      "Within a few days",
+      "Within 24 hours"
+    ],
+    "scaleFromContent": true,
+    "proof": "one logged early flag.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/KR/KR-L1.md",
+    "headingLine": 235,
+    "heading": "Lesson 1.3: No surprises",
+    "v1Number": null
+  },
+  "flags": []
+}

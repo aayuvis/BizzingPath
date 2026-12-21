@@ -1,0 +1,42 @@
+{
+  "id": "CN-L0-0.3-rp",
+  "packId": "CN-L0-0.3",
+  "lens": "CN",
+  "level": "L0",
+  "itemId": "0.3",
+  "scene": "a 1:1 where your manager adds a third project to a full week.",
+  "goal": "give a clean answer and make her choose the priority.",
+  "persona": "warm, fast-talking American manager who says “you’re a rock star, I know you can do it.”",
+  "twist": "she pushes: “Can’t you just squeeze it in?”",
+  "pass": "no “I’ll try”, a clear trade-off offered twice, warm tone.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Clean answer",
+      "good": "Yes with date, no with alternative, or date to confirm",
+      "bands": null
+    },
+    {
+      "area": "Priority question",
+      "good": "Asked within the first two turns",
+      "bands": null
+    },
+    {
+      "area": "Holds under pressure",
+      "good": "Repeats the trade-off, calmly",
+      "bands": null
+    },
+    {
+      "area": "Hedges",
+      "good": "No “try”, “maybe”, “a little difficult”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

@@ -1,0 +1,42 @@
+{
+  "id": "KR-L1-1.9-rp",
+  "packId": "KR-L1-1.9",
+  "lens": "KR",
+  "level": "L1",
+  "itemId": "1.9",
+  "scene": "write a one-page proposal for new equipment for your American director.",
+  "goal": "ask first, problem in numbers, one recommendation, payback, next step.",
+  "persona": "AI reviewer acting as a busy plant director who reads only the top third.",
+  "twist": "the director replies, “Why not just use the old system for another year?”",
+  "pass": "one page; ask in line one; a data-based reply to the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Ask",
+      "good": "Line one",
+      "bands": null
+    },
+    {
+      "area": "Why",
+      "good": "One line with a number",
+      "bands": null
+    },
+    {
+      "area": "Length",
+      "good": "One page",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Another year costs $480,000 in scrap. Payback is 4 months.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

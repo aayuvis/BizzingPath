@@ -1,0 +1,318 @@
+{
+  "id": "KR-L4-4.11",
+  "lens": "KR",
+  "level": "L4",
+  "itemId": "4.11",
+  "title": "Play three moves ahead",
+  "meta": {
+    "extra": {},
+    "level": "4 Global Executive",
+    "item": "4.11 Play three moves ahead",
+    "itemLabel": "Law",
+    "time": "13 minutes + role-play",
+    "lens": "South Korea",
+    "unlocks": "“Strategy review with the CEO” role-play; external map",
+    "score": "Rivals, regulators and politics mapped; scenarios with triggers; foreign-ownership scrutiny planned for"
+  },
+  "hook": {
+    "quote": "In one quarter: federal tax credit rules for EV batteries change, a new tariff is announced, a union files for an election at a sister plant, and immigration enforcement makes national news at a Korean-linked site. Seoul asks for your three-year plan by Friday.",
+    "prompt": "How often do you update your view of the US external environment?",
+    "buttons": [
+      "Monthly",
+      "Yearly",
+      "Only when something happens"
+    ]
+  },
+  "cards": [
+    {
+      "id": "KR-L4-4.11-c1",
+      "n": 1,
+      "label": "Card 1: Mapping rivals, regulators and politics.",
+      "title": "Mapping rivals, regulators and politics.",
+      "body": [
+        "Use the external map: competitors, customers, federal agencies, state governments, unions, local communities, media. For each: what they want, what they could do, what you’ll do. Stay neutral on politics; plan for every outcome."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-L4-4.11-c2",
+      "n": 2,
+      "label": "Card 2: Headquarters strategy.",
+      "title": "Headquarters strategy.",
+      "body": [
+        "Know Seoul’s plan for the US: capacity, customers, timing. Know where decisions really sit: group headquarters, the business unit, and sometimes the owner family. Feed US reality into it early."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-L4-4.11-c3",
+      "n": 3,
+      "label": "Card 3: Scenario planning.",
+      "title": "Scenario planning.",
+      "body": [
+        "Three scenarios for each big variable (incentives, tariffs, EV demand, labor): base, upside, downside. For each, a trigger and a pre-agreed response."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-L4-4.11-c4",
+      "n": 4,
+      "label": "Card 4: Immigration and visa compliance as strategy.",
+      "title": "Immigration and visa compliance as strategy.",
+      "body": [
+        "The 2025 immigration enforcement action at the Hyundai-LG battery site in Georgia, in which many Korean workers were detained, made visa compliance a board-level issue for Korean companies in the US. Build a visa and staffing plan for every Korean specialist on site with immigration counsel. Using the wrong visa category for specialist work creates serious risk. Get counsel; don’t guess."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-L4-4.11-c5",
+      "n": 5,
+      "label": "Card 5: Managing scrutiny of foreign ownership.",
+      "title": "Managing scrutiny of foreign ownership.",
+      "body": [
+        "Foreign-owned plants get extra attention from politicians, media and regulators. Be transparent on local jobs, wages, safety and compliance. Build relationships before you need them."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "back-home",
+    "columns": [
+      "Back home",
+      "Here"
+    ],
+    "rows": [
+      [
+        "Strategy set by group headquarters",
+        "Local variables shape strategy"
+      ],
+      [
+        "Government relations through the group",
+        "State and local relationships owned locally"
+      ],
+      [
+        "Visa logistics handled by admin",
+        "Visa compliance is strategic"
+      ],
+      [
+        "Political shifts slow and predictable",
+        "Policy can change by election or rule"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "Here is our visa and staffing plan for every Korean specialist on site.",
+      "note": null
+    },
+    {
+      "text": "Three scenarios: base, upside, downside, each with a trigger.",
+      "note": null
+    },
+    {
+      "text": "If the credit rules change, our response is X.",
+      "note": null
+    },
+    {
+      "text": "We take no political side. We plan for every outcome.",
+      "note": null
+    },
+    {
+      "text": "Counsel has reviewed every visa category we use.",
+      "note": null
+    },
+    {
+      "text": "Here’s what Seoul needs to know about the US environment this quarter.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "one plan, one forecast.",
+      "after": "three scenarios with triggers.",
+      "note": null
+    },
+    {
+      "before": "visa categories chosen by habit.",
+      "after": "counsel audit of every specialist’s category.",
+      "note": null
+    },
+    {
+      "before": "no state relationships until a crisis.",
+      "after": "quarterly meetings with state economic development.",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Yoon-ho and the visa wake-up",
+    "body": [
+      "After the 2025 immigration enforcement action at a battery site in Georgia, Yoon-ho, the Korean president of another Korean-owned plant in the Southeast, ordered a full review. With immigration counsel, his team audited every Korean specialist’s visa category against the work they actually did, and briefed staff on what each visa allows. Several assignments were restructured. He also briefed the state and his US customer on the review before they asked. When a reporter called months later, Yoon-ho could describe the process in detail."
+    ],
+    "lesson": "in the US, the executive who maps the risks early is the one who stays in control.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "KR-L4-4.11-q1",
+      "kind": "mcq",
+      "question": "The external map includes:",
+      "options": [
+        "Competitors only",
+        "Rivals, regulators, governments, unions, communities, media"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "KR-L4-4.11-q2",
+      "kind": "mcq",
+      "question": "Scenario planning uses:",
+      "options": [
+        "One forecast",
+        "Base, upside, downside with triggers"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "KR-L4-4.11-q3",
+      "kind": "mcq",
+      "question": "Visa categories for specialists should be:",
+      "options": [
+        "Chosen by habit",
+        "Reviewed with immigration counsel"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "KR-L4-4.11-q4",
+      "kind": "mcq",
+      "question": "On politics, the company should:",
+      "options": [
+        "Take sides",
+        "Stay neutral and plan for every outcome"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "KR-L4-4.11-q5",
+      "kind": "mcq",
+      "question": "Foreign-owned plants should respond to scrutiny with:",
+      "options": [
+        "Silence",
+        "Transparency and relationships"
+      ],
+      "answerIndex": 1,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "KR-L4-4.11-rp",
+    "packId": "KR-L4-4.11",
+    "lens": "KR",
+    "level": "L4",
+    "itemId": "4.11",
+    "scene": "a strategy review with your American JV partner CEO and Seoul on video.",
+    "goal": "present the external map, three scenarios and the visa compliance plan.",
+    "persona": "strategic American CEO and a demanding Seoul strategy head.",
+    "twist": "the Seoul strategy head asks, “Why do we need lawyers for every specialist? It slows us down.”",
+    "pass": "clear map and scenarios; calm, factual case for compliance without legal advice of your own.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Map",
+        "good": "Key players and their moves",
+        "bands": null
+      },
+      {
+        "area": "Scenarios",
+        "good": "Three, with triggers",
+        "bands": null
+      },
+      {
+        "area": "Compliance",
+        "good": "Counsel-led visa plan",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“It protects our people and the project. Delays from enforcement cost far more.”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Add one player to the external map.",
+    "Write one trigger and response for a scenario.",
+    "List the visa categories in use at your site and the date counsel last reviewed them."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Build a three-scenario plan for your biggest external variable and review visa compliance with counsel. Log both."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "How prepared are you for external shocks?",
+    "scale": [
+      "Not",
+      "Somewhat",
+      "Mostly",
+      "Fully"
+    ],
+    "scaleFromContent": true,
+    "proof": "external map and scenario plan saved.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/KR/KR-L4.md",
+    "headingLine": 1161,
+    "heading": "Lesson 4.11: Play three moves ahead",
+    "v1Number": null
+  },
+  "flags": [
+    {
+      "kind": "legal_review",
+      "reason": "mentions immigration",
+      "where": "hook, cards[3], story, quiz[2]"
+    },
+    {
+      "kind": "legal_review",
+      "reason": "mentions visas",
+      "where": "cards[3], compare, phrases[0], phrases[4], beforeAfter[1], story, quiz[2], roleplay, dailyDrills[2], assignment"
+    },
+    {
+      "kind": "sensitive_story",
+      "reason": "story references a real 2025 immigration enforcement action",
+      "where": "story"
+    }
+  ]
+}

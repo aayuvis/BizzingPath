@@ -1,0 +1,42 @@
+{
+  "id": "JP-AD-A5-rp",
+  "packId": "JP-AD-A5",
+  "lens": "JP",
+  "level": "AD",
+  "itemId": "A5",
+  "scene": "first video call with a new Japanese counterpart who will help get your proposal approved.",
+  "goal": "build rapport, learn the decision path, and agree how to share drafts.",
+  "persona": "friendly, reserved section manager, Nakamura-san.",
+  "twist": "he says “It may take some time.”",
+  "pass": "decision path mapped, a draft-sharing plan agreed, and a respectful question on the timeline.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Rapport",
+      "good": "A personal question, warm tone",
+      "bands": null
+    },
+    {
+      "area": "Decision path",
+      "good": "Who and in what order",
+      "bands": null
+    },
+    {
+      "area": "Plan",
+      "good": "Early drafts through him",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Thank you. What timeline would be realistic, so I can plan around it?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

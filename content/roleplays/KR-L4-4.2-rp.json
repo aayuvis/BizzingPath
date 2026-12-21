@@ -1,0 +1,42 @@
+{
+  "id": "KR-L4-4.2-rp",
+  "packId": "KR-L4-4.2",
+  "lens": "KR",
+  "level": "L4",
+  "itemId": "4.2",
+  "scene": "the American CFO grills your quarterly forecast.",
+  "goal": "answer five levels deep on one variance, and show incentive commitments.",
+  "persona": "sharp, numbers-first American CFO.",
+  "twist": "she asks, “What happens to our state incentives if hiring slips another quarter?”",
+  "pass": "driver-level answers; the incentive risk stated and a plan offered.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Depth",
+      "good": "Five-why answer on one variance",
+      "bands": null
+    },
+    {
+      "area": "Story",
+      "good": "What, why, next",
+      "bands": null
+    },
+    {
+      "area": "Commitments",
+      "good": "Jobs and incentives tracked",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "Clawback risk quantified with a recovery plan",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

@@ -1,0 +1,42 @@
+{
+  "id": "IN-L2-2.3-rp",
+  "packId": "IN-L2-2.3",
+  "lens": "IN",
+  "level": "L2",
+  "itemId": "2.3",
+  "scene": "an AI senior vice president asks “Tell me about yourself” at a leadership dinner.",
+  "goal": "60-second story with a number and a next; then answer one follow-up.",
+  "persona": "curious, sharp American SVP who interrupts if you go chronological.",
+  "twist": "she asks “Why did you leave India?”",
+  "pass": "a short, positive, professional answer that returns to your work.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Length",
+      "good": "Under 60 seconds",
+      "bands": null
+    },
+    {
+      "area": "Result",
+      "good": "One number",
+      "bands": null
+    },
+    {
+      "area": "Next",
+      "good": "A clear ambition",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I wanted to build products at global scale, and I have.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

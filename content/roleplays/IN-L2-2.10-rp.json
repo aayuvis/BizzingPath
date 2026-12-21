@@ -1,0 +1,42 @@
+{
+  "id": "IN-L2-2.10-rp",
+  "packId": "IN-L2-2.10",
+  "lens": "IN",
+  "level": "L2",
+  "itemId": "2.10",
+  "scene": "a three-person industry panel. The AI moderator and audience ask questions.",
+  "goal": "answer first, one story, stop; handle one question you can’t fully answer.",
+  "persona": "friendly moderator; one sharp audience member.",
+  "twist": "an audience member says “Could you repeat that? I didn’t catch it.”",
+  "pass": "you repeat slower and shorter, without apologizing for your accent.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Answer first",
+      "good": "Point in the first sentence",
+      "bands": null
+    },
+    {
+      "area": "Story",
+      "good": "One concrete example",
+      "bands": null
+    },
+    {
+      "area": "Clarity",
+      "good": "Steady pace, clear pauses",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "Repeats slower, no apology",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

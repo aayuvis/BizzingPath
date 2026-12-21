@@ -1,0 +1,42 @@
+{
+  "id": "IN-L2-2.6-rp",
+  "packId": "IN-L2-2.6",
+  "lens": "IN",
+  "level": "L2",
+  "itemId": "2.6",
+  "scene": "a networking reception at an industry conference.",
+  "goal": "open a conversation with a stranger, learn one thing about them, close with a follow-up.",
+  "persona": "a friendly American director from another company, slightly distracted.",
+  "twist": "she asks “So where are you from originally?”",
+  "pass": "a short, warm answer, then back to her and the conversation.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Open",
+      "good": "A natural, curious question",
+      "bands": null
+    },
+    {
+      "area": "Balance",
+      "good": "She talks more than you",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Bengaluru originally, Dallas for eight years. And you?”",
+      "bands": null
+    },
+    {
+      "area": "Close",
+      "good": "A specific follow-up agreed",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

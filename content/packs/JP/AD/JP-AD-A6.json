@@ -1,0 +1,306 @@
+{
+  "id": "JP-AD-A6",
+  "lens": "JP",
+  "level": "AD",
+  "itemId": "A6",
+  "title": "Praise specifically, criticize privately",
+  "meta": {
+    "extra": {},
+    "level": "American door",
+    "item": "A6 Praise specifically, criticize privately",
+    "itemLabel": "Rule",
+    "time": "9 minutes + role-play",
+    "lens": "Japan",
+    "unlocks": "“Give critical feedback to a senior offshore engineer” role-play",
+    "score": "Feedback private, process-framed, specific, respectful of seniority; praise lands well"
+  },
+  "hook": {
+    "quote": "On a video call with the whole team, you tell Yamamoto-san, a senior engineer with 25 years’ experience, that his test report missed a critical failure. You think you’re being direct and efficient. He goes silent. His team does too. Over the next month, his reports become shorter and more cautious.",
+    "prompt": "Do you give critical feedback in group settings?",
+    "buttons": [
+      "Often",
+      "Sometimes",
+      "Rarely"
+    ]
+  },
+  "cards": [
+    {
+      "id": "JP-AD-A6-c1",
+      "n": 1,
+      "label": "Card 1: Face and dignity.",
+      "title": "Face and dignity.",
+      "body": [
+        "In Japanese workplaces, public criticism can cause deep loss of face, for the person and their team. Seniority adds weight: criticizing a senior engineer in front of juniors is especially damaging. The message may be right; the setting makes it unheard."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "JP-AD-A6-c2",
+      "n": 2,
+      "label": "Card 2: Criticize privately.",
+      "title": "Criticize privately.",
+      "body": [
+        "Give critical feedback one-on-one, or through their manager if appropriate. Never in a group call, a group chat or an email copied to others."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "JP-AD-A6-c3",
+      "n": 3,
+      "label": "Card 3: Frame around the process.",
+      "title": "Frame around the process.",
+      "body": [
+        "Focus on what happened and how to prevent it, not on the person. “The test plan didn’t include the high-temperature case. How can we add it?” rather than “You missed it.” This fits kaizen thinking: improve the process."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "JP-AD-A6-c4",
+      "n": 4,
+      "label": "Card 4: Feedback by country.",
+      "title": "Feedback by country.",
+      "body": [
+        "American directness can sound harsh to Japanese ears. Soften with respect, not with vagueness: acknowledge experience, state the issue clearly, ask for their view. “With your experience, I’d value your view on this gap.”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "JP-AD-A6-c5",
+      "n": 5,
+      "label": "Card 5: Praise that lands.",
+      "title": "Praise that lands.",
+      "body": [
+        "Group praise often lands better than spotlighting one person in public, which can embarrass. Praise the team publicly; thank individuals privately and specifically. “Your team’s root-cause work saved the launch.”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "their-norm",
+    "columns": [
+      "Their norm",
+      "Yours"
+    ],
+    "rows": [
+      [
+        "Criticism private, indirect",
+        "Feedback direct, sometimes public"
+      ],
+      [
+        "Seniority shapes how feedback is given",
+        "Feedback is the same for everyone"
+      ],
+      [
+        "Group praise",
+        "Individual spotlight"
+      ],
+      [
+        "Process-focused improvement",
+        "Person-focused feedback"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "Could we talk one-on-one about the test report?",
+      "note": null
+    },
+    {
+      "text": "The test plan didn’t include the high-temperature case. How can we add it?",
+      "note": null
+    },
+    {
+      "text": "With your experience, I’d value your view on this gap.",
+      "note": null
+    },
+    {
+      "text": "How can we change the process so this doesn’t happen again?",
+      "note": null
+    },
+    {
+      "text": "The team’s work on the launch was excellent.",
+      "note": null
+    },
+    {
+      "text": "Thank you personally for the root-cause analysis.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "(criticizes on a group call)",
+      "after": "(one-on-one) “Could we talk about the test report?”",
+      "note": null
+    },
+    {
+      "before": "“You missed the failure.”",
+      "after": "“The test plan didn’t cover high temperature. How can we add it?”",
+      "note": null
+    },
+    {
+      "before": "(spotlights one junior engineer in front of seniors)",
+      "after": "(praises the team publicly, thanks the engineer privately)",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Yamamoto-san’s test reports",
+    "body": [
+      "David, a quality director in Indiana, criticized Yamamoto-san’s report on a group call. The reports got worse, not better. A Japanese colleague explained what had happened. David asked Yamamoto-san for a private call, apologized for the setting, and asked for his view on how to improve the test process. Yamamoto-san proposed three changes, which David adopted. David praised the team’s new process on the next group call. Yamamoto-san’s reports became the most thorough in the program."
+    ],
+    "lesson": "the same feedback, given privately and framed around the process, gets heard.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "JP-AD-A6-q1",
+      "kind": "mcq",
+      "question": "Where to give critical feedback to a Japanese colleague?",
+      "options": [
+        "Group call",
+        "Privately",
+        "Group email"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "JP-AD-A6-q2",
+      "kind": "mcq",
+      "question": "Frame criticism around?",
+      "options": [
+        "The person",
+        "The process",
+        "Their age"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "JP-AD-A6-q3",
+      "kind": "mcq",
+      "question": "Criticizing a senior engineer in front of juniors is?",
+      "options": [
+        "Efficient",
+        "Especially damaging",
+        "Expected"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "JP-AD-A6-q4",
+      "kind": "mcq",
+      "question": "Praise often lands best as?",
+      "options": [
+        "Group praise publicly, individual thanks privately",
+        "Spotlighting one person publicly only",
+        "No praise"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "JP-AD-A6-q5",
+      "kind": "truefalse",
+      "question": "being direct means giving feedback in front of the whole team.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answerIndex": 1,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "JP-AD-A6-rp",
+    "packId": "JP-AD-A6",
+    "lens": "JP",
+    "level": "AD",
+    "itemId": "A6",
+    "scene": "a private video call with a senior Japanese engineer whose report missed a critical issue.",
+    "goal": "give clear feedback, framed around the process, respectful of his experience, and agree a change.",
+    "persona": "senior, proud, very experienced engineer, Yamamoto-san.",
+    "twist": "he apologizes deeply and says it was entirely his fault.",
+    "pass": "private setting, process framing, respect shown, a change agreed, and a gracious response to the twist.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Setting",
+        "good": "Private",
+        "bands": null
+      },
+      {
+        "area": "Framing",
+        "good": "Process, not person",
+        "bands": null
+      },
+      {
+        "area": "Respect",
+        "good": "Experience acknowledged",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“Thank you. This is a process gap, not a personal one. Let’s fix it together.”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Rewrite one person-focused criticism as a process question.",
+    "Praise one team publicly this week.",
+    "Thank one individual privately and specifically."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Move one piece of critical feedback from a group setting to a private conversation. Log the outcome."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "How well do you protect face when giving feedback?",
+    "scale": [
+      "Poorly",
+      "Sometimes",
+      "Mostly",
+      "Always"
+    ],
+    "scaleFromContent": true,
+    "proof": "one logged private feedback conversation.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/JP/JP-AD.md",
+    "headingLine": 598,
+    "heading": "Lesson A6: Praise specifically, criticize privately",
+    "v1Number": null
+  },
+  "flags": []
+}

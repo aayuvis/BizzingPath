@@ -1,0 +1,42 @@
+{
+  "id": "DE-L1-1.10-rp",
+  "packId": "DE-L1-1.10",
+  "lens": "DE",
+  "level": "L1",
+  "itemId": "1.10",
+  "scene": "your first 30-minute project meeting with five Americans.",
+  "goal": "warm opening, agenda, invite one quiet person, close with actions.",
+  "persona": "a talkative senior engineer, a quiet new hire, three others.",
+  "twist": "the senior engineer goes off topic for five minutes.",
+  "pass": "redirects kindly and stays on time.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Opening",
+      "good": "One warm line",
+      "bands": null
+    },
+    {
+      "area": "Inclusion",
+      "good": "Quiet person invited by name",
+      "bands": null
+    },
+    {
+      "area": "Close",
+      "good": "Actions with owners and dates",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Great point. Let’s park it and pick it up Thursday.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

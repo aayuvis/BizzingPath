@@ -1,0 +1,42 @@
+{
+  "id": "JP-L0-0.6-rp",
+  "packId": "JP-L0-0.6",
+  "lens": "JP",
+  "level": "L0",
+  "itemId": "0.6",
+  "scene": "a six-person video meeting on a product launch. The AI participants talk fast with no gaps.",
+  "goal": "speak in the first ten minutes with a prepared opener, then break in once more before a decision.",
+  "persona": "five American colleagues who talk over each other; a host who never invites quiet people.",
+  "twist": "someone talks over you mid-sentence.",
+  "pass": "two entries, one in the first ten minutes, and you finish your sentence after the interruption.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Early entry",
+      "good": "Within 10 minutes",
+      "bands": null
+    },
+    {
+      "area": "Break-in",
+      "good": "One polite interruption",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Let me finish my point, then over to you.”",
+      "bands": null
+    },
+    {
+      "area": "Voice",
+      "good": "Clear, audible, steady pace",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

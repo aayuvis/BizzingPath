@@ -1,0 +1,42 @@
+{
+  "id": "KR-AD-A6-rp",
+  "packId": "KR-AD-A6",
+  "lens": "KR",
+  "level": "AD",
+  "itemId": "A6",
+  "scene": "give critical feedback to a senior Korean engineer whose report has a major error.",
+  "goal": "private, respectful, clear on the standard, shared fix.",
+  "persona": "proud, experienced Korean senior engineer.",
+  "twist": "he says, “In Korea, this method was always accepted.”",
+  "pass": "face preserved; standard clear; respectful reply to the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Privacy",
+      "good": "One-on-one",
+      "bands": null
+    },
+    {
+      "area": "Respect",
+      "good": "Acknowledges experience",
+      "bands": null
+    },
+    {
+      "area": "Clarity",
+      "good": "Issue and standard stated",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I respect that. Here, the customer requires X. Can we adapt it together?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

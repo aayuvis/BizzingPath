@@ -1,0 +1,311 @@
+{
+  "id": "DE-AD-A2",
+  "lens": "DE",
+  "level": "AD",
+  "itemId": "A2",
+  "title": "Make silence safe",
+  "meta": {
+    "extra": {},
+    "level": "American door",
+    "item": "A2 Make silence safe",
+    "itemLabel": "Rule",
+    "time": "10 minutes + role-play",
+    "lens": "Germany",
+    "unlocks": "Meeting with a quiet team role-play",
+    "score": "Data shared ahead, silence read correctly, written and spoken input invited, pauses left"
+  },
+  "hook": {
+    "quote": "In a video call with the Stuttgart team, you pitch a new plan. Nobody reacts. You fill the silence with more enthusiasm. Afterwards, their lead sends you a two-page email of detailed objections.",
+    "prompt": "What does silence on a call usually mean to you?",
+    "buttons": [
+      "They agree",
+      "They’re lost",
+      "They’re thinking"
+    ]
+  },
+  "cards": [
+    {
+      "id": "DE-AD-A2-c1",
+      "n": 1,
+      "label": "Card 1: German quiet usually means reflection.",
+      "title": "German quiet usually means reflection.",
+      "body": [
+        "Many Germans speak up readily when they have a view. Silence on a call often means they are thinking, or agree and see nothing to add. It rarely means they are lost or shy."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-AD-A2-c2",
+      "n": 2,
+      "label": "Card 2: They come prepared to challenge.",
+      "title": "They come prepared to challenge.",
+      "body": [
+        "German colleagues often expect full data before a meeting so they can analyze it. Surprising them with a new plan in the call gets silence, then written objections later. Send the material two days before."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-AD-A2-c3",
+      "n": 3,
+      "label": "Card 3: Inviting by name.",
+      "title": "Inviting by name.",
+      "body": [
+        "Ask specific people specific questions: “Jan, from a test perspective, what risks do you see?” This works better than “Any thoughts?”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-AD-A2-c4",
+      "n": 4,
+      "label": "Card 4: Written input channels.",
+      "title": "Written input channels.",
+      "body": [
+        "Offer a shared document for comments before and after the call. Many Germans prefer to give detailed input in writing, and the detail is valuable."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-AD-A2-c5",
+      "n": 5,
+      "label": "Card 5: Leaving a pause.",
+      "title": "Leaving a pause.",
+      "body": [
+        "After you ask a question, count to five. Don’t fill silence with more pitch. Enthusiasm does not replace data for a German audience."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-AD-A2-c6",
+      "n": 6,
+      "label": "Card 6: Hearing critique as engagement.",
+      "title": "Hearing critique as engagement.",
+      "body": [
+        "Detailed objections after a meeting mean they took your plan seriously. Thank them, answer point by point, and invite a follow-up call."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "their-norm",
+    "columns": [
+      "Their norm",
+      "Yours"
+    ],
+    "rows": [
+      [
+        "Silence means thinking or agreeing",
+        "Silence means lost or disengaged"
+      ],
+      [
+        "Data before the meeting",
+        "Pitch in the meeting"
+      ],
+      [
+        "Critique shows engagement",
+        "Critique feels negative"
+      ],
+      [
+        "Detailed written input",
+        "Quick spoken reactions"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "The full data is attached; I’d value your challenge in Thursday’s call.",
+      "note": null
+    },
+    {
+      "text": "Jan, from a test perspective, what risks do you see?",
+      "note": null
+    },
+    {
+      "text": "Take a minute. I’m happy to wait.",
+      "note": null
+    },
+    {
+      "text": "Please add comments to the shared doc by Friday.",
+      "note": null
+    },
+    {
+      "text": "Thanks for the detailed objections. Let’s go through them together.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "unveils the plan live.",
+      "after": "sends the data two days ahead.",
+      "note": null
+    },
+    {
+      "before": "“Any thoughts?”",
+      "after": "“Jan, what risks do you see on testing?”",
+      "note": null
+    },
+    {
+      "before": "fills the silence with more enthusiasm.",
+      "after": "waits five seconds.",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Rachel and the Stuttgart call",
+    "body": [
+      "Rachel, a US product director, pitched a new roadmap to the Stuttgart engineering team with energy and no pre-read. Nobody spoke. The next day, the team lead, Jan, sent two pages of objections. Rachel was hurt, then realized every point was useful. For the next plan, she sent the data two days early, asked Jan and two others specific questions in the call, and left pauses. The discussion was lively, and Jan’s team signed off in one meeting."
+    ],
+    "lesson": "with German teams, safe silence comes from data ahead and specific questions, not more energy.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "DE-AD-A2-q1",
+      "kind": "mcq",
+      "question": "German silence in a call often means:",
+      "options": [
+        "Confusion",
+        "Reflection or agreement"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-AD-A2-q2",
+      "kind": "mcq",
+      "question": "Best way to prepare:",
+      "options": [
+        "Surprise them live",
+        "Send data two days ahead"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-AD-A2-q3",
+      "kind": "mcq",
+      "question": "Best question:",
+      "options": [
+        "“Any thoughts?”",
+        "“Jan, what risks do you see on testing?”"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-AD-A2-q4",
+      "kind": "mcq",
+      "question": "A long email of objections after a meeting means:",
+      "options": [
+        "Hostility",
+        "Engagement"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-AD-A2-q5",
+      "kind": "truefalse",
+      "question": "enthusiasm can replace data for a German audience.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answerIndex": 1,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "DE-AD-A2-rp",
+    "packId": "DE-AD-A2",
+    "lens": "DE",
+    "level": "AD",
+    "itemId": "A2",
+    "scene": "run a 45-minute call with a quiet German team on a new plan.",
+    "goal": "pre-read sent, specific questions, pauses, written channel offered.",
+    "persona": "three German engineers who have read the data and have concerns.",
+    "twist": "after your question, 10 seconds of silence.",
+    "pass": "waits, then invites one person by name.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Preparation",
+        "good": "Pre-read referenced",
+        "bands": null
+      },
+      {
+        "area": "Questions",
+        "good": "Specific, by name",
+        "bands": null
+      },
+      {
+        "area": "Pause",
+        "good": "Five seconds or more",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“Take your time. Anna, what’s your first concern?”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Send one pre-read before your next German call.",
+    "Write three specific questions for named people.",
+    "Practice a five-second pause after a question."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Run one meeting with a German team using a pre-read and named questions. Log the result."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "Do you get German input in the meeting, not only after?",
+    "scale": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "scaleFromContent": false,
+    "proof": "one logged meeting.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/DE/DE-AD.md",
+    "headingLine": 128,
+    "heading": "Lesson A2: Make silence safe",
+    "v1Number": null
+  },
+  "flags": []
+}

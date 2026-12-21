@@ -1,0 +1,42 @@
+{
+  "id": "DE-L2-2.1-rp",
+  "packId": "DE-L2-2.1",
+  "lens": "DE",
+  "level": "L2",
+  "itemId": "2.1",
+  "scene": "a 20-minute coffee with your manager’s boss.",
+  "goal": "one strategy question, one result in a sentence, one follow-up offer.",
+  "persona": "a friendly American VP with little time.",
+  "twist": "the VP asks, “What would you change here if you could?”",
+  "pass": "one constructive idea, framed positively, no complaints.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Result",
+      "good": "One line with a number",
+      "bands": null
+    },
+    {
+      "area": "Question",
+      "good": "Shows strategic interest",
+      "bands": null
+    },
+    {
+      "area": "Tone",
+      "good": "Warm, curious",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I’d share test data across plants. Happy to pilot it.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

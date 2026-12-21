@@ -1,0 +1,42 @@
+{
+  "id": "IN-L3-3.3-rp",
+  "packId": "IN-L3-3.3",
+  "lens": "IN",
+  "level": "L3",
+  "itemId": "3.3",
+  "scene": "your four-person AI team is split 2–2 on two vendors.",
+  "goal": "hear both sides briefly, name the decision type, decide in the room, explain why.",
+  "persona": "two strong American engineers on each side; one says “Maybe we should ask your boss.”",
+  "twist": "after you decide, the losing side says “This is a mistake.”",
+  "pass": "you acknowledge, hold the decision, and set a review point.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Type",
+      "good": "Reversible or not, named",
+      "bands": null
+    },
+    {
+      "area": "Decision",
+      "good": "Clear, in the room",
+      "bands": null
+    },
+    {
+      "area": "Reasoning",
+      "good": "Why and what’s given up",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Noted. We’ll review in six weeks with data.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

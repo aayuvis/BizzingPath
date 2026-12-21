@@ -1,0 +1,42 @@
+{
+  "id": "JP-AD-A7-rp",
+  "packId": "JP-AD-A7",
+  "lens": "JP",
+  "level": "AD",
+  "itemId": "A7",
+  "scene": "a technical call with a Japanese engineer explaining a design risk with a strong accent.",
+  "goal": "understand the risk fully, using paraphrase, a kind request to repeat, and a written summary.",
+  "persona": "expert, soft-spoken engineer, Hayashi-san, who apologizes for his English.",
+  "twist": "he says “Sorry, my English is not good.”",
+  "pass": "risk understood and paraphrased, a summary sent, and a supportive answer to the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Clarity",
+      "good": "Risk paraphrased correctly",
+      "bands": null
+    },
+    {
+      "area": "Kindness",
+      "good": "Request to repeat framed on you",
+      "bands": null
+    },
+    {
+      "area": "Writing",
+      "good": "Summary or chat used",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Your English is clear. Your point is important. Please go on.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

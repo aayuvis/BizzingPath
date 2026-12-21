@@ -1,0 +1,42 @@
+{
+  "id": "CN-L2-2.7-rp",
+  "packId": "CN-L2-2.7",
+  "lens": "CN",
+  "level": "L2",
+  "itemId": "2.7",
+  "scene": "a 1:1 where you ask about promotion.",
+  "goal": "get the rubric gap, decode “presence” into two actions, set a monthly check.",
+  "persona": "supportive but vague American manager who says “keep doing what you’re doing”.",
+  "twist": "she says “It’s more of a feeling than a checklist.”",
+  "pass": "asks for examples twice, leaves with a written gap and two actions.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Ask",
+      "good": "Clear, six months ahead",
+      "bands": null
+    },
+    {
+      "area": "Decoding",
+      "good": "One concrete example obtained",
+      "bands": null
+    },
+    {
+      "area": "Plan",
+      "good": "Two actions with dates",
+      "bands": null
+    },
+    {
+      "area": "Follow-up",
+      "good": "Monthly check agreed",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

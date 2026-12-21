@@ -1,0 +1,42 @@
+{
+  "id": "CN-L0-0.5-rp",
+  "packId": "CN-L0-0.5",
+  "lens": "CN",
+  "level": "L0",
+  "itemId": "0.5",
+  "scene": "the CEO stops at your desk during a site visit.",
+  "goal": "introduce yourself by first name, say your name clearly, and name one result in 60 seconds.",
+  "persona": "warm, curious American CEO who asks “So what are you working on?”",
+  "twist": "the CEO mispronounces your name.",
+  "pass": "first name used, a friendly correction, one concrete result.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Address",
+      "good": "First name, no title",
+      "bands": null
+    },
+    {
+      "area": "Name",
+      "good": "Said clearly, corrected kindly",
+      "bands": null
+    },
+    {
+      "area": "Result",
+      "good": "One concrete outcome",
+      "bands": null
+    },
+    {
+      "area": "Length",
+      "good": "Under 60 seconds",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

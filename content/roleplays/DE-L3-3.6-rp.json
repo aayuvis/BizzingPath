@@ -1,0 +1,42 @@
+{
+  "id": "DE-L3-3.6-rp",
+  "packId": "DE-L3-3.6",
+  "lens": "DE",
+  "level": "L3",
+  "itemId": "3.6",
+  "scene": "ask a peer manager for two people for a month.",
+  "goal": "refer to a past give, frame the ask in their interest, agree terms.",
+  "persona": "a friendly but protective American peer under her own deadline.",
+  "twist": "“I really can’t spare anyone in March.”",
+  "pass": "stays warm, offers a trade or a later date, keeps the relationship.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Give",
+      "good": "Past help mentioned lightly",
+      "bands": null
+    },
+    {
+      "area": "Framing",
+      "good": "Benefit to her team",
+      "bands": null
+    },
+    {
+      "area": "Flexibility",
+      "good": "Trade or alternative date",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Understood. What about one person in April, and I lend you my analyst now?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

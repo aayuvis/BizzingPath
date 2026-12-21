@@ -1,0 +1,42 @@
+{
+  "id": "JP-AD-A1-rp",
+  "packId": "JP-AD-A1",
+  "lens": "JP",
+  "level": "AD",
+  "itemId": "A1",
+  "scene": "a video call with a Japanese team lead about a delivery date.",
+  "goal": "decode the hidden no, use open questions, agree a realistic date, confirm in writing.",
+  "persona": "polite, careful Japanese lead, Suzuki-san, who says “hai” often.",
+  "twist": "Suzuki-san says “We will consider it.”",
+  "pass": "the hidden no spotted, two open questions, a realistic date, and a written summary.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Decode",
+      "good": "“Difficult” read as no",
+      "bands": null
+    },
+    {
+      "area": "Questions",
+      "good": "Two open questions",
+      "bands": null
+    },
+    {
+      "area": "Face",
+      "good": "A safe way to say no offered",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Thank you. What would you need to decide, and when?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

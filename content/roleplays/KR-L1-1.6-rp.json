@@ -1,0 +1,42 @@
+{
+  "id": "KR-L1-1.6-rp",
+  "packId": "KR-L1-1.6",
+  "lens": "KR",
+  "level": "L1",
+  "itemId": "1.6",
+  "scene": "a review where an American peer presents your analysis as his.",
+  "goal": "recover credit calmly in the meeting, then follow up in writing.",
+  "persona": "friendly, confident American peer who doesn’t mean harm.",
+  "twist": "he says, “Well, it was a team effort.”",
+  "pass": "credit recovered with facts, no anger, peer still an ally.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Calm",
+      "good": "No accusation",
+      "bands": null
+    },
+    {
+      "area": "Facts",
+      "good": "What you did, with a number",
+      "bands": null
+    },
+    {
+      "area": "Others",
+      "good": "Credits the team’s part too",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Absolutely. My part was the analysis; yours was the trial.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

@@ -1,0 +1,42 @@
+{
+  "id": "CN-L4-4.10-rp",
+  "packId": "CN-L4-4.10",
+  "lens": "CN",
+  "level": "L4",
+  "itemId": "4.10",
+  "scene": "defend your budget to the group CFO on video.",
+  "goal": "show savings, make an ROI case, propose a counter-offer.",
+  "persona": "a disciplined group CFO who says “Every subsidiary says it is special.”",
+  "twist": "he asks “Why are US salaries so high?”",
+  "pass": "data on savings, ROI, a market pay comparison, a credible counter-proposal.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Discipline",
+      "good": "Savings shown first",
+      "bands": null
+    },
+    {
+      "area": "Case",
+      "good": "ROI and payback",
+      "bands": null
+    },
+    {
+      "area": "Translation",
+      "good": "US norms in numbers",
+      "bands": null
+    },
+    {
+      "area": "Counter",
+      "good": "A smaller, specific proposal",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

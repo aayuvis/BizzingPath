@@ -1,0 +1,42 @@
+{
+  "id": "JP-L1-1.9-rp",
+  "packId": "JP-L1-1.9",
+  "lens": "JP",
+  "level": "L1",
+  "itemId": "1.9",
+  "scene": "write a one-page proposal for a new inspection system, then get feedback from an AI VP.",
+  "goal": "problem, proposal, cost, benefit, risk and ask on one page, with a three-line summary.",
+  "persona": "busy VP who reads only the first five lines.",
+  "twist": "the VP asks “What happens if we don’t do this?”",
+  "pass": "one page, ask in the summary, a clear cost-of-inaction answer.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Summary",
+      "good": "Three lines, decision-ready",
+      "bands": null
+    },
+    {
+      "area": "Length",
+      "good": "One page",
+      "bands": null
+    },
+    {
+      "area": "Numbers",
+      "good": "Cost and benefit quantified",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“We keep losing $40,000 a month in scrap.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

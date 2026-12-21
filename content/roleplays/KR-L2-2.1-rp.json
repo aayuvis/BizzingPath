@@ -1,0 +1,42 @@
+{
+  "id": "KR-L2-2.1-rp",
+  "packId": "KR-L2-2.1",
+  "lens": "KR",
+  "level": "L2",
+  "itemId": "2.1",
+  "scene": "a 20-minute skip-level coffee with your manager’s American boss.",
+  "goal": "share one result, ask what matters to her, ask one piece of advice.",
+  "persona": "friendly, busy American VP who likes clear people.",
+  "twist": "she asks, “What would you do differently on this team?”",
+  "pass": "one result with a number; a smart question; a constructive answer to the twist that doesn’t criticize your boss.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Result",
+      "good": "One, with a number",
+      "bands": null
+    },
+    {
+      "area": "Curiosity",
+      "good": "One question about her priorities",
+      "bands": null
+    },
+    {
+      "area": "Advice",
+      "good": "One specific ask",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "Constructive idea, no blame",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

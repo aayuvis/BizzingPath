@@ -1,0 +1,308 @@
+{
+  "id": "CN-AD-A2",
+  "lens": "CN",
+  "level": "AD",
+  "itemId": "A2",
+  "title": "Make silence safe",
+  "meta": {
+    "extra": {},
+    "level": "American door",
+    "item": "A2 Make silence safe",
+    "itemLabel": "Rule",
+    "time": "8 minutes + role-play",
+    "lens": "China",
+    "unlocks": "“Run a meeting with a quiet team” role-play",
+    "score": "Question sent ahead, names invited kindly, pause held, written channel offered"
+  },
+  "hook": {
+    "quote": "You ask your mixed team: “Any thoughts?” Your American reports jump in. Your three China-born engineers say nothing. Afterward, one of them sends you a detailed message with the best idea of the day.",
+    "prompt": "Why didn’t she say it in the meeting?",
+    "buttons": [
+      "Shy",
+      "Respect for hierarchy",
+      "No chance to speak"
+    ]
+  },
+  "cards": [
+    {
+      "id": "CN-AD-A2-c1",
+      "n": 1,
+      "label": "Card 1: Silence is often respect.",
+      "title": "Silence is often respect.",
+      "body": [
+        "In many Chinese workplaces, junior staff rarely contradict or interrupt seniors in open meetings. Several seconds of pause before speaking can be respect. Constant talk can look like showing off."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-AD-A2-c2",
+      "n": 2,
+      "label": "Card 2: Inviting by name, kindly.",
+      "title": "Inviting by name, kindly.",
+      "body": [
+        "“Mei, you know the data best. What do you see?” Ask an easy, specific question first. Never put someone on the spot to disagree with a senior in public."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-AD-A2-c3",
+      "n": 3,
+      "label": "Card 3: Send the question a day ahead.",
+      "title": "Send the question a day ahead.",
+      "body": [
+        "“Tomorrow I’ll ask: which option do you prefer, and why?” Time to prepare turns silence into a strong contribution."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-AD-A2-c4",
+      "n": 4,
+      "label": "Card 4: Written input channels.",
+      "title": "Written input channels.",
+      "body": [
+        "Use a doc, a poll or the meeting chat. Many China-born professionals give their sharpest input in writing. Then credit it in the room: “Mei’s note changed my mind.”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-AD-A2-c5",
+      "n": 5,
+      "label": "Card 5: Leaving a pause.",
+      "title": "Leaving a pause.",
+      "body": [
+        "After a question, count to seven before you speak again. Americans often fill silence within two seconds, which shuts out people who think first."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "their-norm",
+    "columns": [
+      "Their norm",
+      "Yours"
+    ],
+    "rows": [
+      [
+        "Wait to be invited",
+        "Jump in"
+      ],
+      [
+        "Pause before speaking",
+        "Fill silence fast"
+      ],
+      [
+        "Disagree privately",
+        "Disagree in the room"
+      ],
+      [
+        "Written input is safer",
+        "Spoken input counts more"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "Mei, you know the data best. What do you see?",
+      "note": null
+    },
+    {
+      "text": "Tomorrow I’ll ask which option you prefer.",
+      "note": null
+    },
+    {
+      "text": "Drop your thoughts in the doc. I’ll read them all.",
+      "note": null
+    },
+    {
+      "text": "Let’s hear from someone we haven’t heard from yet.",
+      "note": null
+    },
+    {
+      "text": "Mei’s note changed my mind. Here’s why.",
+      "note": null
+    },
+    {
+      "text": "(Count to seven.)",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "“Any thoughts?” then moves on.",
+      "after": "the question sent a day ahead, then invites by name.",
+      "note": null
+    },
+    {
+      "before": "reads silence as no opinion.",
+      "after": "offers a written channel and credits it.",
+      "note": null
+    },
+    {
+      "before": "fills every pause.",
+      "after": "waits seven seconds.",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Jenna and the quiet engineers",
+    "body": [
+      "Jenna, an engineering director in Seattle, thought her three China-born engineers had little to say in design reviews. One of them, Xinyi, sent long, sharp messages after each meeting. Jenna started posting the review question a day ahead and opening with written input in a shared doc. She called on Xinyi first, with a question about the data. Within a month, Xinyi was presenting her own design options, and Jenna named her tech lead for the next project."
+    ],
+    "lesson": "a quiet colleague often has the best idea in the room. Give it a safe way in.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "CN-AD-A2-q1",
+      "kind": "mcq",
+      "question": "A China-born colleague is silent in meetings. Likely reason?",
+      "options": [
+        "No ideas",
+        "Respect for hierarchy and no safe entry",
+        "Not interested"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "CN-AD-A2-q2",
+      "kind": "mcq",
+      "question": "Best way to invite them?",
+      "options": [
+        "“Do you disagree with the VP?”",
+        "A specific, easy question by name",
+        "Ignore them"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "CN-AD-A2-q3",
+      "kind": "mcq",
+      "question": "Sending the question a day ahead helps because:",
+      "options": [
+        "It gives time to prepare",
+        "It shortens the meeting",
+        "It’s required"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "CN-AD-A2-q4",
+      "kind": "mcq",
+      "question": "After asking a question, wait:",
+      "options": [
+        "1 second",
+        "About 7 seconds",
+        "A minute"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "CN-AD-A2-q5",
+      "kind": "truefalse",
+      "question": "written input should be credited in the room.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answerIndex": 0,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "CN-AD-A2-rp",
+    "packId": "CN-AD-A2",
+    "lens": "CN",
+    "level": "AD",
+    "itemId": "A2",
+    "scene": "a design review with four Americans and three China-born engineers.",
+    "goal": "get input from every person at least once.",
+    "persona": "talkative American engineers and quiet, expert China-born engineers.",
+    "twist": "a senior American engineer keeps answering for others.",
+    "pass": "names invited kindly, a pause held, a written channel used, the senior engineer redirected politely.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Invitation",
+        "good": "By name, specific question",
+        "bands": null
+      },
+      {
+        "area": "Pause",
+        "good": "Held seven seconds",
+        "bands": null
+      },
+      {
+        "area": "Channel",
+        "good": "Written input offered",
+        "bands": null
+      },
+      {
+        "area": "Redirect",
+        "good": "“Let’s hear from Xinyi first”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Send tomorrow’s key question a day ahead.",
+    "Count to seven after one question today.",
+    "Set up a shared doc for written input.",
+    "Credit one written idea in a meeting.",
+    "Note who hasn’t spoken in your last meeting."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Run one meeting with the question sent ahead and a written channel. Log who contributed."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "How safe is silence on your team?",
+    "scale": [
+      "Not at all",
+      "Somewhat",
+      "Mostly",
+      "Fully"
+    ],
+    "scaleFromContent": true,
+    "proof": "every team member contributing in one logged meeting.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/CN/CN-AD.md",
+    "headingLine": 130,
+    "heading": "Lesson A2: Make silence safe",
+    "v1Number": null
+  },
+  "flags": []
+}

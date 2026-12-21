@@ -1,0 +1,42 @@
+{
+  "id": "JP-L2-2.1-rp",
+  "packId": "JP-L2-2.1",
+  "lens": "JP",
+  "level": "L2",
+  "itemId": "2.1",
+  "scene": "a 20-minute coffee with your skip-level, the American VP of operations.",
+  "goal": "share one result, ask one question about her priorities, offer one idea and agree a follow-up.",
+  "persona": "friendly, busy VP who appreciates directness.",
+  "twist": "she asks “What would you do differently if you ran this plant?”",
+  "pass": "result with a number, a real question, an idea, and a confident answer to the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Result",
+      "good": "One, with a number",
+      "bands": null
+    },
+    {
+      "area": "Question",
+      "good": "About her priorities",
+      "bands": null
+    },
+    {
+      "area": "Follow-up",
+      "good": "A clear next step",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "One concrete change, with a reason",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

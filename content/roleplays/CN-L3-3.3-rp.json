@@ -1,0 +1,42 @@
+{
+  "id": "CN-L3-3.3-rp",
+  "packId": "CN-L3-3.3",
+  "lens": "CN",
+  "level": "L3",
+  "itemId": "3.3",
+  "scene": "your team is split 3-3 on two options.",
+  "goal": "hear both sides, decide in the room, explain, set a revisit date.",
+  "persona": "two passionate American leads who both want to win.",
+  "twist": "the losing lead says “Shouldn’t we ask your boss?”",
+  "pass": "decision made, both sides acknowledged, authority owned calmly.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Decision",
+      "good": "Made in the room",
+      "bands": null
+    },
+    {
+      "area": "Reasoning",
+      "good": "Clear why",
+      "bands": null
+    },
+    {
+      "area": "Respect",
+      "good": "Losing side acknowledged",
+      "bands": null
+    },
+    {
+      "area": "Ownership",
+      "good": "“This is my call”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

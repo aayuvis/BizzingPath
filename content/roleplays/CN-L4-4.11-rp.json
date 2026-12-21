@@ -1,0 +1,42 @@
+{
+  "id": "CN-L4-4.11-rp",
+  "packId": "CN-L4-4.11",
+  "lens": "CN",
+  "level": "L4",
+  "itemId": "4.11",
+  "scene": "a strategy review with your CEO or board chair.",
+  "goal": "present the external map and three scenarios, each with a move.",
+  "persona": "a strategic American CEO who asks “What’s our worst case, honestly?”",
+  "twist": "she asks “Will headquarters back us if scenario C happens?”",
+  "pass": "clear scenarios, honest worst case, a plan to secure headquarters’ commitment, no political opinion.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Map",
+      "good": "Forces listed and ranked",
+      "bands": null
+    },
+    {
+      "area": "Scenarios",
+      "good": "Three, each with a trigger and move",
+      "bands": null
+    },
+    {
+      "area": "Candor",
+      "good": "Honest worst case",
+      "bands": null
+    },
+    {
+      "area": "Neutrality",
+      "good": "Business, not politics",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

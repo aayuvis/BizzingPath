@@ -1,0 +1,42 @@
+{
+  "id": "JP-L4-4.5-rp",
+  "packId": "JP-L4-4.5",
+  "lens": "JP",
+  "level": "L4",
+  "itemId": "4.5",
+  "scene": "negotiating a supply partnership with a US company’s VP of procurement.",
+  "goal": "anchor with data, trade concessions, use silence after your number, and commit to a consult date.",
+  "persona": "fast, friendly, hard-bargaining American VP with a quarter-end deadline.",
+  "twist": "“If you can’t sign by Friday, we’ll go with your competitor.”",
+  "pass": "anchor first, one traded concession, deliberate silence, and a dated answer to the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Preparation",
+      "good": "Walk-away and target set",
+      "bands": null
+    },
+    {
+      "area": "Anchor",
+      "good": "First number, with data",
+      "bands": null
+    },
+    {
+      "area": "Concessions",
+      "good": "Every give gets a get",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“We’ll have Tokyo’s answer Thursday. What’s behind your Friday date?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

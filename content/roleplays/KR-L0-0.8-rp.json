@@ -1,0 +1,42 @@
+{
+  "id": "KR-L0-0.8-rp",
+  "packId": "KR-L0-0.8",
+  "lens": "KR",
+  "level": "L0",
+  "itemId": "0.8",
+  "scene": "five short coffee-line chats with different AI colleagues: a technician from rural Georgia, an HR partner, a West Coast engineer, a plant director, a new hire.",
+  "goal": "in each chat, ask, share, ask, and keep it under two minutes.",
+  "persona": "friendly Americans with different regional styles.",
+  "twist": "one colleague asks, “So how long are you here for? Are you going back to Korea?”",
+  "pass": "all five chats use ask-share-ask; no off-limits topics; a calm, light answer to the twist that shares only what you’re comfortable with.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Ask",
+      "good": "Open question to start",
+      "bands": null
+    },
+    {
+      "area": "Share",
+      "good": "One personal detail",
+      "bands": null
+    },
+    {
+      "area": "Follow-up",
+      "good": "Second question that shows listening",
+      "bands": null
+    },
+    {
+      "area": "Topics",
+      "good": "None from the off-limits list",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

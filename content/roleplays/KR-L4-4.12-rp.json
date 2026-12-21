@@ -1,0 +1,42 @@
+{
+  "id": "KR-L4-4.12-rp",
+  "packId": "KR-L4-4.12",
+  "lens": "KR",
+  "level": "L4",
+  "itemId": "4.12",
+  "scene": "negotiate your own package for a local US regional CEO role after your assignment.",
+  "goal": "discuss base, bonus, long-term incentives and severance, and state that advisers will review.",
+  "persona": "polite but firm Korean group HR head and a US board compensation chair.",
+  "twist": "the group HR head says, “Assignees usually accept the standard package.”",
+  "pass": "clear priorities; calm negotiation; no commitment before adviser review.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Priorities",
+      "good": "Top two terms named",
+      "bands": null
+    },
+    {
+      "area": "Market",
+      "good": "Market data referenced",
+      "bands": null
+    },
+    {
+      "area": "Advisers",
+      "good": "Review before signing",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I understand. This is a local US role, so I’d like it benchmarked to US market.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

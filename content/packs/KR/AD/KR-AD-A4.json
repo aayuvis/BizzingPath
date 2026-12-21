@@ -1,0 +1,302 @@
+{
+  "id": "KR-AD-A4",
+  "lens": "KR",
+  "level": "AD",
+  "itemId": "A4",
+  "title": "Share the bad hours",
+  "meta": {
+    "extra": {},
+    "level": "American door",
+    "item": "A4 Share the bad hours",
+    "itemLabel": "Rule",
+    "time": "8 minutes + planning task",
+    "lens": "South Korea",
+    "unlocks": "“Plan a global team calendar” task; time-zone planner",
+    "score": "Fair rotation, async norms, Korean holidays in the calendar"
+  },
+  "hook": {
+    "quote": "Your weekly sync with the Seoul team is at 9am Eastern, which is 11pm in Seoul. It has been that way for two years. A Korean colleague mentions in passing that he hasn’t had dinner with his kids on a Tuesday since the project began.",
+    "prompt": "Who takes the late calls on your Korea team?",
+    "buttons": [
+      "Mostly them",
+      "Mostly us",
+      "We rotate"
+    ]
+  },
+  "cards": [
+    {
+      "id": "KR-AD-A4-c1",
+      "n": 1,
+      "label": "Card 1: The gap.",
+      "title": "The gap.",
+      "body": [
+        "Korea is 13 to 17 hours ahead of the US, depending on your time zone and daylight saving. Your morning is Seoul’s late night; your evening is Seoul’s morning. There is no slot that’s good for both."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-AD-A4-c2",
+      "n": 2,
+      "label": "Card 2: Rotation schedules.",
+      "title": "Rotation schedules.",
+      "body": [
+        "Rotate the bad hour: one month the US takes the early-evening slot (Seoul’s morning), the next month Seoul takes the late-night slot. Korean colleagues rarely ask for this. Offer it."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-AD-A4-c3",
+      "n": 3,
+      "label": "Card 3: Async norms.",
+      "title": "Async norms.",
+      "body": [
+        "Cut live meetings in half with written updates: a daily handoff note from each side, decisions logged in a shared doc, and a 24-hour response norm."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-AD-A4-c4",
+      "n": 4,
+      "label": "Card 4: Respecting holidays.",
+      "title": "Respecting holidays.",
+      "body": [
+        "Seollal (Lunar New Year) and Chuseok (the autumn harvest festival) are multi-day holidays when much of Korea travels to family. Dates move with the lunar calendar; put them in the shared calendar each year. Many Korean firms also take summer vacation in late July or early August. Avoid launches and big asks in those weeks."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-AD-A4-c5",
+      "n": 5,
+      "label": "Card 5: Don’t confuse late calls with commitment.",
+      "title": "Don’t confuse late calls with commitment.",
+      "body": [
+        "Korean colleagues may take every late call without complaint. That doesn’t mean it’s sustainable. Burnout shows up later as errors and attrition."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "their-norm",
+    "columns": [
+      "Their norm",
+      "Yours"
+    ],
+    "rows": [
+      [
+        "Accept late calls without complaint",
+        "Expect people to speak up"
+      ],
+      [
+        "Seollal and Chuseok are major holidays",
+        "Thanksgiving and Christmas are"
+      ],
+      [
+        "Long hours show commitment",
+        "Rotation shows fairness"
+      ],
+      [
+        "Calls over KakaoTalk any time",
+        "Calls in agreed windows"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "Let’s rotate the late slot monthly.",
+      "note": null
+    },
+    {
+      "text": "This month we’ll take the evening slot.",
+      "note": null
+    },
+    {
+      "text": "Can we move this update to the shared doc instead of a call?",
+      "note": null
+    },
+    {
+      "text": "Happy Chuseok to you and your family.",
+      "note": null
+    },
+    {
+      "text": "We won’t schedule anything during Seollal week.",
+      "note": null
+    },
+    {
+      "text": "Is this time hard for your team? Please tell us.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "every sync at Seoul’s 11pm.",
+      "after": "monthly rotation.",
+      "note": null
+    },
+    {
+      "before": "a launch scheduled for Chuseok week.",
+      "after": "holidays in the shared calendar first.",
+      "note": null
+    },
+    {
+      "before": "three weekly calls.",
+      "after": "one call plus daily written handoffs.",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Ben and the Tuesday calls",
+    "body": [
+      "Ben, an American program manager at a US automaker, ran a weekly call with a Korean battery supplier’s Seoul team at 9am Detroit time, late night in Seoul. The Korean lead, Sung-min, never complained. When Ben learned the call had cost Sung-min every Tuesday evening with his family for two years, he proposed a monthly rotation and moved status updates to a shared doc. Call time dropped by half. Sung-min’s team started flagging issues earlier, and Ben noticed the quality of their updates rose."
+    ],
+    "lesson": "sharing the bad hours is a small act that builds a lot of trust.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "KR-AD-A4-q1",
+      "kind": "mcq",
+      "question": "Korea is ahead of the US by:",
+      "options": [
+        "3 to 5 hours",
+        "13 to 17 hours"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "KR-AD-A4-q2",
+      "kind": "mcq",
+      "question": "A fair schedule:",
+      "options": [
+        "Always Seoul’s night",
+        "Rotates the bad hour"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "KR-AD-A4-q3",
+      "kind": "mcq",
+      "question": "Seollal and Chuseok are:",
+      "options": [
+        "Minor days",
+        "Major multi-day holidays"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "KR-AD-A4-q4",
+      "kind": "mcq",
+      "question": "Korean colleagues take late calls without complaint. This means:",
+      "options": [
+        "It’s fine",
+        "Ask and offer rotation"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "KR-AD-A4-q5",
+      "kind": "mcq",
+      "question": "Async norms include:",
+      "options": [
+        "Daily handoff notes",
+        "More calls"
+      ],
+      "answerIndex": 0,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "KR-AD-A4-rp",
+    "packId": "KR-AD-A4",
+    "lens": "KR",
+    "level": "AD",
+    "itemId": "A4",
+    "scene": "plan a quarterly team calendar with your Korean counterpart.",
+    "goal": "agree a rotation, add Korean and US holidays, set async norms.",
+    "persona": "polite Korean team lead who insists late calls are fine.",
+    "twist": "he says, “No problem, we are used to it.”",
+    "pass": "rotation agreed despite the twist; holidays added; async norms set.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Fairness",
+        "good": "Rotation proposed and agreed",
+        "bands": null
+      },
+      {
+        "area": "Holidays",
+        "good": "Seollal, Chuseok, summer break added",
+        "bands": null
+      },
+      {
+        "area": "Async",
+        "good": "Handoff and response norms",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“I appreciate that. We’d still like to share the late slot.”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Add Seollal and Chuseok to your calendar for next year.",
+    "Use the time-zone planner for your next meeting.",
+    "Replace one call with a written update."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Propose a rotation for your Korea meetings and add Korean holidays to the team calendar. Log the response."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "Is the time-zone burden shared fairly on your team?",
+    "scale": [
+      "No",
+      "Partly",
+      "Mostly",
+      "Yes"
+    ],
+    "scaleFromContent": true,
+    "proof": "rotation and holiday calendar saved.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/KR/KR-AD.md",
+    "headingLine": 350,
+    "heading": "Lesson A4: Share the bad hours",
+    "v1Number": null
+  },
+  "flags": []
+}

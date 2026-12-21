@@ -1,0 +1,42 @@
+{
+  "id": "CN-L2-2.2-rp",
+  "packId": "CN-L2-2.2",
+  "lens": "CN",
+  "level": "L2",
+  "itemId": "2.2",
+  "scene": "a 1:1 with a VP whose project you helped deliver.",
+  "goal": "ask for sponsorship clearly and learn what she would need to see.",
+  "persona": "warm but careful American VP who doesn’t commit lightly.",
+  "twist": "she says “I don’t know your work well enough yet.”",
+  "pass": "clear ask, three results offered, a plan to earn her support.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Ask",
+      "good": "Direct and respectful",
+      "bands": null
+    },
+    {
+      "area": "Evidence",
+      "good": "Three results",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“What would you need to see?”",
+      "bands": null
+    },
+    {
+      "area": "Follow-up",
+      "good": "Quarterly update promised",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

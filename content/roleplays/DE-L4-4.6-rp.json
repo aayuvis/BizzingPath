@@ -1,0 +1,42 @@
+{
+  "id": "DE-L4-4.6-rp",
+  "packId": "DE-L4-4.6",
+  "lens": "DE",
+  "level": "L4",
+  "itemId": "4.6",
+  "scene": "a peer executive resists your restructuring plan.",
+  "goal": "hold your core, flex on one point, keep the relationship.",
+  "persona": "a popular American sales president, protective of her team.",
+  "twist": "“You Germans just don’t get how customers work here.”",
+  "pass": "no sarcasm, no defense of Germany; curiosity, then a concrete flex.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Core",
+      "good": "Held calmly",
+      "bands": null
+    },
+    {
+      "area": "Flex",
+      "good": "One real concession",
+      "bands": null
+    },
+    {
+      "area": "Warmth",
+      "good": "Names, curiosity",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Teach me. What would customers need during the move?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

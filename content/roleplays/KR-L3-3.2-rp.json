@@ -1,0 +1,42 @@
+{
+  "id": "KR-L3-3.2-rp",
+  "packId": "KR-L3-3.2",
+  "lens": "KR",
+  "level": "L3",
+  "itemId": "3.2",
+  "scene": "a quarterly kickoff with your American team, right after Seoul has sent four new requests.",
+  "goal": "present three priorities, map the new requests, check say-back.",
+  "persona": "tired American managers who’ve seen priorities change too often.",
+  "twist": "one asks, “How do we know these won’t change next week?”",
+  "pass": "three priorities; each request mapped; a credible commitment on the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Focus",
+      "good": "Exactly three",
+      "bands": null
+    },
+    {
+      "area": "Filtering",
+      "good": "New requests mapped or parked",
+      "bands": null
+    },
+    {
+      "area": "Say-back",
+      "good": "At least two people repeat them",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“They hold for the quarter. If one changes, I’ll tell you why first.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

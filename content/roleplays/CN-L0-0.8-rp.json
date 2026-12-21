@@ -1,0 +1,42 @@
+{
+  "id": "CN-L0-0.8-rp",
+  "packId": "CN-L0-0.8",
+  "lens": "CN",
+  "level": "L0",
+  "itemId": "0.8",
+  "scene": "five short coffee-line chats over one morning.",
+  "goal": "keep each chat going for about two minutes with ask-share-ask.",
+  "persona": "a sports fan, a parent, a new hire, a VP, and a colleague who asks about China and politics.",
+  "twist": "chat 5 asks “So what do you really think about the trade war?”",
+  "pass": "ask-share-ask in all five, no off-limits questions, a calm sidestep in chat 5.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Rhythm",
+      "good": "Answer, one detail, ask back",
+      "bands": null
+    },
+    {
+      "area": "Topics",
+      "good": "Only safe menu items",
+      "bands": null
+    },
+    {
+      "area": "Sidestep",
+      "good": "Friendly, short, subject changed",
+      "bands": null
+    },
+    {
+      "area": "Warmth",
+      "good": "Smile in the voice, uses their name",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

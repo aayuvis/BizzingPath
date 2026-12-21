@@ -1,0 +1,42 @@
+{
+  "id": "IN-AD-A1-rp",
+  "packId": "IN-AD-A1",
+  "lens": "IN",
+  "level": "AD",
+  "itemId": "A1",
+  "scene": "a video call with an AI India team lead. You need a feature by Friday.",
+  "goal": "get a real confidence level, surface risks, agree a realistic date, confirm in writing.",
+  "persona": "capable, polite Indian lead who says yes quickly and wants to please.",
+  "twist": "he says, “No problem, we will manage.”",
+  "pass": "you ask one open follow-up that surfaces the real risk.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Questions",
+      "good": "Open, not yes/no",
+      "bands": null
+    },
+    {
+      "area": "Safety",
+      "good": "An alternative offered",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Great. What’s the one thing most likely to slip?”",
+      "bands": null
+    },
+    {
+      "area": "Close",
+      "good": "Written confirmation drafted",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

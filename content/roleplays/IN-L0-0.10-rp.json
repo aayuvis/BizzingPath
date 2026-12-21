@@ -1,0 +1,18 @@
+{
+  "id": "IN-L0-0.10-rp",
+  "packId": "IN-L0-0.10",
+  "lens": "IN",
+  "level": "L0",
+  "itemId": "0.10",
+  "scene": "a call with an AI HR partner during open enrollment.",
+  "goal": "get clear answers on health plan choice, 401(k) match and vesting, and the review calendar.",
+  "persona": null,
+  "twist": null,
+  "pass": "three questions asked clearly, answers summarized back in one sentence each.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [],
+  "rubricColumns": [],
+  "extra": {}
+}

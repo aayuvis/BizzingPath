@@ -1,0 +1,335 @@
+{
+  "id": "CN-L3-3.10",
+  "lens": "CN",
+  "level": "L3",
+  "itemId": "3.10",
+  "title": "Make tough calls fast, and fairly",
+  "meta": {
+    "extra": {},
+    "level": "3 Manager",
+    "item": "3.10 Make tough calls fast, and fairly",
+    "itemLabel": "Law",
+    "time": "12 minutes + role-play",
+    "lens": "China",
+    "unlocks": "“Deliver a performance warning” role-play; HR checklist",
+    "score": "Direct, specific feedback; HR involved first; no protected topics mentioned"
+  },
+  "hook": {
+    "quote": "A report’s work has missed the bar for three months. Instead of saying so, you quietly give the important tasks to someone else, as managers often do at home. Six months later, you ask HR to let him go. HR asks: “Where’s the documentation?” There is none.",
+    "prompt": "Did he know he was failing?",
+    "buttons": [
+      "Probably",
+      "Probably not",
+      "No"
+    ]
+  },
+  "cards": [
+    {
+      "id": "CN-L3-3.10-c1",
+      "n": 1,
+      "label": "Card 1: American-style feedback.",
+      "title": "American-style feedback.",
+      "body": [
+        "Indirect criticism, hinting or reassigning work doesn’t register as feedback in the US, and leaves no record. Say it plainly and privately: “Your last two releases missed the bar. Here’s what good looks like, and I’ll check in Friday.”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-L3-3.10-c2",
+      "n": 2,
+      "label": "Card 2: Two clear chances, documented.",
+      "title": "Two clear chances, documented.",
+      "body": [
+        "Give specific feedback, a clear expectation and a time frame. Write a short summary after each conversation. If it doesn’t improve, give a second, more formal chance. Then decide."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-L3-3.10-c3",
+      "n": 3,
+      "label": "Card 3: Performance plans.",
+      "title": "Performance plans.",
+      "body": [
+        "A performance improvement plan (PIP) sets measurable goals, support and a deadline. Write it with HR. Make the goals achievable, and mean it: some people do recover."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-L3-3.10-c4",
+      "n": 4,
+      "label": "Card 4: Exits within US law.",
+      "title": "Exits within US law.",
+      "body": [
+        "At-will employment does not mean any reason is allowed. Exits must follow company policy and anti-discrimination law. Talk to HR before any warning, and HR or an employment attorney before any exit."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-L3-3.10-c5",
+      "n": 5,
+      "label": "Card 5: What you can never say.",
+      "title": "What you can never say.",
+      "body": [
+        "Never refer to age, family plans, pregnancy, religion, disability, national origin, race, accent or visa status in feedback or decisions. Stick to the work and its impact."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-L3-3.10-c6",
+      "n": 6,
+      "label": "Card 6: Working with HR.",
+      "title": "Working with HR.",
+      "body": [
+        "HR is your partner, not an obstacle. Bring dates, examples and what you’ve tried. Ask: “What do I need to document, and what’s the process here?”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "back-home",
+    "columns": [
+      "Back home",
+      "Here"
+    ],
+    "rows": [
+      [
+        "Hint, reassign, move sideways",
+        "Say it directly and privately"
+      ],
+      [
+        "No paper trail",
+        "Document every step"
+      ],
+      [
+        "Avoid, then act suddenly",
+        "Two clear chances, then decide"
+      ],
+      [
+        "HR handles admin",
+        "HR is involved from the start"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "Your last two releases missed the bar. Here’s what good looks like.",
+      "note": null
+    },
+    {
+      "text": "I’ll check in Friday on progress.",
+      "note": null
+    },
+    {
+      "text": "I want you to succeed here. This is what needs to change.",
+      "note": null
+    },
+    {
+      "text": "I’ll send a short summary of what we agreed.",
+      "note": null
+    },
+    {
+      "text": "HR, what do I need to document, and what’s the process?",
+      "note": null
+    },
+    {
+      "text": "This is about the work and its impact.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "quietly reassigns tasks.",
+      "after": "“Your last two releases missed the bar. Here’s the standard.”",
+      "note": null
+    },
+    {
+      "before": "no notes.",
+      "after": "a dated summary email after each feedback talk.",
+      "note": null
+    },
+    {
+      "before": "“Maybe with your family situation it’s hard right now.”",
+      "after": "“Let’s focus on the deliverables and what support you need.”",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Feng’s sideways move",
+    "body": [
+      "Feng, an operations manager from Hefei at a Chinese-owned appliance plant in South Carolina, had a supervisor who kept missing safety checks. Feng, uncomfortable with confrontation, moved him to a smaller line without explanation. The supervisor felt demoted and complained to HR of unfair treatment. HR asked Feng for feedback records; there were none. With HR, Feng started over: a direct conversation about the missed checks, a written plan with three goals, and a check-in every two weeks. The supervisor improved, and the complaint was closed."
+    ],
+    "lesson": "a direct, documented conversation is fairer than a quiet sideways move, and it protects everyone.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "CN-L3-3.10-q1",
+      "kind": "mcq",
+      "question": "A report keeps missing the bar. First step?",
+      "options": [
+        "Reassign his work quietly",
+        "Direct, private, specific feedback",
+        "Fire him"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "CN-L3-3.10-q2",
+      "kind": "mcq",
+      "question": "After each feedback conversation, you:",
+      "options": [
+        "Forget it",
+        "Send a short written summary",
+        "Tell the team"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "CN-L3-3.10-q3",
+      "kind": "mcq",
+      "question": "When do you involve HR?",
+      "options": [
+        "Before any formal warning",
+        "After the exit",
+        "Never"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "CN-L3-3.10-q4",
+      "kind": "mcq",
+      "question": "Which can you mention in feedback?",
+      "options": [
+        "His age",
+        "The missed deliverables and impact",
+        "His visa status"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "CN-L3-3.10-q5",
+      "kind": "truefalse",
+      "question": "at-will employment means you can end a job for any reason at all.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answerIndex": 1,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "CN-L3-3.10-rp",
+    "packId": "CN-L3-3.10",
+    "lens": "CN",
+    "level": "L3",
+    "itemId": "3.10",
+    "scene": "deliver a first performance warning to an American report.",
+    "goal": "be direct, specific and kind; set expectations and a check-in; follow the HR checklist.",
+    "persona": "a likeable report who says “Nobody ever told me this was a problem.”",
+    "twist": "he says “Is this because I’m not one of your people?”",
+    "pass": "facts and impact only, the standard stated, a calm, non-defensive answer to the twist, HR process followed.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Directness",
+        "good": "The problem in the first minute",
+        "bands": null
+      },
+      {
+        "area": "Specifics",
+        "good": "Two examples, the standard",
+        "bands": null
+      },
+      {
+        "area": "Legal safety",
+        "good": "No protected topics",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "Calm, facts, offers HR as a channel",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Read the HR checklist for warnings.",
+    "Write one direct feedback sentence for a real issue.",
+    "Draft a follow-up summary template.",
+    "List the topics you can never mention.",
+    "Practice the warning opener aloud three times."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Give one piece of direct, documented feedback you’ve been avoiding, after checking with HR. Log it."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "How direct and documented is your feedback?",
+    "scale": [
+      "Not at all",
+      "Somewhat",
+      "Mostly",
+      "Fully"
+    ],
+    "scaleFromContent": true,
+    "proof": "one documented feedback summary.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/CN/CN-L3.md",
+    "headingLine": 1082,
+    "heading": "Lesson 3.10: Make tough calls fast, and fairly",
+    "v1Number": null
+  },
+  "flags": [
+    {
+      "kind": "legal_review",
+      "reason": "item 3.10 (whole item under review)"
+    },
+    {
+      "kind": "legal_review",
+      "reason": "mentions at-will employment",
+      "where": "cards[3], quiz[4]"
+    },
+    {
+      "kind": "legal_review",
+      "reason": "mentions visas",
+      "where": "cards[4], quiz[3]"
+    }
+  ]
+}

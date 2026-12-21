@@ -1,0 +1,42 @@
+{
+  "id": "CN-L2-2.3-rp",
+  "packId": "CN-L2-2.3",
+  "lens": "CN",
+  "level": "L2",
+  "itemId": "2.3",
+  "scene": "a senior leader asks “Tell me about yourself” at a team offsite.",
+  "goal": "deliver a 60-second story and a one-line career narrative.",
+  "persona": "curious American SVP who interrupts with “Why did you move to the US?”",
+  "twist": "the interruption comes 20 seconds in.",
+  "pass": "problem, action, result, next in under 60 seconds; a short, confident answer to the interruption.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Structure",
+      "good": "Problem, action, result, next",
+      "bands": null
+    },
+    {
+      "area": "Number",
+      "good": "One concrete result",
+      "bands": null
+    },
+    {
+      "area": "Ownership",
+      "good": "“I” for your actions",
+      "bands": null
+    },
+    {
+      "area": "Interruption",
+      "good": "Short answer, back to the story",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

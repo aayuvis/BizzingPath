@@ -1,0 +1,42 @@
+{
+  "id": "JP-L0-0.9-rp",
+  "packId": "JP-L0-0.9",
+  "lens": "JP",
+  "level": "L0",
+  "itemId": "0.9",
+  "scene": "a US customer’s buyer emails asking for status on a delayed shipment.",
+  "goal": "write a five-line status email: point, facts, fix, ask.",
+  "persona": "a busy, slightly annoyed buyer who reads on her phone.",
+  "twist": "she replies “Can you guarantee it won’t happen again?”",
+  "pass": "point in line one, no long apology, and an honest answer to the twist with a concrete change.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Line one",
+      "good": "New date or decision",
+      "bands": null
+    },
+    {
+      "area": "Length",
+      "good": "Five lines or fewer",
+      "bands": null
+    },
+    {
+      "area": "Ask",
+      "good": "One clear question with a date",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I can’t guarantee it. We’ve added air freight as backup.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

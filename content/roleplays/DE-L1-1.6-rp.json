@@ -1,0 +1,42 @@
+{
+  "id": "DE-L1-1.6-rp",
+  "packId": "DE-L1-1.6",
+  "lens": "DE",
+  "level": "L1",
+  "itemId": "1.6",
+  "scene": "a team review where a peer presents your analysis as his own.",
+  "goal": "reclaim your part calmly and credit others.",
+  "persona": "a charming American peer who talks fast.",
+  "twist": "he says, “Yeah, we all worked on it.”",
+  "pass": "stays warm, states your part once with a fact, no accusation.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "“I” statement",
+      "good": "Clear and factual",
+      "bands": null
+    },
+    {
+      "area": "Credit to others",
+      "good": "At least one name",
+      "bands": null
+    },
+    {
+      "area": "Tone",
+      "good": "Calm, no accusation",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“True, a team effort. I built the model, so happy to take questions.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

@@ -1,0 +1,42 @@
+{
+  "id": "KR-AD-A2-rp",
+  "packId": "KR-AD-A2",
+  "lens": "KR",
+  "level": "AD",
+  "itemId": "A2",
+  "scene": "a design review with a mixed Korean team: one senior manager, three junior engineers.",
+  "goal": "get at least two juniors to share a concern.",
+  "persona": "polite Korean senior who answers for the team; quiet juniors.",
+  "twist": "the senior says, “My team agrees. No problem.”",
+  "pass": "juniors invited by name, pause used, a written channel offered; the senior’s face preserved.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Invite",
+      "good": "Juniors by name, specific questions",
+      "bands": null
+    },
+    {
+      "area": "Pause",
+      "good": "Five to eight seconds",
+      "bands": null
+    },
+    {
+      "area": "Channel",
+      "good": "Written option offered",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Thanks. I’d still love to hear the test view from Min-ho.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

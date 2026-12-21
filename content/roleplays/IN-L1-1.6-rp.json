@@ -1,0 +1,42 @@
+{
+  "id": "IN-L1-1.6-rp",
+  "packId": "IN-L1-1.6",
+  "lens": "IN",
+  "level": "L1",
+  "itemId": "1.6",
+  "scene": "a sprint demo. An AI peer presents your feature as his.",
+  "goal": "add your part calmly in the meeting, then follow up with your manager.",
+  "persona": "confident American peer who doesn’t realize what he did; a manager who is listening.",
+  "twist": "the peer says “Yeah, we all helped.”",
+  "pass": "facts, no anger, a specific part named, and a written follow-up drafted.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Calm",
+      "good": "No accusation, warm tone",
+      "bands": null
+    },
+    {
+      "area": "Specific",
+      "good": "Your exact part and one result",
+      "bands": null
+    },
+    {
+      "area": "Shared",
+      "good": "Others credited by name",
+      "bands": null
+    },
+    {
+      "area": "Follow-up",
+      "good": "Two-line note to the manager",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

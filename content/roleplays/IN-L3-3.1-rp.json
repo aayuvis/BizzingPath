@@ -1,0 +1,42 @@
+{
+  "id": "IN-L3-3.1-rp",
+  "packId": "IN-L3-3.1",
+  "lens": "IN",
+  "level": "L3",
+  "itemId": "3.1",
+  "scene": "a kickoff with your new four-person American team for a major project.",
+  "goal": "state the goal, why, owners, dates and decision rights; delegate the how.",
+  "persona": "capable, skeptical American senior engineer who pushes on the why.",
+  "twist": "a team member asks, “Are you going to review all our code too?”",
+  "pass": "you explain what you will and won’t review, and why, without getting defensive.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Why",
+      "good": "A business reason in one sentence",
+      "bands": null
+    },
+    {
+      "area": "Ownership",
+      "good": "A name and date for each workstream",
+      "bands": null
+    },
+    {
+      "area": "Delegation",
+      "good": "The how left to the team",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I’ll review the plan and the results. The code reviews are yours.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

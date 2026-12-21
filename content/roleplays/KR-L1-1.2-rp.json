@@ -1,0 +1,42 @@
+{
+  "id": "KR-L1-1.2-rp",
+  "packId": "KR-L1-1.2",
+  "lens": "KR",
+  "level": "L1",
+  "itemId": "1.2",
+  "scene": "your weekly 30-minute 1:1.",
+  "goal": "run your three-item agenda, ask for one decision, raise one growth topic.",
+  "persona": "supportive but busy American manager.",
+  "twist": "she says, “Honestly, I’m not sure you’d be ready to lead yet.”",
+  "pass": "all three items covered; responds to the twist by asking what she’d need to see.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Agenda",
+      "good": "Three clear items",
+      "bands": null
+    },
+    {
+      "area": "Decision",
+      "good": "Recommendation plus ask",
+      "bands": null
+    },
+    {
+      "area": "Growth",
+      "good": "Specific goal raised",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“What would you need to see in the next three months?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

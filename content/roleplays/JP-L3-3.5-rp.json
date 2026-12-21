@@ -1,0 +1,42 @@
+{
+  "id": "JP-L3-3.5-rp",
+  "packId": "JP-L3-3.5",
+  "lens": "JP",
+  "level": "L3",
+  "itemId": "3.5",
+  "scene": "the COO wants a name after a customer complaint.",
+  "goal": "take ownership, explain the root cause and fix, protect the individual, and later credit a team win.",
+  "persona": "aggressive, results-driven American COO.",
+  "twist": "the COO says “I don’t want ‘on me.’ I want to know who.”",
+  "pass": "ownership once, no blame on individuals, a calm hold on the twist, and a named credit in the second scene.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Ownership",
+      "good": "One line, no long apology",
+      "bands": null
+    },
+    {
+      "area": "Fix",
+      "good": "Root cause and change stated",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“It was a process gap. I’ll handle the individual coaching myself.”",
+      "bands": null
+    },
+    {
+      "area": "Credit up",
+      "good": "Team members named for a win",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

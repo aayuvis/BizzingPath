@@ -1,0 +1,42 @@
+{
+  "id": "DE-L1-1.3-rp",
+  "packId": "DE-L1-1.3",
+  "lens": "DE",
+  "level": "L1",
+  "itemId": "1.3",
+  "scene": "a quick call to tell your manager Friday is at risk.",
+  "goal": "flag, plan B, recommendation, ask, in under a minute.",
+  "persona": "an American manager under pressure from her VP.",
+  "twist": "she asks, “Whose fault is this?”",
+  "pass": "stays on facts and fix, no blame.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Speed",
+      "good": "Flag in the first sentence",
+      "bands": null
+    },
+    {
+      "area": "Plan B",
+      "good": "One concrete option with cost",
+      "bands": null
+    },
+    {
+      "area": "Tone",
+      "good": "Calm, a little positive",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“A scheduling overlap. I’ll fix the process after Friday.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

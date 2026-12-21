@@ -1,0 +1,42 @@
+{
+  "id": "DE-L4-4.12-rp",
+  "packId": "DE-L4-4.12",
+  "lens": "DE",
+  "level": "L4",
+  "itemId": "4.12",
+  "scene": "negotiate your own executive package with the US board chair.",
+  "goal": "clarify bonus, equity, severance and change-of-control terms; reserve counsel review.",
+  "persona": "a friendly, experienced American board chair.",
+  "twist": "“This is our standard package. Most people just sign.”",
+  "pass": "polite, firm: thanks them and asks for time for counsel review.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Terms",
+      "good": "Key items named",
+      "bands": null
+    },
+    {
+      "area": "Counsel",
+      "good": "Review reserved",
+      "bands": null
+    },
+    {
+      "area": "Tone",
+      "good": "Warm, unhurried",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Thank you. I’ll have my counsel review it and come back this week.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

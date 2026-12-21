@@ -1,0 +1,42 @@
+{
+  "id": "JP-L1-1.6-rp",
+  "packId": "JP-L1-1.6",
+  "lens": "JP",
+  "level": "L1",
+  "itemId": "1.6",
+  "scene": "a staff meeting where a peer presents your analysis as the team’s.",
+  "goal": "reclaim your part calmly in the meeting, then ask the peer privately to co-present next time.",
+  "persona": "a friendly, ambitious peer who doesn’t think he did anything wrong.",
+  "twist": "the peer says privately “I was just trying to help you get visibility.”",
+  "pass": "specific “I” statement in the meeting, no accusation, a clear future agreement.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Reclaim",
+      "good": "A detail only you know",
+      "bands": null
+    },
+    {
+      "area": "Tone",
+      "good": "Calm, no accusation",
+      "bands": null
+    },
+    {
+      "area": "Credit others",
+      "good": "Names at least one person",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Thanks. Let’s co-present next time so the questions come to the right person.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

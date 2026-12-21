@@ -1,0 +1,302 @@
+{
+  "id": "KR-L2-2.10",
+  "lens": "KR",
+  "level": "L2",
+  "itemId": "2.10",
+  "title": "Build your brand",
+  "meta": {
+    "extra": {},
+    "level": "2 Rising Professional",
+    "item": "2.10 Build your brand",
+    "itemLabel": "Move",
+    "time": "9 minutes + role-play",
+    "lens": "South Korea",
+    "unlocks": "Panel talk Q&A role-play; profile review",
+    "score": "Clear headline, one public piece, confident Q&A"
+  },
+  "hook": {
+    "quote": "You are asked to join a panel on fast factory ramp-ups at a US manufacturing conference. You know the topic better than anyone on the panel. You decline, worried about your English and about standing out.",
+    "prompt": "Have you spoken or written in public about your work?",
+    "buttons": [
+      "Never",
+      "Once or twice",
+      "Regularly"
+    ]
+  },
+  "cards": [
+    {
+      "id": "KR-L2-2.10-c1",
+      "n": 1,
+      "label": "Card 1: Korean excellence is a strong brand.",
+      "title": "Korean excellence is a strong brand.",
+      "body": [
+        "Korean manufacturing and tech are admired for speed, quality and turnarounds. Own it publicly. “I’ve ramped three battery lines, the last one two months early” is a brand."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-L2-2.10-c2",
+      "n": 2,
+      "label": "Card 2: LinkedIn for leaders.",
+      "title": "LinkedIn for leaders.",
+      "body": [
+        "A headline that says what you do, not just your title: “Battery cell quality leader. Fast, safe ramp-ups in Korea and the US.” A short About section with two results. One post a month about a lesson, not a boast. Follow your company’s social media policy."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-L2-2.10-c3",
+      "n": 3,
+      "label": "Card 3: Speaking and writing in public.",
+      "title": "Speaking and writing in public.",
+      "body": [
+        "Start small: an internal tech talk, a trade association webinar, a short article. Then a panel. Many Korean professionals find writing easier than speaking at first; that’s a fine starting point."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-L2-2.10-c4",
+      "n": 4,
+      "label": "Card 4: Your accent as an asset.",
+      "title": "Your accent as an asset.",
+      "body": [
+        "Your accent signals global experience. The goal is being understood the first time, not sounding American. Slow down, pause after key points, and use slides to carry numbers."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-L2-2.10-c5",
+      "n": 5,
+      "label": "Card 5: Careers in the AI era.",
+      "title": "Careers in the AI era.",
+      "body": [
+        "AI is changing manufacturing and engineering. A brand built on judgment, cross-cultural bridging and fast execution lasts longer than one built on a single tool. Show how you use AI well."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "back-home",
+    "columns": [
+      "Back home",
+      "Here"
+    ],
+    "rows": [
+      [
+        "The company’s brand speaks for you",
+        "Your own brand matters too"
+      ],
+      [
+        "Standing out is risky",
+        "Standing out is expected"
+      ],
+      [
+        "LinkedIn rarely used",
+        "LinkedIn is your public resume"
+      ],
+      [
+        "Accent is a weakness",
+        "Accent signals global experience"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "I’ve ramped three battery lines in Korea and the US.",
+      "note": null
+    },
+    {
+      "text": "That’s a great question. Here’s what we learned.",
+      "note": null
+    },
+    {
+      "text": "Let me give you one example.",
+      "note": null
+    },
+    {
+      "text": "I’ll share the data on the slide.",
+      "note": null
+    },
+    {
+      "text": "The short answer is yes, with one condition.",
+      "note": null
+    },
+    {
+      "text": "Happy to connect after the session.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "LinkedIn headline “Senior Engineer at company.”",
+      "after": "“Battery quality leader. Fast, safe ramp-ups.”",
+      "note": null
+    },
+    {
+      "before": "declines the panel.",
+      "after": "accepts, prepares three stories and a slide.",
+      "note": null
+    },
+    {
+      "before": "apologizes for English on stage.",
+      "after": "speaks slowly and pauses.",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "So-hee and the panel",
+    "body": [
+      "So-hee, a manufacturing director at a Korean battery joint venture in Kentucky, was invited to a panel on gigafactory ramp-ups. She almost said no. Her coach helped her prepare three short stories and one slide of numbers. On stage she spoke slowly and paused after each number. An audience member asked a tough question about turnover; she answered with data and one lesson. Afterwards, two universities asked her to speak, and a trade journal interviewed her."
+    ],
+    "lesson": "in the US, the expert who speaks becomes the expert people remember.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "KR-L2-2.10-q1",
+      "kind": "mcq",
+      "question": "A strong LinkedIn headline says:",
+      "options": [
+        "Your title only",
+        "What you do and your proof"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "KR-L2-2.10-q2",
+      "kind": "mcq",
+      "question": "Good first public step:",
+      "options": [
+        "A keynote",
+        "An internal talk or short article"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "KR-L2-2.10-q3",
+      "kind": "mcq",
+      "question": "Your accent is:",
+      "options": [
+        "A weakness to hide",
+        "A sign of global experience"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "KR-L2-2.10-q4",
+      "kind": "mcq",
+      "question": "The goal of speaking practice:",
+      "options": [
+        "Sound American",
+        "Be understood the first time"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "KR-L2-2.10-q5",
+      "kind": "mcq",
+      "question": "Before posting about work:",
+      "options": [
+        "Check your company’s social media policy",
+        "Post anything"
+      ],
+      "answerIndex": 0,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "KR-L2-2.10-rp",
+    "packId": "KR-L2-2.10",
+    "lens": "KR",
+    "level": "L2",
+    "itemId": "2.10",
+    "scene": "the Q&A after a panel talk at a US industry conference.",
+    "goal": "answer three audience questions in under 45 seconds each.",
+    "persona": "a friendly moderator and three audience members, one skeptical.",
+    "twist": "someone asks, “Aren’t Korean plants known for burning out American workers?”",
+    "pass": "three clear answers; a calm, factual, non-defensive reply to the twist.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Clarity",
+        "good": "Answer first, one example",
+        "bands": null
+      },
+      {
+        "area": "Pace",
+        "good": "Slow, pauses after key points",
+        "bands": null
+      },
+      {
+        "area": "Confidence",
+        "good": "No apology for English",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“It’s a fair concern. Here’s what we changed and the retention data.”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Rewrite your LinkedIn headline.",
+    "Draft one short post on a lesson from work.",
+    "Practice one 45-second Q&A answer with the voice coach."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Volunteer for one public moment: an internal talk, a webinar or a short article. Log it."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "How visible is your professional brand?",
+    "scale": [
+      "Invisible",
+      "A little",
+      "Visible",
+      "Well known"
+    ],
+    "scaleFromContent": true,
+    "proof": "profile review complete and one public piece logged.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/KR/KR-L2.md",
+    "headingLine": 1046,
+    "heading": "Lesson 2.10: Build your brand",
+    "v1Number": null
+  },
+  "flags": []
+}

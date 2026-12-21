@@ -1,0 +1,42 @@
+{
+  "id": "IN-L1-1.2-rp",
+  "packId": "IN-L1-1.2",
+  "lens": "IN",
+  "level": "L1",
+  "itemId": "1.2",
+  "scene": "a 30-minute weekly 1:1 on video with an AI manager.",
+  "goal": "walk through your agenda, get one decision, raise one growth question.",
+  "persona": "friendly, busy American engineering manager who lets you lead.",
+  "twist": "halfway through, the manager says “I only have ten minutes today.”",
+  "pass": "you reorder on the spot and get the decision first.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Agenda",
+      "good": "Four clear items, stated in the first minute",
+      "bands": null
+    },
+    {
+      "area": "Decision",
+      "good": "A specific ask with a date",
+      "bands": null
+    },
+    {
+      "area": "Growth",
+      "good": "One forward-looking question",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Then let’s do the vendor decision first.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

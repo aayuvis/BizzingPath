@@ -1,0 +1,42 @@
+{
+  "id": "CN-L3-3.8-rp",
+  "packId": "CN-L3-3.8",
+  "lens": "CN",
+  "level": "L3",
+  "itemId": "3.8",
+  "scene": "a 1:1 coaching session with a talented but slipping American analyst.",
+  "goal": "name one strength specifically, ask three coaching questions, agree one stretch goal.",
+  "persona": "a capable analyst who says “I don’t know where I stand.”",
+  "twist": "she says “I’ve thought about leaving.”",
+  "pass": "specific praise, questions before advice, a real growth path offered, calm response to the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Praise",
+      "good": "Specific, sincere",
+      "bands": null
+    },
+    {
+      "area": "Coaching",
+      "good": "Three questions before advice",
+      "bands": null
+    },
+    {
+      "area": "Growth",
+      "good": "One stretch goal",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "Listens, asks what would make her stay",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

@@ -1,0 +1,42 @@
+{
+  "id": "JP-L3-3.7-rp",
+  "packId": "JP-L3-3.7",
+  "lens": "JP",
+  "level": "L3",
+  "itemId": "3.7",
+  "scene": "an American manager tells you privately that she feels excluded from decisions.",
+  "goal": "listen without defending, acknowledge, agree one concrete change, set a follow-up.",
+  "persona": "senior, respected American manager, frustrated but professional.",
+  "twist": "she says “Honestly, I’m thinking of leaving.”",
+  "pass": "no defense, a specific language norm, a follow-up date, and a sincere response to the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Listening",
+      "good": "No interruption, no defense",
+      "bands": null
+    },
+    {
+      "area": "Acknowledgment",
+      "good": "“You’re right” or similar",
+      "bands": null
+    },
+    {
+      "area": "Change",
+      "good": "One concrete norm",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I don’t want to lose you. Give me 30 days to show the change.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

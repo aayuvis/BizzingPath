@@ -1,0 +1,306 @@
+{
+  "id": "KR-AD-A8",
+  "lens": "KR",
+  "level": "AD",
+  "itemId": "A8",
+  "title": "Decode before you judge",
+  "meta": {
+    "extra": {},
+    "level": "American door",
+    "item": "A8 Decode before you judge",
+    "itemLabel": "Rule",
+    "time": "10 minutes + role-play",
+    "lens": "South Korea",
+    "unlocks": "“Your Korean headquarters overrules you” role-play; Korean English decoder",
+    "score": "Cultural reason found, US norms explained kindly, headquarters dynamics handled"
+  },
+  "hook": {
+    "quote": "Your new Korean boss asks your age and whether you’re married in your first meeting. He works until 10pm and messages you on Saturday. When Seoul overrules a plan you built, he says only, “Headquarters decided.” You start to think he doesn’t respect you.",
+    "prompt": "Which of these bothered you most?",
+    "buttons": [
+      "Personal questions",
+      "Hours and messages",
+      "Being overruled"
+    ]
+  },
+  "cards": [
+    {
+      "id": "KR-AD-A8-c1",
+      "n": 1,
+      "label": "Card 1: Common misreads.",
+      "title": "Common misreads.",
+      "body": [
+        "Short instructions read as rudeness; they are often normal Korean-style English. Urgency (ppalli-ppalli) and long hours read as disregard for people; they are often signs of commitment. Questions about age or marriage read as prying; they are often ways of placing you, so the speaker knows how to address you. Share what you’re comfortable with, and explain US norms kindly."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-AD-A8-c2",
+      "n": 2,
+      "label": "Card 2: Subsidiary and headquarters dynamics.",
+      "title": "Subsidiary and headquarters dynamics.",
+      "body": [
+        "Many decisions in Korean-owned US companies trace to Seoul and, in chaebol groups, sometimes to the owner family. Your local Korean boss may disagree with Seoul and still not say so. “Headquarters decided” is often the most honest answer he can give."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-AD-A8-c3",
+      "n": 3,
+      "label": "Card 3: M&A integration.",
+      "title": "M&A integration.",
+      "body": [
+        "When a Korean group buys a US company, expect new reporting lines to Seoul, Korean assignees in key roles, more formal reporting and faster timelines. Ask early what will change and what won’t. Find the local lead (see A5)."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-AD-A8-c4",
+      "n": 4,
+      "label": "Card 4: Working for a Korean-owned company.",
+      "title": "Working for a Korean-owned company.",
+      "body": [
+        "Learn a few Korean words (annyeonghaseyo, gamsahamnida). Join hoesik or team meals when invited, without pressure to drink; it’s fine to say no to alcohol. Be clear and kind about US norms: overtime rules, family time, safety. You’re the bridge from the other side."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "KR-AD-A8-c5",
+      "n": 5,
+      "label": "Card 5: Help your Korean colleagues help you.",
+      "title": "Help your Korean colleagues help you.",
+      "body": [
+        "Explain US norms as information, not complaint. “In the US, people usually don’t share age at work. I’m happy to tell you I’ve been in the industry 15 years.” Many Korean colleagues welcome the guidance."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "their-norm",
+    "columns": [
+      "Their norm",
+      "Yours"
+    ],
+    "rows": [
+      [
+        "Age and family questions place people",
+        "Personal questions feel private"
+      ],
+      [
+        "Long hours show commitment",
+        "Results show commitment"
+      ],
+      [
+        "Headquarters decides, locals carry it out",
+        "Local leaders decide"
+      ],
+      [
+        "Team meals build trust",
+        "Work hours build trust"
+      ],
+      [
+        "Urgency is normal",
+        "Urgency means a crisis"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "In the US, people usually don’t share age at work, but I’m happy to tell you about my experience.",
+      "note": null
+    },
+    {
+      "text": "Could we keep weekend messages for emergencies?",
+      "note": null
+    },
+    {
+      "text": "Help me understand what headquarters is optimizing for.",
+      "note": null
+    },
+    {
+      "text": "Thank you for the dinner invitation. I’d love to come; I’ll skip the drinks.",
+      "note": null
+    },
+    {
+      "text": "Gamsahamnida.",
+      "note": "Thank you."
+    },
+    {
+      "text": "What would make this easier to approve in Seoul next time?",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "offended by the age question.",
+      "after": "shares experience instead and explains the US norm kindly.",
+      "note": null
+    },
+    {
+      "before": "complains to HR about Saturday messages.",
+      "after": "agrees an emergency-only weekend rule with the boss.",
+      "note": null
+    },
+    {
+      "before": "“Seoul doesn’t respect us.”",
+      "after": "“What is headquarters optimizing for, and how can we shape it next time?”",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Tyler and the reverse lens",
+    "body": [
+      "Tyler, an American HR manager at a Korean auto supplier in Alabama, kept escalating complaints about Korean supervisors’ tone to the plant president, Mr. Choi, who saw it as Americans being too sensitive. Tyler proposed a two-way program: Korean supervisors learned US courtesy phrases and labor rules; American leads learned Korean work norms and a few Korean phrases. Complaints dropped by half in six months, and the Korean supervisors started asking Tyler for advice instead of avoiding him."
+    ],
+    "lesson": "decoding works best both ways.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "KR-AD-A8-q1",
+      "kind": "mcq",
+      "question": "A Korean boss asks your age. It’s most likely:",
+      "options": [
+        "Prying",
+        "Placing you to know how to address you"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "KR-AD-A8-q2",
+      "kind": "mcq",
+      "question": "“Headquarters decided” often means:",
+      "options": [
+        "He doesn’t care",
+        "The decision sits in Seoul"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "KR-AD-A8-q3",
+      "kind": "mcq",
+      "question": "Long hours from Korean colleagues usually signal:",
+      "options": [
+        "Commitment",
+        "Disrespect"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "KR-AD-A8-q4",
+      "kind": "mcq",
+      "question": "Invited to hoesik and you don’t drink:",
+      "options": [
+        "Decline the dinner",
+        "Go and skip the drinks"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "KR-AD-A8-q5",
+      "kind": "mcq",
+      "question": "Explaining US norms works best as:",
+      "options": [
+        "A complaint",
+        "Kind information"
+      ],
+      "answerIndex": 1,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "KR-AD-A8-rp",
+    "packId": "KR-AD-A8",
+    "lens": "KR",
+    "level": "AD",
+    "itemId": "A8",
+    "scene": "your Korean headquarters overrules a plan you built with your local Korean boss.",
+    "goal": "understand Seoul’s reason, keep the relationship, shape the next decision.",
+    "persona": "your Korean boss, apologetic but loyal to headquarters.",
+    "twist": "he says, “In Korea, we don’t question headquarters.”",
+    "pass": "curiosity, no blame; asks what Seoul optimizes for; agrees how to influence next time.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Decode",
+        "good": "Seeks the cultural and business reason",
+        "bands": null
+      },
+      {
+        "area": "Relationship",
+        "good": "No blame on the boss",
+        "bands": null
+      },
+      {
+        "area": "Influence",
+        "good": "A plan for next time",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“I understand. Can we bring Seoul the data earlier next time, together?”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Decode one behavior that bothered you this week.",
+    "Learn two Korean phrases.",
+    "Write one kind US-norm explanation."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Pick one behavior from a Korean colleague you judged negatively, find the likely cultural reason and talk about it. Log what you learned."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "How often do you look for the cultural reason before judging?",
+    "scale": [
+      "Rarely",
+      "Sometimes",
+      "Usually",
+      "Always"
+    ],
+    "scaleFromContent": true,
+    "proof": "headquarters role-play score of 4 or higher.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/KR/KR-AD.md",
+    "headingLine": 810,
+    "heading": "Lesson A8: Decode before you judge",
+    "v1Number": null
+  },
+  "flags": []
+}

@@ -1,0 +1,42 @@
+{
+  "id": "KR-L0-0.9-rp",
+  "packId": "KR-L0-0.9",
+  "lens": "KR",
+  "level": "L0",
+  "itemId": "0.9",
+  "scene": "write a status email to an American customer whose launch depends on your delayed part.",
+  "goal": "five lines, risk in line two, clear next date, courtesy words.",
+  "persona": "busy American program manager who reads only the first three lines.",
+  "twist": "she replies, “Why am I only hearing about this now?”",
+  "pass": "the email passes the rewrite tool with no stop-words; the reply to the twist owns the delay and gives a recovery date.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Length",
+      "good": "Five lines or fewer",
+      "bands": null
+    },
+    {
+      "area": "Ask and risk",
+      "good": "In the first two lines",
+      "bands": null
+    },
+    {
+      "area": "Tone",
+      "good": "Warm, plain, courtesy words",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“You’re right; I should have flagged it last week. Here’s the plan.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

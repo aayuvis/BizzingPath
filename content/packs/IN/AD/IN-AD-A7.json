@@ -1,0 +1,310 @@
+{
+  "id": "IN-AD-A7",
+  "lens": "IN",
+  "level": "AD",
+  "itemId": "A7",
+  "title": "Listen past the accent",
+  "meta": {
+    "extra": {},
+    "level": "American door",
+    "item": "A7 Listen past the accent",
+    "itemLabel": "Rule",
+    "time": "8 minutes + role-play",
+    "lens": "India",
+    "unlocks": "Meeting with a strong accent role-play; Indian English listening drill",
+    "score": "Idea judged on merit, clarification asked kindly, no mimicry or impatience"
+  },
+  "hook": {
+    "quote": "In a client meeting, your Indian colleague Harsha makes the key point about data security. You struggle with his accent and fast pace, so you summarize him: “I think what Harsha means is…” and get it slightly wrong. The client follows your version. Harsha goes quiet for the rest of the meeting.",
+    "prompt": "Have you ever tuned out a speaker because of an accent?",
+    "buttons": [
+      "Yes",
+      "Maybe",
+      "No"
+    ]
+  },
+  "cards": [
+    {
+      "id": "IN-AD-A7-c1",
+      "n": 1,
+      "label": "Card 1: Indian English is a full dialect.",
+      "title": "Indian English is a full dialect.",
+      "body": [
+        "It has its own rhythm, stress patterns and vocabulary, and it’s spoken by hundreds of millions of people. Speakers are usually fully fluent. Unfamiliar is not the same as unclear."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-AD-A7-c2",
+      "n": 2,
+      "label": "Card 2: Accent bias.",
+      "title": "Accent bias.",
+      "body": [
+        "Research on speech perception shows listeners often rate accented speakers as less credible or competent, even when the content is the same. Notice when you’re judging delivery instead of the idea."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-AD-A7-c3",
+      "n": 3,
+      "label": "Card 3: Common features.",
+      "title": "Common features.",
+      "body": [
+        "Many Indian English speakers speak with a syllable-timed rhythm (each syllable similar length), may stress different syllables than you expect, and may blend v and w or soften th. Speed often rises under pressure. Your ear adapts within a few weeks of real listening."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-AD-A7-c4",
+      "n": 4,
+      "label": "Card 4: Ask for clarity kindly.",
+      "title": "Ask for clarity kindly.",
+      "body": [
+        "It’s fine to ask: “Sorry, could you say that again?” or “Could you slow down a little? I want to get this right.” Make it about your listening, not their speaking. Never mimic an accent."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-AD-A7-c5",
+      "n": 5,
+      "label": "Card 5: Don’t speak for them.",
+      "title": "Don’t speak for them.",
+      "body": [
+        "Paraphrasing someone in a meeting can take their credit and get their point wrong. Instead: “Harsha, can you say more about that?” or check: “Let me make sure I got it: you’re saying…?”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-AD-A7-c6",
+      "n": 6,
+      "label": "Card 6: Vocabulary differences.",
+      "title": "Vocabulary differences.",
+      "body": [
+        "Some words mean something different: “doubt” often means question, “prepone” means move earlier, “out of station” means traveling, lakh and crore are 100,000 and 10 million. Learn the common ones."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "their-norm",
+    "columns": [
+      "Their norm",
+      "Yours"
+    ],
+    "rows": [
+      [
+        "Syllable-timed rhythm",
+        "Stress-timed rhythm"
+      ],
+      [
+        "British-influenced vocabulary",
+        "American vocabulary"
+      ],
+      [
+        "Speed rises with energy",
+        "Pauses for emphasis"
+      ],
+      [
+        "“I have a doubt”",
+        "“I have a question”"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "Sorry, could you say that again?",
+      "note": null
+    },
+    {
+      "text": "Could you slow down a little? I want to get this right.",
+      "note": null
+    },
+    {
+      "text": "Let me make sure I got it: you’re saying…?",
+      "note": null
+    },
+    {
+      "text": "Harsha, can you say more about that?",
+      "note": null
+    },
+    {
+      "text": "That’s a strong point. Let’s build on it.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "“I think what Harsha means is…”",
+      "after": "“Harsha, can you walk the client through that again?”",
+      "note": null
+    },
+    {
+      "before": "nods without understanding.",
+      "after": "“Sorry, could you repeat the last part?”",
+      "note": null
+    },
+    {
+      "before": "assumes the speaker is less senior because of the accent.",
+      "after": "judges the idea and the data.",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Rachel tunes her ear",
+    "body": [
+      "Rachel, a sales director in Chicago, admitted to herself that she tuned out on calls with her India solutions team. She often asked a US colleague to “translate” afterwards. She committed to two weeks of active listening: asking for repeats kindly, checking understanding out loud and never paraphrasing on someone’s behalf. By week three she noticed she rarely needed to ask. On a key deal, she let Harsha present the technical solution himself. The client chose them, citing his depth."
+    ],
+    "lesson": "judge the idea, not the delivery. Ask kindly when you don’t understand, and let people speak for themselves.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "IN-AD-A7-q1",
+      "kind": "mcq",
+      "question": "Indian English is:",
+      "options": [
+        "broken English",
+        "a full dialect"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "IN-AD-A7-q2",
+      "kind": "mcq",
+      "question": "You didn’t catch a point. Best move?",
+      "options": [
+        "Nod",
+        "“Sorry, could you say that again?”"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "IN-AD-A7-q3",
+      "kind": "mcq",
+      "question": "Paraphrasing a colleague in a meeting can:",
+      "options": [
+        "help always",
+        "take credit and distort the point"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "IN-AD-A7-q4",
+      "kind": "mcq",
+      "question": "“I have a doubt” usually means:",
+      "options": [
+        "I disagree",
+        "I have a question"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "IN-AD-A7-q5",
+      "kind": "mcq",
+      "question": "Accent bias means:",
+      "options": [
+        "judging delivery instead of content",
+        "having an accent"
+      ],
+      "answerIndex": 0,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "IN-AD-A7-rp",
+    "packId": "IN-AD-A7",
+    "lens": "IN",
+    "level": "AD",
+    "itemId": "A7",
+    "scene": "a client prep call with an AI Indian architect who speaks fast with a strong accent.",
+    "goal": "understand his three key points, ask for clarity kindly, confirm understanding.",
+    "persona": "brilliant, fast-speaking Indian solutions architect, slightly nervous.",
+    "twist": "he apologizes: “Sorry, my English is not so good.”",
+    "pass": "you reassure him sincerely and keep focus on his ideas.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Clarification",
+        "good": "Kind, about your listening",
+        "bands": null
+      },
+      {
+        "area": "Check",
+        "good": "Playback of his points",
+        "bands": null
+      },
+      {
+        "area": "Credit",
+        "good": "He presents his own idea",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“Your English is great. I just want to catch every detail.”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Do one Indian English listening drill in the Word Lab.",
+    "Ask one clarifying question kindly this week.",
+    "Learn five Indian English words from the decoder."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "In one meeting, let an Indian colleague present their own point fully, and check understanding without paraphrasing. Log it."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "Do you judge ideas, not accents?",
+    "scale": [
+      "Not sure",
+      "Sometimes",
+      "Usually",
+      "Always"
+    ],
+    "scaleFromContent": true,
+    "proof": "one logged meeting with a playback, not a paraphrase.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/IN/IN-AD.md",
+    "headingLine": 695,
+    "heading": "Lesson A7: Listen past the accent",
+    "v1Number": null
+  },
+  "flags": []
+}

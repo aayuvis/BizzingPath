@@ -1,0 +1,42 @@
+{
+  "id": "CN-L4-4.5-rp",
+  "packId": "CN-L4-4.5",
+  "lens": "CN",
+  "level": "L4",
+  "itemId": "4.5",
+  "scene": "a negotiation with a US distribution partner.",
+  "goal": "anchor credibly, hold your walk-away, trade one concession, set a deadline.",
+  "persona": "a fast, friendly American VP who says “We need your best number today.”",
+  "twist": "she says “Your competitor offered 20% less.”",
+  "pass": "anchor defended with data, silence used once, a traded concession, no panic at the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Anchor",
+      "good": "Defensible, with comparables",
+      "bands": null
+    },
+    {
+      "area": "Walk-away",
+      "good": "Held",
+      "bands": null
+    },
+    {
+      "area": "Concessions",
+      "good": "Traded, not given",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "Calm, asks for specifics",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

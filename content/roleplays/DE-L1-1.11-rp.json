@@ -1,0 +1,42 @@
+{
+  "id": "DE-L1-1.11-rp",
+  "packId": "DE-L1-1.11",
+  "lens": "DE",
+  "level": "L1",
+  "itemId": "1.11",
+  "scene": "hand off an urgent customer change to the engineering team in Germany at the end of your day.",
+  "goal": "one complete message they can act on overnight.",
+  "persona": "a precise German engineering lead who dislikes vague asks.",
+  "twist": "she replies, “This needs a change request and works council review of the overtime.”",
+  "pass": "respects the process, asks what can start now, sets a realistic date.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Completeness",
+      "good": "Context, ask, options, recommendation",
+      "bands": null
+    },
+    {
+      "area": "Done",
+      "good": "Specific criteria",
+      "bands": null
+    },
+    {
+      "area": "Timing",
+      "good": "Sent in their working hours",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Understood. What can start before the review?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

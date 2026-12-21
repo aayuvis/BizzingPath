@@ -1,0 +1,42 @@
+{
+  "id": "IN-L2-2.2-rp",
+  "packId": "IN-L2-2.2",
+  "lens": "IN",
+  "level": "L2",
+  "itemId": "2.2",
+  "scene": "a 15-minute meeting with an AI VP you’ve worked with on one project.",
+  "goal": "make a specific sponsor ask and offer evidence.",
+  "persona": "warm but careful American VP who protects her reputation.",
+  "twist": "she says “I don’t know your work well enough yet.”",
+  "pass": "you propose a concrete way to show her: a project, a demo, a result by a date.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Ask",
+      "good": "Specific role and timing",
+      "bands": null
+    },
+    {
+      "area": "Out",
+      "good": "“If you think I’m ready”",
+      "bands": null
+    },
+    {
+      "area": "Evidence",
+      "good": "Results offered in writing",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "A concrete next step to prove it",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

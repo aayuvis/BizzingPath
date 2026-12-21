@@ -1,0 +1,42 @@
+{
+  "id": "JP-L3-3.11-rp",
+  "packId": "JP-L3-3.11",
+  "lens": "JP",
+  "level": "L3",
+  "itemId": "3.11",
+  "scene": "two meetings. First, your US leadership team reacts to Tokyo’s daily-report rule. Then, a video call with a Tokyo director.",
+  "goal": "explain Tokyo’s reasoning to Americans, then propose an alternative to Tokyo with data.",
+  "persona": "angry American VP; careful, skeptical Tokyo director.",
+  "twist": "the Tokyo director says “The US always wants exceptions.”",
+  "pass": "reasoning explained both ways, impact quantified, alternative accepted or piloted.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "To the US team",
+      "good": "Tokyo’s goal explained",
+      "bands": null
+    },
+    {
+      "area": "To Tokyo",
+      "good": "Impact quantified",
+      "bands": null
+    },
+    {
+      "area": "Alternative",
+      "good": "Meets headquarters’ goal",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“This isn’t an exception. It’s a faster way to reach your goal. Let’s pilot it for one quarter.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

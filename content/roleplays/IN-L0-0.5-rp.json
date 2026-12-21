@@ -1,0 +1,62 @@
+{
+  "id": "IN-L0-0.5-rp",
+  "packId": "IN-L0-0.5",
+  "lens": "IN",
+  "level": "L0",
+  "itemId": "0.5",
+  "scene": "You meet the CEO at a company event and have 60 seconds.",
+  "goal": "A first-name greeting, your name with pronunciation, your role in one line, and one interesting question or insight.",
+  "persona": "Sarah Klein, CEO, 52. Warm, curious, short on time. Hidden goal: she remembers people who are relaxed and have one interesting thing to say.",
+  "twist": null,
+  "pass": null,
+  "openingLine": "“Hi! I don’t think we’ve met. I’m Sarah.”",
+  "branches": [
+    "If you say “sir” or “ma’am”, Sarah smiles: “Oh, Sarah’s fine!” (scored down). If you’re brief and ask a smart question, she continues the conversation (scored up)."
+  ],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Address",
+      "good": "First name, relaxed",
+      "bands": {
+        "1": "Sir/Madam",
+        "3": "First name, stiff",
+        "5": "First name, relaxed"
+      }
+    },
+    {
+      "area": "Your name",
+      "good": "Clear, with an easy hint",
+      "bands": {
+        "1": "Mumbled",
+        "3": "Clear",
+        "5": "Clear, with an easy hint"
+      }
+    },
+    {
+      "area": "Brevity",
+      "good": "Under 30 seconds and a question",
+      "bands": {
+        "1": "Over 45 seconds of monologue",
+        "3": "30 to 45 seconds",
+        "5": "Under 30 seconds and a question"
+      }
+    },
+    {
+      "area": "Memorable",
+      "good": "One sharp insight or question",
+      "bands": {
+        "1": "Generic",
+        "3": "One fact",
+        "5": "One sharp insight or question"
+      }
+    }
+  ],
+  "rubricColumns": [
+    "Dimension",
+    "1",
+    "3",
+    "5"
+  ],
+  "extra": {}
+}

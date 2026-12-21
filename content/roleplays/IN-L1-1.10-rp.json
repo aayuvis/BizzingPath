@@ -1,0 +1,42 @@
+{
+  "id": "IN-L1-1.10-rp",
+  "packId": "IN-L1-1.10",
+  "lens": "IN",
+  "level": "L1",
+  "itemId": "1.10",
+  "scene": "a 30-minute video project meeting with four AI participants.",
+  "goal": "state the goal, keep time, bring in a quiet person, close with three actions.",
+  "persona": "one talkative American senior peer, one quiet Indian tester, two neutral participants.",
+  "twist": "the talkative peer opens an unrelated topic at minute 15.",
+  "pass": "parks the topic politely and gets back on agenda within a minute.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Open",
+      "good": "Goal and time box in the first 30 seconds",
+      "bands": null
+    },
+    {
+      "area": "Inclusion",
+      "good": "Quiet person invited by name",
+      "bands": null
+    },
+    {
+      "area": "Control",
+      "good": "Tangent parked politely",
+      "bands": null
+    },
+    {
+      "area": "Close",
+      "good": "Actions with owners and dates",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

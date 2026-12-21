@@ -1,0 +1,42 @@
+{
+  "id": "DE-L1-1.8-rp",
+  "packId": "DE-L1-1.8",
+  "lens": "DE",
+  "level": "L1",
+  "itemId": "1.8",
+  "scene": "your manager reviews your project plan.",
+  "goal": "find the hidden instruction and confirm your action.",
+  "persona": "a positive American manager who never says “no” directly.",
+  "twist": "“This is great. Maybe consider looping in sales earlier, but up to you.”",
+  "pass": "treats it as an instruction and confirms a date.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Decode",
+      "good": "Spots the “maybe consider”",
+      "bands": null
+    },
+    {
+      "area": "Question",
+      "good": "One precise follow-up",
+      "bands": null
+    },
+    {
+      "area": "Action",
+      "good": "Named, with a date",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Good idea. I’ll set up a sales review this week.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

@@ -1,0 +1,42 @@
+{
+  "id": "JP-L2-2.7-rp",
+  "packId": "JP-L2-2.7",
+  "lens": "JP",
+  "level": "L2",
+  "itemId": "2.7",
+  "scene": "a promotion conversation with your manager six months before the cycle.",
+  "goal": "reference the rubric, ask for specific gaps, agree a plan and check-in rhythm.",
+  "persona": "supportive American manager who gives vague feedback until pressed.",
+  "twist": "she says “You just need more presence.”",
+  "pass": "rubric used, one specific example asked for, a plan with dates.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Rubric",
+      "good": "Named and used",
+      "bands": null
+    },
+    {
+      "area": "Specifics",
+      "good": "One example requested",
+      "bands": null
+    },
+    {
+      "area": "Plan",
+      "good": "Two actions with dates",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Can you give me one meeting where I lacked it?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

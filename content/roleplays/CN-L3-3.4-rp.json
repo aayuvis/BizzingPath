@@ -1,0 +1,42 @@
+{
+  "id": "CN-L3-3.4-rp",
+  "packId": "CN-L3-3.4",
+  "lens": "CN",
+  "level": "L3",
+  "itemId": "3.4",
+  "scene": "three 10-minute pre-meetings before a cross-functional change.",
+  "goal": "get input from finance, ops and sales, and surface one objection early.",
+  "persona": "a skeptical American finance director, a friendly ops lead, a busy sales VP.",
+  "twist": "the finance director says “Why are you lobbying me?”",
+  "pass": "frames in their goals, listens, adapts, explains pre-wiring openly.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Coverage",
+      "good": "All three met",
+      "bands": null
+    },
+    {
+      "area": "Listening",
+      "good": "One change accepted",
+      "bands": null
+    },
+    {
+      "area": "Framing",
+      "good": "In their goals",
+      "bands": null
+    },
+    {
+      "area": "Transparency",
+      "good": "Open about the process",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

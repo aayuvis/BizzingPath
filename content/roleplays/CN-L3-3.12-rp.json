@@ -1,0 +1,42 @@
+{
+  "id": "CN-L3-3.12-rp",
+  "packId": "CN-L3-3.12",
+  "lens": "CN",
+  "level": "L3",
+  "itemId": "3.12",
+  "scene": "an all-hands Q&A with 60 people.",
+  "goal": "answer a favoritism question calmly, explain the process, commit to transparency.",
+  "persona": "a frustrated American engineer asking in front of everyone.",
+  "twist": "a follow-up asks “Do you share our data with anyone in China?”",
+  "pass": "no defensiveness, a clear process, a commitment, a factual answer on company data rules with no politics.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Composure",
+      "good": "Calm, warm voice",
+      "bands": null
+    },
+    {
+      "area": "Process",
+      "good": "Criteria explained",
+      "bands": null
+    },
+    {
+      "area": "Commitment",
+      "good": "Publish and review",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "Facts on company rules, no politics",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

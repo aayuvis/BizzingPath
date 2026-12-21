@@ -1,0 +1,42 @@
+{
+  "id": "CN-L4-4.4-rp",
+  "packId": "CN-L4-4.4",
+  "lens": "CN",
+  "level": "L4",
+  "itemId": "4.4",
+  "scene": "board Q&A on a $60M expansion.",
+  "goal": "five-minute opening, handle three director questions, secure the vote.",
+  "persona": "a supportive parent-company director, a skeptical independent director, a detail-focused audit chair.",
+  "twist": "the independent asks “Why weren’t we told about the cost overrun on the last project?”",
+  "pass": "concise opening, own the past issue, specific answers, a clear decision request.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Opening",
+      "good": "Ask, return, risk in five minutes",
+      "bands": null
+    },
+    {
+      "area": "Answers",
+      "good": "Specific, calm",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "Owns it, shows what changed",
+      "bands": null
+    },
+    {
+      "area": "Close",
+      "good": "Decision requested",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

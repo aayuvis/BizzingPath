@@ -1,0 +1,42 @@
+{
+  "id": "IN-L4-4.12-rp",
+  "packId": "IN-L4-4.12",
+  "lens": "IN",
+  "level": "L4",
+  "itemId": "4.12",
+  "scene": "an AI board chair offers you a president role with a draft package.",
+  "goal": "show enthusiasm, ask about equity, vesting, change of control and severance, and say your attorney will review.",
+  "persona": "friendly, experienced American board chair who wants to close fast.",
+  "twist": "“This is our standard package. We don’t usually change it.”",
+  "pass": "you stay warm, ask which terms have flexibility, and hold on independent review.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Warmth",
+      "good": "Clear enthusiasm first",
+      "bands": null
+    },
+    {
+      "area": "Terms",
+      "good": "Equity, severance and change of control raised",
+      "bands": null
+    },
+    {
+      "area": "Advisers",
+      "good": "Attorney review stated",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I understand. Which parts have some flexibility?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

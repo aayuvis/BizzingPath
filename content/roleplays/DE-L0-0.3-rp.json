@@ -1,0 +1,42 @@
+{
+  "id": "DE-L0-0.3-rp",
+  "packId": "DE-L0-0.3",
+  "lens": "DE",
+  "level": "L0",
+  "itemId": "0.3",
+  "scene": "your manager adds a third urgent project to your already full week.",
+  "goal": "accept warmly and get a clear priority decision.",
+  "persona": "upbeat American manager who avoids saying no herself.",
+  "twist": "she says, “I’m sure you can fit it in!”",
+  "pass": "stays warm and still gets a ranked list.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Warmth",
+      "good": "Opens with “Happy to help”",
+      "bands": null
+    },
+    {
+      "area": "Clarity",
+      "good": "Names the trade-off plainly",
+      "bands": null
+    },
+    {
+      "area": "Priority",
+      "good": "Gets a ranked decision",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I’d love to. Which one can wait a week?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

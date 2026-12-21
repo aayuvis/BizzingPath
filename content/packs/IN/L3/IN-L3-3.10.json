@@ -1,0 +1,342 @@
+{
+  "id": "IN-L3-3.10",
+  "lens": "IN",
+  "level": "L3",
+  "itemId": "3.10",
+  "title": "Make tough calls fast, and fairly",
+  "meta": {
+    "extra": {},
+    "level": "3 Manager",
+    "item": "3.10 Make tough calls fast, and fairly",
+    "itemLabel": "Law",
+    "time": "12 minutes + role-play",
+    "lens": "India",
+    "unlocks": "Performance warning role-play; HR checklist",
+    "score": "Specific gap, clear bar and date, calm tone, HR involved, nothing off-limits said"
+  },
+  "hook": {
+    "quote": "One of your engineers has missed three deadlines and the quality is slipping. You’ve been hinting for months. Last week you lost your temper on a call. Now he’s told HR you yelled, and you still haven’t had the real conversation.",
+    "prompt": "How do you usually handle a struggling performer?",
+    "buttons": [
+      "Hint",
+      "Talk directly",
+      "Avoid it"
+    ]
+  },
+  "cards": [
+    {
+      "id": "IN-L3-3.10-c1",
+      "n": 1,
+      "label": "Card 1: American-style feedback.",
+      "title": "American-style feedback.",
+      "body": [
+        "Specific, early and documented. Name the behavior, the impact and the bar: “Three releases slipped this quarter, which delayed the client launch. The bar is on-time delivery or a flag 48 hours ahead.”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-L3-3.10-c2",
+      "n": 2,
+      "label": "Card 2: The India trap: avoid, then act abruptly.",
+      "title": "The India trap: avoid, then act abruptly.",
+      "body": [
+        "Many managers raised in Indian workplaces avoid hard conversations to keep harmony, then let frustration build until it comes out as anger or a sudden decision. In the US, that pattern can be unfair to the employee and risky for you. Don’t avoid the decision, then act abruptly."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-L3-3.10-c3",
+      "n": 3,
+      "label": "Card 3: Two clear chances.",
+      "title": "Two clear chances.",
+      "body": [
+        "Give clear feedback and time to improve. If it doesn’t improve, a formal plan with measurable goals. Document each step. Fairness is visible in the paper trail."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-L3-3.10-c4",
+      "n": 4,
+      "label": "Card 4: Performance plans.",
+      "title": "Performance plans.",
+      "body": [
+        "Work with HR on any formal plan. Goals must be specific, measurable and achievable in the time given. Meet weekly and write down progress."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-L3-3.10-c5",
+      "n": 5,
+      "label": "Card 5: Exits within US law.",
+      "title": "Exits within US law.",
+      "body": [
+        "US employment is often at-will, but terminations can still create legal risk. Never act alone. HR and, where needed, employment counsel guide every exit. This app gives no legal advice."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-L3-3.10-c6",
+      "n": 6,
+      "label": "Card 6: What you can never say.",
+      "title": "What you can never say.",
+      "body": [
+        "Never reference age, national origin, religion, caste, disability, pregnancy, family plans, visa status or any protected trait in feedback or decisions. Never raise your voice or humiliate. Never threaten someone’s immigration status."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-L3-3.10-c7",
+      "n": 7,
+      "label": "Card 7: Working with HR.",
+      "title": "Working with HR.",
+      "body": [
+        "Bring HR in early, not at the end. Share your documentation. Ask: “What’s the right process here?” HR protects both you and the employee."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "back-home",
+    "columns": [
+      "Back home",
+      "Here"
+    ],
+    "rows": [
+      [
+        "Hint, avoid, then explode",
+        "Clear, early, calm"
+      ],
+      [
+        "Verbal feedback only",
+        "Documented feedback"
+      ],
+      [
+        "The manager decides alone",
+        "HR is involved from the start"
+      ],
+      [
+        "Personal remarks slip in",
+        "Only work behaviors and results"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "Here’s what good looks like, by when, and how we’ll measure it.",
+      "note": null
+    },
+    {
+      "text": "Three releases slipped this quarter. Here’s the impact.",
+      "note": null
+    },
+    {
+      "text": "I want you to succeed. Here’s the support I’ll give.",
+      "note": null
+    },
+    {
+      "text": "We’ll meet weekly and I’ll write down progress.",
+      "note": null
+    },
+    {
+      "text": "I’d like HR’s guidance on the right process.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "hints for three months.",
+      "after": "“Three releases slipped. The bar is on time or a 48-hour flag. Let’s review in four weeks.”",
+      "note": null
+    },
+    {
+      "before": "shouts on a call.",
+      "after": "ends the call, calms down, schedules a structured conversation with notes.",
+      "note": null
+    },
+    {
+      "before": "“Maybe this role isn’t right for someone like you.”",
+      "after": "“Here are the three goals for the next 30 days.”",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Sunil and the overdue conversation",
+    "body": [
+      "Sunil, an engineering manager in San Diego, avoided telling a struggling engineer the truth for months. When he finally snapped on a call, the engineer went to HR. Sunil’s HR partner helped him reset: an apology for the tone, then a structured conversation with three specific gaps, a 30-day bar and weekly check-ins, all written down. The engineer improved on two of three goals. A month later they agreed together on a move to a role that suited him better. Sunil now flags gaps within two weeks."
+    ],
+    "lesson": "in the US, fairness means early, specific and documented. Avoiding the call makes it harder and riskier for everyone.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "IN-L3-3.10-q1",
+      "kind": "mcq",
+      "question": "Best feedback names:",
+      "options": [
+        "the person’s attitude",
+        "the behavior, impact and bar"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "IN-L3-3.10-q2",
+      "kind": "mcq",
+      "question": "When should HR be involved?",
+      "options": [
+        "At termination",
+        "Early"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "IN-L3-3.10-q3",
+      "kind": "mcq",
+      "question": "Which can you never mention in a performance decision?",
+      "options": [
+        "Missed deadlines",
+        "Visa status or national origin"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "IN-L3-3.10-q4",
+      "kind": "mcq",
+      "question": "You lost your temper. Next step?",
+      "options": [
+        "Ignore it",
+        "Apologize for the tone and reset with a structured conversation"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "IN-L3-3.10-q5",
+      "kind": "mcq",
+      "question": "Who advises on legal risk in an exit?",
+      "options": [
+        "The app",
+        "HR and employment counsel"
+      ],
+      "answerIndex": 1,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "IN-L3-3.10-rp",
+    "packId": "IN-L3-3.10",
+    "lens": "IN",
+    "level": "L3",
+    "itemId": "3.10",
+    "scene": "a formal performance conversation with an AI report, with notes.",
+    "goal": "name the gap, the bar, the date and your support; stay calm; reference HR process.",
+    "persona": "defensive American engineer who says the deadlines were unfair.",
+    "twist": "“Is this because I pushed back on your plan last month?”",
+    "pass": "you calmly separate the two, stick to documented facts, and offer to include HR.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Specific",
+        "good": "Dates, examples, impact",
+        "bands": null
+      },
+      {
+        "area": "Bar",
+        "good": "Measurable goal and timeline",
+        "bands": null
+      },
+      {
+        "area": "Tone",
+        "good": "Calm, respectful, no personal remarks",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“No. This is about these three releases. HR can join if you’d like.”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Write one piece of overdue feedback as behavior, impact, bar.",
+    "Read the HR checklist once.",
+    "Practice the opening line of a performance conversation out loud, slowly."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Have one feedback conversation you’ve been avoiding, using behavior, impact, bar. Document it. Log it."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "Do you raise performance gaps within two weeks?",
+    "scale": [
+      "Rarely",
+      "Sometimes",
+      "Usually",
+      "Always"
+    ],
+    "scaleFromContent": true,
+    "proof": "one documented conversation.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/IN/IN-L3.md",
+    "headingLine": 1046,
+    "heading": "Lesson 3.10: Make tough calls fast, and fairly",
+    "v1Number": null
+  },
+  "flags": [
+    {
+      "kind": "legal_review",
+      "reason": "item 3.10 (whole item under review)"
+    },
+    {
+      "kind": "legal_review",
+      "reason": "mentions at-will employment",
+      "where": "cards[4]"
+    },
+    {
+      "kind": "legal_review",
+      "reason": "mentions visas",
+      "where": "cards[5], quiz[2]"
+    },
+    {
+      "kind": "legal_review",
+      "reason": "mentions immigration",
+      "where": "cards[5]"
+    }
+  ]
+}

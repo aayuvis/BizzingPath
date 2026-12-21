@@ -1,0 +1,42 @@
+{
+  "id": "KR-L1-1.10-rp",
+  "packId": "KR-L1-1.10",
+  "lens": "KR",
+  "level": "L1",
+  "itemId": "1.10",
+  "scene": "you run a 30-minute project kickoff with five American colleagues and one Korean colleague.",
+  "goal": "agenda, invite views, bring in the quiet person, close with actions.",
+  "persona": "one dominant American talker, one quiet planner, one Korean junior who won’t speak first.",
+  "twist": "the dominant talker pushes to change the goal of the meeting.",
+  "pass": "on time, two quiet people invited, actions with owners read out.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Structure",
+      "good": "Goal and time box stated",
+      "bands": null
+    },
+    {
+      "area": "Views",
+      "good": "Asked before deciding",
+      "bands": null
+    },
+    {
+      "area": "Inclusion",
+      "good": "Quiet people named",
+      "bands": null
+    },
+    {
+      "area": "Close",
+      "good": "Actions, owners, dates",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

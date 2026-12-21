@@ -1,0 +1,42 @@
+{
+  "id": "CN-L4-4.7-rp",
+  "packId": "CN-L4-4.7",
+  "lens": "CN",
+  "level": "L4",
+  "itemId": "4.7",
+  "scene": "you ask a retired American public-company CEO to advise you.",
+  "goal": "make a specific, limited ask and explain why her view matters.",
+  "persona": "a gracious but busy retired CEO who gets many such requests.",
+  "twist": "she asks “Why me, and what do you actually want?”",
+  "pass": "a clear reason, a specific time commitment, a promise to report back.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Reason",
+      "good": "Why her, specifically",
+      "bands": null
+    },
+    {
+      "area": "Ask",
+      "good": "Twice a year, 45 minutes",
+      "bands": null
+    },
+    {
+      "area": "Value",
+      "good": "What she gets: insight, impact",
+      "bands": null
+    },
+    {
+      "area": "Follow-up",
+      "good": "Report-back promised",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

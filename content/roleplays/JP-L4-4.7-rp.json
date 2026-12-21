@@ -1,0 +1,42 @@
+{
+  "id": "JP-L4-4.7-rp",
+  "packId": "JP-L4-4.7",
+  "lens": "JP",
+  "level": "L4",
+  "itemId": "4.7",
+  "scene": "ask a retired American CEO to advise you on board relations.",
+  "goal": "make a specific ask, explain why them, propose a small time commitment, offer something back.",
+  "persona": "generous but busy retired CEO who gets many such requests.",
+  "twist": "“Why don’t you just ask your Tokyo board?”",
+  "pass": "specific ask, clear reason, small commitment, and a clear answer to the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Ask",
+      "good": "Specific topic",
+      "bands": null
+    },
+    {
+      "area": "Reason",
+      "good": "Why this person",
+      "bands": null
+    },
+    {
+      "area": "Commitment",
+      "good": "One hour a quarter",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Tokyo knows our company. You know US boards. I need both.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

@@ -1,0 +1,42 @@
+{
+  "id": "KR-L3-3.11-rp",
+  "packId": "KR-L3-3.11",
+  "lens": "KR",
+  "level": "L3",
+  "itemId": "3.11",
+  "scene": "a video call with a senior Seoul executive who demands six-day weeks for all staff until the ramp is done.",
+  "goal": "respect his goal, explain US law, propose a lawful plan with data.",
+  "persona": "senior Korean executive (jeonmu-nim), impatient and formal.",
+  "twist": "he says, “Other plants managed it. Are you on our side?”",
+  "pass": "respectful tone; clear legal limits; alternative with numbers; calm loyalty statement on the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Respect",
+      "good": "Formal, polite opening",
+      "bands": null
+    },
+    {
+      "area": "Law",
+      "good": "FLSA and safety limits stated simply",
+      "bands": null
+    },
+    {
+      "area": "Alternative",
+      "good": "Third shift or paid voluntary days, with numbers",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I’m fully on our side. This is how we hit the date without legal risk.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

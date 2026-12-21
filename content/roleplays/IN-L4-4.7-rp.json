@@ -1,0 +1,42 @@
+{
+  "id": "IN-L4-4.7-rp",
+  "packId": "IN-L4-4.7",
+  "lens": "IN",
+  "level": "L4",
+  "itemId": "4.7",
+  "scene": "a first coffee with an AI retired American CEO you want as an adviser.",
+  "goal": "a specific ask, a clear time commitment, one thing you offer back.",
+  "persona": "generous, busy, a little skeptical of vague requests.",
+  "twist": "“Why me, and not someone in your own network?”",
+  "pass": "a clear reason tied to their US experience, said with respect.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Ask",
+      "good": "Specific topic and cadence",
+      "bands": null
+    },
+    {
+      "area": "Respect",
+      "good": "Their time named and protected",
+      "bands": null
+    },
+    {
+      "area": "Give back",
+      "good": "One concrete offer",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“You’ve led two US exits. That’s the gap in my board.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

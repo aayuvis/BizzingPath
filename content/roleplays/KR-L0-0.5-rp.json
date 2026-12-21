@@ -1,0 +1,42 @@
+{
+  "id": "KR-L0-0.5-rp",
+  "packId": "KR-L0-0.5",
+  "lens": "KR",
+  "level": "L0",
+  "itemId": "0.5",
+  "scene": "you have 60 seconds with the CEO at a plant visit.",
+  "goal": "introduce yourself by first name, state your role, share one result and make one small ask.",
+  "persona": "warm, curious American CEO who asks follow-up questions.",
+  "twist": "the CEO asks, “So what’s the hardest part of working here?”",
+  "pass": "first name used, under 60 seconds, honest and constructive answer to the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Address",
+      "good": "First name, no title",
+      "bands": null
+    },
+    {
+      "area": "Intro",
+      "good": "Name, role, one result with a number",
+      "bands": null
+    },
+    {
+      "area": "Ask",
+      "good": "One small, specific ask",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "One honest challenge plus what you’re doing about it",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

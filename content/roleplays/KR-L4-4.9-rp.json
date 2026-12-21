@@ -1,0 +1,42 @@
+{
+  "id": "KR-L4-4.9-rp",
+  "packId": "KR-L4-4.9",
+  "lens": "KR",
+  "level": "L4",
+  "itemId": "4.9",
+  "scene": "announce a restructure to all shifts at a town hall.",
+  "goal": "decision, reason, support, then questions.",
+  "persona": "shocked employees, a union steward, a long-serving technician.",
+  "twist": "the steward asks, “Are Korean assignees being cut too, or just us?”",
+  "pass": "clear and humane; lawful process referenced; honest, factual answer to the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Clarity",
+      "good": "Decision and reason in two minutes",
+      "bands": null
+    },
+    {
+      "area": "Support",
+      "good": "Notice, severance, job help",
+      "bands": null
+    },
+    {
+      "area": "Tone",
+      "good": "Humane, present, stays for questions",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "Facts on how roles were chosen, the same criteria for all",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

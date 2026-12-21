@@ -1,0 +1,42 @@
+{
+  "id": "DE-L3-3.2-rp",
+  "packId": "DE-L3-3.2",
+  "lens": "DE",
+  "level": "L3",
+  "itemId": "3.2",
+  "scene": "a quarterly kickoff with your team of 20.",
+  "goal": "present three priorities, one story each, and ask someone to say them back.",
+  "persona": "a mix of engaged and skeptical American supervisors.",
+  "twist": "“Last quarter we had ten priorities. Why should this stick?”",
+  "pass": "acknowledges it honestly and commits to repeating the three.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Focus",
+      "good": "Exactly three",
+      "bands": null
+    },
+    {
+      "area": "Story",
+      "good": "One example each",
+      "bands": null
+    },
+    {
+      "area": "Check",
+      "good": "Someone repeats them",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Fair. Three this time, and you’ll hear them every week.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

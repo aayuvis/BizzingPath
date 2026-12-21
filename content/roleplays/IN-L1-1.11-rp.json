@@ -1,0 +1,42 @@
+{
+  "id": "IN-L1-1.11-rp",
+  "packId": "IN-L1-1.11",
+  "lens": "IN",
+  "level": "L1",
+  "itemId": "1.11",
+  "scene": "5pm Pacific. You must hand off a half-finished feature to an AI team lead in Bengaluru.",
+  "goal": "a written handoff the lead can act on overnight without a call.",
+  "persona": "capable, polite Indian team lead who asks clarifying questions if anything is vague.",
+  "twist": "the lead asks to “get on a quick call to understand”.",
+  "pass": "your handoff answers every question; you offer a 10-minute call only for one real gap.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Structure",
+      "good": "Done, blocked, next",
+      "bands": null
+    },
+    {
+      "area": "Owners",
+      "good": "One name per item",
+      "bands": null
+    },
+    {
+      "area": "Done",
+      "good": "A clear definition for each task",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "Points to the doc, answers in writing",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

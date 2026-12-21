@@ -1,0 +1,42 @@
+{
+  "id": "JP-L2-2.9-rp",
+  "packId": "JP-L2-2.9",
+  "lens": "JP",
+  "level": "L2",
+  "itemId": "2.9",
+  "scene": "a 20-minute call with a recruiter about a director role.",
+  "goal": "share your 60-second story, ask four real questions, and keep options open.",
+  "persona": "friendly, persistent American recruiter.",
+  "twist": "she asks “What’s your current salary and visa situation?”",
+  "pass": "story told, questions asked, and a polite boundary on the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Story",
+      "good": "60 seconds, with a result",
+      "bands": null
+    },
+    {
+      "area": "Questions",
+      "good": "Role, team, range, why open",
+      "bands": null
+    },
+    {
+      "area": "Boundary",
+      "good": "No commitment made",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I’d rather discuss the range for this role. Work authorization I’ll cover with my attorney if we move forward.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

@@ -1,0 +1,42 @@
+{
+  "id": "KR-L2-2.9-rp",
+  "packId": "KR-L2-2.9",
+  "lens": "KR",
+  "level": "L2",
+  "itemId": "2.9",
+  "scene": "a first call with a US recruiter about a senior role.",
+  "goal": "tell your story, ask about level, pay and team, and avoid committing on anything you need advice on.",
+  "persona": "friendly, fast-moving American recruiter.",
+  "twist": "she asks, “Can you start in three weeks? Will you need sponsorship?”",
+  "pass": "clear story and questions; on the twist, says you’ll confirm timing and legal details after advice, without sharing more than you choose.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Story",
+      "good": "60 seconds, one result",
+      "bands": null
+    },
+    {
+      "area": "Questions",
+      "good": "Level, range, team, why open",
+      "bands": null
+    },
+    {
+      "area": "Boundaries",
+      "good": "No legal commitments",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I’ll confirm timing and paperwork after I check a few things.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

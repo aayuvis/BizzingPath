@@ -1,0 +1,42 @@
+{
+  "id": "KR-L2-2.3-rp",
+  "packId": "KR-L2-2.3",
+  "lens": "KR",
+  "level": "L2",
+  "itemId": "2.3",
+  "scene": "a senior American leader asks “Tell me about yourself” at a leadership dinner.",
+  "goal": "a 60-second story with a thread, one result and one human detail.",
+  "persona": "curious, warm SVP who asks a follow-up.",
+  "twist": "she asks, “So are you here for good, or going back to Korea?”",
+  "pass": "under 60 seconds; a calm answer to the twist that focuses on your goals here and shares only what you choose.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Thread",
+      "good": "One clear theme",
+      "bands": null
+    },
+    {
+      "area": "Result",
+      "good": "One number",
+      "bands": null
+    },
+    {
+      "area": "Human",
+      "good": "One personal detail",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I’m focused on building this team. Wherever I am, that’s the work I want to do.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

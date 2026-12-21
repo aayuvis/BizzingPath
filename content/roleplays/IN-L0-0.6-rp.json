@@ -1,0 +1,42 @@
+{
+  "id": "IN-L0-0.6-rp",
+  "packId": "IN-L0-0.6",
+  "lens": "IN",
+  "level": "L0",
+  "itemId": "0.6",
+  "scene": "a six-person video meeting about a delayed launch. Five AI voices talk quickly and overlap.",
+  "goal": "make one prepared point in the first ten minutes and one reactive point later.",
+  "persona": "a fast, friendly American product team.",
+  "twist": "someone talks over you halfway through your point.",
+  "pass": "two clear points; handles the interruption with “Let me just finish this thought.”",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Timing",
+      "good": "First point before minute 10",
+      "bands": null
+    },
+    {
+      "area": "Clarity",
+      "good": "Point in one sentence",
+      "bands": null
+    },
+    {
+      "area": "Delivery",
+      "good": "Pace under 160 words per minute, falling tone",
+      "bands": null
+    },
+    {
+      "area": "Interruption",
+      "good": "Calm “Let me finish this thought”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

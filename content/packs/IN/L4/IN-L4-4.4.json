@@ -1,0 +1,338 @@
+{
+  "id": "IN-L4-4.4",
+  "lens": "IN",
+  "level": "L4",
+  "itemId": "4.4",
+  "title": "Win the board before the meeting",
+  "meta": {
+    "extra": {},
+    "level": "4 Executive",
+    "item": "4.4 Win the board before the meeting",
+    "itemLabel": "Law",
+    "time": "13 minutes + role-play",
+    "lens": "India",
+    "unlocks": "Board Q&A on a big ask role-play; Board one-pager",
+    "score": "Lead directors pre-met, one-page story, five-minute opening, calm under a difficult director"
+  },
+  "hook": {
+    "quote": "Your first board meeting as president. You bring 30 slides to prove every number. On slide 4, a director interrupts: “What do you need from us?” You haven’t reached the ask. It’s on slide 27.",
+    "prompt": "How many slides is your typical board or exec deck?",
+    "buttons": [
+      "Under 10",
+      "10–25",
+      "Over 25"
+    ]
+  },
+  "cards": [
+    {
+      "id": "IN-L4-4.4-c1",
+      "n": 1,
+      "label": "Card 1: How US boards work.",
+      "title": "How US boards work.",
+      "body": [
+        "Most US boards have a chair or lead independent director, committees (audit, compensation, nominating), and limited time. Directors read pre-reads, if they’re short. Their core question, as the King’s Playbook puts it: is this person in control of their business?"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-L4-4.4-c2",
+      "n": 2,
+      "label": "Card 2: The India trap: defend every number in the meeting.",
+      "title": "The India trap: defend every number in the meeting.",
+      "body": [
+        "Many Indian executives learned to prepare exhaustive decks to prove rigor to a promoter, a group chairman or a head office. US directors read that as an inability to prioritize. One-page story, not 30 slides."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-L4-4.4-c3",
+      "n": 3,
+      "label": "Card 3: Pre-meeting directors.",
+      "title": "Pre-meeting directors.",
+      "body": [
+        "Before a big ask, meet the chair and the one or two most influential directors one-on-one. Share the conclusion, hear concerns, adjust. The board meeting should confirm, not surprise."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-L4-4.4-c4",
+      "n": 4,
+      "label": "Card 4: The one-page board story.",
+      "title": "The one-page board story.",
+      "body": [
+        "Conclusion first. Three supporting points. The recommendation and the ask. Everything else in an appendix, available on request. Use the Board one-pager."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-L4-4.4-c5",
+      "n": 5,
+      "label": "Card 5: The five-minute opening.",
+      "title": "The five-minute opening.",
+      "body": [
+        "Five minutes: where we are, the three drivers, the ask. Then stop and take questions. Brevity and certainty signal control."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-L4-4.4-c6",
+      "n": 6,
+      "label": "Card 6: Managing a difficult director.",
+      "title": "Managing a difficult director.",
+      "body": [
+        "Every board has one. Meet them before each meeting. Treat their challenge as useful. In the meeting, answer briefly and offer to follow up in detail. Never argue in front of the board."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-L4-4.4-c7",
+      "n": 7,
+      "label": "Card: The board’s five rules (King’s Playbook).",
+      "title": "The board’s five rules (King’s Playbook).",
+      "body": [
+        "The board has one question: is this person in control of their business? (1) Know your numbers at driver level. (2) Bring the uncomfortable truth before they find it, with a mitigation. (3) Be brief and certain: conclusion, three points, recommendation. (4) Show that you have the team. (5) Never pretend: “I don’t know; I’ll have it by Thursday” earns more trust than a confident wrong answer."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "back-home",
+    "columns": [
+      "Back home",
+      "Here"
+    ],
+    "rows": [
+      [
+        "Exhaustive decks prove rigor",
+        "One page proves control"
+      ],
+      [
+        "Defend in the meeting",
+        "Win before the meeting"
+      ],
+      [
+        "The chairman decides",
+        "Independent directors matter"
+      ],
+      [
+        "Present, then ask",
+        "Ask first, then support"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "The headline: we’re asking for $25 million to expand into the Southeast.",
+      "note": null
+    },
+    {
+      "text": "Three reasons. One, … two, … three, …",
+      "note": null
+    },
+    {
+      "text": "The detail is in the appendix. Happy to go deeper on any of it.",
+      "note": null
+    },
+    {
+      "text": "I’d value your view before the meeting.",
+      "note": null
+    },
+    {
+      "text": "That’s a good challenge. Let me follow up with the analysis this week.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "30 slides, ask on slide 27.",
+      "after": "one page, ask in line one.",
+      "note": null
+    },
+    {
+      "before": "first meets directors in the boardroom.",
+      "after": "30-minute pre-meetings with the chair and the lead director.",
+      "note": null
+    },
+    {
+      "before": "argues with a skeptical director in the meeting.",
+      "after": "“Good challenge. I’ll send the analysis Thursday.”",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Anjali’s one page",
+    "body": [
+      "Anjali, a VP offered a US business-unit presidency, walked the board through 30 slides to prove rigor. A director interrupted on slide 4: “What do you need from us?” She stumbled. Before the next meeting she met the chair and the most skeptical director, one-on-one, and adjusted her plan to their concerns. Her next deck was one page: conclusion, three drivers, the ask. She opened in five minutes and stopped. The meeting ended 20 minutes early with her ask approved."
+    ],
+    "lesson": "in the US, boards ask one question: are you in control? Show it with a short story, decided before the room.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "IN-L4-4.4-q1",
+      "kind": "mcq",
+      "question": "The board’s core question is:",
+      "options": [
+        "are the slides complete?",
+        "is this person in control?"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "IN-L4-4.4-q2",
+      "kind": "mcq",
+      "question": "When should you meet key directors?",
+      "options": [
+        "In the meeting",
+        "Before, one-on-one"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "IN-L4-4.4-q3",
+      "kind": "mcq",
+      "question": "The one-page story starts with:",
+      "options": [
+        "background",
+        "the conclusion and the ask"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "IN-L4-4.4-q4",
+      "kind": "mcq",
+      "question": "How long should your opening be?",
+      "options": [
+        "About five minutes",
+        "Thirty minutes"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "IN-L4-4.4-q5",
+      "kind": "mcq",
+      "question": "A director challenges you hard. You:",
+      "options": [
+        "argue",
+        "answer briefly and follow up in detail"
+      ],
+      "answerIndex": 1,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "IN-L4-4.4-rp",
+    "packId": "IN-L4-4.4",
+    "lens": "IN",
+    "level": "L4",
+    "itemId": "4.4",
+    "scene": "a board meeting. You ask for $25 million for expansion.",
+    "goal": "five-minute opening from a one-page story; handle Q&A from three AI directors.",
+    "persona": "a supportive chair, a neutral audit chair, and a skeptical former CFO director.",
+    "twist": "the skeptical director says, “I don’t believe your Year 2 revenue.”",
+    "pass": "one calm sentence on the key assumption, an offer to share the sensitivity analysis, no defensiveness.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Opening",
+        "good": "Ask in the first 30 seconds, under five minutes total",
+        "bands": null
+      },
+      {
+        "area": "Structure",
+        "good": "Conclusion, three drivers, ask",
+        "bands": null
+      },
+      {
+        "area": "Q&A",
+        "good": "Brief, certain answers",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“The key assumption is 12% share. I’ll send the downside case this week.”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Rewrite your last exec deck as a one-page story.",
+    "List the two directors you’d pre-meet for your next ask.",
+    "Time your five-minute opening out loud."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Build a Board one-pager for your next big ask and test it with one senior peer. Log their first question."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "Is your big ask decided before the board meets?",
+    "scale": [
+      "Rarely",
+      "Sometimes",
+      "Usually",
+      "Always"
+    ],
+    "scaleFromContent": true,
+    "proof": "a completed Board one-pager and pre-meeting log.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/IN/IN-L4.md",
+    "headingLine": 354,
+    "heading": "Lesson 4.4: Win the board before the meeting",
+    "v1Number": null
+  },
+  "flags": [
+    {
+      "kind": "kings_playbook_check",
+      "reason": "card mentions the King's Playbook",
+      "where": "cards[0]"
+    },
+    {
+      "kind": "kings_playbook_check",
+      "reason": "card mentions the King's Playbook",
+      "where": "cards[6]"
+    },
+    {
+      "kind": "kings_playbook_check",
+      "reason": "odd card label \"Card:\"",
+      "where": "cards[6]"
+    }
+  ]
+}

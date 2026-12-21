@@ -1,0 +1,42 @@
+{
+  "id": "JP-L1-1.11-rp",
+  "packId": "JP-L1-1.11",
+  "lens": "JP",
+  "level": "L1",
+  "itemId": "1.11",
+  "scene": "end of the US day. Hand off a changed test plan to a Tokyo team lead.",
+  "goal": "write an async handoff with decision, reason, definition of done and deadline in both time zones.",
+  "persona": "careful Tokyo team lead, Ishikawa, who will read it at 8am Japan time and can’t reach you.",
+  "twist": "Ishikawa replies that Tokyo management hasn’t approved the change.",
+  "pass": "message stands alone, both time zones given, a clear next step for the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Standalone",
+      "good": "No follow-up needed",
+      "bands": null
+    },
+    {
+      "area": "Done",
+      "good": "Format, quality, deadline",
+      "bands": null
+    },
+    {
+      "area": "Time zones",
+      "good": "Both stated",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Please pause v2. I’ll brief your manager on our call at your 9pm.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

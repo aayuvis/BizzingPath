@@ -1,0 +1,42 @@
+{
+  "id": "IN-L2-2.5-rp",
+  "packId": "IN-L2-2.5",
+  "lens": "IN",
+  "level": "L2",
+  "itemId": "2.5",
+  "scene": "an AI recruiter calls with a verbal offer.",
+  "goal": "thank, ask for time, then counter once with data and a number.",
+  "persona": "friendly, professional American recruiter with a bit of room.",
+  "twist": "“This is already at the top of our band.”",
+  "pass": "you pivot to sign-on bonus, equity or a six-month review, without dropping the warmth.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Warmth",
+      "good": "Enthusiasm before the counter",
+      "bands": null
+    },
+    {
+      "area": "Anchor",
+      "good": "A specific number with a reason",
+      "bands": null
+    },
+    {
+      "area": "Silence",
+      "good": "You stop after the ask",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "A pivot to other parts of the package",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

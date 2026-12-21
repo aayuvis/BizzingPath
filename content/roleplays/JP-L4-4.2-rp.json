@@ -1,0 +1,42 @@
+{
+  "id": "JP-L4-4.2-rp",
+  "packId": "JP-L4-4.2",
+  "lens": "JP",
+  "level": "L4",
+  "itemId": "4.2",
+  "scene": "the US CFO grills your annual forecast in a review.",
+  "goal": "give the headline driver, a three-step bridge, and answer drill-down questions.",
+  "persona": "sharp, impatient American CFO who asks “why?” repeatedly.",
+  "twist": "“Your forecast assumes a price increase. What if dealers refuse it?”",
+  "pass": "headline first, three drivers, five-level answers, and a scenario for the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Headline",
+      "good": "One driver, first sentence",
+      "bands": null
+    },
+    {
+      "area": "Bridge",
+      "good": "Three or four steps",
+      "bands": null
+    },
+    {
+      "area": "Depth",
+      "good": "Answers five levels down",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Then volume carries us. We’d be 3% below plan. Here’s the mitigation.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

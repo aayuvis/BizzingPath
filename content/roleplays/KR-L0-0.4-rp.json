@@ -1,0 +1,42 @@
+{
+  "id": "KR-L0-0.4-rp",
+  "packId": "KR-L0-0.4",
+  "lens": "KR",
+  "level": "L0",
+  "itemId": "0.4",
+  "scene": "a face-to-face talk with an American peer whose late test data has delayed your report twice.",
+  "goal": "raise it with warm opener, problem, fix and positive close, using courtesy words.",
+  "persona": "friendly but defensive American quality technician.",
+  "twist": "he says, “Your requests always come at the last minute.”",
+  "pass": "stays calm, acknowledges, returns to the fix.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Opener",
+      "good": "One genuine positive line",
+      "bands": null
+    },
+    {
+      "area": "Courtesy",
+      "good": "“Could you”, “please” or “thanks” used naturally",
+      "bands": null
+    },
+    {
+      "area": "Fix",
+      "good": "A concrete proposal with a date",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Fair point. Let’s agree a Monday cut-off.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

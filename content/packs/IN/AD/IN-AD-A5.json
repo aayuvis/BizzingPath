@@ -1,0 +1,310 @@
+{
+  "id": "IN-AD-A5",
+  "lens": "IN",
+  "level": "AD",
+  "itemId": "A5",
+  "title": "Grow the local lead",
+  "meta": {
+    "extra": {},
+    "level": "American door",
+    "item": "A5 Grow the local lead",
+    "itemLabel": "Rule",
+    "time": "9 minutes + role-play",
+    "lens": "India",
+    "unlocks": "First call with a new local lead role-play; weekly lead 1:1 template",
+    "score": "Role and decision rights agreed, trust-building step named, communication routed through the lead"
+  },
+  "hook": {
+    "quote": "You manage 12 engineers in Hyderabad directly. Every day brings 40 Slack messages, three overlapping standups and the same question asked by four people. Your days start at 6am and end at 10pm. Something has to change.",
+    "prompt": "Does your India team have one lead who owns communication with you?",
+    "buttons": [
+      "Yes",
+      "Sort of",
+      "No"
+    ]
+  },
+  "cards": [
+    {
+      "id": "IN-AD-A5-c1",
+      "n": 1,
+      "label": "Card 1: The single biggest fix.",
+      "title": "The single biggest fix.",
+      "body": [
+        "Forum threads from Americans working with India teams return to one answer again and again: one trusted lead on the India side who owns communication. It cuts noise, speeds decisions and gives the team a local voice."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-AD-A5-c2",
+      "n": 2,
+      "label": "Card 2: Choosing the lead.",
+      "title": "Choosing the lead.",
+      "body": [
+        "Look for someone who communicates clearly in writing, is respected by the team, raises problems early and understands the business, not just the code. Seniority alone isn’t enough."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-AD-A5-c3",
+      "n": 3,
+      "label": "Card 3: Defining the role.",
+      "title": "Defining the role.",
+      "body": [
+        "Write it down: what the lead decides, what they escalate, what they report and when. “You own sprint planning and task assignment. Escalate scope changes. Weekly written update Friday.”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-AD-A5-c4",
+      "n": 4,
+      "label": "Card 4: Building trust.",
+      "title": "Building trust.",
+      "body": [
+        "A weekly 1:1, at a time fair to both sides. Share context early: strategy, customer news, what leadership is worried about. Back the lead’s decisions in front of the team."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-AD-A5-c5",
+      "n": 5,
+      "label": "Card 5: Working through the lead.",
+      "title": "Working through the lead.",
+      "body": [
+        "Route requests through them, not around them. If you go directly to team members, the lead loses authority and the team stops trusting the structure. Exceptions: urgent incidents and career conversations."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-AD-A5-c6",
+      "n": 6,
+      "label": "Card 6: Grow them.",
+      "title": "Grow them.",
+      "body": [
+        "Give the lead visibility: let them present to your leadership, credit them by name, sponsor them for promotion. A strong local lead becomes your best retention tool."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "their-norm",
+    "columns": [
+      "Their norm",
+      "Yours"
+    ],
+    "rows": [
+      [
+        "Hierarchy runs through the senior person",
+        "Flat, direct contact with everyone"
+      ],
+      [
+        "The lead speaks for the team",
+        "Everyone speaks for themselves"
+      ],
+      [
+        "Escalate rather than decide",
+        "Decide at the lowest level"
+      ],
+      [
+        "Respect shown through the lead",
+        "Respect shown individually"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "You own sprint planning. Escalate scope changes to me.",
+      "note": null
+    },
+    {
+      "text": "What’s the team worried about this week?",
+      "note": null
+    },
+    {
+      "text": "I’ll route requests through you from now on.",
+      "note": null
+    },
+    {
+      "text": "I’d like you to present this to my leadership team.",
+      "note": null
+    },
+    {
+      "text": "What do you need from me to make this work?",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "40 Slack messages a day from 12 people.",
+      "after": "one weekly written update and a daily thread run by the lead.",
+      "note": null
+    },
+    {
+      "before": "assigns tasks to individuals in India directly.",
+      "after": "agrees priorities with the lead, who assigns.",
+      "note": null
+    },
+    {
+      "before": "the lead never meets US leadership.",
+      "after": "the lead presents quarterly results to the VP.",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Kevin and Anitha",
+    "body": [
+      "Kevin, an engineering manager in Phoenix, ran a 12-person Hyderabad team directly and was burning out. He named Anitha, a senior engineer who wrote clear updates and raised risks early, as team lead. They agreed her decision rights in writing and set a weekly 1:1 at 8am Phoenix time. Kevin routed every request through her and told the team why. Within a month his messages dropped by two thirds. He invited Anitha to present at his quarterly review. Six months later she was promoted to engineering manager, and Kevin’s evenings were his own."
+    ],
+    "lesson": "a trusted local lead turns an offshore team into a real team. Choose well, define the role, route through them and grow them.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "IN-AD-A5-q1",
+      "kind": "mcq",
+      "question": "The most common fix for India-US communication noise?",
+      "options": [
+        "More meetings",
+        "One trusted local lead"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "IN-AD-A5-q2",
+      "kind": "mcq",
+      "question": "Choosing the lead, look for:",
+      "options": [
+        "seniority only",
+        "clear writing, respect, early risk-raising"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "IN-AD-A5-q3",
+      "kind": "mcq",
+      "question": "You need something from a team member. You:",
+      "options": [
+        "go direct",
+        "route through the lead, except urgent cases"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "IN-AD-A5-q4",
+      "kind": "mcq",
+      "question": "How do you build the lead’s trust?",
+      "options": [
+        "Weekly 1:1 and early context",
+        "Occasional email"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "IN-AD-A5-q5",
+      "kind": "mcq",
+      "question": "Growing the lead includes:",
+      "options": [
+        "visibility with your leadership",
+        "more tasks only"
+      ],
+      "answerIndex": 0,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "IN-AD-A5-rp",
+    "packId": "IN-AD-A5",
+    "lens": "IN",
+    "level": "AD",
+    "itemId": "A5",
+    "scene": "your first call with a newly named AI India team lead.",
+    "goal": "agree the role, decision rights, update rhythm and one trust step.",
+    "persona": "capable, slightly hesitant Indian senior engineer, unsure how much authority she has.",
+    "twist": "“What if the team members still message you directly?”",
+    "pass": "you commit to redirecting them to her, and say how you’ll explain it to the team.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Role",
+        "good": "Clear in writing",
+        "bands": null
+      },
+      {
+        "area": "Rights",
+        "good": "What she decides alone",
+        "bands": null
+      },
+      {
+        "area": "Trust",
+        "good": "A weekly 1:1 and shared context",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“I’ll point them to you, and I’ll tell the team on Monday.”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "List two possible leads and why.",
+    "Draft the lead’s decision rights in five lines.",
+    "Route one request through the lead today."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Name or confirm one local lead, agree decision rights in writing and hold the first weekly 1:1. Log it."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "Does your India team speak to you through a trusted lead?",
+    "scale": [
+      "No",
+      "Partly",
+      "Mostly",
+      "Yes"
+    ],
+    "scaleFromContent": true,
+    "proof": "written decision rights and a logged 1:1.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/IN/IN-AD.md",
+    "headingLine": 465,
+    "heading": "Lesson A5: Grow the local lead",
+    "v1Number": null
+  },
+  "flags": []
+}

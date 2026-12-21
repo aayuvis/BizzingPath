@@ -1,0 +1,42 @@
+{
+  "id": "DE-L3-3.12-rp",
+  "packId": "DE-L3-3.12",
+  "lens": "DE",
+  "level": "L3",
+  "itemId": "3.12",
+  "scene": "an all-hands Q&A with 200 people.",
+  "goal": "answer a favoritism question calmly and honestly.",
+  "persona": "a respected American technician, frustrated, speaking for others.",
+  "twist": "a follow-up: “So will an American ever run this plant?”",
+  "pass": "a specific, credible commitment on succession.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Tone",
+      "good": "Calm, thankful",
+      "bands": null
+    },
+    {
+      "area": "Facts",
+      "good": "Criteria explained",
+      "bands": null
+    },
+    {
+      "area": "Change",
+      "good": "One committed action",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Yes. My goal is that my successor is American, and here’s the plan.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

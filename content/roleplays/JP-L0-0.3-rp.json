@@ -1,0 +1,42 @@
+{
+  "id": "JP-L0-0.3-rp",
+  "packId": "JP-L0-0.3",
+  "lens": "JP",
+  "level": "L0",
+  "itemId": "0.3",
+  "scene": "1:1 with your manager, who adds a supplier review to a week that is already full.",
+  "goal": "give a clean answer and make her choose the priority.",
+  "persona": "warm, fast American manager who assumes yes unless told otherwise.",
+  "twist": "she says “It should only take a couple of hours, right?” It will take two days.",
+  "pass": "no “difficult”, a clear trade-off, and a correct time estimate.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Clean answer",
+      "good": "Yes, no or not-yet in the first sentence",
+      "bands": null
+    },
+    {
+      "area": "Priority question",
+      "good": "“Which comes first?” asked",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“It’s closer to two days. Here’s why.”",
+      "bands": null
+    },
+    {
+      "area": "Tone",
+      "good": "Friendly, no apology, no hedge",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

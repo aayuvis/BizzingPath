@@ -1,0 +1,307 @@
+{
+  "id": "CN-L2-2.4",
+  "lens": "CN",
+  "level": "L2",
+  "itemId": "2.4",
+  "title": "Keep the receipts",
+  "meta": {
+    "extra": {},
+    "level": "2 Career",
+    "item": "2.4 Keep the receipts",
+    "itemLabel": "Move",
+    "time": "9 minutes + role-play",
+    "lens": "China",
+    "unlocks": "Self-review conversation role-play; Brag doc",
+    "score": "Impact quantified, honest self-rating, calm defense of the rating"
+  },
+  "hook": {
+    "quote": "Self-review season. The form asks you to rate yourself from 1 to 5. You give yourself a 3, to be modest, as you would at home. Your manager, short on time, copies your rating. Your peer, who rated herself a 5, gets a bigger raise.",
+    "prompt": "What rating would you give yourself?",
+    "buttons": [
+      "Lower than I deserve",
+      "Fair",
+      "Higher"
+    ]
+  },
+  "cards": [
+    {
+      "id": "CN-L2-2.4-c1",
+      "n": 1,
+      "label": "Card 1: The brag doc.",
+      "title": "The brag doc.",
+      "body": [
+        "A running file of your wins: date, what you did, the result, who saw it. Add to it every Friday. At review time, you won’t have to remember."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-L2-2.4-c2",
+      "n": 2,
+      "label": "Card 2: The self-review.",
+      "title": "The self-review.",
+      "body": [
+        "Your manager may use your words directly in calibration. Write it as evidence, not as a diary: three to five big results, each with a number and the goal it served."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-L2-2.4-c3",
+      "n": 3,
+      "label": "Card 3: The honest self-rating.",
+      "title": "The honest self-rating.",
+      "body": [
+        "Modesty is a virtue in China, and many people rate themselves low on purpose. In the US, managers often read your rating as your real view, and some will not argue you up. Rate yourself where your evidence puts you."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-L2-2.4-c4",
+      "n": 4,
+      "label": "Card 4: Quantifying impact.",
+      "title": "Quantifying impact.",
+      "body": [
+        "Turn work into numbers: dollars saved, hours cut, customers gained, errors reduced, days faster. If you don’t have a number, use scale: “used by 14 teams”."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "CN-L2-2.4-c5",
+      "n": 5,
+      "label": "Card 5: Talking about it.",
+      "title": "Talking about it.",
+      "body": [
+        "In the review conversation, say your results calmly. Not “I was lucky” or “the team did everything.” Say: “I’m proud of the migration. It saved $1.2M.”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "back-home",
+    "columns": [
+      "Back home",
+      "Here"
+    ],
+    "rows": [
+      [
+        "Low self-rating = humble",
+        "Low self-rating = low performer"
+      ],
+      [
+        "The boss knows your work",
+        "The boss needs your evidence"
+      ],
+      [
+        "Results told modestly",
+        "Results told plainly"
+      ],
+      [
+        "Records kept by the company",
+        "Records kept by you"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "I rated myself 4. Here’s the evidence.",
+      "note": null
+    },
+    {
+      "text": "The migration saved $1.2M this year.",
+      "note": null
+    },
+    {
+      "text": "I’m proud of this result.",
+      "note": null
+    },
+    {
+      "text": "The tool is now used by 14 teams.",
+      "note": null
+    },
+    {
+      "text": "Is there anything you see differently in my self-review?",
+      "note": null
+    },
+    {
+      "text": "I’d like to understand what a 5 would look like.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "self-rating 3, “to be safe”.",
+      "after": "self-rating 4, with three results attached.",
+      "note": null
+    },
+    {
+      "before": "“I helped with some projects.”",
+      "after": "“I led the vendor migration, saving $1.2M.”",
+      "note": null
+    },
+    {
+      "before": "“I was lucky.”",
+      "after": "“I’m proud of it. It took three months of hard calls.”",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Ming’s modest 3",
+    "body": [
+      "Ming, a quality engineer from Wuxi at a medical-device company in Salt Lake City, rated himself 3 out of 5 every year, as his father had taught him. His manager, who liked him, didn’t push back. After two years of small raises, a mentor showed Ming a peer’s self-review: five results, each with a number, rated 4. Ming started a brag doc. His next self-review listed a recall prevented and $800K in scrap saved. He rated himself 4. His manager agreed in the first minute and argued for him in calibration."
+    ],
+    "lesson": "in a US review, modesty on paper becomes a low score in the system.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "CN-L2-2.4-q1",
+      "kind": "mcq",
+      "question": "When do you update your brag doc?",
+      "options": [
+        "Once a year",
+        "Every week",
+        "Never"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "CN-L2-2.4-q2",
+      "kind": "mcq",
+      "question": "Your evidence supports a 4. You rate yourself:",
+      "options": [
+        "3, to be humble",
+        "4",
+        "5, to be safe"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "CN-L2-2.4-q3",
+      "kind": "mcq",
+      "question": "Best self-review line?",
+      "options": [
+        "“I helped the team”",
+        "“I cut scrap by $800K”",
+        "“I tried hard”"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "CN-L2-2.4-q4",
+      "kind": "mcq",
+      "question": "No exact number? Use:",
+      "options": [
+        "Nothing",
+        "Scale, like “used by 14 teams”",
+        "An adjective"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "CN-L2-2.4-q5",
+      "kind": "truefalse",
+      "question": "some US managers copy your self-rating without arguing it up.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answerIndex": 0,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "CN-L2-2.4-rp",
+    "packId": "CN-L2-2.4",
+    "lens": "CN",
+    "level": "L2",
+    "itemId": "2.4",
+    "scene": "your annual review conversation.",
+    "goal": "present three results, defend an honest self-rating, ask what the next level needs.",
+    "persona": "fair but busy American manager who says “I had you at a 3.”",
+    "twist": "she says “Your peers rated themselves higher, but you seem more modest.”",
+    "pass": "calm, evidence-based case, no apology, a clear question about the next level.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Evidence",
+        "good": "Three results with numbers",
+        "bands": null
+      },
+      {
+        "area": "Rating",
+        "good": "Defended calmly",
+        "bands": null
+      },
+      {
+        "area": "Tone",
+        "good": "Confident, not aggressive",
+        "bands": null
+      },
+      {
+        "area": "Next level",
+        "good": "“What would a 5 look like?”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Add one win to your Brag doc.",
+    "Turn one task into a number.",
+    "Say “I’m proud of...” out loud three times.",
+    "Draft one self-review paragraph.",
+    "Check your review dates and the self-review deadline."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Start your Brag doc with five entries from the last six months. Log it."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "How honest is your self-rating?",
+    "scale": [
+      "Lower than evidence",
+      "Fair",
+      "Higher"
+    ],
+    "scaleFromContent": true,
+    "proof": "a Brag doc with at least ten entries.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/CN/CN-L2.md",
+    "headingLine": 366,
+    "heading": "Lesson 2.4: Keep the receipts",
+    "v1Number": null
+  },
+  "flags": []
+}

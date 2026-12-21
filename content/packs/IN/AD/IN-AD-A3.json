@@ -1,0 +1,310 @@
+{
+  "id": "IN-AD-A3",
+  "lens": "IN",
+  "level": "AD",
+  "itemId": "A3",
+  "title": "Write the explicit brief",
+  "meta": {
+    "extra": {},
+    "level": "American door",
+    "item": "A3 Write the explicit brief",
+    "itemLabel": "Rule",
+    "time": "9 minutes + role-play",
+    "lens": "India",
+    "unlocks": "Hand a feature to an offshore team role-play; Brief template",
+    "score": "Context, goal and definition of done written; understanding confirmed by playback"
+  },
+  "hook": {
+    "quote": "You send your India team a two-line request: “Can you clean up the reporting dashboard? Make it more useful.” A week later they send back exactly what was there, with new colors. You wanted fewer metrics and a weekly email. They wanted to do exactly what you asked.",
+    "prompt": "How detailed are your requests to offshore teams?",
+    "buttons": [
+      "Very",
+      "Somewhat",
+      "Short and quick"
+    ]
+  },
+  "cards": [
+    {
+      "id": "IN-AD-A3-c1",
+      "n": 1,
+      "label": "Card 1: Implicit context doesn’t travel.",
+      "title": "Implicit context doesn’t travel.",
+      "body": [
+        "Your onsite team picks up context in hallways and standups. An offshore team, many time zones away, has only what you write. Many India teams also come from services cultures that deliver precisely to spec. If the spec is vague, the output will be too."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-AD-A3-c2",
+      "n": 2,
+      "label": "Card 2: Context and goal.",
+      "title": "Context and goal.",
+      "body": [
+        "Start with why: who the users are, what’s wrong today and what success looks like. “Sales VPs open this dashboard on Monday mornings and can’t find the pipeline number. Goal: pipeline visible in five seconds.”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-AD-A3-c3",
+      "n": 3,
+      "label": "Card 3: Definition of done.",
+      "title": "Definition of done.",
+      "body": [
+        "Spell it out. “Done means: three metrics on the first screen, a weekly email to 12 VPs, tested on mobile, deployed to production.” Without it, done means whatever the team guesses."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-AD-A3-c4",
+      "n": 4,
+      "label": "Card 4: Constraints and decision rights.",
+      "title": "Constraints and decision rights.",
+      "body": [
+        "Say what they can decide alone and what needs you. “You choose the chart types. Check with me before removing any metric.”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-AD-A3-c5",
+      "n": 5,
+      "label": "Card 5: Confirming understanding.",
+      "title": "Confirming understanding.",
+      "body": [
+        "Many India teams prefer a short call to confirm written instructions. Embrace it. Ask them to play it back: “Walk me through what you’ll build.” Correct gaps now, not after a week of work."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-AD-A3-c6",
+      "n": 6,
+      "label": "Card 6: Use the template.",
+      "title": "Use the template.",
+      "body": [
+        "Context, goal, definition of done, constraints, decision rights, owner, date. One page. The Brief template saves you from your own shorthand."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "their-norm",
+    "columns": [
+      "Their norm",
+      "Yours"
+    ],
+    "rows": [
+      [
+        "Deliver exactly to the spec",
+        "Read between the lines"
+      ],
+      [
+        "Spoken confirmation of instructions",
+        "Written brief is enough"
+      ],
+      [
+        "Ask the senior person when unclear",
+        "Make a judgment call"
+      ],
+      [
+        "Done means delivered as asked",
+        "Done means it solves the problem"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "Here’s the context: who uses this and what’s broken.",
+      "note": null
+    },
+    {
+      "text": "Done means tested, deployed and documented.",
+      "note": null
+    },
+    {
+      "text": "You decide the design. Check with me before cutting metrics.",
+      "note": null
+    },
+    {
+      "text": "Can you walk me through what you’ll build?",
+      "note": null
+    },
+    {
+      "text": "Let’s do a 15-minute call to confirm the brief.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "“Make the dashboard more useful.”",
+      "after": "“Goal: pipeline visible in five seconds for sales VPs. Done means three metrics up top and a weekly email.”",
+      "note": null
+    },
+    {
+      "before": "no definition of done.",
+      "after": "“Done = tested on mobile, in production, docs updated.”",
+      "note": null
+    },
+    {
+      "before": "annoyed when the team asks for a call.",
+      "after": "uses the call for a playback.",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Tom and the dashboard",
+    "body": [
+      "Tom, an analytics manager in Atlanta, sent short requests to a strong team in Chennai led by Deepika and kept getting work that matched his words but not his intent. A colleague suggested the Brief template. For the next request, Tom wrote the users, the problem, the goal and a definition of done. Deepika asked for a 15-minute call. Instead of being irritated, Tom asked her to play back the plan. She caught one misunderstanding about mobile. The dashboard shipped right the first time, three days early."
+    ],
+    "lesson": "with offshore teams, what you don’t write doesn’t exist. Write the why and the done, then confirm by playback.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "IN-AD-A3-q1",
+      "kind": "mcq",
+      "question": "An offshore team returns work that matches your words but not your intent. Likely cause?",
+      "options": [
+        "Low skill",
+        "A vague brief"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "IN-AD-A3-q2",
+      "kind": "mcq",
+      "question": "Every brief should include:",
+      "options": [
+        "context, goal and definition of done",
+        "just the task"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "IN-AD-A3-q3",
+      "kind": "mcq",
+      "question": "The team asks for a call about your written brief. You:",
+      "options": [
+        "refuse",
+        "use it for a playback"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "IN-AD-A3-q4",
+      "kind": "mcq",
+      "question": "Decision rights tell the team:",
+      "options": [
+        "what they can decide alone",
+        "their salary"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "IN-AD-A3-q5",
+      "kind": "mcq",
+      "question": "Best check of understanding?",
+      "options": [
+        "“Clear?”",
+        "“Walk me through what you’ll build”"
+      ],
+      "answerIndex": 1,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "IN-AD-A3-rp",
+    "packId": "IN-AD-A3",
+    "lens": "IN",
+    "level": "AD",
+    "itemId": "A3",
+    "scene": "you hand a new feature to an AI India team lead on a video call.",
+    "goal": "give context, goal, definition of done and decision rights; get a playback.",
+    "persona": "precise, capable Indian lead who asks detailed questions.",
+    "twist": "in the playback, the lead describes something slightly different from what you meant.",
+    "pass": "you spot the gap and fix the brief, without blaming.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Context",
+        "good": "Users and problem stated",
+        "bands": null
+      },
+      {
+        "area": "Done",
+        "good": "Specific and testable",
+        "bands": null
+      },
+      {
+        "area": "Rights",
+        "good": "What they decide alone",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“Good catch. Let me add that to the brief.”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Rewrite one recent request using the Brief template.",
+    "Add a definition of done to one open ticket.",
+    "Ask for one playback this week."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Send one offshore request as a full one-page brief and confirm it with a playback. Log rework compared with last time."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "Does work come back right the first time?",
+    "scale": [
+      "Rarely",
+      "Sometimes",
+      "Usually",
+      "Always"
+    ],
+    "scaleFromContent": true,
+    "proof": "one logged brief and playback.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/IN/IN-AD.md",
+    "headingLine": 235,
+    "heading": "Lesson A3: Write the explicit brief",
+    "v1Number": null
+  },
+  "flags": []
+}

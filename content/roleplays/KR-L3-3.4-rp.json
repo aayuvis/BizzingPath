@@ -1,0 +1,42 @@
+{
+  "id": "KR-L3-3.4-rp",
+  "packId": "KR-L3-3.4",
+  "lens": "KR",
+  "level": "L3",
+  "itemId": "3.4",
+  "scene": "you want to change a cross-functional process affecting quality, production and HR.",
+  "goal": "run three short pre-meetings: HR, a skeptical plant manager, and a supportive quality lead.",
+  "persona": "cautious HR director, defensive plant manager, friendly quality lead.",
+  "twist": "the plant manager says, “Is this already decided by Korea?”",
+  "pass": "concerns heard, one change made, HR’s input taken, honest reply to the twist.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Map",
+      "good": "All key people identified",
+      "bands": null
+    },
+    {
+      "area": "Listening",
+      "good": "One concern changes the plan",
+      "bands": null
+    },
+    {
+      "area": "HR",
+      "good": "Legal and labor check requested",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“The goal is from Seoul; the plan is ours. That’s why I’m here.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

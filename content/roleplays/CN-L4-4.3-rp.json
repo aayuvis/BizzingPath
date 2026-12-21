@@ -1,0 +1,42 @@
+{
+  "id": "CN-L4-4.3-rp",
+  "packId": "CN-L4-4.3",
+  "lens": "CN",
+  "level": "L4",
+  "itemId": "4.3",
+  "scene": "a call with the CEO to say you’ll miss the quarter.",
+  "goal": "miss, cause, plan in the first minute; one ask.",
+  "persona": "a direct American CEO who says “How long have you known?”",
+  "twist": "the CEO asks “Has headquarters already heard?”",
+  "pass": "number first, honest timing, a plan, a commitment to align both audiences.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Lead",
+      "good": "Miss in sentence one",
+      "bands": null
+    },
+    {
+      "area": "Honesty",
+      "good": "Clear on timing",
+      "bands": null
+    },
+    {
+      "area": "Plan",
+      "good": "Three actions with dates",
+      "bands": null
+    },
+    {
+      "area": "Alignment",
+      "good": "Same message to all",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

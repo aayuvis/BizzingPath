@@ -1,0 +1,42 @@
+{
+  "id": "DE-AD-A2-rp",
+  "packId": "DE-AD-A2",
+  "lens": "DE",
+  "level": "AD",
+  "itemId": "A2",
+  "scene": "run a 45-minute call with a quiet German team on a new plan.",
+  "goal": "pre-read sent, specific questions, pauses, written channel offered.",
+  "persona": "three German engineers who have read the data and have concerns.",
+  "twist": "after your question, 10 seconds of silence.",
+  "pass": "waits, then invites one person by name.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Preparation",
+      "good": "Pre-read referenced",
+      "bands": null
+    },
+    {
+      "area": "Questions",
+      "good": "Specific, by name",
+      "bands": null
+    },
+    {
+      "area": "Pause",
+      "good": "Five seconds or more",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Take your time. Anna, what’s your first concern?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

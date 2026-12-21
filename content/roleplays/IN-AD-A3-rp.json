@@ -1,0 +1,42 @@
+{
+  "id": "IN-AD-A3-rp",
+  "packId": "IN-AD-A3",
+  "lens": "IN",
+  "level": "AD",
+  "itemId": "A3",
+  "scene": "you hand a new feature to an AI India team lead on a video call.",
+  "goal": "give context, goal, definition of done and decision rights; get a playback.",
+  "persona": "precise, capable Indian lead who asks detailed questions.",
+  "twist": "in the playback, the lead describes something slightly different from what you meant.",
+  "pass": "you spot the gap and fix the brief, without blaming.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Context",
+      "good": "Users and problem stated",
+      "bands": null
+    },
+    {
+      "area": "Done",
+      "good": "Specific and testable",
+      "bands": null
+    },
+    {
+      "area": "Rights",
+      "good": "What they decide alone",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Good catch. Let me add that to the brief.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

@@ -1,0 +1,42 @@
+{
+  "id": "DE-L3-3.1-rp",
+  "packId": "DE-L3-3.1",
+  "lens": "DE",
+  "level": "L3",
+  "itemId": "3.1",
+  "scene": "kickoff with a new American team of six.",
+  "goal": "goal, owner, date, why, constraints, and an invitation to propose the how.",
+  "persona": "an experienced American engineer who has seen “German micromanagement” before.",
+  "twist": "“Are you going to tell us how to do it, like the last manager from Germany?”",
+  "pass": "stays warm, clarifies decision rights, commits to reviewing the plan only.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Clarity",
+      "good": "All four parts stated",
+      "bands": null
+    },
+    {
+      "area": "Delegation",
+      "good": "Method left to the team",
+      "bands": null
+    },
+    {
+      "area": "Inspiration",
+      "good": "One genuine line",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“No. You own the how. I own the goal and the guardrails.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

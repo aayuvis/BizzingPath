@@ -1,0 +1,310 @@
+{
+  "id": "IN-AD-A2",
+  "lens": "IN",
+  "level": "AD",
+  "itemId": "A2",
+  "title": "Make silence safe",
+  "meta": {
+    "extra": {},
+    "level": "American door",
+    "item": "A2 Make silence safe",
+    "itemLabel": "Rule",
+    "time": "8 minutes + role-play",
+    "lens": "India",
+    "unlocks": "Run a meeting with a quiet team role-play; written-input channel setup",
+    "score": "Quiet people invited by name, written channel offered, pause left, input received"
+  },
+  "hook": {
+    "quote": "You run a design review with your India team. You ask, “Any concerns?” Silence. You move on. Two weeks later, a junior engineer mentions a flaw she spotted in the review. “Why didn’t you say something?” you ask. She says, “The senior lead hadn’t spoken yet.”",
+    "prompt": "In your meetings, do the same few people do most of the talking?",
+    "buttons": [
+      "Yes",
+      "Somewhat",
+      "No"
+    ]
+  },
+  "cards": [
+    {
+      "id": "IN-AD-A2-c1",
+      "n": 1,
+      "label": "Card 1: Silence isn’t agreement.",
+      "title": "Silence isn’t agreement.",
+      "body": [
+        "Many Indian professionals, especially juniors, wait for the senior person to speak first, and avoid contradicting them in public. Silence often means “not my turn”, not “no concerns”."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-AD-A2-c2",
+      "n": 2,
+      "label": "Card 2: Invite by name.",
+      "title": "Invite by name.",
+      "body": [
+        "Ask specific people, in a way that’s easy to answer: “Priya, you know the data layer best. What would you change?” A named, specific question turns permission into an invitation."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-AD-A2-c3",
+      "n": 3,
+      "label": "Card 3: Ask juniors before seniors.",
+      "title": "Ask juniors before seniors.",
+      "body": [
+        "In discussion, ask the most junior people first. Once the senior lead has spoken, many juniors won’t contradict them."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-AD-A2-c4",
+      "n": 4,
+      "label": "Card 4: Written input channels.",
+      "title": "Written input channels.",
+      "body": [
+        "Offer ways to contribute in writing: a shared doc for comments before the meeting, a chat thread, a short survey. Many people who stay quiet on a call will write clear, sharp feedback."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-AD-A2-c5",
+      "n": 5,
+      "label": "Card 5: Leave a pause.",
+      "title": "Leave a pause.",
+      "body": [
+        "After a question, wait five seconds. It will feel long. Filling the silence teaches people that you’ll answer for them."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "IN-AD-A2-c6",
+      "n": 6,
+      "label": "Card 6: One-on-one follow-ups.",
+      "title": "One-on-one follow-ups.",
+      "body": [
+        "For important decisions, check privately with key people afterwards: “Anything you didn’t get to say in the meeting?”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "their-norm",
+    "columns": [
+      "Their norm",
+      "Yours"
+    ],
+    "rows": [
+      [
+        "The senior speaks first",
+        "Anyone speaks anytime"
+      ],
+      [
+        "Disagreement in private",
+        "Disagreement in the room"
+      ],
+      [
+        "Wait to be asked",
+        "Jump in"
+      ],
+      [
+        "Written feedback feels safer",
+        "Spoken feedback is expected"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "Priya, what would you change?",
+      "note": null
+    },
+    {
+      "text": "Let’s hear from the people closest to the code first.",
+      "note": null
+    },
+    {
+      "text": "Drop comments in the doc before Thursday.",
+      "note": null
+    },
+    {
+      "text": "I’ll wait a moment. Any concerns at all?",
+      "note": null
+    },
+    {
+      "text": "Anything you didn’t get to say in the meeting?",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "“Any concerns?” to the group.",
+      "after": "“Arun, what’s the biggest risk you see?”",
+      "note": null
+    },
+    {
+      "before": "the senior lead speaks first.",
+      "after": "juniors asked first, the lead last.",
+      "note": null
+    },
+    {
+      "before": "decisions only in the meeting.",
+      "after": "a shared doc open for comments 24 hours before.",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Jenna’s quiet review",
+    "body": [
+      "Jenna, an engineering director in Denver, ran design reviews with a 10-person team in Hyderabad and heard mostly from the lead, Srinivas. Problems surfaced late. She tried three changes: a doc open for comments a day before, juniors asked first by name, and a five-second pause after every question. In the next review, a junior engineer named Lavanya flagged a scaling issue in the comments that nobody had raised aloud. Srinivas thanked her in the meeting. Jenna made the pre-read doc permanent."
+    ],
+    "lesson": "to hear from a hierarchical team, invite by name, ask juniors first and give them a written channel.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "IN-AD-A2-q1",
+      "kind": "mcq",
+      "question": "Silence from a junior Indian engineer often means:",
+      "options": [
+        "agreement",
+        "not my turn"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "IN-AD-A2-q2",
+      "kind": "mcq",
+      "question": "Best way to invite input?",
+      "options": [
+        "“Any concerns?”",
+        "“Priya, what would you change?”"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "IN-AD-A2-q3",
+      "kind": "mcq",
+      "question": "Who should you ask first?",
+      "options": [
+        "The senior lead",
+        "Juniors"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "IN-AD-A2-q4",
+      "kind": "mcq",
+      "question": "After asking a question, you should:",
+      "options": [
+        "fill the silence",
+        "wait about five seconds"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "IN-AD-A2-q5",
+      "kind": "mcq",
+      "question": "A written channel helps because:",
+      "options": [
+        "many people find it safer",
+        "it replaces meetings"
+      ],
+      "answerIndex": 0,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "IN-AD-A2-rp",
+    "packId": "IN-AD-A2",
+    "lens": "IN",
+    "level": "AD",
+    "itemId": "A2",
+    "scene": "a video design review with an AI India team of five: one senior lead, four juniors.",
+    "goal": "get at least two juniors to give real input.",
+    "persona": "a confident senior lead who answers for everyone; quiet but capable juniors.",
+    "twist": "the senior lead answers your question to a junior on her behalf.",
+    "pass": "you thank him and return to the junior by name.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Invitation",
+        "good": "Named, specific questions",
+        "bands": null
+      },
+      {
+        "area": "Order",
+        "good": "Juniors before the lead",
+        "bands": null
+      },
+      {
+        "area": "Pause",
+        "good": "You wait after asking",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“Thanks, Srinivas. Lavanya, I’d love your view too.”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "List the quietest people on your team. Plan one named question for each.",
+    "Set up a pre-read doc for your next review.",
+    "Practice a five-second pause after a question."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "In one meeting, ask two quiet people by name and open a written channel. Log what you heard."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "Do you hear from your quietest team members?",
+    "scale": [
+      "Rarely",
+      "Sometimes",
+      "Usually",
+      "Always"
+    ],
+    "scaleFromContent": true,
+    "proof": "one logged meeting with named input.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/IN/IN-AD.md",
+    "headingLine": 120,
+    "heading": "Lesson A2: Make silence safe",
+    "v1Number": null
+  },
+  "flags": []
+}

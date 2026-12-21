@@ -1,0 +1,42 @@
+{
+  "id": "CN-L0-0.2-rp",
+  "packId": "CN-L0-0.2",
+  "lens": "CN",
+  "level": "L0",
+  "itemId": "0.2",
+  "scene": "a five-person video standup. The AI manager lists three open tasks and asks who is taking them.",
+  "goal": "claim one task with an owner statement, and ask who owns a second, unclear task.",
+  "persona": "friendly, fast, slightly impatient American engineering manager.",
+  "twist": "after you claim, she asks “Can you do it by tomorrow?” and you can’t.",
+  "pass": "owner, date, and a clear counter-offer, without “we will try”.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Owner",
+      "good": "“I”, said within 5 seconds",
+      "bands": null
+    },
+    {
+      "area": "Date",
+      "good": "A specific day and time",
+      "bands": null
+    },
+    {
+      "area": "Counter-offer",
+      "good": "“Tomorrow isn’t possible. Thursday is.”",
+      "bands": null
+    },
+    {
+      "area": "Tone",
+      "good": "Calm, confident, no apology",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

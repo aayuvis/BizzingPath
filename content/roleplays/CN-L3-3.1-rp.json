@@ -1,0 +1,42 @@
+{
+  "id": "CN-L3-3.1-rp",
+  "packId": "CN-L3-3.1",
+  "lens": "CN",
+  "level": "L3",
+  "itemId": "3.1",
+  "scene": "kickoff with a new American team of six.",
+  "goal": "state goal, owner, date and why; delegate the how; check understanding.",
+  "persona": "a skeptical senior engineer, an eager new hire, and a PM who asks “why now?”",
+  "twist": "the senior engineer says “We tried this last year. It didn’t work.”",
+  "pass": "all four parts stated, the how delegated, a playback requested, the twist answered with the why.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Clarity",
+      "good": "Goal, owner, date, why in two minutes",
+      "bands": null
+    },
+    {
+      "area": "Delegation",
+      "good": "“How would you approach it?”",
+      "bands": null
+    },
+    {
+      "area": "Check",
+      "good": "Playback requested",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "Acknowledges history, restates the why",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

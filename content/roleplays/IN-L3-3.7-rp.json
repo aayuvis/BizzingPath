@@ -1,0 +1,42 @@
+{
+  "id": "IN-L3-3.7-rp",
+  "packId": "IN-L3-3.7",
+  "lens": "IN",
+  "level": "L3",
+  "itemId": "3.7",
+  "scene": "a 1:1 with an AI American engineer who says she feels excluded.",
+  "goal": "listen, don’t defend, agree a concrete change, follow up.",
+  "persona": "hesitant, fair American engineer who has thought about leaving.",
+  "twist": "“I don’t want anyone to get in trouble.”",
+  "pass": "you reassure her, keep it about team norms, not individuals, and name the next step.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Listening",
+      "good": "Her experience restated",
+      "bands": null
+    },
+    {
+      "area": "No defense",
+      "good": "No “they didn’t mean it”",
+      "bands": null
+    },
+    {
+      "area": "Action",
+      "good": "A team norm, with a date",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“This is about how we work, not about blaming anyone.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

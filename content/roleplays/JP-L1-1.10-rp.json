@@ -1,0 +1,42 @@
+{
+  "id": "JP-L1-1.10-rp",
+  "packId": "JP-L1-1.10",
+  "lens": "JP",
+  "level": "L1",
+  "itemId": "1.10",
+  "scene": "run your first 30-minute project meeting with four Americans.",
+  "goal": "state the goal, facilitate debate on the date, decide, close with actions.",
+  "persona": "one talker, one skeptic, one quiet engineer, one manager who drifts off topic.",
+  "twist": "the talker says “Let’s just schedule another meeting to decide.”",
+  "pass": "decision made in the room, quiet person invited, actions with owners and dates.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Goal",
+      "good": "Stated in the first minute",
+      "bands": null
+    },
+    {
+      "area": "Debate",
+      "good": "Two views heard",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“We have what we need. Let’s decide now.”",
+      "bands": null
+    },
+    {
+      "area": "Close",
+      "good": "Decision, owners, dates read out",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

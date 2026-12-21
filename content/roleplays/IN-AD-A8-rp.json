@@ -1,0 +1,42 @@
+{
+  "id": "IN-AD-A8-rp",
+  "packId": "IN-AD-A8",
+  "lens": "IN",
+  "level": "AD",
+  "itemId": "A8",
+  "scene": "your plan, approved locally, has been overruled by your company’s India head office. You call your AI Indian counterpart.",
+  "goal": "understand how the decision was made and agree a path to revisit it.",
+  "persona": "senior, diplomatic Indian executive who explains the group’s view.",
+  "twist": "“This is how the group works. It has always been this way.”",
+  "pass": "you respect the process, ask who influences it, and propose a revised case.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Curiosity",
+      "good": "Questions before judgment",
+      "bands": null
+    },
+    {
+      "area": "Respect",
+      "good": "The process acknowledged",
+      "bands": null
+    },
+    {
+      "area": "Path",
+      "good": "A concrete next step",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Understood. Who should I speak to first, and what would they need to see?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

@@ -1,0 +1,312 @@
+{
+  "id": "DE-AD-A4",
+  "lens": "DE",
+  "level": "AD",
+  "itemId": "A4",
+  "title": "Share the bad hours",
+  "meta": {
+    "extra": {},
+    "level": "American door",
+    "item": "A4 Share the bad hours",
+    "itemLabel": "Rule",
+    "time": "10 minutes + planning task",
+    "lens": "Germany",
+    "unlocks": "Global team calendar role-play; Time-zone planner",
+    "score": "Meetings in German working hours, inconvenient slots rotated, August and holidays planned, async norms agreed"
+  },
+  "hook": {
+    "quote": "You book a 4pm Eastern call with the team in Germany. It’s 10pm there. Two people join with cameras off; one doesn’t join. Later you learn they consider evening calls a sign of poor planning.",
+    "prompt": "When do you usually schedule calls with Germany?",
+    "buttons": [
+      "My morning",
+      "My afternoon",
+      "Whenever works for me"
+    ]
+  },
+  "cards": [
+    {
+      "id": "DE-AD-A4-c1",
+      "n": 1,
+      "label": "Card 1: The hours.",
+      "title": "The hours.",
+      "body": [
+        "Germany is 6 hours ahead of US Eastern time and 9 hours ahead of Pacific time. The overlap with a normal German working day is mostly the US morning. Book German meetings between 8 and 11am Eastern."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-AD-A4-c2",
+      "n": 2,
+      "label": "Card 2: Protected evenings.",
+      "title": "Protected evenings.",
+      "body": [
+        "Many German professionals guard their evenings (Feierabend) and don’t expect to reply after work. Don’t expect replies after 6pm CET. That is not disengagement; it is a different norm."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-AD-A4-c3",
+      "n": 3,
+      "label": "Card 3: Rotation schedules.",
+      "title": "Rotation schedules.",
+      "body": [
+        "If the West Coast is involved, someone has an early or late slot. Rotate it monthly so the same people don’t always carry the bad hours."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-AD-A4-c4",
+      "n": 4,
+      "label": "Card 4: Async norms.",
+      "title": "Async norms.",
+      "body": [
+        "Agree what goes in writing (decisions, updates, handoffs) and what needs a call. Agree response times: within one business day is common."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-AD-A4-c5",
+      "n": 5,
+      "label": "Card 5: Respecting holidays.",
+      "title": "Respecting holidays.",
+      "body": [
+        "August is a common vacation month, and long Christmas breaks are normal. Some public holidays vary by German state. Use a shared team calendar and plan launches around these periods."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "DE-AD-A4-c6",
+      "n": 6,
+      "label": "Card 6: Plan around vacations.",
+      "title": "Plan around vacations.",
+      "body": [
+        "Germans often take two or three weeks in a row, booked months ahead. Ask early: “Who is out in August?” Don’t schedule key decisions for those weeks."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "their-norm",
+    "columns": [
+      "Their norm",
+      "Yours"
+    ],
+    "rows": [
+      [
+        "Evenings protected",
+        "Evening calls are acceptable"
+      ],
+      [
+        "Long vacations, booked early",
+        "Short vacations, booked late"
+      ],
+      [
+        "August is quiet",
+        "August is a normal month"
+      ],
+      [
+        "Planned meetings",
+        "Last-minute calls"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "Can we meet at 9am Eastern, 3pm your time?",
+      "note": null
+    },
+    {
+      "text": "Who on your team is out in August?",
+      "note": null
+    },
+    {
+      "text": "I’ll take the early slot this month; next month it’s yours.",
+      "note": null
+    },
+    {
+      "text": "No need to reply tonight. Tomorrow morning is fine.",
+      "note": null
+    },
+    {
+      "text": "Let’s agree: decisions in writing, replies within one business day.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "a 4pm Eastern call with Germany.",
+      "after": "9am Eastern, rotated with the West Coast.",
+      "note": null
+    },
+    {
+      "before": "plans a launch review for mid-August.",
+      "after": "moves it to July after checking the team calendar.",
+      "note": null
+    },
+    {
+      "before": "expects a same-evening reply.",
+      "after": "“Tomorrow is fine.”",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Lauren plans the calendar",
+    "body": [
+      "Lauren, a US program manager in Denver, kept scheduling calls with the Heidelberg team at the end of her day. Attendance dropped. The German lead, Matthias, explained gently that 7pm calls felt like poor planning. Lauren moved all Germany calls to her early morning, rotated the hardest slot between Denver and Heidelberg, and added German holidays and August vacations to the shared calendar. Matthias started joining with his camera on and offered an early-evening slot himself when a launch got tight."
+    ],
+    "lesson": "share the bad hours, and German colleagues will meet you halfway when it matters.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "DE-AD-A4-q1",
+      "kind": "mcq",
+      "question": "Germany is how many hours ahead of US Eastern?",
+      "options": [
+        "3",
+        "6",
+        "9"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-AD-A4-q2",
+      "kind": "mcq",
+      "question": "Best window for Germany calls:",
+      "options": [
+        "8–11am Eastern",
+        "3–5pm Eastern"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "DE-AD-A4-q3",
+      "kind": "mcq",
+      "question": "No reply after 6pm CET usually means:",
+      "options": [
+        "Disengagement",
+        "Protected evenings"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-AD-A4-q4",
+      "kind": "mcq",
+      "question": "Key decisions in mid-August with a German team:",
+      "options": [
+        "Fine",
+        "Avoid; many are on vacation"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "DE-AD-A4-q5",
+      "kind": "truefalse",
+      "question": "rotate the inconvenient slot.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answerIndex": 0,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "DE-AD-A4-rp",
+    "packId": "DE-AD-A4",
+    "lens": "DE",
+    "level": "AD",
+    "itemId": "A4",
+    "scene": "plan a quarterly calendar for a team in Germany, New York and California.",
+    "goal": "fair meeting times, rotation, holidays and vacations planned.",
+    "persona": "a German team lead who has been asked for evening calls too often.",
+    "twist": "“Why are we always the ones staying late?”",
+    "pass": "acknowledges it and proposes a rotation with dates.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Times",
+        "good": "Inside German working hours where possible",
+        "bands": null
+      },
+      {
+        "area": "Rotation",
+        "good": "Fair and dated",
+        "bands": null
+      },
+      {
+        "area": "Holidays",
+        "good": "August and public holidays planned",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“Fair point. From now on we rotate monthly, starting with us.”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Check your next Germany meeting in the Time-zone planner.",
+    "Add German holidays to the team calendar.",
+    "Write one async message instead of booking a call."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Build a three-month calendar with your German team that rotates the inconvenient slot."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "Does your German team carry the bad hours alone?",
+    "scale": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "scaleFromContent": false,
+    "proof": "a rotation calendar agreed.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/DE/DE-AD.md",
+    "headingLine": 358,
+    "heading": "Lesson A4: Share the bad hours",
+    "v1Number": null
+  },
+  "flags": []
+}

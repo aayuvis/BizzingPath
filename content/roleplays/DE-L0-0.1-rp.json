@@ -1,0 +1,42 @@
+{
+  "id": "DE-L0-0.1-rp",
+  "packId": "DE-L0-0.1",
+  "lens": "DE",
+  "level": "L0",
+  "itemId": "0.1",
+  "scene": "first 1:1 with your new American manager, week three.",
+  "goal": "show progress in 60 seconds: result, number, next step, one risk.",
+  "persona": "friendly, busy American engineering manager who reports to a VP every Monday.",
+  "twist": "she asks, “So when will I see something?”",
+  "pass": "offers a draft date this week, not the final date.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Result first",
+      "good": "Opens with what is done",
+      "bands": null
+    },
+    {
+      "area": "Number",
+      "good": "At least one concrete figure",
+      "bands": null
+    },
+    {
+      "area": "Rhythm",
+      "good": "Proposes a weekly update",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I can show you a draft on Thursday.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

@@ -1,0 +1,318 @@
+{
+  "id": "JP-AD-A2",
+  "lens": "JP",
+  "level": "AD",
+  "itemId": "A2",
+  "title": "Make silence safe",
+  "meta": {
+    "extra": {},
+    "level": "American door",
+    "item": "A2 Make silence safe",
+    "itemLabel": "Rule",
+    "time": "8 minutes + role-play",
+    "lens": "Japan",
+    "unlocks": "“Run a meeting with a quiet team” role-play",
+    "score": "Written input invited, pauses held, people invited by name, one-on-one follow-up"
+  },
+  "hook": {
+    "quote": "You run a planning meeting with your Japanese colleagues. You ask, “Any concerns?” Silence. You take it as agreement and move on. Two days later, a long email arrives from the most junior engineer listing five serious problems with the plan.",
+    "prompt": "Do you read silence as agreement?",
+    "buttons": [
+      "Often",
+      "Sometimes",
+      "Rarely"
+    ]
+  },
+  "cards": [
+    {
+      "id": "JP-AD-A2-c1",
+      "n": 1,
+      "label": "Card 1: Silence is thinking.",
+      "title": "Silence is thinking.",
+      "body": [
+        "In many Japanese meetings, silence means reflection, respect and consensus-building, not disengagement or agreement. A pause before answering is often careful thought."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "JP-AD-A2-c2",
+      "n": 2,
+      "label": "Card 2: Juniors won’t contradict seniors.",
+      "title": "Juniors won’t contradict seniors.",
+      "body": [
+        "In many Japanese teams, junior people don’t contradict senior people in meetings, especially in front of outsiders. Their concerns are real. They come later, in writing, or through a senior colleague."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "JP-AD-A2-c3",
+      "n": 3,
+      "label": "Card 3: Inviting by name.",
+      "title": "Inviting by name.",
+      "body": [
+        "“Any questions?” to a room usually gets silence. Ask specific people specific questions: “Sato-san, how does this affect testing?” Start with a senior person, then a junior one, so the junior one isn’t the first to speak."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "JP-AD-A2-c4",
+      "n": 4,
+      "label": "Card 4: Written input channels.",
+      "title": "Written input channels.",
+      "body": [
+        "Send the agenda and questions two days before. Ask for written comments in advance. Use the chat during video calls. Many Japanese colleagues write in English more comfortably than they speak, and writing removes the risk of public disagreement."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "JP-AD-A2-c5",
+      "n": 5,
+      "label": "Card 5: Leaving a pause.",
+      "title": "Leaving a pause.",
+      "body": [
+        "After a question, wait eight to ten seconds. It will feel long. Americans tend to fill silence quickly, and that cuts off the answer that was coming."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "JP-AD-A2-c6",
+      "n": 6,
+      "label": "Card 6: Follow up one-on-one.",
+      "title": "Follow up one-on-one.",
+      "body": [
+        "After the meeting, ask key people privately: “Was there anything you’d change?” This is where the real feedback often comes."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "their-norm",
+    "columns": [
+      "Their norm",
+      "Yours"
+    ],
+    "rows": [
+      [
+        "Silence shows thought and respect",
+        "Silence means agreement or confusion"
+      ],
+      [
+        "Juniors defer to seniors in meetings",
+        "Anyone speaks up"
+      ],
+      [
+        "Concerns in writing or privately",
+        "Concerns in the meeting"
+      ],
+      [
+        "Pauses before answering",
+        "Quick back-and-forth"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "Sato-san, how does this affect testing?",
+      "note": null
+    },
+    {
+      "text": "Please send me any concerns in writing by Thursday.",
+      "note": null
+    },
+    {
+      "text": "Let’s take a minute to think before we discuss.",
+      "note": null
+    },
+    {
+      "text": "Feel free to type questions in the chat.",
+      "note": null
+    },
+    {
+      "text": "Was there anything you’d change?",
+      "note": null
+    },
+    {
+      "text": "I’d really value a different view here.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "“Any concerns?” (silence, moves on)",
+      "after": "“Sato-san, how does this affect testing?” (waits ten seconds)",
+      "note": null
+    },
+    {
+      "before": "(no pre-reads)",
+      "after": "(agenda and questions sent two days early, written comments requested)",
+      "note": null
+    },
+    {
+      "before": "(meeting ends, assumed agreement)",
+      "after": "(one-on-one follow-up with two people)",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Watanabe-san goes first",
+    "body": [
+      "Michael, an engineering manager in Ohio, ran weekly calls with a team in Utsunomiya. He kept getting silence, then long emails afterwards. A colleague suggested pre-reads and named questions. Michael began sending questions two days ahead and asking Watanabe-san, the senior engineer, to respond first. He left long pauses and followed up privately with the junior engineers. Within a month, problems surfaced in the meeting, not two days later."
+    ],
+    "lesson": "silence isn’t agreement. Give people safe ways to speak, and they will.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "JP-AD-A2-q1",
+      "kind": "mcq",
+      "question": "Silence in a Japanese meeting often means?",
+      "options": [
+        "Agreement",
+        "Thinking and respect",
+        "Boredom"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "JP-AD-A2-q2",
+      "kind": "mcq",
+      "question": "Best way to get input?",
+      "options": [
+        "“Any questions?” to the room",
+        "Specific questions to named people",
+        "Wait for the email"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "JP-AD-A2-q3",
+      "kind": "mcq",
+      "question": "How long to pause after a question?",
+      "options": [
+        "One second",
+        "Eight to ten seconds",
+        "Don’t pause"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "JP-AD-A2-q4",
+      "kind": "mcq",
+      "question": "Why send questions in advance?",
+      "options": [
+        "Written input feels safer",
+        "To shorten the meeting",
+        "No reason"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "JP-AD-A2-q5",
+      "kind": "truefalse",
+      "question": "junior Japanese colleagues usually contradict seniors openly in meetings.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answerIndex": 1,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "JP-AD-A2-rp",
+    "packId": "JP-AD-A2",
+    "lens": "JP",
+    "level": "AD",
+    "itemId": "A2",
+    "scene": "a planning call with five Japanese colleagues, mixed seniority.",
+    "goal": "get real input using named questions, pauses, written channels and one-on-one follow-up.",
+    "persona": "a senior manager who speaks briefly, and four quieter engineers.",
+    "twist": "after your question, there’s 15 seconds of silence.",
+    "pass": "named questions, a held pause, chat invited, and a follow-up plan.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Named questions",
+        "good": "Senior first, then junior",
+        "bands": null
+      },
+      {
+        "area": "Pause",
+        "good": "Held eight seconds or more",
+        "bands": null
+      },
+      {
+        "area": "Written channel",
+        "good": "Chat or pre-read used",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“Take your time. You’re also welcome to send thoughts in writing after.”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Write three named questions for your next meeting.",
+    "Practice a ten-second pause.",
+    "Send one pre-read with questions."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Send questions two days before your next meeting with Japanese colleagues, and follow up one-on-one after. Log what you learned."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "How safe is silence in your meetings?",
+    "scale": [
+      "Not at all",
+      "A little",
+      "Mostly",
+      "Fully"
+    ],
+    "scaleFromContent": true,
+    "proof": "one logged pre-read and follow-up.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/JP/JP-AD.md",
+    "headingLine": 134,
+    "heading": "Lesson A2: Make silence safe",
+    "v1Number": null
+  },
+  "flags": []
+}

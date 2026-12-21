@@ -1,0 +1,42 @@
+{
+  "id": "KR-L2-2.7-rp",
+  "packId": "KR-L2-2.7",
+  "lens": "KR",
+  "level": "L2",
+  "itemId": "2.7",
+  "scene": "a promotion conversation with your manager, six months before the cycle.",
+  "goal": "ask for criteria, name your gap, agree what to show and by when.",
+  "persona": "supportive American manager who gives vague feedback.",
+  "twist": "she says, “You just need more presence.”",
+  "pass": "written criteria requested; vague feedback turned into one example and one behavior.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Criteria",
+      "good": "Asks for the written rubric",
+      "bands": null
+    },
+    {
+      "area": "Gap",
+      "good": "Names one gap clearly",
+      "bands": null
+    },
+    {
+      "area": "Plan",
+      "good": "What, by when, check-ins",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Can you give me one example and one change?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

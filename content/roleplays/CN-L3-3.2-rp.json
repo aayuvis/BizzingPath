@@ -1,0 +1,42 @@
+{
+  "id": "CN-L3-3.2-rp",
+  "packId": "CN-L3-3.2",
+  "lens": "CN",
+  "level": "L3",
+  "itemId": "3.2",
+  "scene": "a quarterly team kickoff with 20 people.",
+  "goal": "set three priorities, tell one story, and get the team to say them back.",
+  "persona": "a mixed team, including a cynical veteran who says “Last quarter we had seven.”",
+  "twist": "someone asks “What about the headquarters plan?”",
+  "pass": "three priorities, a link to the headquarters plan in one sentence, a successful playback.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Focus",
+      "good": "Three, no more",
+      "bands": null
+    },
+    {
+      "area": "Story",
+      "good": "One example per priority",
+      "bands": null
+    },
+    {
+      "area": "Playback",
+      "good": "Someone names all three",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "Links to headquarters, keeps focus",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

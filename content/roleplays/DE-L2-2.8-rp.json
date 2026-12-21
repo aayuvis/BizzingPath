@@ -1,0 +1,42 @@
+{
+  "id": "DE-L2-2.8-rp",
+  "packId": "DE-L2-2.8",
+  "lens": "DE",
+  "level": "L2",
+  "itemId": "2.8",
+  "scene": "your manager tells you you won’t be promoted this cycle.",
+  "goal": "stay calm, get specifics, agree a plan and a follow-up date.",
+  "persona": "an uncomfortable American manager who wants a short meeting.",
+  "twist": "“It’s more about style than results.”",
+  "pass": "asks for two concrete examples and a check-in date.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Calm",
+      "good": "No argument in the moment",
+      "bands": null
+    },
+    {
+      "area": "Specifics",
+      "good": "Examples requested",
+      "bands": null
+    },
+    {
+      "area": "Plan",
+      "good": "Next steps and dates",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Could you give me two examples of the style issue?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

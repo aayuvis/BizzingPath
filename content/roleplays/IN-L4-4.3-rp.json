@@ -1,0 +1,42 @@
+{
+  "id": "IN-L4-4.3-rp",
+  "packId": "IN-L4-4.3",
+  "lens": "IN",
+  "level": "L4",
+  "itemId": "4.3",
+  "scene": "a 10-minute call with the AI CEO in week eight.",
+  "goal": "deliver the miss in the first sentence, give cause and plan, set the next update.",
+  "persona": "demanding, numbers-driven American CEO who has a board call next week.",
+  "twist": "“Why didn’t you see this coming?”",
+  "pass": "you own the gap, name what you’ll change in your forecasting, stay steady.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "First line",
+      "good": "The news, with a number",
+      "bands": null
+    },
+    {
+      "area": "Cause",
+      "good": "One sentence, owned",
+      "bands": null
+    },
+    {
+      "area": "Plan",
+      "good": "Actions, owners, effect",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I should have. We’re adding a weekly risk review on top deals.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

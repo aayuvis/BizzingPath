@@ -1,0 +1,42 @@
+{
+  "id": "CN-L3-3.11-rp",
+  "packId": "CN-L3-3.11",
+  "lens": "CN",
+  "level": "L3",
+  "itemId": "3.11",
+  "scene": "a video call with a headquarters VP who wants a new attendance policy rolled out in two weeks.",
+  "goal": "learn the goal, present a US-ready alternative with numbers, agree a pilot.",
+  "persona": "a senior headquarters VP, polite but firm, speaking through a formal channel.",
+  "twist": "he says “Other subsidiaries accepted it. Why can’t yours?”",
+  "pass": "respectful tone, goal acknowledged, a cost model, a pilot proposed.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Respect",
+      "good": "Acknowledges headquarters’ goal",
+      "bands": null
+    },
+    {
+      "area": "Data",
+      "good": "Cost of the original plan",
+      "bands": null
+    },
+    {
+      "area": "Alternative",
+      "good": "Same result, US-ready",
+      "bands": null
+    },
+    {
+      "area": "Close",
+      "good": "A pilot with a date",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

@@ -1,0 +1,42 @@
+{
+  "id": "JP-L4-4.3-rp",
+  "packId": "JP-L4-4.3",
+  "lens": "JP",
+  "level": "L4",
+  "itemId": "4.3",
+  "scene": "a call with the US CEO to say you’ll miss the quarter by 8%.",
+  "goal": "news in the first sentence, cause, two options, recommendation, and what you need.",
+  "persona": "calm but tough American CEO who asks “When did you know?”",
+  "twist": "“Why am I hearing this before the board? Does Tokyo know?”",
+  "pass": "news first, realistic plan, no deep apology, honest answer on timing and Tokyo.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "News",
+      "good": "First sentence",
+      "bands": null
+    },
+    {
+      "area": "Plan",
+      "good": "Two options with numbers",
+      "bands": null
+    },
+    {
+      "area": "Ownership",
+      "good": "“This is mine”",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I knew Tuesday. I’m briefing Tokyo today with the same numbers.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

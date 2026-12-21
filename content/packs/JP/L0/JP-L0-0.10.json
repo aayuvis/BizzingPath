@@ -1,0 +1,329 @@
+{
+  "id": "JP-L0-0.10",
+  "lens": "JP",
+  "level": "L0",
+  "itemId": "0.10",
+  "title": "Know the system",
+  "meta": {
+    "extra": {},
+    "level": "0 Landing",
+    "item": "0.10 Know the system",
+    "itemLabel": "Rule",
+    "time": "10 minutes + role-play",
+    "lens": "Japan",
+    "unlocks": "“Ask HR about a benefit” role-play; US work basics card",
+    "score": "Clear question, right person, written follow-up"
+  },
+  "hook": {
+    "quote": "Your American report says she is leaving on Friday for a new job. She gave two weeks’ notice. You are shocked: no discussion, no transfer, no long handover. In Japan, this would be unthinkable. Here, it is normal.",
+    "prompt": "Has any part of the US employment system surprised you?",
+    "buttons": [
+      "Yes, a lot",
+      "A little",
+      "No"
+    ]
+  },
+  "cards": [
+    {
+      "id": "JP-L0-0.10-c1",
+      "n": 1,
+      "label": "Card 1: At-will employment.",
+      "title": "At-will employment.",
+      "body": [
+        "In most US states, either side can end employment at any time, for most reasons, without long notice. Two weeks’ notice is a custom, not always a rule. Lifetime employment, even where it is fading in Japan, is still many people’s mental model. Here, loyalty is earned every year, on both sides. For legal questions, ask HR or an employment attorney."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "JP-L0-0.10-c2",
+      "n": 2,
+      "label": "Card 2: Paid time off and holidays.",
+      "title": "Paid time off and holidays.",
+      "body": [
+        "US workers often get 10 to 20 days of PTO, plus about 10 public holidays. Many Americans take their full PTO, and good managers expect it. Thanksgiving, July 4th and the December holidays are busy travel times. Golden Week and Obon are not US holidays."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "JP-L0-0.10-c3",
+      "n": 3,
+      "label": "Card 3: Benefits and payroll basics.",
+      "title": "Benefits and payroll basics.",
+      "body": [
+        "Health insurance is usually through the employer, chosen once a year at open enrollment. 401(k) is a retirement savings plan, often with an employer match. Pay is usually every two weeks. Each company’s plan is different; HR and the benefits portal have the details."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "JP-L0-0.10-c4",
+      "n": 4,
+      "label": "Card 4: Two systems at once.",
+      "title": "Two systems at once.",
+      "body": [
+        "Chuzaiin often have a Japanese employment contract plus a US assignment package. Some rules come from Tokyo, some from US law and the US entity. Ask HR in writing which applies for housing, family benefits, leave and tax support. Don’t assume. For tax or immigration questions, the company’s advisers or an attorney are the right source."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "JP-L0-0.10-c5",
+      "n": 5,
+      "label": "Card 5: The review calendar.",
+      "title": "The review calendar.",
+      "body": [
+        "Most US companies run one or two performance reviews a year, with self-reviews, manager ratings and calibration. Ratings drive raises and promotions. Find out the dates in your first month. Your American team will expect you to know them."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "JP-L0-0.10-c6",
+      "n": 6,
+      "label": "Card 6: Working with HR.",
+      "title": "Working with HR.",
+      "body": [
+        "US HR is a partner for managers on hiring, performance, leave and conduct. Bring them in early. Write down what you discussed. HR is not the same as the Japanese soumu or jinji department; it has a stronger legal role."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "back-home",
+    "columns": [
+      "Back home",
+      "Here"
+    ],
+    "rows": [
+      [
+        "Long-term employment is the norm",
+        "At-will employment, two weeks’ notice"
+      ],
+      [
+        "Unused paid leave is common",
+        "Taking full PTO is normal"
+      ],
+      [
+        "Reviews tied to seniority",
+        "Reviews tied to ratings and calibration"
+      ],
+      [
+        "Personnel department manages transfers",
+        "HR advises managers, with a legal role"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "Who do I ask about benefits for my family?",
+      "note": null
+    },
+    {
+      "text": "Which rules come from my Japanese contract, and which are US?",
+      "note": null
+    },
+    {
+      "text": "When is open enrollment?",
+      "note": null
+    },
+    {
+      "text": "When are the review deadlines this year?",
+      "note": null
+    },
+    {
+      "text": "Can you confirm that in writing?",
+      "note": null
+    },
+    {
+      "text": "Before I talk to my report, can we review the process?",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "(assumes Japanese leave rules apply to the US team)",
+      "after": "“HR, can you confirm our US PTO policy so I can plan the team calendar?”",
+      "note": null
+    },
+    {
+      "before": "(learns about the review deadline a day before)",
+      "after": "(asks for the review calendar in week one)",
+      "note": null
+    },
+    {
+      "before": "(handles a report’s leave request alone)",
+      "after": "“I’ll check the leave policy with HR and reply by Wednesday.”",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Shinji and the two-week notice",
+    "body": [
+      "Shinji, a newly arrived engineering manager at a Japanese HVAC maker’s Georgia plant, lost his best technician with two weeks’ notice. He had assumed she would stay for years, as she would in Japan. His HR partner explained at-will employment and showed him the exit data: most leavers had cited pay and career growth. Shinji learned the review calendar, met each report to discuss their goals, and asked HR to benchmark pay. The next year, his team had the lowest turnover in the plant."
+    ],
+    "lesson": "in the US, the system assumes people can leave. Know the rules, and work with HR early.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "JP-L0-0.10-q1",
+      "kind": "mcq",
+      "question": "Under at-will employment, generally?",
+      "options": [
+        "Only the company can end employment",
+        "Either side can end it, with limits set by law",
+        "Employment lasts until retirement"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "JP-L0-0.10-q2",
+      "kind": "mcq",
+      "question": "Your American report takes all her PTO. This is?",
+      "options": [
+        "Disloyal",
+        "Normal and expected",
+        "A warning sign"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "JP-L0-0.10-q3",
+      "kind": "mcq",
+      "question": "You’re unsure whether a housing rule comes from Tokyo or the US entity. Best move?",
+      "options": [
+        "Assume Tokyo",
+        "Ask HR in writing",
+        "Ask a colleague"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "JP-L0-0.10-q4",
+      "kind": "mcq",
+      "question": "Tax or immigration question?",
+      "options": [
+        "Search forums",
+        "The company’s advisers or an attorney",
+        "Your manager"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "JP-L0-0.10-q5",
+      "kind": "truefalse",
+      "question": "US HR has the same role as a Japanese personnel department.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answerIndex": 1,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "JP-L0-0.10-rp",
+    "packId": "JP-L0-0.10",
+    "lens": "JP",
+    "level": "L0",
+    "itemId": "0.10",
+    "scene": "a call with your HR partner about benefits for your family and the team’s holiday calendar.",
+    "goal": "ask two clear questions and request written confirmation.",
+    "persona": "helpful, precise American HR business partner.",
+    "twist": "she says “That depends on your assignment letter from Japan. Do you have it?”",
+    "pass": "clear questions, a request in writing, and a next step for the twist.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Questions",
+        "good": "Two specific questions",
+        "bands": null
+      },
+      {
+        "area": "Right source",
+        "good": "HR for policy; adviser for tax",
+        "bands": null
+      },
+      {
+        "area": "Written follow-up",
+        "good": "“Can you send that in writing?”",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“I’ll send it today. Can we review it Thursday?”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Find your company’s review dates and put them in your calendar.",
+    "Read one section of the benefits portal.",
+    "Fill in one row of the US work basics card."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Book 30 minutes with your HR partner. Ask about the review calendar and one benefit. Log what you learned."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "How well do you know the US system at your company?",
+    "scale": [
+      "Not at all",
+      "A little",
+      "Mostly",
+      "Fully"
+    ],
+    "scaleFromContent": true,
+    "proof": "completed US work basics card.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/JP/JP-L0.md",
+    "headingLine": 1124,
+    "heading": "Lesson 0.10: Know the system",
+    "v1Number": null
+  },
+  "flags": [
+    {
+      "kind": "legal_review",
+      "reason": "mentions at-will employment",
+      "where": "cards[0], compare, story, quiz[0]"
+    },
+    {
+      "kind": "legal_review",
+      "reason": "mentions immigration",
+      "where": "cards[3], quiz[3]"
+    }
+  ]
+}
