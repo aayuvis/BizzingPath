@@ -31,11 +31,8 @@ export function advance(session: Session, path: LessonPack[], at: Position): Pos
   const cards = own.filter((u) => u.kind === "card").map((u) => (u.kind === "card" ? u.index + 1 : 0));
   const quiz = own.filter((u) => u.kind === "quiz").map((u) => (u.kind === "quiz" ? u.index + 1 : 0));
   switch (session.moment) {
-    case "drive":
-      // Heard whole packs: move past the last one played (its quiz waits in the next commute).
-      return after(path, session.packIds[session.packIds.length - 1]);
-    case "commute":
-      return after(path, cur.id);
+    case "drive": // hearing a lesson is not finishing it: drive keeps its own list (bp_heard)
+      return at;
     case "coffee":
     case "two": {
       const next = {
@@ -47,5 +44,15 @@ export function advance(session: Session, path: LessonPack[], at: Position): Pos
     }
     case "evening":
       return at;
+    case "commute":
+      return after(path, cur.id);
   }
+}
+
+/** What drive mode plays: from the current lesson on, skipping what was already heard; all heard → start again. */
+export function driveQueue(path: LessonPack[], at: Position, heard: string[]): LessonPack[] {
+  const i = Math.max(0, path.findIndex((p) => p.id === at.packId));
+  const round = [...path.slice(i), ...path.slice(0, i)];
+  const left = round.filter((p) => !heard.includes(p.id));
+  return left.length ? left : round;
 }

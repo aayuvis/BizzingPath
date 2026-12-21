@@ -5,9 +5,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Pause, Play, SkipBack, SkipForward, X } from "lucide-react";
 import type { Line } from "@/lib/sessions/drive";
 import { scriptSeconds } from "@/lib/sessions/drive";
-import type { Position } from "@/lib/sessions/compose";
 import { canSpeak, speak, stopSpeaking } from "@/lib/speech/device";
-import { savePosition } from "@/lib/store";
+import { markHeard } from "@/lib/lesson/state";
+import { useActiveTime } from "@/lib/lesson/useActive";
 
 const RATES = [1, 1.15, 1.3] as const;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -18,7 +18,7 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
  * on screen needs reading; the current lesson's title is there for a glance
  * when parked. Headset and car buttons work where the browser exposes them.
  */
-export function DrivePlayer({ lines, titles, next }: { lines: Line[]; titles: Record<string, string>; next: Position }) {
+export function DrivePlayer({ lines, titles }: { lines: Line[]; titles: Record<string, string> }) {
   const router = useRouter();
   const key = `bp_drive_${lines[0]?.packId ?? ""}`;
   const [idx, setIdx] = useState(0);
@@ -27,6 +27,7 @@ export function DrivePlayer({ lines, titles, next }: { lines: Line[]; titles: Re
   const [voiceOk, setVoiceOk] = useState(true);
   const run = useRef(0);
   const done = idx >= lines.length;
+  useActiveTime(playing, true);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time read of device capability and saved place
@@ -63,8 +64,8 @@ export function DrivePlayer({ lines, titles, next }: { lines: Line[]; titles: Re
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the drive ended
     setPlaying(false);
     localStorage.removeItem(key);
-    void savePosition(next);
-  }, [done, key, next]);
+    markHeard(lines.map((l) => l.packId));
+  }, [done, key, lines]);
 
   // Keep the screen on while playing (where supported).
   useEffect(() => {
@@ -128,16 +129,16 @@ export function DrivePlayer({ lines, titles, next }: { lines: Line[]; titles: Re
   const packOrder = [...new Set(lines.map((l) => l.packId))];
 
   return (
-    <div className="dark flex min-h-dvh flex-col bg-[#060B16] text-[#E8EDF6]">
+    <div className="dark flex min-h-dvh flex-col bg-bg text-ink">
       <header className="flex items-center justify-between px-5 pt-[max(env(safe-area-inset-top),16px)]">
-        <Link href="/today" aria-label="Leave drive mode — your place is kept" className="-ml-2 rounded-control p-3 text-[#9AA7BF] hover:text-white">
+        <Link href="/today" aria-label="Leave drive mode — your place is kept" className="-ml-2 rounded-control p-3 text-ink-muted hover:text-white">
           <X size={26} aria-hidden />
         </Link>
-        <p className="text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-[#C9A45E]">Drive</p>
+        <p className="tag text-accent">Drive</p>
         <button
           type="button"
           onClick={() => setRate((r) => RATES[(RATES.indexOf(r) + 1) % RATES.length])}
-          className="min-h-12 min-w-16 rounded-control border border-[#22304A] px-3 text-[1rem] font-semibold tnum"
+          className="min-h-12 min-w-16 rounded-control border border-line px-3 text-[1rem] font-semibold tnum"
           aria-label={`Speed ${rate} times — tap to change`}
         >
           {rate}×
@@ -147,30 +148,30 @@ export function DrivePlayer({ lines, titles, next }: { lines: Line[]; titles: Re
       <main className="mx-auto flex w-full max-w-[720px] flex-1 flex-col justify-center px-6">
         {done ? (
           <div className="text-center">
-            <h1 className="mb-3 text-[2rem]">Drive done.</h1>
-            <p className="mb-8 text-[#9AA7BF]">
-              {packOrder.length} lesson{packOrder.length > 1 ? "s" : ""} heard. The questions wait for your next commute.
+            <h1 className="mb-3 text-[3.4rem]">Drive done.</h1>
+            <p className="mb-8 text-ink-muted">
+              {packOrder.length} lesson{packOrder.length > 1 ? "s" : ""} heard. Their questions are waiting on your path.
             </p>
-            <Link href="/today" className="inline-flex min-h-14 items-center rounded-control bg-[#7EA2FF] px-8 text-[1.1rem] font-semibold text-[#060B16]">
+            <Link href="/today" className="inline-flex min-h-14 items-center rounded-control bg-accent px-8 text-[1.1rem] font-semibold text-accent-ink">
               Back to Today
             </Link>
           </div>
         ) : (
           <>
-            <p className="mb-2 text-center text-[0.85rem] text-[#9AA7BF] tnum">
+            <p className="mb-2 text-center text-[0.85rem] text-ink-muted tnum">
               Lesson {packOrder.indexOf(line.packId) + 1} of {packOrder.length} · {Math.max(1, Math.round(left / 60))} min left
             </p>
-            <h1 className="mb-10 text-center text-[1.6rem] leading-tight lg:text-[2rem]">{titles[line.packId]}</h1>
+            <h1 className="mb-10 text-center text-[2.6rem] lg:text-[3.6rem]">{titles[line.packId]}</h1>
             {line.kind === "repeat" && playing && (
-              <p className="mb-8 text-center text-[1.05rem] font-semibold text-[#C9A45E]" aria-live="polite">Your turn — say it out loud</p>
+              <p className="mb-8 text-center text-[1.05rem] font-semibold text-accent" aria-live="polite">Your turn — say it out loud</p>
             )}
             {!voiceOk && (
-              <p className="mb-8 rounded-card border border-[#22304A] p-4 text-center text-[#9AA7BF]">
+              <p className="mb-8 rounded-card border border-line p-4 text-center text-ink-muted">
                 This browser has no voice to read aloud. Try Safari on iPhone or Chrome.
               </p>
             )}
             <div className="flex items-center justify-center gap-6">
-              <button type="button" onClick={() => jump(-1)} aria-label="Back to the start of this part" className="grid size-20 place-items-center rounded-full border border-[#22304A] active:bg-[#152038]">
+              <button type="button" onClick={() => jump(-1)} aria-label="Back to the start of this part" className="grid size-20 place-items-center rounded-full border border-line active:bg-surface-muted">
                 <SkipBack size={30} aria-hidden />
               </button>
               <button
@@ -178,21 +179,21 @@ export function DrivePlayer({ lines, titles, next }: { lines: Line[]; titles: Re
                 onClick={toggle}
                 disabled={!voiceOk}
                 aria-label={playing ? "Pause" : "Play"}
-                className="grid size-32 place-items-center rounded-full bg-[#7EA2FF] text-[#060B16] shadow-[0_0_0_8px_rgba(126,162,255,0.15)] disabled:opacity-40"
+                className="grid size-32 place-items-center rounded-full bg-accent text-accent-ink shadow-[0_0_0_8px_rgba(212,255,63,0.15)] disabled:opacity-40"
               >
                 {playing ? <Pause size={52} aria-hidden /> : <Play size={52} className="translate-x-1" aria-hidden />}
               </button>
-              <button type="button" onClick={() => jump(1)} aria-label="Skip to the next part" className="grid size-20 place-items-center rounded-full border border-[#22304A] active:bg-[#152038]">
+              <button type="button" onClick={() => jump(1)} aria-label="Skip to the next part" className="grid size-20 place-items-center rounded-full border border-line active:bg-surface-muted">
                 <SkipForward size={30} aria-hidden />
               </button>
             </div>
-            <div className="mt-12 h-1 overflow-hidden rounded-full bg-[#152038]" role="progressbar" aria-label="Progress" aria-valuemin={0} aria-valuemax={total} aria-valuenow={total - left}>
-              <div className="h-full bg-[#C9A45E] transition-[width] duration-300" style={{ width: `${((total - left) / Math.max(1, total)) * 100}%` }} />
+            <div className="mt-12 h-1 overflow-hidden rounded-full bg-surface-muted" role="progressbar" aria-label="Progress" aria-valuemin={0} aria-valuemax={total} aria-valuenow={total - left}>
+              <div className="h-full bg-accent transition-[width] duration-300" style={{ width: `${((total - left) / Math.max(1, total)) * 100}%` }} />
             </div>
           </>
         )}
       </main>
-      <p className="px-6 pb-[max(env(safe-area-inset-bottom),16px)] text-center text-[0.8rem] text-[#5D6B85]">
+      <p className="px-6 pb-[max(env(safe-area-inset-bottom),16px)] text-center text-[0.8rem] text-ink-muted">
         Set it going before you pull away. Eyes on the road.
       </p>
     </div>

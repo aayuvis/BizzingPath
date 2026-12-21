@@ -35,9 +35,9 @@ export function UpdateBanner() {
   if (!stale) return null;
   return (
     <div role="status" className="fixed inset-x-0 bottom-[calc(64px+env(safe-area-inset-bottom))] z-50 px-3 lg:bottom-4 lg:left-[232px]">
-      <div className="mx-auto flex max-w-[560px] items-center gap-3 rounded-card bg-night px-4 py-3 text-white shadow-lg">
+      <div className="mx-auto flex max-w-[560px] items-center gap-3 rounded-card bg-surface-muted px-4 py-3 text-white shadow-lg">
         <span className="flex-1 text-[0.95rem]">A new version of BizzingPath is ready.</span>
-        <button type="button" onClick={() => location.reload()} className="inline-flex min-h-10 items-center gap-1.5 rounded-control bg-[#7EA2FF] px-4 font-semibold text-[#060B16]">
+        <button type="button" onClick={() => location.reload()} className="inline-flex min-h-10 items-center gap-1.5 rounded-control bg-accent px-4 font-semibold text-accent-ink">
           <RefreshCw size={16} aria-hidden /> Reload
         </button>
       </div>

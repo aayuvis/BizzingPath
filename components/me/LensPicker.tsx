@@ -14,8 +14,8 @@ export function LensPicker() {
           type="button"
           onClick={() => setLens(l)}
           aria-pressed={l === lens}
-          className={`flex min-h-12 items-center justify-between rounded-control border px-4 text-left font-medium transition-colors ${
-            l === lens ? "border-accent bg-lens-tint text-ink" : "border-line bg-surface hover:border-accent"
+          className={`flex min-h-12 items-center justify-between rounded-control px-4 text-left font-medium transition-colors ${
+            l === lens ? "bg-lens-tint ring-2 ring-accent" : "bg-surface-muted hover:bg-line"
           }`}
         >
           {LENS_LABEL[l]}

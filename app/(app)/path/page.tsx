@@ -17,7 +17,7 @@ export default function PathScreen() {
   const fw = loadFramework();
   const levels = fw.levels.map((lv) => ({ ...lv, live: levelLive(lv.key) && lv.key !== "AD", photo: photo(lv.key) }));
   return (
-    <Page eyebrow="Path" title="Your path">
+    <Page title="Your path">
       <PathView levels={levels} items={fw.items} />
     </Page>
   );

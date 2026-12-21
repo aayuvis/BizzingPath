@@ -19,6 +19,11 @@ async function noSideScroll(page: Page) {
   expect(sw, "horizontal overflow").toBeLessThanOrEqual(cw);
 }
 
+/** These start after onboarding; onboarding has its own tests (start.spec.ts). */
+test.beforeEach(async ({ context }) => {
+  await context.addInitScript(() => localStorage.getItem("bp_skip") ?? localStorage.setItem("bp_skip", "1"));
+});
+
 test("the five tabs, in order, each opening its screen", async ({ page }) => {
   const third = noThirdParty(page);
   await page.goto("/");
@@ -37,7 +42,7 @@ test("the five tabs, in order, each opening its screen", async ({ page }) => {
   expect(third).toEqual([]);
 });
 
-test("the Path shows every level, the current one open, R2/R3 levels locked but named", async ({ page }) => {
+test("the Path shows what is next, then every level, R2/R3 levels locked but named", async ({ page }) => {
   await page.goto("/path");
   for (const name of [
     "The 10 Ground Rules of the American Office",
@@ -49,7 +54,7 @@ test("the Path shows every level, the current one open, R2/R3 levels locked but 
   ])
     await expect(page.getByText(name, { exact: true })).toBeVisible();
   await expect(page.getByText("Coming soon")).toHaveCount(3);
-  // Level 0 is open with the next lesson marked; locked Level 3 is folded but its items can be read.
+  // The next lesson is marked; locked Level 3 is folded but its items can be read.
   await expect(page.getByRole("link", { name: "Next" })).toBeVisible();
   await expect(page.getByText("Pre-wire every decision")).toBeHidden();
   await page.getByText("The 12 Laws of Leading Across Cultures", { exact: true }).click();
@@ -60,7 +65,7 @@ test("the Path shows every level, the current one open, R2/R3 levels locked but 
 test("Today offers one primary action and a session for every moment", async ({ page }) => {
   const third = noThirdParty(page);
   await page.goto("/today");
-  await expect(page.getByRole("link", { name: /Start this lesson · \d+ min/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Start · \d+ min/ })).toBeVisible();
   for (const m of ["Two minutes", "Coffee break", "Drive", "Evening rehearsal"])
     await expect(page.getByRole("link", { name: new RegExp(m) })).toBeVisible();
   await noSideScroll(page);
@@ -71,13 +76,13 @@ test("a coffee break plays by keyboard, finishes, and moves you along the path",
   test.skip(test.info().project.name === "phone", "keyboard run once");
   await page.goto("/session/coffee");
   await expect(page.getByRole("progressbar")).toBeVisible();
-  for (let i = 0; i < 12; i++) {
-    if (await page.getByText("well spent").isVisible()) break;
+  for (let i = 0; i < 24; i++) {
+    if (await page.getByRole("link", { name: "Back to Today" }).isVisible()) break;
     if (await page.getByRole("button", { name: "Choose an answer" }).isVisible()) await page.keyboard.press("1");
     else if (await page.getByRole("button", { name: "Show the version that lands here" }).isVisible()) await page.keyboard.press(" ");
     await page.keyboard.press("ArrowRight");
   }
-  await expect(page.getByText("well spent")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Back to Today" })).toBeVisible();
   // Kept on the device only.
   expect(await page.evaluate(() => localStorage.getItem("bp_at"))).toContain('"cardsDone":3');
   await page.goto("/today");
@@ -89,7 +94,7 @@ test("the lens is the user's choice on Me, and Today follows it", async ({ page 
   await page.getByRole("button", { name: "Japan" }).click();
   await expect(page.getByRole("button", { name: "Japan" })).toHaveAttribute("aria-pressed", "true");
   await page.goto("/today");
-  await expect(page.getByText("Lens: Japan")).toBeVisible();
+  await expect(page.locator('a[href*="/lesson/JP-"]').first()).toBeVisible();
   expect(await page.evaluate(() => localStorage.getItem("bp_lens"))).toBe("JP");
 });
 

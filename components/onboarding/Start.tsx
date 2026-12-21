@@ -1,0 +1,184 @@
+"use client";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { ArrowLeft, Check } from "lucide-react";
+import { Brand } from "@/components/brand/Mark";
+import { Inline } from "@/components/content/Inline";
+import { PresenceMap, LevelLadder } from "@/components/presence/PresenceMap";
+import { buttonClass } from "@/components/ui/Button";
+import { LENS_LABEL } from "@/lib/content/labels";
+import { LENSES, type Lens, type LessonPack } from "@/lib/content/schemas";
+import { GOALS, ISSUES, MAX_ISSUES, ROLES, scenarioIds, TIMES, type GoalId, type IssueId, type RoleId, type TimeId } from "@/lib/onboarding/config";
+import type { Answers, StartLevel } from "@/lib/onboarding/placement";
+import { makeProfile, saveProfile } from "@/lib/profile";
+import { skipStart } from "@/lib/lesson/state";
+import { fetchPath } from "@/lib/store";
+
+type Draft = { lens?: Lens; time?: TimeId; role?: RoleId; issues: IssueId[]; goal?: GoalId; scenarios: Record<string, boolean>; picks: Record<string, number> };
+const STEPS = 8;
+const LEVEL = ["Landing", "Contributor", "Career"] as const;
+
+/** Where you are today, in taps: five lists, three scenarios, then your map and plan. */
+export function Start() {
+  const router = useRouter();
+  const [step, setStep] = useState(0);
+  const [d, setD] = useState<Draft>({ issues: [], scenarios: {}, picks: {} });
+  const [loaded, setLoaded] = useState<{ lens: Lens; path: LessonPack[] } | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [level, setLevel] = useState<StartLevel | undefined>();
+  useEffect(() => {
+    if (!d.lens) return;
+    const lens = d.lens;
+    let live = true;
+    fetchPath(lens).then((path) => live && setLoaded({ lens, path }), () => live && setFailed(true));
+    return () => { live = false; };
+  }, [d.lens]);
+  useEffect(() => {
+    window.scrollTo(0, 0); // braces: newer browsers return a promise here, which React would call as a cleanup
+  }, [step]);
+
+  const path = loaded && loaded.lens === d.lens ? loaded.path : null;
+  const go = (patch: Partial<Draft>) => {
+    setD((x) => ({ ...x, ...patch }));
+    setStep((s) => s + 1);
+  };
+  const skip = () => {
+    skipStart();
+    router.push("/today");
+  };
+
+  if (step >= STEPS && path) {
+    const answers: Answers = { time: d.time!, role: d.role!, issues: d.issues, goal: d.goal!, scenarios: d.scenarios };
+    return <Reveal answers={answers} lens={d.lens!} path={path} level={level} setLevel={setLevel} onBack={() => setStep(STEPS - 1)} />;
+  }
+
+  const scen = d.lens && d.role ? scenarioIds(d.lens, d.role)[step - 5] : undefined;
+  const q = scen && path?.find((p) => p.itemId === scen.item)?.quiz.find((x) => x.id === scen.quizId);
+
+  return (
+    <main className="mx-auto flex min-h-dvh w-full max-w-[640px] flex-col px-5 pb-6">
+      <header className="flex h-16 items-center justify-between">
+        {step === 0 ? <Brand size={28} /> : (
+          <button type="button" onClick={() => setStep((s) => s - 1)} aria-label="Back" className="-ml-2 grid size-11 place-items-center rounded-control text-ink-muted hover:text-ink"><ArrowLeft size={22} aria-hidden /></button>
+        )}
+        <button type="button" onClick={skip} className="min-h-11 px-2 text-[0.9rem] font-semibold text-ink-muted hover:text-ink">Skip</button>
+      </header>
+      <div className="mb-8 flex gap-1" role="progressbar" aria-label="Progress" aria-valuemin={0} aria-valuemax={STEPS} aria-valuenow={step + 1}>
+        {Array.from({ length: STEPS }, (_, i) => <span key={i} className={`h-1.5 flex-1 rounded-full ${i <= step ? "bg-accent" : "bg-surface-muted"}`} />)}
+      </div>
+      <div key={step} className="flex flex-1 flex-col">
+        {step === 0 && <List title="Where did you learn how work works?" options={LENSES.map((l) => ({ id: l, label: LENS_LABEL[l] }))} value={d.lens} onPick={(lens) => { setFailed(false); go({ lens, scenarios: {}, picks: {} }); }} />}
+        {step === 1 && <List title="How long have you worked in the US?" options={TIMES} value={d.time} onPick={(time) => go({ time })} />}
+        {step === 2 && <List title="Your role today" options={ROLES} value={d.role} onPick={(role) => go({ role, scenarios: {}, picks: {} })} />}
+        {step === 3 && (
+          <>
+            <h1 className="mb-2 text-[2.4rem] lg:text-[3rem]">What’s in your way?</h1>
+            <p className="tag mb-5" aria-live="polite">Pick up to {MAX_ISSUES} · {d.issues.length} picked</p>
+            <ul className="grid gap-2 sm:grid-cols-2">
+              {ISSUES.map((o) => {
+                const on = d.issues.includes(o.id);
+                return (
+                  <li key={o.id}>
+                    <button type="button" aria-pressed={on} disabled={!on && d.issues.length >= MAX_ISSUES}
+                      onClick={() => setD((x) => ({ ...x, issues: on ? x.issues.filter((i) => i !== o.id) : [...x.issues, o.id] }))}
+                      className={`flex min-h-14 w-full items-center justify-between gap-3 rounded-card px-4 py-3 text-left font-semibold leading-snug disabled:opacity-40 ${on ? "bg-accent text-accent-ink" : "bg-surface enabled:hover:bg-surface-muted"}`}>
+                      {o.label}{on && <Check size={18} aria-hidden className="shrink-0" />}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+            <div className="sticky bottom-0 mt-auto bg-gradient-to-t from-bg via-bg to-transparent pb-2 pt-5">
+              <button type="button" onClick={() => go({})} className={buttonClass("primary", "w-full")}>{d.issues.length ? "Continue" : "None of these"}</button>
+            </div>
+          </>
+        )}
+        {step === 4 && <List title="What do you want next?" options={GOALS} value={d.goal} onPick={(goal) => go({ goal })} />}
+        {step >= 5 && (q && scen ? (
+          <>
+            <p className="tag mb-3 text-accent">Situation {step - 4} of 3</p>
+            <h1 className="mb-6 text-[1.9rem] normal-case !leading-[1.08] lg:text-[2.3rem]"><Inline text={q.question} /></h1>
+            <Options options={q.options.map((o, i) => ({ id: String(i), label: <Inline text={o} /> }))} value={d.picks[scen.item] === undefined ? undefined : String(d.picks[scen.item])}
+              onPick={(i) => go({ picks: { ...d.picks, [scen.item]: Number(i) }, scenarios: { ...d.scenarios, [scen.item]: Number(i) === q.answerIndex } })} />
+          </>
+        ) : (
+          <p role="status" className="text-ink-muted">{failed ? "Couldn’t load this step. Check your connection, then go back and try again." : ""}</p>
+        ))}
+      </div>
+    </main>
+  );
+}
+
+function List<T extends string>({ title, options, value, onPick }: { title: string; options: readonly { id: T; label: string }[]; value?: T; onPick: (id: T) => void }) {
+  return (
+    <>
+      <h1 className="mb-6 text-[2.4rem] lg:text-[3rem]">{title}</h1>
+      <Options options={options} value={value} onPick={onPick} />
+    </>
+  );
+}
+function Options<T extends string>({ options, value, onPick }: { options: readonly { id: T; label: React.ReactNode }[]; value?: T; onPick: (id: T) => void }) {
+  return (
+    <ul className="grid gap-2.5">
+      {options.map((o) => (
+        <li key={o.id}>
+          <button type="button" aria-pressed={o.id === value} onClick={() => onPick(o.id)}
+            className={`flex min-h-16 w-full items-center rounded-card px-5 py-3.5 text-left text-[1.08rem] font-semibold leading-snug active:bg-accent active:text-accent-ink ${o.id === value ? "bg-lens-tint ring-2 ring-accent" : "bg-surface hover:bg-surface-muted"}`}>
+            <span>{o.label}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Reveal({ answers, lens, path, level, setLevel, onBack }: { answers: Answers; lens: Lens; path: LessonPack[]; level?: StartLevel; setLevel: (l: StartLevel) => void; onBack: () => void }) {
+  const router = useRouter();
+  const pr = makeProfile(answers, path.map((p) => p.itemId), level);
+  const first = pr.order.slice(0, 3).map((id) => path.find((p) => p.itemId === id)!);
+  const save = () => saveProfile(pr, lens, (item) => path.find((p) => p.itemId === item)?.id);
+  return (
+    <main className="mx-auto w-full max-w-[1040px] px-5 pb-8 lg:px-10">
+      <header className="flex h-16 items-center">
+        <button type="button" onClick={onBack} aria-label="Back" className="-ml-2 grid size-11 place-items-center rounded-control text-ink-muted hover:text-ink"><ArrowLeft size={22} aria-hidden /></button>
+      </header>
+      <p className="tag mb-2 text-accent">Your start</p>
+      <h1 className="mb-6 text-[3rem] lg:text-[4.4rem]">Level {pr.startLevel}. {LEVEL[pr.startLevel]}.</h1>
+      <div className="grid gap-4 lg:grid-cols-2">
+        <section className="rounded-card bg-surface p-5">
+          <PresenceMap start={pr.start} />
+          <p className="mb-6 mt-2 text-center text-[0.85rem] text-ink-muted">An estimate from your answers. Lessons and real use move it.</p>
+          <LevelLadder start={pr.startLevel} now={pr.startLevel} />
+          {pr.leaders && <p className="mt-4 text-[0.88rem] text-ink-muted">Levels 3 and 4, for leaders, open later. Level 2 is the highest today.</p>}
+          <div className="mt-5" role="group" aria-label="Choose another start">
+            <p className="tag mb-2">Start somewhere else</p>
+            <div className="grid grid-cols-3 gap-2">
+              {([0, 1, 2] as const).map((l) => (
+                <button key={l} type="button" aria-pressed={l === pr.startLevel} onClick={() => setLevel(l)}
+                  className={`min-h-12 rounded-control text-[0.92rem] font-bold ${l === pr.startLevel ? "ring-2 ring-accent" : "bg-surface-muted hover:bg-line"}`}>Level {l}</button>
+              ))}
+            </div>
+          </div>
+        </section>
+        <section>
+          <h2 className="mb-3 text-[1.7rem]">Your first three</h2>
+          <ol className="space-y-2.5">
+            {first.map((p, i) => (
+              <li key={p.id} className="flex gap-4 rounded-card bg-surface p-5">
+                <span className="stat text-[2.6rem] text-accent">{i + 1}</span>
+                <span className="min-w-0">
+                  <span className="block font-display text-[1.45rem] font-bold uppercase leading-[1.02]">{p.title}</span>
+                  {pr.reasons[p.itemId] && <span className="mt-1.5 block text-[0.92rem] text-ink-muted">{pr.reasons[p.itemId]}</span>}
+                </span>
+              </li>
+            ))}
+          </ol>
+          <p className="tag mt-4">{path.length} lessons on your path</p>
+          <button type="button" onClick={() => { save(); router.push(`/lesson/${first[0].id}`); }} className={buttonClass("primary", "mt-6 w-full")}>Start lesson 1</button>
+          <Link href="/today" onClick={save} className={buttonClass("ghost", "mt-1 w-full")}>See my day first</Link>
+        </section>
+      </div>
+    </main>
+  );
+}

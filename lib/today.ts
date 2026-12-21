@@ -1,6 +1,6 @@
-/** Days since the epoch, UTC — the key for "today's" rotating card. */
+/** Days since the epoch on the user's own clock: the day changes at their midnight. */
 export function dayNumber(now: number = Date.now()): number {
-  return Math.floor(now / 86_400_000);
+  return Math.floor((now - new Date(now).getTimezoneOffset() * 60_000) / 86_400_000);
 }
 
 /** The item for a given day, rotating through the list. */

@@ -6,12 +6,15 @@
  *   bp_phrases     phrases_saved          bp_challenges  challenges
  *   bp_checkpoints checkpoints            bp_drills      daily drills on Today
  *   bp_hooks       the hook answer        bp_activity    active seconds per day
+ *   bp_profile     profiles (onboarding taps, start shape, plan)
+ *   bp_skip        "find my start" was skipped
+ *   bp_heard       lessons played in drive mode
  * plus bp_lens and bp_at (lib/store.ts). No free text is ever stored.
  */
 import { useSyncExternalStore } from "react";
 
 const EVT = "bp-store";
-export const KEYS = ["bp_lens", "bp_at", "bp_lessons", "bp_phrases", "bp_challenges", "bp_checkpoints", "bp_drills", "bp_hooks", "bp_activity"] as const;
+export const KEYS = ["bp_lens", "bp_at", "bp_lessons", "bp_phrases", "bp_challenges", "bp_checkpoints", "bp_drills", "bp_hooks", "bp_activity", "bp_profile", "bp_skip", "bp_heard"] as const;
 
 const raw = (k: string) => {
   try {
@@ -79,6 +82,19 @@ export function setLesson(id: string, p: LessonProgress) {
   write("bp_lessons", { ...read<Lessons>("bp_lessons", {}), [id]: p });
 }
 
+/** Finished some other way (coffee breaks that covered every card and question). */
+export function markLearned(id: string, quizRight: number, quizTotal: number) {
+  const cur = getLesson(id);
+  if (cur?.completedAt) return;
+  setLesson(id, { ...(cur ?? { step: 0, steps: 0, answers: {} }), done: true, completedAt: Date.now(), quizRight, quizTotal });
+}
+export const itemOf = (packId: string) => packId.split("-")[2];
+
+// ── drive mode ───────────────────────────────────────────────
+export const markHeard = (ids: string[]) => write("bp_heard", [...new Set([...read<string[]>("bp_heard", []), ...ids])]);
+
+export const skipStart = () => write("bp_skip", 1);
+
 // ── hook answers ─────────────────────────────────────────────
 export const getHook = (packId: string): string | null => read<Record<string, string>>("bp_hooks", {})[packId] ?? null;
 export const setHook = (packId: string, choice: string) => write("bp_hooks", { ...read<Record<string, string>>("bp_hooks", {}), [packId]: choice });
@@ -123,10 +139,16 @@ export interface CheckpointRating {
   of: number;
   askedAt: number;
   reAskAt: number; // 30 days later (§6.4)
+  first?: number; // the first rating, kept when it is asked again
 }
 export const RE_ASK_MS = 30 * 86_400_000;
-export const rateCheckpoint = (packId: string, rating: number, of: number, now: number) =>
-  write("bp_checkpoints", { ...read<Record<string, CheckpointRating>>("bp_checkpoints", {}), [packId]: { rating, of, askedAt: now, reAskAt: now + RE_ASK_MS } });
+export function rateCheckpoint(packId: string, rating: number, of: number, now: number) {
+  const all = read<Record<string, CheckpointRating>>("bp_checkpoints", {});
+  const old = all[packId];
+  // Changing your mind before the 30 days are up replaces the first rating; after, it is the re-ask.
+  const again = old && (old.first !== undefined || now >= old.reAskAt);
+  write("bp_checkpoints", { ...all, [packId]: { rating, of, askedAt: now, reAskAt: now + RE_ASK_MS, ...(again ? { first: old.first ?? old.rating } : {}) } });
+}
 
 // ── activity: active seconds per day (no streaks, ever) ──────
 export function addActive(day: number, seconds: number) {
@@ -157,16 +179,23 @@ export function importCode(code: string): number {
     const json = new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
     const { v, data } = JSON.parse(json) as { v: number; data: Record<string, string> };
     if (v !== 1 || typeof data !== "object") return 0;
-    let n = 0;
-    for (const k of KEYS) {
-      if (typeof data[k] !== "string") continue;
-      if (k !== "bp_lens") JSON.parse(data[k]); // must be JSON
-      localStorage.setItem(k, data[k]);
-      n++;
-    }
+    const good = KEYS.filter((k) => typeof data?.[k] === "string");
+    for (const k of good) if (k !== "bp_lens") JSON.parse(data[k]); // all of it must be JSON before anything is replaced
+    if (!good.length) return 0;
+    Object.keys(localStorage).filter((k) => k.startsWith("bp_")).forEach((k) => localStorage.removeItem(k));
+    good.forEach((k) => localStorage.setItem(k, data[k]));
+    const n = good.length;
     window.dispatchEvent(new Event(EVT));
     return n;
   } catch {
     return 0;
   }
+}
+
+/** Erase everything the app keeps on this device (§9: delete, effective immediately). */
+export function eraseAll() {
+  try {
+    Object.keys(localStorage).filter((k) => k.startsWith("bp_")).forEach((k) => localStorage.removeItem(k));
+  } catch {}
+  window.dispatchEvent(new Event(EVT));
 }

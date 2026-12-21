@@ -55,7 +55,7 @@ describe("moments → sessions", () => {
   });
 });
 
-import { advance, resolvePosition } from "../../lib/sessions/advance";
+import { advance, driveQueue, resolvePosition } from "../../lib/sessions/advance";
 import { buildScript, chunk, scriptSeconds } from "../../lib/sessions/drive";
 
 describe("advancing along the path", () => {
@@ -66,10 +66,12 @@ describe("advancing along the path", () => {
     expect(pos.cardsDone).toBe(0);
   });
 
-  it("a commute finishes its pack; a drive moves past every pack it played", () => {
+  it("a commute finishes its pack; a drive leaves your place alone and plays what you have not heard", () => {
     expect(advance(compose("commute", IN, at(2)), IN, at(2)).packId).toBe(IN[3].id);
     const d = compose("drive", IN, at(0));
-    expect(advance(d, IN, at(0)).packId).toBe(IN[d.packIds.length].id);
+    expect(advance(d, IN, at(0))).toEqual(at(0));
+    expect(driveQueue(IN, at(0), d.packIds)[0].id).toBe(IN[d.packIds.length].id);
+    expect(driveQueue(IN, at(3), IN.map((p) => p.id))[0].id).toBe(IN[3].id);
   });
 
   it("an evening rehearsal does not move you; the path's end holds", () => {

@@ -1,128 +1,173 @@
 "use client";
 import Link from "next/link";
-import { Car, ChevronRight, Coffee, Mic, Timer, type LucideIcon } from "lucide-react";
-import { ButtonLink, Eyebrow } from "@/components/ui/Button";
+import { useRouter } from "next/navigation";
+import { useEffect, type ReactNode } from "react";
+import { Car, Coffee, Mic, Timer, Volume2, type LucideIcon } from "lucide-react";
+import { buttonClass, ButtonLink, Stat } from "@/components/ui/Button";
 import { Inline } from "@/components/content/Inline";
-import { LENS_LABEL, LEVEL_LABEL } from "@/lib/content/labels";
+import { CheckpointScale } from "@/components/lesson/LessonPlayer";
+import { PresencePanel } from "@/components/presence/PresenceMap";
+import type { LessonPack } from "@/lib/content/schemas";
+import { challengeOutcome, DRILL_DAYS, useKey, type Challenge, type CheckpointRating, type DrillSet, type Lessons } from "@/lib/lesson/state";
+import { buildSteps } from "@/lib/lesson/steps";
+import { useEvidence, useProfile } from "@/lib/profile";
 import { compose, MOMENT_META, MOMENTS, type Moment, type Session } from "@/lib/sessions/compose";
+import { driveQueue } from "@/lib/sessions/advance";
 import { buildScript, scriptSeconds } from "@/lib/sessions/drive";
-import { dayNumber, pickForDay } from "@/lib/today";
+import { plain, speak } from "@/lib/speech/device";
+import { dayNumber } from "@/lib/today";
 import { usePath } from "@/lib/usePath";
 
-export type Rule = { id: string; title: string; itemNoun: string; frameworkName: string; levelKey: string };
-
 const ICON: Partial<Record<Moment, LucideIcon>> = { two: Timer, coffee: Coffee, drive: Car, evening: Mic };
-const mins = (s: number) => Math.max(1, Math.round(s / 60));
+const mins = (s: number) => Math.max(1, Math.ceil(s / 60));
 
-function contents(s: Session): string {
-  if (s.moment === "drive") return `${s.packIds.length} lessons, read aloud`;
-  const n = (k: string) => s.units.filter((u) => u.kind === k).length;
-  return [
-    n("card") && `${n("card")} card${n("card") > 1 ? "s" : ""}`,
-    n("phrase") && `${n("phrase")} phrase`,
-    n("quiz") && `${n("quiz")} question${n("quiz") > 1 ? "s" : ""}`,
-    n("beforeAfter") && "1 rewrite",
-    n("story") && "a story",
-    n("roleplay") && "a role-play",
-    n("drill") && "a drill",
-  ]
-    .filter(Boolean)
-    .join(" · ");
+/** First visit: find the start first. Skipping is remembered. */
+function useStartGate(): boolean {
+  const router = useRouter();
+  const profile = useProfile();
+  const skip = useKey<number>("bp_skip", 0);
+  const go = profile === null && skip === 0;
+  useEffect(() => {
+    if (go) router.replace("/start");
+  }, [go, router]);
+  return profile !== undefined && skip !== null && !go;
 }
 
-/** The hero's words and its one primary action. */
-export function TodayHero() {
+export function TodayView({ photo }: { photo: ReactNode }) {
+  const open = useStartGate();
   const s = usePath();
-  if (!s.ready) return <div className="h-[168px]" aria-busy="true" />;
+  const lessons = useKey<Lessons>("bp_lessons", {}) ?? {};
+  const heard = useKey<string[]>("bp_heard", []) ?? [];
+  const ev = useEvidence();
+  const profile = useProfile();
+  if (!open || !s.ready)
+    return "error" in s && s.error ? <p className="text-ink-muted">Couldn’t load your lessons ({s.error}). Check your connection and reload.</p> : <div className="min-h-[80dvh]" aria-busy="true" />;
+
   const { path, at } = s;
-  const cur = path.find((p) => p.id === at.packId)!;
-  const levelPacks = path.filter((p) => p.level === cur.level);
-  const started = at.cardsDone > 0 || at.quizDone > 0;
-  const commute = compose("commute", path, at);
-  return (
-    <>
-      <p className="mb-3 flex items-center gap-2.5 text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-[#C9A45E]">
-        <span aria-hidden className="h-px w-4 bg-[#C9A45E]" />
-        {LEVEL_LABEL[cur.level]} · lesson {levelPacks.indexOf(cur) + 1} of {levelPacks.length}
-      </p>
-      <h1 className="mb-2 max-w-[24ch] text-[1.9rem] leading-tight text-white lg:text-[2.4rem]">{cur.title}</h1>
-      <p className="mb-6 text-[#C4CDDD]">
-        {started ? `You’re ${at.cardsDone} of ${cur.cards.length} cards in.` : `${cur.cards.length} cards, a story and ${cur.quiz.length} questions.`}
-      </p>
-      <ButtonLink href="/session/commute" className="w-full sm:w-auto">
-        {started ? "Pick up where you left off" : "Start this lesson"} · {mins(commute.seconds)} min
-      </ButtonLink>
-    </>
-  );
-}
-
-/** "How much time do you have?" and the day's rule and line. */
-export function TodayBody({ rules }: { rules: Rule[] }) {
-  const s = usePath();
-  if (!s.ready)
-    return s.error ? <p className="text-ink-muted">Couldn’t load your lessons ({s.error}). Check your connection and reload.</p> : <div className="h-[420px]" aria-busy="true" />;
-  const { lens, path, at } = s;
   const day = dayNumber();
   const cur = path.find((p) => p.id === at.packId)!;
-  const sessions = Object.fromEntries(MOMENTS.map((m) => [m, compose(m, path, at, day)])) as Record<Moment, Session>;
-  const driveSecs = scriptSeconds(buildScript(sessions.drive, Object.fromEntries(path.map((p) => [p.id, p]))));
-  const levelRules = rules.filter((r) => r.levelKey === cur.level);
-  const rule = levelRules.length ? pickForDay(levelRules, day) : null;
+  const learned = path.filter((p) => ev[p.itemId]?.learned).length;
+  const applied = path.filter((p) => ev[p.itemId]?.applied).length;
+  const prog = lessons[cur.id];
+  const steps = buildSteps(cur).length;
+  const pct = prog && !prog.done ? Math.round((prog.step / steps) * 100) : Math.round(((at.cardsDone + at.quizDone) / (cur.cards.length + cur.quiz.length + 1)) * 100);
+  const allDone = learned === path.length;
+
+  const queue = driveQueue(path, at, heard);
+  const byId = Object.fromEntries(path.map((p) => [p.id, p]));
+  const secs = (m: Moment) => {
+    const ss: Session = m === "drive" ? compose(m, queue, { packId: queue[0].id, cardsDone: 0, quizDone: 0 }, day) : compose(m, path, at, day);
+    return m === "drive" ? scriptSeconds(buildScript(ss, byId)) : ss.seconds;
+  };
   const phrase = cur.phrases.length ? cur.phrases[day % cur.phrases.length] : null;
 
   return (
-    <>
-      <section aria-labelledby="moments" className="mb-10">
-        <h2 id="moments" className="mb-1 text-[1.3rem]">How much time do you have?</h2>
-        <p className="mb-4 text-ink-muted">Every option picks up from the same place on your path.</p>
-        <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-          {(["two", "coffee", "drive", "evening"] as const).map((m) => {
-            const Icon = ICON[m]!;
-            const ss = sessions[m];
-            return (
-              <li key={m} className="min-w-0">
-                <Link
-                  href={`/session/${m}`}
-                  className="group flex min-h-[84px] items-center gap-4 rounded-card border border-line bg-surface p-4 transition-colors hover:border-accent focus-visible:border-accent"
-                >
-                  <span className="grid size-11 shrink-0 place-items-center rounded-control bg-lens-tint text-accent">
-                    <Icon size={22} aria-hidden />
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="flex items-baseline justify-between gap-2">
-                      <span className="font-semibold">{MOMENT_META[m].label}</span>
-                      <span className="tnum shrink-0 text-[0.85rem] text-ink-muted">{mins(m === "drive" ? driveSecs : ss.seconds)} min</span>
-                    </span>
-                    <span className="block text-[0.88rem] leading-snug text-ink-muted">{MOMENT_META[m].mode} · {contents(ss)}</span>
-                  </span>
-                  <ChevronRight size={18} aria-hidden className="shrink-0 text-ink-muted transition-transform group-hover:translate-x-0.5" />
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1.25fr_1fr] lg:items-start">
+      <div className="flex min-w-0 flex-col gap-4">
+        <div className="grid grid-cols-3 gap-3">
+          <Stat value={learned} unit={`/${path.length}`} label="Lessons" />
+          <Stat value={applied} label="Applied" />
+          <Week day={day} />
+        </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        {rule && (
-          <section className="rounded-card border border-line bg-surface p-5">
-            <Eyebrow className="mb-3">Today’s {rule.itemNoun.toLowerCase()} · {rule.id}</Eyebrow>
-            <h3 className="mb-1.5 text-[1.2rem]">{rule.title}</h3>
-            <p className="text-[0.92rem] text-ink-muted">{rule.frameworkName}</p>
-          </section>
-        )}
+        <section className="relative isolate flex min-h-[340px] flex-col justify-end overflow-hidden rounded-card bg-surface p-5 lg:min-h-[380px] lg:p-7">
+          {photo}
+          <p className="tag mb-2 text-accent">{allDone ? "Path complete" : pct > 0 ? `Lesson ${learned + 1} · ${pct}% done` : `Lesson ${learned + 1}`}</p>
+          <h1 className="text-[2.6rem] !leading-[0.95] lg:text-[3.6rem]">{cur.title}</h1>
+          {profile?.reasons[cur.itemId] && <p className="mt-2 text-[0.95rem] text-ink-muted">{profile.reasons[cur.itemId]}</p>}
+          <ButtonLink href={`/lesson/${cur.id}`} className="mt-5 w-full">
+            {allDone ? "Do it again" : pct > 0 ? "Pick up where you left off" : `Start · ${mins(compose("commute", path, { packId: cur.id, cardsDone: 0, quizDone: 0 }, day).seconds)} min`}
+          </ButtonLink>
+        </section>
+
+        <section aria-labelledby="moments">
+          <h2 id="moments" className="mb-3 mt-3 text-[1.7rem]">Got a minute?</h2>
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {MOMENTS.filter((m) => m !== "commute").map((m) => {
+              const Icon = ICON[m] ?? Timer;
+              return (
+                <li key={m} className="min-w-0">
+                  <Link href={`/session/${m}`} className="flex h-full min-h-[124px] flex-col justify-between rounded-card bg-surface p-4 hover:bg-surface-muted">
+                    <span className="flex items-start justify-between">
+                      <span className="stat text-[2.5rem]">{mins(secs(m))}<span className="ml-1 text-[1rem] text-ink-muted">min</span></span>
+                      <Icon size={20} aria-hidden className="mt-1 text-accent" />
+                    </span>
+                    <span className="text-[0.95rem] font-semibold leading-tight">{MOMENT_META[m].label}</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+
+        <Due byId={byId} day={day} />
+
         {phrase && (
-          <section className="rounded-card border border-line bg-surface p-5">
-            <Eyebrow className="mb-3">A line to use today</Eyebrow>
-            <p className="font-display text-[1.15rem] leading-snug">“<Inline text={phrase.text} />”</p>
+          <section className="flex items-start gap-3 rounded-card bg-lens-tint p-5">
+            <div className="min-w-0 flex-1">
+              <p className="tag mb-2 text-accent">Say this today</p>
+              <p className="text-[1.25rem] font-semibold leading-snug"><Inline text={phrase.text} /></p>
+            </div>
+            <button type="button" onClick={() => speak(plain(phrase.text))} aria-label="Hear it" className="grid size-11 shrink-0 place-items-center rounded-control text-accent hover:bg-surface-muted"><Volume2 size={20} aria-hidden /></button>
           </section>
         )}
       </div>
+      <PresencePanel items={path.map((p) => p.itemId)} />
+    </div>
+  );
+}
 
-      <p className="mt-8 text-[0.85rem] text-ink-muted">
-        Lens: {LENS_LABEL[lens]} · lesson {path.indexOf(cur) + 1} of {path.length} on your path ·{" "}
-        <Link href="/me" className="underline underline-offset-2">change</Link>
-      </p>
-    </>
+/** Active minutes over the last seven days. A total, never a streak. */
+function Week({ day }: { day: number }) {
+  const act = useKey<Record<string, number>>("bp_activity", {}) ?? {};
+  const days = Array.from({ length: 7 }, (_, i) => act[day - 6 + i] ?? 0);
+  const max = Math.max(...days, 300);
+  return (
+    <div className="flex items-start justify-between gap-2">
+      <Stat value={Math.round(days.reduce((a, b) => a + b, 0) / 60)} unit="min" label="7 days" />
+      <div aria-hidden className="hidden h-9 items-end gap-1 sm:flex">
+        {days.map((d, i) => <span key={i} className={`w-1.5 rounded-full ${d ? "bg-accent" : "bg-surface-muted"}`} style={{ height: `${Math.max(10, (d / max) * 100)}%` }} />)}
+      </div>
+    </div>
+  );
+}
+
+/** What is waiting for a tap: challenges, today's drill, a checkpoint 30 days on. */
+function Due({ byId, day }: { byId: Record<string, LessonPack>; day: number }) {
+  const challenges = useKey<Record<string, Challenge>>("bp_challenges", {}) ?? {};
+  const drills = useKey<DrillSet[]>("bp_drills", []) ?? [];
+  const checks = useKey<Record<string, CheckpointRating>>("bp_checkpoints", {}) ?? {};
+  const open = Object.entries(challenges).filter(([id, c]) => byId[id] && c.outcome !== "done" && !(c.outcomeAt && dayNumber(c.outcomeAt) >= day));
+  const live = drills.filter((d) => byId[d.packId]?.dailyDrills.length && day - d.from >= 0 && day - d.from < DRILL_DAYS);
+  const drill = live[live.length - 1];
+  const check = Object.entries(checks).find(([id, c]) => byId[id] && dayNumber(c.reAskAt) <= day);
+  if (!open.length && !drill && !check) return null;
+  return (
+    <section aria-labelledby="due" className="flex flex-col gap-3">
+      <h2 id="due" className="mt-3 text-[1.7rem]">At work</h2>
+      {open.map(([id]) => (
+        <article key={id} className="rounded-card bg-surface p-5">
+          <p className="tag mb-2">Challenge</p>
+          <div className="mb-4 space-y-2">{byId[id].assignment.text.map((t, i) => <p key={i}><Inline text={t} /></p>)}</div>
+          <div className="grid grid-cols-2 gap-2">
+            <button type="button" onClick={() => challengeOutcome(id, "done", Date.now())} className={buttonClass("primary")}>Done</button>
+            <button type="button" onClick={() => challengeOutcome(id, "not-yet", Date.now())} className={buttonClass("secondary")}>Not yet</button>
+          </div>
+        </article>
+      ))}
+      {drill && (
+        <article className="rounded-card bg-surface p-5">
+          <p className="tag mb-2">Drill · day {day - drill.from + 1} of {DRILL_DAYS}</p>
+          <p><Inline text={byId[drill.packId].dailyDrills[(day - drill.from) % byId[drill.packId].dailyDrills.length]} /></p>
+        </article>
+      )}
+      {check && (
+        <article className="rounded-card bg-surface p-5">
+          <p className="tag mb-2">30 days on</p>
+          <p className="mb-4 font-semibold"><Inline text={byId[check[0]].checkpoint.question} /></p>
+          <CheckpointScale pack={byId[check[0]]} blank />
+        </article>
+      )}
+    </section>
   );
 }

@@ -72,7 +72,7 @@ function unitsFor(p: LessonPack, spoken = false) {
 const total = (u: Unit[]) => u.reduce((s, x) => s + x.seconds, 0);
 
 /** Rotate a list so a session on a later day starts somewhere new. */
-const pick = (n: number, len: number, seed: number) => (len ? (seed + n) % len : -1);
+const some = (len: number, n: number, seed: number) => Array.from({ length: Math.min(n, len) }, (_, k) => (seed + k) % len);
 
 /**
  * Compose a session. `path` is the user's packs in Path order (one lens); `at`
@@ -86,19 +86,22 @@ export function compose(moment: Moment, path: LessonPack[], at: Position, seed =
 
   switch (moment) {
     case "two": {
-      // One phrase to say, one question, one rewrite to flip.
-      if (cur.phrases.length) units.push(u.phrase(pick(0, cur.phrases.length, seed)));
+      // Two phrases to say, one question, two rewrites to flip.
+      some(cur.phrases.length, 2, seed).forEach((i) => units.push(u.phrase(i)));
       units.push(u.quiz(Math.min(at.quizDone, cur.quiz.length - 1)));
-      if (cur.beforeAfter.length) units.push(u.beforeAfter(pick(0, cur.beforeAfter.length, seed)));
+      some(cur.beforeAfter.length, 2, seed).forEach((i) => units.push(u.beforeAfter(i)));
       break;
     }
     case "coffee": {
-      // The next three unread cards, two questions, one rewrite: ~5 minutes.
+      // The next three unread cards, then the table (first break) or the story (later ones),
+      // two phrases to say, a rewrite, and two questions.
       const from = Math.min(at.cardsDone, Math.max(0, cur.cards.length - 3));
       for (let i = from; i < Math.min(from + 3, cur.cards.length); i++) units.push(u.card(i));
+      units.push(from === 0 && cur.compare ? u.compare : u.story);
+      some(cur.phrases.length, 2, seed + from).forEach((i) => units.push(u.phrase(i)));
+      some(cur.beforeAfter.length, 1, seed + from).forEach((i) => units.push(u.beforeAfter(i)));
       const q0 = Math.min(at.quizDone, Math.max(0, cur.quiz.length - 2));
       for (let i = q0; i < Math.min(q0 + 2, cur.quiz.length); i++) units.push(u.quiz(i));
-      if (cur.beforeAfter.length) units.push(u.beforeAfter(pick(0, cur.beforeAfter.length, seed)));
       break;
     }
     case "commute": {

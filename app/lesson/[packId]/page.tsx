@@ -1,0 +1,28 @@
+import { LessonPlayer } from "@/components/lesson/LessonPlayer";
+import { LEVEL_LABEL, loadFramework, loadPack, loadPath } from "@/lib/content/load";
+import { LENSES } from "@/lib/content/schemas";
+
+export const dynamicParams = false;
+
+/** One static page per live lesson (levels 0–2 × five lenses in R1). */
+export function generateStaticParams() {
+  return LENSES.flatMap((l) => loadPath(l).map((p) => ({ packId: p.id })));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ packId: string }> }) {
+  return { title: loadPack((await params).packId)?.title ?? "Lesson" };
+}
+
+export default async function LessonPage({ params }: { params: Promise<{ packId: string }> }) {
+  const pack = loadPack((await params).packId)!;
+  const item = loadFramework().items.find((x) => x.id === pack.itemId);
+  return (
+    <LessonPlayer
+      pack={pack}
+      meta={{
+        itemNoun: item?.itemNoun ?? "Lesson",
+        levelLabel: LEVEL_LABEL[pack.level],
+      }}
+    />
+  );
+}

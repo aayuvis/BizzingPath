@@ -1,0 +1,125 @@
+"use client";
+import Link from "next/link";
+import { AXES } from "@/lib/onboarding/config";
+import { itemScore, levelNow, nowShape, type Shape } from "@/lib/presence";
+import { useEvidence, useProfile } from "@/lib/profile";
+import { buttonClass } from "@/components/ui/Button";
+
+const W = 360;
+const H = 316;
+const C = { x: W / 2, y: H / 2 };
+const R = 104;
+const at = (i: number, r: number) => {
+  const a = (Math.PI / 3) * i - Math.PI / 2;
+  return { x: C.x + r * Math.cos(a), y: C.y + r * Math.sin(a) };
+};
+const poly = (f: (i: number) => number) => AXES.map((_, i) => { const p = at(i, f(i)); return `${p.x.toFixed(1)},${p.y.toFixed(1)}`; }).join(" ");
+const mean = (s: Shape) => Math.round(AXES.reduce((n, a) => n + s[a.id], 0) / AXES.length);
+
+/** Six skills: the dashed outline is where you started, the solid shape is now. */
+export function PresenceMap({ start, now }: { start: Shape; now?: Shape }) {
+  const cur = now ?? start;
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto block w-full max-w-[440px]" role="img"
+      aria-label={`Presence map. ${AXES.map((a) => `${a.label}: started at ${start[a.id]}${now ? `, now ${now[a.id]}` : ""}`).join("; ")}.`}>
+      {[0.25, 0.5, 0.75, 1].map((k) => (
+        <polygon key={k} points={poly(() => R * k)} fill="none" stroke="var(--line)" strokeWidth={k === 1 ? 1.5 : 1} />
+      ))}
+      {AXES.map((a, i) => {
+        const p = at(i, R);
+        return <line key={a.id} x1={C.x} y1={C.y} x2={p.x} y2={p.y} stroke="var(--line)" />;
+      })}
+      {now && <polygon points={poly((i) => (R * now[AXES[i].id]) / 100)} fill="var(--accent)" fillOpacity="0.22" stroke="var(--accent)" strokeWidth="3" strokeLinejoin="round" />}
+      <polygon points={poly((i) => (R * start[AXES[i].id]) / 100)} fill={now ? "none" : "var(--ink)"} fillOpacity="0.1" stroke="var(--ink)" strokeWidth="2" strokeDasharray="5 4" strokeLinejoin="round" />
+      {now && AXES.map((a, i) => { const p = at(i, (R * now[a.id]) / 100); return <circle key={a.id} cx={p.x} cy={p.y} r="4.5" fill="var(--accent)" stroke="var(--surface)" strokeWidth="2" />; })}
+      {AXES.map((a, i) => {
+        const p = at(i, R + 14);
+        const anchor = i === 0 || i === 3 ? "middle" : i < 3 ? "start" : "end";
+        const y = i === 0 ? p.y - 12 : i === 3 ? p.y + 12 : p.y;
+        const up = now ? now[a.id] - start[a.id] : 0;
+        return (
+          <text key={a.id} x={p.x} y={y} textAnchor={anchor} fill="var(--ink-muted)" fontSize="11.5" fontWeight="700" letterSpacing="0.06em">
+            {a.label.toUpperCase()}
+            <tspan x={i === 0 || i === 3 ? undefined : p.x} dx={i === 0 || i === 3 ? 6 : 0} dy={i === 0 || i === 3 ? 0 : 17} fill="var(--ink)" fontSize="17" fontFamily="var(--font-display)">{cur[a.id]}</tspan>
+            {up > 0 && <tspan dx="4" fill="var(--accent)" fontSize="13" fontFamily="var(--font-display)">+{up}</tspan>}
+          </text>
+        );
+      })}
+    </svg>
+  );
+}
+
+const RUNGS = ["Landing", "Contributor", "Career", "Manager", "Executive"];
+
+/** Levels as rising bars: the outlined one is your start, the filled one is now. */
+export function LevelLadder({ start, now }: { start: number; now: number }) {
+  return (
+    <ol className="flex items-end gap-1.5" aria-label={`Level ladder. Started at Level ${start}, now Level ${now}.`}>
+      {RUNGS.map((name, i) => {
+        const fill = i === now ? "bg-accent text-accent-ink" : i >= start && i < now ? "bg-accent/35 text-ink" : "bg-surface-muted text-ink-muted";
+        return (
+          <li key={name} className="min-w-0 flex-1 text-center">
+            <p className="tag mb-1.5 h-3 !text-[0.58rem] leading-none !tracking-[0.06em] text-ink">{i === start && i === now ? "You" : i === start ? "Start" : i === now ? "Now" : ""}</p>
+            <div className={`flex items-end justify-center rounded-[6px] pb-2 ${fill} ${i === start && i !== now ? "outline-2 -outline-offset-2 outline-dashed outline-ink" : ""}`} style={{ height: 40 + i * 14 }}>
+              <span className="stat text-[1.35rem]">{i}</span>
+            </div>
+            <p className="mt-1.5 truncate text-[0.62rem] font-semibold text-ink-muted">{name}</p>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+/** Start vs now, on Today and Me. */
+export function PresencePanel({ items, className = "" }: { items: string[]; className?: string }) {
+  const profile = useProfile();
+  const ev = useEvidence();
+  if (profile === undefined) return <section className={`min-h-[420px] rounded-card bg-surface ${className}`} aria-busy="true" />;
+  if (!profile)
+    return (
+      <section className={`rounded-card bg-surface p-5 ${className}`}>
+        <h2 className="mb-2 text-[1.7rem]">Where are you today?</h2>
+        <p className="mb-5 text-ink-muted">Eight taps. Your level, your map and a path built around what’s in your way.</p>
+        <Link href="/start" className={buttonClass("secondary", "w-full")}>Find my start</Link>
+      </section>
+    );
+  const now = nowShape(profile.start, ev);
+  const [a, b] = [mean(profile.start), mean(now)];
+  return (
+    <section className={`rounded-card bg-surface p-5 ${className}`} aria-labelledby="presence">
+      <div className="flex items-start justify-between gap-4">
+        <h2 id="presence" className="text-[1.7rem]">Your presence</h2>
+        <p className="flex items-baseline gap-2">
+          <span className="sr-only">Started at {a}, now {b}</span>
+          <span aria-hidden className="stat text-[1.5rem] text-ink-muted">{a}</span>
+          <span aria-hidden className="text-ink-muted">→</span>
+          <span aria-hidden className="stat text-[2.8rem] text-accent">{b}</span>
+        </p>
+      </div>
+      <PresenceMap start={profile.start} now={now} />
+      <p className="mb-6 mt-1 flex justify-center gap-5 text-[0.8rem] text-ink-muted">
+        <span className="inline-flex items-center gap-2"><span aria-hidden className="w-5 border-t-2 border-dashed border-ink" /> Start (estimate)</span>
+        <span className="inline-flex items-center gap-2"><span aria-hidden className="h-2.5 w-5 rounded-sm border-2 border-accent bg-accent/25" /> Now</span>
+      </p>
+      <LevelLadder start={profile.startLevel} now={levelNow(profile.startLevel, ev, items)} />
+    </section>
+  );
+}
+
+/** What finishing this lesson moved, on the lesson's Finish screen. */
+export function AxisGain({ itemId }: { itemId: string }) {
+  const profile = useProfile();
+  const ev = useEvidence();
+  const ax = AXES.find((a) => (a.items as readonly string[]).includes(itemId))!;
+  const s = profile?.start[ax.id];
+  const n = s === undefined ? 0 : Math.round(((100 - s) * itemScore(ev[itemId])) / ax.items.length);
+  return (
+    <div className="rounded-card bg-surface p-5">
+      <p className="stat text-[3rem] text-accent">{s === undefined ? ax.items.filter((i) => ev[i]?.learned).length : `+${n}`}
+        {s === undefined && <span className="text-[1.4rem] text-ink-muted">/{ax.items.length}</span>}
+      </p>
+      <p className="tag mt-1">{ax.label}</p>
+    </div>
+  );
+}

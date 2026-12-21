@@ -76,3 +76,13 @@ export function fetchPath(lens: Lens): Promise<LessonPack[]> {
     );
   return cache.get(lens)!;
 }
+
+/** Cards already done in short sessions for this lesson, if it is the current one. */
+export function positionOf(packId: string): number {
+  try {
+    const v = JSON.parse(read(AT_KEY) || "null");
+    return v?.packId === packId && Number.isInteger(v.cardsDone) ? v.cardsDone : 0;
+  } catch {
+    return 0;
+  }
+}

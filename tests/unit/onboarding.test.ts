@@ -1,0 +1,105 @@
+import { describe, it, expect } from "vitest";
+import { existsSync, readFileSync } from "node:fs";
+import { AXES, GOALS, ISSUES, ROLES, scenarioIds } from "../../lib/onboarding/config";
+import { buildPlan, place, type Answers } from "../../lib/onboarding/placement";
+import { levelNow, nowShape, startShape } from "../../lib/presence";
+import { buildSteps } from "../../lib/lesson/steps";
+
+const fw = JSON.parse(readFileSync("content/framework.json", "utf8"));
+const items: string[] = fw.items.filter((i: { levelKey: string }) => ["L0", "L1", "L2"].includes(i.levelKey)).map((i: { id: string }) => i.id);
+const A = (x: Partial<Answers> = {}): Answers => ({ time: "6to24", role: "ic", issues: [], goal: "land", scenarios: { "0.3": true, "0.6": true, "1.1": true }, ...x });
+
+describe("config points at real content", () => {
+  it("every mapped item exists; the six skills cover each item exactly once", () => {
+    for (const x of [...ISSUES, ...GOALS]) for (const id of x.items) expect(items, id).toContain(id);
+    expect(AXES.flatMap((a) => [...a.items]).sort()).toEqual([...items].sort());
+  });
+  it("every scenario is a real multiple-choice question in the user's lens", () => {
+    for (const lens of ["IN", "CN", "DE", "JP", "KR"])
+      for (const r of ROLES)
+        for (const s of scenarioIds(lens, r.id)) {
+          const f = `content/packs/${lens}/L${s.item[0]}/${lens}-L${s.item[0]}-${s.item}.json`;
+          expect(existsSync(f), f).toBe(true);
+          expect(JSON.parse(readFileSync(f, "utf8")).quiz.find((q: { id: string }) => q.id === s.quizId)?.kind, s.quizId).toBe("mcq");
+        }
+  });
+});
+
+describe("placement (§6.3), every row", () => {
+  const rows: [string, Partial<Answers>, number, number][] = [
+    ["not yet, IC", { time: "none" }, 0, 0],
+    ["<6m, manager", { time: "lt6m", role: "manager" }, 0, 0],
+    ["6–24m, IC", {}, 0, 0],
+    ["6–24m, manager", { role: "manager" }, 1, 1],
+    ["6–24m, director", { role: "director" }, 1, 1],
+    ["2y+, IC", { time: "2plus" }, 1, 1],
+    ["2y+, IC, promotion", { time: "2plus", goal: "promoted" }, 2, 2],
+    ["2y+, IC, pay", { time: "2plus", goal: "pay" }, 2, 2],
+    ["2y+, manager", { time: "2plus", role: "manager" }, 3, 2],
+    ["2y+, director", { time: "2plus", role: "director" }, 3, 2],
+    ["any, exec", { time: "none", role: "exec" }, 4, 2],
+  ];
+  it.each(rows)("%s", (_n, x, target, level) => {
+    const p = place(A(x));
+    expect([p.target, p.level]).toEqual([target, level]);
+  });
+  it("newcomers start at 0.1; a 6–24 month IC at the weakest Level 0 item", () => {
+    expect(buildPlan(A({ time: "none" }), items).order[0]).toBe("0.1");
+    expect(buildPlan(A({ scenarios: { "0.3": true, "0.6": false, "1.1": false } }), items).order[0]).toBe("0.6");
+  });
+  it("two Level 0 gaps bring refreshers forward whatever the role", () => {
+    const s = { "0.3": false, "0.6": false, "1.3": true };
+    const a = A({ time: "2plus", role: "director", scenarios: s });
+    expect(place(a).refreshers).toBe(true);
+    const o = buildPlan(a, items).order;
+    expect(o.indexOf("0.1")).toBeLessThan(o.indexOf("2.9"));
+  });
+});
+
+describe("the plan", () => {
+  it("is always the whole path, once, with a reason on each focus lesson", () => {
+    for (const r of ROLES) for (const g of GOALS) for (const i of ISSUES) {
+      const p = buildPlan(A({ role: r.id, goal: g.id, issues: [i.id] }), items);
+      expect([...p.order].sort()).toEqual([...items].sort());
+      expect(p.reasons[p.order[0]]).toBeTruthy();
+    }
+  });
+  it("answers what the person said: the email problem brings the email lesson to the front", () => {
+    const p = buildPlan(A({ issues: ["emails"] }), items);
+    expect(p.order[0]).toBe("0.9");
+    expect(p.reasons["0.9"]).toContain("emails");
+  });
+});
+
+describe("presence map", () => {
+  const a = A({ issues: ["speak-up"], scenarios: { "0.3": true, "0.6": false } });
+  const start = startShape(a);
+  it("reads the start from the taps and never moves without evidence", () => {
+    expect(start.voice).toBeLessThan(start.clarity);
+    expect(nowShape(start, {})).toEqual(start);
+  });
+  it("a finished lesson moves its own skill only; everything proved reaches 100", () => {
+    const one = nowShape(start, { "0.6": { learned: true, quiz: 1, applied: false, proved: false } });
+    expect(one.voice).toBeGreaterThan(start.voice);
+    expect({ ...one, voice: 0 }).toEqual({ ...start, voice: 0 });
+    const all = Object.fromEntries(items.map((i) => [i, { learned: true, quiz: 1, applied: true, proved: true }]));
+    expect(Object.values(nowShape(start, all)).every((v) => v === 100)).toBe(true);
+  });
+  it("levels up at 80% applied, not on lessons read", () => {
+    const l0 = items.filter((i) => i.startsWith("0."));
+    const ev = (n: number, applied: boolean) => Object.fromEntries(l0.slice(0, n).map((i) => [i, { learned: true, quiz: 1, applied, proved: false }]));
+    expect(levelNow(0, ev(10, false), items)).toBe(0);
+    expect(levelNow(0, ev(7, true), items)).toBe(0);
+    expect(levelNow(0, ev(8, true), items)).toBe(1);
+  });
+});
+
+describe("lesson steps", () => {
+  const load = (f: string) => JSON.parse(readFileSync(`content/packs/${f}.json`, "utf8"));
+  it("cover every section of the two acceptance packs, in order", () => {
+    const k = (f: string) => buildSteps(load(f)).map((s) => s.kind);
+    expect([...new Set(k("IN/L0/IN-L0-0.3"))]).toEqual(["hook", "card", "compare", "phrases", "beforeAfter", "story", "quiz", "practice", "drills", "assignment", "checkpoint"]);
+    expect(k("JP/L1/JP-L1-1.4").filter((x) => x === "quiz")).toHaveLength(5);
+  });
+  it("private packs open with the private screen", () => expect(buildSteps(load("KR/L0/KR-L0-0.7"))[0].kind).toBe("private"));
+});

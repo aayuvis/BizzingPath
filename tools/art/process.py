@@ -11,6 +11,7 @@ Only look at the raw files first; this script never decides what is good enough.
 import os
 import sys
 
+import numpy as np
 from PIL import Image
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
@@ -18,7 +19,6 @@ RAW = os.path.join(ROOT, 'tools/art/raw')
 ART = os.path.join(ROOT, 'public/art')
 BRAND = os.path.join(ROOT, 'public/brand')
 APP = os.path.join(ROOT, 'app')
-NIGHT = (10, 22, 48)
 MARK = os.environ.get('MARK', 'mark-a')
 
 
@@ -61,10 +61,25 @@ def mark_square(margin):
     return sq
 
 
+def performance(im):
+    """The painted navy, cobalt and brass, mapped to the app's black, volt and white."""
+    a = np.asarray(im).astype(float)
+    ground = a[2, 2]
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    blue = np.clip((b - ground[2] - 14) / 60, 0, 1) * (b > r + 12)  # how much route
+    light = np.clip((g - 60) / 100, 0, 1)[..., None]                # its lit or shaded side
+    brass = np.clip((r - ground[0] - 14) / 110, 0, 1) * (r >= b)
+    out = np.array([10., 11., 13.]) * np.ones_like(a)
+    route = np.array([112., 143., 20.]) * (1 - light) + np.array([212., 255., 63.]) * light
+    out = out * (1 - blue[..., None]) + route * blue[..., None]
+    out = out * (1 - brass[..., None]) + np.array([244., 245., 246.]) * brass[..., None]
+    return Image.fromarray(out.round().astype('uint8'))
+
+
 def brand():
     os.makedirs(BRAND, exist_ok=True)
-    tight = mark_square(0.14)
-    loose = mark_square(0.32)  # maskable: the safe zone is the inner 80% circle
+    tight = performance(mark_square(0.14))
+    loose = performance(mark_square(0.32))  # maskable: the safe zone is the inner 80% circle
     tight.resize((256, 256), Image.LANCZOS).save(os.path.join(BRAND, 'mark.webp'), 'WEBP', quality=90)
     for s in (192, 512):
         tight.resize((s, s), Image.LANCZOS).save(os.path.join(BRAND, f'icon-{s}.png'), optimize=True)

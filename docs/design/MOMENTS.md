@@ -12,8 +12,8 @@ same 320 lesson packs, and every session advances the same Path.
 
 | Moment | Time | Hands / eyes | What you get | Cut from |
 |---|---|---|---|---|
-| **Two minutes** (queue, elevator, between calls) | 2 min | one thumb | 1 phrase to say aloud, 1 quiz question, 1 before/after flip | the current pack, or due reviews |
-| **Coffee break** | 5 min | one hand | 3 lesson cards, 2 quiz questions, 1 before/after — interactive, one per screen | the next unread part of the current pack |
+| **Two minutes** (queue, elevator, between calls) | 2 min | one thumb | 2 phrases to say aloud, 1 quiz question, 2 before/after flips | the current pack, or due reviews |
+| **Coffee break** | 3–5 min | one hand | 3 lesson cards, the comparison table or the story, 2 phrases, 1 before/after, 2 quiz questions — interactive, one per screen | the next unread part of the current pack |
 | **Drive** | 15–30 min | **hands-free, eyes-free** | an audio episode: the hook, the cards, the story, then the phrases as *listen and repeat* with a pause to say them; auto-plays the next pack | the current pack and the next ones, read verbatim |
 | **Commute** (train, plane, waiting room) | 10–15 min | reading | a whole lesson: hook → cards → back home vs here → story → quiz | the current pack |
 | **Evening rehearsal** | 5–8 min | voice | the pack's signature role-play with an AI persona, scored on the law | the pack's role-play |

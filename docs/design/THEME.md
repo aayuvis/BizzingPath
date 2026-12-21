@@ -1,64 +1,47 @@
-# BizzingPath design theme — "Meridian"
+# BizzingPath design theme — "Performance"
 
-The owner's direction (21 Dec 2026): **design it non-Claude.** BUILD.md §10's brief stands — premium
-executive, a private bank or a serious business publication, calm, one idea per screen, no mascots,
-flags, chess pieces or crowns — but the first build's warm cream paper and soft serif read as Claude.
-Meridian replaces it. Where this file and BUILD.md §10 disagree on colour or type, this file wins.
+The owner's direction (21 Dec 2026): the earlier "Meridian" look still read as Claude in its text and text
+placement; they chose **Performance** — the language of a training app: data first, big numbers, tight type,
+high-contrast blocks, one bold accent. Where this file and BUILD.md §10 disagree on look, this file wins.
 
-## The idea
+## Rules
 
-A meridian is the line you navigate by: the path, measured. The look is **midnight and chalk with a
-cobalt signal and a thin line of brass** — a bank's annual report, a flight deck at night, a
-well-cut navy suit. Cool, exact, confident. Never cosy.
+1. **Numbers lead.** A count, a score or minutes is the largest thing in its block (`.stat`); its label is small.
+2. **Titles are huge, condensed, uppercase**, set tight (0.98). No subtitle under a title.
+3. **Blocks, not outlines.** Cards are solid `surface` on black, no hairline borders, no shadows.
+4. **One accent.** Volt marks the primary action, progress and "now". Nothing decorative is volt.
+5. **No explainer copy.** A screen never describes itself or how it works.
+6. **Never:** cream or beige, terracotta, serif headlines, gold rules, eyebrow-headline-subtitle stacks, sparkles.
 
-## Never (what made it read as Claude)
+## Colour (dark only) — `lib/design/tokens.ts`, mirrored in `app/globals.css`
 
-- No cream, beige, parchment or "warm paper" backgrounds. Backgrounds are cool chalk white or midnight.
-- No terracotta, clay, coral or orange as an accent.
-- No soft bookish serif for headlines. Headlines are a geometric sans, set tight.
-- No everything-rounded, pillowy cards. Corners are small (6–10 px); edges are hairlines.
-- No hand-drawn, sketchy or illustrated spot art. Imagery is photographic.
-- No chat-bubble motifs or a sparkle/asterisk icon for anything AI.
-
-## Colour
-
-| Token | Light | Dark | Use |
-|---|---|---|---|
-| `bg` | `#F4F6FA` chalk | `#060B16` midnight | page |
-| `surface` | `#FFFFFF` | `#0D1526` | cards, rails |
-| `surfaceMuted` | `#E9EDF4` | `#152038` | selected rows, wells |
-| `ink` | `#0A1630` midnight ink | `#E8EDF6` | text |
-| `inkMuted` | `#4B5873` | `#9AA7BF` | secondary text (AA on all surfaces) |
-| `line` | `#D5DCE7` | `#22304A` | hairlines |
-| `accent` | `#1F4FD1` cobalt | `#7EA2FF` | the ONE action colour: buttons, links, current tab |
-| `accentInk` | `#FFFFFF` | `#060B16` | text on accent |
-| `brass` | `#A8803A` | `#C9A45E` | a detail only — rules, the mark, a level's thin underline. Never text, never a button |
-| `night` | `#0A1630` | `#0A1630` | the hero band behind photography, in both modes |
-| `lensTint` | `#EAF0FB` | `#111D35` | lens-specific blocks |
-
-Pillars (L3–L4, white text on each, AA): Clarity `#2453A6` · Power `#8C2F45` · Network `#1E6B5A` ·
-Execution `#8A5A12` · Strategy `#4F3E8F`.
+| Token | Value | Use |
+|---|---|---|
+| `bg` / `night` | `#0A0B0D` / `#000000` | page / navigation |
+| `surface`, `surfaceMuted` | `#141619`, `#1D2024` | blocks, controls |
+| `ink`, `inkMuted` | `#F4F5F6`, `#9CA3AD` | text |
+| `line` | `#2A2E35` | dividers inside a block, chart grid |
+| `accent`, `accentInk` | `#D4FF3F`, `#0A0B0D` | action, progress, now |
+| `lensTint` | `#1A2110` | the block that matters most in a list |
+| `danger` | `#FF7A7A` | erase; the answer that was not picked up here |
 
 ## Type
 
-- **Headlines: Sora** (geometric sans), weight 600, tracking −0.02em, tight leading (1.1).
-- **Body and UI: Inter**, 17 px minimum on phones (§10), 1.55 leading.
-- Eyebrows: Inter 12–13 px, weight 600, uppercase, tracking 0.12em, `inkMuted`, with a 16 px brass rule
-  before them.
-- Numbers (scores, levels): Inter tabular figures.
+- **Barlow Condensed 700**, uppercase: titles and numbers. **Inter Tight**: everything you read, 17 px minimum.
+- `.tag`: 0.72rem, 700, uppercase, wide — labels only.
+- Lesson text and quotations are always sentence case in Inter Tight; only titles and questions are condensed.
 
-## Shape and motion
+## The Presence Map (`components/presence/PresenceMap.tsx`, `lib/presence.ts`)
 
-- Radius 8 px for cards, 6 px for inputs and chips, full-round only for avatars and rings.
-- 1 px hairlines; no drop shadows on light, a single soft shadow on overlays only.
-- Motion is short (150–200 ms), ease-out, and off under reduced motion.
+Six skills on a hexagon. The **dashed outline is the start**, labelled an estimate from the onboarding taps;
+the **solid volt shape is now**. Now moves only on evidence: a lesson finished, its questions right, a challenge
+logged done, a checkpoint rated higher 30 days on. Minutes in the app move nothing. Below it, the level ladder.
+Which lesson builds which skill, and which lessons answer which situation, is `lib/onboarding/config.ts` (owner review).
 
 ## The brand
 
-- **Wordmark:** "BizzingPath" set in Sora 600 by the app — never drawn by an image model (models letter
-  badly). "Bizzing" in `ink`, "Path" in `accent`.
-- **Mark:** a Gemini-made emblem — an abstract ascending path in cobalt and brass on midnight, no letters.
-  Used for the app icon, favicon and the rail. Processed by `tools/art/process.py`.
+- **Wordmark:** set by the app — "Bizzing" ink, "Path" volt. Never drawn by a model.
+- **Mark:** the painted rising route, mapped to volt, white and black by `tools/art/process.py` (`performance()`).
 
 ## Photography (Gemini)
 
@@ -77,7 +60,7 @@ it ships**, then `tools/art/process.py` writes `public/art/*.webp`.
 BizzingPath is a **guided, interactive** coach for people with no spare time. Every screen answers
 "what do I do now?" before anything else.
 
-1. **One next step.** Each screen has exactly one primary action (the cobalt button), in the bottom
+1. **One next step.** Each screen has exactly one primary action (the volt button), in the bottom
    third on a phone. Everything else is secondary (outline or text). Today leads with that step:
    *Continue: <lesson> · 4 min left*.
 2. **Say the cost up front.** Every unit shows its time ("6 min", "2-minute drill") before you start, and

@@ -21,17 +21,17 @@ export function HookChoice({ packId, prompt, options }: { packId: string; prompt
               type="button"
               aria-pressed={on}
               onClick={() => setHook(packId, b)}
-              className={`inline-flex min-h-12 items-center gap-2 rounded-control border px-5 font-medium transition-colors ${
-                on ? "border-accent bg-lens-tint text-ink" : "border-line bg-surface hover:border-accent"
+              className={`inline-flex min-h-12 items-center gap-2 rounded-control px-6 font-bold transition-colors ${
+                on ? "bg-accent text-accent-ink" : "bg-surface-muted hover:bg-line"
               }`}
             >
-              {on && <Check size={16} aria-hidden className="text-accent" />}
+              {on && <Check size={16} aria-hidden />}
               {b}
             </button>
           );
         })}
       </div>
-      <p role="status" className="mt-3 min-h-6 text-[0.92rem] text-ink-muted">{chosen ? "Noted. Keep it in mind as you go." : ""}</p>
+      <p role="status" className="mt-3 min-h-6 text-[0.92rem] text-ink-muted">{chosen ? "Noted." : ""}</p>
     </fieldset>
   );
 }

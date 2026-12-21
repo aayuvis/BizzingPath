@@ -9,7 +9,7 @@ family.
 
 ## Status
 
-Phase 1 of BUILD.md §13 (foundation + content). See `content/_report.md` for the state of the content.
+Phases 1 and 2 of BUILD.md §13 (content, the full lesson player), plus onboarding, the personal curriculum and the Presence Map. See `content/_report.md` for the state of the content.
 
 ## Run it
 

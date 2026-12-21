@@ -1,0 +1,66 @@
+import { test, expect, type Page } from "@playwright/test";
+
+const store = (page: Page, k: string) => page.evaluate((x) => JSON.parse(localStorage.getItem(x) ?? "null"), k);
+
+test("a first visit finds the start by tap, and the plan answers what was picked", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto("/");
+  await page.waitForURL(/\/start/);
+  for (const t of ["China", "2 years or more", "Individual contributor"]) await page.getByRole("button", { name: t }).click();
+  for (const t of ["I was passed over", "My emails land wrong", "Small talk is hard work"]) await page.getByRole("button", { name: t }).click();
+  await expect(page.getByRole("button", { name: "I’m told to speak up more" })).toBeDisabled(); // three is the most
+  await page.getByRole("button", { name: "Continue" }).click();
+  // Back keeps what was picked.
+  await page.getByRole("button", { name: "Back" }).click();
+  await expect(page.getByRole("button", { name: "I was passed over" })).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "Continue" }).click();
+  await page.getByRole("button", { name: "Get promoted" }).click();
+  for (let i = 1; i <= 3; i++) {
+    await expect(page.getByText(`Situation ${i} of 3`)).toBeVisible();
+    await page.locator("main ul button").first().click();
+  }
+  await expect(page.getByRole("heading", { name: "Level 2. Career." })).toBeVisible();
+  const first = await page.locator("main ol li .font-display").first().innerText();
+  await page.getByRole("button", { name: "Start lesson 1" }).click();
+  await page.waitForURL(/\/lesson\/CN-/);
+  expect((await page.getByRole("heading", { level: 1 }).innerText()).toLowerCase()).toBe(first.toLowerCase());
+  const pr = await store(page, "bp_profile");
+  expect(pr.order).toHaveLength(32);
+  expect(pr.order.indexOf("2.7")).toBeLessThan(8);
+  expect(Object.values(pr.reasons)).toContain("“I was passed over”");
+  // Only the taps are kept: nothing about visas, age, religion, health or family (§9).
+  expect(Object.keys(pr.answers).sort()).toEqual(["goal", "issues", "role", "scenarios", "time"]);
+  // The next visit opens on Today, with the map.
+  await page.goto("/");
+  await page.waitForURL(/\/today/);
+  await expect(page.getByRole("img", { name: /Presence map/ })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("the start works by keyboard, and another level can be chosen", async ({ page }) => {
+  test.skip(test.info().project.name === "phone", "desktop keyboard");
+  await page.goto("/start");
+  const press = async (name: string) => {
+    await page.getByRole("button", { name, exact: true }).focus();
+    await page.keyboard.press("Enter");
+  };
+  for (const t of ["Germany", "Under 6 months", "Manager", "None of these", "Land well"]) await press(t);
+  for (let i = 1; i <= 3; i++) {
+    await expect(page.getByText(`Situation ${i} of 3`)).toBeVisible();
+    await page.locator("main ul button").first().focus();
+    await page.keyboard.press("Enter");
+  }
+  await expect(page.getByRole("heading", { name: "Level 0. Landing." })).toBeVisible();
+  await press("Level 1");
+  await expect(page.getByRole("heading", { name: "Level 1. Contributor." })).toBeVisible();
+});
+
+test("skipping is remembered, and Today still offers the start", async ({ page }) => {
+  await page.goto("/start");
+  await page.getByRole("button", { name: "Skip" }).click();
+  await page.waitForURL(/\/today/);
+  await page.reload();
+  await expect(page.getByRole("link", { name: "Find my start" })).toBeVisible();
+  await expect(page).toHaveURL(/\/today/);
+});

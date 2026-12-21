@@ -62,6 +62,8 @@ h1, h2, h3 {
   letter-spacing: 0.005em;
   line-height: 0.98;
 }
+/* In the components layer, so a utility (text-accent, text-[3rem]) can still change them. */
+@layer components {
 /* A label: compact uppercase, wide-tracked — the only small text that shouts. */
 .tag {
   font-family: var(--font-sans);
@@ -77,6 +79,7 @@ h1, h2, h3 {
   font-weight: 700;
   line-height: 0.9;
   font-variant-numeric: tabular-nums;
+}
 }
 .tnum { font-variant-numeric: tabular-nums; }
 :focus-visible {
