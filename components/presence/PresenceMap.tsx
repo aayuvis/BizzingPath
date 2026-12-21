@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
-import { AXES } from "@/lib/onboarding/config";
+import { AXES, type RoleId } from "@/lib/onboarding/config";
+import { rungOf } from "@/lib/onboarding/placement";
 import { itemScore, levelNow, nowShape, type Shape } from "@/lib/presence";
 import { useEvidence, useProfile } from "@/lib/profile";
 import { buttonClass } from "@/components/ui/Button";
@@ -50,20 +51,32 @@ export function PresenceMap({ start, now }: { start: Shape; now?: Shape }) {
 }
 
 const RUNGS = ["Landing", "Contributor", "Career", "Manager", "Executive"];
+export const rungName = (rung: number, role: RoleId) => (rung === 3 && role === "director" ? "Director" : RUNGS[rung]);
 
-/** Levels as rising bars: the outlined one is your start, the filled one is now. */
-export function LevelLadder({ start, now }: { start: number; now: number }) {
+/**
+ * Where you are in your career (the outlined bar), and how much of each level's
+ * lessons you have finished (how far each bar is filled). Two different things.
+ */
+export function LevelLadder({ start, now, role, items }: { start: number; now: number; role: RoleId; items: string[] }) {
+  const ev = useEvidence();
+  const at = (i: number) => {
+    const its = items.filter((id) => id.startsWith(`${i}.`));
+    return { n: its.length, done: its.filter((id) => ev[id]?.learned).length };
+  };
   return (
-    <ol className="flex items-end gap-1.5" aria-label={`Level ladder. Started at Level ${start}, now Level ${now}.`}>
+    <ol className="flex items-end gap-1.5" aria-label={start === now ? `Your level: ${now}, ${rungName(now, role)}` : `Started at Level ${start}, now Level ${now}`}>
       {RUNGS.map((name, i) => {
-        const fill = i === now ? "bg-accent text-accent-ink" : i >= start && i < now ? "bg-accent/35 text-ink" : "bg-surface-muted text-ink-muted";
+        const { n, done } = at(i);
+        const you = i === now;
         return (
           <li key={name} className="min-w-0 flex-1 text-center">
-            <p className="tag mb-1.5 h-3 !text-[0.58rem] leading-none !tracking-[0.06em] text-ink">{i === start && i === now ? "You" : i === start ? "Start" : i === now ? "Now" : ""}</p>
-            <div className={`flex items-end justify-center rounded-[6px] pb-2 ${fill} ${i === start && i !== now ? "outline-2 -outline-offset-2 outline-dashed outline-ink" : ""}`} style={{ height: 40 + i * 14 }}>
-              <span className="stat text-[1.35rem]">{i}</span>
+            <p className={`tag mb-1.5 h-3 !text-[0.58rem] leading-none !tracking-[0.06em] ${you ? "text-accent" : "text-ink"}`}>{you ? (start === now ? "You" : "Now") : i === start ? "Start" : ""}</p>
+            <div className={`relative flex items-end justify-center overflow-hidden rounded-[6px] bg-surface-muted pb-2 ${you ? "ring-2 ring-accent" : i === start ? "outline-2 -outline-offset-2 outline-dashed outline-ink" : ""}`} style={{ height: 40 + i * 14 }}>
+              <span aria-hidden className="absolute inset-x-0 bottom-0 bg-accent/40" style={{ height: `${n ? (done / n) * 100 : 0}%` }} />
+              <span className={`stat relative text-[1.35rem] ${you ? "text-accent" : "text-ink-muted"}`}>{i}</span>
             </div>
-            <p className="mt-1.5 truncate text-[0.62rem] font-semibold text-ink-muted">{name}</p>
+            <p className={`mt-1.5 truncate text-[0.62rem] font-semibold ${you ? "text-ink" : "text-ink-muted"}`}>{you ? rungName(i, role) : name}</p>
+            <p className="tnum text-[0.62rem] text-ink-muted">{n ? `${done}/${n}` : "Soon"}</p>
           </li>
         );
       })}
@@ -85,6 +98,7 @@ export function PresencePanel({ items, className = "" }: { items: string[]; clas
       </section>
     );
   const now = nowShape(profile.start, ev);
+  const rung = rungOf(profile.answers, profile.startLevel);
   const [a, b] = [mean(profile.start), mean(now)];
   return (
     <section className={`rounded-card bg-surface p-5 ${className}`} aria-labelledby="presence">
@@ -102,7 +116,7 @@ export function PresencePanel({ items, className = "" }: { items: string[]; clas
         <span className="inline-flex items-center gap-2"><span aria-hidden className="w-5 border-t-2 border-dashed border-ink" /> Start (estimate)</span>
         <span className="inline-flex items-center gap-2"><span aria-hidden className="h-2.5 w-5 rounded-sm border-2 border-accent bg-accent/25" /> Now</span>
       </p>
-      <LevelLadder start={profile.startLevel} now={levelNow(profile.startLevel, ev, items)} />
+      <LevelLadder start={rung} now={Math.max(rung, levelNow(profile.startLevel, ev, items))} role={profile.answers.role} items={items} />
     </section>
   );
 }

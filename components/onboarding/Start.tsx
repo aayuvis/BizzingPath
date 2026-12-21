@@ -5,19 +5,18 @@ import { useEffect, useState } from "react";
 import { ArrowLeft, Check } from "lucide-react";
 import { Brand } from "@/components/brand/Mark";
 import { Inline } from "@/components/content/Inline";
-import { PresenceMap, LevelLadder } from "@/components/presence/PresenceMap";
+import { PresenceMap, LevelLadder, rungName } from "@/components/presence/PresenceMap";
 import { buttonClass } from "@/components/ui/Button";
 import { LENS_LABEL } from "@/lib/content/labels";
 import { LENSES, type Lens, type LessonPack } from "@/lib/content/schemas";
 import { GOALS, ISSUES, MAX_ISSUES, ROLES, scenarioIds, TIMES, type GoalId, type IssueId, type RoleId, type TimeId } from "@/lib/onboarding/config";
-import type { Answers, StartLevel } from "@/lib/onboarding/placement";
+import { rungOf, type Answers, type StartLevel } from "@/lib/onboarding/placement";
 import { makeProfile, saveProfile } from "@/lib/profile";
 import { skipStart } from "@/lib/lesson/state";
 import { fetchPath } from "@/lib/store";
 
 type Draft = { lens?: Lens; time?: TimeId; role?: RoleId; issues: IssueId[]; goal?: GoalId; scenarios: Record<string, boolean>; picks: Record<string, number> };
 const STEPS = 8;
-const LEVEL = ["Landing", "Contributor", "Career"] as const;
 
 /** Where you are today, in taps: five lists, three scenarios, then your map and plan. */
 export function Start() {
@@ -136,6 +135,7 @@ function Options<T extends string>({ options, value, onPick }: { options: readon
 function Reveal({ answers, lens, path, level, setLevel, onBack }: { answers: Answers; lens: Lens; path: LessonPack[]; level?: StartLevel; setLevel: (l: StartLevel) => void; onBack: () => void }) {
   const router = useRouter();
   const pr = makeProfile(answers, path.map((p) => p.itemId), level);
+  const rung = rungOf(answers, pr.startLevel);
   const first = pr.order.slice(0, 3).map((id) => path.find((p) => p.itemId === id)!);
   const save = () => saveProfile(pr, lens, (item) => path.find((p) => p.itemId === item)?.id);
   return (
@@ -144,15 +144,15 @@ function Reveal({ answers, lens, path, level, setLevel, onBack }: { answers: Ans
         <button type="button" onClick={onBack} aria-label="Back" className="-ml-2 grid size-11 place-items-center rounded-control text-ink-muted hover:text-ink"><ArrowLeft size={22} aria-hidden /></button>
       </header>
       <p className="tag mb-2 text-accent">Your start</p>
-      <h1 className="mb-6 text-[3rem] lg:text-[4.4rem]">Level {pr.startLevel}. {LEVEL[pr.startLevel]}.</h1>
+      <h1 className="mb-6 text-[3rem] lg:text-[4.4rem]">Level {rung}. {rungName(rung, answers.role)}.</h1>
       <div className="grid gap-4 lg:grid-cols-2">
         <section className="rounded-card bg-surface p-5">
           <PresenceMap start={pr.start} />
           <p className="mb-6 mt-2 text-center text-[0.85rem] text-ink-muted">An estimate from your answers. Lessons and real use move it.</p>
-          <LevelLadder start={pr.startLevel} now={pr.startLevel} />
-          {pr.leaders && <p className="mt-4 text-[0.88rem] text-ink-muted">Levels 3 and 4, for leaders, open later. Level 2 is the highest today.</p>}
-          <div className="mt-5" role="group" aria-label="Choose another start">
-            <p className="tag mb-2">Start somewhere else</p>
+          <LevelLadder start={rung} now={rung} role={answers.role} items={pr.order} />
+          {pr.leaders && <p className="mt-4 text-[0.88rem] text-ink-muted">Level {rung} lessons aren’t open yet. Your path starts with the ones you’ll use now.</p>}
+          <div className="mt-5" role="group" aria-label="Where your lessons start">
+            <p className="tag mb-2">Lessons start at</p>
             <div className="grid grid-cols-3 gap-2">
               {([0, 1, 2] as const).map((l) => (
                 <button key={l} type="button" aria-pressed={l === pr.startLevel} onClick={() => setLevel(l)}

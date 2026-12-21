@@ -1,4 +1,5 @@
 "use client";
+import { useMemo } from "react";
 import type { Lens } from "./content/schemas";
 import { AXES } from "./onboarding/config";
 import { buildPlan, place, type Answers, type StartLevel } from "./onboarding/placement";
@@ -8,7 +9,7 @@ import { savePosition, setLens } from "./store";
 
 /** Where the person started. Taps only: no name, no age, no visa, nothing typed (§9). */
 export interface Profile {
-  v: 1;
+  v: 1 | 2;
   answers: Answers;
   start: Shape;
   startLevel: StartLevel;
@@ -21,7 +22,7 @@ export interface Profile {
 export function makeProfile(answers: Answers, items: string[], level?: StartLevel): Profile {
   const pl = place(answers);
   const startLevel = level ?? pl.level;
-  return { v: 1, answers, start: startShape(answers), startLevel, leaders: pl.target > 2, ...buildPlan(answers, items, startLevel), createdAt: Date.now() };
+  return { v: 2, answers, start: startShape(answers), startLevel, leaders: pl.target > 2, ...buildPlan(answers, items, startLevel), createdAt: Date.now() };
 }
 
 export function saveProfile(p: Profile, lens: Lens, packIdOf: (item: string) => string | undefined) {
@@ -36,9 +37,27 @@ export function saveProfile(p: Profile, lens: Lens, packIdOf: (item: string) => 
 /** undefined = not read yet; null = none. A damaged or foreign value counts as none. */
 export function useProfile(): Profile | null | undefined {
   const p = useKey<Profile | false>("bp_profile", false);
-  if (p === null) return undefined;
-  const ok = p && p.v === 1 && Array.isArray(p.order) && p.start && AXES.every((a) => typeof p.start[a.id] === "number");
-  return ok ? p : null;
+  return useChecked(p);
+}
+
+/**
+ * v1 let time in the US pull people who lead down to Level 0 or 1. If that is what the
+ * app chose for them, rebuild the plan from the same answers; a level they chose stays.
+ */
+export function upgrade(p: Profile): Profile {
+  if (p.v !== 1 || p.answers.role === "ic") return p;
+  const old = p.answers.role === "exec" || p.answers.time === "2plus" ? 2 : p.answers.time === "6to24" ? 1 : 0;
+  if (p.startLevel !== old || old === 2) return p;
+  const items = [...p.order].sort((a, b) => Number(a[0]) - Number(b[0]) || Number(a.slice(2)) - Number(b.slice(2)));
+  return { ...makeProfile(p.answers, items), createdAt: p.createdAt };
+}
+
+function useChecked(p: Profile | false | null): Profile | null | undefined {
+  return useMemo(() => {
+    if (p === null) return undefined;
+    const ok = p && (p.v === 1 || p.v === 2) && Array.isArray(p.order) && p.start && AXES.every((a) => typeof p.start[a.id] === "number");
+    return ok ? upgrade(p) : null;
+  }, [p]);
 }
 
 /** Evidence per framework item, whatever lens it was learned in. */

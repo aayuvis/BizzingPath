@@ -28,10 +28,11 @@ describe("config points at real content", () => {
 describe("placement (§6.3), every row", () => {
   const rows: [string, Partial<Answers>, number, number][] = [
     ["not yet, IC", { time: "none" }, 0, 0],
-    ["<6m, manager", { time: "lt6m", role: "manager" }, 0, 0],
+    ["<6m, manager", { time: "lt6m", role: "manager" }, 3, 2],
+    ["not yet, director", { time: "none", role: "director" }, 3, 2],
     ["6–24m, IC", {}, 0, 0],
-    ["6–24m, manager", { role: "manager" }, 1, 1],
-    ["6–24m, director", { role: "director" }, 1, 1],
+    ["6–24m, manager", { role: "manager" }, 3, 2],
+    ["6–24m, director", { role: "director" }, 3, 2],
     ["2y+, IC", { time: "2plus" }, 1, 1],
     ["2y+, IC, promotion", { time: "2plus", goal: "promoted" }, 2, 2],
     ["2y+, IC, pay", { time: "2plus", goal: "pay" }, 2, 2],
@@ -46,6 +47,10 @@ describe("placement (§6.3), every row", () => {
   it("newcomers start at 0.1; a 6–24 month IC at the weakest Level 0 item", () => {
     expect(buildPlan(A({ time: "none" }), items).order[0]).toBe("0.1");
     expect(buildPlan(A({ scenarios: { "0.3": true, "0.6": false, "1.1": false } }), items).order[0]).toBe("0.6");
+  });
+  it("a leader new to the US keeps their level and gets the ground rules early", () => {
+    const o = buildPlan(A({ time: "lt6m", role: "director" }), items).order;
+    expect(o.indexOf("0.1")).toBeLessThan(o.indexOf("2.9"));
   });
   it("two Level 0 gaps bring refreshers forward whatever the role", () => {
     const s = { "0.3": false, "0.6": false, "1.3": true };

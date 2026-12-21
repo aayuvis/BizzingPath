@@ -236,6 +236,8 @@ Use the screen table and copy in `docs/reference/app-build-spec-v1-superseded.md
 | 2+ years | Manager / Director | L3 (R2; until then L2 with a "Leaders level coming" note) |
 | Any | VP / C-level / President | L4 (R2; until then L2 + waitlist) |
 
+**Owner, 21 Dec 2026 — this overrides the two "Any"/Manager+ time rows above:** for Manager, Director, VP and C-level, role sets the level (L3 or L4) whatever the time in the US; under two years here brings the Level 0 refreshers forward instead. Time places individual contributors only. The ladder shows the career level; where lessons start is shown separately.
+
 Override: 2+ severe Level 0 gaps in the diagnostic → recommend L0 refreshers regardless of role. User can always choose another start.
 
 Diagnostic items by level: IC → 0.3, 0.6, 1.1, 1.3. Manager → 3.1, 3.4, 3.9. Executive → 4.2, 4.3, 4.4. First lesson = weakest item.

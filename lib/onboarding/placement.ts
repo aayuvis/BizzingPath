@@ -20,8 +20,9 @@ export interface Placement {
 }
 
 /**
- * The table has two "Any" rows that meet at a newly arrived executive. The role row
- * wins: a VP is not sent to "outcomes beat effort" as lesson one.
+ * Role decides the level for anyone who leads people; time in the US never lowers it
+ * (the owner, 21 Dec 2026: a director is not Level 0). Being new here (under two years)
+ * brings the ground-rule lessons forward instead. Time only places individual contributors.
  */
 export function place(a: Answers): Placement {
   const weak = Object.keys(a.scenarios).filter((k) => !a.scenarios[k]).sort();
@@ -33,12 +34,14 @@ export function place(a: Answers): Placement {
     first: first ?? weak[0] ?? null,
     refreshers: refreshers || over,
   });
-  if (a.role === "exec") return mk(4, null);
+  if (a.role !== "ic") return mk(a.role === "exec" ? 4 : 3, null, a.time !== "2plus");
   if (a.time === "none" || a.time === "lt6m") return mk(0, "0.1");
-  if (a.time === "6to24") return a.role === "ic" ? mk(0, l0Gaps[0] ?? null) : mk(1, null, true);
-  if (a.role === "ic") return mk(a.goal === "promoted" || a.goal === "pay" ? 2 : 1, null);
-  return mk(3, null);
+  if (a.time === "6to24") return mk(0, l0Gaps[0] ?? null);
+  return mk(a.goal === "promoted" || a.goal === "pay" ? 2 : 1, null);
 }
+
+/** Your rung on the ladder: the role for people who lead, the start level for everyone else. */
+export const rungOf = (a: Answers, startLevel: number): number => (a.role === "ic" ? startLevel : place(a).target);
 
 export interface Plan {
   order: string[]; // every item of the path, once

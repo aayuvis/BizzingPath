@@ -52,9 +52,11 @@ test("the start works by keyboard, and another level can be chosen", async ({ pa
     await page.locator("main ul button").first().focus();
     await page.keyboard.press("Enter");
   }
-  await expect(page.getByRole("heading", { name: "Level 0. Landing." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Level 3. Manager." })).toBeVisible();
+  // Where lessons start is a separate choice, and it never demotes the person.
   await press("Level 1");
-  await expect(page.getByRole("heading", { name: "Level 1. Contributor." })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Level 1", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("heading", { name: "Level 3. Manager." })).toBeVisible();
 });
 
 test("skipping is remembered, and Today still offers the start", async ({ page }) => {
@@ -64,4 +66,13 @@ test("skipping is remembered, and Today still offers the start", async ({ page }
   await page.reload();
   await expect(page.getByRole("link", { name: "Find my start" })).toBeVisible();
   await expect(page).toHaveURL(/\/today/);
+});
+
+test("a director new to the US is Level 3, also when an earlier version saved them at Level 0", async ({ page }) => {
+  await page.goto("/start");
+  const order = await page.evaluate(async () => (await (await fetch("/data/path-IN.json")).json()).map((p: { itemId: string }) => p.itemId));
+  await page.evaluate((order) => localStorage.setItem("bp_profile", JSON.stringify({ v: 1, answers: { time: "lt6m", role: "director", issues: [], goal: "land", scenarios: {} }, startLevel: 0, leaders: false, reasons: {}, order, createdAt: 1,
+    start: { clarity: 50, voice: 50, ownership: 50, tone: 50, visibility: 50, career: 50 } })), order);
+  await page.goto("/today");
+  await expect(page.getByRole("list", { name: "Your level: 3, Director" })).toBeVisible();
 });
