@@ -4,4 +4,4 @@
 :HL["/BizzingPath/_next/static/media/2da4f60ed3b00b11-s.p.0xxdg0o7uh536.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/BizzingPath/_next/static/media/4a0b7dd978568ff2-s.p.3fofz6dws3mg0.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"tIcdCdIC0RMyRctoFYddW","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"ZxsLFO0pX8pWyuRvntCCX","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
