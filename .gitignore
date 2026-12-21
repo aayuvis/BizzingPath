@@ -49,3 +49,4 @@ next-env.d.ts
 /tools/art/raw/
 /out/
 /public/data/
+/public/version.json

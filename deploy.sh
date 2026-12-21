@@ -24,6 +24,8 @@ fi
 if [ "${1:-}" = "--test" ]; then npx vitest run && npm run content:check; fi
 
 rm -rf out
+# A build id per deploy: the live page offers a reload when it changes (UpdateBanner).
+export NEXT_PUBLIC_BUILD_ID="${SHA:0:7}-$(date +%s)"
 BASE_PATH=/BizzingPath ADMIN_BUILD=0 npm run build
 [ -d out/admin ] && { echo "REFUSING TO DEPLOY: the admin browser is in the build." >&2; exit 1; }
 touch out/.nojekyll   # Jekyll would drop _next/

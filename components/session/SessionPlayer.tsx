@@ -8,6 +8,7 @@ import type { Position, Session, Unit } from "@/lib/sessions/compose";
 import { savePosition } from "@/lib/store";
 import { MOMENT_META } from "@/lib/sessions/compose";
 import { Inline } from "@/components/content/Inline";
+import { HookChoice } from "@/components/lesson/HookChoice";
 import { buttonClass, Eyebrow } from "@/components/ui/Button";
 import { speak, stopSpeaking, plain } from "@/lib/speech/device";
 
@@ -126,14 +127,7 @@ function UnitView({ unit, pack, answered, onAnswer, flipped, onFlip }: { unit: U
             </blockquote>
           )}
           {pack.hook.prompt && (
-            <div className="mt-8">
-              <p className="mb-3 font-medium"><Inline text={pack.hook.prompt} /></p>
-              <div className="flex flex-wrap gap-2">
-                {pack.hook.buttons.map((b) => (
-                  <span key={b} className="rounded-control border border-line bg-surface px-4 py-2.5">{b}</span>
-                ))}
-              </div>
-            </div>
+            <HookChoice packId={pack.id} prompt={<Inline text={pack.hook.prompt} />} options={pack.hook.buttons} />
           )}
         </article>
       );

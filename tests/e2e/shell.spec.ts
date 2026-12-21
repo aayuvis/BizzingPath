@@ -149,3 +149,17 @@ test("admin: every one of the 320 packs renders", async ({ request }) => {
     expect(html, `${p.id} title`).toContain(p.title.replace(/&/g, "&amp;").replace(/’/g, "’"));
   }
 });
+
+test("the hook's opening question can be answered by tap and by keyboard", async ({ page }) => {
+  await page.goto("/session/commute");
+  const yes = page.getByRole("button", { name: "Yes", exact: true });
+  await yes.click();
+  await expect(yes).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByText("Noted.")).toBeVisible();
+  const notYet = page.getByRole("button", { name: "Not yet" });
+  await notYet.focus();
+  await page.keyboard.press("Enter");
+  await expect(notYet).toHaveAttribute("aria-pressed", "true");
+  await expect(yes).toHaveAttribute("aria-pressed", "false");
+  expect(await page.evaluate(() => localStorage.getItem("bp_hooks"))).toContain("Not yet");
+});

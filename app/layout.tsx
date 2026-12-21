@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Sora } from "next/font/google";
 import "./globals.css";
+import { UpdateBanner } from "@/components/shell/UpdateBanner";
 
 // next/font self-hosts the files at build time: no request to a font CDN at run time.
 const sans = Inter({ variable: "--font-sans-face", subsets: ["latin"], display: "swap" });
@@ -26,7 +27,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${sans.variable} ${display.variable} h-full antialiased`}>
-      <body className="min-h-full bg-bg text-ink">{children}</body>
+      <body className="min-h-full bg-bg text-ink">
+        {children}
+        <UpdateBanner />
+      </body>
     </html>
   );
 }
