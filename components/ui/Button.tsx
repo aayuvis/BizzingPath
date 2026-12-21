@@ -1,12 +1,12 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-/** One primary action per screen (THEME.md UX §1); everything else is secondary. */
+/** One primary action per screen: the volt block. Everything else is quieter. */
 const base =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-control px-5 font-semibold transition-colors duration-150 disabled:opacity-50";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-control px-5 text-[0.95rem] font-bold uppercase tracking-[0.06em] transition-[filter,background-color,border-color] duration-150 active:scale-[0.99] disabled:opacity-40";
 const styles = {
   primary: "bg-accent text-accent-ink hover:brightness-110",
-  secondary: "border border-line bg-surface text-ink hover:border-accent",
+  secondary: "bg-surface-muted text-ink hover:bg-line",
   ghost: "text-accent hover:underline underline-offset-4",
 };
 
@@ -32,12 +32,20 @@ export function buttonClass(variant: keyof typeof styles = "primary", extra = ""
   return `${base} ${styles[variant]} ${extra}`;
 }
 
-/** Eyebrow: small caps label with a brass rule before it. */
+/** A label: compact, uppercase, wide-tracked (globals.css .tag). */
 export function Eyebrow({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return <p className={`tag ${className}`}>{children}</p>;
+}
+
+/** A big number with its unit and label — the Performance building block. */
+export function Stat({ value, unit, label, tone = "ink", className = "" }: { value: ReactNode; unit?: string; label: string; tone?: "ink" | "accent"; className?: string }) {
   return (
-    <p className={`flex items-center gap-2.5 text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-ink-muted ${className}`}>
-      <span aria-hidden className="h-px w-4 bg-brass" />
-      {children}
-    </p>
+    <div className={className}>
+      <p className={`stat text-[2.4rem] ${tone === "accent" ? "text-accent" : "text-ink"}`}>
+        {value}
+        {unit && <span className="ml-1 text-[1.1rem] text-ink-muted">{unit}</span>}
+      </p>
+      <p className="tag mt-1">{label}</p>
+    </div>
   );
 }

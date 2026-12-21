@@ -1,15 +1,30 @@
 "use client";
 /**
- * Lesson state on the device (until accounts): progress per pack, the hook answer,
- * My Phrases, daily drills, challenges and checkpoint ratings. Mirrors the §8 tables
- * (lesson_progress, quiz_answers, phrases_saved, challenges, checkpoints) so the
- * cloud release can upload it as is. No free text is ever stored here.
+ * Everything the app remembers, on this device (until accounts). Each key mirrors a
+ * §8 table so the cloud release can upload it as is:
+ *   bp_lessons     lesson_progress + quiz_answers
+ *   bp_phrases     phrases_saved          bp_challenges  challenges
+ *   bp_checkpoints checkpoints            bp_drills      daily drills on Today
+ *   bp_hooks       the hook answer        bp_activity    active seconds per day
+ * plus bp_lens and bp_at (lib/store.ts). No free text is ever stored.
  */
+import { useSyncExternalStore } from "react";
+
 const EVT = "bp-store";
-const read = <T,>(k: string, d: T): T => {
+export const KEYS = ["bp_lens", "bp_at", "bp_lessons", "bp_phrases", "bp_challenges", "bp_checkpoints", "bp_drills", "bp_hooks", "bp_activity"] as const;
+
+const raw = (k: string) => {
   try {
-    const v = localStorage.getItem(k);
-    return v ? (JSON.parse(v) as T) : d;
+    return localStorage.getItem(k);
+  } catch {
+    return null;
+  }
+};
+const read = <T,>(k: string, d: T): T => {
+  const v = raw(k);
+  if (!v) return d;
+  try {
+    return JSON.parse(v) as T;
   } catch {
     return d;
   }
@@ -29,7 +44,129 @@ export function subscribeStore(cb: () => void) {
   };
 }
 
+/** Subscribe to one key; parsed once per change (snapshots compare by the raw string). */
+const parsed = new Map<string, { raw: string | null; v: unknown }>();
+export function useKey<T>(k: string, d: T): T | null {
+  return useSyncExternalStore(
+    subscribeStore,
+    () => {
+      const r = raw(k);
+      const hit = parsed.get(k);
+      if (hit && hit.raw === r) return hit.v as T;
+      const v = r ? (() => { try { return JSON.parse(r) as T; } catch { return d; } })() : d;
+      parsed.set(k, { raw: r, v });
+      return v;
+    },
+    () => null,
+  );
+}
+
+// ── lessons ──────────────────────────────────────────────────
+export interface LessonProgress {
+  step: number;
+  steps: number;
+  answers: Record<string, number>; // quiz item id → chosen index
+  revealed?: number; // compare rows revealed
+  flipped?: number[]; // before/after indexes flipped
+  done?: boolean;
+  completedAt?: number;
+  quizRight?: number;
+  quizTotal?: number;
+}
+export type Lessons = Record<string, LessonProgress>;
+export const getLesson = (id: string): LessonProgress | null => read<Lessons>("bp_lessons", {})[id] ?? null;
+export function setLesson(id: string, p: LessonProgress) {
+  write("bp_lessons", { ...read<Lessons>("bp_lessons", {}), [id]: p });
+}
+
 // ── hook answers ─────────────────────────────────────────────
-const HOOKS = "bp_hooks";
-export const getHook = (packId: string): string | null => read<Record<string, string>>(HOOKS, {})[packId] ?? null;
-export const setHook = (packId: string, choice: string) => write(HOOKS, { ...read<Record<string, string>>(HOOKS, {}), [packId]: choice });
+export const getHook = (packId: string): string | null => read<Record<string, string>>("bp_hooks", {})[packId] ?? null;
+export const setHook = (packId: string, choice: string) => write("bp_hooks", { ...read<Record<string, string>>("bp_hooks", {}), [packId]: choice });
+
+// ── My Phrases ───────────────────────────────────────────────
+export interface SavedPhrase {
+  text: string;
+  packId: string;
+}
+export function togglePhrase(p: SavedPhrase) {
+  const all = read<SavedPhrase[]>("bp_phrases", []);
+  const i = all.findIndex((x) => x.text === p.text && x.packId === p.packId);
+  write("bp_phrases", i >= 0 ? all.filter((_, j) => j !== i) : [...all, p]);
+}
+
+// ── daily drills: on Today for the next 5 days ───────────────
+export interface DrillSet {
+  packId: string;
+  from: number; // day number
+}
+export function addDrills(packId: string, day: number) {
+  const all = read<DrillSet[]>("bp_drills", []).filter((d) => d.packId !== packId);
+  write("bp_drills", [...all, { packId, from: day }]);
+}
+export const DRILL_DAYS = 5;
+
+// ── challenges and checkpoints ───────────────────────────────
+export interface Challenge {
+  committedAt: number;
+  outcome?: "done" | "not-yet";
+  outcomeAt?: number;
+}
+export const commitChallenge = (packId: string, now: number) =>
+  write("bp_challenges", { ...read<Record<string, Challenge>>("bp_challenges", {}), [packId]: { committedAt: now } });
+export function challengeOutcome(packId: string, outcome: Challenge["outcome"], now: number) {
+  const all = read<Record<string, Challenge>>("bp_challenges", {});
+  if (all[packId]) write("bp_challenges", { ...all, [packId]: { ...all[packId], outcome, outcomeAt: now } });
+}
+
+export interface CheckpointRating {
+  rating: number; // index into the scale
+  of: number;
+  askedAt: number;
+  reAskAt: number; // 30 days later (§6.4)
+}
+export const RE_ASK_MS = 30 * 86_400_000;
+export const rateCheckpoint = (packId: string, rating: number, of: number, now: number) =>
+  write("bp_checkpoints", { ...read<Record<string, CheckpointRating>>("bp_checkpoints", {}), [packId]: { rating, of, askedAt: now, reAskAt: now + RE_ASK_MS } });
+
+// ── activity: active seconds per day (no streaks, ever) ──────
+export function addActive(day: number, seconds: number) {
+  const all = read<Record<string, number>>("bp_activity", {});
+  // keep a year at most
+  const keep = Object.fromEntries(Object.entries(all).filter(([d]) => Number(d) > day - 366));
+  write("bp_activity", { ...keep, [day]: (keep[day] ?? 0) + seconds });
+}
+
+// ── moving to another device ─────────────────────────────────
+/** Everything above as a URL-safe code. Contains lesson state only — nothing typed by the user. */
+export function exportCode(): string {
+  const data: Record<string, string> = {};
+  for (const k of KEYS) {
+    const v = raw(k);
+    if (v) data[k] = v;
+  }
+  const bytes = new TextEncoder().encode(JSON.stringify({ v: 1, data }));
+  let bin = "";
+  bytes.forEach((b) => (bin += String.fromCharCode(b)));
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+/** Restore a code from exportCode(). Only known keys, only JSON values; returns how many were restored. */
+export function importCode(code: string): number {
+  try {
+    const bin = atob(code.replace(/-/g, "+").replace(/_/g, "/"));
+    const json = new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
+    const { v, data } = JSON.parse(json) as { v: number; data: Record<string, string> };
+    if (v !== 1 || typeof data !== "object") return 0;
+    let n = 0;
+    for (const k of KEYS) {
+      if (typeof data[k] !== "string") continue;
+      if (k !== "bp_lens") JSON.parse(data[k]); // must be JSON
+      localStorage.setItem(k, data[k]);
+      n++;
+    }
+    window.dispatchEvent(new Event(EVT));
+    return n;
+  } catch {
+    return 0;
+  }
+}

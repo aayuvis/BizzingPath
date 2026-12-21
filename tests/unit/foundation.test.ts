@@ -1,22 +1,19 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { color, pillar } from "../../lib/design/tokens";
+import { color, pillar, levelAccent } from "../../lib/design/tokens";
 import { flags, levelLive } from "../../lib/flags";
 
 const css = readFileSync("app/globals.css", "utf8");
 const sql = readFileSync("supabase/migrations/0001_init.sql", "utf8");
 
 describe("design tokens", () => {
-  it("globals.css mirrors tokens.ts, light and dark", () => {
+  it("globals.css mirrors tokens.ts", () => {
     const kebab = (k: string) => k.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
-    const root = css.slice(0, css.indexOf("@media"));
-    const dark = css.slice(css.indexOf(':root[data-theme="dark"]'));
-    for (const [k, v] of Object.entries(color.light)) expect(root, k).toContain(`--${kebab(k)}: ${v};`);
-    for (const [k, v] of Object.entries(color.dark)) expect(dark, k).toContain(`--${kebab(k)}: ${v};`);
-    for (const [k, v] of Object.entries(pillar)) expect(root, k).toContain(`--pillar-${k.toLowerCase()}: ${v};`);
+    for (const [k, v] of Object.entries(color)) expect(css, k).toContain(`--${kebab(k)}: ${v};`);
+    for (const [k, v] of Object.entries(pillar)) expect(css, k).toContain(`--pillar-${k.toLowerCase()}: ${v};`);
   });
 
-  // WCAG AA (4.5:1) for body text and for the accent used on buttons and links.
+  // WCAG AA (4.5:1) for body text, for the accent used on buttons, links and numbers, and on pillar blocks.
   const lum = (hex: string) => {
     const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
     return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
@@ -25,16 +22,18 @@ describe("design tokens", () => {
     const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
     return (x + 0.05) / (y + 0.05);
   };
-  it("meets AA contrast in both modes", () => {
-    for (const m of [color.light, color.dark]) {
-      for (const bg of [m.bg, m.surface, m.surfaceMuted]) {
-        expect(ratio(m.ink, bg)).toBeGreaterThanOrEqual(4.5);
-        expect(ratio(m.inkMuted, bg)).toBeGreaterThanOrEqual(4.5);
-        expect(ratio(m.accent, bg)).toBeGreaterThanOrEqual(4.5);
-      }
-      expect(ratio(m.accentInk, m.accent)).toBeGreaterThanOrEqual(4.5);
+  it("meets AA contrast", () => {
+    const m = color;
+    for (const bg of [m.bg, m.surface, m.surfaceMuted, m.lensTint]) {
+      expect(ratio(m.ink, bg)).toBeGreaterThanOrEqual(4.5);
+      expect(ratio(m.inkMuted, bg)).toBeGreaterThanOrEqual(4.5);
+      expect(ratio(m.accent, bg)).toBeGreaterThanOrEqual(4.5);
     }
-    for (const p of Object.values(pillar)) expect(ratio("#FFFFFF", p)).toBeGreaterThanOrEqual(4.5);
+    expect(ratio(m.accentInk, m.accent)).toBeGreaterThanOrEqual(4.5);
+    for (const p of [...Object.values(pillar), ...Object.values(levelAccent)]) {
+      expect(ratio(m.bg, p), p).toBeGreaterThanOrEqual(4.5); // dark text on the block
+      expect(ratio(p, m.surface), p).toBeGreaterThanOrEqual(4.5); // the colour as a number on a card
+    }
   });
 });
 

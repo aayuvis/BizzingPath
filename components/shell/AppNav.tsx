@@ -13,7 +13,7 @@ export function AppNav() {
   const active = (href: string) => path === href || path.startsWith(href + "/");
   return (
     <>
-      <nav aria-label="Main" className="hidden lg:flex fixed inset-y-0 left-0 w-[232px] flex-col border-r border-line bg-surface px-4 py-6">
+      <nav aria-label="Main" className="hidden lg:flex fixed inset-y-0 left-0 w-[232px] flex-col bg-night px-4 py-6">
         <Link href="/today" aria-label="BizzingPath — Today" className="mb-8 px-3">
           <Brand size={30} />
         </Link>
@@ -26,9 +26,9 @@ export function AppNav() {
                 <Link
                   href={href}
                   aria-current={on ? "page" : undefined}
-                  className={`flex items-center gap-3 rounded-control px-3 py-2.5 ${on ? "bg-surface-muted font-semibold text-ink" : "text-ink-muted hover:bg-surface-muted hover:text-ink"}`}
+                  className={`relative flex items-center gap-3 rounded-control px-3 py-2.5 text-[0.92rem] font-semibold uppercase tracking-[0.06em] ${on ? "bg-surface text-ink before:absolute before:left-0 before:top-2 before:bottom-2 before:w-[3px] before:rounded-full before:bg-accent" : "text-ink-muted hover:bg-surface hover:text-ink"}`}
                 >
-                  <Icon aria-hidden size={20} strokeWidth={on ? 2.2 : 1.8} />
+                  <Icon aria-hidden size={20} strokeWidth={on ? 2.4 : 1.8} className={on ? "text-accent" : ""} />
                   {label}
                 </Link>
               </li>
@@ -38,7 +38,7 @@ export function AppNav() {
       </nav>
       <nav
         aria-label="Main"
-        className="lg:hidden fixed inset-x-0 bottom-0 z-20 border-t border-line bg-surface/95 backdrop-blur pb-[env(safe-area-inset-bottom)]"
+        className="lg:hidden fixed inset-x-0 bottom-0 z-20 border-t border-line bg-night/95 backdrop-blur pb-[env(safe-area-inset-bottom)]"
       >
         <ul className="mx-auto grid h-16 max-w-[720px] grid-cols-5">
           {NAV.map(({ href, label }) => {
@@ -49,7 +49,7 @@ export function AppNav() {
                 <Link
                   href={href}
                   aria-current={on ? "page" : undefined}
-                  className={`flex h-full flex-col items-center justify-center gap-0.5 text-[0.72rem] ${on ? "font-semibold text-accent" : "text-ink-muted"}`}
+                  className={`flex h-full flex-col items-center justify-center gap-1 text-[0.66rem] font-bold uppercase tracking-[0.08em] ${on ? "text-accent" : "text-ink-muted"}`}
                 >
                   <Icon aria-hidden size={22} strokeWidth={on ? 2.2 : 1.8} />
                   {label}

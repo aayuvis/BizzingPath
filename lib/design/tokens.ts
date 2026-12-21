@@ -1,72 +1,55 @@
 /**
- * BizzingPath brand tokens — theme "Meridian" (docs/design/THEME.md, which
- * overrides BUILD.md §10 on colour and type). app/globals.css mirrors these as
- * CSS variables; tests/unit/foundation.test.ts holds the two together and every
- * text pairing to WCAG AA.
- *
- * Midnight and chalk, a cobalt signal, a thin line of brass. Never cream,
- * never terracotta, never a soft serif.
+ * BizzingPath brand tokens — theme "Performance" (owner's choice, Dec 2026; see
+ * docs/design/THEME.md). A training app for your career: near-black, big numbers,
+ * rings and bars, tight condensed headlines, ONE bold accent (volt) for action and
+ * progress. Dark only, by design: the volt does not hold contrast on white.
+ * app/globals.css mirrors these; tests/unit/foundation.test.ts holds them together
+ * and every text pairing to WCAG AA.
  */
 export const color = {
-  light: {
-    bg: "#F4F6FA", // chalk
-    surface: "#FFFFFF",
-    surfaceMuted: "#E9EDF4",
-    ink: "#0A1630", // midnight ink
-    inkMuted: "#4B5873",
-    line: "#D5DCE7",
-    accent: "#1F4FD1", // cobalt — the one action colour
-    accentInk: "#FFFFFF",
-    brass: "#A8803A", // a detail only: rules, the mark. Never text, never a button
-    night: "#0A1630", // the hero band behind photography
-    lensTint: "#EAF0FB",
-    danger: "#B42335",
-  },
-  dark: {
-    bg: "#060B16",
-    surface: "#0D1526",
-    surfaceMuted: "#152038",
-    ink: "#E8EDF6",
-    inkMuted: "#9AA7BF",
-    line: "#22304A",
-    accent: "#7EA2FF",
-    accentInk: "#060B16",
-    brass: "#C9A45E",
-    night: "#0A1630",
-    lensTint: "#111D35",
-    danger: "#FF9AA6",
-  },
+  bg: "#0A0B0D",
+  surface: "#141619",
+  surfaceMuted: "#1D2024",
+  ink: "#F4F5F6",
+  inkMuted: "#9CA3AD",
+  line: "#2A2E35",
+  accent: "#D4FF3F", // volt — action and progress only
+  accentInk: "#0A0B0D",
+  brass: "#C9A45E", // the mark's endpoint; never text
+  night: "#000000",
+  lensTint: "#1A2110", // a volt-tinted block: lens-specific and "you are here"
+  danger: "#FF7A7A",
 } as const;
 
-/** Five pillar colours for Level 3–4 cards; white text on each (AA). */
+/** Five pillar colours (Level 3–4), vivid on black; dark text on each (AA). */
 export const pillar = {
-  Clarity: "#2453A6",
-  Power: "#8C2F45",
-  Network: "#1E6B5A",
-  Execution: "#8A5A12",
-  Strategy: "#4F3E8F",
+  Clarity: "#5B9BFF",
+  Power: "#FF6F8E",
+  Network: "#34D6A0",
+  Execution: "#FFB547",
+  Strategy: "#B39CFF",
 } as const;
 
-/** Quiet accents for the Level 0–2 frameworks and the American door. */
+/** One colour per level, used for rings and level blocks. */
 export const levelAccent = {
-  L0: "#5C6F91",
-  L1: "#3F6E8C",
-  L2: "#5B5F8F",
-  L3: "#2453A6",
-  L4: "#4F3E8F",
-  AD: "#4E6378",
+  L0: "#D4FF3F",
+  L1: "#5BE1FF",
+  L2: "#FFB547",
+  L3: "#5B9BFF",
+  L4: "#B39CFF",
+  AD: "#9CA3AD",
 } as const;
 
 export const type = {
-  display: "Sora", // headlines — geometric, set tight
-  sans: "Inter", // body and UI
+  display: "Barlow Condensed", // headlines and numbers — condensed, bold, uppercase
+  sans: "Inter Tight", // body and UI
   bodyMobilePx: 17, // §10: body ≥ 17px on mobile
 } as const;
 
-export const shape = { radiusCard: 8, radiusControl: 6 } as const;
+export const shape = { radiusCard: 14, radiusControl: 12 } as const;
 
 export const layout = {
-  contentMaxPx: 720, // §6.1: desktop content column
-  railPx: 240,
+  contentMaxPx: 1040,
+  railPx: 232,
   tabBarPx: 64,
 } as const;

@@ -1,60 +1,27 @@
 @import "tailwindcss";
 
-/* Theme "Meridian" (docs/design/THEME.md). Mirrors lib/design/tokens.ts —
+/* Theme "Performance" (docs/design/THEME.md). Dark only. Mirrors lib/design/tokens.ts —
    tests/unit/foundation.test.ts holds them together. */
 :root {
-  --bg: #F4F6FA;
-  --surface: #FFFFFF;
-  --surface-muted: #E9EDF4;
-  --ink: #0A1630;
-  --ink-muted: #4B5873;
-  --line: #D5DCE7;
-  --accent: #1F4FD1;
-  --accent-ink: #FFFFFF;
-  --brass: #A8803A;
-  --night: #0A1630;
-  --lens-tint: #EAF0FB;
-  --danger: #B42335;
-
-  --pillar-clarity: #2453A6;
-  --pillar-power: #8C2F45;
-  --pillar-network: #1E6B5A;
-  --pillar-execution: #8A5A12;
-  --pillar-strategy: #4F3E8F;
-
-  color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #060B16;
-    --surface: #0D1526;
-    --surface-muted: #152038;
-    --ink: #E8EDF6;
-    --ink-muted: #9AA7BF;
-    --line: #22304A;
-    --accent: #7EA2FF;
-    --accent-ink: #060B16;
-    --brass: #C9A45E;
-    --night: #0A1630;
-    --lens-tint: #111D35;
-    --danger: #FF9AA6;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #060B16;
-  --surface: #0D1526;
-  --surface-muted: #152038;
-  --ink: #E8EDF6;
-  --ink-muted: #9AA7BF;
-  --line: #22304A;
-  --accent: #7EA2FF;
-  --accent-ink: #060B16;
+  --bg: #0A0B0D;
+  --surface: #141619;
+  --surface-muted: #1D2024;
+  --ink: #F4F5F6;
+  --ink-muted: #9CA3AD;
+  --line: #2A2E35;
+  --accent: #D4FF3F;
+  --accent-ink: #0A0B0D;
   --brass: #C9A45E;
-  --night: #0A1630;
-  --lens-tint: #111D35;
-  --danger: #FF9AA6;
+  --night: #000000;
+  --lens-tint: #1A2110;
+  --danger: #FF7A7A;
+
+  --pillar-clarity: #5B9BFF;
+  --pillar-power: #FF6F8E;
+  --pillar-network: #34D6A0;
+  --pillar-execution: #FFB547;
+  --pillar-strategy: #B39CFF;
+
   color-scheme: dark;
 }
 
@@ -73,8 +40,8 @@
   --color-danger: var(--danger);
   --font-display: var(--font-display-face), system-ui, sans-serif;
   --font-sans: var(--font-sans-face), system-ui, sans-serif;
-  --radius-card: 8px;
-  --radius-control: 6px;
+  --radius-card: 14px;
+  --radius-control: 12px;
 }
 
 html {
@@ -86,13 +53,30 @@ body {
   color: var(--ink);
   font-family: var(--font-sans);
   line-height: 1.55;
-  font-feature-settings: "cv11", "ss01";
+  font-feature-settings: "ss01";
 }
 h1, h2, h3 {
   font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.12;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  line-height: 0.98;
+}
+/* A label: compact uppercase, wide-tracked — the only small text that shouts. */
+.tag {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+/* A big number. */
+.stat {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
 }
 .tnum { font-variant-numeric: tabular-nums; }
 :focus-visible {

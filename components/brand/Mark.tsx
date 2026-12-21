@@ -15,7 +15,7 @@ export function Mark({ size = 28, title }: { size?: number; title?: string }) {
 /** The wordmark is always set by the app, never drawn by a model. */
 export function Wordmark({ className = "" }: { className?: string }) {
   return (
-    <span className={`font-display font-semibold tracking-[-0.02em] ${className}`}>
+    <span className={`font-display font-bold uppercase tracking-[0.02em] ${className}`}>
       Bizzing<span className="text-accent">Path</span>
     </span>
   );
@@ -25,7 +25,7 @@ export function Brand({ size = 28, className = "" }: { size?: number; className?
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
       <Mark size={size} />
-      <Wordmark className="text-[1.15rem]" />
+      <Wordmark className="text-[1.5rem] leading-none" />
     </span>
   );
 }
