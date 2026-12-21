@@ -11,7 +11,7 @@ export const metadata = { title: "Pack" };
 
 function Section({ title, children, count }: { title: string; children: ReactNode; count?: number }) {
   return (
-    <section className="rounded-xl border border-line bg-surface p-4 sm:p-5">
+    <section className="rounded-card border border-line bg-surface p-4 sm:p-5">
       <h2 className="mb-3 text-[1.15rem] font-semibold">
         {title}
         {count !== undefined && <span className="ml-2 text-[0.85rem] font-normal text-ink-muted">{count}</span>}
@@ -92,7 +92,7 @@ async function PackView({ params }: { params: Promise<{ packId: string }> }) {
       </p>
 
       {(p.flags.length > 0 || p.gaps.length > 0 || p.privateScreens) && (
-        <div className="mb-5 flex flex-col gap-1.5 rounded-xl border border-line bg-lens-tint p-4 text-[0.9rem]">
+        <div className="mb-5 flex flex-col gap-1.5 rounded-card border border-line bg-lens-tint p-4 text-[0.9rem]">
           {p.flags.map((f, i) => (
             <p key={i}>
               <FlagChip kind={f.kind} /> {f.reason}
@@ -138,7 +138,7 @@ async function PackView({ params }: { params: Promise<{ packId: string }> }) {
 
         <Section title="Hook">
           {p.hook.quote && (
-            <blockquote className="mb-3 border-l-4 border-accent pl-4 font-serif text-[1.15rem]">
+            <blockquote className="mb-3 border-l-4 border-accent pl-4 font-display text-[1.15rem]">
               <Inline text={p.hook.quote} />
             </blockquote>
           )}
@@ -184,7 +184,7 @@ async function PackView({ params }: { params: Promise<{ packId: string }> }) {
                 )}
                 {c.table && <TableView t={c.table} />}
                 {c.whatToDo && (
-                  <p className="mt-1.5 rounded-lg bg-surface-muted px-3 py-2">
+                  <p className="mt-1.5 rounded-control bg-surface-muted px-3 py-2">
                     <span className="font-semibold">What to do: </span>
                     <Inline text={c.whatToDo} />
                   </p>

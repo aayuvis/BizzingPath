@@ -1,53 +1,60 @@
 @import "tailwindcss";
 
-/* Mirrors lib/design/tokens.ts — keep in step (tests/unit/tokens.test.ts). */
+/* Theme "Meridian" (docs/design/THEME.md). Mirrors lib/design/tokens.ts —
+   tests/unit/foundation.test.ts holds them together. */
 :root {
-  --bg: #F7F4EE;
-  --surface: #FFFDF9;
-  --surface-muted: #EFEBE3;
-  --ink: #0F1B2D;
-  --ink-muted: #4A5568;
-  --line: #DDD6CA;
-  --accent: #1F5F52;
+  --bg: #F4F6FA;
+  --surface: #FFFFFF;
+  --surface-muted: #E9EDF4;
+  --ink: #0A1630;
+  --ink-muted: #4B5873;
+  --line: #D5DCE7;
+  --accent: #1F4FD1;
   --accent-ink: #FFFFFF;
-  --lens-tint: #F1ECE1;
-  --danger: #9B2C2C;
+  --brass: #A8803A;
+  --night: #0A1630;
+  --lens-tint: #EAF0FB;
+  --danger: #B42335;
 
-  --pillar-clarity: #2F5E8C;
-  --pillar-power: #8A3A46;
-  --pillar-network: #2E6B4F;
-  --pillar-execution: #94571B;
-  --pillar-strategy: #584880;
+  --pillar-clarity: #2453A6;
+  --pillar-power: #8C2F45;
+  --pillar-network: #1E6B5A;
+  --pillar-execution: #8A5A12;
+  --pillar-strategy: #4F3E8F;
 
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0B1320;
-    --surface: #121C2C;
-    --surface-muted: #1A2638;
-    --ink: #ECE7DE;
-    --ink-muted: #A9B1BE;
-    --line: #2A3647;
-    --accent: #6FC2AC;
-    --accent-ink: #0B1320;
-    --lens-tint: #18243A;
-    --danger: #F2A0A0;
+    --bg: #060B16;
+    --surface: #0D1526;
+    --surface-muted: #152038;
+    --ink: #E8EDF6;
+    --ink-muted: #9AA7BF;
+    --line: #22304A;
+    --accent: #7EA2FF;
+    --accent-ink: #060B16;
+    --brass: #C9A45E;
+    --night: #0A1630;
+    --lens-tint: #111D35;
+    --danger: #FF9AA6;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0B1320;
-  --surface: #121C2C;
-  --surface-muted: #1A2638;
-  --ink: #ECE7DE;
-  --ink-muted: #A9B1BE;
-  --line: #2A3647;
-  --accent: #6FC2AC;
-  --accent-ink: #0B1320;
-  --lens-tint: #18243A;
-  --danger: #F2A0A0;
+  --bg: #060B16;
+  --surface: #0D1526;
+  --surface-muted: #152038;
+  --ink: #E8EDF6;
+  --ink-muted: #9AA7BF;
+  --line: #22304A;
+  --accent: #7EA2FF;
+  --accent-ink: #060B16;
+  --brass: #C9A45E;
+  --night: #0A1630;
+  --lens-tint: #111D35;
+  --danger: #FF9AA6;
   color-scheme: dark;
 }
 
@@ -60,10 +67,14 @@
   --color-line: var(--line);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
+  --color-brass: var(--brass);
+  --color-night: var(--night);
   --color-lens-tint: var(--lens-tint);
   --color-danger: var(--danger);
-  --font-serif: var(--font-serif-face), Georgia, serif;
+  --font-display: var(--font-display-face), system-ui, sans-serif;
   --font-sans: var(--font-sans-face), system-ui, sans-serif;
+  --radius-card: 8px;
+  --radius-control: 6px;
 }
 
 html {
@@ -75,12 +86,15 @@ body {
   color: var(--ink);
   font-family: var(--font-sans);
   line-height: 1.55;
+  font-feature-settings: "cv11", "ss01";
 }
 h1, h2, h3 {
-  font-family: var(--font-serif);
-  letter-spacing: -0.01em;
-  line-height: 1.2;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
 }
+.tnum { font-variant-numeric: tabular-nums; }
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;

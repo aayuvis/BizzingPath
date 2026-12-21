@@ -31,12 +31,12 @@ export function SignInForm() {
         autoComplete="email"
         value={email}
         onChange={(e) => setEmail(e.target.value)}
-        className="rounded-xl border border-line bg-surface px-4 py-3"
+        className="rounded-card border border-line bg-surface px-4 py-3"
       />
       <button
         type="submit"
         disabled={state === "sending"}
-        className="mt-2 rounded-xl bg-accent px-4 py-3 font-semibold text-accent-ink disabled:opacity-60"
+        className="mt-2 rounded-card bg-accent px-4 py-3 font-semibold text-accent-ink disabled:opacity-60"
       >
         {state === "sending" ? "Sending…" : "Email me a sign-in link"}
       </button>

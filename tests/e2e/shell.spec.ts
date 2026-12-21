@@ -37,7 +37,7 @@ test("the five tabs, in order, each opening its screen", async ({ page }) => {
   expect(third).toEqual([]);
 });
 
-test("the Path shows every level, R2/R3 levels locked but named", async ({ page }) => {
+test("the Path shows every level, the current one open, R2/R3 levels locked but named", async ({ page }) => {
   await page.goto("/path");
   for (const name of [
     "The 10 Ground Rules of the American Office",
@@ -47,10 +47,57 @@ test("the Path shows every level, R2/R3 levels locked but named", async ({ page 
     "The 12 Laws of the Global Executive",
     "The 8 Rules for Leading Global Teams",
   ])
-    await expect(page.getByRole("heading", { name })).toBeVisible();
+    await expect(page.getByText(name, { exact: true })).toBeVisible();
   await expect(page.getByText("Coming soon")).toHaveCount(3);
+  // Level 0 is open with the next lesson marked; locked Level 3 is folded but its items can be read.
+  await expect(page.getByRole("link", { name: "Next" })).toBeVisible();
+  await expect(page.getByText("Pre-wire every decision")).toBeHidden();
+  await page.getByText("The 12 Laws of Leading Across Cultures", { exact: true }).click();
   await expect(page.getByText("Pre-wire every decision")).toBeVisible();
   await noSideScroll(page);
+});
+
+test("Today offers one primary action and a session for every moment", async ({ page }) => {
+  const third = noThirdParty(page);
+  await page.goto("/today");
+  await expect(page.getByRole("link", { name: /Start this lesson · \d+ min/ })).toBeVisible();
+  for (const m of ["Two minutes", "Coffee break", "Drive", "Evening rehearsal"])
+    await expect(page.getByRole("link", { name: new RegExp(m) })).toBeVisible();
+  await noSideScroll(page);
+  expect(third).toEqual([]);
+});
+
+test("a coffee break plays by keyboard, finishes, and moves you along the path", async ({ page, context }) => {
+  test.skip(test.info().project.name === "phone", "keyboard run once");
+  await context.clearCookies();
+  await page.goto("/session/coffee");
+  for (let i = 0; i < 12; i++) {
+    if (await page.getByText("well spent").isVisible()) break;
+    if (await page.getByRole("button", { name: "Choose an answer" }).isVisible()) await page.keyboard.press("1");
+    else if (await page.getByRole("button", { name: "Show the version that lands here" }).isVisible()) await page.keyboard.press(" ");
+    await page.keyboard.press("ArrowRight");
+  }
+  await expect(page.getByText("well spent")).toBeVisible();
+  await expect.poll(async () => (await context.cookies()).find((c) => c.name === "bp_at")?.value ?? "").toContain("cardsDone");
+  await page.goto("/today");
+  await expect(page.getByRole("link", { name: /Pick up where you left off/ })).toBeVisible();
+  await context.clearCookies();
+});
+
+test("drive mode: huge controls, skip by part, no third-party request", async ({ page }) => {
+  const third = noThirdParty(page);
+  await page.goto("/session/drive");
+  await expect(page.getByRole("button", { name: "Play" })).toBeVisible();
+  const box = await page.getByRole("button", { name: "Play" }).boundingBox();
+  expect(box!.width).toBeGreaterThanOrEqual(120);
+  await expect(page.getByText(/Lesson 1 of \d/)).toBeVisible();
+  const before = await page.getByRole("progressbar").getAttribute("aria-valuenow");
+  await page.getByRole("button", { name: "Skip to the next part" }).click();
+  await expect.poll(() => page.getByRole("progressbar").getAttribute("aria-valuenow")).not.toBe(before);
+  await page.getByRole("button", { name: /Speed 1 times/ }).click();
+  await expect(page.getByRole("button", { name: /Speed 1.15 times/ })).toBeVisible();
+  await noSideScroll(page);
+  expect(third).toEqual([]);
 });
 
 test("keyboard reaches every tab", async ({ page }) => {

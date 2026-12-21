@@ -40,3 +40,15 @@ export const LEVEL_LABEL: Record<LevelKey, string> = {
 };
 
 export const LENS_LABEL = { IN: "India", CN: "China", DE: "Germany", JP: "Japan", KR: "South Korea" } as const;
+
+import { levelLive } from "../flags";
+import { LEVELS as ALL_LEVELS, type Lens as LensT, type LessonPack as Pack } from "./schemas";
+
+/** The packs on a user's Path for one lens, in framework order, live levels only (American door excluded). */
+export const loadPath = cache((lens: LensT): Pack[] => {
+  const idx = loadIndex();
+  return ALL_LEVELS.filter((l) => l !== "AD" && levelLive(l))
+    .flatMap((l) => idx.filter((p) => p.lens === lens && p.level === l))
+    .map((p) => loadPack(p.id)!)
+    .filter(Boolean);
+});

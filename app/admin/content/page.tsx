@@ -27,7 +27,7 @@ async function ContentIndex({ searchParams }: { searchParams: Promise<SP> }) {
       (!q || `${p.id} ${p.title} ${fw.get(p.itemId)?.title ?? ""}`.toLowerCase().includes(q)),
   );
   const count = (k: string) => all.filter((p) => p.flags.includes(k as never)).length;
-  const select = "rounded-lg border border-line bg-surface px-3 py-2";
+  const select = "rounded-control border border-line bg-surface px-3 py-2";
   return (
     <main className="mx-auto max-w-[1100px] px-5 py-6">
       <h1 className="mb-1 text-[1.6rem] font-semibold">Lesson packs</h1>
@@ -61,10 +61,10 @@ async function ContentIndex({ searchParams }: { searchParams: Promise<SP> }) {
           <option value="warnings">has warnings</option>
         </select>
         <input name="q" defaultValue={sp.q ?? ""} placeholder="Search id or title" className={`${select} min-w-0 flex-1`} aria-label="Search" />
-        <button className="rounded-lg bg-accent px-4 py-2 font-semibold text-accent-ink">Filter</button>
+        <button className="rounded-control bg-accent px-4 py-2 font-semibold text-accent-ink">Filter</button>
       </form>
       <p className="mb-2 text-[0.85rem] text-ink-muted">{rows.length} shown</p>
-      <ul className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface">
+      <ul className="divide-y divide-line overflow-hidden rounded-card border border-line bg-surface">
         {rows.map((p) => (
           <li key={p.id}>
             <Link href={`/admin/content/${p.id}`} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3 hover:bg-surface-muted">

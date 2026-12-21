@@ -8,7 +8,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     <div className="min-h-dvh">
       <header className="border-b border-line bg-surface">
         <div className="mx-auto flex max-w-[1100px] flex-wrap items-center gap-x-5 gap-y-1 px-5 py-3">
-          <Link href="/admin/content" className="font-serif text-[1.15rem] font-semibold">
+          <Link href="/admin/content" className="font-display text-[1.15rem] font-semibold">
             BizzingPath · Content
           </Link>
           <nav className="flex gap-4 text-[0.9rem] text-ink-muted">
