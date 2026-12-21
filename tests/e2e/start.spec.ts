@@ -27,7 +27,7 @@ test("a first visit finds the start by tap, and the plan answers what was picked
   await page.waitForURL(/\/lesson\/CN-/);
   expect((await page.getByRole("heading", { level: 1 }).innerText()).toLowerCase()).toBe(first.toLowerCase());
   const pr = await store(page, "bp_profile");
-  expect(pr.order).toHaveLength(32);
+  expect(pr.order).toHaveLength(52);
   expect(pr.order.indexOf("2.7")).toBeLessThan(8);
   expect(Object.values(pr.reasons)).toContain("“I was passed over”");
   // Only the taps are kept: nothing about visas, age, religion, health or family (§9).
@@ -75,4 +75,10 @@ test("a director new to the US is Level 3, also when an earlier version saved th
     start: { clarity: 50, voice: 50, ownership: 50, tone: 50, visibility: 50, career: 50 } })), order);
   await page.goto("/today");
   await expect(page.getByRole("list", { name: "Your level: 3, Director" })).toBeVisible();
+  // Levels 3–4 are open: their plan is rebuilt, once, and Today offers a leader's lesson.
+  await expect.poll(async () => (await store(page, "bp_profile")).v).toBe(3);
+  expect((await store(page, "bp_profile")).startLevel).toBe(3);
+  await page.locator('a[href*="/lesson/IN-L3-"]').first().click();
+  await page.waitForURL(/\/lesson\/IN-L3-/);
+  await expect(page.getByRole("button", { name: "Continue" })).toBeVisible();
 });

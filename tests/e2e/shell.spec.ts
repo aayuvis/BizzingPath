@@ -42,7 +42,7 @@ test("the five tabs, in order, each opening its screen", async ({ page }) => {
   expect(third).toEqual([]);
 });
 
-test("the Path shows what is next, then every level, R2/R3 levels locked but named", async ({ page }) => {
+test("the Path shows what is next, then every level; held lessons are named but closed", async ({ page }) => {
   await page.goto("/path");
   for (const name of [
     "The 10 Ground Rules of the American Office",
@@ -53,12 +53,15 @@ test("the Path shows what is next, then every level, R2/R3 levels locked but nam
     "The 8 Rules for Leading Global Teams",
   ])
     await expect(page.getByText(name, { exact: true })).toBeVisible();
-  await expect(page.getByText("Coming soon")).toHaveCount(3);
-  // The next lesson is marked; locked Level 3 is folded but its items can be read.
+  await expect(page.getByText("Coming soon", { exact: true })).toHaveCount(1);
+  // The next lesson is marked; Level 3 is folded; its lessons open, and one waiting for the lawyer does not.
   await expect(page.getByRole("link", { name: "Next" })).toBeVisible();
   await expect(page.getByText("Pre-wire every decision")).toBeHidden();
   await page.getByText("The 12 Laws of Leading Across Cultures", { exact: true }).click();
-  await expect(page.getByText("Pre-wire every decision")).toBeVisible();
+  await expect(page.getByRole("link", { name: /Pre-wire every decision/ })).toBeVisible();
+  await expect(page.getByText("Make tough calls fast, and fairly")).toBeVisible();
+  await expect(page.getByRole("link", { name: /Make tough calls fast, and fairly/ })).toHaveCount(0);
+  expect((await page.request.get("/lesson/IN-L3-3.10/")).status()).toBe(404);
   await noSideScroll(page);
 });
 

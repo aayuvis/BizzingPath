@@ -13,6 +13,7 @@ import base64, concurrent.futures as cf, difflib, json, os, re, subprocess, sys,
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 OUT = os.path.join(ROOT, 'public/audio')
+TMP = os.path.join(ROOT, 'node_modules/.cache/voice')  # same disk, so the move is instant
 KEY = open(os.environ.get('GKEY_FILE', '/root/.gkey')).read().strip()
 TTS, ASR = os.environ.get('TTS_MODEL'), os.environ.get('ASR_MODEL')
 if not (TTS and ASR):
@@ -63,7 +64,7 @@ def record(c):
         if like < 0.88:
             why = f'{like:.2f} heard: {heard[:120]!r}'
             continue
-        tmp = out + '.part.mp3'
+        tmp = os.path.join(TMP, c['id'] + '.mp3')  # never half a file in the site folder
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'pipe:0', '-af', 'silenceremove=start_periods=1:start_threshold=-50dB,loudnorm=I=-17:TP=-1.5',
                         '-ar', '24000', '-ac', '1', '-b:a', '32k', tmp], input=wav, check=True)
         os.replace(tmp, out)
@@ -73,6 +74,7 @@ def record(c):
 
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
+    os.makedirs(TMP, exist_ok=True)
     clips = json.load(open(sys.argv[1]))
     todo = [c for c in clips if not os.path.exists(os.path.join(OUT, c['id'] + '.mp3'))]
     print(len(clips), 'clips,', len(todo), 'to record', flush=True)

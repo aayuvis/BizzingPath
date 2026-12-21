@@ -1,7 +1,7 @@
 /** Placement and curriculum (BUILD.md §6.3). Pure; every row is unit-tested. */
 import { GOALS, ISSUES, type GoalId, type IssueId, type RoleId, type TimeId } from "./config";
 
-export type StartLevel = 0 | 1 | 2;
+export type StartLevel = 0 | 1 | 2 | 3 | 4;
 export interface Answers {
   time: TimeId;
   role: RoleId;
@@ -12,8 +12,6 @@ export interface Answers {
 }
 export interface Placement {
   level: StartLevel;
-  /** The level the table gives before the R1 cap (Levels 3–4 are not open yet). */
-  target: 0 | 1 | 2 | 3 | 4;
   /** Fixed first item, when the table names one. */
   first: string | null;
   refreshers: boolean;
@@ -28,9 +26,8 @@ export function place(a: Answers): Placement {
   const weak = Object.keys(a.scenarios).filter((k) => !a.scenarios[k]).sort();
   const l0Gaps = weak.filter((k) => k.startsWith("0."));
   const over = l0Gaps.length >= 2;
-  const mk = (target: Placement["target"], first: string | null, refreshers = false): Placement => ({
-    target,
-    level: Math.min(target, 2) as StartLevel,
+  const mk = (level: StartLevel, first: string | null, refreshers = false): Placement => ({
+    level,
     first: first ?? weak[0] ?? null,
     refreshers: refreshers || over,
   });
@@ -41,7 +38,7 @@ export function place(a: Answers): Placement {
 }
 
 /** Your rung on the ladder: the role for people who lead, the start level for everyone else. */
-export const rungOf = (a: Answers, startLevel: number): number => (a.role === "ic" ? startLevel : place(a).target);
+export const rungOf = (a: Answers, startLevel: number): number => (a.role === "ic" ? Math.min(startLevel, 2) : place(a).level);
 
 export interface Plan {
   order: string[]; // every item of the path, once
@@ -53,7 +50,8 @@ const FOCUS = 8;
 /**
  * The order: the placement's first item, scenario gaps, then the lessons for the
  * situations picked (best lesson of each, then the second…), then the goal; after
- * that the start level onwards, and earlier levels last. Nothing is dropped.
+ * that the start level onwards, and earlier levels last, nearest first. People who lead
+ * get the leader's lesson for each situation before the general one. Nothing is dropped.
  */
 export function buildPlan(a: Answers, items: string[], level: StartLevel = place(a).level): Plan {
   const pl = place(a);
@@ -70,12 +68,18 @@ export function buildPlan(a: Answers, items: string[], level: StartLevel = place
   if (pl.first && level === pl.level) push(pl.first, weak.includes(pl.first) ? "From your scenario answer" : "The ground rule everything else sits on");
   weak.forEach((id) => push(id, "From your scenario answer"));
   const picked = a.issues.map((i) => ISSUES.find((x) => x.id === i)!).filter(Boolean);
-  for (let k = 0; k < 3; k++) picked.forEach((i) => i.items[k] && push(i.items[k], `“${i.label}”`, k === 0));
+  const leads = a.role !== "ic";
+  const list = (x: { items: readonly string[]; lead: readonly string[] }) => (leads ? x.lead.flatMap((l, k) => [l, x.items[k]]).concat(x.items.slice(x.lead.length)) : x.items);
+  const deep = leads ? 4 : 3;
+  for (let k = 0; k < deep; k++) picked.forEach((i) => list(i)[k] && push(list(i)[k], `“${i.label}”`, k === 0));
   const goal = GOALS.find((g) => g.id === a.goal);
-  goal?.items.forEach((id, k) => push(id, `Goal: ${goal.label.toLowerCase()}`, k === 0));
+  if (goal) list(goal).forEach((id, k) => push(id, `Goal: ${goal.label.toLowerCase()}`, k === 0));
   const rest = items.filter((id) => !focus.includes(id));
   const ahead = rest.filter((id) => lv(id) >= level);
-  const behind = rest.filter((id) => lv(id) < level);
-  // Refreshers (6–24 month managers; two Level 0 gaps) come before the new level.
-  return { order: pl.refreshers ? [...focus, ...behind, ...ahead] : [...focus, ...ahead, ...behind], reasons };
+  const behind = rest.filter((id) => lv(id) < level).sort((x, y) => lv(y) - lv(x)); // stable: framework order inside a level
+  if (!pl.refreshers) return { order: [...focus, ...ahead, ...behind], reasons };
+  // Refreshers (leaders new here; two Level 0 gaps): one ground rule after each lesson of their own level.
+  const ground = behind.filter((id) => lv(id) === 0);
+  const mixed = ahead.flatMap((id, k) => (ground[k] ? [id, ground[k]] : [id])).concat(ground.slice(ahead.length));
+  return { order: [...focus, ...mixed, ...behind.filter((id) => lv(id) > 0)], reasons };
 }

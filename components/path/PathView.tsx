@@ -46,6 +46,7 @@ export function PathView({ levels, items }: { levels: Level[]; items: Item[] }) 
         <h2 id="levels" className="text-[1.7rem]">Every level</h2>
         {levels.map((lv) => {
           const its = items.filter((x) => x.levelKey === lv.key).sort((a, b) => a.order - b.order);
+          const open = its.filter((x) => path.some((p) => p.itemId === x.id)).length;
           const done = its.filter((x) => ev[x.id]?.learned).length;
           return (
             <details key={lv.key} className="group overflow-hidden rounded-card bg-surface">
@@ -59,7 +60,7 @@ export function PathView({ levels, items }: { levels: Level[]; items: Item[] }) 
                   <span className={`stat w-12 shrink-0 !leading-[0.8] ${lv.key === "AD" ? "text-[2.6rem]" : "text-[4rem]"}`} style={{ color: levelAccent[lv.key] }}>{lv.key === "AD" ? "US" : lv.level}</span>
                   <span className="min-w-0 flex-1">
                     <span className="block font-display text-[1.35rem] font-bold uppercase leading-none">{lv.frameworkName}</span>
-                    <span className="tag mt-1.5 block">{lv.live ? `${done} of ${its.length} done` : "Coming soon"}</span>
+                    <span className="tag mt-1.5 block">{lv.live ? `${done} of ${open} done` : "Coming soon"}</span>
                   </span>
                   {!lv.live && <Lock aria-hidden size={16} className="mb-1" />}
                   <ChevronDown aria-hidden size={20} className="shrink-0 transition-transform group-open:rotate-180" />
@@ -73,7 +74,7 @@ export function PathView({ levels, items }: { levels: Level[]; items: Item[] }) 
                       <MasteryRing state={mastery(ev[x.id])} color={x.pillar ? pillarColor[x.pillar] : levelAccent[lv.key]} />
                       <span className="min-w-0 flex-1">
                         <span className="block font-medium leading-snug">{pack?.title ?? x.title}</span>
-                        <span className="block text-[0.78rem] text-ink-muted">{x.itemNoun} {x.id}{x.pillar ? ` · ${x.pillar}` : ""}</span>
+                        <span className="block text-[0.78rem] text-ink-muted">{x.itemNoun} {x.id}{x.pillar ? ` · ${x.pillar}` : ""}{lv.live && !pack ? " · Coming soon" : ""}</span>
                       </span>
                     </>
                   );

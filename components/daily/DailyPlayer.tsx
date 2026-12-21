@@ -6,11 +6,12 @@ import { Check, Square, Star, Volume2, X } from "lucide-react";
 import { Inline } from "@/components/content/Inline";
 import { buttonClass } from "@/components/ui/Button";
 import { asset } from "@/lib/base";
-import { buildDaily, LINES, type Case, type Comeback, type Daily, type LineCard } from "@/lib/daily";
+import { buildDaily, LINES, poolFor, type Case, type Comeback, type Daily, type LineCard } from "@/lib/daily";
 import { saveDaily, togglePhrase, useKey, type DailyLog, type SavedPhrase } from "@/lib/lesson/state";
 import { useActiveTime } from "@/lib/lesson/useActive";
 import { plain, speak, stopSpeaking, warm } from "@/lib/speech/device";
 import { dayNumber } from "@/lib/today";
+import { useRung } from "@/lib/profile";
 import { usePath } from "@/lib/usePath";
 import { SwipeCard } from "./SwipeCard";
 import { WeekDots } from "./WeekDots";
@@ -28,7 +29,8 @@ export function DailyPlayer() {
   useActiveTime(true);
   useEffect(warm, []);
   const path = s.ready ? s.path : null;
-  const daily = useMemo(() => (path ? buildDaily(path, day) : null), [path, day]);
+  const rung = useRung();
+  const daily = useMemo(() => (path ? buildDaily(poolFor(path, rung), day) : null), [path, day, rung]);
   const today = log?.[day];
   const n = today?.picks.length ?? 0;
 

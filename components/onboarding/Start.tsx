@@ -150,13 +150,12 @@ function Reveal({ answers, lens, path, level, setLevel, onBack }: { answers: Ans
           <PresenceMap start={pr.start} />
           <p className="mb-6 mt-2 text-center text-[0.85rem] text-ink-muted">An estimate from your answers. Lessons and real use move it.</p>
           <LevelLadder start={rung} now={rung} role={answers.role} items={pr.order} />
-          {pr.leaders && <p className="mt-4 text-[0.88rem] text-ink-muted">Level {rung} lessons aren’t open yet. Your path starts with the ones you’ll use now.</p>}
           <div className="mt-5" role="group" aria-label="Where your lessons start">
             <p className="tag mb-2">Lessons start at</p>
-            <div className="grid grid-cols-3 gap-2">
-              {([0, 1, 2] as const).map((l) => (
+            <div className="grid grid-cols-5 gap-1.5">
+              {([0, 1, 2, 3, 4] as const).map((l) => (
                 <button key={l} type="button" aria-pressed={l === pr.startLevel} onClick={() => setLevel(l)}
-                  className={`min-h-12 rounded-control text-[0.92rem] font-bold ${l === pr.startLevel ? "ring-2 ring-accent" : "bg-surface-muted hover:bg-line"}`}>Level {l}</button>
+                  className={`min-h-12 rounded-control text-[0.82rem] font-bold ${l === pr.startLevel ? "ring-2 ring-accent" : "bg-surface-muted hover:bg-line"}`}>Level {l}</button>
               ))}
             </div>
           </div>

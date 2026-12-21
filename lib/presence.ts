@@ -32,16 +32,27 @@ export function startShape(a: Answers): Shape {
 
 export const itemScore = (e?: Evidence) => (e?.learned ? 0.4 + 0.1 * e.quiz + (e.applied ? 0.3 : 0) + (e.proved ? 0.2 : 0) : 0);
 
-export function nowShape(start: Shape, ev: Record<string, Evidence>): Shape {
+/**
+ * How far a skill has come, 0–1. What counts is the lessons open to this person: up to Level 2
+ * for contributors, everything for people who lead. A lesson beyond that still helps.
+ */
+export function axisShare(axItems: readonly string[], ev: Record<string, Evidence>, open: string[], top: number): number {
+  const n = axItems.filter((id) => open.includes(id) && Number(id[0]) <= top).length;
+  return Math.min(1, axItems.reduce((s, id) => s + itemScore(ev[id]), 0) / Math.max(1, n));
+}
+/** The highest level that counts for someone on this rung. */
+export const topFor = (rung: number) => Math.max(2, rung);
+
+export function nowShape(start: Shape, ev: Record<string, Evidence>, open: string[], top = 4): Shape {
   const out = {} as Shape;
   for (const ax of AXES) {
-    const p = ax.items.reduce((s, id) => s + itemScore(ev[id]), 0) / ax.items.length;
+    const p = axisShare(ax.items, ev, open, top);
     out[ax.id] = Math.round(start[ax.id] + (100 - start[ax.id]) * p);
   }
   return out;
 }
 
-/** §6.6: a level is mastered when 80% of its items reach Apply. */
+/** §6.6: a level is mastered when 80% of its items reach Apply. Levels 3–4 are jobs: lessons alone never put you there (cap). */
 export function levelNow(startLevel: number, ev: Record<string, Evidence>, items: string[], cap = 2): number {
   let l = startLevel;
   while (l < cap) {

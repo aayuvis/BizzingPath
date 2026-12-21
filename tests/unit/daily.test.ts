@@ -2,10 +2,11 @@ import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { loadPath } from "../../lib/content/load";
 import { LENSES } from "../../lib/content/schemas";
-import { beatsOf, buildDaily, comebackOf, LINES } from "../../lib/daily";
+import { beatsOf, buildDaily, comebackOf, LINES, poolFor } from "../../lib/daily";
 import { clipId, clipsOf } from "../../lib/speech/clips";
 
-const paths = LENSES.map((l) => loadPath(l));
+// What each kind of person plays from: contributors, then people who lead.
+const paths = LENSES.flatMap((l) => [poolFor(loadPath(l), 1), poolFor(loadPath(l), 3)]);
 
 describe("the Daily", () => {
   it("is full for every country, every day for four months, and never says a thing the lesson doesn't", () => {
@@ -48,6 +49,11 @@ describe("the Daily", () => {
       expect(comebackOf(p)).toEqual(c);
       expect(existsSync(`public/art/${c.face}.webp`)).toBe(true);
     }
+  });
+  it("people who lead play Levels 2–4, everyone else 0–2", () => {
+    const lv = (rung: number) => new Set(poolFor(loadPath("IN"), rung).map((p) => p.level));
+    expect([...lv(4)]).toEqual(["L2", "L3", "L4"]);
+    expect([...lv(0)]).toEqual(["L0", "L1", "L2"]);
   });
   it("beats keep quotations whole and titles together", () => {
     expect(beatsOf(["Ms. Lee said “Fine. Go.” " + "Then she left the long meeting early that day. ".repeat(4).trim()])[0]).toMatch(/^Ms\. Lee/);

@@ -38,14 +38,14 @@ describe("design tokens", () => {
 });
 
 describe("feature flags (§2)", () => {
-  it("R1 is the expat door, five lenses, levels 0–2", () => {
+  it("the expat door, five lenses, levels 0–4; the American door waits", () => {
     const f = flags("");
     for (const l of ["IN", "CN", "DE", "JP", "KR"]) expect(f.has(`lens.${l}`)).toBe(true);
-    expect(["L0", "L1", "L2"].every((l) => levelLive(l, ""))).toBe(true);
-    expect(["L3", "L4", "AD"].some((l) => levelLive(l, ""))).toBe(false);
+    expect(["L0", "L1", "L2", "L3", "L4"].every((l) => levelLive(l, ""))).toBe(true);
+    expect(levelLive("AD", "")).toBe(false);
   });
   it("overrides turn things on and off", () => {
-    expect(levelLive("L3", "level.3")).toBe(true);
+    expect(levelLive("L3", "-level.3")).toBe(false);
     expect(levelLive("AD", "door.american")).toBe(true);
     expect(flags("-voice").has("voice")).toBe(false);
   });

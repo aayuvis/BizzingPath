@@ -206,3 +206,17 @@ describe("tokenizer", () => {
     expect(b[3]).toMatchObject({ text: "para $5" });
   });
 });
+
+describe("Levels 3 and 4 (§2, R2)", () => {
+  it("nothing waiting for the lawyer is on a path; everything else is", async () => {
+    const { loadPath } = await import("../../lib/content/load");
+    const { SIGNED_OFF } = await import("../../lib/content/signoff");
+    for (const lens of ["IN", "CN", "DE", "JP", "KR"] as const) {
+      const path = loadPath(lens);
+      const top = path.filter((p) => p.level === "L3" || p.level === "L4");
+      expect(top.filter((p) => p.flags.some((f) => f.kind === "legal_review") && !SIGNED_OFF[p.id]).map((p) => p.id)).toEqual([]);
+      expect(top.length).toBeGreaterThanOrEqual(17);
+      if (!Object.keys(SIGNED_OFF).length) expect(path.some((p) => ["3.10", "4.9", "4.12"].includes(p.itemId))).toBe(false);
+    }
+  });
+});

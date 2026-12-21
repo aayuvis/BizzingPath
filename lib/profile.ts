@@ -1,28 +1,26 @@
 "use client";
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import type { Lens } from "./content/schemas";
-import { AXES } from "./onboarding/config";
-import { buildPlan, place, type Answers, type StartLevel } from "./onboarding/placement";
+import { ALL_ITEMS, AXES } from "./onboarding/config";
+import { buildPlan, place, rungOf, type Answers, type StartLevel } from "./onboarding/placement";
 import { startShape, type Evidence, type Shape } from "./presence";
-import { itemOf, useKey, type Challenge, type CheckpointRating, type Lessons } from "./lesson/state";
+import { itemOf, keepUpgrade, useKey, type Challenge, type CheckpointRating, type Lessons } from "./lesson/state";
 import { savePosition, setLens } from "./store";
 
 /** Where the person started. Taps only: no name, no age, no visa, nothing typed (§9). */
 export interface Profile {
-  v: 1 | 2;
+  v: 1 | 2 | 3;
   answers: Answers;
   start: Shape;
   startLevel: StartLevel;
-  leaders: boolean; // the table points at Levels 3–4, which are not open yet
   order: string[];
   reasons: Record<string, string>;
   createdAt: number;
 }
 
 export function makeProfile(answers: Answers, items: string[], level?: StartLevel): Profile {
-  const pl = place(answers);
-  const startLevel = level ?? pl.level;
-  return { v: 2, answers, start: startShape(answers), startLevel, leaders: pl.target > 2, ...buildPlan(answers, items, startLevel), createdAt: Date.now() };
+  const startLevel = level ?? place(answers).level;
+  return { v: 3, answers, start: startShape(answers), startLevel, ...buildPlan(answers, items, startLevel), createdAt: Date.now() };
 }
 
 export function saveProfile(p: Profile, lens: Lens, packIdOf: (item: string) => string | undefined) {
@@ -41,21 +39,31 @@ export function useProfile(): Profile | null | undefined {
 }
 
 /**
- * v1 let time in the US pull people who lead down to Level 0 or 1. If that is what the
- * app chose for them, rebuild the plan from the same answers; a level they chose stays.
+ * Older plans, rebuilt from the same answers with every level in them (Levels 3–4 opened in v3).
+ * v1 let time in the US pull people who lead down a level; v2 stopped everyone at Level 2. If that
+ * is what the app chose for them they now start at their own level; a level they chose stays.
  */
 export function upgrade(p: Profile): Profile {
-  if (p.v !== 1 || p.answers.role === "ic") return p;
-  const old = p.answers.role === "exec" || p.answers.time === "2plus" ? 2 : p.answers.time === "6to24" ? 1 : 0;
-  if (p.startLevel !== old || old === 2) return p;
-  const items = [...p.order].sort((a, b) => Number(a[0]) - Number(b[0]) || Number(a.slice(2)) - Number(b.slice(2)));
-  return { ...makeProfile(p.answers, items), createdAt: p.createdAt };
+  if (p.v === 3) return p;
+  const { role, time } = p.answers;
+  const appChose = p.v === 1 && role !== "exec" && time !== "2plus" ? (time === "6to24" ? 1 : 0) : 2;
+  const level = role !== "ic" && p.startLevel === appChose ? undefined : p.startLevel;
+  return { ...makeProfile(p.answers, ALL_ITEMS, level), createdAt: p.createdAt };
+}
+
+/** Keep an upgraded plan, and move on to its first lesson unless one is half done. */
+export function useMigration() {
+  const stored = useKey<Profile | false>("bp_profile", false);
+  const p = useChecked(stored);
+  useEffect(() => {
+    if (stored && p && stored.v !== p.v) keepUpgrade(p);
+  }, [stored, p]);
 }
 
 function useChecked(p: Profile | false | null): Profile | null | undefined {
   return useMemo(() => {
     if (p === null) return undefined;
-    const ok = p && (p.v === 1 || p.v === 2) && Array.isArray(p.order) && p.start && AXES.every((a) => typeof p.start[a.id] === "number");
+    const ok = p && [1, 2, 3].includes(p.v) && Array.isArray(p.order) && p.start && AXES.every((a) => typeof p.start[a.id] === "number");
     return ok ? upgrade(p) : null;
   }, [p]);
 }
@@ -76,4 +84,10 @@ export function useEvidence(): Record<string, Evidence> {
   for (const [id, c] of Object.entries(challenges)) if (c.outcome === "done") at(id).applied = true;
   for (const [id, c] of Object.entries(checks)) if (c.first !== undefined && c.rating > c.first) at(id).proved = true;
   return ev;
+}
+
+/** Your level on the ladder; 0 until you have found your start. */
+export function useRung(): number {
+  const p = useProfile();
+  return p ? rungOf(p.answers, p.startLevel) : 0;
 }

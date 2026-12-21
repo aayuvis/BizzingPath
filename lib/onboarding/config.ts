@@ -19,38 +19,38 @@ export const ROLES = [
 ] as const;
 export type RoleId = (typeof ROLES)[number]["id"];
 
-/** Most useful lesson first. */
+/** Most useful lesson first. `lead` is for people who lead others: those come first for them. */
 export const ISSUES = [
-  { id: "speak-up", label: "I’m told to speak up more", items: ["0.6", "1.5", "1.1"] },
-  { id: "credit", label: "Others get credit for my ideas", items: ["1.6", "2.1", "1.5"] },
-  { id: "emails", label: "My emails land wrong", items: ["0.9", "1.9", "1.7"] },
-  { id: "passed-over", label: "I was passed over", items: ["2.7", "2.2", "2.8"] },
-  { id: "blunt", label: "I’m told I’m too blunt", items: ["0.4", "1.7"] },
-  { id: "feedback", label: "I can’t read the feedback I get", items: ["1.8", "0.3"] },
-  { id: "yes", label: "They heard yes. I meant maybe", items: ["0.3", "1.4"] },
-  { id: "ramble", label: "I lose people when I explain", items: ["1.1", "1.9"] },
-  { id: "small-talk", label: "Small talk is hard work", items: ["0.8", "2.6"] },
-  { id: "zones", label: "Home-office calls run my evenings", items: ["1.11", "1.10"] },
+  { id: "speak-up", label: "I’m told to speak up more", items: ["0.6", "1.5", "1.1"], lead: ["4.1", "3.2"] },
+  { id: "credit", label: "Others get credit for my ideas", items: ["1.6", "2.1", "1.5"], lead: ["3.4", "3.5"] },
+  { id: "emails", label: "My emails land wrong", items: ["0.9", "1.9", "1.7"], lead: ["3.1", "3.2"] },
+  { id: "passed-over", label: "I was passed over", items: ["2.7", "2.2", "2.8"], lead: ["3.5", "3.6"] },
+  { id: "blunt", label: "I’m told I’m too blunt", items: ["0.4", "1.7"], lead: ["4.6", "3.12"] },
+  { id: "feedback", label: "I can’t read the feedback I get", items: ["1.8", "0.3"], lead: ["3.5", "3.12"] },
+  { id: "yes", label: "They heard yes. I meant maybe", items: ["0.3", "1.4"], lead: ["3.3", "3.4"] },
+  { id: "ramble", label: "I lose people when I explain", items: ["1.1", "1.9"], lead: ["3.1", "4.1"] },
+  { id: "small-talk", label: "Small talk is hard work", items: ["0.8", "2.6"], lead: ["3.6", "3.7"] },
+  { id: "zones", label: "Home-office calls run my evenings", items: ["1.11", "1.10"], lead: ["3.11", "3.9"] },
 ] as const;
 export type IssueId = (typeof ISSUES)[number]["id"];
 export const MAX_ISSUES = 3;
 
 export const GOALS = [
-  { id: "land", label: "Land well", items: ["0.1", "0.5", "0.8"] },
-  { id: "promoted", label: "Get promoted", items: ["2.7", "2.2", "2.4"] },
-  { id: "lead", label: "Lead a team", items: ["1.10", "1.3", "2.2"] },
-  { id: "pay", label: "Negotiate pay", items: ["2.5", "2.4"] },
+  { id: "land", label: "Land well", items: ["0.1", "0.5", "0.8"], lead: ["3.1", "3.7"] },
+  { id: "promoted", label: "Get promoted", items: ["2.7", "2.2", "2.4"], lead: ["3.5", "4.2"] },
+  { id: "lead", label: "Lead a team", items: ["1.10", "1.3", "2.2"], lead: ["3.8", "3.9"] },
+  { id: "pay", label: "Negotiate pay", items: ["2.5", "2.4"], lead: ["4.2"] },
 ] as const;
 export type GoalId = (typeof GOALS)[number]["id"];
 
 /** Six skills that hold across levels, so "start" and "now" stay comparable as you climb. */
 export const AXES = [
-  { id: "clarity", label: "Clarity", items: ["0.3", "0.9", "1.1", "1.9", "2.3"] },
-  { id: "voice", label: "Voice", items: ["0.6", "1.4", "1.5", "1.10"] },
-  { id: "ownership", label: "Ownership", items: ["0.1", "0.2", "1.2", "1.3", "1.11", "1.12"] },
-  { id: "tone", label: "Tone", items: ["0.4", "0.5", "0.7", "0.8", "1.7", "1.8"] },
-  { id: "visibility", label: "Visibility", items: ["1.6", "2.1", "2.4", "2.10"] },
-  { id: "career", label: "Career", items: ["0.10", "2.2", "2.5", "2.6", "2.7", "2.8", "2.9"] },
+  { id: "clarity", label: "Clarity", items: ["0.3", "0.9", "1.1", "1.9", "2.3", "3.1", "3.2", "4.2", "4.3"] },
+  { id: "voice", label: "Voice", items: ["0.6", "1.4", "1.5", "1.10", "3.3", "3.7", "4.1", "4.6"] },
+  { id: "ownership", label: "Ownership", items: ["0.1", "0.2", "1.2", "1.3", "1.11", "1.12", "3.9", "3.11", "4.9", "4.10"] },
+  { id: "tone", label: "Tone", items: ["0.4", "0.5", "0.7", "0.8", "1.7", "1.8", "3.6", "3.10", "3.12", "4.7"] },
+  { id: "visibility", label: "Visibility", items: ["1.6", "2.1", "2.4", "2.10", "3.4", "3.5", "4.4", "4.12"] },
+  { id: "career", label: "Career", items: ["0.10", "2.2", "2.5", "2.6", "2.7", "2.8", "2.9", "3.8", "4.5", "4.8", "4.11"] },
 ] as const;
 export type AxisId = (typeof AXES)[number]["id"];
 
@@ -67,3 +67,6 @@ const Q: Record<string, Record<string, number>> = {
 export function scenarioIds(lens: string, role: RoleId): { item: string; quizId: string }[] {
   return ["0.3", "0.6", role === "ic" ? "1.1" : "1.3"].map((item) => ({ item, quizId: `${lens}-L${item[0]}-${item}-q${Q[item][lens]}` }));
 }
+
+/** Every item, in framework order. */
+export const ALL_ITEMS: string[] = AXES.flatMap((a) => [...a.items] as string[]).sort((a, b) => Number(a[0]) - Number(b[0]) || Number(a.slice(2)) - Number(b.slice(2)));

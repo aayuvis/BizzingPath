@@ -1,9 +1,10 @@
 "use client";
 import Link from "next/link";
-import { AXES, type RoleId } from "@/lib/onboarding/config";
+import { ALL_ITEMS, AXES, type RoleId } from "@/lib/onboarding/config";
 import { rungOf } from "@/lib/onboarding/placement";
-import { itemScore, levelNow, nowShape, type Shape } from "@/lib/presence";
+import { axisShare, levelNow, nowShape, topFor, type Shape } from "@/lib/presence";
 import { useEvidence, useProfile } from "@/lib/profile";
+import { usePath } from "@/lib/usePath";
 import { buttonClass } from "@/components/ui/Button";
 
 const W = 360;
@@ -97,8 +98,8 @@ export function PresencePanel({ items, className = "" }: { items: string[]; clas
         <Link href="/start" className={buttonClass("secondary", "w-full")}>Find my start</Link>
       </section>
     );
-  const now = nowShape(profile.start, ev);
   const rung = rungOf(profile.answers, profile.startLevel);
+  const now = nowShape(profile.start, ev, items, topFor(rung));
   const [a, b] = [mean(profile.start), mean(now)];
   return (
     <section className={`rounded-card bg-surface p-5 ${className}`} aria-labelledby="presence">
@@ -127,11 +128,16 @@ export function AxisGain({ itemId }: { itemId: string }) {
   const ev = useEvidence();
   const ax = AXES.find((a) => (a.items as readonly string[]).includes(itemId))!;
   const s = profile?.start[ax.id];
-  const n = s === undefined ? 0 : Math.round(((100 - s) * itemScore(ev[itemId])) / ax.items.length);
+  const p = usePath();
+  const open = p.ready ? p.path.map((x) => x.itemId) : ALL_ITEMS;
+  const top = topFor(profile ? rungOf(profile.answers, profile.startLevel) : 4);
+  const without = { ...ev, [itemId]: { learned: false, quiz: 0, applied: false, proved: false } };
+  const n = s === undefined ? 0 : Math.round((100 - s) * (axisShare(ax.items, ev, open, top) - axisShare(ax.items, without, open, top)));
+  const all = ax.items.filter((i) => open.includes(i));
   return (
     <div className="rounded-card bg-surface p-5">
-      <p className="stat text-[3rem] text-accent">{s === undefined ? ax.items.filter((i) => ev[i]?.learned).length : `+${n}`}
-        {s === undefined && <span className="text-[1.4rem] text-ink-muted">/{ax.items.length}</span>}
+      <p className="stat text-[3rem] text-accent">{s === undefined ? all.filter((i) => ev[i]?.learned).length : `+${n}`}
+        {s === undefined && <span className="text-[1.4rem] text-ink-muted">/{all.length}</span>}
       </p>
       <p className="tag mt-1">{ax.label}</p>
     </div>

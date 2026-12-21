@@ -65,6 +65,16 @@ export function useKey<T>(k: string, d: T): T | null {
   );
 }
 
+/** An older plan, rebuilt: a lesson not begun gives way to the new plan's first one. */
+export function keepUpgrade(profile: unknown) {
+  const at = read<{ cardsDone?: number; quizDone?: number } | null>("bp_at", null);
+  if (at && !at.cardsDone && !at.quizDone)
+    try {
+      localStorage.removeItem("bp_at");
+    } catch {}
+  write("bp_profile", profile);
+}
+
 // ── lessons ──────────────────────────────────────────────────
 export interface LessonProgress {
   step: number;

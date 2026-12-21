@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { Lens, LessonPack } from "./content/schemas";
 import type { Position } from "./sessions/compose";
 import { itemOf, useKey, type Lessons } from "./lesson/state";
-import { useProfile } from "./profile";
+import { useMigration, useProfile } from "./profile";
 import { fetchPath, positionIn, useLens, useRawPosition } from "./store";
 
 export type PathState =
@@ -15,6 +15,7 @@ export type PathState =
  * on it. A place on a finished lesson moves to the next unfinished one.
  */
 export function usePath(): PathState {
+  useMigration();
   const lens = useLens();
   const raw = useRawPosition();
   const profile = useProfile();

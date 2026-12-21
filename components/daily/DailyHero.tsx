@@ -3,8 +3,9 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo } from "react";
 import type { LessonPack } from "@/lib/content/schemas";
-import { buildDaily, LINES } from "@/lib/daily";
+import { buildDaily, LINES, poolFor } from "@/lib/daily";
 import { saveDaily, useKey, type DailyLog } from "@/lib/lesson/state";
+import { useRung } from "@/lib/profile";
 import { buttonClass } from "@/components/ui/Button";
 import { SwipeCard } from "./SwipeCard";
 import { WeekDots } from "./WeekDots";
@@ -12,8 +13,9 @@ import { WeekDots } from "./WeekDots";
 /** Today opens on something to do: the day's first card, live. Once played, the week. */
 export function DailyHero({ path, day }: { path: LessonPack[]; day: number }) {
   const router = useRouter();
+  const rung = useRung();
   const today = (useKey<DailyLog>("bp_daily", {}) ?? {})[day];
-  const daily = useMemo(() => buildDaily(path, day), [path, day]);
+  const daily = useMemo(() => buildDaily(poolFor(path, rung), day), [path, day, rung]);
   const right = today?.picks.filter(Boolean).length ?? 0;
   if (!today?.picks.length)
     return (

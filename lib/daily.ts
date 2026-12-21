@@ -92,8 +92,11 @@ export function beatsOf(body: string[]): string[] {
   return out;
 }
 
+/** Lines at your own height: Levels 2–4 for people who lead, Levels 0–2 for everyone else. */
+export const poolFor = (path: LessonPack[], rung: number) => path.filter((p) => (rung > 2 ? p.level >= "L2" : p.level <= "L2"));
+
 export function buildDaily(path: LessonPack[], day: number): Daily {
-  // By id, not by plan: redoing the start must not change today's cards.
+  // By id, not by plan: a new plan at the same level must not change today's cards.
   const packs = path.filter(open).sort((a, b) => a.id.localeCompare(b.id));
   const r = rng(day * 7919);
   const pairs = packs.flatMap((p) => p.beforeAfter.map((b) => ({ p, b }))).filter(({ b }) => !OFF.test(`${b.before} ${b.after}`));
