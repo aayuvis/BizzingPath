@@ -1,0 +1,5 @@
+:HL["/BizzingPath/_next/static/chunks/0650971odaeqf.css","style"]
+:HL["/BizzingPath/_next/static/media/5f7025a340c0f0da-s.p.27fa3ydrbgk29.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/BizzingPath/_next/static/media/bc8ed407dc77c57a-s.p.1hey5yyym6mz_.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"G58NEkcoSb7BXsuRBRscV","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
