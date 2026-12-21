@@ -33,9 +33,10 @@ async function play(page: Page, p: LessonPack, until: (screen: string) => boolea
       await page.locator("main ul button").nth(q.answerIndex).click();
       await expect(page.getByText("RIGHT.")).toBeVisible();
     }
+    if (await page.getByRole("button", { name: "Pick one" }).isVisible()) await page.locator("main li button").first().click();
     const star = page.getByRole("button", { name: "Save to My Phrases" }).first();
     if (await star.isVisible()) await star.click();
-    const row = page.getByRole("button", { name: "Next row" });
+    const row = page.getByRole("button", { name: /^(Next row|Go on)$/ });
     while (await row.isVisible()) await row.click();
     await page.getByRole("button", { name: /^(Continue|Finish lesson)$/ }).click();
     await expect.poll(async () => (await page.getByText("Lesson complete").isVisible()) || (await bar.getAttribute("aria-valuenow")) !== before).toBe(true);
@@ -90,7 +91,7 @@ test("a wrong answer is explained, never scolded, and cannot be changed", async 
   await play(page, p, (t) => /question 1 of/i.test(t));
   const wrong = p.quiz[0].answerIndex === 0 ? 1 : 0;
   await page.locator("main ul button").nth(wrong).click();
-  await expect(page.getByText("HOW IT’S READ HERE:")).toBeVisible();
+  await expect(page.getByText(/HOW IT’S READ HERE/)).toBeVisible();
   await expect(page.locator("main ul button").nth(p.quiz[0].answerIndex)).toBeDisabled();
   await expect(page.locator("main")).not.toContainText(/\bwrong\b/i);
 });
@@ -113,4 +114,15 @@ test("a challenge logged Done moves the map; time in the app does not", async ({
   await page.getByRole("button", { name: "Done", exact: true }).click();
   await expect(map).toHaveAccessibleName(/Clarity: started at 50, now 58/);
   await expect(page.getByRole("button", { name: "Done", exact: true })).toBeHidden();
+});
+
+test("a rehearsal: they speak, you answer, you tick what you covered", async ({ page }) => {
+  await page.goto("/lesson/IN-L3-3.5?at=practice");
+  await expect(page.getByText("If I don’t name someone, it looks like I’m covering.")).toBeVisible();
+  await page.getByRole("button", { name: "Answer out loud" }).click();
+  await page.getByRole("button", { name: "I’ve answered" }).click();
+  await expect(page.getByText("You pass when")).toBeVisible();
+  await page.getByRole("button", { name: /Shield/ }).click();
+  await expect(page.getByRole("button", { name: /Shield/ })).toHaveAttribute("aria-pressed", "true");
+  await noSideScroll(page);
 });

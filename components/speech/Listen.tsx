@@ -4,7 +4,7 @@ import { Square, Volume2 } from "lucide-react";
 import { speak, stopSpeaking, warm } from "@/lib/speech/device";
 
 /** Reads its lines one after another; tap again to stop. */
-export function Listen({ lines, label }: { lines: string[]; label: string }) {
+export function Listen({ lines, label, onLine }: { lines: string[]; label: string; onLine?: (i: number) => void }) {
   const [on, setOn] = useState(false);
   useEffect(() => {
     warm();
@@ -16,7 +16,10 @@ export function Listen({ lines, label }: { lines: string[]; label: string }) {
       return setOn(false);
     }
     setOn(true);
-    for (const l of lines) if (!(await speak(l))) break;
+    for (const [i, l] of lines.entries()) {
+      onLine?.(i);
+      if (!(await speak(l))) break;
+    }
     setOn(false);
   };
   return (

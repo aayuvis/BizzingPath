@@ -79,9 +79,10 @@ export function keepUpgrade(profile: unknown) {
 export interface LessonProgress {
   step: number;
   steps: number;
-  answers: Record<string, number>; // quiz item id → chosen index
+  answers: Record<string, number>; // quiz item id → chosen index; "pair0" → 1 when the line that lands was picked
   revealed?: number; // compare rows revealed
-  flipped?: number[]; // before/after indexes flipped
+  beats?: number; // story beats shown
+  order?: 2; // saved in the order of lib/lesson/steps.ts
   done?: boolean;
   completedAt?: number;
   quizRight?: number;

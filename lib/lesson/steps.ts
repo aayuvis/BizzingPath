@@ -1,6 +1,8 @@
 /**
  * A pack → the lesson player's screens, one idea per screen (BUILD.md §6.4).
- * Pure: the order of sections is the doc's; nothing is added but the private intro.
+ * Pure. The doc's order, with one change (the owner, 21 Dec 2026, "still very bland"): the
+ * before/after pairs become a pick between two lines, one after every second card, so there
+ * is something to do every minute. Nothing is added but the private intro.
  */
 import type { LessonPack } from "../content/schemas";
 
@@ -10,7 +12,7 @@ export type Step =
   | { kind: "card"; i: number }
   | { kind: "compare" }
   | { kind: "phrases" }
-  | { kind: "beforeAfter" }
+  | { kind: "beforeAfter"; i: number }
   | { kind: "story" }
   | { kind: "quiz"; i: number }
   | { kind: "practice" }
@@ -18,18 +20,30 @@ export type Step =
   | { kind: "assignment" }
   | { kind: "checkpoint" };
 
-export function buildSteps(p: LessonPack): Step[] {
+function ordered(p: LessonPack, spread: boolean): Step[] {
   const s: Step[] = [];
   if (p.privateScreens) s.push({ kind: "private" });
   s.push({ kind: "hook" });
-  p.cards.forEach((_, i) => s.push({ kind: "card", i }));
+  const pairs = p.beforeAfter.map((_, i): Step => ({ kind: "beforeAfter", i }));
+  p.cards.forEach((_, i) => {
+    s.push({ kind: "card", i });
+    if (spread && i % 2 && i < p.cards.length - 1 && pairs.length) s.push(pairs.shift()!);
+  });
   if (p.compare?.rows.length) s.push({ kind: "compare" });
   if (p.phrases.length) s.push({ kind: "phrases" });
-  if (p.beforeAfter.length) s.push({ kind: "beforeAfter" });
+  s.push(...(spread ? pairs : pairs.slice(0, 1))); // the old order had them on one screen
   s.push({ kind: "story" });
   p.quiz.forEach((_, i) => s.push({ kind: "quiz", i }));
   s.push({ kind: "practice" }, { kind: "drills" }, { kind: "assignment" }, { kind: "checkpoint" });
   return s;
+}
+
+export const buildSteps = (p: LessonPack) => ordered(p, true);
+
+/** A place saved before the new order, found again in it. */
+export function movedStep(p: LessonPack, old: number): number {
+  const was = ordered(p, false)[old];
+  return Math.max(0, buildSteps(p).findIndex((s) => s.kind === was?.kind && (!("i" in s) || s.i === (was as { i: number }).i)));
 }
 
 /** The section a step belongs to, for the top bar. */
@@ -39,7 +53,7 @@ export const SECTION: Record<Step["kind"], string> = {
   card: "Lesson",
   compare: "Back home vs here",
   phrases: "Phrases",
-  beforeAfter: "Before & after",
+  beforeAfter: "Your call",
   story: "Story",
   quiz: "Quick check",
   practice: "Practice",
@@ -48,9 +62,11 @@ export const SECTION: Record<Step["kind"], string> = {
   checkpoint: "Checkpoint",
 };
 
-/** A quiz step can't be passed unanswered; everything else can. */
+export const pairKey = (i: number) => `pair${i}`;
+
+/** A question or a pick can't be passed unanswered; everything else can. */
 export function blocked(step: Step, p: LessonPack, answers: Record<string, number>): boolean {
-  return step.kind === "quiz" && answers[p.quiz[step.i].id] === undefined;
+  return (step.kind === "quiz" && answers[p.quiz[step.i].id] === undefined) || (step.kind === "beforeAfter" && answers[pairKey(step.i)] === undefined);
 }
 
 export function quizScore(p: LessonPack, answers: Record<string, number>) {

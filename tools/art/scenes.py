@@ -1,0 +1,66 @@
+"""One cinematic scene per lesson (public/art/scene-<item>.webp). Imported by gen.py.
+
+Each is a MOMENT from working life, not an illustration of the title: a place, a light,
+something happening. 4:5, the subject in the upper two thirds, the lower third calm and dark
+because the app sets words over it.
+"""
+CAMERA = (
+    "Hyper-realistic cinematic film still. Shot on a Leica M11 with a 50mm Summilux at f/1.4, ISO 150: shallow depth of "
+    "field, creamy round bokeh, natural skin texture, rich true colour, deep blacks. Vertical composition: the subject in "
+    "the upper two thirds; the lower third falls away into calm dark shadow with nothing important in it. "
+)
+SCENES = {
+    '0.1': "A Black American woman in a navy blazer pinning one single blank white card at the centre of an empty wall in a loft office, late golden sun raking across the brick.",
+    '0.2': "One hand reaching across a dark walnut table to pick up a single brass key from a row of empty hooks, warm lamp light.",
+    '0.3': "Two colleagues, a South Asian man and a white American woman, talking face to face across a small diner table, morning sun through the window, steam rising from two coffees.",
+    '0.4': "A smiling Latina manager leaning on a desk beside a young engineer, frank and kind conversation, amber evening light in a tech office.",
+    '0.5': "An older silver-haired executive in rolled-up shirtsleeves queuing with junior staff at a taco truck outside an office, bright California sun.",
+    '0.6': "An East Asian woman mid-sentence at a crowded meeting table, everyone turned towards her, one shaft of window light on her face.",
+    '0.7': "Close view of a man in front of a mirror straightening the collar of a crisp open-neck shirt, soft morning bathroom light, steam at the edge of the glass.",
+    '0.8': "View from a doorway into a lively office kitchen, colleagues in small groups laughing, seen past the shoulder of a newcomer pausing at the door, warm pendant lights.",
+    '0.9': "Night, a woman's hands resting above a laptop keyboard in a dark apartment, city bokeh behind, her face lit by the glow, thinking before she types.",
+    '0.10': "A man alone on a high mezzanine looking down on a vast busy atrium of people crossing in patterns, cool morning light.",
+    '1.1': "An executive in a lift with doors about to close turning to a young analyst, a ten-second conversation, brushed steel and warm light.",
+    '1.2': "Two people walking side by side along a waterfront path in a one-to-one talk, low autumn sun, long shadows.",
+    '1.3': "A woman stepping quickly down an office corridor at dusk to catch her manager before he leaves, rain on the windows.",
+    '1.4': "Two engineers on either side of a glass wall covered with plain coloured blank sticky notes, disagreeing with energy and respect, electric blue evening light.",
+    '1.5': "Seen from behind, a raised hand among a row of colleagues in a sunlit town hall.",
+    '1.6': "A manager turning with an open palm to give the floor to a proud younger colleague, small audience applauding softly, stage light.",
+    '1.7': "One single continuous photograph from top to bottom, never two stacked pictures. Two colleagues on a rooftop bench at sunset, one listening closely, the other speaking gently, city skyline out of focus.",
+    '1.8': "Extreme close view of a listener's thoughtful eyes, a Korean man, reflections of a meeting in his glasses, moody light.",
+    '1.9': "One single continuous photograph from top to bottom, never two stacked pictures. A busy executive reading her phone while striding through Grand Central Terminal, crowd blurred with motion, golden shafts of light.",
+    '1.10': "Overhead angle of a round table meeting with six pairs of hands, coffee, blank notebooks, crisp daylight.",
+    '1.11': "A man on a balcony before dawn wearing headphones and holding a dark laptop, city still asleep, thin orange line on the horizon.",
+    '1.12': "A focused designer at a dark desk late at night with soft teal and violet light from screens seen from behind washing over her face.",
+    '2.1': "A woman walking into a bright conference foyer, heads turning, floor-to-ceiling light, confident stride.",
+    '2.2': "A senior leader and a younger colleague sharing coffee at a quiet hotel bar, he leans in, brass and green velvet.",
+    '2.3': "A storyteller standing at the end of a long dinner table, faces glowing in candlelight, listening.",
+    '2.4': "Close view of a leather notebook closed with an elastic band beside a fountain pen and a neat stack of blank paper, warm desk lamp, rain outside.",
+    '2.5': "Two people across a narrow table in a negotiation, hands still, a glass of water between them, strong side light.",
+    '2.6': "An evening rooftop gathering, clusters of professionals of many backgrounds talking, string lights in bokeh.",
+    '2.7': "A person climbing a wide concrete spiral staircase, seen from above, geometric shadow and light.",
+    '2.8': "A man sitting alone on courthouse-like stone steps after rain, jacket beside him, looking up as the sun breaks through.",
+    '2.9': "A woman with a small box of belongings and a plant stepping out through revolving doors into bright morning light, half smile.",
+    '2.10': "A woman under a single spotlight adjusting a small lapel microphone backstage, red curtain behind.",
+    '3.1': "A leader sketching one bold simple line on a clear glass wall while the team watches, dawn light behind.",
+    '3.2': "A woman leader in a dark jacket speaking to a loose half circle of warehouse colleagues, seen from behind their shoulders, shafts of dusty sunlight.",
+    '3.3': "A sailing captain at the helm in rough grey sea making a turn, spray, decisive face.",
+    '3.4': "Two executives in quiet conversation in a corridor just outside a boardroom, its door ajar and glowing.",
+    '3.5': "A manager standing with an umbrella held over two younger colleagues in heavy city rain at night, neon reflections with no readable signs.",
+    '3.6': "A man handing a paper cup of coffee to a grateful colleague seated at her desk late in the evening, warm lamp, quiet kindness.",
+    '3.7': "A mixed table of colleagues where one turns to bring the quiet person in the corner into the conversation, warm light on that quiet face.",
+    '3.8': "A coach crouching beside three young colleagues at a court-side bench in an empty gym, light from high windows.",
+    '3.9': "An empty office chair at a tidy desk at midday with a jacket gone, sun pouring in, through the window the owner cycles away.",
+    '3.11': "A woman between two worlds, reflected in a window at night: a lit meeting room behind her and a distant foreign city ahead.",
+    '3.12': "A calm woman in a grey suit walking down a mirrored hotel corridor, her reflections beside her, brass wall lights.",
+    '4.1': "From the wings, a speaker on a vast dark stage facing a full auditorium, one hard spotlight, silhouettes of the crowd.",
+    '4.2': "Close view of an executive's hands moving brass weights on an antique balance scale in a dark study.",
+    '4.3': "A CEO standing at the head of a silent boardroom, stormy sky behind the glass, composed.",
+    '4.4': "A long empty boardroom table at dawn, one person already seated and ready, chairs waiting.",
+    '4.5': "Close view of a woman's calm half-smile across a green-lit table at night, one hand resting face down on a closed folder.",
+    '4.6': "A leader laughing with her team around a table covered in work at midnight, takeaway boxes, warm light.",
+    '4.7': "Nine smooth luminous glass stones arranged on black slate, one being lifted by careful fingers.",
+    '4.8': "A leader walking ahead up a ridge at sunrise, a line of colleagues following behind along the path.",
+    '4.10': "An elderly founder turning a single coin between finger and thumb in a workshop, a large bright new machine glowing behind him.",
+    '4.11': "A woman studying a huge dark table map of plain relief terrain from above, moving one small brass marker.",
+}

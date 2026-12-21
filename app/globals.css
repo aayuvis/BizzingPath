@@ -85,6 +85,8 @@ h1, h2, h3 {
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
 @keyframes pop { 0% { transform: scale(0.86); opacity: 0; } 60% { transform: scale(1.04); } }
 .rise { animation: rise 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes drift { from { transform: scale(1.02); } to { transform: scale(1.12); } }
+.drift { animation: drift 24s ease-in-out infinite alternate; }
 .pop { animation: pop 300ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 :focus-visible {
   outline: 2px solid var(--accent);

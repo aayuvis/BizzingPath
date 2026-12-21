@@ -122,6 +122,12 @@ for _i, (_k, _w) in enumerate(_WHO.items()):
                       LIGHT_L if _i % 2 else LIGHT_R), '4:5')
 
 
+# ── one scene per lesson (tools/art/scenes.py) ────────────────────────────
+from scenes import CAMERA as FILM, SCENES  # noqa: E402
+
+JOBS.update({f'scene-{k}': (FILM + v + RULES, '4:5') for k, v in SCENES.items()})
+
+
 def call(model, prompt, ratio):
     body = {"contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {"responseModalities": ["IMAGE"], "imageConfig": {"aspectRatio": ratio}}}

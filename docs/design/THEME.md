@@ -76,3 +76,13 @@ BizzingPath is a **guided, interactive** coach for people with no spare time. Ev
    executive reads the headline and the button; everything else supports them.
 8. **Gentle progress, no games.** Weekly activity and mastery rings; no streak-loss shame, no
    leaderboards, no confetti.
+
+## Inside a lesson (the owner, 21 Dec 2026: "still very bland")
+
+- **A lesson happens somewhere.** Each item has one scene (`tools/art/scenes.py` → `public/art/scene-<item>.webp`), behind
+  the words on a phone and in its own half on a desktop; it moves a little with every screen (`components/lesson/Stage.tsx`).
+- **Its level's colour** replaces volt inside the lesson.
+- **Something to do every two cards.** Before/after pairs are a pick between two lines; "they say / they mean" tables are
+  guess-then-tap; comparisons and stories come a beat at a time; the role-play faces a person, on a clock, no microphone.
+- **Words keep their order and spelling.** `lib/lesson/shape.ts` only lays them out: first sentence large, a spoken line as a
+  bubble, "(1) (2) (3)" as steps.

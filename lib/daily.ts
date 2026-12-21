@@ -7,6 +7,7 @@
  * lines about visas or politics, stay in their lessons, with their context.
  */
 import type { LessonPack } from "./content/schemas";
+import { sentencesOf } from "./lesson/shape";
 
 export const LINES = 7;
 export interface LineCard { packId: string; topic: string; text: string; lands: boolean; better: string; note: string | null }
@@ -50,10 +51,10 @@ export function lineOf(twist: string | null | undefined): string | null {
   const said = [...(twist ?? "").matchAll(/“([^”]+)”/g)].map((m) => m[1]).sort((a, b) => b.length - a.length)[0];
   return said && !OFF.test(twist!) ? said : null;
 }
-const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+export const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /** Women's and men's portraits follow the lesson's own words (she/he); otherwise either. */
-function faceFor(p: LessonPack): string {
+export function faceFor(p: LessonPack): string {
   const r = rng([...p.id].reduce((h, c) => Math.imul(h, 31) + c.charCodeAt(0), 7)); // the same colleague every time
   const t = `${p.roleplay?.scene} ${p.roleplay?.persona} ${p.roleplay?.twist}`;
   const she = /\b(she|her)\b/i.test(t);
@@ -75,11 +76,18 @@ export function comebackOf(p: LessonPack): Comeback | null {
   };
 }
 
+/** What the other person says in a role-play, in order: the opening line, then the curveball. */
+export function rolesOf(p: LessonPack): string[] {
+  const open1 = p.roleplay?.openingLine?.replace(/^“|”$/g, "");
+  const twist = lineOf(p.roleplay?.twist);
+  return [open1, twist && cap(twist)].filter((x): x is string => !!x);
+}
+
 /** Sentences, joined into beats short enough to read at a glance. Joining them gives the story back. */
 export function beatsOf(body: string[]): string[] {
   const out: string[] = [];
   for (const para of body) {
-    const sentences = para.split(/(?<=[.?!][”’"]?)(?<!\b(?:Mr|Ms|Mrs|Dr|vs|St|Inc|U\.S|a\.m|p\.m)\.)\s+(?=[“"A-Z0-9])/);
+    const sentences = sentencesOf(para);
     let cur = "";
     for (const s of sentences) {
       if (cur && cur.length + s.length > 150) {

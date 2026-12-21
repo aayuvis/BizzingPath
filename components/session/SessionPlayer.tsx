@@ -11,6 +11,9 @@ import { useActiveTime } from "@/lib/lesson/useActive";
 import { MOMENT_META } from "@/lib/sessions/compose";
 import { Inline } from "@/components/content/Inline";
 import { StepView } from "@/components/lesson/LessonPlayer";
+import { Pick } from "@/components/lesson/Pick";
+import { Stage } from "@/components/lesson/Stage";
+import { afterFirst } from "@/lib/lesson/shape";
 import type { Step } from "@/lib/lesson/steps";
 import { buttonClass, Eyebrow, Stat } from "@/components/ui/Button";
 import { speak, stopSpeaking, plain } from "@/lib/speech/device";
@@ -26,7 +29,6 @@ export function SessionPlayer({ session, packs, next: nextAt }: { session: Sessi
   const key = `bp_session_${session.moment}_${session.packIds[0]}`;
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Record<number, number>>({});
-  const [flipped, setFlipped] = useState<Record<number, boolean>>({});
   const [restored, setRestored] = useState(false);
 
   // Resume where you left off (interrupt-safe), on this device.
@@ -49,7 +51,7 @@ export function SessionPlayer({ session, packs, next: nextAt }: { session: Sessi
   const done = step >= session.units.length;
 
   const left = session.units.slice(step).reduce((s, u) => s + u.seconds, 0);
-  const quizBlocked = unit?.kind === "quiz" && answers[step] === undefined;
+  const quizBlocked = (unit?.kind === "quiz" || unit?.kind === "beforeAfter") && answers[step] === undefined;
 
   const next = useCallback(() => {
     stopSpeaking();
@@ -67,14 +69,11 @@ export function SessionPlayer({ session, packs, next: nextAt }: { session: Sessi
       } else if (e.key === "ArrowLeft") setStep((s) => Math.max(0, s - 1));
       else if (e.key === "Escape") router.push("/today");
       else if (unit?.kind === "quiz" && /^[1-4]$/.test(e.key)) answer(Number(e.key) - 1);
-      else if (unit?.kind === "beforeAfter" && e.key === " ") {
-        e.preventDefault();
-        setFlipped((f) => ({ ...f, [step]: true }));
-      }
+      else if (unit?.kind === "beforeAfter" && /^[12]$/.test(e.key)) answer((e.key === "1") === afterFirst(packs[unit.packId].beforeAfter[unit.index].before) ? 1 : 0);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [next, answer, unit, step, router]);
+  }, [next, answer, unit, router, packs]);
 
   const quizUnits = useMemo(() => session.units.map((u, i) => [u, i] as const).filter(([u]) => u.kind === "quiz"), [session.units]);
   const correct = quizUnits.filter(([u, i]) => u.kind === "quiz" && answers[i] === packs[u.packId].quiz[u.index].answerIndex).length;
@@ -88,9 +87,10 @@ export function SessionPlayer({ session, packs, next: nextAt }: { session: Sessi
     savePosition(nextAt);
   }, [done, restored, key, nextAt, session, correct, quizUnits.length]);
 
+  const kind = !unit ? "finish" : unit.kind === "phrase" ? "phrases" : unit.kind === "roleplay" || unit.kind === "drill" ? "practice" : unit.kind;
   return (
-    <div className="flex min-h-dvh flex-col bg-bg">
-      <header className="sticky top-0 z-10 bg-bg/95 backdrop-blur">
+    <Stage pack={packs[unit?.packId ?? session.packIds[0]]} kind={kind} at={step}>
+      <header className="absolute inset-x-0 top-0 z-10 lg:sticky lg:bg-bg/95">
         <div className="mx-auto flex max-w-[760px] items-center gap-3 px-5 py-3">
           <Link href="/today" aria-label="Leave — your place is kept" className="-ml-2 rounded-control p-2 text-ink-muted hover:text-ink">
             <X size={22} aria-hidden />
@@ -102,27 +102,27 @@ export function SessionPlayer({ session, packs, next: nextAt }: { session: Sessi
         </div>
       </header>
 
-      <main className="mx-auto flex w-full max-w-[760px] flex-1 flex-col px-5 pb-6 pt-8">
+      <main className="mx-auto flex w-full max-w-[760px] flex-1 flex-col px-5 pb-6 lg:px-12 lg:pt-6">
         {done ? (
-          <Finish session={session} correct={correct} asked={quizUnits.length} packs={packs} onAgain={() => { localStorage.removeItem(key); setStep(0); setAnswers({}); setFlipped({}); }} />
+          <Finish session={session} correct={correct} asked={quizUnits.length} packs={packs} onAgain={() => { localStorage.removeItem(key); setStep(0); setAnswers({}); }} />
         ) : (
           <>
-            <div className="flex-1" key={step}>
-              <UnitView unit={unit} pack={packs[unit.packId]} answered={answers[step]} onAnswer={answer} flipped={!!flipped[step]} onFlip={() => setFlipped((f) => ({ ...f, [step]: true }))} />
+            <div className="flex flex-1 flex-col lg:justify-center" key={step}>
+              <UnitView unit={unit} pack={packs[unit.packId]} answered={answers[step]} onAnswer={answer} />
             </div>
             <div className="sticky bottom-0 -mx-5 mt-8 bg-gradient-to-t from-bg via-bg to-transparent px-5 pb-[max(env(safe-area-inset-bottom),12px)] pt-4">
               <button type="button" onClick={next} disabled={quizBlocked} className={buttonClass("primary", "w-full")}>
-                {quizBlocked ? "Choose an answer" : step === session.units.length - 1 ? "Finish" : "Continue"}
+                {quizBlocked ? (unit.kind === "quiz" ? "Choose an answer" : "Pick one") : step === session.units.length - 1 ? "Finish" : "Continue"}
               </button>
             </div>
           </>
         )}
       </main>
-    </div>
+    </Stage>
   );
 }
 
-function UnitView({ unit, pack, answered, onAnswer, flipped, onFlip }: { unit: Unit; pack: LessonPack; answered?: number; onAnswer: (i: number) => void; flipped: boolean; onFlip: () => void }) {
+function UnitView({ unit, pack, answered, onAnswer }: { unit: Unit; pack: LessonPack; answered?: number; onAnswer: (i: number) => void }) {
   switch (unit.kind) {
     case "phrase": {
       const p = pack.phrases[unit.index];
@@ -137,29 +137,8 @@ function UnitView({ unit, pack, answered, onAnswer, flipped, onFlip }: { unit: U
         </article>
       );
     }
-    case "beforeAfter": {
-      const b = pack.beforeAfter[unit.index];
-      return (
-        <article>
-          <Eyebrow className="mb-4">How it’s read here</Eyebrow>
-          <div className="rounded-card bg-surface p-5">
-            <p className="tag mb-1">Before</p>
-            <p className="text-[1.1rem]"><Inline text={b.before} /></p>
-          </div>
-          {flipped ? (
-            <div className="mt-3 rounded-card bg-lens-tint p-5">
-              <p className="tag mb-1 text-accent">After</p>
-              <p className="text-[1.1rem]"><Inline text={b.after} /></p>
-              {b.note && <p className="mt-2 text-[0.92rem] text-ink-muted"><Inline text={b.note} /></p>}
-            </div>
-          ) : (
-            <button type="button" onClick={onFlip} className={buttonClass("secondary", "mt-3 w-full")}>
-              Show the version that lands here
-            </button>
-          )}
-        </article>
-      );
-    }
+    case "beforeAfter":
+      return <Pick pair={pack.beforeAfter[unit.index]} picked={answered} onPick={onAnswer} />;
     default: {
       // Everything else is the lesson player's own screen.
       const step: Step = unit.kind === "card" || unit.kind === "quiz" ? { kind: unit.kind, i: unit.index } : { kind: unit.kind === "roleplay" || unit.kind === "drill" ? "practice" : unit.kind };

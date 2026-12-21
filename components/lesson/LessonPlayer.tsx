@@ -7,7 +7,12 @@ import type { LessonPack } from "@/lib/content/schemas";
 import { Inline } from "@/components/content/Inline";
 import { HookChoice } from "@/components/lesson/HookChoice";
 import { buttonClass } from "@/components/ui/Button";
-import { buildSteps, blocked, quizScore, SECTION, type Step } from "@/lib/lesson/steps";
+import { afterFirst, shapeOf } from "@/lib/lesson/shape";
+import { Pick } from "@/components/lesson/Pick";
+import { Rehearse } from "@/components/lesson/Rehearse";
+import { Stage } from "@/components/lesson/Stage";
+import { beatsOf } from "@/lib/daily";
+import { buildSteps, blocked, movedStep, pairKey, quizScore, type Step } from "@/lib/lesson/steps";
 import {
   addDrills,
   commitChallenge,
@@ -27,7 +32,7 @@ import { positionOf, savePosition } from "@/lib/store";
 import { usePath } from "@/lib/usePath";
 import { AxisGain } from "@/components/presence/PresenceMap";
 import { Listen } from "@/components/speech/Listen";
-import { cardSaid, doSaid, storySaid } from "@/lib/speech/clips";
+import { cardSaid, doSaid, lessonLine, storySaid } from "@/lib/speech/clips";
 import { plain, speak, stopSpeaking } from "@/lib/speech/device";
 import { dayNumber } from "@/lib/today";
 
@@ -63,12 +68,12 @@ export function LessonPlayer({ pack, meta }: { pack: LessonPack; meta: LessonMet
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time restore from the device
     setP(
       jump >= 0
-        ? { ...saved, done: false, steps: steps.length, step: jump, answers: saved?.answers ?? {}, revealed: saved?.revealed ?? 1, flipped: saved?.flipped ?? [] }
+        ? { ...saved, done: false, steps: steps.length, order: 2, step: jump, answers: saved?.answers ?? {}, revealed: saved?.revealed ?? 1 }
         : saved && !saved.done
-        ? { ...saved, steps: steps.length, step: Math.min(saved.step, steps.length - 1) }
-        : { ...saved, done: false, step: saved?.done ? 0 : startStep(pack.id, steps), steps: steps.length, answers: {}, revealed: 1, flipped: [] }, // again: the completion (completedAt) stays
+        ? { ...saved, steps: steps.length, order: 2, step: saved.order === 2 ? Math.min(saved.step, steps.length - 1) : movedStep(pack, saved.step) }
+        : { ...saved, done: false, step: saved?.done ? 0 : startStep(pack.id, steps), steps: steps.length, order: 2, answers: {}, revealed: 1, beats: 1 }, // again: the completion (completedAt) stays
     );
-  }, [pack.id, steps]);
+  }, [pack, steps]);
 
   const update = useCallback(
     (patch: Partial<LessonProgress>) => {
@@ -83,6 +88,7 @@ export function LessonPlayer({ pack, meta }: { pack: LessonPack; meta: LessonMet
   const step = p ? steps[p.step] : null;
   const isBlocked = !!(p && step && blocked(step, pack, p.answers));
   const compareLeft = step?.kind === "compare" && (p?.revealed ?? 1) < (pack.compare?.rows.length ?? 0);
+  const storyLeft = step?.kind === "story" && (p?.beats ?? 1) < beatsOf(pack.story.body).length + (pack.story.lesson ? 1 : 0);
 
   const finish = useCallback(() => {
     if (!p) return;
@@ -92,6 +98,7 @@ export function LessonPlayer({ pack, meta }: { pack: LessonPack; meta: LessonMet
 
   const next = useCallback(() => {
     if (!p || !step || isBlocked) return;
+    if (storyLeft) return update({ beats: (p.beats ?? 1) + 1 });
     stopSpeaking();
     if (compareLeft) return update({ revealed: (p.revealed ?? 1) + 1 });
     if (p.step >= steps.length - 1) return finish();
@@ -101,7 +108,7 @@ export function LessonPlayer({ pack, meta }: { pack: LessonPack; meta: LessonMet
       const { cardsDone, quizDone } = where.at;
       savePosition({ packId: pack.id, cardsDone: step.kind === "card" ? Math.max(cardsDone, step.i + 1) : cardsDone, quizDone: step.kind === "quiz" ? Math.max(quizDone, step.i + 1) : quizDone });
     }
-  }, [p, step, isBlocked, compareLeft, steps.length, update, finish, where, pack.id]);
+  }, [p, step, isBlocked, compareLeft, storyLeft, steps.length, update, finish, where, pack.id]);
   const back = useCallback(() => {
     if (!p || p.step === 0) return;
     stopSpeaking();
@@ -115,7 +122,9 @@ export function LessonPlayer({ pack, meta }: { pack: LessonPack; meta: LessonMet
 
   const answer = useCallback(
     (i: number) => {
-      if (!p || step?.kind !== "quiz") return;
+      if (!p) return;
+      if (step?.kind === "beforeAfter" && p.answers[pairKey(step.i)] === undefined && i < 2) return update({ answers: { ...p.answers, [pairKey(step.i)]: i } });
+      if (step?.kind !== "quiz") return;
       const q = pack.quiz[step.i];
       if (p.answers[q.id] !== undefined) return;
       update({ answers: { ...p.answers, [q.id]: i } });
@@ -133,10 +142,11 @@ export function LessonPlayer({ pack, meta }: { pack: LessonPack; meta: LessonMet
       } else if (e.key === "ArrowLeft") back();
       else if (e.key === "Escape") router.push("/today");
       else if (step?.kind === "quiz" && /^[1-9]$/.test(e.key)) answer(Number(e.key) - 1);
+      else if (step?.kind === "beforeAfter" && /^[12]$/.test(e.key)) answer((e.key === "1") === afterFirst(pack.beforeAfter[step.i].before) ? 1 : 0);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [next, back, answer, step, router]);
+  }, [next, back, answer, step, router, pack]);
 
   // Swipe: left = next, right = back (cards are "swipeable", §6.4).
   const touch = useRef<{ x: number; y: number } | null>(null);
@@ -150,44 +160,38 @@ export function LessonPlayer({ pack, meta }: { pack: LessonPack; meta: LessonMet
   };
 
   if (!p || !step) return <div className="min-h-dvh bg-bg" aria-busy="true" />;
-  if (p.done) return <Finish pack={pack} p={p} onAgain={() => update({ done: false, step: 0, answers: {}, revealed: 1, flipped: [] })} />;
+  if (p.done) return <Finish pack={pack} p={p} onAgain={() => update({ done: false, step: 0, answers: {}, revealed: 1, beats: 1 })} />;
 
   const label = isBlocked
-    ? "Choose an answer"
+    ? step.kind === "quiz" ? "Choose an answer" : "Pick one"
     : compareLeft
       ? "Next row"
+      : storyLeft
+        ? "Go on"
       : p.step === steps.length - 1
         ? "Finish lesson"
         : "Continue";
 
   return (
-    <div className="flex min-h-dvh flex-col bg-bg">
-      <header className="sticky top-0 z-10 bg-bg/95 backdrop-blur">
+    <Stage pack={pack} kind={step.kind} at={p.step}>
+      <header className="absolute inset-x-0 top-0 z-10 lg:sticky lg:bg-bg/95">
         <div className="mx-auto flex max-w-[760px] items-center gap-3 px-5 pb-2 pt-3">
-          <Link href="/today" aria-label="Leave — your place is kept" className="-ml-2 rounded-control p-2 text-ink-muted hover:text-ink">
+          <Link href="/today" aria-label="Leave — your place is kept" className="-ml-2 grid size-11 place-items-center rounded-full bg-bg/50 hover:bg-surface-muted">
             <X size={22} aria-hidden />
           </Link>
-          <div className="flex-1">
-            <div className="mb-1.5 flex items-baseline justify-between">
-              <span className="tag text-accent">{SECTION[step.kind]}</span>
-              <span className="stat text-[1.05rem] text-ink-muted">
-                {p.step + 1}<span className="text-[0.8rem]">/{steps.length}</span>
-              </span>
-            </div>
-            <div className="h-1.5 overflow-hidden rounded-full bg-surface-muted" role="progressbar" aria-label="Lesson progress" aria-valuemin={0} aria-valuemax={steps.length} aria-valuenow={p.step + 1}>
-              <div className="h-full rounded-full bg-accent transition-[width] duration-200" style={{ width: `${((p.step + 1) / steps.length) * 100}%` }} />
-            </div>
+          <div className="flex flex-1 gap-[3px]" role="progressbar" aria-label="Lesson progress" aria-valuemin={0} aria-valuemax={steps.length} aria-valuenow={p.step + 1}>
+            {steps.map((_, i) => <span key={i} className={`h-1.5 flex-1 rounded-full transition-colors duration-300 ${i <= p.step ? "bg-accent" : "bg-ink/25"}`} />)}
           </div>
         </div>
         {pack.privateScreens && (
-          <p className="mx-auto flex max-w-[760px] items-center gap-1.5 px-5 pb-2 text-[0.78rem] text-ink-muted">
+          <p className="mx-auto flex max-w-[760px] items-center gap-1.5 px-5 pb-2 text-[0.78rem] text-ink">
             <Lock size={13} aria-hidden /> Private lesson · not shareable
           </p>
         )}
       </header>
 
-      <main className="mx-auto flex w-full max-w-[760px] flex-1 flex-col px-5 pb-6 pt-6" onPointerDown={onPointerDown} onPointerUp={onPointerUp}>
-        <div className="flex-1" key={p.step}>
+      <main className="mx-auto flex w-full max-w-[760px] flex-1 flex-col px-5 pb-6 lg:px-12 lg:pt-6" onPointerDown={onPointerDown} onPointerUp={onPointerUp}>
+        <div className="flex flex-1 flex-col lg:justify-center" key={p.step}>
           <StepView step={step} pack={pack} p={p} meta={meta} update={update} answer={answer} />
         </div>
         <div className="sticky bottom-0 -mx-5 mt-8 flex gap-2 bg-gradient-to-t from-bg via-bg to-transparent px-5 pb-[max(env(safe-area-inset-bottom),14px)] pt-5">
@@ -196,16 +200,16 @@ export function LessonPlayer({ pack, meta }: { pack: LessonPack; meta: LessonMet
               ←
             </button>
           )}
-          <button type="button" onClick={next} disabled={isBlocked} className={buttonClass("primary", "flex-1")}>
+          <button type="button" onClick={next} disabled={isBlocked} className={buttonClass(step.kind === "practice" ? "secondary" : "primary", "flex-1")}>
             {label}
           </button>
         </div>
       </main>
-    </div>
+    </Stage>
   );
 }
 
-const H1 = ({ children }: { children: React.ReactNode }) => <h1 className="mb-5 text-[2.1rem] lg:text-[2.6rem]">{children}</h1>;
+const H1 = ({ children }: { children: React.ReactNode }) => <h1 className="mb-5 text-[2.5rem] lg:text-[3.2rem]">{children}</h1>;
 const Body = ({ children }: { children: React.ReactNode }) => <div className="space-y-3.5 text-[1.05rem] leading-relaxed">{children}</div>;
 
 export function StepView({
@@ -223,7 +227,6 @@ export function StepView({
   update: (x: Partial<LessonProgress>) => void;
   answer: (i: number) => void;
 }) {
-  const [open, setOpen] = useState(false);
   switch (step.kind) {
     case "private":
       return (
@@ -237,12 +240,12 @@ export function StepView({
     case "hook":
       return (
         <article>
-          <p className="tag mb-3">
+          <p className="tag rise mb-3 text-accent">
             {meta ? `${meta.itemNoun} ${pack.itemId} · ${meta.levelLabel}` : "Where we are"}
           </p>
-          <H1>{pack.title}</H1>
+          <h1 className="rise mb-5 text-[3.4rem] !leading-[0.9] lg:text-[4.6rem]">{pack.title}</h1>
           {pack.hook.quote && (
-            <blockquote className="rounded-card bg-surface p-5 text-[1.15rem] leading-relaxed">
+            <blockquote className="rise border-l-4 border-accent pl-4 text-[1.2rem] leading-relaxed [animation-delay:200ms]">
               <Inline text={pack.hook.quote} />
             </blockquote>
           )}
@@ -252,52 +255,44 @@ export function StepView({
 
     case "card": {
       const c = pack.cards[step.i];
+      const parts = shapeOf(c.body);
+      const lines = [cardSaid(pack, step.i), doSaid(pack, step.i)].filter((x) => x !== null);
+      let k = 0;
+      const wait = () => ({ animationDelay: `${120 + 110 * k++}ms` });
       return (
         <article>
           <div className="mb-3 flex items-center justify-between">
-            <p className="tag">
-              Card {step.i + 1} of {pack.cards.length}
-            </p>
-            <Listen key={step.i} label="Listen to this card" lines={[cardSaid(pack, step.i), doSaid(pack, step.i)].filter((x) => x !== null)} />
+            <p className="tag text-ink">Card {step.i + 1} of {pack.cards.length}</p>
+            <Listen key={step.i} label="Listen to this card" lines={lines} />
           </div>
-          <H1>
-            <Inline text={c.title.replace(/\.$/, "")} />
-          </H1>
-          <Body>
-            {c.body.map((b, i) => (
-              <p key={i}>
-                <Inline text={b} />
-              </p>
-            ))}
+          <H1><Inline text={c.title.replace(/\.$/, "")} /></H1>
+          <div className="space-y-4 text-[1.08rem] leading-relaxed">
+            {parts.map((x, i) =>
+              x.kind === "steps" ? (
+                <ol key={i} className="space-y-2">
+                  {x.items.map((t, n) => (
+                    <li key={n} className="rise flex items-start gap-4 rounded-card bg-surface p-4" style={wait()}>
+                      <span className="stat text-[2rem] text-accent">{n + 1}</span>
+                      <span className="pt-0.5"><Inline text={t} /></span>
+                    </li>
+                  ))}
+                </ol>
+              ) : x.kind === "say" ? (
+                <p key={i} className="rise ml-6 rounded-[22px] rounded-br-[6px] bg-accent p-4 px-5 text-[1.2rem] font-semibold leading-snug text-accent-ink" style={wait()}><Inline text={x.text} /></p>
+              ) : (
+                <p key={i} className={`rise ${x.kind === "lead" ? "text-[1.4rem] font-semibold leading-snug" : "text-ink/80"}`} style={wait()}><Inline text={x.text} /></p>
+              ),
+            )}
             {c.bullets.length > 0 && (
               <ul className="space-y-2">
-                {c.bullets.map((b, i) => (
-                  <li key={i} className="flex gap-3">
-                    <span aria-hidden className="mt-2.5 size-1.5 shrink-0 rounded-full bg-accent" />
-                    <span>
-                      <Inline text={b} />
-                    </span>
-                  </li>
-                ))}
+                {c.bullets.map((b, i) => <li key={i} className="rise rounded-card border-l-4 border-accent bg-surface p-4" style={wait()}><Inline text={b} /></li>)}
               </ul>
             )}
-            {c.table && <Table columns={c.table.columns} rows={c.table.rows} />}
-          </Body>
-          {c.whatToDo && (
-            <div className="mt-6 overflow-hidden rounded-card bg-lens-tint">
-              <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} className="flex w-full items-center justify-between px-5 py-4 text-left">
-                <span className="tag text-accent">What to do</span>
-                <span aria-hidden className="stat text-[1.4rem] text-accent">
-                  {open ? "−" : "+"}
-                </span>
-              </button>
-              {open && (
-                <p className="px-5 pb-5 text-[1.05rem]">
-                  <Inline text={c.whatToDo} />
-                </p>
-              )}
-            </div>
-          )}
+            {c.table && <Decode key={step.i} columns={c.table.columns} rows={c.table.rows} />}
+            {c.whatToDo && (
+              <p className="rise rounded-card bg-lens-tint p-5 font-semibold" style={wait()}><span className="tag mb-1.5 block text-accent">What to do</span><Inline text={c.whatToDo} /></p>
+            )}
+          </div>
         </article>
       );
     }
@@ -305,13 +300,33 @@ export function StepView({
     case "compare": {
       const cmp = pack.compare!;
       const shown = Math.min(p.revealed ?? 1, cmp.rows.length);
+      const [cur, ...past] = cmp.rows.slice(0, shown).reverse();
+      const last = cmp.columns.length - 1;
       return (
         <article>
-          <H1>{cmp.kind === "their-norm" ? "Their norm vs yours" : "Back home vs here"}</H1>
-          <Table columns={cmp.columns} rows={cmp.rows.slice(0, shown)} />
-          <p className="tag mt-4">
-            {shown} of {cmp.rows.length}
-          </p>
+          <div className="mb-5 flex items-end justify-between gap-4">
+            <h1 className="text-[2.5rem] lg:text-[3.2rem]">{cmp.kind === "their-norm" ? "Their norm vs yours" : "Back home vs here"}</h1>
+            <span className="stat text-[1.6rem] text-accent">{shown}<span className="text-[1rem] text-ink-muted">/{cmp.rows.length}</span></span>
+          </div>
+          <div key={shown}>
+            {cur.slice(0, last).map((c, j) => (
+              <div key={j} className={`rise bg-surface-muted p-5 ${j ? "" : "rounded-t-[22px]"} ${j ? "border-t border-line" : ""}`} style={{ animationDelay: `${j * 100}ms` }}>
+                <p className="tag mb-1.5">{cmp.columns[j]}</p>
+                <p className={j ? "" : "text-[1.4rem] font-semibold leading-snug"}><Inline text={c} /></p>
+              </div>
+            ))}
+            <div className="rise rounded-b-[22px] bg-accent p-5 text-accent-ink" style={{ animationDelay: `${150 + last * 100}ms` }}>
+              <p className="tag mb-1.5 !text-accent-ink">{cmp.columns[last]}</p>
+              <p className="text-[1.6rem] font-bold leading-tight"><Inline text={cur[last]} /></p>
+            </div>
+          </div>
+          {past.length > 0 && (
+            <ul className="mt-5 divide-y divide-line">
+              {past.map((r, i) => (
+                <li key={i} className="grid grid-cols-2 gap-4 py-3 text-[0.95rem]"><span className="text-ink-muted"><Inline text={r[0]} /></span><span className="font-semibold"><Inline text={r[last]} /></span></li>
+              ))}
+            </ul>
+          )}
         </article>
       );
     }
@@ -319,70 +334,31 @@ export function StepView({
     case "phrases":
       return <Phrases pack={pack} />;
 
-    case "beforeAfter": {
-      const flipped = new Set(p.flipped ?? []);
-      return (
-        <article>
-          <H1>How it’s read here</H1>
-          <ul className="space-y-3">
-            {pack.beforeAfter.map((b, i) => (
-              <li key={i}>
-                <button
-                  type="button"
-                  onClick={() => !flipped.has(i) && update({ flipped: [...flipped, i] })}
-                  aria-pressed={flipped.has(i)}
-                  className={`w-full rounded-card p-5 text-left transition-colors ${flipped.has(i) ? "bg-lens-tint" : "bg-surface hover:bg-surface-muted"}`}
-                >
-                  <span className="tag mb-1 block">Before</span>
-                  <span className="block text-[1.05rem]">
-                    <Inline text={b.before} />
-                  </span>
-                  {flipped.has(i) ? (
-                    <>
-                      <span className="tag mb-1 mt-4 block text-accent">After</span>
-                      <span className="block text-[1.05rem]">
-                        <Inline text={b.after} />
-                      </span>
-                      {b.note && (
-                        <span className="mt-2 block text-[0.92rem] text-ink-muted">
-                          <Inline text={b.note} />
-                        </span>
-                      )}
-                    </>
-                  ) : (
-                    <span className="mt-3 block text-[0.85rem] font-bold uppercase tracking-[0.08em] text-accent">Tap to flip →</span>
-                  )}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </article>
-      );
-    }
+    case "beforeAfter":
+      return <Pick pair={pack.beforeAfter[step.i]} picked={p.answers[pairKey(step.i)]} onPick={answer} />;
 
-    case "story":
+    case "story": {
+      const beats = beatsOf(pack.story.body);
+      const n = p.beats ?? (p.revealed === 99 ? 99 : 1); // a short session shows the whole story
       return (
         <article>
           <div className="mb-3 flex items-center justify-between">
-            <p className="tag">Composite story</p>
-            <Listen label="Listen to this story" lines={storySaid(pack)} />
+            <p className="tag text-ink">Composite story</p>
+            <Listen label="Listen to this story" lines={storySaid(pack)} onLine={(i) => i > n && update({ beats: i })} />
           </div>
           <H1>{pack.story.title}</H1>
           {pack.story.videoUrl && <video src={pack.story.videoUrl} controls className="mb-5 w-full rounded-card" />}
-          <Body>
-            {pack.story.body.map((b, i) => (
-              <p key={i}>
-                <Inline text={b} />
-              </p>
+          <div className="space-y-3.5" aria-live="polite">
+            {beats.slice(0, n).map((b, i) => (
+              <p key={i} className={`rise leading-relaxed transition-colors duration-500 ${n > beats.length || i === n - 1 ? "text-[1.2rem] text-ink" : "text-[1.08rem] text-ink-muted"}`}><Inline text={b} /></p>
             ))}
-          </Body>
-          {pack.story.lesson && (
-            <p className="mt-6 rounded-card bg-lens-tint p-5 text-[1.1rem] font-semibold">
-              <Inline text={pack.story.lesson} />
-            </p>
+          </div>
+          {pack.story.lesson && n > beats.length && (
+            <p className="pop mt-6 rounded-[22px] bg-accent p-5 text-[1.3rem] font-bold leading-snug text-accent-ink"><Inline text={lessonLine(pack)} /></p>
           )}
         </article>
       );
+    }
 
     case "quiz": {
       const q = pack.quiz[step.i];
@@ -390,20 +366,23 @@ export function StepView({
       const done = chosen !== undefined;
       return (
         <article>
-          <p className="tag mb-3">
-            Question {step.i + 1} of {pack.quiz.length}
-          </p>
-          <h1 className="mb-6 text-[1.9rem] normal-case lg:text-[2.2rem]">
+          <div className="mb-4 flex items-center justify-between">
+            <p className="tag text-ink">Question {step.i + 1} of {pack.quiz.length}</p>
+            <p aria-hidden className="flex gap-1.5">
+              {pack.quiz.map((x, i) => <span key={i} className={`size-3 rounded-full ${p.answers[x.id] === undefined ? (i === step.i ? "ring-2 ring-accent" : "bg-surface-muted") : p.answers[x.id] === x.answerIndex ? "bg-accent" : "bg-ink-muted"}`} />)}
+            </p>
+          </div>
+          <h1 className="mb-6 text-[2.1rem] normal-case lg:text-[2.7rem]">
             <Inline text={q.question} />
           </h1>
           <ul className="space-y-2.5">
             {q.options.map((o, i) => {
               const right = i === q.answerIndex;
-              const tone = !done ? "bg-surface hover:bg-surface-muted" : right ? "bg-lens-tint ring-2 ring-accent" : i === chosen ? "bg-surface ring-2 ring-danger" : "bg-surface opacity-50";
+              const tone = !done ? "bg-surface hover:bg-surface-muted" : right ? "pop bg-accent font-semibold text-accent-ink" : i === chosen ? "bg-surface ring-2 ring-ink-muted" : "bg-surface opacity-40";
               return (
-                <li key={i}>
-                  <button type="button" disabled={done} onClick={() => answer(i)} className={`flex min-h-14 w-full items-center gap-4 rounded-card px-4 py-3.5 text-left text-[1.02rem] ${tone}`}>
-                    <span className={`stat grid size-8 shrink-0 place-items-center rounded-full text-[1.1rem] ${done && right ? "bg-accent text-accent-ink" : "bg-surface-muted text-ink-muted"}`}>
+                <li key={i} className="rise" style={{ animationDelay: `${i * 70}ms` }}>
+                  <button type="button" disabled={done} onClick={() => { navigator.vibrate?.(12); answer(i); }} className={`flex min-h-16 w-full items-center gap-4 rounded-card px-4 py-4 text-left text-[1.08rem] ${tone}`}>
+                    <span className={`stat grid size-8 shrink-0 place-items-center rounded-full text-[1.1rem] ${done && right ? "bg-accent-ink text-accent" : "bg-surface-muted text-ink-muted"}`}>
                       {done && right ? <Check size={16} aria-label="Right answer" /> : i + 1}
                     </span>
                     <Inline text={o} />
@@ -413,7 +392,7 @@ export function StepView({
             })}
           </ul>
           <p role="status" className="mt-5 min-h-6">
-            {done && (chosen === q.answerIndex ? <span className="stat mr-2 text-[1.3rem] text-accent">RIGHT.</span> : <span className="stat mr-2 text-[1.3rem]">HOW IT’S READ HERE:</span>)}
+            {done && (chosen === q.answerIndex ? <span className="pop stat mr-2 inline-block text-[2.4rem] text-accent">RIGHT.</span> : <span className="stat mr-2 text-[1.3rem]">{q.why ? "HOW IT’S READ HERE:" : "THIS IS HOW IT’S READ HERE."}</span>)}
             {done && q.why && (
               <span className="text-ink-muted">
                 <Inline text={q.why} />
@@ -425,25 +404,7 @@ export function StepView({
     }
 
     case "practice":
-      return pack.roleplay ? (
-        <article>
-          <p className="tag mb-3">Role-play brief</p>
-          <H1>Rehearse it</H1>
-          <dl className="grid gap-3 sm:grid-cols-2">
-            <Field label="Scene" text={pack.roleplay.scene} wide />
-            <Field label="Your goal" text={pack.roleplay.goal} />
-            {pack.roleplay.persona && <Field label="You’re talking to" text={pack.roleplay.persona} />}
-            {pack.roleplay.twist && <Field label="Twist" text={pack.roleplay.twist} />}
-            {pack.roleplay.pass && <Field label="You pass when" text={pack.roleplay.pass} />}
-          </dl>
-          {pack.roleplay.openingLine && (
-            <button type="button" onClick={() => speak(plain(pack.roleplay!.openingLine!))} className={buttonClass("secondary", "mt-5")}>
-              <Volume2 size={18} aria-hidden /> Hear the opening line
-            </button>
-          )}
-          <p className="mt-5 text-[0.92rem] text-ink-muted">The live, scored role-play arrives soon. Run it out loud once now.</p>
-        </article>
-      ) : (
+      return pack.roleplay ? <Rehearse key={pack.id} pack={pack} /> : (
         <article>
           <p className="tag mb-3">Drill</p>
           <H1>Do the drill</H1>
@@ -483,35 +444,25 @@ export function StepView({
   }
 }
 
-function Field({ label, text, wide }: { label: string; text: string; wide?: boolean }) {
+/** "They say → they mean": guess, then tap. One at a time or all, your pace. */
+function Decode({ columns, rows }: { columns: string[]; rows: string[][] }) {
+  const [open, setOpen] = useState<number[]>([]);
   return (
-    <div className={`rounded-card bg-surface p-4 ${wide ? "sm:col-span-2" : ""}`}>
-      <dt className="tag mb-1">{label}</dt>
-      <dd>
-        <Inline text={text} />
-      </dd>
-    </div>
-  );
-}
-
-const COLS: Record<number, string> = { 2: "lg:grid-cols-2", 3: "lg:grid-cols-3", 4: "lg:grid-cols-4" };
-
-/** Stacked pairs on a phone; the full table as a grid on desktop (§6.4). */
-function Table({ columns, rows }: { columns: string[]; rows: string[][] }) {
-  return (
-    <div className="space-y-2.5">
-      {rows.map((r, i) => (
-        <div key={i} className={`grid gap-px overflow-hidden rounded-card bg-line ${COLS[r.length] ?? ""}`}>
-          {r.map((c, j) => (
-            <div key={j} className={`px-4 py-3 ${j === r.length - 1 && r.length > 1 ? "bg-lens-tint" : "bg-surface"}`}>
-              <p className={`tag mb-0.5 ${j === r.length - 1 && r.length > 1 ? "text-accent" : ""}`}>{columns[j]}</p>
-              <p>
-                <Inline text={c} />
-              </p>
-            </div>
-          ))}
-        </div>
-      ))}
+    <div>
+      <p className="mb-2 flex justify-between"><span className="tag">{columns[0]}</span><span className="tag text-accent">Guess, then tap</span></p>
+      <ul className="space-y-2">
+        {rows.map((r, i) => {
+          const on = open.includes(i);
+          return (
+            <li key={i}>
+              <button type="button" aria-expanded={on} onClick={() => !on && setOpen([...open, i])} className={`w-full rounded-card p-4 text-left ${on ? "bg-lens-tint" : "bg-surface hover:bg-surface-muted"}`}>
+                <span className="flex items-center justify-between gap-3 font-semibold"><span><Inline text={r[0]} /></span>{!on && <span aria-hidden className="stat text-[1.5rem] text-accent">?</span>}</span>
+                {on && r.slice(1).map((c, j) => <span key={j} className="rise mt-2 block"><span className="tag mr-2">{columns[j + 1]}</span><span className="font-semibold text-accent"><Inline text={c} /></span></span>)}
+              </button>
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 }
@@ -526,9 +477,12 @@ function Phrases({ pack }: { pack: LessonPack }) {
         {pack.phrases.map((ph, i) => {
           const on = has(ph.text);
           return (
-            <li key={i} className="flex items-start gap-2 rounded-card bg-surface p-3 pl-4">
+            <li key={i} className="rise flex items-center gap-3 rounded-[22px] rounded-bl-[6px] bg-surface p-3" style={{ animationDelay: `${i * 70}ms` }}>
+              <button type="button" onClick={() => speak(plain(ph.text))} aria-label={`Hear: ${plain(ph.text)}`} className="grid size-12 shrink-0 place-items-center rounded-full bg-accent text-accent-ink active:scale-95">
+                <Volume2 size={20} aria-hidden />
+              </button>
               <div className="min-w-0 flex-1 py-1">
-                <p className="text-[1.05rem] font-medium">
+                <p className="text-[1.12rem] font-semibold leading-snug">
                   <Inline text={ph.text} />
                 </p>
                 {ph.note && (
@@ -537,9 +491,6 @@ function Phrases({ pack }: { pack: LessonPack }) {
                   </p>
                 )}
               </div>
-              <button type="button" onClick={() => speak(plain(ph.text))} aria-label={`Hear: ${plain(ph.text)}`} className="grid size-11 shrink-0 place-items-center rounded-control text-ink-muted hover:bg-surface-muted hover:text-ink">
-                <Volume2 size={19} aria-hidden />
-              </button>
               <button
                 type="button"
                 onClick={() => togglePhrase({ text: ph.text, packId: pack.id })}
@@ -565,7 +516,7 @@ function Assignment({ pack }: { pack: LessonPack }) {
     <article>
       <p className="tag mb-3">{pack.assignment.heading}</p>
       <H1>This week</H1>
-      <div className="rounded-card bg-surface p-5 text-[1.1rem]">
+      <div className="rise rounded-[22px] bg-surface p-5 text-[1.25rem] font-semibold leading-snug">
         {pack.assignment.text.map((t, i) => (
           <p key={i} className={i ? "mt-3" : ""}>
             <Inline text={t} />
@@ -573,7 +524,7 @@ function Assignment({ pack }: { pack: LessonPack }) {
         ))}
       </div>
       {c ? (
-        <p className="mt-5 flex items-center gap-2 font-semibold text-accent" role="status">
+        <p className="pop mt-5 flex items-center gap-2 font-semibold text-accent" role="status">
           <Check size={18} aria-hidden /> Committed. It’s on Today until you log it.
         </p>
       ) : (
@@ -642,11 +593,11 @@ function Finish({ pack, p, onAgain }: { pack: LessonPack; p: LessonProgress; onA
   const s = usePath();
   const nxt = s.ready ? s.path.find((x) => x.id === s.at.packId && x.itemId !== pack.itemId) : null;
   return (
-    <div className="flex min-h-dvh flex-col bg-bg">
-      <main className="mx-auto flex w-full max-w-[760px] flex-1 flex-col justify-center px-5 py-10">
-        <p className="tag mb-3 text-accent">Lesson complete</p>
-        <h1 className="mb-8 text-[2.6rem] lg:text-[3.4rem]">{pack.title}</h1>
-        <div className="mb-8 grid grid-cols-2 gap-3">
+    <Stage pack={pack} kind="finish" at={3}>
+      <main className="mx-auto flex w-full max-w-[760px] flex-1 flex-col justify-end px-5 pb-10 lg:justify-center lg:px-12">
+        <p className="tag rise mb-3 text-accent">Lesson complete</p>
+        <h1 className="rise mb-8 text-[3.2rem] !leading-[0.9] lg:text-[4.4rem]">{pack.title}</h1>
+        <div className="pop mb-8 grid grid-cols-2 gap-3">
           <div className="rounded-card bg-surface p-5">
             <p className="stat text-[3rem] text-accent">
               {p.quizRight ?? 0}
@@ -668,6 +619,6 @@ function Finish({ pack, p, onAgain }: { pack: LessonPack; p: LessonProgress; onA
           <button type="button" onClick={onAgain} className={buttonClass("ghost", "w-full")}>Do it again</button>
         </div>
       </main>
-    </div>
+    </Stage>
   );
 }

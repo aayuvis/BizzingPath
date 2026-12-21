@@ -55,6 +55,9 @@ describe("the Daily", () => {
     expect([...lv(4)]).toEqual(["L2", "L3", "L4"]);
     expect([...lv(0)]).toEqual(["L0", "L1", "L2"]);
   });
+  it("no story is ever cut in the middle of what someone says", () => {
+    for (const p of LENSES.flatMap((l) => loadPath(l))) for (const b of beatsOf(p.story.body)) expect(b.split("“").length, `${p.id}: ${b}`).toBe(b.split("”").length);
+  });
   it("beats keep quotations whole and titles together", () => {
     expect(beatsOf(["Ms. Lee said “Fine. Go.” " + "Then she left the long meeting early that day. ".repeat(4).trim()])[0]).toMatch(/^Ms\. Lee/);
   });

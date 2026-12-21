@@ -121,7 +121,7 @@ describe("lesson steps", () => {
   const load = (f: string) => JSON.parse(readFileSync(`content/packs/${f}.json`, "utf8"));
   it("cover every section of the two acceptance packs, in order", () => {
     const k = (f: string) => buildSteps(load(f)).map((s) => s.kind);
-    expect([...new Set(k("IN/L0/IN-L0-0.3"))]).toEqual(["hook", "card", "compare", "phrases", "beforeAfter", "story", "quiz", "practice", "drills", "assignment", "checkpoint"]);
+    expect([...new Set(k("IN/L0/IN-L0-0.3"))]).toEqual(["hook", "card", "beforeAfter", "compare", "phrases", "story", "quiz", "practice", "drills", "assignment", "checkpoint"]);
     expect(k("JP/L1/JP-L1-1.4").filter((x) => x === "quiz")).toHaveLength(5);
   });
   it("private packs open with the private screen", () => expect(buildSteps(load("KR/L0/KR-L0-0.7"))[0].kind).toBe("private"));

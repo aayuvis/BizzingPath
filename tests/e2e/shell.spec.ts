@@ -82,7 +82,7 @@ test("a coffee break plays by keyboard, finishes, and moves you along the path",
   for (let i = 0; i < 24; i++) {
     if (await page.getByRole("link", { name: "Back to Today" }).isVisible()) break;
     if (await page.getByRole("button", { name: "Choose an answer" }).isVisible()) await page.keyboard.press("1");
-    else if (await page.getByRole("button", { name: "Show the version that lands here" }).isVisible()) await page.keyboard.press(" ");
+    else if (await page.getByRole("button", { name: "Pick one" }).isVisible()) await page.keyboard.press("2");
     await page.keyboard.press("ArrowRight");
   }
   await expect(page.getByRole("link", { name: "Back to Today" })).toBeVisible();

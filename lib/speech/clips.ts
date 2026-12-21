@@ -4,7 +4,7 @@
  * doesn't. Change a lesson's text and its id changes: the old clip is simply unused.
  */
 import type { LessonPack } from "../content/schemas";
-import { beatsOf, comebackOf } from "../daily";
+import { beatsOf, faceFor, rolesOf } from "../daily";
 import { plain } from "../text";
 
 export const NARRATOR = "narrator";
@@ -35,14 +35,13 @@ export const lessonLine = (p: LessonPack) => (p.story.lesson ?? "").replace(/^./
 
 export function clipsOf(p: LessonPack): { text: string; voice: Voice }[] {
   const n = (text: string | null) => (text ? [{ text, voice: NARRATOR as Voice }] : []);
-  const c = comebackOf(p);
   return [
     ...n(titleSaid(p)),
     ...n(p.hook.quote && plain(p.hook.quote)),
     ...p.cards.flatMap((_, i) => [...n(cardSaid(p, i)), ...n(doSaid(p, i))]),
     ...storySaid(p).flatMap(n),
     ...p.phrases.flatMap((x) => n(plain(x.text))),
-    ...(c ? [{ text: plain(c.says), voice: c.face as Voice }] : []),
+    ...rolesOf(p).map((x) => ({ text: plain(x), voice: faceFor(p) as Voice })),
   ];
 }
 /** App chrome that drive mode says between lessons. */
