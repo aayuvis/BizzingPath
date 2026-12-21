@@ -10,9 +10,10 @@
     "content": "tsx scripts/convert-docs.ts",
     "content:check": "tsx scripts/validate-content.ts",
     "test": "vitest run",
-    "e2e": "ADMIN_BUILD=1 next build && playwright test --trace off",
+    "e2e": "ADMIN_BUILD=1 npm run build && playwright test --trace off",
     "typecheck": "tsc --noEmit",
     "prebuild": "tsx scripts/emit-paths.ts && tsx scripts/emit-version.ts",
+    "postbuild": "tsx scripts/postbuild.ts",
     "deploy": "./deploy.sh"
   },
   "dependencies": {

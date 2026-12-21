@@ -5,6 +5,7 @@ const store = (page: Page, k: string) => page.evaluate((x) => JSON.parse(localSt
 test("a first visit finds the start by tap, and the plan answers what was picked", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
+  page.on("response", (r) => void (r.status() >= 400 && errors.push(`${r.status()} ${r.url()}`)));
   await page.goto("/");
   await page.waitForURL(/\/start/);
   for (const t of ["China", "2 years or more", "Individual contributor"]) await page.getByRole("button", { name: t }).click();
