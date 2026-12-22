@@ -60,6 +60,9 @@ function play(src: string, rate: number): Promise<boolean> {
   });
 }
 
+/** Where the clip being spoken is, in ms; null when none is playing. */
+export const heardAt = () => (el && settle && !el.paused && el.currentTime > 0 ? el.currentTime * 1000 : null);
+
 /** Fetch the next lines early, so a tunnel doesn't stop a drive. */
 export async function preload(texts: string[]) {
   const have = await clips();

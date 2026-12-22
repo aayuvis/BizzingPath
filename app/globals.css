@@ -115,3 +115,10 @@ h1, h2, h3 {
 .film-bar::-moz-range-progress { height: 5px; border-radius: 3px; background: var(--accent); }
 .film-bar::-moz-range-thumb { width: 18px; height: 18px; border: 0; border-radius: 50%; background: var(--accent); }
 @media (prefers-reduced-motion: reduce) { .film-pan, .film-jit { animation: none; } }
+
+/* the drawn mouth: air moves, the voice hums */
+.mouth-air { animation: mouth-air 0.5s linear infinite; }
+.mouth-hum { animation: mouth-hum 0.36s ease-in-out infinite alternate; }
+@keyframes mouth-air { to { stroke-dashoffset: -48; } }
+@keyframes mouth-hum { from { opacity: 0.25; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .mouth-air, .mouth-hum { animation: none; } }

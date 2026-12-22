@@ -1,12 +1,14 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Turtle, Volume2, X } from "lucide-react";
+import { Volume2, X } from "lucide-react";
 import { buttonClass } from "@/components/ui/Button";
-import { COACH, BANK, type Word } from "@/lib/accent/data";
+import { BANK, COACH, type Word } from "@/lib/accent/data";
 import { LENS_LABEL } from "@/lib/content/labels";
 import type { Lens } from "@/lib/content/schemas";
 import { speak, stopSpeaking, warm } from "@/lib/speech/device";
+import { watchIn } from "@/lib/accent/mouth";
 import { Beats } from "./Beats";
+import { MouthStage, useMouth } from "./MouthPlayer";
 import { SayIt } from "./SayIt";
 
 /** Word by word: hear it, see where yours may differ, say it, compare. */
@@ -55,25 +57,21 @@ export function WordRun({ words, lens, onSaid, onClose }: { words: Word[]; lens:
 function Card({ w, lens, onNext }: { w: Word; lens: Lens; onNext: (ok: boolean) => void }) {
   const [tried, setTried] = useState(false);
   const h = w.heard[lens];
-  const sound = BANK.sounds.find((s) => s.key === h.sound)!;
+  const mouth = useMouth(w.word, watchIn(w.phones, w.stress, h.as ? BANK.watch[h.sound] : [], !!h.as && h.sound === "end"));
   return (
     <div className="rise flex flex-1 flex-col">
       <h1 className="mb-4 break-words text-[2.5rem]">{w.word}</h1>
       <Beats say={w.say} stress={w.stress} />
-      <div className="mt-5 flex gap-2.5">
-        <button type="button" onClick={() => void speak(w.word, 1, COACH)} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-surface-muted px-5 font-bold text-accent"><Volume2 size={20} aria-hidden />Hear it</button>
-        <button type="button" onClick={() => void speak(w.word, 0.6, COACH)} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-surface-muted px-5 font-bold text-accent"><Turtle size={20} aria-hidden />Slow</button>
-      </div>
-      <div className="mt-5 rounded-card bg-surface p-5">
-        {h.as && <p className="mb-3"><span className="tag block">Often heard from {LENS_LABEL[lens]}</span><span className="mt-1 block text-[1.25rem] font-semibold text-ink-muted">{h.as}</span></p>}
+      {h.as && <p className="mt-3 text-[1rem] text-ink-muted">Often heard from {LENS_LABEL[lens]}: <strong className="whitespace-nowrap text-ink">{h.as}</strong></p>}
+      <MouthStage mouth={mouth} phones={w.phones} onStop={stopSpeaking} />
+      <div className="mt-3 rounded-card bg-surface p-5">
         <p className="text-[1.15rem] font-semibold leading-snug">{w.fix}</p>
-        {sound.key !== "stress" && h.as && <p className="mt-3 border-t border-line pt-3 text-[0.98rem] text-ink-muted"><strong className="text-ink">{sound.title}.</strong> {sound.how}</p>}
       </div>
       <button type="button" onClick={() => void speak(w.sentence, 1, COACH)} className="mt-3 flex min-h-14 items-center gap-3 rounded-card bg-surface p-4 text-left">
         <Volume2 size={20} aria-hidden className="shrink-0 text-accent" /><span className="text-[1.05rem]">{w.sentence}</span>
       </button>
-      <div className="mt-auto pt-5">
-        <SayIt word={w} onTake={() => setTried(true)} />
+      <div className="sticky bottom-0 -mx-5 [@media(max-height:700px)]:static mt-auto bg-gradient-to-t from-bg from-80% to-transparent px-5 pb-1 pt-6">
+        <SayIt word={w} onCoach={() => void mouth.play(1)} onTake={() => setTried(true)} />
         {tried && (
           <div className="rise mt-3 grid grid-cols-2 gap-2.5">
             <button type="button" onClick={() => onNext(false)} className={buttonClass("secondary", "min-h-14")}>Not yet</button>

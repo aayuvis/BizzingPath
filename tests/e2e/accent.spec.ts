@@ -54,3 +54,19 @@ test("with the microphone refused, the word can still be judged", async ({ page 
   await expect(page.getByText(/microphone is off/)).toBeVisible();
   await expect(page.getByRole("button", { name: "Got it" })).toBeVisible();
 });
+
+test("the mouth moves with the coach, and holds any sound that is tapped", async ({ page }) => {
+  await page.goto("/accent");
+  await page.getByRole("button", { name: "Strategy", exact: true }).click();
+  await page.locator("main li button", { hasText: "strategy" }).last().click();
+  const tongue = () => page.getByRole("img", { name: /Side view/ }).innerHTML();
+  const sounds = page.getByRole("group", { name: "Sounds" }).getByRole("button");
+  await expect(sounds).toHaveCount(8);
+  const before = await tongue();
+  await page.getByRole("button", { name: "Slow" }).click();
+  await expect(sounds.nth(2)).toHaveAttribute("aria-pressed", "true"); // it has got to the r
+  expect(await tongue()).not.toBe(before);
+  await sounds.nth(1).click();
+  await expect(page.getByText(/Tip behind the top teeth/)).toBeVisible();
+  await expect(sounds.nth(1)).toHaveAttribute("aria-pressed", "true");
+});

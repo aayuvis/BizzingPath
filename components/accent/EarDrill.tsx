@@ -2,8 +2,10 @@
 import { useCallback, useEffect, useState } from "react";
 import { Volume2, X } from "lucide-react";
 import { buttonClass } from "@/components/ui/Button";
-import { COACH, type Sound } from "@/lib/accent/data";
+import { COACH, phonesOf, type Sound } from "@/lib/accent/data";
+import { partAt } from "@/lib/accent/mouth";
 import { speak, stopSpeaking, warm } from "@/lib/speech/device";
+import { MouthCard } from "./MouthPlayer";
 
 const ROUNDS = 8;
 const deal = (s: Sound) => {
@@ -48,16 +50,18 @@ export function EarDrill({ sound, onDone, onClose }: { sound: Sound; onDone: (sc
         </header>
         {at < 0 ? (
           <div className="flex flex-1 flex-col">
-            <h1 className="text-[3.2rem]">{sound.title}</h1>
-            <p className="mt-6 rounded-card bg-surface p-5 text-[1.2rem] font-semibold leading-snug">{sound.how}</p>
-            <p className="mt-3 rounded-card bg-lens-tint p-5 text-[1.1rem]">{sound.trick}</p>
+            <h1 className="text-[2.6rem]">{sound.title}</h1>
+            <div className={`mt-4 grid items-start gap-3 ${sound.demo.length > 1 ? "grid-cols-2" : ""}`}>{sound.demo.map((d) => <MouthCard key={d.word} word={d.word} at={phonesOf(d.word).indexOf(d.hold)} tip slow />)}</div>
+            <p className="mt-3 rounded-card bg-surface p-5 text-[1.1rem] font-semibold leading-snug">{sound.how}</p>
+            <p className="mb-5 mt-3 rounded-card bg-lens-tint p-5 text-[1.05rem]">{sound.trick}</p>
             {sound.pairs.length > 0
               ? <button type="button" onClick={() => go(0)} className={buttonClass("primary", "mt-auto min-h-14 w-full")}>Can you hear it?</button>
               : <button type="button" onClick={onClose} className={buttonClass("primary", "mt-auto min-h-14 w-full")}>Got it</button>}
           </div>
         ) : r ? (
           <div key={at} className="rise flex flex-1 flex-col">
-            <button type="button" onClick={() => say(r.pair[r.said])} aria-label="Hear it again" className="mx-auto my-auto grid size-36 place-items-center rounded-full bg-accent text-accent-ink"><Volume2 size={60} aria-hidden /></button>
+            {pick !== null && <div className="my-auto grid grid-cols-2 gap-3 pb-3">{r.pair.map((w, i) => <MouthCard key={w} word={w} at={partAt(...r.pair)[i]} tip slow />)}</div>}
+            {pick === null && <button type="button" onClick={() => say(r.pair[r.said])} aria-label="Hear it again" className="mx-auto my-auto grid size-36 place-items-center rounded-full bg-accent text-accent-ink"><Volume2 size={60} aria-hidden /></button>}
             <div className="grid grid-cols-2 gap-3">
               {r.pair.map((w, i) => (
                 <button key={w} type="button" onClick={() => choose(i)} className={`min-h-28 rounded-card px-2 font-display text-[2rem] font-bold ${pick === null ? "bg-surface hover:bg-surface-muted" : i === r.said ? "bg-accent text-accent-ink" : i === pick ? "bg-surface text-danger ring-2 ring-danger" : "bg-surface text-ink-muted"}`}>{w}</button>

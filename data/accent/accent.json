@@ -34,6 +34,16 @@
      "personnel",
      "personal"
     ]
+   ],
+   "demo": [
+    {
+     "word": "desert",
+     "hold": "EH"
+    },
+    {
+     "word": "dessert",
+     "hold": "ER"
+    }
    ]
   },
   {
@@ -74,6 +84,16 @@
      "vile",
      "while"
     ]
+   ],
+   "demo": [
+    {
+     "word": "vest",
+     "hold": "V"
+    },
+    {
+     "word": "west",
+     "hold": "W"
+    }
    ]
   },
   {
@@ -114,6 +134,16 @@
      "past",
      "pass"
     ]
+   ],
+   "demo": [
+    {
+     "word": "bad",
+     "hold": "D"
+    },
+    {
+     "word": "bat",
+     "hold": "T"
+    }
    ]
   },
   {
@@ -154,6 +184,16 @@
      "thin",
      "tin"
     ]
+   ],
+   "demo": [
+    {
+     "word": "think",
+     "hold": "TH"
+    },
+    {
+     "word": "sink",
+     "hold": "S"
+    }
    ]
   },
   {
@@ -161,7 +201,13 @@
    "title": "The quick T",
    "how": "Between two vowels, an American T is a fast, light D.",
    "trick": "Say ladder. Now say latter. Same sound.",
-   "pairs": []
+   "pairs": [],
+   "demo": [
+    {
+     "word": "meeting",
+     "hold": "DX"
+    }
+   ]
   },
   {
    "key": "r",
@@ -197,6 +243,16 @@
      "court",
      "coat"
     ]
+   ],
+   "demo": [
+    {
+     "word": "heart",
+     "hold": "R"
+    },
+    {
+     "word": "hot",
+     "hold": "AA"
+    }
    ]
   },
   {
@@ -204,7 +260,13 @@
    "title": "The weak vowel",
    "how": "Every beat that is not strong shrinks to uh.",
    "trick": "Say uh-GEN-duh, never ah-GEN-dah.",
-   "pairs": []
+   "pairs": [],
+   "demo": [
+    {
+     "word": "agenda",
+     "hold": "AX"
+    }
+   ]
   },
   {
    "key": "extra",
@@ -240,6 +302,16 @@
      "prayed",
      "parade"
     ]
+   ],
+   "demo": [
+    {
+     "word": "sport",
+     "hold": "P"
+    },
+    {
+     "word": "support",
+     "hold": "AX"
+    }
    ]
   },
   {
@@ -280,6 +352,16 @@
      "fly",
      "fry"
     ]
+   ],
+   "demo": [
+    {
+     "word": "light",
+     "hold": "L"
+    },
+    {
+     "word": "right",
+     "hold": "R"
+    }
    ]
   },
   {
@@ -320,6 +402,16 @@
      "van",
      "ban"
     ]
+   ],
+   "demo": [
+    {
+     "word": "fast",
+     "hold": "F"
+    },
+    {
+     "word": "past",
+     "hold": "P"
+    }
    ]
   },
   {
@@ -360,6 +452,16 @@
      "slip",
      "sleep"
     ]
+   ],
+   "demo": [
+    {
+     "word": "ship",
+     "hold": "IH"
+    },
+    {
+     "word": "sheep",
+     "hold": "IY"
+    }
    ]
   }
  ],
@@ -439,7 +541,28 @@
      "sound": "fp",
      "as": "dih-BEL-up-mun-tuh"
     }
-   }
+   },
+   "phones": [
+    [
+     "D",
+     "IH"
+    ],
+    [
+     "V",
+     "EH",
+     "L"
+    ],
+    [
+     "AX",
+     "P"
+    ],
+    [
+     "M",
+     "AX",
+     "N",
+     "T"
+    ]
+   ]
   },
   {
    "word": "strategy",
@@ -473,7 +596,23 @@
      "sound": "extra",
      "as": "suh-tuh-RAT-uh-jee"
     }
-   }
+   },
+   "phones": [
+    [
+     "S",
+     "T",
+     "R",
+     "AE",
+     "DX"
+    ],
+    [
+     "AX"
+    ],
+    [
+     "JH",
+     "IY"
+    ]
+   ]
   },
   {
    "word": "priority",
@@ -508,7 +647,25 @@
      "sound": "extra",
      "as": "puh-rye-OR-ih-tee"
     }
-   }
+   },
+   "phones": [
+    [
+     "P",
+     "R",
+     "AY"
+    ],
+    [
+     "AO",
+     "R"
+    ],
+    [
+     "AX"
+    ],
+    [
+     "DX",
+     "IY"
+    ]
+   ]
   },
   {
    "word": "objective",
@@ -542,7 +699,23 @@
      "sound": "fp",
      "as": "ub-JEK-tee-buh"
     }
-   }
+   },
+   "phones": [
+    [
+     "AX",
+     "B"
+    ],
+    [
+     "JH",
+     "EH",
+     "K"
+    ],
+    [
+     "T",
+     "IH",
+     "V"
+    ]
+   ]
   },
   {
    "word": "initiative",
@@ -577,7 +750,25 @@
      "sound": "fp",
      "as": "ih-NEE-shuh-tee-buh"
     }
-   }
+   },
+   "phones": [
+    [
+     "IH"
+    ],
+    [
+     "N",
+     "IH",
+     "SH"
+    ],
+    [
+     "AX"
+    ],
+    [
+     "DX",
+     "IH",
+     "V"
+    ]
+   ]
   },
   {
    "word": "opportunity",
@@ -613,7 +804,28 @@
      "sound": "tt",
      "as": "uh-puh-TYOO-nih-tee"
     }
-   }
+   },
+   "phones": [
+    [
+     "AA"
+    ],
+    [
+     "P",
+     "ER"
+    ],
+    [
+     "T",
+     "UW"
+    ],
+    [
+     "N",
+     "AX"
+    ],
+    [
+     "DX",
+     "IY"
+    ]
+   ]
   },
   {
    "word": "competitive",
@@ -648,7 +860,27 @@
      "sound": "fp",
      "as": "kum-PEH-tee-tee-buh"
     }
-   }
+   },
+   "phones": [
+    [
+     "K",
+     "AX",
+     "M"
+    ],
+    [
+     "P",
+     "EH",
+     "DX"
+    ],
+    [
+     "AX"
+    ],
+    [
+     "DX",
+     "IH",
+     "V"
+    ]
+   ]
   },
   {
    "word": "execute",
@@ -682,7 +914,23 @@
      "sound": "extra",
      "as": "EK-suh-kyoo-tuh"
     }
-   }
+   },
+   "phones": [
+    [
+     "EH",
+     "K"
+    ],
+    [
+     "S",
+     "AX"
+    ],
+    [
+     "K",
+     "Y",
+     "UW",
+     "T"
+    ]
+   ]
   },
   {
    "word": "analysis",
@@ -717,7 +965,25 @@
      "sound": "ih",
      "as": "uh-NAL-luh-shis"
     }
-   }
+   },
+   "phones": [
+    [
+     "AX"
+    ],
+    [
+     "N",
+     "AE",
+     "L"
+    ],
+    [
+     "AX"
+    ],
+    [
+     "S",
+     "IH",
+     "S"
+    ]
+   ]
   },
   {
    "word": "analyze",
@@ -751,7 +1017,21 @@
      "sound": "extra",
      "as": "EN-uh-rye-juh"
     }
-   }
+   },
+   "phones": [
+    [
+     "AE",
+     "N"
+    ],
+    [
+     "AX"
+    ],
+    [
+     "L",
+     "AY",
+     "Z"
+    ]
+   ]
   },
   {
    "word": "data",
@@ -784,7 +1064,17 @@
      "sound": "tt",
      "as": "DAY-tah"
     }
-   }
+   },
+   "phones": [
+    [
+     "D",
+     "EY"
+    ],
+    [
+     "DX",
+     "AX"
+    ]
+   ]
   },
   {
    "word": "algorithm",
@@ -819,7 +1109,26 @@
      "sound": "th",
      "as": "al-go-REE-dum"
     }
-   }
+   },
+   "phones": [
+    [
+     "AE",
+     "L"
+    ],
+    [
+     "G",
+     "AX"
+    ],
+    [
+     "R",
+     "IH"
+    ],
+    [
+     "DH",
+     "AX",
+     "M"
+    ]
+   ]
   },
   {
    "word": "hypothesis",
@@ -854,7 +1163,26 @@
      "sound": "th",
      "as": "hy-PAH-suh-shis"
     }
-   }
+   },
+   "phones": [
+    [
+     "HH",
+     "AY"
+    ],
+    [
+     "P",
+     "AA"
+    ],
+    [
+     "TH",
+     "AX"
+    ],
+    [
+     "S",
+     "IH",
+     "S"
+    ]
+   ]
   },
   {
    "word": "software",
@@ -887,7 +1215,20 @@
      "sound": "fp",
      "as": "soh-puh-tuh-WAY-uh"
     }
-   }
+   },
+   "phones": [
+    [
+     "S",
+     "AO",
+     "F",
+     "T"
+    ],
+    [
+     "W",
+     "EH",
+     "R"
+    ]
+   ]
   },
   {
    "word": "vulnerability",
@@ -924,7 +1265,33 @@
      "sound": "fp",
      "as": "bul-nuh-ruh-BIL-ih-tee"
     }
-   }
+   },
+   "phones": [
+    [
+     "V",
+     "AX",
+     "L"
+    ],
+    [
+     "N",
+     "ER"
+    ],
+    [
+     "AX"
+    ],
+    [
+     "B",
+     "IH",
+     "L"
+    ],
+    [
+     "AX"
+    ],
+    [
+     "DX",
+     "IY"
+    ]
+   ]
   },
   {
    "word": "architecture",
@@ -959,7 +1326,26 @@
      "sound": "r",
      "as": "AH-kee-tek-chuh"
     }
-   }
+   },
+   "phones": [
+    [
+     "AA",
+     "R"
+    ],
+    [
+     "K",
+     "AX"
+    ],
+    [
+     "T",
+     "EH",
+     "K"
+    ],
+    [
+     "CH",
+     "ER"
+    ]
+   ]
   },
   {
    "word": "schedule",
@@ -992,7 +1378,19 @@
      "sound": "extra",
      "as": "suh-keh-JOOL"
     }
-   }
+   },
+   "phones": [
+    [
+     "S",
+     "K",
+     "EH",
+     "JH"
+    ],
+    [
+     "UW",
+     "L"
+    ]
+   ]
   },
   {
    "word": "agenda",
@@ -1026,7 +1424,21 @@
      "sound": "schwa",
      "as": "uh-JEN-dah"
     }
-   }
+   },
+   "phones": [
+    [
+     "AX"
+    ],
+    [
+     "JH",
+     "EH",
+     "N"
+    ],
+    [
+     "D",
+     "AX"
+    ]
+   ]
   },
   {
    "word": "colleague",
@@ -1059,7 +1471,18 @@
      "sound": "extra",
      "as": "KAHL-lee-guh"
     }
-   }
+   },
+   "phones": [
+    [
+     "K",
+     "AA"
+    ],
+    [
+     "L",
+     "IY",
+     "G"
+    ]
+   ]
   },
   {
    "word": "committee",
@@ -1093,7 +1516,21 @@
      "sound": "ih",
      "as": "kuh-MEE-tee"
     }
-   }
+   },
+   "phones": [
+    [
+     "K",
+     "AX"
+    ],
+    [
+     "M",
+     "IH",
+     "DX"
+    ],
+    [
+     "IY"
+    ]
+   ]
   },
   {
    "word": "decision",
@@ -1127,7 +1564,22 @@
      "sound": "ih",
      "as": "dih-SEE-jun"
     }
-   }
+   },
+   "phones": [
+    [
+     "D",
+     "IH"
+    ],
+    [
+     "S",
+     "IH",
+     "ZH"
+    ],
+    [
+     "AX",
+     "N"
+    ]
+   ]
   },
   {
    "word": "question",
@@ -1160,7 +1612,20 @@
      "sound": "extra",
      "as": "KWEH-suh-chun"
     }
-   }
+   },
+   "phones": [
+    [
+     "K",
+     "W",
+     "EH",
+     "S"
+    ],
+    [
+     "CH",
+     "AX",
+     "N"
+    ]
+   ]
   },
   {
    "word": "clarify",
@@ -1193,7 +1658,22 @@
      "sound": "fp",
      "as": "kuh-LAIR-ih-py"
     }
-   }
+   },
+   "phones": [
+    [
+     "K",
+     "L",
+     "EH",
+     "R"
+    ],
+    [
+     "AX"
+    ],
+    [
+     "F",
+     "AY"
+    ]
+   ]
   },
   {
    "word": "follow-up",
@@ -1226,7 +1706,21 @@
      "sound": "fp",
      "as": "PAH-roh-up"
     }
-   }
+   },
+   "phones": [
+    [
+     "F",
+     "AA"
+    ],
+    [
+     "L",
+     "OW"
+    ],
+    [
+     "AH",
+     "P"
+    ]
+   ]
   },
   {
    "word": "deliverable",
@@ -1262,7 +1756,29 @@
      "sound": "fp",
      "as": "dih-LIB-uh-ruh-bul"
     }
-   }
+   },
+   "phones": [
+    [
+     "D",
+     "IH"
+    ],
+    [
+     "L",
+     "IH",
+     "V"
+    ],
+    [
+     "ER"
+    ],
+    [
+     "AX"
+    ],
+    [
+     "B",
+     "AX",
+     "L"
+    ]
+   ]
   },
   {
    "word": "feedback",
@@ -1295,7 +1811,19 @@
      "sound": "fp",
      "as": "PEE-duh-bek"
     }
-   }
+   },
+   "phones": [
+    [
+     "F",
+     "IY",
+     "D"
+    ],
+    [
+     "B",
+     "AE",
+     "K"
+    ]
+   ]
   },
   {
    "word": "perspective",
@@ -1329,7 +1857,24 @@
      "sound": "fp",
      "as": "puh-suh-PEK-tee-buh"
     }
-   }
+   },
+   "phones": [
+    [
+     "P",
+     "ER"
+    ],
+    [
+     "S",
+     "P",
+     "EH",
+     "K"
+    ],
+    [
+     "T",
+     "IH",
+     "V"
+    ]
+   ]
   },
   {
    "word": "revenue",
@@ -1363,7 +1908,21 @@
      "sound": "fp",
      "as": "REH-buh-nyoo"
     }
-   }
+   },
+   "phones": [
+    [
+     "R",
+     "EH",
+     "V"
+    ],
+    [
+     "AX"
+    ],
+    [
+     "N",
+     "UW"
+    ]
+   ]
   },
   {
    "word": "budget",
@@ -1396,7 +1955,18 @@
      "sound": "schwa",
      "as": "BUH-jit"
     }
-   }
+   },
+   "phones": [
+    [
+     "B",
+     "AH",
+     "JH"
+    ],
+    [
+     "IH",
+     "T"
+    ]
+   ]
   },
   {
    "word": "percent",
@@ -1429,7 +1999,19 @@
      "sound": "extra",
      "as": "puh-SEN-tuh"
     }
-   }
+   },
+   "phones": [
+    [
+     "P",
+     "ER"
+    ],
+    [
+     "S",
+     "EH",
+     "N",
+     "T"
+    ]
+   ]
   },
   {
    "word": "thirty",
@@ -1462,7 +2044,17 @@
      "sound": "th",
      "as": "SUH-tee"
     }
-   }
+   },
+   "phones": [
+    [
+     "TH",
+     "ER"
+    ],
+    [
+     "DX",
+     "IY"
+    ]
+   ]
   },
   {
    "word": "thirteen",
@@ -1495,7 +2087,18 @@
      "sound": "ih",
      "as": "SUH-tin"
     }
-   }
+   },
+   "phones": [
+    [
+     "TH",
+     "ER"
+    ],
+    [
+     "T",
+     "IY",
+     "N"
+    ]
+   ]
   },
   {
    "word": "million",
@@ -1528,7 +2131,19 @@
      "sound": "schwa",
      "as": "MIL-lee-un"
     }
-   }
+   },
+   "phones": [
+    [
+     "M",
+     "IH",
+     "L"
+    ],
+    [
+     "Y",
+     "AX",
+     "N"
+    ]
+   ]
   },
   {
    "word": "margin",
@@ -1561,7 +2176,19 @@
      "sound": "r",
      "as": "MAH-jin"
     }
-   }
+   },
+   "phones": [
+    [
+     "M",
+     "AA",
+     "R"
+    ],
+    [
+     "JH",
+     "IH",
+     "N"
+    ]
+   ]
   },
   {
    "word": "invoice",
@@ -1594,7 +2221,18 @@
      "sound": "fp",
      "as": "IN-boy-suh"
     }
-   }
+   },
+   "phones": [
+    [
+     "IH",
+     "N"
+    ],
+    [
+     "V",
+     "OY",
+     "S"
+    ]
+   ]
   },
   {
    "word": "inventory",
@@ -1629,7 +2267,26 @@
      "sound": "fp",
      "as": "in-BEN-toh-ree"
     }
-   }
+   },
+   "phones": [
+    [
+     "IH",
+     "N"
+    ],
+    [
+     "V",
+     "AX",
+     "N"
+    ],
+    [
+     "T",
+     "AO",
+     "R"
+    ],
+    [
+     "IY"
+    ]
+   ]
   },
   {
    "word": "profitable",
@@ -1664,7 +2321,27 @@
      "sound": "fp",
      "as": "puh-ROH-pih-tuh-bul"
     }
-   }
+   },
+   "phones": [
+    [
+     "P",
+     "R",
+     "AA"
+    ],
+    [
+     "F",
+     "AX"
+    ],
+    [
+     "DX",
+     "AX"
+    ],
+    [
+     "B",
+     "AX",
+     "L"
+    ]
+   ]
   },
   {
    "word": "quarter",
@@ -1697,7 +2374,19 @@
      "sound": "r",
      "as": "KWOH-tuh"
     }
-   }
+   },
+   "phones": [
+    [
+     "K",
+     "W",
+     "AO",
+     "R"
+    ],
+    [
+     "DX",
+     "ER"
+    ]
+   ]
   },
   {
    "word": "forecast",
@@ -1730,7 +2419,20 @@
      "sound": "fp",
      "as": "POH-kae-suh-tuh"
     }
-   }
+   },
+   "phones": [
+    [
+     "F",
+     "AO",
+     "R"
+    ],
+    [
+     "K",
+     "AE",
+     "S",
+     "T"
+    ]
+   ]
   },
   {
    "word": "invest",
@@ -1763,7 +2465,19 @@
      "sound": "fp",
      "as": "in-BEH-suh-tuh"
     }
-   }
+   },
+   "phones": [
+    [
+     "IH",
+     "N"
+    ],
+    [
+     "V",
+     "EH",
+     "S",
+     "T"
+    ]
+   ]
   },
   {
    "word": "value",
@@ -1796,7 +2510,18 @@
      "sound": "fp",
      "as": "BAEL-lyoo"
     }
-   }
+   },
+   "phones": [
+    [
+     "V",
+     "AE",
+     "L"
+    ],
+    [
+     "Y",
+     "UW"
+    ]
+   ]
   },
   {
    "word": "client",
@@ -1829,7 +2554,19 @@
      "sound": "extra",
      "as": "kuh-LY-un-tuh"
     }
-   }
+   },
+   "phones": [
+    [
+     "K",
+     "L",
+     "AY"
+    ],
+    [
+     "AX",
+     "N",
+     "T"
+    ]
+   ]
   },
   {
    "word": "customer",
@@ -1863,7 +2600,22 @@
      "sound": "extra",
      "as": "kuh-suh-TUH-muh"
     }
-   }
+   },
+   "phones": [
+    [
+     "K",
+     "AH",
+     "S"
+    ],
+    [
+     "T",
+     "AX"
+    ],
+    [
+     "M",
+     "ER"
+    ]
+   ]
   },
   {
    "word": "negotiate",
@@ -1898,7 +2650,25 @@
      "sound": "extra",
      "as": "nee-GOH-shee-ay-tuh"
     }
-   }
+   },
+   "phones": [
+    [
+     "N",
+     "AX"
+    ],
+    [
+     "G",
+     "OW"
+    ],
+    [
+     "SH",
+     "IY"
+    ],
+    [
+     "EY",
+     "T"
+    ]
+   ]
   },
   {
    "word": "proposal",
@@ -1932,7 +2702,23 @@
      "sound": "extra",
      "as": "puh-roh-POH-jul"
     }
-   }
+   },
+   "phones": [
+    [
+     "P",
+     "R",
+     "AX"
+    ],
+    [
+     "P",
+     "OW"
+    ],
+    [
+     "Z",
+     "AX",
+     "L"
+    ]
+   ]
   },
   {
    "word": "warranty",
@@ -1966,7 +2752,22 @@
      "sound": "r",
      "as": "WUH-run-tee"
     }
-   }
+   },
+   "phones": [
+    [
+     "W",
+     "AO",
+     "R"
+    ],
+    [
+     "AX",
+     "N"
+    ],
+    [
+     "T",
+     "IY"
+    ]
+   ]
   },
   {
    "word": "advantage",
@@ -2000,7 +2801,23 @@
      "sound": "fp",
      "as": "uh-duh-BAEN-tih-jee"
     }
-   }
+   },
+   "phones": [
+    [
+     "AX",
+     "D"
+    ],
+    [
+     "V",
+     "AE",
+     "N"
+    ],
+    [
+     "T",
+     "IH",
+     "JH"
+    ]
+   ]
   },
   {
    "word": "relationship",
@@ -2035,7 +2852,27 @@
      "sound": "ih",
      "as": "rih-LAY-shun-sheep"
     }
-   }
+   },
+   "phones": [
+    [
+     "R",
+     "IY"
+    ],
+    [
+     "L",
+     "EY"
+    ],
+    [
+     "SH",
+     "AX",
+     "N"
+    ],
+    [
+     "SH",
+     "IH",
+     "P"
+    ]
+   ]
   },
   {
    "word": "service",
@@ -2068,7 +2905,18 @@
      "sound": "fp",
      "as": "SUH-bih-suh"
     }
-   }
+   },
+   "phones": [
+    [
+     "S",
+     "ER"
+    ],
+    [
+     "V",
+     "IH",
+     "S"
+    ]
+   ]
   },
   {
    "word": "experience",
@@ -2103,7 +2951,27 @@
      "sound": "extra",
      "as": "ik-suh-PEER-ee-un-suh"
     }
-   }
+   },
+   "phones": [
+    [
+     "IH",
+     "K"
+    ],
+    [
+     "S",
+     "P",
+     "IH",
+     "R"
+    ],
+    [
+     "IY"
+    ],
+    [
+     "AX",
+     "N",
+     "S"
+    ]
+   ]
   },
   {
    "word": "manager",
@@ -2137,7 +3005,21 @@
      "sound": "r",
      "as": "MEH-nee-juh"
     }
-   }
+   },
+   "phones": [
+    [
+     "M",
+     "AE",
+     "N"
+    ],
+    [
+     "IH"
+    ],
+    [
+     "JH",
+     "ER"
+    ]
+   ]
   },
   {
    "word": "executive",
@@ -2172,7 +3054,27 @@
      "sound": "fp",
      "as": "ig-JEK-yoo-tee-buh"
     }
-   }
+   },
+   "phones": [
+    [
+     "IH",
+     "G"
+    ],
+    [
+     "Z",
+     "EH",
+     "K"
+    ],
+    [
+     "Y",
+     "AX"
+    ],
+    [
+     "DX",
+     "IH",
+     "V"
+    ]
+   ]
   },
   {
    "word": "hierarchy",
@@ -2207,7 +3109,24 @@
      "sound": "r",
      "as": "hah-ee-uh-RAH-kee"
     }
-   }
+   },
+   "phones": [
+    [
+     "HH",
+     "AY"
+    ],
+    [
+     "ER"
+    ],
+    [
+     "AA",
+     "R"
+    ],
+    [
+     "K",
+     "IY"
+    ]
+   ]
   },
   {
    "word": "leadership",
@@ -2241,7 +3160,22 @@
      "sound": "lr",
      "as": "REE-duh-sheep"
     }
-   }
+   },
+   "phones": [
+    [
+     "L",
+     "IY"
+    ],
+    [
+     "D",
+     "ER"
+    ],
+    [
+     "SH",
+     "IH",
+     "P"
+    ]
+   ]
   },
   {
    "word": "responsibility",
@@ -2278,7 +3212,35 @@
      "sound": "extra",
      "as": "ree-suh-pahn-suh-BIL-ih-tee"
     }
-   }
+   },
+   "phones": [
+    [
+     "R",
+     "IH"
+    ],
+    [
+     "S",
+     "P",
+     "AA",
+     "N"
+    ],
+    [
+     "S",
+     "AX"
+    ],
+    [
+     "B",
+     "IH",
+     "L"
+    ],
+    [
+     "AX"
+    ],
+    [
+     "DX",
+     "IY"
+    ]
+   ]
   },
   {
    "word": "success",
@@ -2310,7 +3272,19 @@
      "sound": "extra",
      "as": "suk-SEH-suh"
     }
-   }
+   },
+   "phones": [
+    [
+     "S",
+     "AX",
+     "K"
+    ],
+    [
+     "S",
+     "EH",
+     "S"
+    ]
+   ]
   },
   {
    "word": "career",
@@ -2343,7 +3317,18 @@
      "sound": "stress",
      "as": "KEH-ree-uh"
     }
-   }
+   },
+   "phones": [
+    [
+     "K",
+     "AX"
+    ],
+    [
+     "R",
+     "IH",
+     "R"
+    ]
+   ]
   },
   {
    "word": "women",
@@ -2376,7 +3361,18 @@
      "sound": "ih",
      "as": "WOO-min"
     }
-   }
+   },
+   "phones": [
+    [
+     "W",
+     "IH",
+     "M"
+    ],
+    [
+     "IH",
+     "N"
+    ]
+   ]
   },
   {
    "word": "colleagues",
@@ -2409,7 +3405,19 @@
      "sound": "extra",
      "as": "KAHL-lee-guh-juh"
     }
-   }
+   },
+   "phones": [
+    [
+     "K",
+     "AA"
+    ],
+    [
+     "L",
+     "IY",
+     "G",
+     "Z"
+    ]
+   ]
   },
   {
    "word": "comfortable",
@@ -2443,7 +3451,24 @@
      "sound": "fp",
      "as": "KUM-puh-tuh-bul"
     }
-   }
+   },
+   "phones": [
+    [
+     "K",
+     "AH",
+     "M",
+     "F"
+    ],
+    [
+     "T",
+     "ER"
+    ],
+    [
+     "B",
+     "AX",
+     "L"
+    ]
+   ]
   },
   {
    "word": "actually",
@@ -2477,7 +3502,24 @@
      "sound": "schwa",
      "as": "AEK-choo-ul-lee"
     }
-   }
+   },
+   "phones": [
+    [
+     "AE",
+     "K"
+    ],
+    [
+     "SH",
+     "UW"
+    ],
+    [
+     "AX"
+    ],
+    [
+     "L",
+     "IY"
+    ]
+   ]
   },
   {
    "word": "interesting",
@@ -2511,7 +3553,24 @@
      "sound": "extra",
      "as": "in-tuh-REH-suh-ting"
     }
-   }
+   },
+   "phones": [
+    [
+     "IH",
+     "N"
+    ],
+    [
+     "T",
+     "R",
+     "AX"
+    ],
+    [
+     "S",
+     "T",
+     "IH",
+     "NG"
+    ]
+   ]
   },
   {
    "word": "necessary",
@@ -2546,7 +3605,25 @@
      "sound": "schwa",
      "as": "NEH-suh-suh-ree"
     }
-   }
+   },
+   "phones": [
+    [
+     "N",
+     "EH",
+     "S"
+    ],
+    [
+     "AX"
+    ],
+    [
+     "S",
+     "EH",
+     "R"
+    ],
+    [
+     "IY"
+    ]
+   ]
   },
   {
    "word": "important",
@@ -2580,7 +3657,24 @@
      "sound": "extra",
      "as": "im-POH-tun-tuh"
     }
-   }
+   },
+   "phones": [
+    [
+     "IH",
+     "M"
+    ],
+    [
+     "P",
+     "AO",
+     "R"
+    ],
+    [
+     "T",
+     "AX",
+     "N",
+     "T"
+    ]
+   ]
   },
   {
    "word": "probably",
@@ -2614,7 +3708,23 @@
      "sound": "extra",
      "as": "puh-RAH-bub-lee"
     }
-   }
+   },
+   "phones": [
+    [
+     "P",
+     "R",
+     "AA"
+    ],
+    [
+     "B",
+     "AX",
+     "B"
+    ],
+    [
+     "L",
+     "IY"
+    ]
+   ]
   },
   {
    "word": "specific",
@@ -2648,7 +3758,23 @@
      "sound": "fp",
      "as": "suh-puh-SIH-pik"
     }
-   }
+   },
+   "phones": [
+    [
+     "S",
+     "P",
+     "AX"
+    ],
+    [
+     "S",
+     "IH",
+     "F"
+    ],
+    [
+     "IH",
+     "K"
+    ]
+   ]
   },
   {
    "word": "asked",
@@ -2680,7 +3806,15 @@
      "sound": "extra",
      "as": "AE-suh-kuh-tuh"
     }
-   }
+   },
+   "phones": [
+    [
+     "AE",
+     "S",
+     "K",
+     "T"
+    ]
+   ]
   },
   {
    "word": "world",
@@ -2713,7 +3847,18 @@
      "sound": "r",
      "as": "WUL-duh"
     }
-   }
+   },
+   "phones": [
+    [
+     "W",
+     "ER"
+    ],
+    [
+     "AX",
+     "L",
+     "D"
+    ]
+   ]
   },
   {
    "word": "think",
@@ -2745,7 +3890,15 @@
      "sound": "th",
      "as": "SHING-kuh"
     }
-   }
+   },
+   "phones": [
+    [
+     "TH",
+     "IH",
+     "NG",
+     "K"
+    ]
+   ]
   },
   {
    "word": "three",
@@ -2777,7 +3930,14 @@
      "sound": "th",
      "as": "suh-REE"
     }
-   }
+   },
+   "phones": [
+    [
+     "TH",
+     "R",
+     "IY"
+    ]
+   ]
   },
   {
    "word": "very",
@@ -2810,7 +3970,17 @@
      "sound": "fp",
      "as": "BEH-ree"
     }
-   }
+   },
+   "phones": [
+    [
+     "V",
+     "EH",
+     "R"
+    ],
+    [
+     "IY"
+    ]
+   ]
   },
   {
    "word": "we",
@@ -2841,7 +4011,13 @@
      "sound": "vw",
      "as": "OO-ee"
     }
-   }
+   },
+   "phones": [
+    [
+     "W",
+     "IY"
+    ]
+   ]
   },
   {
    "word": "results",
@@ -2874,7 +4050,20 @@
      "sound": "extra",
      "as": "rih-JUL-tsuh"
     }
-   }
+   },
+   "phones": [
+    [
+     "R",
+     "IH"
+    ],
+    [
+     "Z",
+     "AH",
+     "L",
+     "T",
+     "S"
+    ]
+   ]
   },
   {
    "word": "meeting",
@@ -2907,7 +4096,18 @@
      "sound": "tt",
      "as": "MEE-ting"
     }
-   }
+   },
+   "phones": [
+    [
+     "M",
+     "IY"
+    ],
+    [
+     "DX",
+     "IH",
+     "NG"
+    ]
+   ]
   },
   {
    "word": "focus",
@@ -2940,7 +4140,816 @@
      "sound": "fp",
      "as": "POH-kuh-suh"
     }
-   }
+   },
+   "phones": [
+    [
+     "F",
+     "OW"
+    ],
+    [
+     "K",
+     "AX",
+     "S"
+    ]
+   ]
   }
- ]
+ ],
+ "pairPhones": {
+  "thirteen": [
+   "TH",
+   "ER",
+   "T",
+   "IY",
+   "N"
+  ],
+  "thirty": [
+   "TH",
+   "ER",
+   "D",
+   "IY"
+  ],
+  "fourteen": [
+   "F",
+   "AO",
+   "R",
+   "T",
+   "IY",
+   "N"
+  ],
+  "forty": [
+   "F",
+   "AO",
+   "R",
+   "T",
+   "IY"
+  ],
+  "fifteen": [
+   "F",
+   "IH",
+   "F",
+   "T",
+   "IY",
+   "N"
+  ],
+  "fifty": [
+   "F",
+   "IH",
+   "F",
+   "T",
+   "IY"
+  ],
+  "sixteen": [
+   "S",
+   "IH",
+   "K",
+   "S",
+   "T",
+   "IY",
+   "N"
+  ],
+  "sixty": [
+   "S",
+   "IH",
+   "K",
+   "S",
+   "T",
+   "IY"
+  ],
+  "eighteen": [
+   "EY",
+   "T",
+   "IY",
+   "N"
+  ],
+  "eighty": [
+   "EY",
+   "DX",
+   "IY"
+  ],
+  "dessert": [
+   "D",
+   "IH",
+   "Z",
+   "ER",
+   "T"
+  ],
+  "desert": [
+   "D",
+   "EH",
+   "Z",
+   "ER",
+   "T"
+  ],
+  "personnel": [
+   "P",
+   "ER",
+   "S",
+   "AX",
+   "N",
+   "EH",
+   "L"
+  ],
+  "personal": [
+   "P",
+   "ER",
+   "S",
+   "IH",
+   "N",
+   "AX",
+   "L"
+  ],
+  "vest": [
+   "V",
+   "EH",
+   "S",
+   "T"
+  ],
+  "west": [
+   "W",
+   "EH",
+   "S",
+   "T"
+  ],
+  "vine": [
+   "V",
+   "AY",
+   "N"
+  ],
+  "wine": [
+   "W",
+   "AY",
+   "N"
+  ],
+  "vet": [
+   "V",
+   "EH",
+   "T"
+  ],
+  "wet": [
+   "W",
+   "EH",
+   "T"
+  ],
+  "veil": [
+   "V",
+   "EY",
+   "L"
+  ],
+  "whale": [
+   "W",
+   "EY",
+   "L"
+  ],
+  "verse": [
+   "V",
+   "ER",
+   "S"
+  ],
+  "worse": [
+   "W",
+   "ER",
+   "S"
+  ],
+  "vent": [
+   "V",
+   "EH",
+   "N",
+   "T"
+  ],
+  "went": [
+   "W",
+   "EH",
+   "N",
+   "T"
+  ],
+  "vow": [
+   "V",
+   "AW"
+  ],
+  "wow": [
+   "W",
+   "AW"
+  ],
+  "vile": [
+   "V",
+   "AY",
+   "L"
+  ],
+  "while": [
+   "W",
+   "AY",
+   "L"
+  ],
+  "bad": [
+   "B",
+   "AE",
+   "D"
+  ],
+  "bat": [
+   "B",
+   "AE",
+   "T"
+  ],
+  "need": [
+   "N",
+   "IY",
+   "D"
+  ],
+  "neat": [
+   "N",
+   "IY",
+   "T"
+  ],
+  "bag": [
+   "B",
+   "AE",
+   "G"
+  ],
+  "back": [
+   "B",
+   "AE",
+   "K"
+  ],
+  "code": [
+   "K",
+   "OW",
+   "D"
+  ],
+  "coat": [
+   "K",
+   "OW",
+   "T"
+  ],
+  "leave": [
+   "L",
+   "IY",
+   "V"
+  ],
+  "leaf": [
+   "L",
+   "IY",
+   "F"
+  ],
+  "prize": [
+   "P",
+   "R",
+   "AY",
+   "Z"
+  ],
+  "price": [
+   "P",
+   "R",
+   "AY",
+   "S"
+  ],
+  "planned": [
+   "P",
+   "L",
+   "AE",
+   "N",
+   "D"
+  ],
+  "plan": [
+   "P",
+   "L",
+   "AE",
+   "N"
+  ],
+  "past": [
+   "P",
+   "AE",
+   "S",
+   "T"
+  ],
+  "pass": [
+   "P",
+   "AE",
+   "S"
+  ],
+  "think": [
+   "TH",
+   "IH",
+   "NG",
+   "K"
+  ],
+  "sink": [
+   "S",
+   "IH",
+   "NG",
+   "K"
+  ],
+  "thank": [
+   "TH",
+   "AE",
+   "NG",
+   "K"
+  ],
+  "tank": [
+   "T",
+   "AE",
+   "NG",
+   "K"
+  ],
+  "three": [
+   "TH",
+   "R",
+   "IY"
+  ],
+  "tree": [
+   "T",
+   "R",
+   "IY"
+  ],
+  "thought": [
+   "TH",
+   "AO",
+   "T"
+  ],
+  "taught": [
+   "T",
+   "AO",
+   "T"
+  ],
+  "math": [
+   "M",
+   "AE",
+   "TH"
+  ],
+  "mass": [
+   "M",
+   "AE",
+   "S"
+  ],
+  "path": [
+   "P",
+   "AE",
+   "TH"
+  ],
+  "then": [
+   "DH",
+   "EH",
+   "N"
+  ],
+  "den": [
+   "D",
+   "EH",
+   "N"
+  ],
+  "thin": [
+   "TH",
+   "IH",
+   "N"
+  ],
+  "tin": [
+   "T",
+   "IH",
+   "N"
+  ],
+  "heart": [
+   "HH",
+   "AA",
+   "R",
+   "T"
+  ],
+  "hot": [
+   "HH",
+   "AA",
+   "T"
+  ],
+  "card": [
+   "K",
+   "AA",
+   "R",
+   "D"
+  ],
+  "cod": [
+   "K",
+   "AA",
+   "D"
+  ],
+  "part": [
+   "P",
+   "AA",
+   "R",
+   "T"
+  ],
+  "pot": [
+   "P",
+   "AA",
+   "T"
+  ],
+  "hurt": [
+   "HH",
+   "ER",
+   "T"
+  ],
+  "hut": [
+   "HH",
+   "AH",
+   "T"
+  ],
+  "shirt": [
+   "SH",
+   "ER",
+   "T"
+  ],
+  "shut": [
+   "SH",
+   "AH",
+   "T"
+  ],
+  "turn": [
+   "T",
+   "ER",
+   "N"
+  ],
+  "ton": [
+   "T",
+   "AH",
+   "N"
+  ],
+  "court": [
+   "K",
+   "AO",
+   "R",
+   "T"
+  ],
+  "sport": [
+   "S",
+   "P",
+   "AO",
+   "R",
+   "T"
+  ],
+  "support": [
+   "S",
+   "AX",
+   "P",
+   "AO",
+   "R",
+   "T"
+  ],
+  "blow": [
+   "B",
+   "L",
+   "OW"
+  ],
+  "below": [
+   "B",
+   "IH",
+   "L",
+   "OW"
+  ],
+  "plight": [
+   "P",
+   "L",
+   "AY",
+   "T"
+  ],
+  "polite": [
+   "P",
+   "AX",
+   "L",
+   "AY",
+   "T"
+  ],
+  "train": [
+   "T",
+   "R",
+   "EY",
+   "N"
+  ],
+  "terrain": [
+   "T",
+   "ER",
+   "EY",
+   "N"
+  ],
+  "claps": [
+   "K",
+   "L",
+   "AE",
+   "P",
+   "S"
+  ],
+  "collapse": [
+   "K",
+   "AX",
+   "L",
+   "AE",
+   "P",
+   "S"
+  ],
+  "clone": [
+   "K",
+   "L",
+   "OW",
+   "N"
+  ],
+  "cologne": [
+   "K",
+   "AX",
+   "L",
+   "OW",
+   "N"
+  ],
+  "prayed": [
+   "P",
+   "R",
+   "EY",
+   "D"
+  ],
+  "parade": [
+   "P",
+   "ER",
+   "EY",
+   "D"
+  ],
+  "light": [
+   "L",
+   "AY",
+   "T"
+  ],
+  "right": [
+   "R",
+   "AY",
+   "T"
+  ],
+  "long": [
+   "L",
+   "AO",
+   "NG"
+  ],
+  "wrong": [
+   "R",
+   "AO",
+   "NG"
+  ],
+  "glass": [
+   "G",
+   "L",
+   "AE",
+   "S"
+  ],
+  "grass": [
+   "G",
+   "R",
+   "AE",
+   "S"
+  ],
+  "collect": [
+   "K",
+   "AX",
+   "L",
+   "EH",
+   "K",
+   "T"
+  ],
+  "correct": [
+   "K",
+   "ER",
+   "EH",
+   "K",
+   "T"
+  ],
+  "play": [
+   "P",
+   "L",
+   "EY"
+  ],
+  "pray": [
+   "P",
+   "R",
+   "EY"
+  ],
+  "alive": [
+   "AX",
+   "L",
+   "AY",
+   "V"
+  ],
+  "arrive": [
+   "ER",
+   "AY",
+   "V"
+  ],
+  "lock": [
+   "L",
+   "AA",
+   "K"
+  ],
+  "rock": [
+   "R",
+   "AA",
+   "K"
+  ],
+  "fly": [
+   "F",
+   "L",
+   "AY"
+  ],
+  "fry": [
+   "F",
+   "R",
+   "AY"
+  ],
+  "fast": [
+   "F",
+   "AE",
+   "S",
+   "T"
+  ],
+  "file": [
+   "F",
+   "AY",
+   "L"
+  ],
+  "pile": [
+   "P",
+   "AY",
+   "L"
+  ],
+  "coffee": [
+   "K",
+   "AA",
+   "F",
+   "IY"
+  ],
+  "copy": [
+   "K",
+   "AA",
+   "P",
+   "IY"
+  ],
+  "best": [
+   "B",
+   "EH",
+   "S",
+   "T"
+  ],
+  "vote": [
+   "V",
+   "OW",
+   "T"
+  ],
+  "boat": [
+   "B",
+   "OW",
+   "T"
+  ],
+  "very": [
+   "V",
+   "EH",
+   "R",
+   "IY"
+  ],
+  "berry": [
+   "B",
+   "EH",
+   "R",
+   "IY"
+  ],
+  "fair": [
+   "F",
+   "EH",
+   "R"
+  ],
+  "pair": [
+   "P",
+   "EH",
+   "R"
+  ],
+  "van": [
+   "V",
+   "AE",
+   "N"
+  ],
+  "ban": [
+   "B",
+   "AE",
+   "N"
+  ],
+  "ship": [
+   "SH",
+   "IH",
+   "P"
+  ],
+  "sheep": [
+   "SH",
+   "IY",
+   "P"
+  ],
+  "chip": [
+   "CH",
+   "IH",
+   "P"
+  ],
+  "cheap": [
+   "CH",
+   "IY",
+   "P"
+  ],
+  "fill": [
+   "F",
+   "IH",
+   "L"
+  ],
+  "feel": [
+   "F",
+   "IY",
+   "L"
+  ],
+  "bit": [
+   "B",
+   "IH",
+   "T"
+  ],
+  "beat": [
+   "B",
+   "IY",
+   "T"
+  ],
+  "sit": [
+   "S",
+   "IH",
+   "T"
+  ],
+  "seat": [
+   "S",
+   "IY",
+   "T"
+  ],
+  "full": [
+   "F",
+   "UH",
+   "L"
+  ],
+  "fool": [
+   "F",
+   "UW",
+   "L"
+  ],
+  "list": [
+   "L",
+   "IH",
+   "S",
+   "T"
+  ],
+  "least": [
+   "L",
+   "IY",
+   "S",
+   "T"
+  ],
+  "slip": [
+   "S",
+   "L",
+   "IH",
+   "P"
+  ],
+  "sleep": [
+   "S",
+   "L",
+   "IY",
+   "P"
+  ]
+ },
+ "watch": {
+  "vw": [
+   "V",
+   "W"
+  ],
+  "th": [
+   "TH",
+   "DH"
+  ],
+  "tt": [
+   "DX",
+   "T"
+  ],
+  "r": [
+   "R",
+   "ER"
+  ],
+  "schwa": [
+   "AX"
+  ],
+  "lr": [
+   "L",
+   "R"
+  ],
+  "fp": [
+   "F",
+   "V",
+   "P",
+   "B"
+  ],
+  "ih": [
+   "IH",
+   "IY"
+  ],
+  "stress": [],
+  "end": [],
+  "extra": []
+ }
 }

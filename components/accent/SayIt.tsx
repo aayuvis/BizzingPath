@@ -6,10 +6,10 @@ import { asset } from "@/lib/base";
 import { COACH, type Word } from "@/lib/accent/data";
 import { decode, peakOf, record, type Take } from "@/lib/accent/mic";
 import { clipId } from "@/lib/speech/clips";
-import { speak, stopSpeaking } from "@/lib/speech/device";
+import { stopSpeaking } from "@/lib/speech/device";
 
 /** Say it, then see and hear yours beside the coach's. The take lives in memory until the word is left. */
-export function SayIt({ word, onTake }: { word: Word; onTake: () => void }) {
+export function SayIt({ word, onTake, onCoach }: { word: Word; onTake: () => void; onCoach: () => void }) {
   const [state, setState] = useState<"idle" | "rec" | "wait" | "off">("idle");
   const [take, setTake] = useState<Take | null>(null);
   const [model, setModel] = useState<number[]>([]);
@@ -66,7 +66,7 @@ export function SayIt({ word, onTake }: { word: Word; onTake: () => void }) {
         <div className="rise mb-3 rounded-card bg-surface p-4">
           {take.shape.length ? (
             <>
-              <Row label="Coach" shape={model} lit onPlay={() => void speak(word.word, 1, COACH)} />
+              <Row label="Coach" shape={model} lit onPlay={() => { mine.current?.pause(); onCoach(); }} />
               <Row label="You" shape={take.shape} onPlay={play} />
               {Math.abs(late) > 0.22 && <p className="mt-2 text-[0.95rem] font-semibold">Your loudest moment comes {late < 0 ? "early" : "late"}. Push {word.say[word.stress].toUpperCase()}.</p>}
             </>

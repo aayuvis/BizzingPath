@@ -15,7 +15,7 @@ export function Watch({ films, src, poster, seen = [], onSeen }: { films: FilmDa
     <main className="min-h-dvh bg-bg pb-28 lg:pb-16 text-ink">
       <section className="relative flex min-h-[74dvh] flex-col justify-end overflow-hidden px-5 pb-8 pt-24 lg:px-14">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={src.img(poster[lead.id])} alt="" className="film-pan absolute inset-0 h-full w-full object-cover object-[50%_18%]" />
+        <img src={src.img(poster[lead.id])} alt="" className="film-pan absolute inset-0 h-full w-full object-cover object-[50%_18%] lg:left-auto lg:right-0 lg:w-3/5 lg:[mask-image:linear-gradient(90deg,transparent,#000_40%)]" />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-bg via-bg/50 to-bg/10" />
         <div className="relative max-w-[760px]">
           <h1 className="font-display text-[4.2rem] font-bold uppercase leading-[0.88] lg:text-[8rem]">The 24 Laws</h1>
