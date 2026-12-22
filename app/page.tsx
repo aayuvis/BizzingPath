@@ -10,7 +10,7 @@ export default function Root() {
   useEffect(() => router.replace("/today"), [router]);
   return (
     <main className="grid min-h-dvh place-items-center">
-      <Link href="/today" className="text-accent underline underline-offset-4">Open BizzingPath</Link>
+      <Link href="/today" className="text-accent underline underline-offset-4">Open Uprooters Club</Link>
     </main>
   );
 }

@@ -1,4 +1,4 @@
-# BizzingPath — standing rules for every Claude Code session
+# Uprooters Club (repo: BizzingPath) — standing rules for every Claude Code session
 
 - BUILD.md is the source of truth. Read it before any work; re-read the relevant section before each phase.
 - Work one phase at a time (BUILD.md §13). End every phase with a summary and a stop.

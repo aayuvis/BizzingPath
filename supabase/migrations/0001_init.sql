@@ -1,4 +1,4 @@
--- BizzingPath — initial schema (BUILD.md §8). RLS on every table:
+-- Uprooters Club — initial schema (BUILD.md §8). RLS on every table:
 -- a user reads and writes only their own rows. Never add a column for visa or
 -- immigration status, religion, caste, health, sexual orientation, family
 -- plans or age (§9; tests/unit/privacy.test.ts reads this file).

@@ -1,4 +1,4 @@
-# BizzingPath design theme — "Performance"
+# Uprooters Club design theme — "Performance"
 
 The owner's direction (21 Dec 2026): the earlier "Meridian" look still read as Claude in its text and text
 placement; they chose **Performance** — the language of a training app: data first, big numbers, tight type,
@@ -57,7 +57,7 @@ it ships**, then `tools/art/process.py` writes `public/art/*.webp`.
 
 ## UX — guided, for busy people (the owner, 21 Dec 2026: "UI and UX is critical")
 
-BizzingPath is a **guided, interactive** coach for people with no spare time. Every screen answers
+Uprooters Club is a **guided, interactive** coach for people with no spare time. Every screen answers
 "what do I do now?" before anything else.
 
 1. **One next step.** Each screen has exactly one primary action (the volt button), in the bottom

@@ -55,7 +55,7 @@ export function Film({ film, next, src, back = "All films", onClose, onNext, onS
   }, [film]);
   useEffect(() => {
     el.current?.play().catch(() => {}); // the tap that opened it usually allows this; if not, the play button is there
-    if ("mediaSession" in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: film.title, artist: "BizzingPath" });
+    if ("mediaSession" in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: film.title, artist: "Uprooters Club" });
   }, [film]);
 
   const toggle = useCallback(() => {

@@ -31,7 +31,7 @@ test("the tabs, in order, each opening its screen", async ({ page }) => {
   const nav = page.getByRole("navigation", { name: "Main" }).filter({ visible: true });
   await expect(nav.getByRole("link")).toHaveText(
     // the desktop rail also carries the wordmark
-    test.info().project.name === "desktop" ? ["BizzingPath", ...TABS] : TABS,
+    test.info().project.name === "desktop" ? ["Uprooters Club", ...TABS] : TABS,
   );
   for (const t of TABS) {
     await nav.getByRole("link", { name: t, exact: true }).click();

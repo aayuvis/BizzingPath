@@ -14,7 +14,7 @@ export function AppNav() {
   return (
     <>
       <nav aria-label="Main" className="hidden lg:flex fixed inset-y-0 left-0 w-[232px] flex-col bg-night px-4 py-6">
-        <Link href="/today" aria-label="BizzingPath — Today" className="mb-8 px-3">
+        <Link href="/today" aria-label="Uprooters Club — Today" className="mb-8 px-2">
           <Brand size={30} />
         </Link>
         <ul className="flex flex-col gap-1">

@@ -1,4 +1,4 @@
-# BizzingPath — build spec for Claude Code
+# Uprooters Club — build spec for Claude Code
 
 **Read this whole file before writing any code.** It is the single source of truth for what to build, in what order, and how to know each piece is done. When this file and anything in `/docs` disagree, this file wins. `docs/reference/app-build-spec-v1-superseded.md` is the older v1 spec, kept for its screen copy; use it only where this file points to it.
 
@@ -24,7 +24,7 @@ The lesson packs are **finished content**. Your job is to turn them into structu
 
 ## 1. The product in one page
 
-**Name:** BizzingPath (domain bizzingpath.com). Part of the Bizzing family of apps, alongside Bizzing Bee.
+**Name:** Uprooters Club (domain uprootersclub.com; the owner renamed it from Uprooters Club on 22 Dec 2026). Its own brand, not part of the Bizzing family by name.
 **Tagline:** the unwritten rules of American work nobody tells you.
 **Founder:** Aayush Vishnoi, a President who built his career in India, Germany and the US. His voice and stories run through the content.
 
@@ -222,7 +222,7 @@ Desktop: left rail with the same items; content column max 720px.
 
 ### 6.2 Onboarding (18 screens, under 6 minutes, no account until screen 17)
 Use the screen table and copy in `docs/reference/app-build-spec-v1-superseded.md` → "Onboarding flow", with these changes:
-- Screen 1 headline stays ("You're great at your job. Let's make sure America sees it."). Product name shown: BizzingPath.
+- Screen 1 headline stays ("You're great at your job. Let's make sure America sees it."). Product name shown: Uprooters Club.
 - Screen 2 "Choose your door": American door shows "Coming soon — join the waitlist" until `door.american` is on (R3).
 - Screen 3 "Origin": India, China, Germany, Japan, South Korea, Other. "Other" → general lens (use the India pack text with lens-specific blocks hidden, plus a free-text country stored for demand tracking). Allow a secondary lens ("born in India, worked in Germany").
 - Screens 10–12 diagnostic: use the three prompts, but pick the scored framework items by placement level (§6.3). Voice by default; text fallback always visible; "Audio is deleted after scoring."
@@ -290,7 +290,7 @@ Everything else ships as generic template tools.
 
 ### 6.8 Guide and mentor
 - **The Guide:** one coaching voice everywhere — calm, direct, never condescending. Writes law intros, post-role-play comments and the weekly review.
-- **Ask the mentor:** chat grounded in content (retrieve the relevant packs/items; cite "Law 3.4 · lesson CN-L3-3.4"). It answers only from BizzingPath content plus general workplace knowledge; on visa, legal, tax, medical or distress topics it gives a short, kind redirect (§9).
+- **Ask the mentor:** chat grounded in content (retrieve the relevant packs/items; cite "Law 3.4 · lesson CN-L3-3.4"). It answers only from Uprooters Club content plus general workplace knowledge; on visa, legal, tax, medical or distress topics it gives a short, kind redirect (§9).
 - **Nudges:** Monday "your law this week", Friday "did you apply it?". Max two pushes a week by default. Time-zone aware.
 - **Coach marks:** three only (Today, Path, Tomorrow).
 
@@ -403,7 +403,7 @@ For each role-play, a set of test transcripts (start with 10 per R1 role-play, g
 - **Feel:** premium executive — a private-bank app or a good business publication. Calm, one idea per screen, generous white space. No mascots, no flags, no chess pieces or crowns (keeps it distinct from the King's Playbook brand).
 - **Type:** one serif for headlines (authority), one clean sans for body. Body ≥ 17px on mobile.
 - **Color:** deep ink/navy base, warm off-white background, one accent for actions. Dark mode from day one. Five pillar colors (Clarity, Power, Network, Execution, Strategy) for L3–L4 cards; muted accents for L0–L2 frameworks; a subtle lens tint on lens-specific blocks. WCAG AA contrast everywhere.
-- **Brand:** "BizzingPath" wordmark; shares the Bizzing family's naming but has its own, more executive visual identity. Put brand tokens in `lib/design/tokens.ts` so the family look can be aligned later.
+- **Brand:** "Uprooters Club" wordmark; the mark is a U pulled up by its roots with a new leaf (tools/art/logo.cjs). Put brand tokens in `lib/design/tokens.ts` so the family look can be aligned later.
 - **Imagery:** real-looking professionals of many backgrounds in real US office settings; no stereotyped costumes or gestures.
 - **Interaction:** one-thumb use; primary actions in the bottom third; every unit finishes in 2–5 minutes; quiz feedback < 1s; scoring < 5s; gentle gamification (progress, levels, weekly activity) — **no leaderboards**.
 - **Accessibility:** captions on all audio/video; adjustable persona speech speed; text-first loading on slow connections; full keyboard support on desktop.
@@ -454,7 +454,7 @@ Work strictly in order. For each phase: (1) restate the acceptance criteria, (2)
 ---
 
 ## 15. What Aayush provides (ask for these at the phase where they're needed)
-- Domains: bizzingpath.com, bizzingpath.app, bizingpath.com (phase 1, for deploy).
+- Domains: uprootersclub.com, theuprooters.com (to register).
 - Accounts and keys: Supabase, Vercel, Anthropic API, Stripe, PostHog, speech vendor (phase 1 / phase 5).
 - Founder videos (90 seconds) per story where he wants one — optional, the player works without them.
 - Review of the content report flags; the employment lawyer's sign-off for L3–L4 (`legal_review`); the King's Playbook line check.
@@ -466,7 +466,7 @@ Work strictly in order. For each phase: (1) restate the acceptance criteria, (2)
 ## 16. Kickoff prompt (paste into Claude Code at the repo root)
 
 ```
-You are building BizzingPath, a mobile-first web app that coaches professionals raised outside the US to build careers in American companies, plus an "American door" for Americans who work with them.
+You are building Uprooters Club, a mobile-first web app that coaches professionals raised outside the US to build careers in American companies, plus an "American door" for Americans who work with them.
 
 Read BUILD.md fully, then CLAUDE.md, then skim docs/00-overview.md and docs/01-framework.md. BUILD.md is the source of truth. The 320 lesson packs in docs/lessons are finished content: convert them, don't rewrite them.
 

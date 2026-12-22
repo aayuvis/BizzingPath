@@ -58,7 +58,7 @@ export function MeView() {
               <button type="button" onClick={() => setSure(false)} className={buttonClass("secondary")}>Keep it</button>
             </div>
           ) : <button type="button" onClick={() => setSure(true)} className={buttonClass("secondary")}>Erase my data</button>}
-          <p className="mt-5 text-[0.85rem] text-ink-muted">Photographs in BizzingPath are made with an AI image model. The people in them are not real.</p>
+          <p className="mt-5 text-[0.85rem] text-ink-muted">Photographs in Uprooters Club are made with an AI image model. The people in them are not real.</p>
         </Card>
       </div>
     </div>

@@ -8,10 +8,10 @@ const sans = Inter_Tight({ variable: "--font-sans-face", subsets: ["latin"], dis
 const display = Barlow_Condensed({ variable: "--font-display-face", subsets: ["latin"], weight: ["600", "700", "800"], display: "swap" });
 
 export const metadata: Metadata = {
-  title: { default: "BizzingPath", template: "%s · BizzingPath" },
+  title: { default: "Uprooters Club", template: "%s · Uprooters Club" },
   description: "The unwritten rules of American work nobody tells you.",
-  applicationName: "BizzingPath",
-  appleWebApp: { capable: true, title: "BizzingPath", statusBarStyle: "black-translucent" },
+  applicationName: "Uprooters Club",
+  appleWebApp: { capable: true, title: "Uprooters Club", statusBarStyle: "black-translucent" },
 };
 
 export const viewport: Viewport = {

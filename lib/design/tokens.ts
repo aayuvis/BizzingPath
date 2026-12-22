@@ -1,5 +1,5 @@
 /**
- * BizzingPath brand tokens — theme "Performance" (owner's choice, Dec 2026; see
+ * Uprooters Club brand tokens — theme "Performance" (owner's choice, Dec 2026; see
  * docs/design/THEME.md). A training app for your career: near-black, big numbers,
  * rings and bars, tight condensed headlines, ONE bold accent (volt) for action and
  * progress. Dark only, by design: the volt does not hold contrast on white.

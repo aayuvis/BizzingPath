@@ -1,6 +1,6 @@
 # Parked for the cloud release
 
-BizzingPath ships today as a static site on GitHub Pages, like every Bizzing app
+Uprooters Club ships today as a static site on GitHub Pages, like every Bizzing app
 (owner, Dec 2026: "later publish this as a fully cloud based app but for now keep it
 like others"). These files are the server half, kept for that release and not built:
 

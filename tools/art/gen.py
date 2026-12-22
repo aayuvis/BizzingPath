@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""gen.py — BizzingPath's brand mark and photography, made with a Gemini image model.
+"""gen.py — Uprooters Club's brand mark and photography, made with a Gemini image model.
 
 Theme: docs/design/THEME.md. Portraits follow the owner's camera spec.
 No image may carry text, logos, readable screens, flags or stereotyped dress — the

@@ -2,6 +2,7 @@
 /**
  * clip.cjs: a short vertical clip of a film to share, 720x1280, made from the player itself, frame by frame.
  *   node tools/watch/clip.cjs <url of a served build> <out dir> <film id>...
+ * ADDRESS=uprootersclub.com prints the address on the last card; leave it out until the domain is ours.
  * It keeps the opening up to what each side heard, then the closing line, then our name. Needs ffmpeg and Playwright's Chromium.
  */
 const { chromium } = require("playwright");
@@ -34,12 +35,13 @@ async function clip(id) {
     [role=dialog] > .pointer-events-none { top: 56px !important; bottom: 84px !important }
     #end { position: fixed; inset: 0; z-index: 99; display: none; flex-direction: column; justify-content: center; gap: 14px; padding: 28px; background: #0B0D10; color: #fff; font-family: var(--font-display, sans-serif) }
     #tag { position: fixed; left: 20px; bottom: 26px; z-index: 98; font: 700 17px var(--font-display, sans-serif); color: #fff; opacity: .9 }` });
-  await page.evaluate(async ([title]) => {
+  await page.evaluate(async ([title, mark, address]) => {
     const card = document.createElement("div"); card.id = "end"; card.className = "font-display";
-    for (const [t, c] of [["BizzingPath", "font-size:58px;font-weight:700;line-height:1;color:#D4FF3A"], [title, "font-size:25px;font-weight:700;line-height:1.15"], ["The whole film is in the app", "font-size:18px;opacity:.75"], ["aayuvis.github.io/BizzingPath", "font-size:18px;opacity:.75"], ["Voices and pictures made with AI", "font-size:13px;opacity:.55;margin-top:18px"]]) {
+    const logo = new Image(84, 84); logo.src = mark; await logo.decode(); card.append(logo);
+    for (const [t, c] of [["Uprooters Club", "font-size:52px;font-weight:700;line-height:1;text-transform:uppercase;color:#D4FF3A"], [title, "font-size:25px;font-weight:700;line-height:1.15"], ["The whole film is in the app", "font-size:18px;opacity:.75"], ...(address ? [[address, "font-size:18px;opacity:.75"]] : []), ["Voices and pictures made with AI", "font-size:13px;opacity:.55;margin-top:18px"]]) {
       const p = document.createElement("p"); p.textContent = t; p.style.cssText = c; card.append(p);
     }
-    const tag = document.createElement("div"); tag.id = "tag"; tag.className = "font-display"; tag.textContent = "BizzingPath";
+    const tag = document.createElement("div"); tag.id = "tag"; tag.className = "font-display"; tag.textContent = "UPROOTERS CLUB";
     document.body.append(card, tag);
     await Promise.all([...document.querySelectorAll("[role=dialog] img")].map((x) => x.decode().catch(() => {}))); await document.fonts.ready;
     // Animations run on the film's clock, not the wall's.
@@ -50,13 +52,14 @@ async function clip(id) {
       for (const a of document.getAnimations()) { if (!born.has(a)) { born.set(a, clock); a.pause(); } }
       for (const [a, s] of born) try { a.currentTime = Math.max(0, clock - s) * 1000; } catch {}
     };
-  }, [film.title]);
+  }, [film.title, `data:image/svg+xml;base64,${fs.readFileSync("public/brand/mark.svg").toString("base64")}`, process.env.ADDRESS ?? ""]);
 
   const t0 = Date.now();
   const f = (a, b, n) => `[0:a]atrim=${a}:${b},asetpts=PTS-STARTPTS,afade=t=in:d=0.08,afade=t=out:st=${b - a - 0.25}:d=0.25[a${n}]`;
   const ff = spawn("ffmpeg", ["-v", "error", "-y", "-i", `public/watch/${id}.mp3`, "-f", "image2pipe", "-c:v", "mjpeg", "-r", String(FPS), "-i", "-",
     "-filter_complex", `${f(...parts[0], 0)};${f(...parts[1], 1)};[a0][a1]concat=n=2:v=0:a=1,apad=pad_dur=${END}[a]`, "-map", "1:v", "-map", "[a]", "-t", secs.toFixed(3),
     "-c:v", "libx264", "-preset", "medium", "-crf", "27", "-pix_fmt", "yuv420p", "-threads", "1", "-c:a", "aac", "-b:a", "80k", "-movflags", "+faststart", `${out}/${id}.mp4`], { stdio: ["pipe", "inherit", "inherit"] });
+  process.once("exit", () => ff.kill("SIGKILL"));
   const done = new Promise((ok, no) => ff.on("close", (c) => (c ? no(new Error(`${id}: ffmpeg ${c}`)) : ok())));
   for (let n = 0; n < Math.floor(secs * FPS); n++) {
     if (process.env.TIME && n % 40 === 0) console.log(id, n, Date.now() - t0);
@@ -71,9 +74,12 @@ async function clip(id) {
   console.log(`${id}: ${secs.toFixed(1)} s, ${(fs.statSync(`${out}/${id}.mp4`).size / 1e6).toFixed(2)} MB`);
 }
 
+process.on("SIGTERM", () => process.exit(1));
+process.setMaxListeners(0);
+
 (async () => {
   fs.mkdirSync(out, { recursive: true });
   const todo = [...ids];
   const work = async () => { for (let id; (id = todo.shift()); ) await clip(id).catch((e) => { console.log("FAILED", id, e.message); process.exitCode = 1; }); };
-  await Promise.all([work(), work(), work()]);
+  await Promise.all([work(), work(), work(), work()]);
 })();

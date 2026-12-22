@@ -5,8 +5,8 @@ export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "BizzingPath",
-    short_name: "BizzingPath",
+    name: "Uprooters Club",
+    short_name: "Uprooters",
     description: "The unwritten rules of American work nobody tells you.",
     start_url: `${BASE}/today/`,
     scope: `${BASE}/`,

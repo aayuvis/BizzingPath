@@ -1,10 +1,10 @@
-# Moments — how a busy professional finds time for BizzingPath
+# Moments — how a busy professional finds time for Uprooters Club
 
 The owner (21 Dec 2026): *"There must be driving mode with podcasts, coffee-break interactive sessions…
 think how a professional will find time and maximize this app"* and *"there must be lots of content."*
 
 A professional never has "time to learn". They have gaps: a drive, a coffee, a train, ten minutes
-before a meeting, a quiet evening. BizzingPath is built around those gaps. The user tells the app
+before a meeting, a quiet evening. Uprooters Club is built around those gaps. The user tells the app
 **how much time they have and where they are**; the app hands them the right session, cut from the
 same 320 lesson packs, and every session advances the same Path.
 

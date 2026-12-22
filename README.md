@@ -1,4 +1,6 @@
-# BizzingPath
+# Uprooters Club
+
+Formerly BizzingPath; the repository and its Pages address keep the old name until uprootersclub.com is live.
 
 *The unwritten rules of American work nobody tells you.* A mobile-first web app that coaches
 professionals raised outside the US — India, China, Germany, Japan, South Korea — to build careers in

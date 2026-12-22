@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# deploy.sh — build BizzingPath as a static site and publish it to gh-pages,
+# deploy.sh — build Uprooters Club as a static site and publish it to gh-pages,
 # served at https://aayuvis.github.io/BizzingPath/ (the family's way: Maths, India…).
 #
 #   ./deploy.sh          build and deploy (commit and push first; tests are run by the chat before every commit)
@@ -26,7 +26,10 @@ if [ "${1:-}" = "--test" ]; then npx vitest run && npm run content:check; fi
 rm -rf out
 # A build id per deploy: the live page offers a reload when it changes (UpdateBanner).
 export NEXT_PUBLIC_BUILD_ID="${SHA:0:7}-$(date +%s)"
-BASE_PATH=/BizzingPath ADMIN_BUILD=0 npm run build
+# DOMAIN=uprootersclub.com ./deploy.sh serves it at the root of our own domain. Only once it is bought and its
+# DNS points at GitHub Pages: before that, the CNAME file would take the live site down.
+if [ -n "${DOMAIN:-}" ]; then BASE_PATH="" ADMIN_BUILD=0 npm run build; echo "$DOMAIN" > out/CNAME
+else BASE_PATH=/BizzingPath ADMIN_BUILD=0 npm run build; fi
 [ -d out/admin ] && { echo "REFUSING TO DEPLOY: the admin browser is in the build." >&2; exit 1; }
 touch out/.nojekyll   # Jekyll would drop _next/
 
@@ -51,4 +54,4 @@ echo "staged $GOT/$WANT files"
 git -c user.name="$(git -C "$ROOT" log -1 --format=%an)" -c user.email="$(git -C "$ROOT" log -1 --format=%ae)" \
   commit --quiet -m "Built from $SHA" || echo "nothing changed"
 for i in 1 2 3 4; do git push --quiet origin gh-pages && break; sleep $((i * 2)); done
-echo "live in a minute: https://aayuvis.github.io/BizzingPath/"
+echo "live in a minute: https://${DOMAIN:-aayuvis.github.io/BizzingPath}/"

@@ -107,7 +107,7 @@ export function DrivePlayer({ lines, titles }: { lines: Line[]; titles: Record<s
     set("pause", () => setPlaying(false));
     set("nexttrack", () => jump(1));
     set("previoustrack", () => jump(-1));
-    ms.metadata = new MediaMetadata({ title: titles[lines[idx]?.packId] ?? "Drive", artist: "BizzingPath" });
+    ms.metadata = new MediaMetadata({ title: titles[lines[idx]?.packId] ?? "Drive", artist: "Uprooters Club" });
     return () => ["play", "pause", "nexttrack", "previoustrack"].forEach((a) => set(a as MediaSessionAction, null));
   }, [jump, titles, lines, idx]);
 

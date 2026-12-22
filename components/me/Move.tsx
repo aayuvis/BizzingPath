@@ -13,7 +13,7 @@ export function MoveLink() {
   const share = async () => {
     const url = `${location.origin}${asset("/move/")}#${exportCode()}`;
     try {
-      if (navigator.share && matchMedia("(pointer: coarse)").matches) await navigator.share({ title: "BizzingPath", url });
+      if (navigator.share && matchMedia("(pointer: coarse)").matches) await navigator.share({ title: "Uprooters Club", url });
       else {
         await navigator.clipboard.writeText(url);
         setSaid("Link copied. Open it on the other device.");
@@ -52,7 +52,7 @@ export function MoveHere() {
       ) : (
         <>
           <h1 className="mb-4 text-[2.6rem]">Carry on here?</h1>
-          <p className="mb-8 text-ink-muted">Your lessons, map and phrases will open on this device. Anything BizzingPath already keeps here is replaced.</p>
+          <p className="mb-8 text-ink-muted">Your lessons, map and phrases will open on this device. Anything Uprooters Club already keeps here is replaced.</p>
           <button type="button" onClick={() => (importCode(code) ? router.replace("/today") : setBad(true))} className={buttonClass("primary", "w-full")}>Carry on here</button>
           <Link href="/today" className={buttonClass("ghost", "mt-2 w-full")}>Keep this device as it is</Link>
         </>
