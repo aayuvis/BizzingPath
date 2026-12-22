@@ -215,7 +215,7 @@ The Word Lab banks are specified (sizes, examples) in `docs/01-framework.md` but
 2. **Path**: the framework for each level as cards in pillar order, each with a mastery ring (§6.6). Locked levels show their framework name and item titles to create pull.
 3. **Watch**: the audio films (owner, Dec 2026): 2–5 minutes, one idea each.
 4. **Practice**: Americanize Your English (`/accent`: words, ear drills, record and compare; owner, Dec 2026), all role-plays (filter by level/law/scenario), Rewrite tool, Word Lab, tools library.
-   - **Understand the US** (`/usa`; owner, 22 Dec 2026): a map of twelve work regions (what to expect, avoid, how to fit in, city by city) and twelve business basics. Content in `lib/usa.ts`; not yet read by someone from each region.
+   - **Understand the US** (`/usa`; owner, 22 Dec 2026): a map of twelve work regions (what to expect, avoid, how to fit in, city by city) each region also has “At work” and its cities; the same moment said in five places; 28 business basics; the work year; ten industries. Content in `lib/usa.ts` and `lib/usa-work.ts`; not yet read by someone from each region.
    - **Founder’s notes** (`/notes`; owner, 22 Dec 2026): the founders’ own words in `lib/founders.ts`, one a day on Today. Never names an employer, a colleague or an HR matter. More founders to come.
 5. **Tomorrow**: "I have something big tomorrow."
 6. **Me**: Presence Profile, lens (with secondary lens), progress, My Phrases, settings, subscription, data export/delete.
