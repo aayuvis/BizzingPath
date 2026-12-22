@@ -1,4 +1,4 @@
-:HL["/BizzingPath/_next/static/chunks/0hho0k5ol7g7l.css","style"]
+:HL["/BizzingPath/_next/static/chunks/22lzwper-pw3z.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"1Gu3RdhgrK3SyI_J_Tkan","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"0L73en3WpZcIR5roraaB9","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
