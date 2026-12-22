@@ -166,6 +166,8 @@ def record(c):
                     raise RuntimeError('no take said the name right')
                 score, wav = max(((min(native(f.result(), n) for n in names), f.result()) for f in tries), key=lambda t: t[0])
                 print(f"{names} in the line: {score} of 8", flush=True)
+                if score < 6:
+                    raise RuntimeError(f"{names}: only {score} of 8")
             else:
                 wav = speak(said(c), c['voice'])
             a = post(ASR, {'contents': [{'parts': [{'inlineData': {'mimeType': 'audio/wav', 'data': base64.b64encode(wav).decode()}},

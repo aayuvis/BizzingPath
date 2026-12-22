@@ -34,11 +34,11 @@
  "Arjun": {
   "lang": "hi-IN",
   "text": "उसका नाम है... अर्जुन।",
-  "right": "AR-jun",
+  "right": "UR-joon",
   "wrong": [
-   "ar-JOON",
    "AR-zhun",
-   "ar-HOON"
+   "ar-HOON",
+   "AR-jin (short i)"
   ]
  },
  "Meera": {
@@ -49,6 +49,36 @@
    "MY-ruh",
    "MARE-uh",
    "meh-RAH"
+  ]
+ },
+ "Ranjit Singh": {
+  "lang": "hi-IN",
+  "text": "उनका नाम है... रणजीत सिंह।",
+  "right": "run-JEET sing",
+  "wrong": [
+   "RAN-jit sing",
+   "ran-JIT sinj",
+   "RAIN-jit singg-huh"
+  ]
+ },
+ "Akbar": {
+  "lang": "hi-IN",
+  "text": "उसका नाम है... अकबर।",
+  "right": "UCK-burr (first vowel as in \"up\", second one short)",
+  "wrong": [
+   "ACK-bar (first vowel as in \"cat\", long \"bar\")",
+   "AHK-baar (both vowels long, as in \"father\")",
+   "AYK-bar (as in \"ache\")"
+  ]
+ },
+ "Yi Sun-sin": {
+  "lang": "ko-KR",
+  "text": "그의 이름은... 이순신.",
+  "right": "ee soon-shin",
+  "wrong": [
+   "yie sun-sin (sun as in sunshine)",
+   "yee SUN-sin",
+   "ee sun-SINE"
   ]
  }
 }

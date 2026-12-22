@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Play } from "lucide-react";
 import { Film, type FilmData } from "./Film";
 
-type Src = { audio: (id: string) => string; img: (key: string) => string };
+type Src = { audio: (id: string) => string; whole?: (id: string) => Promise<string>; img: (key: string) => string };
 const mins = (s: number) => `${Math.round(s / 60)} min`;
 
 export function Watch({ films, src, poster }: { films: FilmData[]; src: Src; poster: Record<string, string> }) {

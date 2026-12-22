@@ -9,8 +9,8 @@ import { Graphic, type Gfx } from "./Graphic";
 import { Weather, type Sky } from "./Weather";
 
 export interface Beat { s: number; d: number; v: string; t: string; i: string | null; g: Gfx | null }
-export interface FilmData { id: string; n: number; title: string; line: string; level: string; dur: number; fx?: Record<string, Sky>; beats: Beat[] }
-type Src = { audio: (id: string) => string; img: (key: string) => string };
+export interface FilmData { id: string; n: number; title: string; line: string; level: string; dur: number; focus?: Record<string, string>; fx?: Record<string, Sky>; beats: Beat[] }
+type Src = { audio: (id: string) => string; whole?: (id: string) => Promise<string>; img: (key: string) => string };
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 const RATES = [1, 1.25, 1.5];
@@ -45,9 +45,21 @@ export function Film({ film, next, src, onClose, onNext }: { film: FilmData; nex
     else a.pause();
   }, []);
   const seek = useCallback((to: number) => {
-    el.current!.currentTime = Math.min(film.dur - 0.1, Math.max(0, to));
+    const a = el.current!;
+    const at = Math.min(film.dur - 0.1, Math.max(0, to));
     setEnded(false);
-  }, [film]);
+    if (at < 1 || !src.whole || track.startsWith("blob:") || a.src.startsWith("blob:")) { a.currentTime = at; return; }
+    // Not every host lets a track be entered in the middle: take it whole, then jump.
+    void src.whole(film.id).then((url) => {
+      if (el.current !== a) return;
+      const go = !a.paused;
+      const speed = a.playbackRate;
+      a.src = url;
+      a.playbackRate = speed;
+      a.currentTime = at;
+      if (go) void a.play().catch(() => {});
+    }).catch(() => { a.currentTime = at; });
+  }, [film, src, track]);
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if (e.key === " ") { e.preventDefault(); toggle(); }
@@ -71,7 +83,7 @@ export function Film({ film, next, src, onClose, onNext }: { film: FilmData; nex
       <audio ref={el} src={track} preload="auto" onPlay={() => { setOn(true); setEnded(false); }} onPause={() => setOn(false)} onEnded={() => setEnded(true)} />
       {pics.map((p, i) => (
         // eslint-disable-next-line @next/next/no-img-element
-        <img key={p} src={src.img(p)} alt="" className={`film-pan absolute inset-0 h-full w-full object-cover object-[50%_12%] transition-[opacity,filter] duration-1000 ${i % 2 ? "film-pan-b" : ""} ${p === b.i ? (dim ? "opacity-25 blur-[3px]" : "opacity-100") : "opacity-0"}`} />
+        <img key={p} src={src.img(p)} alt="" style={{ objectPosition: film.focus?.[p] }} className={`film-pan absolute inset-0 h-full w-full object-cover object-[50%_12%] transition-[opacity,filter] duration-1000 ${i % 2 ? "film-pan-b" : ""} ${p === b.i ? (dim ? "opacity-25 blur-[3px]" : "opacity-100") : "opacity-0"}`} />
       ))}
       {b.i && film.fx?.[b.i] && !dim && <Weather key={b.i} sky={film.fx[b.i]} />}
       <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-night via-night/45 via-45% to-night/30" />

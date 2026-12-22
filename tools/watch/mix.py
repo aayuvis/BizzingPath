@@ -129,7 +129,7 @@ def film(e, clips, out):
                    input=mix.astype(np.float32).tobytes(), check=True)
     sp = 20 * np.log10(np.sqrt((voices[voices[:, 0] != 0] ** 2).mean()) / max(1e-9, np.sqrt(((score * .62)[voices[:, 0] != 0] ** 2).mean())))
     print(f"{e['id']}: {int(total // 60)}:{int(total % 60):02d}, {os.path.getsize(f) // 1024} KB, voice {sp:.0f} dB over the score", flush=True)
-    return {**{k: e[k] for k in ('id', 'n', 'title', 'line', 'level', 'fx') if k in e}, 'dur': round(total, 2), 'beats': beats}
+    return {**{k: e[k] for k in ('id', 'n', 'title', 'line', 'level', 'fx', 'focus') if k in e}, 'dur': round(total, 2), 'beats': beats}
 
 
 if __name__ == '__main__':
