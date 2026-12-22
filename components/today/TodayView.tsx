@@ -10,6 +10,7 @@ import { AccentCard } from "@/components/accent/AccentCard";
 import { DailyHero } from "@/components/daily/DailyHero";
 import { NoteCard } from "@/components/founders/NotesView";
 import { PresencePanel } from "@/components/presence/PresenceMap";
+import { UsaCard } from "@/components/usa/UsaCard";
 import type { LessonPack } from "@/lib/content/schemas";
 import { challengeOutcome, DRILL_DAYS, useKey, type Challenge, type CheckpointRating, type DailyLog, type DrillSet, type Lessons } from "@/lib/lesson/state";
 import { buildSteps } from "@/lib/lesson/steps";
@@ -113,6 +114,7 @@ export function TodayView({ photo, film }: { photo: ReactNode; film: ReactNode }
           <Week day={day} />
         </div>
         <PresencePanel items={path.map((p) => p.itemId)} />
+        <UsaCard />
         <NoteCard />
       </div>
     </div>
