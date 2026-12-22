@@ -80,5 +80,15 @@
    "yee SUN-sin",
    "ee sun-SINE"
   ]
+ },
+ "Gandhi": {
+  "lang": "hi-IN",
+  "text": "उनका नाम है... गांधी।",
+  "right": "GAAN-dhee",
+  "wrong": [
+   "GAN-dee (a as in can)",
+   "GAHN-jee",
+   "gan-DEE"
+  ]
  }
 }

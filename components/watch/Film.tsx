@@ -17,7 +17,7 @@ const RATES = [1, 1.25, 1.5];
 /** Screens that already say the narrator's words, large. */
 const SAYS_IT = new Set(["say", "title", "law"]);
 
-export function Film({ film, next, src, onClose, onNext, onSeen }: { film: FilmData; next?: FilmData; src: Src; onClose: () => void; onNext: () => void; onSeen?: () => void }) {
+export function Film({ film, next, src, back = "All films", onClose, onNext, onSeen }: { film: FilmData; next?: FilmData; src: Src; back?: string; onClose: () => void; onNext?: () => void; onSeen?: () => void }) {
   const el = useRef<HTMLAudioElement>(null);
   const [t, setT] = useState(0);
   const [on, setOn] = useState(false);
@@ -102,7 +102,7 @@ export function Film({ film, next, src, onClose, onNext, onSeen }: { film: FilmD
           <div className="flex flex-wrap gap-3">
             {next && <button type="button" onClick={onNext} className="inline-flex min-h-14 items-center gap-3 rounded-control bg-accent px-6 text-left font-bold text-accent-ink"><Play size={20} fill="currentColor" aria-hidden />{next.title}</button>}
             <button type="button" onClick={() => { seek(0); toggle(); }} className="min-h-14 rounded-control bg-surface-muted px-6 font-bold">Play again</button>
-            <button type="button" onClick={onClose} className="min-h-14 rounded-control bg-surface-muted px-6 font-bold">All films</button>
+            <button type="button" onClick={onClose} className="min-h-14 rounded-control bg-surface-muted px-6 font-bold">{back}</button>
           </div>
         </div>
       )}

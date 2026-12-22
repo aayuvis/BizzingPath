@@ -7,7 +7,7 @@ export const metadata = { title: "Practice" };
 export default function PracticeScreen() {
   return (
     <Page title="Practice">
-      <PracticeView photo={<Photo name="photo-practice" />} />
+      <PracticeView photo={<Photo name="photo-practice" className="lg:object-[50%_18%]" />} />
     </Page>
   );
 }

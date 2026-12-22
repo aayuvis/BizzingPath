@@ -47,6 +47,17 @@ FRAMES = {
  '9a': ("Mughal India, 1556: a thirteen-year-old boy emperor in a jewelled turban and heavy gold robe sits too small on a great throne under a red canopy; a towering grey-bearded Mughal general in historically correct Mughal war dress (chain-mail and small-plate shirt over a long green silk coat, a domed steel helmet with a mail aventail and two small plumes, a curved sword; no European plate armour) stands beside him with his hand on the throne, giving orders to kneeling officers who look at the general and not at the boy.", []),
  '9b': ("Golden grassland at sunrise: the same boy, now about sixteen, simple hunting clothes and small turban, laughs on horseback in the middle of a group of ordinary soldiers riding close around him, a cheetah on a leash running ahead, dust and warm light.", ['9a']),
  '9c': ("Blue dawn, a Delhi fort balcony: the same boy at seventeen, thin moustache, plain white muslin and one emerald, hands a folded sealed letter to a kneeling mounted messenger, calm and certain; in the courtyard below, thousands of torches and horsemen who have come over to him.", ['9b']),
+ # Dress Sharp: London, 1931
+ '10a': ("London, November 1931, a grey wet afternoon: a small thin elderly Indian man with a shaved head, round spectacles, a white homespun shawl over a white dhoti and plain sandals walks calmly up a vast palace staircase, seen from behind at three-quarters, between two rows of tall footmen in scarlet and gold; everybody else in black tailcoats turns to look.", []),
+ # Manage Your Signal: Paris, 1944
+ '11a': ("Paris, 26 August 1944, bright afternoon: seen from behind and below, an extremely tall French general in a plain khaki uniform and kepi walks slowly down the middle of a huge avenue packed with a million cheering people, the great arch far behind, tricolour ribbons without writing.", []),
+ '11b': ("The square before a great Gothic cathedral the same day: gunfire from the rooftops, the crowd throwing itself flat on the stones, people crouching behind cars, pigeons bursting up; only the same extremely tall general in khaki stays upright and keeps walking at the same pace toward the dark open doors.", ['11a']),
+ # Be the Calmest Person in the Room: the Weddell Sea, 1915
+ '12a': ("Antarctica, 1915, violet dusk: a three-masted wooden ship crushed and heeling over in towering broken pack ice, masts snapping, tiny figures and sled dogs on the ice in front of it.", []),
+ '12b': ("On the ice beside the wrecked ship at blue dawn: a broad-shouldered Anglo-Irish expedition leader of forty-one, clean-shaven square jaw, wool balaclava pushed back and a thick knitted sweater, hands round a steaming tin mug, speaking quietly to a half circle of frozen frightened men who all watch his face; small tents, one lantern.", ['12a']),
+ # Speak Last: the Great Place, the 1930s
+ '13a': ("Rolling green hills of the Eastern Cape, South Africa, the 1930s, golden late light: a large circle of Thembu men in blankets and some in worn suits sits on the grass before white round thatched houses, one man standing to speak with his arm out; in the foreground from behind a barefoot boy of about twelve in an oversized shirt watches from beside a wall.", []),
+ '13b': ("The same circle at sunset, faces lit gold: a dignified regent in his fifties in a dark three-piece suit sits perfectly still in the middle, hands folded on a stick, listening, while others argue around him.", ['13a']),
 }
 
 

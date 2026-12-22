@@ -13,13 +13,14 @@
  *   bp_watched     films seen to the end
  *   bp_accent      accent coach: words said well, ear-drill bests (never a recording)
  *   bp_coach       rehearsal coach: the pilot code, if turned on (never a recording, transcript or score)
+ *   bp_dress       Dress Sharp: the best "Read the room" score
  * plus bp_lens and bp_at (lib/store.ts). No free text is ever stored.
  */
 import { useSyncExternalStore } from "react";
 import { EMPTY, type AccentLog } from "../accent/plan";
 
 const EVT = "bp-store";
-export const KEYS = ["bp_lens", "bp_at", "bp_lessons", "bp_phrases", "bp_challenges", "bp_checkpoints", "bp_drills", "bp_hooks", "bp_activity", "bp_profile", "bp_skip", "bp_heard", "bp_daily", "bp_watched", "bp_accent", "bp_coach"] as const;
+export const KEYS = ["bp_lens", "bp_at", "bp_lessons", "bp_phrases", "bp_challenges", "bp_checkpoints", "bp_drills", "bp_hooks", "bp_activity", "bp_profile", "bp_skip", "bp_heard", "bp_daily", "bp_watched", "bp_accent", "bp_coach", "bp_dress"] as const;
 
 const raw = (k: string) => {
   try {
@@ -111,6 +112,8 @@ export const itemOf = (packId: string) => packId.split("-")[2];
 export const saveCoach = (code: string) => write("bp_coach", code);
 /** Accent coach. */
 export const saveAccent = (f: (l: AccentLog) => AccentLog) => write("bp_accent", f(read<AccentLog>("bp_accent", EMPTY)));
+/** Dress Sharp: only the best score is kept. */
+export const saveDress = (score: number) => write("bp_dress", Math.max(score, read<number>("bp_dress", 0)));
 export const markWatched = (id: string) => write("bp_watched", [...new Set([...read<string[]>("bp_watched", []), id])]);
 export const markHeard = (ids: string[]) => write("bp_heard", [...new Set([...read<string[]>("bp_heard", []), ...ids])]);
 
