@@ -9,7 +9,7 @@ import { Graphic, type Gfx } from "./Graphic";
 import { Weather, type Sky } from "./Weather";
 
 export interface Beat { s: number; d: number; v: string; t: string; i: string | null; g: Gfx | null }
-export interface FilmData { id: string; n: number; title: string; line: string; level: string; poster?: string; dur: number; focus?: Record<string, string>; fx?: Record<string, Sky>; beats: Beat[] }
+export interface FilmData { id: string; n: number; title: string; line: string; level: string; chapter: string; poster?: string; dur: number; focus?: Record<string, string>; fx?: Record<string, Sky>; beats: Beat[] }
 type Src = { audio: (id: string) => string; whole?: (id: string) => Promise<string>; img: (key: string) => string };
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;

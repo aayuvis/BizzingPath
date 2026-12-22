@@ -1,5 +1,5 @@
 "use client";
-/** The films' home: one big film to play now, then the row. */
+/** The films' home: one big film to play now, then a row for each chapter. */
 import { useState } from "react";
 import { Check, Play } from "lucide-react";
 import { Film, type FilmData } from "./Film";
@@ -11,6 +11,7 @@ export function Watch({ films, src, poster, seen = [], onSeen }: { films: FilmDa
   const [open, setOpen] = useState<number | null>(null);
   const at = Math.max(0, films.findIndex((f) => !seen.includes(f.id)));
   const lead = films[at];
+  const chapters = [...new Set(films.map((f) => f.chapter))];
   return (
     <main className="min-h-dvh bg-bg pb-28 lg:pb-16 text-ink">
       <section className="relative flex min-h-[74dvh] flex-col justify-end overflow-hidden px-5 pb-8 pt-24 lg:px-14">
@@ -23,23 +24,28 @@ export function Watch({ films, src, poster, seen = [], onSeen }: { films: FilmDa
           <button type="button" onClick={() => setOpen(at)} className="inline-flex min-h-14 items-center gap-3 rounded-control bg-accent px-7 text-[1.1rem] font-bold text-accent-ink"><Play size={22} fill="currentColor" aria-hidden />Play {lead.title}</button>
         </div>
       </section>
-      <ul className="no-bar flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 pt-2 lg:scroll-px-14 lg:gap-5 lg:px-14">
-        {films.map((f, i) => (
-          <li key={f.id} className="w-[62vw] max-w-[290px] shrink-0 snap-start">
-            <button type="button" onClick={() => setOpen(i)} className="group block w-full text-left">
-              <span className="relative block aspect-[2/3] overflow-hidden rounded-card bg-surface">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={src.img(poster[f.id])} alt="" className="absolute inset-0 h-full w-full object-cover object-[50%_10%] transition-transform duration-500 group-hover:scale-105" />
-                <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-night via-night/40 to-transparent" />
-                <span className="absolute inset-x-4 bottom-4">
-                  <span className="block font-display text-[1.75rem] font-bold uppercase leading-[0.95]">{f.title}</span>
-                </span>
-              </span>
-              <span className="tnum mt-2 flex items-center gap-1.5 text-[0.95rem] text-ink-muted">{seen.includes(f.id) && <Check size={16} className="text-accent" aria-label="Seen" />}{mins(f.dur)}</span>
-            </button>
-          </li>
-        ))}
-      </ul>
+      {chapters.map((c) => (
+        <section key={c} aria-label={c} className="pt-9">
+          <h2 className="mb-3 px-5 font-display text-[1.9rem] font-bold uppercase leading-none lg:px-14 lg:text-[2.4rem]">{c}</h2>
+          <ul className="no-bar flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 lg:scroll-px-14 lg:gap-5 lg:px-14">
+            {films.map((f, i) => f.chapter === c && (
+              <li key={f.id} className="w-[62vw] max-w-[290px] shrink-0 snap-start">
+                <button type="button" onClick={() => setOpen(i)} className="group block w-full text-left">
+                  <span className="relative block aspect-[2/3] overflow-hidden rounded-card bg-surface">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={src.img(poster[f.id])} alt="" className="absolute inset-0 h-full w-full object-cover object-[50%_10%] transition-transform duration-500 group-hover:scale-105" />
+                    <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-night via-night/40 to-transparent" />
+                    <span className="absolute inset-x-4 bottom-4">
+                      <span className="block font-display text-[1.75rem] font-bold uppercase leading-[0.95]">{f.title}</span>
+                    </span>
+                  </span>
+                  <span className="tnum mt-2 flex items-center gap-1.5 text-[0.95rem] text-ink-muted">{seen.includes(f.id) && <Check size={16} className="text-accent" aria-label="Seen" />}{mins(f.dur)}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
       <p className="mt-10 px-5 text-[0.85rem] text-ink-muted lg:px-14">Pictures and voices are made with AI. Scenes from history are dramatized.</p>
       {open !== null && <Film key={films[open].id} film={films[open]} next={films[open + 1]} src={src} onClose={() => setOpen(null)} onSeen={() => onSeen?.(films[open].id)} onNext={() => setOpen(open + 1)} />}
     </main>

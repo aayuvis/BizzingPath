@@ -90,5 +90,63 @@
    "GAHN-jee",
    "gan-DEE"
   ]
+ },
+ "Rajaraja": {
+  "lang": "ta-IN",
+  "text": "அவர் பெயர்... ராஜராஜ.",
+  "right": "RAA-juh-RAA-juh",
+  "wrong": [
+   "ruh-JAR-uh-juh",
+   "RAH-zhuh-RAH-zhuh"
+  ]
+ },
+ "Ieyasu": {
+  "lang": "ja-JP",
+  "text": "その人の名は... 家康。",
+  "right": "ee-eh-YAH-soo",
+  "wrong": [
+   "eye-YAH-soo",
+   "yay-SOO",
+   "lee-uh-soo"
+  ]
+ },
+ "Goujian": {
+  "lang": "zh-CN",
+  "text": "他的名字是……勾践。",
+  "right": "GOH-jyen",
+  "wrong": [
+   "GOO-jee-an",
+   "GOW-jan",
+   "goo-ZHAHN"
+  ]
+ },
+ "Birbal": {
+  "lang": "hi-IN",
+  "text": "उनका नाम है... बीरबल।",
+  "right": "BEER-bul",
+  "wrong": [
+   "BUR-ball",
+   "bir-BAL"
+  ]
+ },
+ "Verrocchio": {
+  "lang": "it-IT",
+  "text": "Il suo nome è... Verrocchio.",
+  "right": "veh-ROH-kyoh",
+  "wrong": [
+   "veh-ROACH-ee-oh",
+   "ver-OTCH-ee-oh",
+   "VAIR-uh-kee-oh"
+  ]
+ },
+ "Theo Albrecht": {
+  "lang": "de-DE",
+  "text": "Sein Name ist... Theo Albrecht.",
+  "right": "TAY-oh AHL-brekt",
+  "wrong": [
+   "THEE-oh al-BRETCHT",
+   "TAY-oh ALL-britch",
+   "THEE-oh al-BREESHT"
+  ]
  }
 }
