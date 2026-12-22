@@ -1,5 +1,5 @@
 /** Placement and curriculum (BUILD.md §6.3). Pure; every row is unit-tested. */
-import { GOALS, ISSUES, type GoalId, type IssueId, type RoleId, type TimeId } from "./config";
+import { goalLabel, GOALS, ISSUES, type GoalId, type IssueId, type RoleId, type TimeId } from "./config";
 
 export type StartLevel = 0 | 1 | 2 | 3 | 4;
 export interface Answers {
@@ -73,7 +73,7 @@ export function buildPlan(a: Answers, items: string[], level: StartLevel = place
   const deep = leads ? 4 : 3;
   for (let k = 0; k < deep; k++) picked.forEach((i) => list(i)[k] && push(list(i)[k], `“${i.label}”`, k === 0));
   const goal = GOALS.find((g) => g.id === a.goal);
-  if (goal) list(goal).forEach((id, k) => push(id, `Goal: ${goal.label.toLowerCase()}`, k === 0));
+  if (goal) list(goal).forEach((id, k) => push(id, `Goal: ${goalLabel(goal, a.role).toLowerCase()}`, k === 0));
   const rest = items.filter((id) => !focus.includes(id));
   const ahead = rest.filter((id) => lv(id) >= level);
   const behind = rest.filter((id) => lv(id) < level).sort((x, y) => lv(y) - lv(x)); // stable: framework order inside a level

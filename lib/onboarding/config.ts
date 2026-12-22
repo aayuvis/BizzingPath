@@ -30,17 +30,18 @@ export const ISSUES = [
   { id: "yes", label: "They heard yes. I meant maybe", items: ["0.3", "1.4"], lead: ["3.3", "3.4"] },
   { id: "ramble", label: "I lose people when I explain", items: ["1.1", "1.9"], lead: ["3.1", "4.1"] },
   { id: "small-talk", label: "Small talk is hard work", items: ["0.8", "2.6"], lead: ["3.6", "3.7"] },
-  { id: "zones", label: "Home-office calls run my evenings", items: ["1.11", "1.10"], lead: ["3.11", "3.9"] },
+  { id: "zones", label: "Late-night calls with my home country", items: ["1.11", "1.10"], lead: ["3.11", "3.9"] },
 ] as const;
 export type IssueId = (typeof ISSUES)[number]["id"];
 export const MAX_ISSUES = 3;
 
 export const GOALS = [
-  { id: "land", label: "Land well", items: ["0.1", "0.5", "0.8"], lead: ["3.1", "3.7"] },
+  { id: "land", label: "Settle in fast", items: ["0.1", "0.5", "0.8"], lead: ["3.1", "3.7"] },
   { id: "promoted", label: "Get promoted", items: ["2.7", "2.2", "2.4"], lead: ["3.5", "4.2"] },
-  { id: "lead", label: "Lead a team", items: ["1.10", "1.3", "2.2"], lead: ["3.8", "3.9"] },
+  { id: "lead", label: "Lead a team", leadLabel: "Lead my team better", items: ["1.10", "1.3", "2.2"], lead: ["3.8", "3.9"] },
   { id: "pay", label: "Negotiate pay", items: ["2.5", "2.4"], lead: ["4.2"] },
 ] as const;
+export const goalLabel = (g: (typeof GOALS)[number], role: RoleId): string => ("leadLabel" in g && role !== "ic" ? g.leadLabel : g.label);
 export type GoalId = (typeof GOALS)[number]["id"];
 
 /** Six skills that hold across levels, so "start" and "now" stay comparable as you climb. */
@@ -53,20 +54,6 @@ export const AXES = [
   { id: "career", label: "Career", items: ["0.10", "2.2", "2.5", "2.6", "2.7", "2.8", "2.9", "3.8", "4.5", "4.8", "4.11"] },
 ] as const;
 export type AxisId = (typeof AXES)[number]["id"];
-
-/**
- * The three scenarios are existing quiz questions from the user's own lens, word for
- * word. 0.3 and 0.6 for everyone (they drive the Level 0 override); the third by role.
- */
-const Q: Record<string, Record<string, number>> = {
-  "0.3": { IN: 1, CN: 1, DE: 2, JP: 1, KR: 1 },
-  "0.6": { IN: 2, CN: 2, DE: 2, JP: 1, KR: 3 },
-  "1.1": { IN: 1, CN: 1, DE: 1, JP: 1, KR: 1 },
-  "1.3": { IN: 1, CN: 1, DE: 1, JP: 1, KR: 1 },
-};
-export function scenarioIds(lens: string, role: RoleId): { item: string; quizId: string }[] {
-  return ["0.3", "0.6", role === "ic" ? "1.1" : "1.3"].map((item) => ({ item, quizId: `${lens}-L${item[0]}-${item}-q${Q[item][lens]}` }));
-}
 
 /** Every item, in framework order. */
 export const ALL_ITEMS: string[] = AXES.flatMap((a) => [...a.items] as string[]).sort((a, b) => Number(a[0]) - Number(b[0]) || Number(a.slice(2)) - Number(b.slice(2)));

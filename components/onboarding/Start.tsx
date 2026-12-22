@@ -4,12 +4,12 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ArrowLeft, Check } from "lucide-react";
 import { Brand } from "@/components/brand/Mark";
-import { Inline } from "@/components/content/Inline";
 import { PresenceMap, LevelLadder, rungName } from "@/components/presence/PresenceMap";
 import { buttonClass } from "@/components/ui/Button";
 import { LENS_LABEL } from "@/lib/content/labels";
 import { LENSES, type Lens, type LessonPack } from "@/lib/content/schemas";
-import { GOALS, ISSUES, MAX_ISSUES, ROLES, scenarioIds, TIMES, type GoalId, type IssueId, type RoleId, type TimeId } from "@/lib/onboarding/config";
+import { goalLabel, GOALS, ISSUES, MAX_ISSUES, ROLES, TIMES, type GoalId, type IssueId, type RoleId, type TimeId } from "@/lib/onboarding/config";
+import { scenesFor, type Scene } from "@/lib/onboarding/scenes";
 import { rungOf, type Answers, type StartLevel } from "@/lib/onboarding/placement";
 import { makeProfile, saveProfile } from "@/lib/profile";
 import { skipStart } from "@/lib/lesson/state";
@@ -52,8 +52,7 @@ export function Start() {
     return <Reveal answers={answers} lens={d.lens!} path={path} level={level} setLevel={setLevel} onBack={() => setStep(STEPS - 1)} />;
   }
 
-  const scen = d.lens && d.role ? scenarioIds(d.lens, d.role)[step - 5] : undefined;
-  const q = scen && path?.find((p) => p.itemId === scen.item)?.quiz.find((x) => x.id === scen.quizId);
+  const scene = d.role ? scenesFor(d.role)[step - 5] : undefined;
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-[640px] flex-col px-5 pb-6">
@@ -67,7 +66,7 @@ export function Start() {
         {Array.from({ length: STEPS }, (_, i) => <span key={i} className={`h-1.5 flex-1 rounded-full ${i <= step ? "bg-accent" : "bg-surface-muted"}`} />)}
       </div>
       <div key={step} className="flex flex-1 flex-col">
-        {step === 0 && <List title="Where did you learn how work works?" options={LENSES.map((l) => ({ id: l, label: LENS_LABEL[l] }))} value={d.lens} onPick={(lens) => { setFailed(false); go({ lens, scenarios: {}, picks: {} }); }} />}
+        {step === 0 && <List title="Which country’s work culture do you know best?" options={LENSES.map((l) => ({ id: l, label: LENS_LABEL[l] }))} value={d.lens} onPick={(lens) => { setFailed(false); go({ lens, scenarios: {}, picks: {} }); }} />}
         {step === 1 && <List title="How long have you worked in the US?" options={TIMES} value={d.time} onPick={(time) => go({ time })} />}
         {step === 2 && <List title="Your role today" options={ROLES} value={d.role} onPick={(role) => go({ role, scenarios: {}, picks: {} })} />}
         {step === 3 && (
@@ -93,19 +92,43 @@ export function Start() {
             </div>
           </>
         )}
-        {step === 4 && <List title="What do you want next?" options={GOALS} value={d.goal} onPick={(goal) => go({ goal })} />}
-        {step >= 5 && (q && scen ? (
-          <>
-            <p className="tag mb-3 text-accent">Situation {step - 4} of 3</p>
-            <h1 className="mb-6 text-[1.9rem] normal-case !leading-[1.08] lg:text-[2.3rem]"><Inline text={q.question} /></h1>
-            <Options options={q.options.map((o, i) => ({ id: String(i), label: <Inline text={o} /> }))} value={d.picks[scen.item] === undefined ? undefined : String(d.picks[scen.item])}
-              onPick={(i) => go({ picks: { ...d.picks, [scen.item]: Number(i) }, scenarios: { ...d.scenarios, [scen.item]: Number(i) === q.answerIndex } })} />
-          </>
-        ) : (
-          <p role="status" className="text-ink-muted">{failed ? "Couldn’t load this step. Check your connection, then go back and try again." : ""}</p>
-        ))}
+        {step === 4 && <List title="What do you want next?" options={GOALS.map((g) => ({ id: g.id, label: goalLabel(g, d.role!) }))} value={d.goal} onPick={(goal) => go({ goal })} />}
+        {scene && (
+          <Situation n={step - 4} scene={scene} picked={d.picks[scene.item]}
+            onPick={(i) => setD((x) => ({ ...x, picks: { ...x.picks, [scene.item]: i }, scenarios: { ...x.scenarios, [scene.item]: i === scene.best } }))}
+            onNext={() => go({})} />
+        )}
+        {step >= STEPS && <p role="status" className="text-ink-muted">{failed ? "Couldn’t load your lessons. Check your connection, then go back and try again." : ""}</p>}
       </div>
     </main>
+  );
+}
+
+/** One situation: pick what you'd do, then see how each answer is read here. The first pick stands. */
+function Situation({ n, scene, picked, onPick, onNext }: { n: number; scene: Scene; picked?: number; onPick: (i: number) => void; onNext: () => void }) {
+  const done = picked !== undefined;
+  return (
+    <>
+      <p className="tag mb-3 text-accent">Situation {n} of 3 · what you’d really do</p>
+      <h1 className="mb-3 !font-sans text-[1.3rem] !font-semibold !normal-case !leading-[1.3] !tracking-normal lg:text-[1.6rem]">{scene.setup}</h1>
+      <p className="mb-4 text-[1rem] text-ink-muted" aria-live="polite">{done ? "How each one is read here:" : scene.ask}</p>
+      <ul className="grid gap-2">
+        {scene.options.map((o, i) => (
+          <li key={i}>
+            <button type="button" aria-pressed={i === picked} aria-disabled={done} onClick={() => !done && onPick(i)}
+              className={`flex min-h-16 w-full flex-col justify-center rounded-card px-4 py-3 text-left text-[1.02rem] font-semibold leading-snug ${i === picked ? "bg-lens-tint ring-2 ring-accent" : `bg-surface ${done ? "" : "hover:bg-surface-muted active:bg-accent active:text-accent-ink"}`}`}>
+              <span>{o.text}</span>
+              {done && <span className="mt-1 text-[0.92rem] font-normal leading-snug text-ink-muted">{i === scene.best && <b className="text-accent">Lands best. </b>}{o.read}</span>}
+            </button>
+          </li>
+        ))}
+      </ul>
+      {done && (
+        <div className="sticky bottom-0 mt-auto bg-gradient-to-t from-bg via-bg to-transparent pb-2 pt-5">
+          <button type="button" autoFocus onClick={onNext} className={buttonClass("primary", "w-full")}>Continue</button>
+        </div>
+      )}
+    </>
   );
 }
 

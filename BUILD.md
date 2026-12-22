@@ -229,6 +229,8 @@ Use the screen table and copy in `docs/reference/app-build-spec-v1-superseded.md
 - Screen 13 Presence Profile: "Here's how Americans are likely hearing you." 3 strengths + 3 to work on, **named by framework item** with one line from the user's lens. Shareable card has no audio and no lens bridge lines.
 - **Never ask** visa or immigration status, religion, caste, health, family plans, age. Onboarding asks only: door, origin, time in the US, role, industry, goals, feedback heard, daily minutes, reminder time.
 
+- **As built (owner, 22 Dec 2026):** eight steps, all taps. The last three are situations written for this step (`lib/onboarding/scenes.ts`), one set for people doing the work and one for people who lead; each stands on its own, and shows how every answer is read here. They are not lesson quiz questions.
+
 ### 6.3 Placement (pure function, unit-tested)
 | Time in US | Role | Start |
 |---|---|---|

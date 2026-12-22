@@ -20,6 +20,8 @@ test("a first visit finds the start by tap, and the plan answers what was picked
   for (let i = 1; i <= 3; i++) {
     await expect(page.getByText(`Situation ${i} of 3`)).toBeVisible();
     await page.locator("main ul button").first().click();
+    await expect(page.getByText("Lands best.")).toHaveCount(1);
+    await page.getByRole("button", { name: "Continue" }).click();
   }
   await expect(page.getByRole("heading", { name: "Level 2. Career." })).toBeVisible();
   const first = await page.locator("main ol li .font-display").first().innerText();
@@ -46,10 +48,12 @@ test("the start works by keyboard, and another level can be chosen", async ({ pa
     await page.getByRole("button", { name, exact: true }).focus();
     await page.keyboard.press("Enter");
   };
-  for (const t of ["Germany", "Under 6 months", "Manager", "None of these", "Land well"]) await press(t);
+  for (const t of ["Germany", "Under 6 months", "Manager", "None of these", "Settle in fast"]) await press(t);
   for (let i = 1; i <= 3; i++) {
     await expect(page.getByText(`Situation ${i} of 3`)).toBeVisible();
     await page.locator("main ul button").first().focus();
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("button", { name: "Continue" })).toBeFocused();
     await page.keyboard.press("Enter");
   }
   await expect(page.getByRole("heading", { name: "Level 3. Manager." })).toBeVisible();

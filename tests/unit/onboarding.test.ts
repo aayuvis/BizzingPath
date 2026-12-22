@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
-import { existsSync, readFileSync } from "node:fs";
-import { AXES, GOALS, ISSUES, ROLES, scenarioIds } from "../../lib/onboarding/config";
+import { readFileSync } from "node:fs";
+import { AXES, GOALS, ISSUES, ROLES } from "../../lib/onboarding/config";
+import { scenesFor } from "../../lib/onboarding/scenes";
 import { buildPlan, place, type Answers } from "../../lib/onboarding/placement";
 import { levelNow, nowShape, startShape } from "../../lib/presence";
 import { upgrade } from "../../lib/profile";
@@ -15,14 +16,23 @@ describe("config points at real content", () => {
     for (const x of [...ISSUES, ...GOALS]) for (const id of [...x.items, ...x.lead]) expect(items, id).toContain(id);
     expect(AXES.flatMap((a) => [...a.items]).sort()).toEqual([...items].sort());
   });
-  it("every scenario is a real multiple-choice question in the user's lens", () => {
-    for (const lens of ["IN", "CN", "DE", "JP", "KR"])
-      for (const r of ROLES)
-        for (const s of scenarioIds(lens, r.id)) {
-          const f = `content/packs/${lens}/L${s.item[0]}/${lens}-L${s.item[0]}-${s.item}.json`;
-          expect(existsSync(f), f).toBe(true);
-          expect(JSON.parse(readFileSync(f, "utf8")).quiz.find((q: { id: string }) => q.id === s.quizId)?.kind, s.quizId).toBe("mcq");
-        }
+  it("every situation stands on its own and leads to a real lesson", () => {
+    for (const r of ROLES) {
+      const scenes = scenesFor(r.id);
+      expect(scenes).toHaveLength(3);
+      // the best answer never sits in the same place three times: a pattern would answer for people
+      expect(new Set(scenes.map((s) => s.best)).size).toBe(3);
+      for (const s of scenes) {
+        expect(items, s.item).toContain(s.item);
+        expect(s.setup.split(" ").length, s.setup).toBeGreaterThan(9);
+        expect(s.options).toHaveLength(3);
+        for (const o of s.options) expect(o.read.length).toBeGreaterThan(10);
+      }
+    }
+  });
+  it("a leader who misses a situation gets a leader's lesson, not a beginner's", () => {
+    const o = buildPlan(A({ time: "2plus", role: "director", scenarios: Object.fromEntries(scenesFor("director").map((s) => [s.item, false])) }), items).order;
+    expect(o.slice(0, 3)).toEqual(["3.3", "3.4", "4.3"]);
   });
 });
 
