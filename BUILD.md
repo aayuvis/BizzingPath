@@ -403,7 +403,7 @@ For each role-play, a set of test transcripts (start with 10 per R1 role-play, g
 - **Feel:** premium executive — a private-bank app or a good business publication. Calm, one idea per screen, generous white space. No mascots, no flags, no chess pieces or crowns (keeps it distinct from the King's Playbook brand).
 - **Type:** one serif for headlines (authority), one clean sans for body. Body ≥ 17px on mobile.
 - **Color:** deep ink/navy base, warm off-white background, one accent for actions. Dark mode from day one. Five pillar colors (Clarity, Power, Network, Execution, Strategy) for L3–L4 cards; muted accents for L0–L2 frameworks; a subtle lens tint on lens-specific blocks. WCAG AA contrast everywhere.
-- **Brand:** "Uprooters Club" wordmark; the mark is a U walking off on its own roots with a new leaf (tools/art/logo.cjs). Put brand tokens in `lib/design/tokens.ts` so the family look can be aligned later.
+- **Brand:** "Uprooters Club" wordmark; the mark is a U that rises up and out of a circle (tools/art/logo.cjs). Put brand tokens in `lib/design/tokens.ts` so the family look can be aligned later.
 - **Imagery:** real-looking professionals of many backgrounds in real US office settings; no stereotyped costumes or gestures.
 - **Interaction:** one-thumb use; primary actions in the bottom third; every unit finishes in 2–5 minutes; quiz feedback < 1s; scoring < 5s; gentle gamification (progress, levels, weekly activity) — **no leaderboards**.
 - **Accessibility:** captions on all audio/video; adjustable persona speech speed; text-first loading on slow connections; full keyboard support on desktop.

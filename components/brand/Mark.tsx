@@ -1,7 +1,7 @@
 import { asset } from "@/lib/base";
 
 /**
- * The Uprooters Club mark: a U walking off on its own roots, with a new leaf. Shapes in tools/art/logo.cjs.
+ * The Uprooters Club mark: a U that rises up and out of a circle. Shapes in tools/art/logo.cjs.
  */
 export function Mark({ size = 28, title }: { size?: number; title?: string }) {
   return (
