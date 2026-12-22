@@ -11,12 +11,14 @@
  *   bp_heard       lessons played in drive mode
  *   bp_daily       the Daily: each day's picks and self-ratings
  *   bp_watched     films seen to the end
+ *   bp_accent      accent coach: words said well, ear-drill bests (never a recording)
  * plus bp_lens and bp_at (lib/store.ts). No free text is ever stored.
  */
 import { useSyncExternalStore } from "react";
+import { EMPTY, type AccentLog } from "../accent/plan";
 
 const EVT = "bp-store";
-export const KEYS = ["bp_lens", "bp_at", "bp_lessons", "bp_phrases", "bp_challenges", "bp_checkpoints", "bp_drills", "bp_hooks", "bp_activity", "bp_profile", "bp_skip", "bp_heard", "bp_daily", "bp_watched"] as const;
+export const KEYS = ["bp_lens", "bp_at", "bp_lessons", "bp_phrases", "bp_challenges", "bp_checkpoints", "bp_drills", "bp_hooks", "bp_activity", "bp_profile", "bp_skip", "bp_heard", "bp_daily", "bp_watched", "bp_accent"] as const;
 
 const raw = (k: string) => {
   try {
@@ -104,6 +106,8 @@ export function markLearned(id: string, quizRight: number, quizTotal: number) {
 export const itemOf = (packId: string) => packId.split("-")[2];
 
 // ── drive mode ───────────────────────────────────────────────
+/** Accent coach. */
+export const saveAccent = (f: (l: AccentLog) => AccentLog) => write("bp_accent", f(read<AccentLog>("bp_accent", EMPTY)));
 export const markWatched = (id: string) => write("bp_watched", [...new Set([...read<string[]>("bp_watched", []), id])]);
 export const markHeard = (ids: string[]) => write("bp_heard", [...new Set([...read<string[]>("bp_heard", []), ...ids])]);
 

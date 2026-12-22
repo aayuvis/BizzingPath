@@ -1,0 +1,2946 @@
+{
+ "sounds": [
+  {
+   "key": "stress",
+   "title": "The strong beat",
+   "how": "One beat is longer, louder and higher. The others get out of the way.",
+   "trick": "Tap the table on the strong beat only.",
+   "pairs": [
+    [
+     "thirteen",
+     "thirty"
+    ],
+    [
+     "fourteen",
+     "forty"
+    ],
+    [
+     "fifteen",
+     "fifty"
+    ],
+    [
+     "sixteen",
+     "sixty"
+    ],
+    [
+     "eighteen",
+     "eighty"
+    ],
+    [
+     "dessert",
+     "desert"
+    ],
+    [
+     "personnel",
+     "personal"
+    ]
+   ]
+  },
+  {
+   "key": "vw",
+   "title": "V and W",
+   "how": "V: top teeth on the lower lip, and it buzzes. W: lips round like a kiss, no teeth.",
+   "trick": "Hold a finger to your lip. V tickles. W does not.",
+   "pairs": [
+    [
+     "vest",
+     "west"
+    ],
+    [
+     "vine",
+     "wine"
+    ],
+    [
+     "vet",
+     "wet"
+    ],
+    [
+     "veil",
+     "whale"
+    ],
+    [
+     "verse",
+     "worse"
+    ],
+    [
+     "vent",
+     "went"
+    ],
+    [
+     "vow",
+     "wow"
+    ],
+    [
+     "vile",
+     "while"
+    ]
+   ]
+  },
+  {
+   "key": "end",
+   "title": "Word endings",
+   "how": "English finishes its words. Before b, d, g, v and z the vowel runs longer.",
+   "trick": "Hold the vowel in bad twice as long as in bat.",
+   "pairs": [
+    [
+     "bad",
+     "bat"
+    ],
+    [
+     "need",
+     "neat"
+    ],
+    [
+     "bag",
+     "back"
+    ],
+    [
+     "code",
+     "coat"
+    ],
+    [
+     "leave",
+     "leaf"
+    ],
+    [
+     "prize",
+     "price"
+    ],
+    [
+     "planned",
+     "plan"
+    ],
+    [
+     "past",
+     "pass"
+    ]
+   ]
+  },
+  {
+   "key": "th",
+   "title": "TH",
+   "how": "Put the tip of your tongue between your teeth and blow. For then, add your voice.",
+   "trick": "If you cannot see your tongue in a mirror, it is not a TH.",
+   "pairs": [
+    [
+     "think",
+     "sink"
+    ],
+    [
+     "thank",
+     "tank"
+    ],
+    [
+     "three",
+     "tree"
+    ],
+    [
+     "thought",
+     "taught"
+    ],
+    [
+     "math",
+     "mass"
+    ],
+    [
+     "path",
+     "pass"
+    ],
+    [
+     "then",
+     "den"
+    ],
+    [
+     "thin",
+     "tin"
+    ]
+   ]
+  },
+  {
+   "key": "tt",
+   "title": "The quick T",
+   "how": "Between two vowels, an American T is a fast, light D.",
+   "trick": "Say ladder. Now say latter. Same sound.",
+   "pairs": []
+  },
+  {
+   "key": "r",
+   "title": "The American R",
+   "how": "Pull the tongue back and up, and touch nothing. Say it even at the end of a word.",
+   "trick": "Growl: errr. Then drop it into car.",
+   "pairs": [
+    [
+     "heart",
+     "hot"
+    ],
+    [
+     "card",
+     "cod"
+    ],
+    [
+     "part",
+     "pot"
+    ],
+    [
+     "hurt",
+     "hut"
+    ],
+    [
+     "shirt",
+     "shut"
+    ],
+    [
+     "turn",
+     "ton"
+    ],
+    [
+     "court",
+     "coat"
+    ]
+   ]
+  },
+  {
+   "key": "schwa",
+   "title": "The weak vowel",
+   "how": "Every beat that is not strong shrinks to uh.",
+   "trick": "Say uh-GEN-duh, never ah-GEN-dah.",
+   "pairs": []
+  },
+  {
+   "key": "extra",
+   "title": "No extra vowels",
+   "how": "Do not put a vowel between consonants, or after the last one.",
+   "trick": "Stop on the last letter. Close your mouth.",
+   "pairs": [
+    [
+     "sport",
+     "support"
+    ],
+    [
+     "blow",
+     "below"
+    ],
+    [
+     "plight",
+     "polite"
+    ],
+    [
+     "train",
+     "terrain"
+    ],
+    [
+     "claps",
+     "collapse"
+    ],
+    [
+     "clone",
+     "cologne"
+    ],
+    [
+     "prayed",
+     "parade"
+    ]
+   ]
+  },
+  {
+   "key": "lr",
+   "title": "L and R",
+   "how": "L: the tongue touches behind the top teeth. R: the tongue touches nothing.",
+   "trick": "Hold the L for two seconds. If you can hold it there, it is an L.",
+   "pairs": [
+    [
+     "light",
+     "right"
+    ],
+    [
+     "long",
+     "wrong"
+    ],
+    [
+     "glass",
+     "grass"
+    ],
+    [
+     "collect",
+     "correct"
+    ],
+    [
+     "play",
+     "pray"
+    ],
+    [
+     "alive",
+     "arrive"
+    ],
+    [
+     "lock",
+     "rock"
+    ],
+    [
+     "fly",
+     "fry"
+    ]
+   ]
+  },
+  {
+   "key": "fp",
+   "title": "F, V, P and B",
+   "how": "F and V: teeth on the lip, and the air keeps moving. P and B: both lips, and a pop.",
+   "trick": "If you can hold the sound, it is F or V.",
+   "pairs": [
+    [
+     "fast",
+     "past"
+    ],
+    [
+     "file",
+     "pile"
+    ],
+    [
+     "coffee",
+     "copy"
+    ],
+    [
+     "vest",
+     "best"
+    ],
+    [
+     "vote",
+     "boat"
+    ],
+    [
+     "very",
+     "berry"
+    ],
+    [
+     "fair",
+     "pair"
+    ],
+    [
+     "van",
+     "ban"
+    ]
+   ]
+  },
+  {
+   "key": "ih",
+   "title": "Short and long",
+   "how": "Ship is short and lazy. Sheep is long, and you smile.",
+   "trick": "Smile for sheep. Drop the smile for ship.",
+   "pairs": [
+    [
+     "ship",
+     "sheep"
+    ],
+    [
+     "chip",
+     "cheap"
+    ],
+    [
+     "fill",
+     "feel"
+    ],
+    [
+     "bit",
+     "beat"
+    ],
+    [
+     "sit",
+     "seat"
+    ],
+    [
+     "full",
+     "fool"
+    ],
+    [
+     "list",
+     "least"
+    ],
+    [
+     "slip",
+     "sleep"
+    ]
+   ]
+  }
+ ],
+ "order": {
+  "IN": [
+   "stress",
+   "vw",
+   "schwa",
+   "tt",
+   "r",
+   "th"
+  ],
+  "CN": [
+   "end",
+   "stress",
+   "th",
+   "vw",
+   "lr",
+   "ih",
+   "r"
+  ],
+  "DE": [
+   "end",
+   "vw",
+   "th",
+   "stress",
+   "schwa"
+  ],
+  "JP": [
+   "extra",
+   "stress",
+   "lr",
+   "fp",
+   "th",
+   "r"
+  ],
+  "KR": [
+   "ih",
+   "fp",
+   "extra",
+   "lr",
+   "r",
+   "stress"
+  ]
+ },
+ "words": [
+  {
+   "word": "development",
+   "say": [
+    "dih",
+    "VEL",
+    "up",
+    "munt"
+   ],
+   "stress": 1,
+   "group": "Strategy",
+   "fix": "Hit VEL. Everything after it is short and soft.",
+   "sentence": "Product development is ahead of plan.",
+   "heard": {
+    "IN": {
+     "sound": "stress",
+     "as": "DEV-uh-lup-ment"
+    },
+    "CN": {
+     "sound": "end",
+     "as": "dih-VEL-up-men"
+    },
+    "DE": {
+     "sound": "schwa",
+     "as": "deh-VEL-op-ment"
+    },
+    "JP": {
+     "sound": "extra",
+     "as": "deh-beh-ROP-men-toh"
+    },
+    "KR": {
+     "sound": "fp",
+     "as": "dih-BEL-up-mun-tuh"
+    }
+   }
+  },
+  {
+   "word": "strategy",
+   "say": [
+    "STRAT",
+    "uh",
+    "jee"
+   ],
+   "stress": 0,
+   "group": "Strategy",
+   "fix": "Three beats, and the first one does the work.",
+   "sentence": "Our strategy fits on one page.",
+   "heard": {
+    "IN": {
+     "sound": "schwa",
+     "as": "STRAA-tuh-jee"
+    },
+    "CN": {
+     "sound": "extra",
+     "as": "suh-TRAH-tuh-jee"
+    },
+    "DE": {
+     "sound": "schwa",
+     "as": "SHTRAT-eh-jee"
+    },
+    "JP": {
+     "sound": "extra",
+     "as": "soo-toh-RAH-teh-jee"
+    },
+    "KR": {
+     "sound": "extra",
+     "as": "suh-tuh-RAT-uh-jee"
+    }
+   }
+  },
+  {
+   "word": "priority",
+   "say": [
+    "pry",
+    "OR",
+    "uh",
+    "dee"
+   ],
+   "stress": 1,
+   "group": "Strategy",
+   "fix": "The t turns into a quick d. Hit OR.",
+   "sentence": "This is my first priority.",
+   "heard": {
+    "IN": {
+     "sound": "stress",
+     "as": "PRY-or-ih-tee"
+    },
+    "CN": {
+     "sound": "tt",
+     "as": "pry-OR-uh-tee"
+    },
+    "DE": {
+     "sound": "tt",
+     "as": "pree-OR-ih-tee"
+    },
+    "JP": {
+     "sound": "extra",
+     "as": "poo-rye-OH-ree-tee"
+    },
+    "KR": {
+     "sound": "extra",
+     "as": "puh-rye-OR-ih-tee"
+    }
+   }
+  },
+  {
+   "word": "objective",
+   "say": [
+    "ub",
+    "JEK",
+    "tiv"
+   ],
+   "stress": 1,
+   "group": "Strategy",
+   "fix": "End on a real v: teeth on the lip, voice on.",
+   "sentence": "We have one objective this quarter.",
+   "heard": {
+    "IN": {
+     "sound": "stress",
+     "as": "OB-jek-tiv"
+    },
+    "CN": {
+     "sound": "end",
+     "as": "ub-JEK-tif"
+    },
+    "DE": {
+     "sound": "end",
+     "as": "ob-YEK-tif"
+    },
+    "JP": {
+     "sound": "extra",
+     "as": "oh-boo-JEK-tee-boo"
+    },
+    "KR": {
+     "sound": "fp",
+     "as": "ub-JEK-tee-buh"
+    }
+   }
+  },
+  {
+   "word": "initiative",
+   "say": [
+    "ih",
+    "NISH",
+    "uh",
+    "div"
+   ],
+   "stress": 1,
+   "group": "Strategy",
+   "fix": "Four beats. Hit NISH and let the rest fall.",
+   "sentence": "She leads the pricing initiative.",
+   "heard": {
+    "IN": {
+     "sound": "stress",
+     "as": "IN-ish-ee-ay-tiv"
+    },
+    "CN": {
+     "sound": "end",
+     "as": "ih-NISH-uh-tif"
+    },
+    "DE": {
+     "sound": "stress",
+     "as": "ih-nits-ee-ah-TEE-fuh"
+    },
+    "JP": {
+     "sound": "extra",
+     "as": "ee-nee-shah-TEE-boo"
+    },
+    "KR": {
+     "sound": "fp",
+     "as": "ih-NEE-shuh-tee-buh"
+    }
+   }
+  },
+  {
+   "word": "opportunity",
+   "say": [
+    "ah",
+    "per",
+    "TOO",
+    "nuh",
+    "dee"
+   ],
+   "stress": 2,
+   "group": "Strategy",
+   "fix": "Hit TOO. The last t is a quick d.",
+   "sentence": "This is a real opportunity for us.",
+   "heard": {
+    "IN": {
+     "sound": "stress",
+     "as": "OP-or-chew-nih-tee"
+    },
+    "CN": {
+     "sound": "r",
+     "as": "ah-poh-TOO-nuh-tee"
+    },
+    "DE": {
+     "sound": "tt",
+     "as": "op-or-TOO-nih-tee"
+    },
+    "JP": {
+     "sound": "stress",
+     "as": "oh-poh-choo-nee-TEE"
+    },
+    "KR": {
+     "sound": "tt",
+     "as": "uh-puh-TYOO-nih-tee"
+    }
+   }
+  },
+  {
+   "word": "competitive",
+   "say": [
+    "kum",
+    "PED",
+    "uh",
+    "div"
+   ],
+   "stress": 1,
+   "group": "Strategy",
+   "fix": "Start weak with kum, then hit PED.",
+   "sentence": "The market is more competitive this year.",
+   "heard": {
+    "IN": {
+     "sound": "stress",
+     "as": "KOM-peh-tee-tiv"
+    },
+    "CN": {
+     "sound": "end",
+     "as": "kum-PEH-tuh-tif"
+    },
+    "DE": {
+     "sound": "end",
+     "as": "kom-PEH-tih-tif"
+    },
+    "JP": {
+     "sound": "extra",
+     "as": "kon-peh-tee-TEE-boo"
+    },
+    "KR": {
+     "sound": "fp",
+     "as": "kum-PEH-tee-tee-buh"
+    }
+   }
+  },
+  {
+   "word": "execute",
+   "say": [
+    "EK",
+    "suh",
+    "kyoot"
+   ],
+   "stress": 0,
+   "group": "Strategy",
+   "fix": "The middle almost disappears.",
+   "sentence": "Now we have to execute.",
+   "heard": {
+    "IN": {
+     "sound": "stress",
+     "as": "ek-zee-KYOOT"
+    },
+    "CN": {
+     "sound": "end",
+     "as": "EK-suh-kyoo"
+    },
+    "DE": {
+     "sound": "stress",
+     "as": "ek-seh-KOO-tuh"
+    },
+    "JP": {
+     "sound": "extra",
+     "as": "eh-goo-zeh-KYOO-toh"
+    },
+    "KR": {
+     "sound": "extra",
+     "as": "EK-suh-kyoo-tuh"
+    }
+   }
+  },
+  {
+   "word": "analysis",
+   "say": [
+    "uh",
+    "NAL",
+    "uh",
+    "sis"
+   ],
+   "stress": 1,
+   "group": "Tech and data",
+   "fix": "Start with a weak uh, then hit NAL.",
+   "sentence": "The analysis takes two days.",
+   "heard": {
+    "IN": {
+     "sound": "stress",
+     "as": "ANN-uh-LIE-sis"
+    },
+    "CN": {
+     "sound": "ih",
+     "as": "uh-NAH-luh-sis"
+    },
+    "DE": {
+     "sound": "stress",
+     "as": "ah-nah-LOO-zuh"
+    },
+    "JP": {
+     "sound": "lr",
+     "as": "ah-nah-REE-shees"
+    },
+    "KR": {
+     "sound": "ih",
+     "as": "uh-NAL-luh-shis"
+    }
+   }
+  },
+  {
+   "word": "analyze",
+   "say": [
+    "AN",
+    "uh",
+    "lyze"
+   ],
+   "stress": 0,
+   "group": "Tech and data",
+   "fix": "End on z, not s. Let it buzz.",
+   "sentence": "Let me analyze the numbers.",
+   "heard": {
+    "IN": {
+     "sound": "stress",
+     "as": "an-uh-LYZE"
+    },
+    "CN": {
+     "sound": "end",
+     "as": "AN-uh-lice"
+    },
+    "DE": {
+     "sound": "end",
+     "as": "AN-uh-lice"
+    },
+    "JP": {
+     "sound": "lr",
+     "as": "AH-nah-rye-zoo"
+    },
+    "KR": {
+     "sound": "extra",
+     "as": "EN-uh-rye-juh"
+    }
+   }
+  },
+  {
+   "word": "data",
+   "say": [
+    "DAY",
+    "duh"
+   ],
+   "stress": 0,
+   "group": "Tech and data",
+   "fix": "The t is a quick d. The end is weak.",
+   "sentence": "The data says something else.",
+   "heard": {
+    "IN": {
+     "sound": "tt",
+     "as": "DAH-tah"
+    },
+    "CN": {
+     "sound": "tt",
+     "as": "DAY-tah"
+    },
+    "DE": {
+     "sound": "tt",
+     "as": "DAH-tah"
+    },
+    "JP": {
+     "sound": "tt",
+     "as": "DEH-tah"
+    },
+    "KR": {
+     "sound": "tt",
+     "as": "DAY-tah"
+    }
+   }
+  },
+  {
+   "word": "algorithm",
+   "say": [
+    "AL",
+    "guh",
+    "rih",
+    "thum"
+   ],
+   "stress": 0,
+   "group": "Tech and data",
+   "fix": "Tongue between your teeth for thum.",
+   "sentence": "The algorithm changed last week.",
+   "heard": {
+    "IN": {
+     "sound": "stress",
+     "as": "al-go-RID-um"
+    },
+    "CN": {
+     "sound": "th",
+     "as": "AL-guh-rih-zum"
+    },
+    "DE": {
+     "sound": "stress",
+     "as": "al-go-RIT-moos"
+    },
+    "JP": {
+     "sound": "extra",
+     "as": "ah-roo-goh-REE-zoo-moo"
+    },
+    "KR": {
+     "sound": "th",
+     "as": "al-go-REE-dum"
+    }
+   }
+  },
+  {
+   "word": "hypothesis",
+   "say": [
+    "hy",
+    "PAH",
+    "thuh",
+    "sis"
+   ],
+   "stress": 1,
+   "group": "Tech and data",
+   "fix": "Hit PAH. Then a soft th.",
+   "sentence": "Our hypothesis was wrong.",
+   "heard": {
+    "IN": {
+     "sound": "stress",
+     "as": "hy-po-TEE-sis"
+    },
+    "CN": {
+     "sound": "th",
+     "as": "hy-PAH-suh-sis"
+    },
+    "DE": {
+     "sound": "stress",
+     "as": "hy-po-TAY-zuh"
+    },
+    "JP": {
+     "sound": "th",
+     "as": "hah-ee-poh-SEH-shees"
+    },
+    "KR": {
+     "sound": "th",
+     "as": "hy-PAH-suh-shis"
+    }
+   }
+  },
+  {
+   "word": "software",
+   "say": [
+    "SAWFT",
+    "wair"
+   ],
+   "stress": 0,
+   "group": "Tech and data",
+   "fix": "Round your lips for the w. Never plural.",
+   "sentence": "The software ships on Friday.",
+   "heard": {
+    "IN": {
+     "sound": "vw",
+     "as": "SAAFT-vay-er"
+    },
+    "CN": {
+     "sound": "end",
+     "as": "SAWF-wair"
+    },
+    "DE": {
+     "sound": "vw",
+     "as": "ZOFT-vair"
+    },
+    "JP": {
+     "sound": "extra",
+     "as": "soh-foo-toh-OO-eh-ah"
+    },
+    "KR": {
+     "sound": "fp",
+     "as": "soh-puh-tuh-WAY-uh"
+    }
+   }
+  },
+  {
+   "word": "vulnerability",
+   "say": [
+    "vul",
+    "ner",
+    "uh",
+    "BIL",
+    "uh",
+    "dee"
+   ],
+   "stress": 3,
+   "group": "Tech and data",
+   "fix": "A long word with one real beat: BIL.",
+   "sentence": "They found a vulnerability in the code.",
+   "heard": {
+    "IN": {
+     "sound": "vw",
+     "as": "WUL-ner-uh-bil-ih-tee"
+    },
+    "CN": {
+     "sound": "vw",
+     "as": "wul-nuh-uh-BIL-uh-tee"
+    },
+    "DE": {
+     "sound": "schwa",
+     "as": "vool-neh-rah-BIL-ih-tee"
+    },
+    "JP": {
+     "sound": "lr",
+     "as": "bah-roo-neh-rah-bee-ree-TEE"
+    },
+    "KR": {
+     "sound": "fp",
+     "as": "bul-nuh-ruh-BIL-ih-tee"
+    }
+   }
+  },
+  {
+   "word": "architecture",
+   "say": [
+    "AR",
+    "kuh",
+    "tek",
+    "cher"
+   ],
+   "stress": 0,
+   "group": "Tech and data",
+   "fix": "The ch in the middle is a k.",
+   "sentence": "We need to change the architecture.",
+   "heard": {
+    "IN": {
+     "sound": "r",
+     "as": "AR-chee-tek-chur"
+    },
+    "CN": {
+     "sound": "r",
+     "as": "AH-kuh-tek-chuh"
+    },
+    "DE": {
+     "sound": "stress",
+     "as": "ar-shee-tek-TOOR"
+    },
+    "JP": {
+     "sound": "r",
+     "as": "AH-kee-tek-chah"
+    },
+    "KR": {
+     "sound": "r",
+     "as": "AH-kee-tek-chuh"
+    }
+   }
+  },
+  {
+   "word": "schedule",
+   "say": [
+    "SKEJ",
+    "ool"
+   ],
+   "stress": 0,
+   "group": "Meetings",
+   "fix": "In America it starts with sk, like school.",
+   "sentence": "Let's check the schedule.",
+   "heard": {
+    "IN": {
+     "sound": "stress",
+     "as": "SHED-yool"
+    },
+    "CN": {
+     "sound": "end",
+     "as": "SKEH-joo"
+    },
+    "DE": {
+     "sound": "stress",
+     "as": "SHED-yool"
+    },
+    "JP": {
+     "sound": "extra",
+     "as": "soo-keh-JOO-roo"
+    },
+    "KR": {
+     "sound": "extra",
+     "as": "suh-keh-JOOL"
+    }
+   }
+  },
+  {
+   "word": "agenda",
+   "say": [
+    "uh",
+    "JEN",
+    "duh"
+   ],
+   "stress": 1,
+   "group": "Meetings",
+   "fix": "Weak, strong, weak.",
+   "sentence": "Send the agenda the day before.",
+   "heard": {
+    "IN": {
+     "sound": "stress",
+     "as": "AY-jen-dah"
+    },
+    "CN": {
+     "sound": "schwa",
+     "as": "uh-JEN-dah"
+    },
+    "DE": {
+     "sound": "schwa",
+     "as": "ah-GEN-dah"
+    },
+    "JP": {
+     "sound": "schwa",
+     "as": "ah-JEN-dah"
+    },
+    "KR": {
+     "sound": "schwa",
+     "as": "uh-JEN-dah"
+    }
+   }
+  },
+  {
+   "word": "colleague",
+   "say": [
+    "KAH",
+    "leeg"
+   ],
+   "stress": 0,
+   "group": "Meetings",
+   "fix": "Hit KAH, and keep the g voiced.",
+   "sentence": "My colleague will walk you through it.",
+   "heard": {
+    "IN": {
+     "sound": "stress",
+     "as": "kuh-LEEG"
+    },
+    "CN": {
+     "sound": "end",
+     "as": "KAH-leek"
+    },
+    "DE": {
+     "sound": "end",
+     "as": "KOL-leek"
+    },
+    "JP": {
+     "sound": "lr",
+     "as": "koh-REE-goo"
+    },
+    "KR": {
+     "sound": "extra",
+     "as": "KAHL-lee-guh"
+    }
+   }
+  },
+  {
+   "word": "committee",
+   "say": [
+    "kuh",
+    "MID",
+    "ee"
+   ],
+   "stress": 1,
+   "group": "Meetings",
+   "fix": "The t is a quick d. Hit MID.",
+   "sentence": "The committee meets on Tuesday.",
+   "heard": {
+    "IN": {
+     "sound": "stress",
+     "as": "KOM-ih-tee"
+    },
+    "CN": {
+     "sound": "ih",
+     "as": "koh-MEE-tee"
+    },
+    "DE": {
+     "sound": "stress",
+     "as": "KOM-ih-tay"
+    },
+    "JP": {
+     "sound": "ih",
+     "as": "koh-MEE-tee"
+    },
+    "KR": {
+     "sound": "ih",
+     "as": "kuh-MEE-tee"
+    }
+   }
+  },
+  {
+   "word": "decision",
+   "say": [
+    "dih",
+    "SIZH",
+    "un"
+   ],
+   "stress": 1,
+   "group": "Meetings",
+   "fix": "SIZH buzzes, like the middle of vision.",
+   "sentence": "We need a decision today.",
+   "heard": {
+    "IN": {
+     "sound": "schwa",
+     "as": "dee-SIZ-un"
+    },
+    "CN": {
+     "sound": "end",
+     "as": "dih-SIH-shun"
+    },
+    "DE": {
+     "sound": "end",
+     "as": "deh-SIH-shun"
+    },
+    "JP": {
+     "sound": "ih",
+     "as": "dee-SEE-jon"
+    },
+    "KR": {
+     "sound": "ih",
+     "as": "dih-SEE-jun"
+    }
+   }
+  },
+  {
+   "word": "question",
+   "say": [
+    "KWES",
+    "chun"
+   ],
+   "stress": 0,
+   "group": "Meetings",
+   "fix": "Two beats, and the second one is tiny.",
+   "sentence": "I have one question.",
+   "heard": {
+    "IN": {
+     "sound": "schwa",
+     "as": "KOSH-chun"
+    },
+    "CN": {
+     "sound": "schwa",
+     "as": "KWES-chen"
+    },
+    "DE": {
+     "sound": "vw",
+     "as": "KVES-chun"
+    },
+    "JP": {
+     "sound": "extra",
+     "as": "koo-EH-soo-chon"
+    },
+    "KR": {
+     "sound": "extra",
+     "as": "KWEH-suh-chun"
+    }
+   }
+  },
+  {
+   "word": "clarify",
+   "say": [
+    "KLAIR",
+    "uh",
+    "fy"
+   ],
+   "stress": 0,
+   "group": "Meetings",
+   "fix": "The f needs teeth on your lip.",
+   "sentence": "Let me clarify one thing.",
+   "heard": {
+    "IN": {
+     "sound": "schwa",
+     "as": "KLAA-ree-fy"
+    },
+    "CN": {
+     "sound": "lr"
+    },
+    "DE": {
+     "sound": "r",
+     "as": "KLAH-rih-fy"
+    },
+    "JP": {
+     "sound": "extra",
+     "as": "koo-RAH-ree-fah-ee"
+    },
+    "KR": {
+     "sound": "fp",
+     "as": "kuh-LAIR-ih-py"
+    }
+   }
+  },
+  {
+   "word": "follow-up",
+   "say": [
+    "FAH",
+    "loh",
+    "up"
+   ],
+   "stress": 0,
+   "group": "Meetings",
+   "fix": "As a noun, it lands on FAH.",
+   "sentence": "I'll send a follow-up tonight.",
+   "heard": {
+    "IN": {
+     "sound": "stress",
+     "as": "fol-oh-UP"
+    },
+    "CN": {
+     "sound": "lr"
+    },
+    "DE": {
+     "sound": "schwa",
+     "as": "FOL-oh-up"
+    },
+    "JP": {
+     "sound": "extra",
+     "as": "foh-roh-AH-poo"
+    },
+    "KR": {
+     "sound": "fp",
+     "as": "PAH-roh-up"
+    }
+   }
+  },
+  {
+   "word": "deliverable",
+   "say": [
+    "dih",
+    "LIV",
+    "er",
+    "uh",
+    "bul"
+   ],
+   "stress": 1,
+   "group": "Meetings",
+   "fix": "Hit LIV with a real v.",
+   "sentence": "What is the deliverable?",
+   "heard": {
+    "IN": {
+     "sound": "stress",
+     "as": "DEL-ih-ver-uh-bul"
+    },
+    "CN": {
+     "sound": "vw",
+     "as": "dih-LIH-wuh-ruh-boh"
+    },
+    "DE": {
+     "sound": "end",
+     "as": "deh-LIF-er-ah-bel"
+    },
+    "JP": {
+     "sound": "extra",
+     "as": "deh-ree-bah-RAH-boo-roo"
+    },
+    "KR": {
+     "sound": "fp",
+     "as": "dih-LIB-uh-ruh-bul"
+    }
+   }
+  },
+  {
+   "word": "feedback",
+   "say": [
+    "FEED",
+    "bak"
+   ],
+   "stress": 0,
+   "group": "Meetings",
+   "fix": "Hold the ee. One word, never plural.",
+   "sentence": "Thank you for the feedback.",
+   "heard": {
+    "IN": {
+     "sound": "stress",
+     "as": "fid-BACK"
+    },
+    "CN": {
+     "sound": "end",
+     "as": "FEE-bek"
+    },
+    "DE": {
+     "sound": "end",
+     "as": "FEET-bek"
+    },
+    "JP": {
+     "sound": "extra",
+     "as": "FEE-doh-bah-koo"
+    },
+    "KR": {
+     "sound": "fp",
+     "as": "PEE-duh-bek"
+    }
+   }
+  },
+  {
+   "word": "perspective",
+   "say": [
+    "per",
+    "SPEK",
+    "tiv"
+   ],
+   "stress": 1,
+   "group": "Meetings",
+   "fix": "Weak per, strong SPEK, real v.",
+   "sentence": "I'd like your perspective on this.",
+   "heard": {
+    "IN": {
+     "sound": "stress",
+     "as": "PURS-pek-tiv"
+    },
+    "CN": {
+     "sound": "end",
+     "as": "puh-SPEK-tif"
+    },
+    "DE": {
+     "sound": "stress",
+     "as": "pair-spek-TEE-fuh"
+    },
+    "JP": {
+     "sound": "extra",
+     "as": "pah-soo-peh-koo-TEE-boo"
+    },
+    "KR": {
+     "sound": "fp",
+     "as": "puh-suh-PEK-tee-buh"
+    }
+   }
+  },
+  {
+   "word": "revenue",
+   "say": [
+    "REV",
+    "uh",
+    "noo"
+   ],
+   "stress": 0,
+   "group": "Numbers and money",
+   "fix": "Hit REV. The end is noo.",
+   "sentence": "Revenue is up twelve percent.",
+   "heard": {
+    "IN": {
+     "sound": "stress",
+     "as": "ruh-VEN-yoo"
+    },
+    "CN": {
+     "sound": "vw",
+     "as": "REH-wuh-noo"
+    },
+    "DE": {
+     "sound": "end",
+     "as": "REF-uh-nyoo"
+    },
+    "JP": {
+     "sound": "fp",
+     "as": "REH-beh-nyoo"
+    },
+    "KR": {
+     "sound": "fp",
+     "as": "REH-buh-nyoo"
+    }
+   }
+  },
+  {
+   "word": "budget",
+   "say": [
+    "BUJ",
+    "it"
+   ],
+   "stress": 0,
+   "group": "Numbers and money",
+   "fix": "The end is short: it, not ett.",
+   "sentence": "We are inside the budget.",
+   "heard": {
+    "IN": {
+     "sound": "schwa",
+     "as": "BUD-jet"
+    },
+    "CN": {
+     "sound": "schwa",
+     "as": "BAH-jet"
+    },
+    "DE": {
+     "sound": "end",
+     "as": "BUTCH-et"
+    },
+    "JP": {
+     "sound": "extra",
+     "as": "bah-JET-toh"
+    },
+    "KR": {
+     "sound": "schwa",
+     "as": "BUH-jit"
+    }
+   }
+  },
+  {
+   "word": "percent",
+   "say": [
+    "per",
+    "SENT"
+   ],
+   "stress": 1,
+   "group": "Numbers and money",
+   "fix": "It lands on the end: SENT.",
+   "sentence": "We grew by nine percent.",
+   "heard": {
+    "IN": {
+     "sound": "stress",
+     "as": "PUR-sent"
+    },
+    "CN": {
+     "sound": "end",
+     "as": "puh-SEN"
+    },
+    "DE": {
+     "sound": "r",
+     "as": "pair-TSENT"
+    },
+    "JP": {
+     "sound": "extra",
+     "as": "pah-SEN-toh"
+    },
+    "KR": {
+     "sound": "extra",
+     "as": "puh-SEN-tuh"
+    }
+   }
+  },
+  {
+   "word": "thirty",
+   "say": [
+    "THUR",
+    "dee"
+   ],
+   "stress": 0,
+   "group": "Numbers and money",
+   "fix": "Tongue out for th. The t is a quick d.",
+   "sentence": "Give me thirty minutes.",
+   "heard": {
+    "IN": {
+     "sound": "th",
+     "as": "TUR-tee"
+    },
+    "CN": {
+     "sound": "th",
+     "as": "SUH-tee"
+    },
+    "DE": {
+     "sound": "th",
+     "as": "SUR-tee"
+    },
+    "JP": {
+     "sound": "th",
+     "as": "SAH-tee"
+    },
+    "KR": {
+     "sound": "th",
+     "as": "SUH-tee"
+    }
+   }
+  },
+  {
+   "word": "thirteen",
+   "say": [
+    "thur",
+    "TEEN"
+   ],
+   "stress": 1,
+   "group": "Numbers and money",
+   "fix": "TEEN is long and strong. That is how they hear 13, not 30.",
+   "sentence": "We have thirteen open roles.",
+   "heard": {
+    "IN": {
+     "sound": "stress",
+     "as": "TUR-teen"
+    },
+    "CN": {
+     "sound": "ih",
+     "as": "SUH-tin"
+    },
+    "DE": {
+     "sound": "th",
+     "as": "SUR-teen"
+    },
+    "JP": {
+     "sound": "th",
+     "as": "SAH-teen"
+    },
+    "KR": {
+     "sound": "ih",
+     "as": "SUH-tin"
+    }
+   }
+  },
+  {
+   "word": "million",
+   "say": [
+    "MIL",
+    "yun"
+   ],
+   "stress": 0,
+   "group": "Numbers and money",
+   "fix": "Two beats. The end is tiny.",
+   "sentence": "It is a two million dollar deal.",
+   "heard": {
+    "IN": {
+     "sound": "schwa",
+     "as": "MIL-lee-un"
+    },
+    "CN": {
+     "sound": "ih",
+     "as": "MEE-lee-en"
+    },
+    "DE": {
+     "sound": "stress",
+     "as": "mil-YOHN"
+    },
+    "JP": {
+     "sound": "lr",
+     "as": "MEE-ree-on"
+    },
+    "KR": {
+     "sound": "schwa",
+     "as": "MIL-lee-un"
+    }
+   }
+  },
+  {
+   "word": "margin",
+   "say": [
+    "MAR",
+    "jin"
+   ],
+   "stress": 0,
+   "group": "Numbers and money",
+   "fix": "Curl the r. Both r and j are heard.",
+   "sentence": "Margin is the real problem.",
+   "heard": {
+    "IN": {
+     "sound": "r",
+     "as": "MAAR-jeen"
+    },
+    "CN": {
+     "sound": "r",
+     "as": "MAH-jin"
+    },
+    "DE": {
+     "sound": "r",
+     "as": "MAR-gin"
+    },
+    "JP": {
+     "sound": "r",
+     "as": "MAH-jeen"
+    },
+    "KR": {
+     "sound": "r",
+     "as": "MAH-jin"
+    }
+   }
+  },
+  {
+   "word": "invoice",
+   "say": [
+    "IN",
+    "voyss"
+   ],
+   "stress": 0,
+   "group": "Numbers and money",
+   "fix": "Teeth on the lip for voyss.",
+   "sentence": "Please send the invoice today.",
+   "heard": {
+    "IN": {
+     "sound": "vw",
+     "as": "IN-woyss"
+    },
+    "CN": {
+     "sound": "vw",
+     "as": "IN-woyss"
+    },
+    "DE": {
+     "sound": "stress",
+     "as": "in-VOYSS"
+    },
+    "JP": {
+     "sound": "fp",
+     "as": "een-BOY-soo"
+    },
+    "KR": {
+     "sound": "fp",
+     "as": "IN-boy-suh"
+    }
+   }
+  },
+  {
+   "word": "inventory",
+   "say": [
+    "IN",
+    "ven",
+    "tor",
+    "ee"
+   ],
+   "stress": 0,
+   "group": "Numbers and money",
+   "fix": "The first beat is the big one.",
+   "sentence": "Inventory is too high.",
+   "heard": {
+    "IN": {
+     "sound": "stress",
+     "as": "in-VEN-tuh-ree"
+    },
+    "CN": {
+     "sound": "vw",
+     "as": "IN-wen-toh-ree"
+    },
+    "DE": {
+     "sound": "stress",
+     "as": "in-ven-TOR-ee"
+    },
+    "JP": {
+     "sound": "fp",
+     "as": "een-ben-toh-REE"
+    },
+    "KR": {
+     "sound": "fp",
+     "as": "in-BEN-toh-ree"
+    }
+   }
+  },
+  {
+   "word": "profitable",
+   "say": [
+    "PRAH",
+    "fuh",
+    "duh",
+    "bul"
+   ],
+   "stress": 0,
+   "group": "Numbers and money",
+   "fix": "Hit PRAH, then three tiny beats.",
+   "sentence": "The unit is profitable again.",
+   "heard": {
+    "IN": {
+     "sound": "stress",
+     "as": "pro-FIT-uh-bul"
+    },
+    "CN": {
+     "sound": "lr",
+     "as": "PRAH-fee-tuh-boh"
+    },
+    "DE": {
+     "sound": "stress",
+     "as": "pro-fee-TAH-bel"
+    },
+    "JP": {
+     "sound": "extra",
+     "as": "poo-roh-fee-TAH-boo-roo"
+    },
+    "KR": {
+     "sound": "fp",
+     "as": "puh-ROH-pih-tuh-bul"
+    }
+   }
+  },
+  {
+   "word": "quarter",
+   "say": [
+    "KWOR",
+    "der"
+   ],
+   "stress": 0,
+   "group": "Numbers and money",
+   "fix": "The t is a quick d. Curl both r's.",
+   "sentence": "It closes next quarter.",
+   "heard": {
+    "IN": {
+     "sound": "tt",
+     "as": "KWAAR-tur"
+    },
+    "CN": {
+     "sound": "r",
+     "as": "KWOH-tuh"
+    },
+    "DE": {
+     "sound": "vw",
+     "as": "KVAR-ter"
+    },
+    "JP": {
+     "sound": "r",
+     "as": "KOO-oh-tah"
+    },
+    "KR": {
+     "sound": "r",
+     "as": "KWOH-tuh"
+    }
+   }
+  },
+  {
+   "word": "forecast",
+   "say": [
+    "FOR",
+    "kast"
+   ],
+   "stress": 0,
+   "group": "Numbers and money",
+   "fix": "Say both the s and the t at the end.",
+   "sentence": "The forecast is too low.",
+   "heard": {
+    "IN": {
+     "sound": "stress",
+     "as": "for-KAAST"
+    },
+    "CN": {
+     "sound": "end",
+     "as": "FOH-kas"
+    },
+    "DE": {
+     "sound": "r",
+     "as": "FOR-kahst"
+    },
+    "JP": {
+     "sound": "extra",
+     "as": "FOH-kyah-soo-toh"
+    },
+    "KR": {
+     "sound": "fp",
+     "as": "POH-kae-suh-tuh"
+    }
+   }
+  },
+  {
+   "word": "invest",
+   "say": [
+    "in",
+    "VEST"
+   ],
+   "stress": 1,
+   "group": "Numbers and money",
+   "fix": "Teeth on the lip. VEST, not west.",
+   "sentence": "We should invest now.",
+   "heard": {
+    "IN": {
+     "sound": "vw",
+     "as": "IN-west"
+    },
+    "CN": {
+     "sound": "vw",
+     "as": "in-WES"
+    },
+    "DE": {
+     "sound": "end",
+     "as": "in-FEST"
+    },
+    "JP": {
+     "sound": "extra",
+     "as": "een-BEH-soo-toh"
+    },
+    "KR": {
+     "sound": "fp",
+     "as": "in-BEH-suh-tuh"
+    }
+   }
+  },
+  {
+   "word": "value",
+   "say": [
+    "VAL",
+    "yoo"
+   ],
+   "stress": 0,
+   "group": "Selling",
+   "fix": "Teeth on your lip before you start.",
+   "sentence": "What is the value to the client?",
+   "heard": {
+    "IN": {
+     "sound": "vw",
+     "as": "WAL-yoo"
+    },
+    "CN": {
+     "sound": "vw",
+     "as": "WAL-yoo"
+    },
+    "DE": {
+     "sound": "schwa",
+     "as": "VEL-yoo"
+    },
+    "JP": {
+     "sound": "lr",
+     "as": "BAH-ryoo"
+    },
+    "KR": {
+     "sound": "fp",
+     "as": "BAEL-lyoo"
+    }
+   }
+  },
+  {
+   "word": "client",
+   "say": [
+    "KLY",
+    "unt"
+   ],
+   "stress": 0,
+   "group": "Selling",
+   "fix": "Two quick beats, and a stopped t.",
+   "sentence": "The client called this morning.",
+   "heard": {
+    "IN": {
+     "sound": "schwa",
+     "as": "KLAA-yunt"
+    },
+    "CN": {
+     "sound": "end",
+     "as": "KLY-un"
+    },
+    "DE": {
+     "sound": "schwa",
+     "as": "KLY-ent"
+    },
+    "JP": {
+     "sound": "extra",
+     "as": "koo-RYE-ahn-toh"
+    },
+    "KR": {
+     "sound": "extra",
+     "as": "kuh-LY-un-tuh"
+    }
+   }
+  },
+  {
+   "word": "customer",
+   "say": [
+    "KUS",
+    "tuh",
+    "mer"
+   ],
+   "stress": 0,
+   "group": "Selling",
+   "fix": "One beat, two whispers.",
+   "sentence": "The customer comes first.",
+   "heard": {
+    "IN": {
+     "sound": "r",
+     "as": "KUS-tuh-mur"
+    },
+    "CN": {
+     "sound": "r",
+     "as": "KAH-stuh-muh"
+    },
+    "DE": {
+     "sound": "schwa",
+     "as": "KUS-to-mer"
+    },
+    "JP": {
+     "sound": "extra",
+     "as": "kah-soo-TAH-mah"
+    },
+    "KR": {
+     "sound": "extra",
+     "as": "kuh-suh-TUH-muh"
+    }
+   }
+  },
+  {
+   "word": "negotiate",
+   "say": [
+    "nuh",
+    "GOH",
+    "shee",
+    "ayt"
+   ],
+   "stress": 1,
+   "group": "Selling",
+   "fix": "The t in the middle is a sh.",
+   "sentence": "We can negotiate the price.",
+   "heard": {
+    "IN": {
+     "sound": "stress",
+     "as": "NEG-oh-see-ate"
+    },
+    "CN": {
+     "sound": "end",
+     "as": "nee-GOH-see-ay"
+    },
+    "DE": {
+     "sound": "schwa",
+     "as": "neh-GOH-tsee-ayt"
+    },
+    "JP": {
+     "sound": "extra",
+     "as": "neh-goh-SHEE-ay-toh"
+    },
+    "KR": {
+     "sound": "extra",
+     "as": "nee-GOH-shee-ay-tuh"
+    }
+   }
+  },
+  {
+   "word": "proposal",
+   "say": [
+    "pruh",
+    "POH",
+    "zul"
+   ],
+   "stress": 1,
+   "group": "Selling",
+   "fix": "Weak pruh, then a buzzing z.",
+   "sentence": "I read your proposal.",
+   "heard": {
+    "IN": {
+     "sound": "stress",
+     "as": "PRO-po-sal"
+    },
+    "CN": {
+     "sound": "lr",
+     "as": "pro-POH-soh"
+    },
+    "DE": {
+     "sound": "end",
+     "as": "pro-POH-sul"
+    },
+    "JP": {
+     "sound": "extra",
+     "as": "poo-roh-POH-zah-roo"
+    },
+    "KR": {
+     "sound": "extra",
+     "as": "puh-roh-POH-jul"
+    }
+   }
+  },
+  {
+   "word": "warranty",
+   "say": [
+    "WOR",
+    "un",
+    "tee"
+   ],
+   "stress": 0,
+   "group": "Selling",
+   "fix": "Round your lips for the w. Hit WOR.",
+   "sentence": "The warranty covers parts.",
+   "heard": {
+    "IN": {
+     "sound": "vw",
+     "as": "vuh-RAN-tee"
+    },
+    "CN": {
+     "sound": "r",
+     "as": "WAH-run-tee"
+    },
+    "DE": {
+     "sound": "vw",
+     "as": "VAH-ran-tee"
+    },
+    "JP": {
+     "sound": "stress",
+     "as": "wah-RAN-tee"
+    },
+    "KR": {
+     "sound": "r",
+     "as": "WUH-run-tee"
+    }
+   }
+  },
+  {
+   "word": "advantage",
+   "say": [
+    "ad",
+    "VAN",
+    "tij"
+   ],
+   "stress": 1,
+   "group": "Selling",
+   "fix": "Hit VAN with a real v. The end is short: tij.",
+   "sentence": "That gives us an advantage.",
+   "heard": {
+    "IN": {
+     "sound": "stress",
+     "as": "AD-van-tej"
+    },
+    "CN": {
+     "sound": "vw",
+     "as": "ad-WAN-tij"
+    },
+    "DE": {
+     "sound": "end",
+     "as": "ed-VAHN-tesh"
+    },
+    "JP": {
+     "sound": "extra",
+     "as": "ah-doh-BAHN-teh-jee"
+    },
+    "KR": {
+     "sound": "fp",
+     "as": "uh-duh-BAEN-tih-jee"
+    }
+   }
+  },
+  {
+   "word": "relationship",
+   "say": [
+    "ruh",
+    "LAY",
+    "shun",
+    "ship"
+   ],
+   "stress": 1,
+   "group": "Selling",
+   "fix": "Short ih in ship. Hit LAY.",
+   "sentence": "We have a strong relationship.",
+   "heard": {
+    "IN": {
+     "sound": "stress",
+     "as": "REE-lay-shun-ship"
+    },
+    "CN": {
+     "sound": "ih",
+     "as": "ree-LAY-shun-sheep"
+    },
+    "DE": {
+     "sound": "schwa",
+     "as": "reh-LAY-shun-ship"
+    },
+    "JP": {
+     "sound": "lr",
+     "as": "ree-RAY-shon-shee-poo"
+    },
+    "KR": {
+     "sound": "ih",
+     "as": "rih-LAY-shun-sheep"
+    }
+   }
+  },
+  {
+   "word": "service",
+   "say": [
+    "SUR",
+    "vis"
+   ],
+   "stress": 0,
+   "group": "Selling",
+   "fix": "Curl the r, then a real v.",
+   "sentence": "Service is why they stay.",
+   "heard": {
+    "IN": {
+     "sound": "vw",
+     "as": "SUR-wis"
+    },
+    "CN": {
+     "sound": "vw",
+     "as": "SUH-wis"
+    },
+    "DE": {
+     "sound": "end",
+     "as": "SUR-fis"
+    },
+    "JP": {
+     "sound": "fp",
+     "as": "SAH-bee-soo"
+    },
+    "KR": {
+     "sound": "fp",
+     "as": "SUH-bih-suh"
+    }
+   }
+  },
+  {
+   "word": "experience",
+   "say": [
+    "ik",
+    "SPEER",
+    "ee",
+    "uns"
+   ],
+   "stress": 1,
+   "group": "People",
+   "fix": "Weak ik, strong SPEER.",
+   "sentence": "She has the right experience.",
+   "heard": {
+    "IN": {
+     "sound": "stress",
+     "as": "EX-peer-yens"
+    },
+    "CN": {
+     "sound": "lr",
+     "as": "ik-SPEE-lee-uns"
+    },
+    "DE": {
+     "sound": "schwa",
+     "as": "ex-PEER-ee-ents"
+    },
+    "JP": {
+     "sound": "extra",
+     "as": "eh-koo-soo-PEH-ree-en-soo"
+    },
+    "KR": {
+     "sound": "extra",
+     "as": "ik-suh-PEER-ee-un-suh"
+    }
+   }
+  },
+  {
+   "word": "manager",
+   "say": [
+    "MAN",
+    "uh",
+    "jer"
+   ],
+   "stress": 0,
+   "group": "People",
+   "fix": "One beat, then two quick ones.",
+   "sentence": "My manager agrees.",
+   "heard": {
+    "IN": {
+     "sound": "schwa",
+     "as": "MAA-nay-jur"
+    },
+    "CN": {
+     "sound": "r",
+     "as": "MEN-uh-juh"
+    },
+    "DE": {
+     "sound": "end",
+     "as": "MEN-eh-cher"
+    },
+    "JP": {
+     "sound": "stress",
+     "as": "mah-NEH-jah"
+    },
+    "KR": {
+     "sound": "r",
+     "as": "MEH-nee-juh"
+    }
+   }
+  },
+  {
+   "word": "executive",
+   "say": [
+    "ig",
+    "ZEK",
+    "yuh",
+    "div"
+   ],
+   "stress": 1,
+   "group": "People",
+   "fix": "It starts with ig-Z. Hit ZEK.",
+   "sentence": "She is a senior executive.",
+   "heard": {
+    "IN": {
+     "sound": "stress",
+     "as": "EK-zee-kyoo-tiv"
+    },
+    "CN": {
+     "sound": "end",
+     "as": "ig-ZEK-yoo-tif"
+    },
+    "DE": {
+     "sound": "stress",
+     "as": "ek-zeh-koo-TEE-fuh"
+    },
+    "JP": {
+     "sound": "extra",
+     "as": "eh-goo-zeh-koo-TEE-boo"
+    },
+    "KR": {
+     "sound": "fp",
+     "as": "ig-JEK-yoo-tee-buh"
+    }
+   }
+  },
+  {
+   "word": "hierarchy",
+   "say": [
+    "HY",
+    "er",
+    "ar",
+    "kee"
+   ],
+   "stress": 0,
+   "group": "People",
+   "fix": "The ch is a k. Hit HY.",
+   "sentence": "The hierarchy is flat here.",
+   "heard": {
+    "IN": {
+     "sound": "stress",
+     "as": "hy-RAR-kee"
+    },
+    "CN": {
+     "sound": "lr",
+     "as": "HY-uh-lah-kee"
+    },
+    "DE": {
+     "sound": "stress",
+     "as": "hee-rar-KEE"
+    },
+    "JP": {
+     "sound": "lr",
+     "as": "hah-ee-RAH-rah-kee"
+    },
+    "KR": {
+     "sound": "r",
+     "as": "hah-ee-uh-RAH-kee"
+    }
+   }
+  },
+  {
+   "word": "leadership",
+   "say": [
+    "LEE",
+    "der",
+    "ship"
+   ],
+   "stress": 0,
+   "group": "People",
+   "fix": "Long LEE, short ship.",
+   "sentence": "Leadership wants one answer.",
+   "heard": {
+    "IN": {
+     "sound": "r",
+     "as": "LEE-dur-ship"
+    },
+    "CN": {
+     "sound": "ih",
+     "as": "LEE-duh-sheep"
+    },
+    "DE": {
+     "sound": "r",
+     "as": "LEE-dah-ship"
+    },
+    "JP": {
+     "sound": "lr",
+     "as": "REE-dah-shee-poo"
+    },
+    "KR": {
+     "sound": "lr",
+     "as": "REE-duh-sheep"
+    }
+   }
+  },
+  {
+   "word": "responsibility",
+   "say": [
+    "rih",
+    "spahn",
+    "suh",
+    "BIL",
+    "uh",
+    "dee"
+   ],
+   "stress": 3,
+   "group": "People",
+   "fix": "Everything runs toward BIL.",
+   "sentence": "It is my responsibility.",
+   "heard": {
+    "IN": {
+     "sound": "stress",
+     "as": "RES-pon-suh-bil-ih-tee"
+    },
+    "CN": {
+     "sound": "tt",
+     "as": "rih-spahn-suh-BIL-uh-tee"
+    },
+    "DE": {
+     "sound": "tt",
+     "as": "reh-spon-sih-BIL-ih-tee"
+    },
+    "JP": {
+     "sound": "lr",
+     "as": "reh-soo-pon-shee-bee-ree-TEE"
+    },
+    "KR": {
+     "sound": "extra",
+     "as": "ree-suh-pahn-suh-BIL-ih-tee"
+    }
+   }
+  },
+  {
+   "word": "success",
+   "say": [
+    "suk",
+    "SES"
+   ],
+   "stress": 1,
+   "group": "People",
+   "fix": "It lands on the end: SES.",
+   "sentence": "That is what success looks like.",
+   "heard": {
+    "IN": {
+     "sound": "stress",
+     "as": "SUK-ses"
+    },
+    "CN": {
+     "sound": "schwa"
+    },
+    "DE": {
+     "sound": "schwa",
+     "as": "zuk-SESS"
+    },
+    "JP": {
+     "sound": "extra",
+     "as": "sah-KOO-seh-soo"
+    },
+    "KR": {
+     "sound": "extra",
+     "as": "suk-SEH-suh"
+    }
+   }
+  },
+  {
+   "word": "career",
+   "say": [
+    "kuh",
+    "REER"
+   ],
+   "stress": 1,
+   "group": "People",
+   "fix": "Weak kuh, strong REER.",
+   "sentence": "It changed my career.",
+   "heard": {
+    "IN": {
+     "sound": "stress",
+     "as": "KAA-ree-ur"
+    },
+    "CN": {
+     "sound": "lr",
+     "as": "kuh-LEER"
+    },
+    "DE": {
+     "sound": "stress",
+     "as": "kah-ree-AIR"
+    },
+    "JP": {
+     "sound": "stress",
+     "as": "KYAH-ree-ah"
+    },
+    "KR": {
+     "sound": "stress",
+     "as": "KEH-ree-uh"
+    }
+   }
+  },
+  {
+   "word": "women",
+   "say": [
+    "WIM",
+    "in"
+   ],
+   "stress": 0,
+   "group": "People",
+   "fix": "The o is a short ih. One woman, two women.",
+   "sentence": "Half the team are women.",
+   "heard": {
+    "IN": {
+     "sound": "vw",
+     "as": "VOO-men"
+    },
+    "CN": {
+     "sound": "ih",
+     "as": "WOO-men"
+    },
+    "DE": {
+     "sound": "vw",
+     "as": "VIM-en"
+    },
+    "JP": {
+     "sound": "ih",
+     "as": "OO-ee-men"
+    },
+    "KR": {
+     "sound": "ih",
+     "as": "WOO-min"
+    }
+   }
+  },
+  {
+   "word": "colleagues",
+   "say": [
+    "KAH",
+    "leegz"
+   ],
+   "stress": 0,
+   "group": "People",
+   "fix": "The end buzzes: gz.",
+   "sentence": "My colleagues in Dallas agree.",
+   "heard": {
+    "IN": {
+     "sound": "stress",
+     "as": "kuh-LEEGS"
+    },
+    "CN": {
+     "sound": "end",
+     "as": "KAH-leeks"
+    },
+    "DE": {
+     "sound": "end",
+     "as": "KOL-leeks"
+    },
+    "JP": {
+     "sound": "extra",
+     "as": "koh-REE-goo-zoo"
+    },
+    "KR": {
+     "sound": "extra",
+     "as": "KAHL-lee-guh-juh"
+    }
+   }
+  },
+  {
+   "word": "comfortable",
+   "say": [
+    "KUMF",
+    "ter",
+    "bul"
+   ],
+   "stress": 0,
+   "group": "Everyday",
+   "fix": "Three beats, not four.",
+   "sentence": "Are you comfortable with that?",
+   "heard": {
+    "IN": {
+     "sound": "stress",
+     "as": "kom-FOR-tay-bul"
+    },
+    "CN": {
+     "sound": "r",
+     "as": "KUM-foh-tuh-boh"
+    },
+    "DE": {
+     "sound": "stress",
+     "as": "kom-for-TAH-bel"
+    },
+    "JP": {
+     "sound": "extra",
+     "as": "kon-foh-TAH-boo-roo"
+    },
+    "KR": {
+     "sound": "fp",
+     "as": "KUM-puh-tuh-bul"
+    }
+   }
+  },
+  {
+   "word": "actually",
+   "say": [
+    "AK",
+    "shoo",
+    "uh",
+    "lee"
+   ],
+   "stress": 0,
+   "group": "Everyday",
+   "fix": "Hit AK, then hurry.",
+   "sentence": "It actually works.",
+   "heard": {
+    "IN": {
+     "sound": "schwa",
+     "as": "AK-choo-uh-lee"
+    },
+    "CN": {
+     "sound": "lr"
+    },
+    "DE": {
+     "sound": "schwa",
+     "as": "AK-too-ah-lee"
+    },
+    "JP": {
+     "sound": "lr",
+     "as": "AH-koo-choo-ah-ree"
+    },
+    "KR": {
+     "sound": "schwa",
+     "as": "AEK-choo-ul-lee"
+    }
+   }
+  },
+  {
+   "word": "interesting",
+   "say": [
+    "IN",
+    "truh",
+    "sting"
+   ],
+   "stress": 0,
+   "group": "Everyday",
+   "fix": "Three beats. The second e is gone.",
+   "sentence": "That is interesting.",
+   "heard": {
+    "IN": {
+     "sound": "stress",
+     "as": "in-tuh-RES-ting"
+    },
+    "CN": {
+     "sound": "schwa",
+     "as": "IN-tuh-res-ting"
+    },
+    "DE": {
+     "sound": "stress",
+     "as": "in-teh-RES-ting"
+    },
+    "JP": {
+     "sound": "extra",
+     "as": "een-toh-reh-soo-TEEN-goo"
+    },
+    "KR": {
+     "sound": "extra",
+     "as": "in-tuh-REH-suh-ting"
+    }
+   }
+  },
+  {
+   "word": "necessary",
+   "say": [
+    "NES",
+    "uh",
+    "sair",
+    "ee"
+   ],
+   "stress": 0,
+   "group": "Everyday",
+   "fix": "Hit NES. The c is an s.",
+   "sentence": "Is that necessary?",
+   "heard": {
+    "IN": {
+     "sound": "stress",
+     "as": "neh-SES-uh-ree"
+    },
+    "CN": {
+     "sound": "schwa",
+     "as": "NEH-suh-seh-ree"
+    },
+    "DE": {
+     "sound": "stress",
+     "as": "neh-SES-uh-ree"
+    },
+    "JP": {
+     "sound": "stress",
+     "as": "neh-seh-SAH-ree"
+    },
+    "KR": {
+     "sound": "schwa",
+     "as": "NEH-suh-suh-ree"
+    }
+   }
+  },
+  {
+   "word": "important",
+   "say": [
+    "im",
+    "POR",
+    "tunt"
+   ],
+   "stress": 1,
+   "group": "Everyday",
+   "fix": "The middle t is caught in your throat.",
+   "sentence": "This part is important.",
+   "heard": {
+    "IN": {
+     "sound": "stress",
+     "as": "IM-por-tant"
+    },
+    "CN": {
+     "sound": "end",
+     "as": "im-POH-tun"
+    },
+    "DE": {
+     "sound": "stress",
+     "as": "im-por-TANT"
+    },
+    "JP": {
+     "sound": "extra",
+     "as": "een-POH-tahn-toh"
+    },
+    "KR": {
+     "sound": "extra",
+     "as": "im-POH-tun-tuh"
+    }
+   }
+  },
+  {
+   "word": "probably",
+   "say": [
+    "PRAH",
+    "bub",
+    "lee"
+   ],
+   "stress": 0,
+   "group": "Everyday",
+   "fix": "Lips together twice, fast.",
+   "sentence": "It will probably ship Friday.",
+   "heard": {
+    "IN": {
+     "sound": "schwa",
+     "as": "PROB-uh-blee"
+    },
+    "CN": {
+     "sound": "lr",
+     "as": "PRAH-buh-blee"
+    },
+    "DE": {
+     "sound": "schwa",
+     "as": "PROB-ah-blee"
+    },
+    "JP": {
+     "sound": "extra",
+     "as": "poo-roh-BAH-boo-ree"
+    },
+    "KR": {
+     "sound": "extra",
+     "as": "puh-RAH-bub-lee"
+    }
+   }
+  },
+  {
+   "word": "specific",
+   "say": [
+    "spuh",
+    "SIF",
+    "ik"
+   ],
+   "stress": 1,
+   "group": "Everyday",
+   "fix": "Weak spuh. Hit SIF.",
+   "sentence": "Can you be more specific?",
+   "heard": {
+    "IN": {
+     "sound": "stress",
+     "as": "SPEE-si-fik"
+    },
+    "CN": {
+     "sound": "end",
+     "as": "spuh-SIH-fee"
+    },
+    "DE": {
+     "sound": "schwa",
+     "as": "shpeh-TSEE-fik"
+    },
+    "JP": {
+     "sound": "extra",
+     "as": "soo-peh-SHEE-fee-koo"
+    },
+    "KR": {
+     "sound": "fp",
+     "as": "suh-puh-SIH-pik"
+    }
+   }
+  },
+  {
+   "word": "asked",
+   "say": [
+    "ASKT"
+   ],
+   "stress": 0,
+   "group": "Everyday",
+   "fix": "One beat. The k almost disappears: ast.",
+   "sentence": "She asked for the numbers.",
+   "heard": {
+    "IN": {
+     "sound": "end",
+     "as": "AAS-ked"
+    },
+    "CN": {
+     "sound": "end",
+     "as": "as"
+    },
+    "DE": {
+     "sound": "schwa",
+     "as": "ahskt"
+    },
+    "JP": {
+     "sound": "extra",
+     "as": "ah-soo-KOO-toh"
+    },
+    "KR": {
+     "sound": "extra",
+     "as": "AE-suh-kuh-tuh"
+    }
+   }
+  },
+  {
+   "word": "world",
+   "say": [
+    "WUR",
+    "uld"
+   ],
+   "stress": 0,
+   "group": "Everyday",
+   "fix": "Curl the r, lift the tongue for l, stop on d.",
+   "sentence": "It is a different world now.",
+   "heard": {
+    "IN": {
+     "sound": "vw",
+     "as": "VURLD"
+    },
+    "CN": {
+     "sound": "end",
+     "as": "WUH-oh"
+    },
+    "DE": {
+     "sound": "vw",
+     "as": "VURLT"
+    },
+    "JP": {
+     "sound": "extra",
+     "as": "WAH-roo-doh"
+    },
+    "KR": {
+     "sound": "r",
+     "as": "WUL-duh"
+    }
+   }
+  },
+  {
+   "word": "think",
+   "say": [
+    "THINGK"
+   ],
+   "stress": 0,
+   "group": "Everyday",
+   "fix": "Tongue between your teeth, and blow.",
+   "sentence": "I think we should wait.",
+   "heard": {
+    "IN": {
+     "sound": "th",
+     "as": "tink"
+    },
+    "CN": {
+     "sound": "th",
+     "as": "sink"
+    },
+    "DE": {
+     "sound": "th",
+     "as": "sink"
+    },
+    "JP": {
+     "sound": "th",
+     "as": "SHEEN-koo"
+    },
+    "KR": {
+     "sound": "th",
+     "as": "SHING-kuh"
+    }
+   }
+  },
+  {
+   "word": "three",
+   "say": [
+    "THREE"
+   ],
+   "stress": 0,
+   "group": "Everyday",
+   "fix": "Tongue out, then curl into the r.",
+   "sentence": "I have three points.",
+   "heard": {
+    "IN": {
+     "sound": "th",
+     "as": "tree"
+    },
+    "CN": {
+     "sound": "th",
+     "as": "suh-REE"
+    },
+    "DE": {
+     "sound": "th",
+     "as": "sree"
+    },
+    "JP": {
+     "sound": "th",
+     "as": "soo-REE"
+    },
+    "KR": {
+     "sound": "th",
+     "as": "suh-REE"
+    }
+   }
+  },
+  {
+   "word": "very",
+   "say": [
+    "VAIR",
+    "ee"
+   ],
+   "stress": 0,
+   "group": "Everyday",
+   "fix": "Teeth on your lip. Feel it buzz.",
+   "sentence": "That is very clear.",
+   "heard": {
+    "IN": {
+     "sound": "vw",
+     "as": "WEH-ree"
+    },
+    "CN": {
+     "sound": "vw",
+     "as": "WAIR-ee"
+    },
+    "DE": {
+     "sound": "r",
+     "as": "VEH-ree"
+    },
+    "JP": {
+     "sound": "fp",
+     "as": "BEH-ree"
+    },
+    "KR": {
+     "sound": "fp",
+     "as": "BEH-ree"
+    }
+   }
+  },
+  {
+   "word": "we",
+   "say": [
+    "WEE"
+   ],
+   "stress": 0,
+   "group": "Everyday",
+   "fix": "Kiss the air. No teeth.",
+   "sentence": "We can do that.",
+   "heard": {
+    "IN": {
+     "sound": "vw",
+     "as": "vee"
+    },
+    "CN": {
+     "sound": "vw"
+    },
+    "DE": {
+     "sound": "vw",
+     "as": "vee"
+    },
+    "JP": {
+     "sound": "vw",
+     "as": "OO-ee"
+    },
+    "KR": {
+     "sound": "vw",
+     "as": "OO-ee"
+    }
+   }
+  },
+  {
+   "word": "results",
+   "say": [
+    "rih",
+    "ZULTS"
+   ],
+   "stress": 1,
+   "group": "Everyday",
+   "fix": "A buzzing z, then say l, t and s.",
+   "sentence": "The results came in.",
+   "heard": {
+    "IN": {
+     "sound": "stress",
+     "as": "REE-zults"
+    },
+    "CN": {
+     "sound": "end",
+     "as": "rih-ZUL"
+    },
+    "DE": {
+     "sound": "schwa",
+     "as": "reh-ZOOLTS"
+    },
+    "JP": {
+     "sound": "extra",
+     "as": "ree-ZAH-roo-tsoo"
+    },
+    "KR": {
+     "sound": "extra",
+     "as": "rih-JUL-tsuh"
+    }
+   }
+  },
+  {
+   "word": "meeting",
+   "say": [
+    "MEE",
+    "ding"
+   ],
+   "stress": 0,
+   "group": "Meetings",
+   "fix": "The t is a quick d. Keep the ng in your nose.",
+   "sentence": "The meeting moved to three.",
+   "heard": {
+    "IN": {
+     "sound": "tt",
+     "as": "MEE-ting"
+    },
+    "CN": {
+     "sound": "end",
+     "as": "MEE-tin"
+    },
+    "DE": {
+     "sound": "end",
+     "as": "MEE-tink"
+    },
+    "JP": {
+     "sound": "extra",
+     "as": "MEE-teen-goo"
+    },
+    "KR": {
+     "sound": "tt",
+     "as": "MEE-ting"
+    }
+   }
+  },
+  {
+   "word": "focus",
+   "say": [
+    "FOH",
+    "kus"
+   ],
+   "stress": 0,
+   "group": "Everyday",
+   "fix": "Long FOH. The end is weak.",
+   "sentence": "Let's focus on two things.",
+   "heard": {
+    "IN": {
+     "sound": "schwa",
+     "as": "FOH-kuss"
+    },
+    "CN": {
+     "sound": "schwa",
+     "as": "FOH-kuss"
+    },
+    "DE": {
+     "sound": "schwa",
+     "as": "FOH-kooss"
+    },
+    "JP": {
+     "sound": "extra",
+     "as": "FOH-kah-soo"
+    },
+    "KR": {
+     "sound": "fp",
+     "as": "POH-kuh-suh"
+    }
+   }
+  }
+ ]
+}

@@ -10,7 +10,7 @@ const ICON = { "/today": Sunrise, "/path": Route, "/watch": Clapperboard, "/prac
 /** Bottom tab bar on phones, left rail on desktop (≥1024px). Same items. */
 export function AppNav() {
   const path = usePathname();
-  const active = (href: string) => path === href || path.startsWith(href + "/");
+  const active = (href: string) => path === href || path.startsWith(href + "/") || (href === "/practice" && path.startsWith("/accent"));
   return (
     <>
       <nav aria-label="Main" className="hidden lg:flex fixed inset-y-0 left-0 w-[232px] flex-col bg-night px-4 py-6">

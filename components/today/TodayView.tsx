@@ -6,6 +6,7 @@ import { Car, Coffee, Mic, Timer, type LucideIcon } from "lucide-react";
 import { buttonClass, ButtonLink, Stat } from "@/components/ui/Button";
 import { Inline } from "@/components/content/Inline";
 import { CheckpointScale } from "@/components/lesson/LessonPlayer";
+import { AccentCard } from "@/components/accent/AccentCard";
 import { DailyHero } from "@/components/daily/DailyHero";
 import { PresencePanel } from "@/components/presence/PresenceMap";
 import type { LessonPack } from "@/lib/content/schemas";
@@ -78,6 +79,8 @@ export function TodayView({ photo, film }: { photo: ReactNode; film: ReactNode }
         </section>
 
         {film}
+
+        <AccentCard />
 
         <section aria-labelledby="moments">
           <h2 id="moments" className="mb-3 mt-3 text-[1.7rem]">Got a minute?</h2>

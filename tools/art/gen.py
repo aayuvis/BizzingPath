@@ -64,6 +64,8 @@ JOBS = {
                            "the upper chevron lighter blue, a thin brass underline below both."), '1:1'),
 
     # ── the hero on Today and the welcome ────────────────────────────────
+    'photo-accent': (photo("Close portrait of an East Asian woman in her thirties in a dark blazer mid-word, speaking warmly to a colleague "
+        "just out of frame, lips clearly shaping a sound, evening city lights as large soft bokeh behind her, light from the top left."), '4:5'),
     'photo-today': (photo("A confident South Asian woman in her thirties, a senior engineer, standing by the floor-to-"
                           "ceiling window of a modern Manhattan office at early morning, coffee in hand, looking out over "
                           "the city with quiet focus. Blue-hour city lights in soft bokeh behind her. Wide composition with "

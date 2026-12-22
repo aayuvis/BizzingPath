@@ -1,0 +1,82 @@
+"use client";
+import { useCallback, useState } from "react";
+import { Check, Ear } from "lucide-react";
+import { BANK, type Sound, type Word } from "@/lib/accent/data";
+import { EMPTY, heardWell, known, said, setFor, type AccentLog } from "@/lib/accent/plan";
+import { saveAccent, useKey } from "@/lib/lesson/state";
+import { LENS_LABEL } from "@/lib/content/labels";
+import { LENSES } from "@/lib/content/schemas";
+import { useLens } from "@/lib/store";
+import { dayNumber } from "@/lib/today";
+import { buttonClass, Stat } from "@/components/ui/Button";
+import { Beats } from "./Beats";
+import { EarDrill } from "./EarDrill";
+import { WordRun } from "./WordRun";
+
+export function AccentView({ photo }: { photo: React.ReactNode }) {
+  const mine = useLens();
+  const [other, setLens] = useState<(typeof LENSES)[number] | null>(null);
+  const log = useKey<AccentLog>("bp_accent", EMPTY);
+  const [run, setRun] = useState<Word[] | null>(null);
+  const [drill, setDrill] = useState<Sound | null>(null);
+  const [group, setGroup] = useState(BANK.words[0].group);
+  const close = useCallback(() => { setRun(null); setDrill(null); }, []);
+  if (!mine || !log) return <div className="min-h-[80dvh]" aria-busy="true" />;
+  const lens = other ?? mine;
+  const day = dayNumber();
+  const groups = [...new Set(BANK.words.map((w) => w.group))];
+  const sounds = [...BANK.order[lens], ...BANK.sounds.map((s) => s.key).filter((k) => !BANK.order[lens].includes(k))].map((k) => BANK.sounds.find((s) => s.key === k)!);
+  const today = setFor(lens, log, day);
+  return (
+    <>
+      <section className="relative isolate flex min-h-[470px] lg:min-h-[400px] flex-col justify-end overflow-hidden rounded-card bg-surface p-5 lg:p-7">
+        {photo}
+        <h1 className="text-[2.9rem] lg:text-[4rem]">Americanize your English</h1>
+        <p className="mt-4 flex flex-wrap items-center gap-1.5">{today.map((w) => <span key={w.word} className="rounded-full bg-night/60 px-3 py-1 text-[0.9rem] font-semibold">{w.word}</span>)}</p>
+        <button type="button" onClick={() => setRun(today)} className={buttonClass("primary", "mt-5 min-h-14 w-full sm:w-auto sm:self-start")}>Say five words · 3 min</button>
+      </section>
+
+      <div className="mt-6 grid grid-cols-2 gap-3">
+        <Stat value={BANK.words.filter((w) => known(log, w.word)).length} unit={`/${BANK.words.length}`} label="Words known" />
+        <Stat value={sounds.filter((s) => s.pairs.length && (log.ear[s.key] ?? 0) >= 7).length} unit={`/${sounds.filter((s) => s.pairs.length).length}`} label="Sounds you hear" />
+      </div>
+
+      <h2 className="mb-3 mt-9 text-[1.7rem]">I learned English in</h2>
+      <div role="group" aria-label="I learned English in" className="no-bar -mx-5 flex gap-2 overflow-x-auto px-5">
+        {LENSES.map((l) => <button key={l} type="button" aria-pressed={l === lens} onClick={() => setLens(l)} className={`min-h-11 shrink-0 rounded-full px-4 font-bold ${l === lens ? "bg-ink text-bg" : "bg-surface-muted"}`}>{LENS_LABEL[l]}</button>)}
+      </div>
+
+      <h2 className="mb-3 mt-9 text-[1.7rem]">Train your ear</h2>
+      <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {sounds.map((s, i) => {
+          const best = log.ear[s.key];
+          return (
+            <li key={s.key}>
+              <button type="button" onClick={() => setDrill(s)} className={`flex h-full min-h-[132px] w-full flex-col justify-between rounded-card p-4 text-left ${i < 2 ? "bg-lens-tint ring-1 ring-accent/60" : "bg-surface hover:bg-surface-muted"}`}>
+                <span className="flex items-start justify-between"><span className="text-[0.92rem] text-ink-muted">{s.pairs[0]?.join(" · ") ?? "One tip"}</span>{best !== undefined ? <span className="stat text-[1.4rem] text-accent">{best}/8</span> : <Ear size={18} aria-hidden className="shrink-0 text-accent" />}</span>
+                <span className="font-display text-[1.6rem] font-bold uppercase leading-none">{s.title}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+
+      <h2 className="mb-3 mt-9 text-[1.7rem]">All words</h2>
+      <div role="group" aria-label="Topic" className="no-bar -mx-5 mb-3 flex gap-2 overflow-x-auto px-5">
+        {groups.map((g) => <button key={g} type="button" aria-pressed={g === group} onClick={() => setGroup(g)} className={`min-h-11 shrink-0 rounded-full px-4 font-bold ${g === group ? "bg-ink text-bg" : "bg-surface-muted"}`}>{g}</button>)}
+      </div>
+      <ul className="grid gap-2 lg:grid-cols-2">
+        {BANK.words.filter((w) => w.group === group).map((w) => (
+          <li key={w.word}>
+            <button type="button" onClick={() => setRun([w])} className="flex min-h-[68px] w-full items-center justify-between gap-3 rounded-card bg-surface px-4 py-3 text-left hover:bg-surface-muted">
+              <span className="flex min-w-0 items-center gap-2 font-semibold">{known(log, w.word) && <Check size={17} className="shrink-0 text-accent" aria-label="Known" />}{w.word}</span>
+              <Beats say={w.say} stress={w.stress} size="sm" />
+            </button>
+          </li>
+        ))}
+      </ul>
+      {run && <WordRun words={run} lens={lens} onSaid={(w) => saveAccent((l) => said(l, w, day))} onClose={close} />}
+      {drill && <EarDrill sound={drill} onDone={(n) => saveAccent((l) => heardWell(l, drill.key, n))} onClose={close} />}
+    </>
+  );
+}
