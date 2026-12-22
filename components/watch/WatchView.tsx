@@ -1,13 +1,15 @@
 "use client";
 import { asset } from "@/lib/base";
 import { markWatched, useKey } from "@/lib/lesson/state";
-import type { FilmData } from "./Film";
+import type { FilmData, FilmInfo } from "./Film";
 import { Watch } from "./Watch";
 
+const loadFilm = (f: FilmInfo) => fetch(`${asset(`/watch/film/${f.id}.json`)}?${f.dur}`).then((r) => r.json() as Promise<FilmData>);
+
 /** The films in the app: what has been seen is kept on this device. */
-export function WatchView({ films }: { films: FilmData[] }) {
+export function WatchView({ films }: { films: FilmInfo[] }) {
   const seen = useKey<string[]>("bp_watched", []) ?? [];
   // the length is in the address, so a film mixed again is never an old copy under new timings
   const src = { audio: (id: string) => `${asset(`/watch/${id}.mp3`)}?${films.find((f) => f.id === id)!.dur}`, img: (k: string) => asset(`/watch/img/${k}.webp`) };
-  return <Watch films={films} src={src} poster={Object.fromEntries(films.map((f) => [f.id, f.poster!]))} seen={seen} onSeen={markWatched} />;
+  return <Watch films={films} load={loadFilm} src={src} poster={Object.fromEntries(films.map((f) => [f.id, f.poster!]))} seen={seen} onSeen={markWatched} />;
 }

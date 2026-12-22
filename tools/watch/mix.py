@@ -2,9 +2,10 @@
 """mix.py — one mp3 per audio film: the recorded lines, a score composed here in code, and the time of every line.
 
     python3 tools/watch/mix.py <films.json> <clips dir> <out dir>
-Writes <out>/<id>.mp3 and <out>/films.json (beats with start and length, pictures resolved). No samples, no licences.
+Writes <out>/<id>.mp3 and <out>/film/<id>.json (beats with start and length, pictures resolved), and puts each film in its place in
+<out>/films.json, the list. Films already there stay. No samples, no licences.
 """
-import json, os, subprocess, sys, concurrent.futures as cf
+import fcntl, json, os, subprocess, sys, concurrent.futures as cf
 import numpy as np
 
 SR = 44100
@@ -125,16 +126,23 @@ def film(e, clips, out):
     fade = np.clip((total - np.arange(len(score)) / SR) / 2.0, 0, 1)[:, None]
     mix = voices + score * .62 * fade
     f = os.path.join(out, e['id'] + '.mp3')
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-i', '-', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', str(SR), '-b:a', '80k', f],
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-i', '-', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', str(SR), '-b:a', '64k', f],
                    input=mix.astype(np.float32).tobytes(), check=True)
     sp = 20 * np.log10(np.sqrt((voices[voices[:, 0] != 0] ** 2).mean()) / max(1e-9, np.sqrt(((score * .62)[voices[:, 0] != 0] ** 2).mean())))
     print(f"{e['id']}: {int(total // 60)}:{int(total % 60):02d}, {os.path.getsize(f) // 1024} KB, voice {sp:.0f} dB over the score", flush=True)
-    return {**{k: e[k] for k in ('id', 'n', 'title', 'line', 'level', 'chapter', 'poster', 'fx', 'focus') if k in e}, 'dur': round(total, 2), 'beats': beats}
+    return {**{k: e[k] for k in ('id', 'n', 'title', 'line', 'level', 'chapter', 'poster', 'fx', 'focus', 'sources', 'note') if k in e}, 'dur': round(total, 2), 'beats': beats}
 
+
+ROWS = ['Clarity and Communication', 'What the Research Says', 'Crossed Wires', 'Power', 'Boardroom Fiction', 'Strategy and Legacy', 'The American Decoder', 'Execution', 'Say It So It Lands',
+        'Network Effect', 'The Promotion Game', 'Personal Brand', 'Leading Americans', 'In the Room', 'The Numbers Room', 'Outside the Office']
 
 if __name__ == '__main__':
-    src, clips, out = sys.argv[1:4]; os.makedirs(out, exist_ok=True)
+    src, clips, out = sys.argv[1:4]; os.makedirs(os.path.join(out, 'film'), exist_ok=True)
     films = json.load(open(src))
-    with cf.ProcessPoolExecutor(min(3, os.cpu_count())) as ex:
+    with cf.ProcessPoolExecutor(os.cpu_count()) as ex:
         done = list(ex.map(film, films, [clips] * len(films), [out] * len(films)))
-    json.dump(done, open(os.path.join(out, 'films.json'), 'w'), ensure_ascii=False)
+    for f in done: json.dump(f, open(os.path.join(out, 'film', f['id'] + '.json'), 'w'), ensure_ascii=False)
+    with open(os.path.join(out, 'films.json'), 'a+') as p:
+        fcntl.flock(p, fcntl.LOCK_EX); p.seek(0); have = {f['id']: f for f in json.loads(p.read() or '[]')}
+        have.update({f['id']: {k: f[k] for k in ('id', 'n', 'title', 'line', 'level', 'chapter', 'poster', 'dur')} for f in done})
+        p.seek(0); p.truncate(); json.dump(sorted(have.values(), key=lambda f: (ROWS.index(f['chapter']), f['n'])), p, ensure_ascii=False); print(len(have), 'films')

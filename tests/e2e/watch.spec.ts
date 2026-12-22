@@ -11,7 +11,7 @@ test("a film plays, skips, ends on its law, and the next one is offered after it
   await expect(page).toHaveURL(/\/watch\/?$/);
   await expect(page.locator("main li")).toHaveCount(films.length);
   await page.getByRole("button", { name: `Play ${films[0].title}` }).click();
-  const at = () => page.evaluate(() => document.querySelector("audio")!.currentTime);
+  const at = () => page.evaluate(() => document.querySelector("audio")?.currentTime ?? 0);
   await expect.poll(at).toBeGreaterThan(0.3);
   const bar = (await page.getByRole("slider", { name: "Position" }).boundingBox())!;
   await page.mouse.click(bar.x + bar.width * 0.985, bar.y + bar.height / 2); // a tap near the end, as a person does it

@@ -113,11 +113,12 @@ def bordered(i):
 
 
 def draw(key):
-    kind = key[-1]; ref = None if key in ('21b', '16b') else REF.get(kind); text = (STYLE + F[key] + FULL) if kind in 'ab' else (CAMERA + F[key] + NO + ' The photograph fills the whole frame to all four edges; no border. Any laptop is plain with no logo.')
+    kind = key[-1]; painted = kind in 'ab' and int(key[:-1]) < 29  # history is painted; films from 29 on are today
+    ref = None if key in ('21b', '16b') or (int(key[:-1]) > 28 and ' same ' not in F[key][:90]) else REF.get(kind); text = (STYLE + F[key] + FULL) if painted else (CAMERA + F[key] + NO + ' The photograph fills the whole frame to all four edges; no border. Realistic body proportions, natural unposed moment. Any laptop is plain with no logo.')
     parts = [{'text': text}]
     if ref:
-        lead = 'The attached picture shows the same person or people. Keep each returning person the same person, same face and hair, and the same style; make a NEW scene. '
-        parts = [{'inlineData': {'mimeType': 'image/png', 'data': base64.b64encode(open(f'{RAW}/law-{key[:-1]}{ref}.png', 'rb').read()).decode()}}, {'text': lead + text}]
+        lead = 'The attached picture shows the same person or people.' if len(ref) == 1 else 'The attached pictures show the people of this story.'; lead += ' Keep each returning person the same person, same face and hair, and the same style; make a NEW scene. '
+        parts = [{'inlineData': {'mimeType': 'image/png', 'data': base64.b64encode(open(f'{RAW}/law-{key[:-1]}{r}.png', 'rb').read()).decode()}} for r in ref] + [{'text': lead + text}]
     why = ''
     for n, model in enumerate(os.environ['NB_MODELS'].split(',') * 3):
         body = {'contents': [{'parts': parts}], 'generationConfig': {'responseModalities': ['IMAGE'], 'imageConfig': {'aspectRatio': '4:5'}}}

@@ -21,8 +21,8 @@ if not (TTS and ASR):
 VOICES = {'narrator': 'Sulafat', 'face-f1': 'Gacrux', 'face-f2': 'Aoede', 'face-f3': 'Kore', 'face-f4': 'Vindemiatrix',
           'face-m1': 'Iapetus', 'face-m2': 'Puck', 'face-m3': 'Algenib', 'face-m4': 'Orus',
           'host': os.environ.get('HOST_VOICE', 'Charon')}  # the audio films
-NUM = set('zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen eighteen twenty thirty forty fifty sixty seventy eighty ninety '
-          'hundred thousand million percent dollars dollar first second third a and oh point'.split())
+NUM = set('zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety '
+          'hundred thousand million percent dollars dollar first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth twentieth thirtieth ninetieth fifteenth hundredth a and oh point'.split())
 
 NAMES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'names.json')))  # foreign names, in their own script
 

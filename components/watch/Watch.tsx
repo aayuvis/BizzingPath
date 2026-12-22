@@ -2,13 +2,15 @@
 /** The films' home: one big film to play now, then a row for each chapter. */
 import { useState } from "react";
 import { Check, Play } from "lucide-react";
-import { Film, type FilmData } from "./Film";
+import { Film, type FilmData, type FilmInfo } from "./Film";
 
 type Src = { audio: (id: string) => string; whole?: (id: string) => Promise<string>; img: (key: string) => string };
+const slug = (c: string) => c.toLowerCase().replace(/[^a-z]+/g, "-");
 const mins = (s: number) => `${Math.round(s / 60)} min`;
 
-export function Watch({ films, src, poster, seen = [], onSeen }: { films: FilmData[]; src: Src; poster: Record<string, string>; seen?: string[]; onSeen?: (id: string) => void }) {
-  const [open, setOpen] = useState<number | null>(null);
+export function Watch({ films, load, src, poster, seen = [], onSeen }: { films: FilmInfo[]; load: (f: FilmInfo) => Promise<FilmData>; src: Src; poster: Record<string, string>; seen?: string[]; onSeen?: (id: string) => void }) {
+  const [film, setFilm] = useState<FilmData | null>(null);
+  const setOpen = (i: number) => void load(films[i]).then(setFilm, () => {}); // no signal: stay on the list
   const at = Math.max(0, films.findIndex((f) => !seen.includes(f.id)));
   const lead = films[at];
   const chapters = [...new Set(films.map((f) => f.chapter))];
@@ -19,13 +21,16 @@ export function Watch({ films, src, poster, seen = [], onSeen }: { films: FilmDa
         <img src={src.img(poster[lead.id])} alt="" className="film-pan absolute inset-0 h-full w-full object-cover object-[50%_18%] lg:left-auto lg:right-0 lg:w-3/5 lg:[mask-image:linear-gradient(90deg,transparent,#000_40%)]" />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-bg via-bg/50 to-bg/10" />
         <div className="relative max-w-[760px]">
-          <h1 className="font-display text-[4.2rem] font-bold uppercase leading-[0.88] lg:text-[8rem]">Laws of Leadership</h1>
+          <h1 className="font-display text-[4.2rem] font-bold uppercase leading-[0.88] lg:text-[8rem]">{lead.title}</h1>
           <p className="mb-6 mt-4 max-w-[32ch] text-[1.2rem] font-semibold leading-snug lg:text-[1.5rem]">{lead.line}</p>
           <button type="button" onClick={() => setOpen(at)} className="inline-flex min-h-14 items-center gap-3 rounded-control bg-accent px-7 text-[1.1rem] font-bold text-accent-ink"><Play size={22} fill="currentColor" aria-hidden />Play {lead.title}</button>
         </div>
       </section>
+      <nav aria-label="Topics" className="no-bar sticky top-0 z-10 flex gap-2 overflow-x-auto bg-bg/95 px-5 py-3 lg:px-14">
+        {chapters.map((c) => <button key={c} type="button" onClick={() => document.getElementById(slug(c))?.scrollIntoView({ behavior: "smooth" })} className="min-h-11 shrink-0 rounded-control bg-surface-muted px-4 text-[0.95rem] font-semibold">{c}</button>)}
+      </nav>
       {chapters.map((c) => (
-        <section key={c} aria-label={c} className="pt-9">
+        <section key={c} id={slug(c)} aria-label={c} className="scroll-mt-14 pt-7">
           <h2 className="mb-3 px-5 font-display text-[1.9rem] font-bold uppercase leading-none lg:px-14 lg:text-[2.4rem]">{c}</h2>
           <ul className="no-bar flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 lg:scroll-px-14 lg:gap-5 lg:px-14">
             {films.map((f, i) => f.chapter === c && (
@@ -33,7 +38,7 @@ export function Watch({ films, src, poster, seen = [], onSeen }: { films: FilmDa
                 <button type="button" onClick={() => setOpen(i)} className="group block w-full text-left">
                   <span className="relative block aspect-[2/3] overflow-hidden rounded-card bg-surface">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={src.img(poster[f.id])} alt="" className="absolute inset-0 h-full w-full object-cover object-[50%_10%] transition-transform duration-500 group-hover:scale-105" />
+                    <img src={src.img(poster[f.id])} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover object-[50%_10%] transition-transform duration-500 group-hover:scale-105" />
                     <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-night via-night/40 to-transparent" />
                     <span className="absolute inset-x-4 bottom-4">
                       <span className="block font-display text-[1.75rem] font-bold uppercase leading-[0.95]">{f.title}</span>
@@ -46,8 +51,8 @@ export function Watch({ films, src, poster, seen = [], onSeen }: { films: FilmDa
           </ul>
         </section>
       ))}
-      <p className="mt-10 px-5 text-[0.85rem] text-ink-muted lg:px-14">Pictures and voices are made with AI. Scenes from history are dramatized.</p>
-      {open !== null && <Film key={films[open].id} film={films[open]} next={films[open + 1]} src={src} onClose={() => setOpen(null)} onSeen={() => onSeen?.(films[open].id)} onNext={() => setOpen(open + 1)} />}
+      <p className="mt-10 px-5 text-[0.85rem] text-ink-muted lg:px-14">Pictures and voices are made with AI. Scenes from history are dramatized, and the people in the stories are made up.</p>
+      {film && <Film key={film.id} film={film} next={films[films.findIndex((f) => f.id === film.id) + 1]} src={src} onClose={() => setFilm(null)} onSeen={() => onSeen?.(film.id)} onNext={() => setOpen(films.findIndex((f) => f.id === film.id) + 1)} />}
     </main>
   );
 }

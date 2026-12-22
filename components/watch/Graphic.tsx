@@ -7,10 +7,12 @@ export interface Gfx {
   k: string; h?: string; t?: string; a?: string; b?: string; who?: string; note?: string; to?: string;
   n?: number; on?: number; cut?: number; ans?: number; stop?: number; keep?: number;
   few?: number; many?: number; la?: string; lb?: string;
+  pts?: [string, number[]][]; hub?: string; near?: string; far?: string; hot?: string;
   items?: (string | [string, number, string])[]; tails?: string[]; l?: string[]; r?: string[]; x?: string[]; y?: string[]; cells?: string[];
 }
 const wait = (i: number, step = 90): CSSProperties => ({ animationDelay: `${i * step}ms` });
 const Big = ({ children, className = "" }: { children: ReactNode; className?: string }) => <p className={`font-display text-[3.1rem] font-bold uppercase leading-[0.95] lg:text-[5.4rem] ${className}`}>{children}</p>;
+const Note = ({ children }: { children?: string }) => children ? <p className="pt-2 text-[0.95rem] text-ink-muted lg:text-[1.1rem]">{children}</p> : null;
 const Head = ({ children }: { children: ReactNode }) => <p className="mb-4 font-display text-[1.7rem] font-bold uppercase leading-none lg:text-[2.4rem]">{children}</p>;
 /** Fixed scatter, so a dot never jumps between two frames. */
 const spot = (i: number, s: number) => { const v = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return v - Math.floor(v); };
@@ -18,6 +20,7 @@ const spot = (i: number, s: number) => { const v = Math.sin(i * 127.1 + s * 311.
 export function Graphic({ g, film, text, p }: { g: Gfx; film: FilmData; text: string; p: number }) {
   const items = g.items ?? [];
   const n = g.n ?? 0;
+  const tight = items.length > 3;
   switch (g.k) {
     case "place":
       return <p className="rise mt-auto self-start bg-accent px-3 py-1.5 font-display text-[1.5rem] font-bold uppercase leading-none text-accent-ink lg:text-[2rem]">{g.t}</p>;
@@ -26,7 +29,8 @@ export function Graphic({ g, film, text, p }: { g: Gfx; film: FilmData; text: st
     case "law":
       return <Big className="rise max-w-[16ch] text-accent">{g.t}</Big>;
     case "say": {
-      const words = text.split(" ");
+      // a quote inside a quote takes single marks
+      const words = text.replace(/(^|\s)["“]/g, "$1‘").replace(/["”]/g, "’").split(" ");
       return (
         <figure className="mt-auto">
           <blockquote className="font-display text-[2.6rem] font-bold leading-[1.02] lg:text-[4.2rem]">
@@ -37,7 +41,7 @@ export function Graphic({ g, film, text, p }: { g: Gfx; film: FilmData; text: st
       );
     }
     case "big":
-      return <div className="space-y-3"><Big className="rise text-ink/60">{g.a}</Big><Big className="rise text-accent"><span style={wait(8)} className="rise inline-block">{g.b}</span></Big></div>;
+      return <div className="space-y-3"><Big className="rise text-ink/60">{g.a}</Big><Big className="rise text-accent"><span style={wait(8)} className="rise inline-block">{g.b}</span></Big><Note>{g.note}</Note></div>;
     case "test":
       return <div className="rise rounded-[22px] bg-accent p-6 text-accent-ink lg:p-10"><p className="mb-3 text-[1.05rem] font-bold">The test</p><Big className="lg:text-[4.4rem]">{g.t}</Big></div>;
 
@@ -45,13 +49,13 @@ export function Graphic({ g, film, text, p }: { g: Gfx; film: FilmData; text: st
       return (
         <div>
           <Head>{g.h}</Head>
-          <ol className="space-y-2.5">
+          <ol className={tight ? "space-y-1.5" : "space-y-2.5"}>
             {items.map((x, i) => {
               const now = i === n - 1;
               return (
-                <li key={i} className={`rise flex items-center gap-4 rounded-card px-4 transition-all duration-500 lg:gap-6 lg:px-6 ${now ? "bg-accent py-6 text-accent-ink" : i < n ? "bg-surface-muted py-3.5" : "bg-surface/80 py-3.5 text-ink-muted"}`} style={wait(i, 140)}>
-                  <span className={`stat transition-all duration-500 ${now ? "text-[3.6rem]" : "text-[2rem]"}`}>{i + 1}</span>
-                  <span className={`font-display font-bold uppercase leading-none transition-all duration-500 ${now ? "text-[2.1rem] lg:text-[3rem]" : "text-[1.5rem] lg:text-[2rem]"}`}>{x as string}</span>
+                <li key={i} className={`rise flex items-center gap-4 rounded-card px-4 transition-all duration-500 lg:gap-6 lg:px-6 ${now ? `bg-accent text-accent-ink ${tight ? "py-3.5" : "py-6"}` : `${tight ? "py-2.5" : "py-3.5"} ${i < n ? "bg-surface-muted" : "bg-surface/80 text-ink-muted"}`}`} style={wait(i, 140)}>
+                  <span className={`stat transition-all duration-500 ${now ? (tight ? "text-[2.6rem]" : "text-[3.6rem]") : tight ? "text-[1.6rem]" : "text-[2rem]"}`}>{i + 1}</span>
+                  <span className={`font-display font-bold uppercase leading-none transition-all duration-500 ${now ? (tight ? "text-[1.6rem] lg:text-[2.4rem]" : "text-[2.1rem] lg:text-[3rem]") : tight ? "text-[1.2rem] lg:text-[1.7rem]" : "text-[1.5rem] lg:text-[2rem]"}`}>{x as string}</span>
                 </li>
               );
             })}
@@ -79,8 +83,53 @@ export function Graphic({ g, film, text, p }: { g: Gfx; film: FilmData; text: st
               <p className="font-display text-[2.1rem] font-bold leading-[1] lg:text-[3.4rem]">{t}</p>
             </div>
           ))}
+          <Note>{g.note}</Note>
         </div>
       );
+    case "lines": {
+      const all = g.pts!, y = (v: number) => 58 - v * 0.54, x = (i: number, len: number) => 2 + (i * 96) / (len - 1);
+      const tone = (i: number) => (i === (g.on ?? all.length - 1) ? "var(--accent)" : "#9CA3AD");
+      return (
+        <figure>
+          <Head>{g.h}</Head>
+          <svg viewBox="0 0 100 62" className="w-full" role="img" aria-label={all.map(([l]) => l).join(", ")}>
+            <path d="M2 58H98" stroke="#3A3F47" strokeWidth="0.6" />
+            {all.map(([l, v], i) => <polyline key={l} pathLength={1} points={v.map((p, k) => `${x(k, v.length)},${y(p)}`).join(" ")} fill="none" stroke={tone(i)} strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round" className="film-draw" style={wait(i, 900)} />)}
+          </svg>
+          <p className="flex justify-between text-[0.9rem] text-ink-muted lg:text-[1.1rem]">{g.x!.map((t) => <span key={t}>{t}</span>)}</p>
+          <figcaption className="mt-3 space-y-1.5 text-[1.05rem] font-semibold lg:text-[1.3rem]">{all.map(([l], i) => <span key={l} className="flex items-center gap-2.5"><i className="h-1.5 w-7 shrink-0 rounded-full" style={{ background: tone(i) }} />{l}</span>)}</figcaption>
+          <Note>{g.note}</Note>
+        </figure>
+      );
+    }
+    case "net": {
+      const at = (i: number, of: number, r: number) => [50 + Math.cos((i / of) * 6.283 + r) * r, 40 + Math.sin((i / of) * 6.283 + r) * r * 0.82];
+      const ring = (of: number, r: number, hot: boolean) => Array.from({ length: of }, (_, i) => { const [x, y] = at(i, of, r); return <g key={`${r}${i}`} className="rise" style={wait(i, 90)}><path d={`M50 40L${x} ${y}`} stroke={hot ? "var(--accent)" : "#3A3F47"} strokeWidth={hot ? 0.7 : 0.4} /><circle cx={x} cy={y} r={hot ? 2.8 : 2.1} fill={hot ? "var(--accent)" : "#8A919C"} /></g>; });
+      return (
+        <figure>
+          <Head>{g.h}</Head>
+          <svg viewBox="0 0 100 80" className="mx-auto max-h-[40dvh] w-full" role="img" aria-label={`${g.hub}, ${g.near}, ${g.far}`}>{ring(13, 44, g.hot === "far")}{ring(5, 19, g.hot === "near")}<circle cx="50" cy="40" r="5" fill="var(--ink)" /></svg>
+          <figcaption className="mt-3 flex flex-wrap justify-center gap-x-6 gap-y-1 text-[1.05rem] font-semibold lg:text-[1.3rem]"><span>{g.hub}</span><span className={g.hot === "near" ? "text-accent" : "text-ink-muted"}>{g.near}</span><span className={g.hot === "far" ? "text-accent" : "text-ink-muted"}>{g.far}</span></figcaption>
+        </figure>
+      );
+    }
+    case "bars": {
+      const top = Math.max(...(items as [string, number, string][]).map((x) => x[1]));
+      return (
+        <div>
+          <Head>{g.h}</Head>
+          <ul className={tight ? "space-y-2.5" : "space-y-5"}>
+            {(items as [string, number, string][]).map(([label, v, said], i) => (
+              <li key={i} className="rise" style={wait(i, 650)}>
+                <p className="mb-1.5 flex items-end justify-between gap-4 text-[1.1rem] font-semibold leading-tight lg:text-[1.4rem]"><span>{label}</span><span className={`stat text-right leading-none ${said.length > 12 ? "text-[1.4rem] lg:text-[2.2rem]" : tight ? "shrink-0 text-[1.7rem] lg:text-[2.4rem]" : "shrink-0 text-[2.4rem] lg:text-[3.4rem]"}`}>{said}</span></p>
+                <div className={`overflow-hidden rounded-[8px] bg-surface ${tight ? "h-4 lg:h-6" : "h-7 lg:h-10"}`}><div className="film-wide h-full origin-left rounded-[8px]" style={{ width: `${(v / top) * 100}%`, background: i === (g.on ?? items.length - 1) ? "var(--accent)" : "#6B7280", ...wait(i, 650) }} /></div>
+              </li>
+            ))}
+          </ul>
+          <Note>{g.note}</Note>
+        </div>
+      );
+    }
     case "rise":
       return (
         <div>

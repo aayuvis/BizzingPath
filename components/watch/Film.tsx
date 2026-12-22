@@ -9,7 +9,9 @@ import { Graphic, type Gfx } from "./Graphic";
 import { Weather, type Sky } from "./Weather";
 
 export interface Beat { s: number; d: number; v: string; t: string; i: string | null; g: Gfx | null }
-export interface FilmData { id: string; n: number; title: string; line: string; level: string; chapter: string; poster?: string; dur: number; focus?: Record<string, string>; fx?: Record<string, Sky>; beats: Beat[] }
+/** What the list of films knows about one; the beats come in the film's own file, when it is opened. */
+export interface FilmInfo { id: string; n: number; title: string; line: string; level: string; chapter: string; poster?: string; dur: number }
+export interface FilmData extends FilmInfo { focus?: Record<string, string>; fx?: Record<string, Sky>; sources?: string[]; note?: string; beats: Beat[] }
 type Src = { audio: (id: string) => string; whole?: (id: string) => Promise<string>; img: (key: string) => string };
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
@@ -17,7 +19,7 @@ const RATES = [1, 1.25, 1.5];
 /** Screens that already say the narrator's words, large. */
 const SAYS_IT = new Set(["say", "title", "law"]);
 
-export function Film({ film, next, src, back = "All films", onClose, onNext, onSeen }: { film: FilmData; next?: FilmData; src: Src; back?: string; onClose: () => void; onNext?: () => void; onSeen?: () => void }) {
+export function Film({ film, next, src, back = "All films", onClose, onNext, onSeen }: { film: FilmData; next?: FilmInfo; src: Src; back?: string; onClose: () => void; onNext?: () => void; onSeen?: () => void }) {
   const el = useRef<HTMLAudioElement>(null);
   const [t, setT] = useState(0);
   const [on, setOn] = useState(false);
@@ -99,6 +101,8 @@ export function Film({ film, next, src, back = "All films", onClose, onNext, onS
       {ended && (
         <div className="absolute inset-0 z-20 mx-auto flex max-w-[1040px] flex-col justify-center px-5 lg:px-10">
           <p className="rise mb-8 max-w-[18ch] font-display text-[2.8rem] font-bold leading-[0.98] lg:text-[4.4rem]">{film.line}</p>
+          {film.note && <p className="-mt-3 mb-8 max-w-[52ch] text-[1.05rem] text-ink-muted">{film.note}</p>}
+          {film.sources && <div className="-mt-3 mb-8 max-w-[60ch] text-[0.95rem] leading-snug text-ink-muted"><p className="mb-1 font-bold text-ink">The research</p>{film.sources.map((s) => <p key={s} className="mb-1">{s}</p>)}</div>}
           <div className="flex flex-wrap gap-3">
             {next && <button type="button" onClick={onNext} className="inline-flex min-h-14 items-center gap-3 rounded-control bg-accent px-6 text-left font-bold text-accent-ink"><Play size={20} fill="currentColor" aria-hidden />{next.title}</button>}
             <button type="button" onClick={() => { seek(0); toggle(); }} className="min-h-14 rounded-control bg-surface-muted px-6 font-bold">Play again</button>
@@ -112,7 +116,8 @@ export function Film({ film, next, src, back = "All films", onClose, onNext, onS
         <button type="button" aria-label={`Speed ${rate} times`} onClick={() => { const r = RATES[(RATES.indexOf(rate) + 1) % RATES.length]; setRate(r); el.current!.playbackRate = r; }} className="stat min-h-12 min-w-14 rounded-full bg-night/50 px-4 text-[1.2rem]">{rate}×</button>
       </header>
       <footer className="absolute inset-x-0 bottom-0 z-20 mx-auto max-w-[1040px] px-5 pb-[max(env(safe-area-inset-bottom),16px)] lg:px-10">
-        <input type="range" min={0} max={film.dur} step={0.1} value={t} onChange={(e) => seek(Number(e.target.value))} aria-label="Position" aria-valuetext={clock(t)} className="film-bar mb-1 w-full" style={{ ["--at" as string]: `${(t / film.dur) * 100}%` }} />
+        {/* onInput, not onChange: letting go fires a second event, and by then the clock has put the bar back */}
+        <input type="range" min={0} max={film.dur} step={0.1} value={t} onInput={(e) => seek(Number(e.currentTarget.value))} onChange={() => {}} aria-label="Position" aria-valuetext={clock(t)} className="film-bar mb-1 w-full" style={{ ["--at" as string]: `${(t / film.dur) * 100}%` }} />
         <div className="grid grid-cols-[1fr_auto_1fr] items-center">
           <span className="tnum text-[0.85rem] text-ink-muted">{clock(t)}</span>
           <span className="flex items-center gap-4">
