@@ -40,4 +40,5 @@ STILLS = {
  '9d': "A Chinese American woman in her forties at a kitchen table at night, writing by hand in a notebook under one lamp, laptop closed beside her, calm and concentrated, the rest of the house dark.",
  '9e': "An Indian man in his early thirties in a new blue shirt sitting too far forward on a chair in a bright interview room, open hands, eager, across from a relaxed white American woman recruiter in her thirties with a closed folder.",
  '9f': "The same Indian man in his early thirties in a blue shirt now sitting back comfortably, hands folded, waiting in silence with a slight friendly smile, the white American woman recruiter across the table opening her folder.",
+ '1g': "Dynamic low-angle shot of a charismatic South Asian man of about thirty, neat short beard, navy blazer over an open white shirt, mid-stride at the front of a modern glass boardroom in a Chicago tower, one hand slicing the air as he lands his point, bright confident eyes and the start of a smile, jacket moving, colleagues of mixed backgrounds softly blurred in the foreground leaning in, big warm evening city bokeh behind him.",
 }
