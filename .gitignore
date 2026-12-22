@@ -52,3 +52,5 @@ next-env.d.ts
 /public/version.json
 public/audio/index.json
 public/audio/*.part.mp3
+
+__pycache__/
