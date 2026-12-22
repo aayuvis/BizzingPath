@@ -8,6 +8,7 @@ import { Inline } from "@/components/content/Inline";
 import { CheckpointScale } from "@/components/lesson/LessonPlayer";
 import { AccentCard } from "@/components/accent/AccentCard";
 import { DailyHero } from "@/components/daily/DailyHero";
+import { NoteCard } from "@/components/founders/NotesView";
 import { PresencePanel } from "@/components/presence/PresenceMap";
 import type { LessonPack } from "@/lib/content/schemas";
 import { challengeOutcome, DRILL_DAYS, useKey, type Challenge, type CheckpointRating, type DailyLog, type DrillSet, type Lessons } from "@/lib/lesson/state";
@@ -112,6 +113,7 @@ export function TodayView({ photo, film }: { photo: ReactNode; film: ReactNode }
           <Week day={day} />
         </div>
         <PresencePanel items={path.map((p) => p.itemId)} />
+        <NoteCard />
       </div>
     </div>
   );

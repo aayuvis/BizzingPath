@@ -1,0 +1,115 @@
+/**
+ * Founders' notes: what the people behind the app went through themselves.
+ * `quote` is the founder's own words, dictated, only cut and tidied; never add to it.
+ * `tryThis` is the app's, not the founder's, and the screen keeps the two apart.
+ * Employers and colleagues are never named. `item` is a framework lesson; `href` a room in the app.
+ */
+export interface FounderNote {
+  id: string;
+  title: string;
+  quote: string[];
+  tryThis: string;
+  item?: string;
+  href?: { to: string; label: string };
+}
+export interface Founder {
+  id: string;
+  /** The journey, as places. No surname, no employer. */
+  route: string[];
+  notes: FounderNote[];
+}
+
+export const FOUNDERS: Founder[] = [
+  {
+    id: "aayush",
+    route: ["India", "Germany", "California"],
+    notes: [
+      {
+        id: "catch-up-sometime",
+        title: "“We should catch up sometime”",
+        quote: ["When I came here, people were overly friendly, and I mistook their friendliness as being authentic.", "When they said we should catch up sometime, they didn’t really mean that. They just were being friendly."],
+        tryThis: "Name a day: “Coffee Thursday?” If they pick a time, they meant it.",
+        item: "0.8",
+      },
+      {
+        id: "outcome-first",
+        title: "Germans want the process. Americans want the outcome.",
+        quote: ["The Germans want you to take them through the entire process first. They want to build trust before they come to the outcome.", "Americans want you to come to the point. They want the outcome first."],
+        tryThis: "In your next update, say the last line of your story first. Then stop.",
+        item: "1.1",
+      },
+      {
+        id: "keep-your-directness",
+        title: "Don’t lose your directness",
+        quote: ["I was too direct. I would say things as they are. People got offended.", "It actually helped me climb in my career as well. But I could have massaged it a little bit better.", "Directness is a big plus in a culture where things are very indirect. One should not lose it."],
+        tryThis: "Keep the point. Change the first five words: “I see it differently, because…”",
+        item: "1.7",
+      },
+      {
+        id: "what-to-wear",
+        title: "Six years to learn what to wear",
+        quote: ["People judge you by appearance. It took me a good six, seven years to understand what to wear and how to wear it.", "I went to Nordstrom and got myself dressed through a stylist."],
+        tryThis: "Ask a store stylist for one work outfit. Many big stores do it free. Ask first.",
+        href: { to: "/dress", label: "Open Dress Sharp" },
+      },
+      {
+        id: "all-the-senses",
+        title: "They notice more than your clothes",
+        quote: ["Americans are very sensitive in all the senses. Wear deodorant. Wear perfume. Properly groomed hair. Everything.", "First appearances can often make or break your career."],
+        tryThis: "Deodorant every day, including on video days. Go light on perfume: some offices ask for none.",
+        item: "0.7",
+      },
+      {
+        id: "the-accent",
+        title: "The accent was always against me",
+        quote: ["An accent is one thing that was always against me. I still have an accent.", "Certain words, people couldn’t even understand."],
+        tryThis: "Write down the next word someone asks you to repeat. Practice that one, not your whole accent.",
+        href: { to: "/accent", label: "Practice words" },
+      },
+      {
+        id: "a-different-market",
+        title: "It isn’t the market you left",
+        quote: ["I saw a big gap between the Germans and the Americans. The Germans imposed too much of what they knew about the German market onto the US market, without understanding it.", "So understand not just the office. The overall market dynamics might be different from your home country."],
+        tryThis: "Before you say “back home we…”, ask one customer or one salesperson how it works here.",
+        item: "3.11",
+      },
+      {
+        id: "ivy-league-of-india",
+        title: "Nobody knows your college",
+        quote: ["People don’t know what IIT means. So you always have to say: look, it’s the Ivy League of India.", "But you have to be careful, because it could come off as bragging. How to position that, in a subtle way, is really critical."],
+        tryThis: "One line, once: “It’s an engineering school in India, a bit like MIT here.” Then talk about the work.",
+        item: "2.3",
+      },
+      {
+        id: "more-than-one-america",
+        title: "There’s more than one America",
+        quote: ["It’s not just how to address a Californian. If you have people from the Midwest, people from New York, understand the difference between them, and you can communicate more effectively."],
+        tryThis: "Ask a colleague “Where did you grow up?” and then “What’s different about working here?”",
+        item: "0.8",
+      },
+      {
+        id: "different-groups",
+        title: "One message won’t fit every department",
+        quote: ["I had to work across different departments in the US for the first time. Directness really didn’t help.", "It was more about massaging the message to different groups, and being more tactical."],
+        tryThis: "Before a big meeting, tell each group what it means for them, one at a time.",
+        item: "3.4",
+      },
+      {
+        id: "call-them-by-name",
+        title: "Call them by name",
+        quote: ["Go around the office. Be a present leader. Call people by name. Ask about their family, ask how their week has been.", "Small talk is needed, but it cannot be the majority of the conversation, like it happens in India. And it cannot be just going for a pint, like Germany.", "A good leader will link the two."],
+        tryThis: "Two minutes on their week, then the work, then one friendly line to close.",
+        item: "3.12",
+      },
+      {
+        id: "the-bias",
+        title: "The bias works both ways",
+        quote: ["I worked in the commercial part of the organization. The bias was: how can a non-American negotiate within an American culture?", "But people also know that you come from a good education background. There are always certain biases that one has to work against."],
+        tryThis: "Bring one number from a deal you closed here. It answers the question nobody asks aloud.",
+        item: "2.4",
+      },
+    ],
+  },
+];
+
+export const NOTES = FOUNDERS.flatMap((f) => f.notes.map((n) => ({ ...n, route: f.route })));
