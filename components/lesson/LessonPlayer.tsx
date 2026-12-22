@@ -9,6 +9,7 @@ import { HookChoice } from "@/components/lesson/HookChoice";
 import { buttonClass } from "@/components/ui/Button";
 import { afterFirst, shapeOf } from "@/lib/lesson/shape";
 import { Pick } from "@/components/lesson/Pick";
+import { Coached, coachOn } from "@/components/lesson/Coached";
 import { Rehearse } from "@/components/lesson/Rehearse";
 import { Stage } from "@/components/lesson/Stage";
 import { beatsOf } from "@/lib/daily";
@@ -404,7 +405,7 @@ export function StepView({
     }
 
     case "practice":
-      return pack.roleplay ? <Rehearse key={pack.id} pack={pack} /> : (
+      return pack.roleplay ? (coachOn(pack.id) ? <Coached key={pack.id} pack={pack} /> : <Rehearse key={pack.id} pack={pack} />) : (
         <article>
           <p className="tag mb-3">Drill</p>
           <H1>Do the drill</H1>

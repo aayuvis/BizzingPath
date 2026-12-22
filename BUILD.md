@@ -304,6 +304,8 @@ After the first completed lesson, never before value. Copy: "You just did what m
 ### 7.1 Flow
 Brief screen (scenario, persona name/role/one-line style, goal as 2–3 checkboxes) → live scene (voice default; persona speaks via TTS; live transcript; push-to-talk or open mic; text mode always available) → one hint per scene → ends when the user ends it, the goal is met, or 4 minutes pass (6 for L4) → scorecard → retry with the fix (show score delta) → save best lines to My Phrases.
 
+Pilot (owner, Dec 2026): five India rehearsals are heard and scored by `server/coach` (one listening call, no live persona). Off unless `NEXT_PUBLIC_COACH_URL` is set at build. Opt-in; audio and transcript are never stored; see `server/coach/README.md`.
+
 ### 7.2 Persona call (every turn)
 System prompt template (`lib/engine/persona.ts`), filled from the pack's `roleplay` + lens:
 

@@ -54,3 +54,6 @@ public/audio/index.json
 public/audio/*.part.mp3
 
 __pycache__/
+
+# test recordings: the mp3s are kept, the wavs are made from them (tools/voice/eval.py)
+/tests/eval/audio/*.wav

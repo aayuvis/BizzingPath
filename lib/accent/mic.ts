@@ -3,7 +3,7 @@
  * The microphone, on this device only: a few seconds in memory, a loudness shape
  * measured from it, and gone when the word is left. Nothing is stored or sent.
  */
-export interface Take { url: string; shape: number[]; free: () => void }
+export interface Take { url: string; blob: Blob; shape: number[]; free: () => void }
 const BINS = 48;
 
 /** Loudness over the spoken part: 48 steps, the loudest is 1. */
@@ -49,7 +49,7 @@ export async function record(max = 5000): Promise<{ stop: () => void; done: Prom
       const blob = new Blob(parts, { type: rec.mimeType });
       const url = URL.createObjectURL(blob);
       const shape = await blob.arrayBuffer().then(decode).catch(() => []);
-      resolve({ url, shape, free: () => URL.revokeObjectURL(url) });
+      resolve({ url, blob, shape, free: () => URL.revokeObjectURL(url) });
     };
   });
   rec.start();

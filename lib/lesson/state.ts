@@ -12,13 +12,14 @@
  *   bp_daily       the Daily: each day's picks and self-ratings
  *   bp_watched     films seen to the end
  *   bp_accent      accent coach: words said well, ear-drill bests (never a recording)
+ *   bp_coach       rehearsal coach: the pilot code, if turned on (never a recording, transcript or score)
  * plus bp_lens and bp_at (lib/store.ts). No free text is ever stored.
  */
 import { useSyncExternalStore } from "react";
 import { EMPTY, type AccentLog } from "../accent/plan";
 
 const EVT = "bp-store";
-export const KEYS = ["bp_lens", "bp_at", "bp_lessons", "bp_phrases", "bp_challenges", "bp_checkpoints", "bp_drills", "bp_hooks", "bp_activity", "bp_profile", "bp_skip", "bp_heard", "bp_daily", "bp_watched", "bp_accent"] as const;
+export const KEYS = ["bp_lens", "bp_at", "bp_lessons", "bp_phrases", "bp_challenges", "bp_checkpoints", "bp_drills", "bp_hooks", "bp_activity", "bp_profile", "bp_skip", "bp_heard", "bp_daily", "bp_watched", "bp_accent", "bp_coach"] as const;
 
 const raw = (k: string) => {
   try {
@@ -106,6 +107,8 @@ export function markLearned(id: string, quizRight: number, quizTotal: number) {
 export const itemOf = (packId: string) => packId.split("-")[2];
 
 // ── drive mode ───────────────────────────────────────────────
+/** Rehearsal coach: the pilot code turns it on; an empty one turns it off. */
+export const saveCoach = (code: string) => write("bp_coach", code);
 /** Accent coach. */
 export const saveAccent = (f: (l: AccentLog) => AccentLog) => write("bp_accent", f(read<AccentLog>("bp_accent", EMPTY)));
 export const markWatched = (id: string) => write("bp_watched", [...new Set([...read<string[]>("bp_watched", []), id])]);

@@ -49,7 +49,9 @@ const open = (p: LessonPack) => !p.privateScreens && !p.flags.some((f) => f.kind
 
 export function lineOf(twist: string | null | undefined): string | null {
   const said = [...(twist ?? "").matchAll(/“([^”]+)”/g)].map((m) => m[1]).sort((a, b) => b.length - a.length)[0];
-  return said && !OFF.test(twist!) ? said : null;
+  // a word in quotes (“exceeds”) is not something said
+  const isLine = said && (said.includes(" ") || /[?.!]$/.test(said));
+  return isLine && !OFF.test(twist!) ? said : null;
 }
 export const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 

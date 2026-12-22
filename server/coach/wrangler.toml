@@ -1,0 +1,21 @@
+name = "bizzingpath-coach"
+main = "worker.ts"
+compatibility_date = "2026-12-01"
+# nothing said may reach a log
+observability = { enabled = false }
+
+[vars] # COACH_KEY and COACH_CODES are secrets, never here
+COACH_MODEL = ""
+COACH_ORIGINS = "https://aayuvis.github.io"
+COACH_PRICE_IN = ""
+COACH_PRICE_OUT = ""
+COACH_PER_DAY = "4"
+COACH_MONTHLY_USD = "10"
+
+[[durable_objects.bindings]]
+name = "METER"
+class_name = "MeterObject"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["MeterObject"]
