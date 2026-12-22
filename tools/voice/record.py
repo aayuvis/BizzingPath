@@ -12,14 +12,15 @@ en-US voice reads it then). Key: $GKEY_FILE or /root/.gkey — never in the repo
 import base64, concurrent.futures as cf, difflib, json, os, re, subprocess, sys, time, urllib.error, urllib.request
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-OUT = os.path.join(ROOT, 'public/audio')
+OUT = os.path.join(ROOT, os.environ.get('VOICE_OUT', 'public/audio'))
 TMP = os.path.join(ROOT, 'node_modules/.cache/voice')  # same disk, so the move is instant
 KEY = open(os.environ.get('GKEY_FILE', '/root/.gkey')).read().strip()
 TTS, ASR = os.environ.get('TTS_MODEL'), os.environ.get('ASR_MODEL')
 if not (TTS and ASR):
     sys.exit('Set TTS_MODEL and ASR_MODEL (see .env.example).')
 VOICES = {'narrator': 'Sulafat', 'face-f1': 'Gacrux', 'face-f2': 'Aoede', 'face-f3': 'Kore', 'face-f4': 'Vindemiatrix',
-          'face-m1': 'Iapetus', 'face-m2': 'Puck', 'face-m3': 'Algenib', 'face-m4': 'Orus'}
+          'face-m1': 'Iapetus', 'face-m2': 'Puck', 'face-m3': 'Algenib', 'face-m4': 'Orus',
+          'host': os.environ.get('HOST_VOICE', 'Charon')}  # the audio films
 NUM = set('zero one two three four five six seven eight nine ten eleven twelve fifteen twenty thirty forty fifty sixty seventy eighty ninety '
           'hundred thousand million percent dollars dollar first second third a and oh point'.split())
 
@@ -45,13 +46,35 @@ def words(s):
     return ''.join(w for w in ws if not re.search(r'\d', w) and w not in NUM)
 
 
+def pitch(wav):
+    """Median pitch in Hz: a character has to sound like the person on screen."""
+    import numpy as np
+    x = np.frombuffer(wav[len(wav) % 2:], np.int16).astype(float)[22:]
+    x = x[: len(x) // 2 * 2].reshape(-1, 2).mean(1) / 32768  # 24 kHz → 12 kHz
+    out = []
+    for i in range(0, len(x) - 768, 768):
+        w = x[i:i + 768] - x[i:i + 768].mean()
+        a = np.correlate(w, w, 'full')[767:]
+        k = 40 + a[40:172].argmax()
+        if a[0] > 1.5 and a[k] > .55 * a[0]:
+            out.append(12000 / k)
+    return float(np.median(out)) if out else 0
+
+
+def said(c):
+    """A film character's mood goes in as director's notes; the transcript check below throws out any take that reads them aloud."""
+    return f"### DIRECTOR'S NOTES\nStyle: {c['mood']}\n### TRANSCRIPT\n{c['text']}" if c.get('mood') and not c.get('bare') else c['text']
+
+
 def record(c):
     out = os.path.join(OUT, c['id'] + '.mp3')
     why = ''
-    for _ in range(3):
+    full = c
+    for turn in range(10 if c.get('mood') else 3):
+        c = {**full, 'bare': turn >= 5}  # some lines always read the notes out: say them plainly in the same voice
         try:
-            d = post(TTS, {'contents': [{'parts': [{'text': c['text']}]}], 'generationConfig': {'responseModalities': ['AUDIO'], 'speechConfig': {
-                'languageCode': 'en-US', 'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': VOICES[c['voice']]}}}}})
+            d = post(TTS, {'contents': [{'parts': [{'text': said(c)}]}], 'generationConfig': {'responseModalities': ['AUDIO'], 'speechConfig': {
+                'languageCode': 'en-US', 'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': VOICES.get(c['voice'], c['voice'])}}}}})
             wav = base64.b64decode(d['candidates'][0]['content']['parts'][0]['inlineData']['data'])
             a = post(ASR, {'contents': [{'parts': [{'inlineData': {'mimeType': 'audio/wav', 'data': base64.b64encode(wav).decode()}},
                                                    {'text': 'Transcribe this audio verbatim. Output only the words spoken.'}]}]})
@@ -61,12 +84,21 @@ def record(c):
             continue
         x, y = words(c['text']), words(heard)
         like = difflib.SequenceMatcher(None, x, y, autojunk=False).ratio() if x else 1
+        long = c.get('mood') and len(wav) / 48000 > len(c['text'].split()) * .5 + 2
+        if long or (c.get('mood') and (like < 0.94 or re.search(r"director|accent|transcript|\bstyle\b", heard, re.I))):
+            why = f'{like:.2f} {len(wav) / 48000:.1f}s heard: {heard[:120]!r}'
+            continue
+        if c.get('sex') and 'shout' not in c['mood']:
+            hz = pitch(wav)
+            if hz and ((c['sex'] == 'm' and hz > 172) or (c['sex'] == 'f' and hz < 158)):
+                why = f'{hz:.0f} Hz for {c["sex"]}'
+                continue
         if like < 0.88:
             why = f'{like:.2f} heard: {heard[:120]!r}'
             continue
         tmp = os.path.join(TMP, c['id'] + '.mp3')  # never half a file in the site folder
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'pipe:0', '-af', 'silenceremove=start_periods=1:start_threshold=-50dB,loudnorm=I=-17:TP=-1.5',
-                        '-ar', '24000', '-ac', '1', '-b:a', '32k', tmp], input=wav, check=True)
+                        '-ar', '24000', '-ac', '1', '-b:a', os.environ.get('VOICE_RATE', '32k'), tmp], input=wav, check=True)
         os.replace(tmp, out)
         return None
     return f"{c['id']} {c['text'][:70]!r}: {why}"

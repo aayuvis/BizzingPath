@@ -127,6 +127,10 @@ from scenes import CAMERA as FILM, SCENES  # noqa: E402
 
 JOBS.update({f'scene-{k}': (FILM + v + RULES, '4:5') for k, v in SCENES.items()})
 
+from watch import NO as FULL, STILLS  # noqa: E402
+
+JOBS.update({f'watch-{k}': ((v if v.startswith('Hyper') else FILM + v) + FULL, '4:5') for k, v in STILLS.items()})
+
 
 def call(model, prompt, ratio):
     body = {"contents": [{"parts": [{"text": prompt}]}],

@@ -1,0 +1,145 @@
+"use client";
+/**
+ * One audio film: a recorded track, and pictures, charts and words drawn in time with it.
+ * Every beat carries its own start, so scrubbing and speed never lose the sync. No text lives here.
+ */
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Pause, Play, RotateCcw, RotateCw, X } from "lucide-react";
+import { Graphic, type Gfx } from "./Graphic";
+
+export interface Beat { s: number; d: number; v: string; t: string; i: string | null; g: Gfx | null }
+export interface FilmData { id: string; n: number; title: string; line: string; level: string; dur: number; beats: Beat[] }
+type Src = { audio: (id: string) => string; img: (key: string) => string };
+
+const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+const RATES = [1, 1.25, 1.5];
+/** Screens that already say the narrator's words, large. */
+const SAYS_IT = new Set(["say", "title", "law"]);
+
+export function Film({ film, next, src, onClose, onNext }: { film: FilmData; next?: FilmData; src: Src; onClose: () => void; onNext: () => void }) {
+  const el = useRef<HTMLAudioElement>(null);
+  const [t, setT] = useState(0);
+  const [on, setOn] = useState(false);
+  const [rate, setRate] = useState(1);
+  const [ended, setEnded] = useState(false);
+  const [track] = useState(() => src.audio(film.id));
+
+  useEffect(() => {
+    let raf = 0;
+    const tick = () => {
+      if (el.current) setT(el.current.currentTime);
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, []);
+  useEffect(() => {
+    el.current?.play().catch(() => {}); // the tap that opened it usually allows this; if not, the play button is there
+    if ("mediaSession" in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: film.title, artist: "BizzingPath" });
+  }, [film]);
+
+  const toggle = useCallback(() => {
+    const a = el.current!;
+    if (a.paused) void a.play().catch(() => {});
+    else a.pause();
+  }, []);
+  const seek = useCallback((to: number) => {
+    el.current!.currentTime = Math.min(film.dur - 0.1, Math.max(0, to));
+    setEnded(false);
+  }, [film]);
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => {
+      if (e.key === " ") { e.preventDefault(); toggle(); }
+      else if (e.key === "ArrowRight") seek(el.current!.currentTime + 10);
+      else if (e.key === "ArrowLeft") seek(el.current!.currentTime - 10);
+      else if (e.key === "Escape") onClose();
+    };
+    addEventListener("keydown", key);
+    return () => removeEventListener("keydown", key);
+  }, [toggle, seek, onClose]);
+
+  const found = film.beats.findIndex((b, i) => t < (film.beats[i + 1]?.s ?? Infinity) - 0.12);
+  const at = found < 0 ? film.beats.length - 1 : found;
+  const b = film.beats[at];
+  const g = b.g;
+  const pics = [...new Set(film.beats.map((x) => x.i).filter((x): x is string => !!x))];
+  const dim = g && !["say", "place"].includes(g.k);
+
+  return (
+    <div role="dialog" aria-modal="true" aria-label={film.title} className="fixed inset-0 z-50 overflow-hidden bg-night text-ink">
+      <audio ref={el} src={track} preload="auto" onPlay={() => { setOn(true); setEnded(false); }} onPause={() => setOn(false)} onEnded={() => setEnded(true)} />
+      {pics.map((p, i) => (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img key={p} src={src.img(p)} alt="" className={`film-pan absolute inset-0 h-full w-full object-cover object-[50%_12%] transition-[opacity,filter] duration-1000 ${i % 2 ? "film-pan-b" : ""} ${p === b.i ? (dim ? "opacity-25 blur-[3px]" : "opacity-100") : "opacity-0"}`} />
+      ))}
+      <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-night via-night/45 via-45% to-night/30" />
+
+      <button type="button" onClick={toggle} aria-label={on ? "Pause" : "Play"} className="absolute inset-0 z-10 cursor-default focus-visible:outline-none" tabIndex={-1} />
+
+      {!ended && (
+        <div className="pointer-events-none absolute inset-x-0 bottom-[158px] top-[68px] z-10 mx-auto flex max-w-[1040px] flex-col px-5 lg:px-10">
+          <div className="flex min-h-0 flex-1 flex-col justify-center">{g && <Graphic key={`${at > 0 && same(film.beats[at - 1].g, g) ? firstOf(film, at) : at}`} g={g} film={film} text={b.t} p={Math.min(1, Math.max(0, (t - b.s) / b.d))} />}</div>
+          {!(g && SAYS_IT.has(g.k)) && <Caption key={at} text={b.t} p={(t - b.s) / b.d} />}
+        </div>
+      )}
+      {ended && (
+        <div className="absolute inset-0 z-20 mx-auto flex max-w-[1040px] flex-col justify-center px-5 lg:px-10">
+          <p className="rise mb-8 max-w-[18ch] font-display text-[2.8rem] font-bold leading-[0.98] lg:text-[4.4rem]">{film.line}</p>
+          <div className="flex flex-wrap gap-3">
+            {next && <button type="button" onClick={onNext} className="inline-flex min-h-14 items-center gap-3 rounded-control bg-accent px-6 text-left font-bold text-accent-ink"><Play size={20} fill="currentColor" aria-hidden />Law {next.n}: {next.title}</button>}
+            <button type="button" onClick={() => { seek(0); toggle(); }} className="min-h-14 rounded-control bg-surface-muted px-6 font-bold">Play again</button>
+            <button type="button" onClick={onClose} className="min-h-14 rounded-control bg-surface-muted px-6 font-bold">All films</button>
+          </div>
+        </div>
+      )}
+
+      <header className="absolute inset-x-0 top-0 z-20 flex items-center justify-between p-3 pt-[max(env(safe-area-inset-top),12px)] lg:p-5">
+        <button type="button" onClick={onClose} aria-label="Close" className="grid size-12 place-items-center rounded-full bg-night/50"><X size={24} aria-hidden /></button>
+        <button type="button" aria-label={`Speed ${rate} times`} onClick={() => { const r = RATES[(RATES.indexOf(rate) + 1) % RATES.length]; setRate(r); el.current!.playbackRate = r; }} className="stat min-h-12 min-w-14 rounded-full bg-night/50 px-4 text-[1.2rem]">{rate}×</button>
+      </header>
+      <footer className="absolute inset-x-0 bottom-0 z-20 mx-auto max-w-[1040px] px-5 pb-[max(env(safe-area-inset-bottom),16px)] lg:px-10">
+        <input type="range" min={0} max={film.dur} step={0.1} value={t} onChange={(e) => seek(Number(e.target.value))} aria-label="Position" aria-valuetext={clock(t)} className="film-bar mb-1 w-full" style={{ ["--at" as string]: `${(t / film.dur) * 100}%` }} />
+        <div className="grid grid-cols-[1fr_auto_1fr] items-center">
+          <span className="tnum text-[0.85rem] text-ink-muted">{clock(t)}</span>
+          <span className="flex items-center gap-4">
+            <button type="button" onClick={() => seek(t - 10)} aria-label="Back 10 seconds" className="grid size-12 place-items-center rounded-full"><RotateCcw size={24} aria-hidden /></button>
+            <button type="button" onClick={toggle} aria-label={on ? "Pause" : "Play"} className="grid size-[68px] place-items-center rounded-full bg-ink text-bg">{on ? <Pause size={30} fill="currentColor" aria-hidden /> : <Play size={30} fill="currentColor" className="ml-1" aria-hidden />}</button>
+            <button type="button" onClick={() => seek(t + 10)} aria-label="Forward 10 seconds" className="grid size-12 place-items-center rounded-full"><RotateCw size={24} aria-hidden /></button>
+          </span>
+          <span className="tnum text-right text-[0.85rem] text-ink-muted">{clock(film.dur)}</span>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+/** The same picture, one step further: it carries on instead of starting over. */
+const same = (a: Gfx | null, b: Gfx | null) => !!a && !!b && a.k === b.k && a.h === b.h && a.k !== "say" && a.k !== "split" && a.k !== "big";
+function firstOf(film: FilmData, at: number) {
+  let i = at;
+  while (i > 0 && same(film.beats[i - 1].g, film.beats[i].g)) i--;
+  return i;
+}
+
+/** The words being said, a short phrase at a time, each lit as it is spoken. */
+function Caption({ text, p }: { text: string; p: number }) {
+  const words = text.split(" ");
+  const total = text.length;
+  const parts: { from: number; to: number; words: { w: string; at: number }[] }[] = [];
+  let at = 0;
+  for (const w of words) {
+    const last = parts.at(-1);
+    const full = last && (last.words.reduce((n, x) => n + x.w.length + 1, 0) + w.length > 62 || (/[.?!]$/.test(last.words.at(-1)!.w) && last.words.length > 2));
+    if (!last || full) parts.push({ from: at, to: at, words: [] });
+    parts.at(-1)!.words.push({ w, at });
+    at += (w.length + 1) / total;
+    parts.at(-1)!.to = at;
+  }
+  const cur = parts.findIndex((x) => p < x.to);
+  const now = parts[cur < 0 ? parts.length - 1 : cur];
+  return (
+    <p className="min-h-[7.2rem] max-w-[34ch] pt-4 text-[1.45rem] font-bold leading-[1.22] lg:min-h-[6rem] lg:text-[1.9rem]">
+      {now.words.map((x, i) => <span key={i} className={`transition-colors duration-150 ${p >= x.at ? "text-ink" : "text-ink/40"}`}>{x.w} </span>)}
+    </p>
+  );
+}
