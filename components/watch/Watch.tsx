@@ -1,25 +1,26 @@
 "use client";
 /** The films' home: one big film to play now, then the row. */
 import { useState } from "react";
-import { Play } from "lucide-react";
+import { Check, Play } from "lucide-react";
 import { Film, type FilmData } from "./Film";
 
 type Src = { audio: (id: string) => string; whole?: (id: string) => Promise<string>; img: (key: string) => string };
 const mins = (s: number) => `${Math.round(s / 60)} min`;
 
-export function Watch({ films, src, poster }: { films: FilmData[]; src: Src; poster: Record<string, string> }) {
+export function Watch({ films, src, poster, seen = [], onSeen }: { films: FilmData[]; src: Src; poster: Record<string, string>; seen?: string[]; onSeen?: (id: string) => void }) {
   const [open, setOpen] = useState<number | null>(null);
-  const lead = films[0];
+  const at = Math.max(0, films.findIndex((f) => !seen.includes(f.id)));
+  const lead = films[at];
   return (
-    <main className="min-h-dvh bg-bg pb-16 text-ink">
+    <main className="min-h-dvh bg-bg pb-28 lg:pb-16 text-ink">
       <section className="relative flex min-h-[74dvh] flex-col justify-end overflow-hidden px-5 pb-8 pt-24 lg:px-14">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={src.img("5b")} alt="" className="film-pan absolute inset-0 h-full w-full object-cover object-[50%_18%]" />
+        <img src={src.img(poster[lead.id])} alt="" className="film-pan absolute inset-0 h-full w-full object-cover object-[50%_18%]" />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-bg via-bg/50 to-bg/10" />
         <div className="relative max-w-[760px]">
           <h1 className="font-display text-[4.2rem] font-bold uppercase leading-[0.88] lg:text-[8rem]">The 24 Laws</h1>
           <p className="mb-6 mt-4 max-w-[32ch] text-[1.2rem] font-semibold leading-snug lg:text-[1.5rem]">{lead.line}</p>
-          <button type="button" onClick={() => setOpen(0)} className="inline-flex min-h-14 items-center gap-3 rounded-control bg-accent px-7 text-[1.1rem] font-bold text-accent-ink"><Play size={22} fill="currentColor" aria-hidden />Play Law 1</button>
+          <button type="button" onClick={() => setOpen(at)} className="inline-flex min-h-14 items-center gap-3 rounded-control bg-accent px-7 text-[1.1rem] font-bold text-accent-ink"><Play size={22} fill="currentColor" aria-hidden />Play Law {lead.n}</button>
         </div>
       </section>
       <ul className="no-bar flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 pt-2 lg:scroll-px-14 lg:gap-5 lg:px-14">
@@ -35,13 +36,13 @@ export function Watch({ films, src, poster }: { films: FilmData[]; src: Src; pos
                   <span className="mt-1 block font-display text-[1.75rem] font-bold uppercase leading-[0.95]">{f.title}</span>
                 </span>
               </span>
-              <span className="tnum mt-2 block text-[0.95rem] text-ink-muted">{mins(f.dur)}</span>
+              <span className="tnum mt-2 flex items-center gap-1.5 text-[0.95rem] text-ink-muted">{seen.includes(f.id) && <Check size={16} className="text-accent" aria-label="Seen" />}{mins(f.dur)}</span>
             </button>
           </li>
         ))}
       </ul>
       <p className="mt-10 px-5 text-[0.85rem] text-ink-muted lg:px-14">Pictures and voices are made with AI. Scenes from history are dramatized.</p>
-      {open !== null && <Film key={films[open].id} film={films[open]} next={films[open + 1]} src={src} onClose={() => setOpen(null)} onNext={() => setOpen(open + 1)} />}
+      {open !== null && <Film key={films[open].id} film={films[open]} next={films[open + 1]} src={src} onClose={() => setOpen(null)} onSeen={() => onSeen?.(films[open].id)} onNext={() => setOpen(open + 1)} />}
     </main>
   );
 }

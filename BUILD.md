@@ -213,11 +213,12 @@ The Word Lab banks are specified (sizes, examples) in `docs/01-framework.md` but
 ### 6.1 Navigation (bottom tabs, mobile)
 1. **Today** (home): Today's law card, 2-minute drill, continue lesson, challenge check-in, weekly activity (soft; streak loss never shown as failure).
 2. **Path**: the framework for each level as cards in pillar order, each with a mastery ring (§6.6). Locked levels show their framework name and item titles to create pull.
-3. **Practice**: all role-plays (filter by level/law/scenario), Rewrite tool, Word Lab, tools library.
-4. **Tomorrow**: "I have something big tomorrow."
-5. **Me**: Presence Profile, lens (with secondary lens), progress, My Phrases, settings, subscription, data export/delete.
+3. **Watch**: the audio films (owner, Dec 2026): 2–5 minutes, one idea each.
+4. **Practice**: all role-plays (filter by level/law/scenario), Rewrite tool, Word Lab, tools library.
+5. **Tomorrow**: "I have something big tomorrow."
+6. **Me**: Presence Profile, lens (with secondary lens), progress, My Phrases, settings, subscription, data export/delete.
 
-Desktop: left rail with the same five items; content column max 720px.
+Desktop: left rail with the same items; content column max 720px.
 
 ### 6.2 Onboarding (18 screens, under 6 minutes, no account until screen 17)
 Use the screen table and copy in `docs/reference/app-build-spec-v1-superseded.md` → "Onboarding flow", with these changes:

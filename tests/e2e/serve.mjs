@@ -9,7 +9,7 @@ const BASE = process.env.BASE ?? "";
 const PORT = Number(process.env.PORT ?? 3100);
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json",
   ".webp": "image/webp", ".png": "image/png", ".ico": "image/x-icon", ".svg": "image/svg+xml", ".woff2": "font/woff2",
-  ".txt": "text/plain", ".webmanifest": "application/manifest+json" };
+  ".mp3": "audio/mpeg", ".txt": "text/plain", ".webmanifest": "application/manifest+json" };
 
 const isFile = async (p) => (await stat(p).catch(() => null))?.isFile();
 
@@ -30,6 +30,13 @@ createServer(async (req, res) => {
       return void res.end(await readFile(join(ROOT, "404.html")).catch(() => "not found"));
     }
   }
-  res.writeHead(200, { "content-type": TYPES[extname(file)] ?? "application/octet-stream" });
-  res.end(await readFile(file));
+  const body = await readFile(file), type = TYPES[extname(file)] ?? "application/octet-stream";
+  const part = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range ?? ""); // as Pages does: sound can be entered in the middle
+  if (part) {
+    const from = +part[1], to = part[2] ? Math.min(+part[2], body.length - 1) : body.length - 1;
+    res.writeHead(206, { "content-type": type, "accept-ranges": "bytes", "content-range": `bytes ${from}-${to}/${body.length}`, "content-length": to - from + 1 });
+    return void res.end(body.subarray(from, to + 1));
+  }
+  res.writeHead(200, { "content-type": type, "accept-ranges": "bytes", "content-length": body.length });
+  res.end(body);
 }).listen(PORT, () => console.log(`serving out/ at http://localhost:${PORT}${BASE}/`));

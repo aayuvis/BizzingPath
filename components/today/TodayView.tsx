@@ -33,7 +33,7 @@ function useStartGate(): boolean {
   return profile !== undefined && skip !== null && !go;
 }
 
-export function TodayView({ photo }: { photo: ReactNode }) {
+export function TodayView({ photo, film }: { photo: ReactNode; film: ReactNode }) {
   const open = useStartGate();
   const s = usePath();
   const lessons = useKey<Lessons>("bp_lessons", {}) ?? {};
@@ -76,6 +76,8 @@ export function TodayView({ photo }: { photo: ReactNode }) {
             {allDone ? "Do it again" : pct > 0 ? "Pick up where you left off" : `Start · ${mins(compose("commute", path, { packId: cur.id, cardsDone: 0, quizDone: 0 }, day).seconds)} min`}
           </ButtonLink>
         </section>
+
+        {film}
 
         <section aria-labelledby="moments">
           <h2 id="moments" className="mb-3 mt-3 text-[1.7rem]">Got a minute?</h2>

@@ -9,7 +9,7 @@ import { Graphic, type Gfx } from "./Graphic";
 import { Weather, type Sky } from "./Weather";
 
 export interface Beat { s: number; d: number; v: string; t: string; i: string | null; g: Gfx | null }
-export interface FilmData { id: string; n: number; title: string; line: string; level: string; dur: number; focus?: Record<string, string>; fx?: Record<string, Sky>; beats: Beat[] }
+export interface FilmData { id: string; n: number; title: string; line: string; level: string; poster?: string; dur: number; focus?: Record<string, string>; fx?: Record<string, Sky>; beats: Beat[] }
 type Src = { audio: (id: string) => string; whole?: (id: string) => Promise<string>; img: (key: string) => string };
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
@@ -17,7 +17,7 @@ const RATES = [1, 1.25, 1.5];
 /** Screens that already say the narrator's words, large. */
 const SAYS_IT = new Set(["say", "title", "law"]);
 
-export function Film({ film, next, src, onClose, onNext }: { film: FilmData; next?: FilmData; src: Src; onClose: () => void; onNext: () => void }) {
+export function Film({ film, next, src, onClose, onNext, onSeen }: { film: FilmData; next?: FilmData; src: Src; onClose: () => void; onNext: () => void; onSeen?: () => void }) {
   const el = useRef<HTMLAudioElement>(null);
   const [t, setT] = useState(0);
   const [on, setOn] = useState(false);
@@ -80,7 +80,7 @@ export function Film({ film, next, src, onClose, onNext }: { film: FilmData; nex
 
   return (
     <div role="dialog" aria-modal="true" aria-label={film.title} className="fixed inset-0 z-50 overflow-hidden bg-night text-ink">
-      <audio ref={el} src={track} preload="auto" onPlay={() => { setOn(true); setEnded(false); }} onPause={() => setOn(false)} onEnded={() => setEnded(true)} />
+      <audio ref={el} src={track} preload="auto" onPlay={() => { setOn(true); setEnded(false); }} onPause={() => setOn(false)} onEnded={() => { setEnded(true); onSeen?.(); }} />
       {pics.map((p, i) => (
         // eslint-disable-next-line @next/next/no-img-element
         <img key={p} src={src.img(p)} alt="" style={{ objectPosition: film.focus?.[p] }} className={`film-pan absolute inset-0 h-full w-full object-cover object-[50%_12%] transition-[opacity,filter] duration-1000 ${i % 2 ? "film-pan-b" : ""} ${p === b.i ? (dim ? "opacity-25 blur-[3px]" : "opacity-100") : "opacity-0"}`} />

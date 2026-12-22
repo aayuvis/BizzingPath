@@ -1,13 +1,13 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CalendarClock, Mic, Route, Sunrise, UserRound } from "lucide-react";
+import { CalendarClock, Clapperboard, Mic, Route, Sunrise, UserRound } from "lucide-react";
 import { NAV } from "./nav";
 import { Brand } from "@/components/brand/Mark";
 
-const ICON = { "/today": Sunrise, "/path": Route, "/practice": Mic, "/tomorrow": CalendarClock, "/me": UserRound };
+const ICON = { "/today": Sunrise, "/path": Route, "/watch": Clapperboard, "/practice": Mic, "/tomorrow": CalendarClock, "/me": UserRound };
 
-/** Bottom tab bar on phones, left rail on desktop (≥1024px). Same five items. */
+/** Bottom tab bar on phones, left rail on desktop (≥1024px). Same items. */
 export function AppNav() {
   const path = usePathname();
   const active = (href: string) => path === href || path.startsWith(href + "/");
@@ -40,7 +40,7 @@ export function AppNav() {
         aria-label="Main"
         className="lg:hidden fixed inset-x-0 bottom-0 z-20 border-t border-line bg-night/95 backdrop-blur pb-[env(safe-area-inset-bottom)]"
       >
-        <ul className="mx-auto grid h-16 max-w-[720px] grid-cols-5">
+        <ul className="mx-auto grid h-16 max-w-[720px] grid-cols-6">
           {NAV.map(({ href, label }) => {
             const Icon = ICON[href];
             const on = active(href);
@@ -49,7 +49,7 @@ export function AppNav() {
                 <Link
                   href={href}
                   aria-current={on ? "page" : undefined}
-                  className={`flex h-full flex-col items-center justify-center gap-1 text-[0.66rem] font-bold uppercase tracking-[0.08em] ${on ? "text-accent" : "text-ink-muted"}`}
+                  className={`flex h-full flex-col items-center justify-center gap-1 text-[0.62rem] font-bold uppercase tracking-[0.02em] ${on ? "text-accent" : "text-ink-muted"}`}
                 >
                   <Icon aria-hidden size={22} strokeWidth={on ? 2.2 : 1.8} />
                   {label}

@@ -1,7 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 import index from "../../content/index.json" with { type: "json" };
 
-const TABS = ["Today", "Path", "Practice", "Tomorrow", "Me"];
+const TABS = ["Today", "Path", "Watch", "Practice", "Tomorrow", "Me"];
 
 /** Fails on any request that leaves this origin (fonts are self-hosted). */
 function noThirdParty(page: Page) {
@@ -24,7 +24,7 @@ test.beforeEach(async ({ context }) => {
   await context.addInitScript(() => localStorage.getItem("bp_skip") ?? localStorage.setItem("bp_skip", "1"));
 });
 
-test("the five tabs, in order, each opening its screen", async ({ page }) => {
+test("the tabs, in order, each opening its screen", async ({ page }) => {
   const third = noThirdParty(page);
   await page.goto("/");
   await expect(page).toHaveURL(/\/today\/?$/);
