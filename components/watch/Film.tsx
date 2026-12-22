@@ -6,9 +6,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Pause, Play, RotateCcw, RotateCw, X } from "lucide-react";
 import { Graphic, type Gfx } from "./Graphic";
+import { Weather, type Sky } from "./Weather";
 
 export interface Beat { s: number; d: number; v: string; t: string; i: string | null; g: Gfx | null }
-export interface FilmData { id: string; n: number; title: string; line: string; level: string; dur: number; beats: Beat[] }
+export interface FilmData { id: string; n: number; title: string; line: string; level: string; dur: number; fx?: Record<string, Sky>; beats: Beat[] }
 type Src = { audio: (id: string) => string; img: (key: string) => string };
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
@@ -72,6 +73,7 @@ export function Film({ film, next, src, onClose, onNext }: { film: FilmData; nex
         // eslint-disable-next-line @next/next/no-img-element
         <img key={p} src={src.img(p)} alt="" className={`film-pan absolute inset-0 h-full w-full object-cover object-[50%_12%] transition-[opacity,filter] duration-1000 ${i % 2 ? "film-pan-b" : ""} ${p === b.i ? (dim ? "opacity-25 blur-[3px]" : "opacity-100") : "opacity-0"}`} />
       ))}
+      {b.i && film.fx?.[b.i] && !dim && <Weather key={b.i} sky={film.fx[b.i]} />}
       <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-night via-night/45 via-45% to-night/30" />
 
       <button type="button" onClick={toggle} aria-label={on ? "Pause" : "Play"} className="absolute inset-0 z-10 cursor-default focus-visible:outline-none" tabIndex={-1} />

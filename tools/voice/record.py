@@ -24,6 +24,8 @@ VOICES = {'narrator': 'Sulafat', 'face-f1': 'Gacrux', 'face-f2': 'Aoede', 'face-
 NUM = set('zero one two three four five six seven eight nine ten eleven twelve fifteen twenty thirty forty fifty sixty seventy eighty ninety '
           'hundred thousand million percent dollars dollar first second third a and oh point'.split())
 
+NAMES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'names.json')))  # foreign names, in their own script
+
 
 def post(model, body):
     for k in range(7):
@@ -61,6 +63,89 @@ def pitch(wav):
     return float(np.median(out)) if out else 0
 
 
+def native(wav, word, votes=8):
+    """Is a foreign name said as its own people say it? Blind: the choices are shuffled and the right one is not marked.
+    Transcription cannot tell (it hears the name it expects). Checked against a take the owner had marked wrong."""
+    import random
+    n = NAMES[word]
+    data = base64.b64encode(wav).decode()
+
+    def vote(_):
+        o = random.sample([n['right'], *n['wrong']], len(n['wrong']) + 1)
+        ask = (f'A foreign name (about like "{word}") is spoken in this clip. The speaker may have mispronounced it. Judging only by sound - which syllable is stressed '
+               'and longest, and the consonants - which spelling matches what was SAID?\n' + '\n'.join(f'{i + 1}. {x}' for i, x in enumerate(o)) + '\nReply with the number only.')
+        d = post(os.environ['NAMES_MODEL'], {'contents': [{'parts': [{'inlineData': {'mimeType': 'audio/wav', 'data': data}}, {'text': ask}]}]})
+        got = re.search(r'\d', d['candidates'][0]['content']['parts'][-1].get('text', ''))
+        return bool(got) and o[(int(got[0]) - 1) % len(o)] == n['right']
+    with cf.ThreadPoolExecutor(votes) as ex:
+        return sum(ex.map(vote, range(votes)))
+
+
+def speak(text, voice, lang='en-US'):
+    d = post(TTS, {'contents': [{'parts': [{'text': text}]}], 'generationConfig': {'responseModalities': ['AUDIO'], 'speechConfig': {
+        'languageCode': lang, 'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': VOICES.get(voice, voice)}}}}})
+    return base64.b64decode(d['candidates'][0]['content']['parts'][0]['inlineData']['data'])
+
+
+def samples(wav):
+    import numpy as np
+    if wav[:4] == b'RIFF':  # only the data chunk: the file carries a tag after it, which played as a burst of noise
+        i = wav.index(b'data')
+        wav = wav[i + 8:i + 8 + int.from_bytes(wav[i + 4:i + 8], 'little')]
+    return np.frombuffer(wav[: len(wav) // 2 * 2], np.int16).astype(float) / 32768
+
+
+def riff(x):
+    import numpy as np, struct
+    pcm = (np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes()
+    return b'RIFF' + struct.pack('<I', 36 + len(pcm)) + b'WAVEfmt ' + struct.pack('<IHHIIHH', 16, 1, 1, 24000, 48000, 2, 16) + b'data' + struct.pack('<I', len(pcm)) + pcm
+
+
+def last_word(wav):
+    """The name is said after a pause ("his name is … Shivaji"): a word alone is clipped, a word that ends a sentence is not."""
+    import numpy as np
+    x = samples(wav)
+    e = np.abs(x[: len(x) // 240 * 240]).reshape(-1, 240).max(1) > .012
+    on = np.where(e)[0]
+    gaps = [(b - a, b) for a, b in zip(on, on[1:]) if b - a > 14]
+    if not gaps:
+        raise RuntimeError('no pause before the name')
+    return riff(x[max(0, max(gaps)[1] - 3) * 240:])
+
+
+def best_name(name, voice, takes=8):
+    """Several takes at once, the best one kept."""
+    def one(_):
+        try:
+            w = last_word(speak(NAMES[name]['text'], voice, NAMES[name]['lang']))
+            return native(w, name), w
+        except RuntimeError:
+            return 0, b''
+    with cf.ThreadPoolExecutor(takes) as ex:
+        return max(ex.map(one, range(takes)), key=lambda t: t[0])
+
+
+def sew(c, names):
+    """An American-English voice cannot say these names, but the same voice can in their own language: the sentence is
+    recorded in pieces and the name set into it, level-matched, with a breath either side."""
+    import numpy as np
+    out = []
+    for piece in re.split('(' + '|'.join(names) + ')', c['text']):
+        if not re.search(r'[A-Za-z]', piece):
+            continue
+        if piece in names:
+            score, wav = best_name(piece, c['voice'])
+            if score < 7:
+                raise RuntimeError(f'{piece}: best take {score} of 8')
+        else:
+            wav = speak(re.sub(r'^\W+', '', piece).strip(), c['voice'])
+        x = samples(wav)
+        on = np.where(np.abs(x) > .012)[0]
+        x = x[max(0, on[0] - 480):on[-1] + 1400]
+        out += [x * (.1 / np.sqrt((x[np.abs(x) > .02] ** 2).mean())), np.zeros(int(24000 * (.05 if piece not in names else .2)))]
+    return riff(np.concatenate(out))
+
+
 def said(c):
     """A film character's mood goes in as director's notes; the transcript check below throws out any take that reads them aloud."""
     return f"### DIRECTOR'S NOTES\nStyle: {c['mood']}\n### TRANSCRIPT\n{c['text']}" if c.get('mood') and not c.get('bare') else c['text']
@@ -70,12 +155,19 @@ def record(c):
     out = os.path.join(OUT, c['id'] + '.mp3')
     why = ''
     full = c
+    names = [n for n in NAMES if n in c['text']] if c.get('names') else []
     for turn in range(10 if c.get('mood') else 3):
         c = {**full, 'bare': turn >= 5}  # some lines always read the notes out: say them plainly in the same voice
         try:
-            d = post(TTS, {'contents': [{'parts': [{'text': said(c)}]}], 'generationConfig': {'responseModalities': ['AUDIO'], 'speechConfig': {
-                'languageCode': 'en-US', 'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': VOICES.get(c['voice'], c['voice'])}}}}})
-            wav = base64.b64decode(d['candidates'][0]['content']['parts'][0]['inlineData']['data'])
+            if names:  # four whole sentences, and the one whose names sound most native where they stand
+                with cf.ThreadPoolExecutor(4) as ex:
+                    tries = [f for f in [ex.submit(sew, c, names) for _ in range(4)] if not f.exception()]
+                if not tries:
+                    raise RuntimeError('no take said the name right')
+                score, wav = max(((min(native(f.result(), n) for n in names), f.result()) for f in tries), key=lambda t: t[0])
+                print(f"{names} in the line: {score} of 8", flush=True)
+            else:
+                wav = speak(said(c), c['voice'])
             a = post(ASR, {'contents': [{'parts': [{'inlineData': {'mimeType': 'audio/wav', 'data': base64.b64encode(wav).decode()}},
                                                    {'text': 'Transcribe this audio verbatim. Output only the words spoken.'}]}]})
             heard = a['candidates'][0]['content']['parts'][0]['text']
@@ -93,7 +185,7 @@ def record(c):
             if hz and ((c['sex'] == 'm' and hz > 172) or (c['sex'] == 'f' and hz < 158)):
                 why = f'{hz:.0f} Hz for {c["sex"]}'
                 continue
-        if like < 0.88:
+        if like < (0.8 if names else 0.88):
             why = f'{like:.2f} heard: {heard[:120]!r}'
             continue
         tmp = os.path.join(TMP, c['id'] + '.mp3')  # never half a file in the site folder

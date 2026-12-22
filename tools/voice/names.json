@@ -1,0 +1,54 @@
+{
+ "Shivaji": {
+  "lang": "mr-IN",
+  "text": "त्यांचं नाव आहे... शिवाजी।",
+  "right": "shi-VAA-jee",
+  "wrong": [
+   "SHIV-uh-jee",
+   "shi-VAH-zhee",
+   "shy-VAH-jee",
+   "shi-VAJ-ee (short a, as in badge)"
+  ]
+ },
+ "Swarajya": {
+  "lang": "hi-IN",
+  "text": "वह शब्द है... स्वराज्य।",
+  "right": "swuh-RAAJ-yuh",
+  "wrong": [
+   "swuh-RAH-juh",
+   "SWAR-uh-jyuh",
+   "swa-RAZH-yuh",
+   "swuh-RAH-jee-uh"
+  ]
+ },
+ "Ashoka": {
+  "lang": "hi-IN",
+  "text": "उनका नाम है... अशोका।",
+  "right": "uh-SHOH-kaa",
+  "wrong": [
+   "ASH-oh-kuh",
+   "ah-SHOCK-uh",
+   "ash-oh-KAH"
+  ]
+ },
+ "Arjun": {
+  "lang": "hi-IN",
+  "text": "उसका नाम है... अर्जुन।",
+  "right": "AR-jun",
+  "wrong": [
+   "ar-JOON",
+   "AR-zhun",
+   "ar-HOON"
+  ]
+ },
+ "Meera": {
+  "lang": "hi-IN",
+  "text": "उसका नाम है... मीरा।",
+  "right": "MEE-raa",
+  "wrong": [
+   "MY-ruh",
+   "MARE-uh",
+   "meh-RAH"
+  ]
+ }
+}
