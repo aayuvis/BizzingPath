@@ -1,7 +1,7 @@
 import { asset } from "@/lib/base";
 
 /**
- * The Uprooters Club mark: a U pulled up by its roots, with a new leaf on it. Drawn in code by tools/art/logo.cjs.
+ * The Uprooters Club mark: a U walking off on its own roots, with a new leaf. Shapes in tools/art/logo.cjs.
  */
 export function Mark({ size = 28, title }: { size?: number; title?: string }) {
   return (
@@ -24,7 +24,7 @@ export function Brand({ size = 32, className = "" }: { size?: number; className?
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
       <Mark size={size} />
-      <Wordmark className="text-[1.4rem] leading-none" />
+      <Wordmark className="text-[1.35rem] leading-none" />
     </span>
   );
 }
