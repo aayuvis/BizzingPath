@@ -10,15 +10,15 @@ test("a film plays, skips, ends on its law, and the next one is offered after it
   await page.getByRole("link", { name: new RegExp(films[0].title) }).click();
   await expect(page).toHaveURL(/\/watch\/?$/);
   await expect(page.locator("main li")).toHaveCount(films.length);
-  await page.getByRole("button", { name: "Play Law 1" }).click();
+  await page.getByRole("button", { name: `Play ${films[0].title}` }).click();
   const at = () => page.evaluate(() => document.querySelector("audio")!.currentTime);
   await expect.poll(at).toBeGreaterThan(0.3);
   const bar = (await page.getByRole("slider", { name: "Position" }).boundingBox())!;
   await page.mouse.click(bar.x + bar.width * 0.985, bar.y + bar.height / 2); // a tap near the end, as a person does it
   await expect.poll(at).toBeGreaterThan(films[0].dur * 0.95);
-  await expect(page.getByRole("button", { name: `Law 2: ${films[1].title}` })).toBeVisible({ timeout: 8000 });
+  await expect(page.getByRole("dialog").getByRole("button", { name: films[1].title })).toBeVisible({ timeout: 8000 });
   await page.getByRole("button", { name: "All films" }).click();
-  await expect(page.getByRole("button", { name: "Play Law 2" })).toBeVisible();
+  await expect(page.getByRole("button", { name: `Play ${films[1].title}` })).toBeVisible();
   await page.reload();
-  await expect(page.getByRole("button", { name: "Play Law 2" })).toBeVisible();
+  await expect(page.getByRole("button", { name: `Play ${films[1].title}` })).toBeVisible();
 });

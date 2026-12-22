@@ -18,9 +18,9 @@ export function Watch({ films, src, poster, seen = [], onSeen }: { films: FilmDa
         <img src={src.img(poster[lead.id])} alt="" className="film-pan absolute inset-0 h-full w-full object-cover object-[50%_18%] lg:left-auto lg:right-0 lg:w-3/5 lg:[mask-image:linear-gradient(90deg,transparent,#000_40%)]" />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-bg via-bg/50 to-bg/10" />
         <div className="relative max-w-[760px]">
-          <h1 className="font-display text-[4.2rem] font-bold uppercase leading-[0.88] lg:text-[8rem]">The 24 Laws</h1>
+          <h1 className="font-display text-[4.2rem] font-bold uppercase leading-[0.88] lg:text-[8rem]">Laws of Leadership</h1>
           <p className="mb-6 mt-4 max-w-[32ch] text-[1.2rem] font-semibold leading-snug lg:text-[1.5rem]">{lead.line}</p>
-          <button type="button" onClick={() => setOpen(at)} className="inline-flex min-h-14 items-center gap-3 rounded-control bg-accent px-7 text-[1.1rem] font-bold text-accent-ink"><Play size={22} fill="currentColor" aria-hidden />Play Law {lead.n}</button>
+          <button type="button" onClick={() => setOpen(at)} className="inline-flex min-h-14 items-center gap-3 rounded-control bg-accent px-7 text-[1.1rem] font-bold text-accent-ink"><Play size={22} fill="currentColor" aria-hidden />Play {lead.title}</button>
         </div>
       </section>
       <ul className="no-bar flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 pt-2 lg:scroll-px-14 lg:gap-5 lg:px-14">
@@ -32,8 +32,7 @@ export function Watch({ films, src, poster, seen = [], onSeen }: { films: FilmDa
                 <img src={src.img(poster[f.id])} alt="" className="absolute inset-0 h-full w-full object-cover object-[50%_10%] transition-transform duration-500 group-hover:scale-105" />
                 <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-night via-night/40 to-transparent" />
                 <span className="absolute inset-x-4 bottom-4">
-                  <span className="stat block text-[4.6rem] text-accent">{f.n}</span>
-                  <span className="mt-1 block font-display text-[1.75rem] font-bold uppercase leading-[0.95]">{f.title}</span>
+                  <span className="block font-display text-[1.75rem] font-bold uppercase leading-[0.95]">{f.title}</span>
                 </span>
               </span>
               <span className="tnum mt-2 flex items-center gap-1.5 text-[0.95rem] text-ink-muted">{seen.includes(f.id) && <Check size={16} className="text-accent" aria-label="Seen" />}{mins(f.dur)}</span>

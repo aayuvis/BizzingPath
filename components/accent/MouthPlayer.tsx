@@ -48,15 +48,15 @@ export function MouthStage({ mouth, phones, onStop }: { mouth: ReturnType<typeof
   const starts = phones.map((_, i) => phones.slice(0, i).flat().length);
   return (
     <section aria-label="Your mouth" className="mt-4 overflow-hidden rounded-card bg-surface">
-      <div className="relative">
-        <MouthSide f={frame} label={`Side view of the mouth for the sound ${m.label}`} className="block h-[212px] w-full" />
-        <MouthFront f={frame} className="absolute bottom-2 left-2 h-[74px] rounded-control bg-bg/80 p-1" />
-        <div className="absolute left-2 top-2 flex flex-col items-start gap-1.5">
-          <button type="button" onClick={() => void play(1)} className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full bg-surface-muted px-3 font-bold text-accent"><Volume2 size={18} aria-hidden />Hear it</button>
-          <button type="button" onClick={() => void play(0.5)} className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full bg-surface-muted px-3 font-bold text-accent"><Turtle size={18} aria-hidden />Slow</button>
+      <div className="flex items-center gap-1 pr-3">
+        <MouthSide f={frame} label={`Side view of the mouth for the sound ${m.label}`} className="block h-[238px] min-w-0 flex-1 lg:h-[272px]" />
+        <div className="flex w-[104px] shrink-0 flex-col gap-2 lg:w-[132px]">
+          <MouthFront f={frame} className="w-full" />
+          <button type="button" onClick={() => void play(1)} className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-surface-muted px-3 font-bold text-accent"><Volume2 size={18} aria-hidden />Hear it</button>
+          <button type="button" onClick={() => void play(0.5)} className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-surface-muted px-3 font-bold text-accent"><Turtle size={18} aria-hidden />Slow</button>
         </div>
       </div>
-      <div className="p-4">
+      <div className="p-4 pt-3">
         <p className="flex min-h-[4.2rem] items-start gap-3" aria-live="off">
           <span className="font-display text-[2.1rem] font-bold leading-none text-accent">{now < 0 ? "" : m.label}</span>
           <span className="text-[1.05rem] font-semibold leading-snug">{now < 0 ? "" : m.tip}</span>
@@ -83,7 +83,7 @@ export function MouthCard({ word, at, tip, slow }: { word: string; at: number; t
   const m = MOUTH[phonesOf(word)[at]];
   return (
     <button type="button" onClick={() => void play(slow ? 0.6 : 1)} aria-label={`See ${word}`} className="flex w-full flex-col overflow-hidden rounded-card bg-surface text-left hover:bg-surface-muted">
-      <span className="relative block w-full"><MouthSide f={frame} label={`Side view of the mouth for the sound ${m.label}`} className="block w-full" /><MouthFront f={frame} className="absolute bottom-1 left-1 h-10 rounded bg-bg/80 p-0.5" /></span>
+      <span className="relative block w-full"><MouthSide f={frame} label={`Side view of the mouth for the sound ${m.label}`} className="block w-full" /><MouthFront f={frame} className="absolute right-1.5 top-1.5 h-10" /></span>
       {tip && (
         <span className="block p-3">
           <span className="flex items-baseline justify-between gap-2"><span className={`font-display text-[1.9rem] font-bold leading-none ${now === at ? "text-accent" : ""}`}>{m.label}</span><span className="flex items-center gap-1.5 text-[0.95rem] font-bold text-accent"><Volume2 size={16} aria-hidden />{word}</span></span>

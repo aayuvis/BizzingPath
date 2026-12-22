@@ -100,7 +100,7 @@ export function Film({ film, next, src, onClose, onNext, onSeen }: { film: FilmD
         <div className="absolute inset-0 z-20 mx-auto flex max-w-[1040px] flex-col justify-center px-5 lg:px-10">
           <p className="rise mb-8 max-w-[18ch] font-display text-[2.8rem] font-bold leading-[0.98] lg:text-[4.4rem]">{film.line}</p>
           <div className="flex flex-wrap gap-3">
-            {next && <button type="button" onClick={onNext} className="inline-flex min-h-14 items-center gap-3 rounded-control bg-accent px-6 text-left font-bold text-accent-ink"><Play size={20} fill="currentColor" aria-hidden />Law {next.n}: {next.title}</button>}
+            {next && <button type="button" onClick={onNext} className="inline-flex min-h-14 items-center gap-3 rounded-control bg-accent px-6 text-left font-bold text-accent-ink"><Play size={20} fill="currentColor" aria-hidden />{next.title}</button>}
             <button type="button" onClick={() => { seek(0); toggle(); }} className="min-h-14 rounded-control bg-surface-muted px-6 font-bold">Play again</button>
             <button type="button" onClick={onClose} className="min-h-14 rounded-control bg-surface-muted px-6 font-bold">All films</button>
           </div>

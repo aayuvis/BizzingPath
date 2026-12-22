@@ -2,6 +2,7 @@
  * A mouth, cut in half and seen from the side, with the lips from the front.
  * Everything is drawn from one Frame: jaw, lips, tongue, the soft roof, the voice and the air.
  */
+import { useId } from "react";
 import type { Frame } from "@/lib/accent/mouth";
 
 type P = [number, number];
@@ -14,16 +15,32 @@ function curve(p: P[]): string {
   }
   return d;
 }
-const SKIN = "#8A8F98", BONE = "#6B7079", LIP = "#D98A86", TONGUE = "#F0767A", TEETH = "#F4F5F6", IN = "#101216";
+const LIP = "#CF6F70", FLESH = "#D98478", IN = "#2A0D12", BONE = "#F0DFC8", TEETH = "#FBF8F2", TONGUE = "#E8737A", GUM = "#C9606A";
+
+/** Colours shared by both drawings; ids are per drawing, so two on a page do not clash. */
+function Paint({ id }: { id: string }) {
+  const stops = (n: string, dir: Record<string, string>, c: [string, string, number?][]) => (
+    <linearGradient id={id + n} gradientUnits="userSpaceOnUse" {...dir}>{c.map(([at, color, o]) => <stop key={at} offset={at} stopColor={color} stopOpacity={o ?? 1} />)}</linearGradient>
+  );
+  return (
+    <>
+      {stops("skin", { x1: "20", y1: "0", x2: "400", y2: "80" }, [["0", "#E0A883"], [".45", "#C88A66"], ["1", "#9C6347"]])}
+      {stops("tongue", { x1: "0", y1: "110", x2: "0", y2: "310" }, [["0", "#F58C8E"], [".45", "#E0666E"], ["1", "#A93F4B"]])}
+      {stops("lip", { x1: "60", y1: "0", x2: "106", y2: "0" }, [["0", "#E08A86"], ["1", "#B9565B"]])}
+      {stops("in", { x1: "74", y1: "0", x2: "118", y2: "0" }, [["0", IN, 0], ["1", IN]])}
+    </>
+  );
+}
 
 export function MouthSide({ f, className = "", label }: { f: Frame; className?: string; label: string }) {
+  const id = useId().replace(/[^a-z0-9]/gi, "");
   const { jaw: j, tongue, round: r, shut, bite, nose, under } = f.shape;
   const out = 15 * r;
   const upY = 150 + 6 * shut + 3 * r;
   const upX = 80 - out;
   const loX = 82 - out + 13 * bite;
   const open = 180 + j * 0.95;
-  const loY = open + (174 - open) * Math.max(shut, bite * 1.02) + (176 + j * 0.3 - open) * r * 0.85 * (1 - shut);
+  const loY = open + (174 - open) * Math.max(shut, bite * 1.02) + (176 + j * 0.3 - open) * r * 0.85 * (1 - shut) - 7 * shut;
   const [t, b, fr, d, k] = tongue as P[];
   const base: P = [148 + under * 14, 214 + j * 0.75];
   const tip: P = [t[0] - 5, t[1] + 7];
@@ -32,35 +49,59 @@ export function MouthSide({ f, className = "", label }: { f: Frame; className?: 
   // the soft roof: up and shut for speech, down for the nose
   const v: P[] = [[250, 97], [282 - 2 * nose, 101 + 16 * nose], [318 - 18 * nose, 108 + 34 * nose], [312 - 14 * nose, 128 + 38 * nose]];
   const soft = `M250 82L250 97${curve(v)}C${318 - 6 * nose} ${120 + 38 * nose} ${330 - 10 * nose} ${104 + 30 * nose} ${300 - 6 * nose} ${88 + 14 * nose}C280 80 262 80 250 82Z`;
+  const floor = `C250 ${270 + j * 0.3} 190 ${246 + j * 0.7} 150 ${214 + j}C136 ${206 + j} 122 ${204 + j} 104 ${200 + j}`;
+  const airway = `M100 134L250 90L336 96L338 400H308L306 262${floor}Z`;
+  const noseway = "M52 106C74 92 84 60 118 40C170 18 262 20 306 44C330 58 338 84 338 122H318L250 84C200 74 150 88 112 106C92 114 66 114 52 106Z";
   return (
-    <svg viewBox="8 18 372 336" className={className} preserveAspectRatio="xMaxYMid meet" role="img" aria-label={label}>
-      {/* head */}
-      <path d="M96 0C86 24 74 44 60 62C48 78 32 90 34 100C36 110 52 108 62 110C64 118 62 126 66 132L112 132L330 60L400 60L400 0Z" fill={SKIN} />
-      <path d="M330 40H400V400H344C346 300 344 190 338 120Z" fill={SKIN} />
-      {/* jaw, chin and neck swing with it */}
-      <path d={`M${92 - out * 0.3} ${196 + j}C78 ${206 + j} 80 ${222 + j} 74 ${238 + j}C70 ${262 + j} 92 ${280 + j} 122 ${284 + j}C170 ${290 + j * 0.8} 214 318 222 400H400V330H310L306 262C250 ${270 + j * 0.3} 190 ${246 + j * 0.7} 150 ${214 + j}C136 ${206 + j} 122 ${204 + j} 116 ${198 + j}Z`} fill={SKIN} />
-      {/* the space inside: nose, mouth, throat */}
-      <path d="M58 104C90 84 130 58 200 46C270 38 326 52 338 90V120H320L250 84C200 74 150 88 112 112C94 116 74 112 58 104Z" fill={IN} />
-      <path d={`M100 134L250 90L340 96L340 400H308L306 262C250 ${270 + j * 0.3} 190 ${246 + j * 0.7} 150 ${214 + j}C136 ${206 + j} 122 ${204 + j} 104 ${200 + j}Z`} fill={IN} />
-      {/* lower lip and teeth */}
-      <path d={`M${112} ${212 + j}C98 ${214 + j} 84 ${214 + j} 80 ${206 + j}C${loX - 20} ${loY + 22} ${loX - 20} ${loY - 1} ${loX - 2} ${loY - 5}C${loX + 12} ${loY - 6} ${loX + 16} ${loY + 6} 106 ${200 + j}Z`} fill={LIP} />
-      <path d={`M104 ${171 + j}C100 ${186 + j} 102 ${200 + j} 110 ${212 + j}L124 ${208 + j}C118 ${194 + j} 114 ${182 + j} 111 ${171 + j}Q107 ${167 + j} 104 ${171 + j}Z`} fill={TEETH} />
-      {/* tongue */}
-      <path d={`M${base[0]} ${base[1]}${top}L308 330C260 ${290 + j * 0.3} 190 ${262 + j * 0.6} ${base[0]} ${base[1]}Z`} fill={TONGUE} />
-      <path d={`M${tip[0]} ${tip[1]}${curve([tip, t, b, fr, d, k, [303, 214]])}`} fill="none" stroke="#FFB3B0" strokeWidth="4" strokeLinecap="round" />
-      {/* hard roof, soft roof, upper teeth and lip */}
-      <path d="M66 112C90 112 104 114 118 106C156 82 210 78 252 82V97C216 90 176 98 152 114C142 122 138 132 128 134C118 136 112 134 104 138C90 142 70 140 66 132Z" fill={BONE} />
-      <path d={soft} fill="#C98A8C" />
-      <path d="M104 130C97 142 94 154 95 164Q99 170 103 165C108 154 116 144 124 134Z" fill={TEETH} />
-      <path d={`M66 124C62 134 ${upX - 16} ${upY - 12} ${upX - 14} ${upY + 2}C${upX - 12} ${upY + 13} ${upX + 6} ${upY + 13} ${upX + 13} ${upY + 6}C96 ${upY - 2} 102 138 104 128Z`} fill={LIP} />
-      {/* the voice, at the throat */}
-      <path d="M306 326l14 5l-14 6zM344 324l-12 7l12 7z" fill={BONE} />
-      {f.voice && [0, 1, 2].map((i) => <path key={i} className="mouth-hum" style={{ animationDelay: `${i * 90}ms` }} d={`M${314 - i * 7} ${316 - i * 12}q${12 + i * 6} -9 ${24 + i * 12} 0`} fill="none" stroke="var(--accent)" strokeWidth="4" strokeLinecap="round" />)}
+    <svg viewBox="0 -84 404 424" className={className} preserveAspectRatio="xMidYMid meet" role="img" aria-label={label}>
+      <defs>
+        <Paint id={id} />
+        <linearGradient id={id + "x"} x1="0" x2="1"><stop offset=".72" stopColor="#fff" /><stop offset="1" stopColor="#000" /></linearGradient>
+        <linearGradient id={id + "y"} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#000" /><stop offset=".14" stopColor="#fff" /><stop offset=".86" stopColor="#fff" /><stop offset="1" stopColor="#000" /></linearGradient>
+        <mask id={id + "a"} maskUnits="userSpaceOnUse" x="0" y="-84" width="404" height="424"><rect y="-84" width="404" height="424" fill={`url(#${id}x)`} /></mask>
+        <mask id={id + "b"} maskUnits="userSpaceOnUse" x="0" y="-84" width="404" height="424"><rect y="-84" width="404" height="424" fill={`url(#${id}y)`} /></mask>
+      </defs>
+      <g mask={`url(#${id}a)`}><g mask={`url(#${id}b)`}>
+        {/* the face: forehead, nose, upper lip; then chin and neck, which swing with the jaw */}
+        <path d="M74 -90C66 -74 62 -62 66 -52C74 -40 80 -32 76 -18C68 10 44 46 28 74C20 88 28 100 44 104C54 108 62 108 68 112C74 118 66 126 66 138L110 170L410 190V-90Z" fill={`url(#${id}skin)`} />
+        <path d={`M${78 - out * 0.4} ${200 + j}C76 ${212 + j} 84 ${218 + j} 78 ${230 + j}C64 ${248 + j} 68 ${284 + j} 106 ${292 + j}C156 ${298 + j * 0.9} 206 ${292 + j * 0.6} 226 ${312 + j * 0.3}C238 326 236 360 232 400H410V150H300L120 ${196 + j}Z`} fill={`url(#${id}skin)`} />
+        {/* resting eye, brow, the wing of the nose, the line of the jaw */}
+        <path d="M94 -30C104 -22 120 -22 132 -30" fill="none" stroke="#5B3526" strokeWidth="4" strokeLinecap="round" />
+        <path d="M84 -58C102 -70 128 -70 148 -58" fill="none" stroke="#4A2A1E" strokeWidth="7" strokeLinecap="round" opacity=".85" />
+        {/* cut through the middle: a rim of flesh round every space */}
+        <path d={noseway} fill={FLESH} stroke={FLESH} strokeWidth="18" strokeLinejoin="round" />
+        <path d={`M126 134L250 92L336 96L338 400H308L306 262C250 ${270 + j * 0.3} 190 ${246 + j * 0.7} 150 ${214 + j}L126 ${206 + j}Z`} fill={FLESH} stroke={FLESH} strokeWidth="20" strokeLinejoin="round" />
+        <path d={`M118 ${212 + j}C150 ${222 + j} 200 ${256 + j * 0.7} 300 276L300 340H252C240 ${300 + j * 0.3} 190 ${282 + j * 0.7} 130 ${268 + j}Z`} fill="#BF6A62" />
+        <path d={noseway} fill={IN} />
+        <path d="M118 84C160 56 230 50 292 72M134 62C176 40 236 38 284 52" fill="none" stroke="#6E2F33" strokeWidth="9" strokeLinecap="round" />
+        <path d={airway} fill={`url(#${id}in)`} />
+        {/* far teeth, in the shade */}
+        <path d="M124 118C156 100 200 96 238 102V112C200 110 160 116 128 134Z" fill="#7C3F42" />
+        {[[131, 124, 13], [147, 117, 15], [165, 111, 18], [186, 108, 20], [209, 107, 20]].map(([x, y, w]) => <path key={x} d={`M${x} ${y}h${w}v${w * 0.9}q-1 7 ${-w * 0.3} 6q${-w * 0.2} -5 ${-w * 0.4} 0q${-w * 0.3} 1 ${-w * 0.3} -6Z`} fill="#B9A79A" />)}
+        {/* jaw bone, lower teeth and gum, lower lip */}
+        <path d={`M108 ${206 + j}C98 ${222 + j} 98 ${254 + j} 112 ${264 + j}C128 ${270 + j} 134 ${246 + j} 126 ${206 + j}Z`} fill={BONE} />
+        <path d={`M101 ${190 + j}C98 ${204 + j} 102 ${214 + j} 112 ${216 + j}C124 ${216 + j} 132 ${210 + j} 126 ${196 + j}Z`} fill={GUM} />
+        <path d={`M104 ${171 + j}C100 ${182 + j} 101 ${193 + j} 106 ${200 + j}Q114 ${204 + j} 121 ${198 + j}C117 ${188 + j} 114 ${180 + j} 111 ${171 + j}Q107 ${166 + j} 104 ${171 + j}Z`} fill={TEETH} />
+        <path d={`M106 ${214 + j}C98 ${218 + j} 82 ${216 + j} 78 ${206 + j}C${loX - 26} ${loY + 24} ${loX - 26} ${loY - 2} ${loX - 3} ${loY - 5}C${loX + 12} ${loY - 6} ${loX + 16} ${loY + 6} 103 ${198 + j}Z`} fill={`url(#${id}lip)`} />
+        <path d={`M${loX - 15} ${loY + 8}Q${loX - 12} ${loY + 1} ${loX - 3} ${loY}`} fill="none" stroke="#F6BDB4" strokeWidth="3" strokeLinecap="round" />
+        {/* tongue */}
+        <path d={`M${base[0]} ${base[1]}${top}L308 330C260 ${290 + j * 0.3} 190 ${262 + j * 0.6} ${base[0]} ${base[1]}Z`} fill={`url(#${id}tongue)`} />
+        <path d={`M${tip[0]} ${tip[1]}${curve([tip, t, b, fr, d, k, [303, 214]])}`} fill="none" stroke="#FFC2BD" strokeWidth="5" strokeLinecap="round" />
+        {/* hard roof in bone, soft roof, upper gum, teeth and lip */}
+        <path d="M100 108C116 104 128 96 142 89C176 74 218 72 252 80V97C216 90 176 98 152 114C142 122 138 132 126 136C112 138 98 128 100 108Z" fill={GUM} />
+        <path d="M108 110C122 106 134 98 148 91C180 78 218 76 248 83V89C214 82 178 88 150 104C138 112 132 122 122 124C112 124 104 118 108 110Z" fill={BONE} />
+        <path d={soft} fill="#D9777A" />
+        <path d="M103 128C97 140 93 153 95 164Q99 170 103 165C108 154 117 144 123 132Q113 124 103 128Z" fill={TEETH} />
+        <path d={`M66 122C62 134 ${upX - 21} ${upY - 12} ${upX - 19} ${upY + 2}C${upX - 16} ${upY + 14} ${upX + 6} ${upY + 13} ${upX + 13} ${upY + 6}C96 ${upY - 2} 102 138 102 126Z`} fill={`url(#${id}lip)`} />
+        <path d={`M${upX - 12} ${upY + 1}Q${upX - 11} ${upY - 7} ${upX - 5} ${upY - 13}`} fill="none" stroke="#F6BDB4" strokeWidth="3" strokeLinecap="round" />
+        {/* the voice, at the throat */}
+        {f.voice && [0, 1, 2].map((i) => <path key={i} className="mouth-hum" style={{ animationDelay: `${i * 90}ms` }} d={`M${312 - i * 7} ${288 - i * 13}q${12 + i * 6} -9 ${24 + i * 12} 0`} fill="none" stroke="var(--accent)" strokeWidth="5" strokeLinecap="round" />)}
+      </g></g>
       {/* air, out of the mouth or the nose */}
-      {f.shape.nose > 0.6 && f.voice && <path className="mouth-air" d="M322 120C318 66 250 58 190 66C130 74 90 100 44 122" fill="none" stroke="var(--accent)" strokeWidth="4" strokeLinecap="round" strokeDasharray="10 14" />}
-      {f.air === "flow" && [-1, 0, 1].map((i) => <path key={i} className="mouth-air" d={`M${64 - out} ${166 + i * 4}L22 ${166 + i * 16}`} stroke="var(--accent)" strokeWidth="4" strokeLinecap="round" strokeDasharray="10 10" />)}
-      {f.air === "pop" && [-1, 0, 1].map((i) => <path key={i} d={`M${54 - out} ${166 + i * 7}L${22} ${166 + i * 24}`} stroke="var(--accent)" strokeWidth="6" strokeLinecap="round" />)}
-      {f.touch && <g><circle cx={f.touch[0]} cy={f.touch[1]} r="13" fill="none" stroke="var(--accent)" strokeWidth="4" /></g>}
+      {f.shape.nose > 0.6 && f.voice && <path className="mouth-air" d="M326 150C326 82 300 50 220 48C150 46 104 78 38 122" fill="none" stroke="var(--accent)" strokeWidth="5" strokeLinecap="round" strokeDasharray="10 14" />}
+      {f.air === "flow" && [-1, 0, 1].map((i) => <path key={i} className="mouth-air" d={`M${58 - out} ${168 + i * 5}L10 ${168 + i * 18}`} stroke="var(--accent)" strokeWidth="5" strokeLinecap="round" strokeDasharray="10 10" />)}
+      {f.air === "pop" && [-1, 0, 1].map((i) => <path key={i} d={`M${50 - out} ${168 + i * 9}L12 ${168 + i * 26}`} stroke="var(--accent)" strokeWidth="7" strokeLinecap="round" />)}
+      {f.touch && <circle cx={f.touch[0]} cy={f.touch[1]} r="15" fill="none" stroke="var(--accent)" strokeWidth="5" />}
     </svg>
   );
 }
@@ -78,8 +119,10 @@ export function MouthFront({ f, className = "" }: { f: Frame; className?: string
   const inner = `M${100 - w} 70Q100 ${70 - h * 1.5} ${100 + w} 70Q100 ${70 + h * 2} ${100 - w} 70Z`;
   return (
     <svg viewBox="12 6 176 134" className={className} aria-hidden>
+      <rect x="12" y="6" width="176" height="134" rx="14" fill="#CB8F6B" />
+      <path d="M90 6Q100 26 110 6" fill="#B27553" /><path d={`M70 ${112 + j * 0.5}Q100 ${122 + j * 0.5} 130 ${112 + j * 0.5}`} fill="none" stroke="#B27553" strokeWidth="5" strokeLinecap="round" />
       <path d={`M${88 - w} 70C${100 - w * 0.6} ${66 - h - thick} ${100 - w * 0.25} ${58 - h - thick} 100 ${64 - h - thick}C${100 + w * 0.25} ${58 - h - thick} ${100 + w * 0.6} ${66 - h - thick} ${112 + w} 70C${100 + w * 0.6} ${76 + h * 1.2 + thick * 1.3} ${100 - w * 0.6} ${76 + h * 1.2 + thick * 1.3} ${88 - w} 70Z`} fill={LIP} />
-      {h < 1.2 ? <path d={`M${100 - w} 70Q100 73 ${100 + w} 70`} fill="none" stroke="#8C4A48" strokeWidth="3" /> : (
+      {h < 1.2 ? <path d={`M${100 - w} 70Q100 73 ${100 + w} 70`} fill="none" stroke="#7A3438" strokeWidth="3" /> : (
         <>
           <clipPath id={id}><path d={inner} /></clipPath>
           <g clipPath={`url(#${id})`}>

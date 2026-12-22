@@ -22,12 +22,7 @@ export function Graphic({ g, film, text, p }: { g: Gfx; film: FilmData; text: st
     case "place":
       return <p className="rise mt-auto self-start bg-accent px-3 py-1.5 font-display text-[1.5rem] font-bold uppercase leading-none text-accent-ink lg:text-[2rem]">{g.t}</p>;
     case "title":
-      return (
-        <div>
-          <p className="stat pop text-[9rem] text-accent lg:text-[14rem]">{film.n}</p>
-          <Big className="rise text-[3.8rem] lg:text-[7rem]">{film.title}</Big>
-        </div>
-      );
+      return <Big className="pop text-[4.6rem] text-accent lg:text-[8.5rem]">{film.title}</Big>;
     case "law":
       return <Big className="rise max-w-[16ch] text-accent">{g.t}</Big>;
     case "say": {
