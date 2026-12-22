@@ -11,6 +11,7 @@
  *   bp_heard       lessons played in drive mode
  *   bp_daily       the Daily: each day's picks and self-ratings
  *   bp_watched     films seen to the end
+ *   bp_used        films seen: when, and whether the line was used at work (a tap)
  *   bp_accent      accent coach: words said well, ear-drill bests (never a recording)
  *   bp_coach       rehearsal coach: the pilot code, if turned on (never a recording, transcript or score)
  *   bp_dress       Dress Sharp: the best "Read the room" score
@@ -20,7 +21,7 @@ import { useSyncExternalStore } from "react";
 import { EMPTY, type AccentLog } from "../accent/plan";
 
 const EVT = "bp-store";
-export const KEYS = ["bp_lens", "bp_at", "bp_lessons", "bp_phrases", "bp_challenges", "bp_checkpoints", "bp_drills", "bp_hooks", "bp_activity", "bp_profile", "bp_skip", "bp_heard", "bp_daily", "bp_watched", "bp_accent", "bp_coach", "bp_dress"] as const;
+export const KEYS = ["bp_lens", "bp_at", "bp_lessons", "bp_phrases", "bp_challenges", "bp_checkpoints", "bp_drills", "bp_hooks", "bp_activity", "bp_profile", "bp_skip", "bp_heard", "bp_daily", "bp_watched", "bp_used", "bp_accent", "bp_coach", "bp_dress"] as const;
 
 const raw = (k: string) => {
   try {
@@ -114,7 +115,21 @@ export const saveCoach = (code: string) => write("bp_coach", code);
 export const saveAccent = (f: (l: AccentLog) => AccentLog) => write("bp_accent", f(read<AccentLog>("bp_accent", EMPTY)));
 /** Dress Sharp: only the best score is kept. */
 export const saveDress = (score: number) => write("bp_dress", Math.max(score, read<number>("bp_dress", 0)));
-export const markWatched = (id: string) => write("bp_watched", [...new Set([...read<string[]>("bp_watched", []), id])]);
+export const markWatched = (id: string) => {
+  write("bp_watched", [...new Set([...read<string[]>("bp_watched", []), id])]);
+  const used = read<UsedLog>("bp_used", {});
+  if (!used[id]) write("bp_used", { ...used, [id]: { at: Date.now() } });
+};
+/** Did the line of a film get used at work? Asked two days on, once more after a "not yet", then never again. */
+export interface Used { at: number; said?: "used" | "not-yet" | "no"; asked?: number }
+export type UsedLog = Record<string, Used>;
+export const ASK_AFTER_MS = 2 * 86_400_000;
+export const dueLine = (log: UsedLog, now: number): string | null =>
+  Object.entries(log).filter(([, u]) => u.said !== "used" && u.said !== "no" && (u.asked ?? 0) < 2 && now - u.at >= ASK_AFTER_MS).sort((a, b) => b[1].at - a[1].at)[0]?.[0] ?? null;
+export function lineUsed(id: string, said: NonNullable<Used["said"]>, now: number) {
+  const all = read<UsedLog>("bp_used", {});
+  if (all[id]) write("bp_used", { ...all, [id]: { at: now, said, asked: (all[id].asked ?? 0) + 1 } });
+}
 export const markHeard = (ids: string[]) => write("bp_heard", [...new Set([...read<string[]>("bp_heard", []), ...ids])]);
 
 export const skipStart = () => write("bp_skip", 1);

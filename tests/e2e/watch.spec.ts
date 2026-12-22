@@ -22,3 +22,46 @@ test("a film plays, skips, ends on its law, and the next one is offered after it
   await page.reload();
   await expect(page.getByRole("button", { name: `Play ${films[1].title}` })).toBeVisible();
 });
+
+test("a Crossed Wires film stops, asks, says how each line is read, and goes on", async ({ page }) => {
+  const film = films.find((f) => f.id === "ill-try")!;
+  await page.goto("/watch/?film=ill-try"); // what a shared clip links to
+  const dialog = page.getByRole("dialog", { name: film.title });
+  await expect(dialog).toBeVisible();
+  const audio = (f: string) => page.evaluate(`(() => { const a = document.querySelector("audio"); return ${f}; })()`);
+  await expect.poll(() => audio("a.readyState")).toBeGreaterThan(0);
+  const s = (await page.evaluate(() => fetch("/watch/film/ill-try.json").then((r) => r.json()))).ask as { s: number; opts: [string, string][]; ans: number };
+  await audio(`(a.currentTime = ${s.s - 1}, a.play().then(() => 1, () => 0))`);
+  const ask = dialog.getByRole("group", { name: "What would you do?" });
+  await expect(ask).toBeVisible();
+  await expect.poll(() => audio("a.paused")).toBe(true);
+  await expect(ask.getByText(s.opts[s.ans][1])).toHaveCount(0); // nothing is given away before the pick
+  await ask.getByRole("button", { name: s.opts[0][0] }).click();
+  for (const [, read] of s.opts) await expect(ask.getByText(read)).toBeVisible();
+  await expect(ask.getByLabel("Lands best")).toHaveCount(1);
+  await ask.getByRole("button", { name: "See what happens" }).click();
+  await expect(ask).toBeHidden();
+  await expect.poll(() => audio("a.currentTime")).toBeGreaterThan(s.s + 0.5);
+});
+
+test("two days after a film, Today asks if its line was used, and counts it", async ({ page }) => {
+  const film = films.find((f) => f.id === "ill-try")!;
+  await page.addInitScript(() => localStorage.getItem("bp_used") ?? localStorage.setItem("bp_used", JSON.stringify({ "ill-try": { at: Date.now() - 2.1 * 86_400_000 }, "head-wobble": { at: Date.now() - 3_600_000 } })));
+  await page.goto("/today");
+  await expect(page.getByRole("heading", { name: "Did you use it?" })).toBeVisible();
+  await expect(page.getByText(film.line)).toBeVisible();
+  await page.getByRole("button", { name: "Used it" }).click();
+  await expect(page.getByText("Your first line, used for real.")).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Got a minute?" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Did you use it?" })).toHaveCount(0);
+});
+
+test("a film's end card shares its clip", async ({ page }) => {
+  await page.addInitScript(() => Object.assign(navigator, { canShare: () => true, share: (d: { files: File[]; text: string }) => { (window as unknown as { sent: unknown }).sent = [d.files[0].name, d.files[0].size, d.text]; return Promise.resolve(); } }));
+  await page.goto("/watch/?film=ill-try");
+  await expect.poll(() => page.evaluate(() => document.querySelector("audio")?.readyState ?? 0)).toBeGreaterThan(0);
+  await page.evaluate(() => { const a = document.querySelector("audio")!; a.currentTime = a.duration - 0.6; return a.play().catch(() => {}); });
+  await page.getByRole("button", { name: "Share a clip" }).click();
+  await expect.poll(() => page.evaluate(() => (window as unknown as { sent?: unknown[] }).sent)).toEqual(["ill-try.mp4", expect.any(Number), expect.stringContaining("/watch/?film=ill-try")]);
+});

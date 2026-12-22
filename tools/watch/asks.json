@@ -1,0 +1,458 @@
+{
+ "ill-try": {
+  "beat": 9,
+  "q": "You’re Tara. Friday is impossible. What do you say?",
+  "ans": 1,
+  "opts": [
+   [
+    "Sorry, I will do my best for Friday.",
+    "He hears a yes, with extra effort."
+   ],
+   [
+    "Friday won’t work. I can do Tuesday, with the tests done.",
+    "He hears a plan he can use."
+   ],
+   [
+    "Friday might be a little difficult.",
+    "He hears a small problem that you will solve."
+   ]
+  ]
+ },
+ "head-wobble": {
+  "beat": 11,
+  "q": "You’re Ravi, on a small screen. You agree. How do you show it?",
+  "ans": 2,
+  "opts": [
+   [
+    "Nod, and smile.",
+    "She sees something move. She still has to guess."
+   ],
+   [
+    "Say nothing. If you disagreed, you would speak.",
+    "She hears silence, and she worries."
+   ],
+   [
+    "“Yes, that works. I’ll start on step two today.”",
+    "She hears a yes, and what happens next."
+   ]
+  ]
+ },
+ "do-the-needful": {
+  "beat": 7,
+  "q": "You need the price list changed. Which line gets it done in Denver?",
+  "ans": 0,
+  "opts": [
+   [
+    "Please update the price list and send it to me by Thursday.",
+    "What, and by when. She can start now."
+   ],
+   [
+    "Kindly do the needful at the earliest.",
+    "She has to work out what is needful, and when is early."
+   ],
+   [
+    "A gentle reminder regarding the price list.",
+    "She hears that she is late, and not for what."
+   ]
+  ]
+ },
+ "calling-him-sir": {
+  "beat": 12,
+  "q": "Dave asked you to call him Dave. It’s Monday. What do you say?",
+  "ans": 1,
+  "opts": [
+   [
+    "Good morning, sir.",
+    "He hears distance. And his age."
+   ],
+   [
+    "Good morning, Dave.",
+    "He hears a colleague. The respect shows in the work."
+   ],
+   [
+    "Good morning. And no name at all.",
+    "He notices that you are avoiding it."
+   ]
+  ]
+ },
+ "deadline-would-slip": {
+  "beat": 10,
+  "q": "It’s the 10th. The 30th is in danger. What do you send Susan?",
+  "ans": 2,
+  "opts": [
+   [
+    "Nothing yet. You may still make it.",
+    "She finds out on the 29th, when she can’t move anything."
+   ],
+   [
+    "“The team is working day and night.”",
+    "She reads it as: on track."
+   ],
+   [
+    "“The 30th is at risk. Here is why, and here is the new date.”",
+    "She has twenty days to move her side."
+   ]
+  ]
+ },
+ "silence-after-questions": {
+  "beat": 11,
+  "q": "You’re Tom. Nobody has a question. What do you do?",
+  "ans": 0,
+  "opts": [
+   [
+    "Give them two minutes in pairs, then ask each pair for one risk.",
+    "A small question has a safe place to land."
+   ],
+   [
+    "Say “Great!” and move on.",
+    "You leave with a yes that nobody gave."
+   ],
+   [
+    "Ask again: “Really? Nobody?”",
+    "Now the quiet has an audience, too."
+   ]
+  ]
+ },
+ "may-be-difficult": {
+  "beat": 11,
+  "q": "“June may be difficult.” You’re Rachel. What do you ask?",
+  "ans": 1,
+  "opts": [
+   [
+    "Can you try very hard for June?",
+    "He has to say no a second time. He will say it more softly."
+   ],
+   [
+    "What month would be comfortable for you?",
+    "He can tell you the truth without saying no."
+   ],
+   [
+    "So, is that a yes or a no?",
+    "He will find something polite. It won’t be an answer."
+   ]
+  ]
+ },
+ "praise-the-team": {
+  "beat": 11,
+  "q": "You designed it, and Omar fixed the payments. Your boss asks how it went. What do you say?",
+  "ans": 2,
+  "opts": [
+   [
+    "Oh, it was all the team.",
+    "It is repeated upstairs, word for word."
+   ],
+   [
+    "I did most of it, honestly.",
+    "They hear the claim, and they wonder about Omar."
+   ],
+   [
+    "Omar fixed the payments. I designed the whole flow, and I’m proud of it.",
+    "Everybody gets credit. So do you."
+   ]
+  ]
+ },
+ "bosss-face": {
+  "beat": 10,
+  "q": "Your boss says thirty. The slide says thirteen. The client is writing. What do you do?",
+  "ans": 0,
+  "opts": [
+   [
+    "Shall I put page four up? It has the exact number.",
+    "The number is fixed, and nobody lost anything."
+   ],
+   [
+    "Sorry, it’s thirteen, not thirty.",
+    "The number is right. Your boss is standing in the cold."
+   ],
+   [
+    "Nothing. Tell him tonight.",
+    "The client goes home with the wrong number."
+   ]
+  ]
+ },
+ "dinner-first": {
+  "beat": 9,
+  "q": "Course nine. Your host asks what your father did. You fly tomorrow. What do you do?",
+  "ans": 1,
+  "opts": [
+   [
+    "Answer quickly, and ask about the contract.",
+    "He learns that you are in a hurry. That is all he learns."
+   ],
+   [
+    "Tell him a real story about your father.",
+    "He is finding out who he would be signing with."
+   ],
+   [
+    "Check your phone, politely, under the table.",
+    "He saw it."
+   ]
+  ]
+ },
+ "that-is-wrong": {
+  "beat": 8,
+  "q": "You’re Jonas. The part has a mistake, and Emily is new. What do you say?",
+  "ans": 0,
+  "opts": [
+   [
+    "The shape is good. This edge will crack. Fix that, and it’s excellent.",
+    "She knows what is right, what to fix, and that you want it to work."
+   ],
+   [
+    "That is wrong.",
+    "She hears it about herself."
+   ],
+   [
+    "It’s great! Maybe look at the edge sometime?",
+    "She thinks that she is finished."
+   ]
+  ]
+ },
+ "compliment-he-didnt-trust": {
+  "beat": 11,
+  "q": "You’re Lisa. Felix did strong work, and big praise makes him suspicious. What do you say?",
+  "ans": 2,
+  "opts": [
+   [
+    "You’re a rock star!",
+    "He wonders what you want."
+   ],
+   [
+    "Nothing. Good work is his job.",
+    "He wonders if anybody noticed."
+   ],
+   [
+    "Page six changed the client’s mind. That was you.",
+    "He can check it. So he believes it."
+   ]
+  ]
+ },
+ "plan-before-the-plan": {
+  "beat": 9,
+  "q": "Kyle wants to start. Katrin wants to plan. How do you get them moving?",
+  "ans": 1,
+  "opts": [
+   [
+    "Vote on it.",
+    "Half the team loses on the first day."
+   ],
+   [
+    "Agree on what must be right the first time, and what you can fix later.",
+    "Each of them gets the part that worries them."
+   ],
+   [
+    "Start quietly, and tell Katrin later.",
+    "She will find out, and then nothing is quick."
+   ]
+  ]
+ },
+ "how-are-you": {
+  "beat": 7,
+  "q": "“Hey, how are you?” Steve hasn’t slowed down. What do you say?",
+  "ans": 0,
+  "opts": [
+   [
+    "Good, you?",
+    "It is a hello, and you said hello back."
+   ],
+   [
+    "Honestly, I slept badly.",
+    "He likes you. He is also late, and now he is stuck."
+   ],
+   [
+    "Why do you ask?",
+    "He was only being friendly."
+   ]
+  ]
+ },
+ "leaving-at-five": {
+  "beat": 10,
+  "q": "You’re finished at five. Your team stays on. What do you do?",
+  "ans": 2,
+  "opts": [
+   [
+    "Leave quietly, so nobody notices.",
+    "They notice."
+   ],
+   [
+    "Stay until six and look busy.",
+    "You lose an hour, and nobody gains one."
+   ],
+   [
+    "Say where the work is, who has it next, and when you’re back.",
+    "They hear that you care, and that you are going."
+   ]
+  ]
+ },
+ "we-will-consider": {
+  "beat": 13,
+  "q": "“We will consider it.” You’re Jessica. What do you ask?",
+  "ans": 1,
+  "opts": [
+   [
+    "When can we sign?",
+    "He has already said no. Now he has to say it again."
+   ],
+   [
+    "What would have to change for this to work for you?",
+    "He can point to the real problem."
+   ],
+   [
+    "Is that a no?",
+    "It was. You have made him say it."
+   ]
+  ]
+ },
+ "meeting-after-meeting": {
+  "beat": 8,
+  "q": "Your idea goes to the group on Thursday. It’s Monday. What do you do?",
+  "ans": 0,
+  "opts": [
+   [
+    "Get a coffee with each person who might worry.",
+    "On Thursday, nobody is surprised."
+   ],
+   [
+    "Polish the slides.",
+    "They will look very nice while nobody decides."
+   ],
+   [
+    "Save it, so it lands with energy.",
+    "It lands. Then they go away to discuss it."
+   ]
+  ]
+ },
+ "reading-the-air": {
+  "beat": 9,
+  "q": "Everyone is staying late, and they say that everything is fine. What do you do?",
+  "ans": 2,
+  "opts": [
+   [
+    "Go home. They said it’s fine.",
+    "They were hoping you would notice."
+   ],
+   [
+    "Ask the whole room what’s going on.",
+    "Now somebody has to say it in public."
+   ],
+   [
+    "Ask one person, quietly, what you missed.",
+    "One window is enough."
+   ]
+  ]
+ },
+ "unasked-question": {
+  "beat": 9,
+  "q": "You didn’t understand the request, and she’s in a hurry. What do you say?",
+  "ans": 1,
+  "opts": [
+   [
+    "“Yes.” Then you work it out alone.",
+    "She thinks that you understood."
+   ],
+   [
+    "“Let me say it back.” Then you say it back.",
+    "It takes ten seconds, and it can save nine days."
+   ],
+   [
+    "“Sorry, I didn’t understand anything.”",
+    "Honest. She doesn’t know where to start again."
+   ]
+  ]
+ },
+ "perfect-and-late": {
+  "beat": 10,
+  "q": "It’s day two, and your design is still ugly. What do you do?",
+  "ans": 0,
+  "opts": [
+   [
+    "Show it, and say it’s rough.",
+    "They can still change the direction with you."
+   ],
+   [
+    "Wait until it’s beautiful.",
+    "They decide without you, on Tuesday."
+   ],
+   [
+    "Tell them it’s going well.",
+    "They picture something, and it isn’t this."
+   ]
+  ]
+ },
+ "oldest-speaks-first": {
+  "beat": 9,
+  "q": "The director likes it, and the room has gone quiet. You’re leading. What do you ask?",
+  "ans": 1,
+  "opts": [
+   [
+    "Does everybody agree?",
+    "They do. They always will."
+   ],
+   [
+    "One risk each, please. Mina, would you start?",
+    "It is a task now, and she can do a task."
+   ],
+   [
+    "Mina, do you disagree with the director?",
+    "That door leads outside."
+   ]
+  ]
+ },
+ "boss-dinner": {
+  "beat": 7,
+  "q": "You’re Mister Kang, and you want to treat your American team. What do you say?",
+  "ans": 2,
+  "opts": [
+   [
+    "Team dinner tonight! Everybody comes!",
+    "They hear an order, and they call the babysitter."
+   ],
+   [
+    "Nothing. They’re always busy.",
+    "They never find out that you wanted to."
+   ],
+   [
+    "Lunch next Thursday. I’m paying. Come if you can.",
+    "They hear a present."
+   ]
+  ]
+ },
+ "correcting-a-senior": {
+  "beat": 6,
+  "q": "Earl’s drawing is four inches off. He has done this for forty years. What do you say?",
+  "ans": 0,
+  "opts": [
+   [
+    "I get four inches short here. Am I reading it right?",
+    "You give him the fact, and he does the correcting."
+   ],
+   [
+    "Earl, you made a mistake.",
+    "He is right to check it. He is also annoyed."
+   ],
+   [
+    "Nothing. He must have a reason.",
+    "The beam won’t care how long he has done this."
+   ]
+  ]
+ },
+ "title-on-the-card": {
+  "beat": 9,
+  "q": "He gives you his card with both hands. What do you do?",
+  "ans": 1,
+  "opts": [
+   [
+    "Put it in your back pocket, and say “Got it.”",
+    "He watches where it goes."
+   ],
+   [
+    "Take it with both hands, read it, and ask about it.",
+    "You have just met him, properly."
+   ],
+   [
+    "Say, “I’m not really a card person.”",
+    "He is still holding it."
+   ]
+  ]
+ }
+}

@@ -1,6 +1,6 @@
 "use client";
 /** The films' home: one big film to play now, then a row for each chapter. */
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Check, Play } from "lucide-react";
 import { Film, type FilmData, type FilmInfo } from "./Film";
 
@@ -11,6 +11,14 @@ const mins = (s: number) => `${Math.round(s / 60)} min`;
 export function Watch({ films, load, src, poster, seen = [], onSeen }: { films: FilmInfo[]; load: (f: FilmInfo) => Promise<FilmData>; src: Src; poster: Record<string, string>; seen?: string[]; onSeen?: (id: string) => void }) {
   const [film, setFilm] = useState<FilmData | null>(null);
   const setOpen = (i: number) => void load(films[i]).then(setFilm, () => {}); // no signal: stay on the list
+  // A shared clip opens its own film (?film=…), once.
+  const linked = useRef(false);
+  useEffect(() => {
+    if (linked.current) return;
+    linked.current = true;
+    const f = films.find((x) => x.id === new URLSearchParams(location.search).get("film"));
+    if (f) void load(f).then(setFilm, () => {});
+  }, [films, load]);
   const at = Math.max(0, films.findIndex((f) => !seen.includes(f.id)));
   const lead = films[at];
   const chapters = [...new Set(films.map((f) => f.chapter))];

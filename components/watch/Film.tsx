@@ -7,11 +7,15 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Pause, Play, RotateCcw, RotateCw, X } from "lucide-react";
 import { Graphic, type Gfx } from "./Graphic";
 import { Weather, type Sky } from "./Weather";
+import { Ask } from "./Ask";
+import { Share } from "./Share";
 
 export interface Beat { s: number; d: number; v: string; t: string; i: string | null; g: Gfx | null }
 /** What the list of films knows about one; the beats come in the film's own file, when it is opened. */
-export interface FilmInfo { id: string; n: number; title: string; line: string; level: string; chapter: string; poster?: string; dur: number }
-export interface FilmData extends FilmInfo { focus?: Record<string, string>; fx?: Record<string, Sky>; sources?: string[]; note?: string; beats: Beat[] }
+export interface FilmInfo { id: string; n: number; title: string; line: string; level: string; chapter: string; poster?: string; dur: number; clip?: boolean; asks?: boolean }
+/** "What would you say?": the film waits at `s` for a pick. Each option is [the line, how it is read here]. */
+export interface Question { s: number; q: string; opts: [string, string][]; ans: number }
+export interface FilmData extends FilmInfo { focus?: Record<string, string>; fx?: Record<string, Sky>; sources?: string[]; note?: string; ask?: Question; beats: Beat[] }
 type Src = { audio: (id: string) => string; whole?: (id: string) => Promise<string>; img: (key: string) => string };
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
@@ -25,17 +29,30 @@ export function Film({ film, next, src, back = "All films", onClose, onNext, onS
   const [on, setOn] = useState(false);
   const [rate, setRate] = useState(1);
   const [ended, setEnded] = useState(false);
+  const [asking, setAsking] = useState(false);
+  const asked = useRef(false);
   const [track] = useState(() => src.audio(film.id));
 
   useEffect(() => {
     let raf = 0;
+    let was = 0;
     const tick = () => {
-      if (el.current) setT(el.current.currentTime);
+      if (el.current) {
+        const now = el.current.currentTime;
+        // Only when it plays into the moment: not on a jump, and never while the screen is off (someone is listening in the car).
+        if (film.ask && !asked.current && was < film.ask.s && now >= film.ask.s && now - was < 0.6) {
+          asked.current = true;
+          el.current.pause();
+          setAsking(true);
+        }
+        was = now;
+        setT(now);
+      }
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, []);
+  }, [film]);
   useEffect(() => {
     el.current?.play().catch(() => {}); // the tap that opened it usually allows this; if not, the play button is there
     if ("mediaSession" in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: film.title, artist: "BizzingPath" });
@@ -43,6 +60,7 @@ export function Film({ film, next, src, back = "All films", onClose, onNext, onS
 
   const toggle = useCallback(() => {
     const a = el.current!;
+    setAsking(false);
     if (a.paused) void a.play().catch(() => {});
     else a.pause();
   }, []);
@@ -50,6 +68,7 @@ export function Film({ film, next, src, back = "All films", onClose, onNext, onS
     const a = el.current!;
     const at = Math.min(film.dur - 0.1, Math.max(0, to));
     setEnded(false);
+    setAsking(false);
     if (at < 1 || !src.whole || track.startsWith("blob:") || a.src.startsWith("blob:")) { a.currentTime = at; return; }
     // Not every host lets a track be entered in the middle: take it whole, then jump.
     void src.whole(film.id).then((url) => {
@@ -64,7 +83,7 @@ export function Film({ film, next, src, back = "All films", onClose, onNext, onS
   }, [film, src, track]);
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
-      if (e.key === " ") { e.preventDefault(); toggle(); }
+      if (e.key === " " && !(e.target as HTMLElement).closest("button")) { e.preventDefault(); toggle(); }
       else if (e.key === "ArrowRight") seek(el.current!.currentTime + 10);
       else if (e.key === "ArrowLeft") seek(el.current!.currentTime - 10);
       else if (e.key === "Escape") onClose();
@@ -92,7 +111,8 @@ export function Film({ film, next, src, back = "All films", onClose, onNext, onS
 
       <button type="button" onClick={toggle} aria-label={on ? "Pause" : "Play"} className="absolute inset-0 z-10 cursor-default focus-visible:outline-none" tabIndex={-1} />
 
-      {!ended && (
+      {asking && film.ask && <Ask ask={film.ask} onGo={toggle} />}
+      {!ended && !asking && (
         <div className="pointer-events-none absolute inset-x-0 bottom-[158px] top-[68px] z-10 mx-auto flex max-w-[1040px] flex-col px-5 lg:px-10">
           <div className="flex min-h-0 flex-1 flex-col justify-center">{g && <Graphic key={`${at > 0 && same(film.beats[at - 1].g, g) ? firstOf(film, at) : at}`} g={g} film={film} text={b.t} p={Math.min(1, Math.max(0, (t - b.s) / b.d))} />}</div>
           {!(g && SAYS_IT.has(g.k)) && <Caption key={at} text={b.t} p={(t - b.s) / b.d} />}
@@ -106,6 +126,7 @@ export function Film({ film, next, src, back = "All films", onClose, onNext, onS
           <div className="flex flex-wrap gap-3">
             {next && <button type="button" onClick={onNext} className="inline-flex min-h-14 items-center gap-3 rounded-control bg-accent px-6 text-left font-bold text-accent-ink"><Play size={20} fill="currentColor" aria-hidden />{next.title}</button>}
             <button type="button" onClick={() => { seek(0); toggle(); }} className="min-h-14 rounded-control bg-surface-muted px-6 font-bold">Play again</button>
+            {film.clip && <Share film={film} />}
             <button type="button" onClick={onClose} className="min-h-14 rounded-control bg-surface-muted px-6 font-bold">{back}</button>
           </div>
         </div>

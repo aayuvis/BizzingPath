@@ -4,7 +4,7 @@ import { Play } from "lucide-react";
 import { asset } from "@/lib/base";
 import { useKey } from "@/lib/lesson/state";
 
-export interface FilmCard { id: string; n: number; title: string; poster: string; dur: number }
+export interface FilmCard { id: string; n: number; title: string; line: string; poster: string; dur: number }
 
 /** Today's film: the first one not seen yet. */
 export function WatchCard({ films }: { films: FilmCard[] }) {

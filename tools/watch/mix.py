@@ -4,6 +4,7 @@
     python3 tools/watch/mix.py <films.json> <clips dir> <out dir>
 Writes <out>/<id>.mp3 and <out>/film/<id>.json (beats with start and length, pictures resolved), and puts each film in its place in
 <out>/films.json, the list. Films already there stay. No samples, no licences.
+    python3 tools/watch/mix.py asks <out dir>   puts asks.json (the "what would you say?" choices) into films already mixed
 """
 import fcntl, json, os, subprocess, sys, concurrent.futures as cf
 import numpy as np
@@ -133,15 +134,28 @@ def film(e, clips, out):
     return {**{k: e[k] for k in ('id', 'n', 'title', 'line', 'level', 'chapter', 'poster', 'fx', 'focus', 'sources', 'note') if k in e}, 'dur': round(total, 2), 'beats': beats}
 
 
+ASKS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'asks.json')))
+
+
+def ask(f):
+    """The film stops just before the beat that answers the question."""
+    a = ASKS.get(f['id'])
+    return {**f, 'ask': {'s': round(f['beats'][a['beat']]['s'] - .2, 2), **{k: a[k] for k in ('q', 'opts', 'ans')}}} if a else f
+
+
 ROWS = ['Clarity and Communication', 'What the Research Says', 'Crossed Wires', 'Power', 'Boardroom Fiction', 'Strategy and Legacy', 'The American Decoder', 'Execution', 'Say It So It Lands',
         'Network Effect', 'The Promotion Game', 'Personal Brand', 'Leading Americans', 'In the Room', 'The Numbers Room', 'Outside the Office']
 
 if __name__ == '__main__':
+    if sys.argv[1] == 'asks':
+        for i in ASKS:
+            p = os.path.join(sys.argv[2], 'film', i + '.json'); f = ask(json.load(open(p))); json.dump(f, open(p, 'w'), ensure_ascii=False)
+        sys.exit(print(len(ASKS), 'films ask'))
     src, clips, out = sys.argv[1:4]; os.makedirs(os.path.join(out, 'film'), exist_ok=True)
     films = json.load(open(src))
     with cf.ProcessPoolExecutor(os.cpu_count()) as ex:
         done = list(ex.map(film, films, [clips] * len(films), [out] * len(films)))
-    for f in done: json.dump(f, open(os.path.join(out, 'film', f['id'] + '.json'), 'w'), ensure_ascii=False)
+    for f in done: json.dump(ask(f), open(os.path.join(out, 'film', f['id'] + '.json'), 'w'), ensure_ascii=False)
     with open(os.path.join(out, 'films.json'), 'a+') as p:
         fcntl.flock(p, fcntl.LOCK_EX); p.seek(0); have = {f['id']: f for f in json.loads(p.read() or '[]')}
         have.update({f['id']: {k: f[k] for k in ('id', 'n', 'title', 'line', 'level', 'chapter', 'poster', 'dur')} for f in done})

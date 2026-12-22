@@ -4,7 +4,7 @@ import { markWatched, useKey } from "@/lib/lesson/state";
 import type { FilmData, FilmInfo } from "./Film";
 import { Watch } from "./Watch";
 
-const loadFilm = (f: FilmInfo) => fetch(`${asset(`/watch/film/${f.id}.json`)}?${f.dur}`).then((r) => r.json() as Promise<FilmData>);
+const loadFilm = (f: FilmInfo) => fetch(`${asset(`/watch/film/${f.id}.json`)}?${f.dur}-${f.asks ? "ask" : ""}`).then((r) => r.json() as Promise<FilmData>).then((d) => ({ ...d, clip: f.clip }));
 
 /** The films in the app: what has been seen is kept on this device. */
 export function WatchView({ films }: { films: FilmInfo[] }) {
