@@ -9,7 +9,7 @@
  *   bp_profile     profiles (onboarding taps, start shape, plan)
  *   bp_skip        "find my start" was skipped
  *   bp_heard       lessons played in drive mode
- *   bp_daily       the Daily: each day's picks and self-ratings
+ *   bp_feed        Your 4 minutes: card ids dealt, right or missed (bp_daily: the game it replaced)
  *   bp_watched     films seen to the end
  *   bp_used        films seen: when, and whether the line was used at work (a tap)
  *   bp_accent      accent coach: words said well, ear-drill bests (never a recording)
@@ -19,9 +19,10 @@
  */
 import { useSyncExternalStore } from "react";
 import { EMPTY, type AccentLog } from "../accent/plan";
+import { EMPTY_FEED, type FeedLog } from "../feed";
 
 const EVT = "bp-store";
-export const KEYS = ["bp_lens", "bp_at", "bp_lessons", "bp_phrases", "bp_challenges", "bp_checkpoints", "bp_drills", "bp_hooks", "bp_activity", "bp_profile", "bp_skip", "bp_heard", "bp_daily", "bp_watched", "bp_used", "bp_accent", "bp_coach", "bp_dress"] as const;
+export const KEYS = ["bp_lens", "bp_at", "bp_lessons", "bp_phrases", "bp_challenges", "bp_checkpoints", "bp_drills", "bp_hooks", "bp_activity", "bp_profile", "bp_skip", "bp_heard", "bp_daily", "bp_feed", "bp_watched", "bp_used", "bp_accent", "bp_coach", "bp_dress"] as const;
 
 const raw = (k: string) => {
   try {
@@ -134,18 +135,11 @@ export const markHeard = (ids: string[]) => write("bp_heard", [...new Set([...re
 
 export const skipStart = () => write("bp_skip", 1);
 
-// ── the Daily ────────────────────────────────────────────────
-export interface DailyDay {
-  picks: boolean[]; // read the line the way it is read here
-  comeback?: 0 | 1 | 2; // froze, nearly, had it — their own rating
-  done?: boolean;
-}
-export type DailyLog = Record<string, DailyDay>;
-export function saveDaily(day: number, patch: Partial<DailyDay>) {
-  const all = read<DailyLog>("bp_daily", {});
-  const keep = Object.fromEntries(Object.entries(all).filter(([d]) => Number(d) > day - 90));
-  write("bp_daily", { ...keep, [day]: { ...(keep[day] ?? { picks: [] }), ...patch } });
-}
+// ── Your 4 minutes ───────────────────────────────────────────
+export const saveFeed = (f: (l: FeedLog) => FeedLog) => {
+  const was = read<FeedLog>("bp_feed", EMPTY_FEED), now = f(was);
+  if (now !== was) write("bp_feed", now);
+};
 
 // ── hook answers ─────────────────────────────────────────────
 export const getHook = (packId: string): string | null => read<Record<string, string>>("bp_hooks", {})[packId] ?? null;

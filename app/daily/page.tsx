@@ -1,7 +1,8 @@
-import { DailyPlayer } from "@/components/daily/DailyPlayer";
+import { Feed } from "@/components/feed/Feed";
+import { feedFilms } from "@/lib/films";
 
-export const metadata = { title: "The Daily" };
+export const metadata = { title: "Your 4 minutes" };
 
 export default function DailyPage() {
-  return <DailyPlayer />;
+  return <Feed films={feedFilms()} />;
 }

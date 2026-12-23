@@ -2,46 +2,13 @@ import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { loadPath } from "../../lib/content/load";
 import { LENSES } from "../../lib/content/schemas";
-import { beatsOf, buildDaily, comebackOf, LINES, poolFor } from "../../lib/daily";
+import { beatsOf, comebackOf, poolFor } from "../../lib/daily";
 import { clipId, clipsOf } from "../../lib/speech/clips";
 
 // What each kind of person plays from: contributors, then people who lead.
 const paths = LENSES.flatMap((l) => [poolFor(loadPath(l), 1), poolFor(loadPath(l), 3)]);
 
-describe("the Daily", () => {
-  it("is full for every country, every day for four months, and never says a thing the lesson doesn't", () => {
-    for (const path of paths) {
-      const by = Object.fromEntries(path.map((p) => [p.id, p]));
-      for (let d = 20000; d < 20120; d++) {
-        const x = buildDaily(path, d);
-        expect(x.lines).toHaveLength(LINES);
-        for (const l of x.lines) {
-          const pair = by[l.packId].beforeAfter.find((b) => b.after === l.better)!;
-          expect(l.text).toBe(l.lands ? pair.after : pair.before);
-          expect(l.better).toBe(pair.after);
-        }
-        const lands = x.lines.filter((l) => l.lands).length;
-        expect(lands === 3 || lands === 4).toBe(true); // always guessing one side never wins
-        expect(x.comeback!.good.length).toBeGreaterThan(5);
-        expect(x.story.beats.join(" ")).toBe(by[x.story.packId].story.body.join(" ").replace(/\s+/g, " "));
-      }
-    }
-  });
-  it("is the same all day whatever the plan's order, and different tomorrow; no line twice in a week", () => {
-    const p = paths[0];
-    expect(buildDaily([...p].reverse(), 20500)).toEqual(buildDaily(p, 20500));
-    const len = p.flatMap((x) => x.beforeAfter).length;
-    for (let d = 20500; d < 20560; d++) expect(buildDaily(p, d).lines[0].text).not.toBe(buildDaily(p, d + 1).lines[0].text);
-    expect(len).toBeGreaterThan(80);
-  });
-  it("leaves out private lessons, whole lessons under legal review, visas and politics", () => {
-    for (const path of paths) for (let d = 0; d < 120; d++) {
-      const x = buildDaily(path, d);
-      const used = [...x.lines.map((l) => l.packId), x.comeback!.packId, x.story.packId];
-      for (const id of used) expect(path.find((p) => p.id === id)!.privateScreens, id).toBeFalsy();
-      expect(JSON.stringify([x.lines, x.comeback, x.story])).not.toMatch(/\bvisas?\b|sponsorship|immigration|trade war/i);
-    }
-  });
+describe("cut from the lessons", () => {
   it("a colleague's face fits the lesson's own words and never changes", () => {
     for (const p of paths.flat()) {
       const c = comebackOf(p);

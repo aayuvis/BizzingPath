@@ -216,6 +216,7 @@ The Word Lab banks are specified (sizes, examples) in `docs/01-framework.md` but
 3. **Watch**: the audio films (owner, Dec 2026): 2–5 minutes, one idea each.
 4. **Practice**: Americanize Your English (`/accent`: words, ear drills, record and compare; owner, Dec 2026), all role-plays (filter by level/law/scenario), Rewrite tool, Word Lab, tools library.
    - **Understand the US** (`/usa`; owner, 22 Dec 2026): a map of twelve work regions (what to expect, avoid, how to fit in, city by city) each region also has “At work” and its cities; the same moment said in five places; 28 business basics; the work year; ten industries. Content in `lib/usa.ts` and `lib/usa-work.ts`; not yet read by someone from each region.
+   - **Your 4 minutes** (`/daily`; owner, 23 Dec 2026; replaces the daily drill game): a full-screen feed that ends. Twelve cards: 8 to do, 1 clip, 2 to read, 1 line to use. “12 more” up to 48 a day, then it is over. Dealt on the device by country and level from what the app already holds (`lib/feed.ts`); a miss comes back after three days. No streaks, no autoplaying next, no counts of others. The clip is always followed by a question about it.
    - **Founder’s notes** (`/notes`; owner, 22 Dec 2026): the founders’ own words in `lib/founders.ts`, one a day on Today. Never names an employer, a colleague or an HR matter. More founders to come.
 5. **Tomorrow**: "I have something big tomorrow."
 6. **Me**: Presence Profile, lens (with secondary lens), progress, My Phrases, settings, subscription, data export/delete.

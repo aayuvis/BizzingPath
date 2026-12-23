@@ -1,6 +1,6 @@
 import { Page } from "@/components/shell/Page";
 import { Photo } from "@/components/shell/Hero";
-import { films } from "@/lib/films";
+import { feedFilms, films } from "@/lib/films";
 import { WatchCard } from "@/components/watch/WatchCard";
 import { UsedIt } from "@/components/watch/UsedIt";
 import { TodayView } from "@/components/today/TodayView";
@@ -12,7 +12,7 @@ export default function Today() {
   const list = films().map(({ id, n, title, line, poster, dur }) => ({ id, n, title, line, poster: poster!, dur }));
   return (
     <Page>
-      <TodayView film={<><UsedIt films={list} /><WatchCard films={list} /></>} photo={<Photo name="photo-today" className="object-[70%_20%]" />} />
+      <TodayView films={feedFilms()} film={<><UsedIt films={list} /><WatchCard films={list} /></>} photo={<Photo name="photo-today" className="object-[70%_20%]" />} />
     </Page>
   );
 }

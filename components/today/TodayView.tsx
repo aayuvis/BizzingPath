@@ -7,12 +7,13 @@ import { buttonClass, ButtonLink, Stat } from "@/components/ui/Button";
 import { Inline } from "@/components/content/Inline";
 import { CheckpointScale } from "@/components/lesson/LessonPlayer";
 import { AccentCard } from "@/components/accent/AccentCard";
-import { DailyHero } from "@/components/daily/DailyHero";
+import { FeedHero } from "@/components/feed/FeedHero";
 import { NoteCard } from "@/components/founders/NotesView";
 import { PresencePanel } from "@/components/presence/PresenceMap";
 import { UsaCard } from "@/components/usa/UsaCard";
 import type { LessonPack } from "@/lib/content/schemas";
-import { challengeOutcome, DRILL_DAYS, useKey, type Challenge, type CheckpointRating, type DailyLog, type DrillSet, type Lessons } from "@/lib/lesson/state";
+import { cardsDone, EMPTY_FEED, ROUND, type FeedFilm, type FeedLog } from "@/lib/feed";
+import { challengeOutcome, DRILL_DAYS, useKey, type Challenge, type CheckpointRating, type DrillSet, type Lessons } from "@/lib/lesson/state";
 import { buildSteps } from "@/lib/lesson/steps";
 import { useEvidence, useProfile } from "@/lib/profile";
 import { compose, MOMENT_META, MOMENTS, type Moment, type Session } from "@/lib/sessions/compose";
@@ -36,12 +37,12 @@ function useStartGate(): boolean {
   return profile !== undefined && skip !== null && !go;
 }
 
-export function TodayView({ photo, film }: { photo: ReactNode; film: ReactNode }) {
+export function TodayView({ photo, film, films }: { photo: ReactNode; film: ReactNode; films: FeedFilm[] }) {
   const open = useStartGate();
   const s = usePath();
   const lessons = useKey<Lessons>("bp_lessons", {}) ?? {};
   const heard = useKey<string[]>("bp_heard", []) ?? [];
-  const daily = useKey<DailyLog>("bp_daily", {}) ?? {};
+  const feed = useKey<FeedLog>("bp_feed", EMPTY_FEED);
   const ev = useEvidence();
   const profile = useProfile();
   if (!open || !s.ready)
@@ -55,7 +56,7 @@ export function TodayView({ photo, film }: { photo: ReactNode; film: ReactNode }
   const prog = lessons[cur.id];
   const steps = buildSteps(cur).length;
   const pct = prog && !prog.done ? Math.round((prog.step / steps) * 100) : Math.round(((at.cardsDone + at.quizDone) / (cur.cards.length + cur.quiz.length + 1)) * 100);
-  const played = !!daily[day]?.done;
+  const played = cardsDone(feed?.days[day]) >= ROUND;
   const allDone = learned === path.length;
 
   const queue = driveQueue(path, at, heard);
@@ -68,7 +69,7 @@ export function TodayView({ photo, film }: { photo: ReactNode; film: ReactNode }
   return (
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1.25fr_1fr] lg:items-start">
       <div className="flex min-w-0 flex-col gap-4">
-        <DailyHero path={path} day={day} />
+        <FeedHero path={path} day={day} films={films} />
 
         <section className="relative isolate flex min-h-[300px] flex-col justify-end overflow-hidden rounded-card bg-surface p-5 lg:p-7">
           {photo}

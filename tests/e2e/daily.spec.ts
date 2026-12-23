@@ -1,62 +1,104 @@
-import { readdirSync } from "node:fs";
 import { test, expect, type Page } from "@playwright/test";
 
-const log = (page: Page) => page.evaluate(() => Object.values(JSON.parse(localStorage.getItem("bp_daily") ?? "{}"))[0] as { picks: boolean[]; comeback?: number; done?: boolean });
+type Log = { days: Record<string, { rounds: string[][]; marks: Record<string, number>; at: number }>; missed: Record<string, number> };
+const log = async (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem("bp_feed") ?? "null") as Log);
+const day = async (page: Page) => Object.values((await log(page)).days)[0];
+const now = (page: Page) => page.locator("section[data-now]");
 test.beforeEach(async ({ context }) => {
   await context.addInitScript(() => localStorage.getItem("bp_skip") ?? localStorage.setItem("bp_skip", "1"));
 });
 
-test("the Daily starts on Today, plays through, keeps its place, and is done once", async ({ page }) => {
+/** Do whatever this card asks for, and move on. */
+async function play(page: Page, n: number) {
+  const at = now(page);
+  await expect(at).toHaveAttribute("aria-label", `Card ${n} of 12`);
+  const kind = await at.getAttribute("data-kind");
+  const tap = (name: string | RegExp) => at.getByRole("button", { name }).first().click();
+  if (kind === "pair") { await tap("Lands"); await tap("Next"); }
+  else if (["quiz", "ask", "saying", "ear", "region"].includes(kind!)) { await at.locator('[data-key="1"]').click(); await tap("Next"); }
+  else if (kind === "talk") { await tap(/Answer out loud/); await tap("I’ve answered"); await tap("Nearly"); }
+  else if (kind === "story") { for (let i = 0; i < 25 && (await at.getByRole("status").count()) === 0; i++) await at.locator("[data-next]").first().click(); await tap("Next"); }
+  else if (kind === "word") await page.keyboard.press("ArrowDown"); // a card can always be passed
+  else await at.locator("[data-next]").first().click();
+  return kind;
+}
+
+test("the first card is live on Today; a round of twelve plays through, keeps its place, ends, and offers twelve more", async ({ page }) => {
+  test.setTimeout(60_000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/today");
+  await expect(page.getByRole("heading", { name: "Your 4 minutes" })).toBeVisible();
   await page.getByRole("button", { name: "Lands", exact: true }).click();
   await page.waitForURL(/\/daily/);
-  await expect(page.getByText(/^(Good read|Not here)\.$/)).toBeVisible();
-  await page.getByRole("button", { name: "Next", exact: true }).click();
-  await page.getByRole("button", { name: "Falls flat", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Next", exact: true })).toBeVisible();
+  await expect(now(page).getByRole("status")).toBeVisible();
+  await now(page).getByRole("button", { name: "Next" }).click();
+  const kinds: (string | null)[] = [];
+  for (let n = 2; n <= 5; n++) kinds.push(await play(page, n));
   // Leaving loses nothing.
+  await expect.poll(async () => (await day(page)).at).toBe(5);
   await page.goto("/today");
   await page.getByRole("link", { name: "Carry on" }).click();
-  for (let i = 2; i < 7; i++) {
-    await page.getByRole("button", { name: i % 2 ? "Lands" : "Falls flat", exact: true }).click();
-    await page.getByRole("button", { name: "Next", exact: true }).click();
-  }
-  await page.getByRole("button", { name: /Answer out loud/ }).click();
-  await page.getByRole("button", { name: "I’ve answered" }).click();
-  await expect(page.getByText("What lands")).toBeVisible();
-  await page.getByRole("button", { name: "Nearly" }).click();
-  for (let i = 0; i < 20 && !(await page.getByRole("button", { name: "Finish" }).isVisible()); i++) await page.getByRole("button", { name: /^(Go on|So\?)$/ }).click();
-  await page.getByRole("button", { name: "Finish" }).click();
-  await expect(page.getByText("Done for today")).toBeVisible();
-  const d = await log(page);
-  expect(d.picks).toHaveLength(7);
-  expect(d).toMatchObject({ comeback: 1, done: true });
-  await page.goto("/today");
-  await expect(page.getByRole("heading", { name: "Done for today" })).toBeVisible();
+  for (let n = 6; n <= 12; n++) kinds.push(await play(page, n));
+  expect(kinds.slice(1, 3)).toEqual(["clip", "ask"]);
+  await expect(page.getByRole("heading", { name: "Done. Go use one." })).toBeVisible();
+  await expect.poll(async () => (await day(page)).at).toBe(12);
+  await page.getByRole("button", { name: "12 more" }).click();
+  await expect(now(page)).toHaveAttribute("aria-label", "Card 1 of 12");
+  expect((await day(page)).rounds).toHaveLength(2);
   expect(errors).toEqual([]);
 });
 
-test("a card can be swiped", async ({ page }) => {
+test("a line can be pushed; a nudge is not a choice; the wrong one is kept to come back", async ({ page }) => {
   await page.goto("/daily");
-  const card = page.locator(".cursor-grab");
+  const card = now(page).locator('[data-card="pair"]');
   const b = (await card.boundingBox())!;
-  await page.mouse.move(b.x + b.width / 2, b.y + 60);
-  await page.mouse.down();
-  await page.mouse.move(b.x + b.width / 2 + 30, b.y + 60); // a nudge is not a choice
-  await page.mouse.up();
-  await expect(page.getByRole("button", { name: "Next", exact: true })).toBeHidden();
-  await page.mouse.move(b.x + b.width / 2, b.y + 60);
-  await page.mouse.down();
-  await page.mouse.move(b.x + b.width / 2 + 150, b.y + 60, { steps: 5 });
-  await page.mouse.up();
-  await expect(page.getByRole("button", { name: "Next", exact: true })).toBeVisible();
-  expect((await log(page)).picks).toHaveLength(1);
+  const x = b.x + b.width / 2, y = b.y + b.height / 2;
+  const push = async (dx: number) => { await page.mouse.move(x, y); await page.mouse.down(); await page.mouse.move(x + dx, y, { steps: 5 }); await page.mouse.up(); };
+  await push(30);
+  await expect(now(page).getByRole("status")).toHaveCount(0);
+  await push(150);
+  await expect(now(page).getByRole("status")).toBeVisible();
+  const l = await log(page), d = Object.values(l.days)[0], id = d.rounds[0][0];
+  expect([0, 1]).toContain(d.marks[id]);
+  expect(id in l.missed).toBe(d.marks[id] === 0);
+});
+
+test("the keyboard plays it: arrows push, move on and go back; Escape leaves", async ({ page }) => {
+  await page.goto("/daily");
+  await expect(now(page)).toHaveAttribute("aria-label", "Card 1 of 12");
+  await page.keyboard.press("ArrowRight");
+  await expect(now(page).getByRole("status")).toBeVisible();
+  await page.keyboard.press("ArrowDown");
+  await expect(now(page)).toHaveAttribute("aria-label", "Card 2 of 12");
+  await page.keyboard.press("ArrowUp");
+  await expect(now(page)).toHaveAttribute("aria-label", "Card 1 of 12");
+  await page.keyboard.press("Escape");
+  await page.waitForURL(/\/today/);
+});
+
+test("forty-eight cards and the day is over", async ({ page }) => {
+  const finish = () => page.evaluate(() => { const l = JSON.parse(localStorage.bp_feed); for (const d of Object.values(l.days) as { at: number }[]) d.at = 12; localStorage.bp_feed = JSON.stringify(l); });
+  await page.goto("/daily");
+  await expect(now(page)).toBeVisible();
+  for (let r = 1; r < 4; r++) {
+    await finish();
+    await page.goto("/today");
+    await page.getByRole("link", { name: "12 more" }).click();
+    await expect(now(page)).toHaveAttribute("aria-label", "Card 1 of 12");
+    expect((await day(page)).rounds).toHaveLength(r + 1);
+  }
+  const all = (await day(page)).rounds.flat();
+  expect(new Set(all).size).toBe(48); // nothing twice in a day
+  await finish();
+  await page.goto("/daily");
+  await expect(page.getByRole("heading", { name: "That’s the day. Go use one." })).toBeVisible();
+  await expect(page.getByRole("button", { name: "12 more" })).toHaveCount(0);
+  await page.goto("/today");
+  await expect(page.getByRole("heading", { name: "That’s all for today" })).toBeVisible();
 });
 
 test("Listen plays the recording, from this site only", async ({ page }) => {
-  test.skip(readdirSync("public/audio").filter((f) => f.endsWith(".mp3")).length < 3000, "clips not recorded yet");
   const got: string[] = [];
   page.on("request", (r) => r.url().includes("/audio/") && got.push(r.url()));
   await page.goto("/lesson/IN-L1-1.1");
