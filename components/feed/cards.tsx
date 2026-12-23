@@ -157,7 +157,6 @@ function Word({ card, kept, onMark, onNext }: P<"word">) {
   const h = w.heard[lens];
   const [tried, setTried] = useState(false);
   const mouth = useMouth(w.word, watchIn(w.phones, w.stress, h.as ? BANK.watch[h.sound] : [], !!h.as && h.sound === "end"));
-  const longest = Math.max(...w.say.map((b) => b.length));
   const pick = (ok: boolean) => {
     if (ok) saveAccent((l) => said(l, w.word, dayNumber()));
     onMark(ok ? 1 : 0);
@@ -166,11 +165,13 @@ function Word({ card, kept, onMark, onNext }: P<"word">) {
   return (
     <div className={`flex h-full flex-col ${top} pb-6`}>
       <Ask>Say this word</Ask>
-      <h2 className="sr-only">{w.word}</h2>
-      <p aria-hidden className="px-6 font-display font-bold leading-[0.86]">
-        {w.say.map((b, i) => <span key={i} className={`mr-2 inline-block ${i === w.stress ? "uppercase text-accent" : "text-[2.3rem] lowercase text-ink-muted"}`} style={i === w.stress ? { fontSize: longest > 5 ? "5rem" : "6.6rem" } : undefined}>{b}</span>)}
+      <h2 className="px-6 !leading-[0.88]" style={{ fontSize: `min(5.4rem, ${Math.floor(168 / w.word.length)}vw, ${Math.round(470 / w.word.length) / 10}rem)` }}>{w.word}</h2>
+      <p className="mt-3 flex flex-wrap items-baseline gap-x-2 px-6 font-display text-[2.1rem] font-bold leading-none">
+        <span className="font-sans text-[1rem] font-normal text-ink-muted">Say</span>
+        {w.say.map((b, i) => <span key={i} className={i === w.stress ? "uppercase text-accent" : "lowercase text-ink-muted"}>{b}</span>)}
       </p>
-      {h.as && !tried && <p className="mt-3 px-6 text-ink-muted">Often heard from {LENS_LABEL[lens]}: <strong className="text-ink">{h.as}</strong></p>}
+      <p className="mt-3 px-6 text-[1.08rem] font-medium">“{w.sentence}”</p>
+      {h.as && !tried && <p className="mt-1.5 px-6 text-ink-muted">Often heard from {LENS_LABEL[lens]}: <strong className="text-ink">{h.as}</strong></p>}
       {!tried && (
         <div className="relative my-3 flex min-h-0 flex-1 items-center">
           <MouthSide f={mouth.frame} label={`Side view of the mouth saying ${w.word}`} className="block h-full max-h-[300px] w-full" />

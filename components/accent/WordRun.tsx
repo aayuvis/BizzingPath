@@ -45,7 +45,7 @@ export function WordRun({ words, lens, onSaid, onClose }: { words: Word[]; lens:
           <div className="rise flex flex-1 flex-col justify-center">
             <p className="stat text-[7rem] text-accent">{good.length}<span className="text-[2.4rem] text-ink-muted">/{words.length}</span></p>
             <h1 className="mb-7 mt-2 text-[2.4rem]">{good.length ? "Use one of them today" : "Same five tomorrow"}</h1>
-            <ul className="mb-8 space-y-3">{words.map((x) => <li key={x.word}><Beats say={x.say} stress={x.stress} size="sm" /></li>)}</ul>
+            <ul className="mb-8 space-y-3">{words.map((x) => <li key={x.word} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1"><span className="font-semibold">{x.word}</span><Beats say={x.say} stress={x.stress} size="sm" /></li>)}</ul>
             <button type="button" onClick={onClose} className={buttonClass("primary", "w-full")}>Done</button>
           </div>
         )}

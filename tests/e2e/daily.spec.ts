@@ -18,7 +18,12 @@ async function play(page: Page, n: number) {
   else if (["quiz", "ask", "saying", "ear", "region"].includes(kind!)) { await at.locator('[data-key="1"]').click(); await tap("Next"); }
   else if (kind === "talk") { await tap(/Answer out loud/); await tap("I’ve answered"); await tap("Nearly"); }
   else if (kind === "story") { for (let i = 0; i < 25 && (await at.getByRole("status").count()) === 0; i++) await at.locator("[data-next]").first().click(); await tap("Next"); }
-  else if (kind === "word") await page.keyboard.press("ArrowDown"); // a card can always be passed
+  else if (kind === "word") {
+    // The word itself is on the card, big, not only how it sounds.
+    const word = at.getByRole("heading", { level: 2 });
+    expect(await word.evaluate((h) => h.scrollWidth <= h.clientWidth && h.getBoundingClientRect().height > 40)).toBe(true);
+    await page.keyboard.press("ArrowDown"); // a card can always be passed
+  }
   else await at.locator("[data-next]").first().click();
   return kind;
 }

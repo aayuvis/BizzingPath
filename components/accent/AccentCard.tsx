@@ -17,7 +17,7 @@ export function AccentCard({ className = "" }: { className?: string }) {
       <AudioLines size={30} aria-hidden className="shrink-0 text-accent" />
       <span className="min-w-0 flex-1">
         <span className="mb-3 block font-display text-[1.7rem] font-bold uppercase leading-[0.95]">Americanize your English</span>
-        {w && <Beats say={w.say} stress={w.stress} size="sm" />}
+        {w && <><span className="mb-2 block font-semibold">{w.word}</span><Beats say={w.say} stress={w.stress} size="sm" /></>}
       </span>
       <ChevronRight size={20} aria-hidden className="shrink-0 text-ink-muted" />
     </Link>
