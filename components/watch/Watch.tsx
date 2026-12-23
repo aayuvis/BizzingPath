@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, Play } from "lucide-react";
 import type { ToonInfo } from "@/lib/feed";
-import { Toons } from "./Toon";
+import { TOONS, Toons } from "./Toon";
 import { Film, type FilmData, type FilmInfo } from "./Film";
 
 type Src = { audio: (id: string) => string; whole?: (id: string) => Promise<string>; img: (key: string) => string; map?: (key: string) => string };
@@ -40,7 +40,7 @@ export function Watch({ films, toons = [], load, src, poster, seen = [], onSeen 
         </div>
       </section>
       <nav aria-label="Topics" className="no-bar sticky top-0 z-10 flex gap-2 overflow-x-auto bg-bg/95 px-5 py-3 lg:px-14">
-        {[...(toons.length ? ["Cartoons"] : []), ...chapters].map((c) => <button key={c} type="button" onClick={() => document.getElementById(slug(c))?.scrollIntoView({ behavior: "smooth" })} className="min-h-11 shrink-0 rounded-control bg-surface-muted px-4 text-[0.95rem] font-semibold">{c}</button>)}
+        {[...(toons.length ? [TOONS] : []), ...chapters].map((c) => <button key={c} type="button" onClick={() => document.getElementById(slug(c))?.scrollIntoView({ behavior: "smooth" })} className="min-h-11 shrink-0 rounded-control bg-surface-muted px-4 text-[0.95rem] font-semibold">{c}</button>)}
       </nav>
       {toons.length > 0 && <Toons key={toon} toons={toons} first={toon} />}
       {chapters.map((c) => (

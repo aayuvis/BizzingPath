@@ -6,13 +6,16 @@ import { asset } from "@/lib/base";
 import type { ToonInfo } from "@/lib/feed";
 import { Share } from "./Share";
 
+/** What the section is called. Never "cartoons" on screen. */
+export const TOONS = "Well, That Was Awkward";
+
 export function Toons({ toons, first }: { toons: ToonInfo[]; /** the one a shared link opens */ first?: string }) {
   const [open, setOpen] = useState(() => toons.findIndex((t) => t.id === first));
   const cards = useRef<(HTMLButtonElement | null)[]>([]);
   const close = () => { const card = cards.current[open]; setOpen(-1); requestAnimationFrame(() => card?.focus()); }; // once the page behind is live again
   return (
-    <section id="cartoons" aria-label="Cartoons" className="scroll-mt-14 pt-7">
-      <h2 className="mb-3 px-5 font-display text-[1.9rem] font-bold uppercase leading-none lg:px-14 lg:text-[2.4rem]">Cartoons</h2>
+    <section id="well-that-was-awkward" aria-label={TOONS} className="scroll-mt-14 pt-7">
+      <h2 className="mb-3 px-5 font-display text-[1.9rem] font-bold uppercase leading-none lg:px-14 lg:text-[2.4rem]">{TOONS}</h2>
       <ul className="no-bar flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 lg:scroll-px-14 lg:gap-5 lg:px-14">
         {toons.map((t, i) => (
           <li key={t.id} className="w-[62vw] max-w-[290px] shrink-0 snap-start">
@@ -47,7 +50,7 @@ function Player({ toon, next, onNext, onClose }: { toon: ToonInfo; next: ToonInf
           <button type="button" onClick={onClose} aria-label="Close" className="grid size-12 shrink-0 place-items-center rounded-full bg-surface-muted"><X size={24} aria-hidden /></button>
           <h2 className="font-display text-[1.6rem] font-bold uppercase leading-none">{toon.title}</h2>
         </div>
-        <video src={asset(`/watch/clip/${toon.id}.mp4`)} poster={asset(`/watch/img/${toon.poster}.webp`)} controls playsInline preload="auto" aria-label={`Cartoon: ${toon.title}`} className="min-h-0 w-full flex-1 object-contain" />
+        <video src={asset(`/watch/clip/${toon.id}.mp4`)} poster={asset(`/watch/img/${toon.poster}.webp`)} controls playsInline preload="auto" aria-label={toon.title} className="min-h-0 w-full flex-1 object-contain" />
         <div className="flex flex-wrap justify-center gap-3">
           <button type="button" onClick={onNext} className="inline-flex min-h-14 items-center gap-3 rounded-control bg-accent px-6 text-left font-bold text-accent-ink"><Play size={20} fill="currentColor" aria-hidden />{next.title}</button>
           <Share film={toon} label="Share" />

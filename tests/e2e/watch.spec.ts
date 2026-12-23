@@ -69,7 +69,7 @@ test("a film's end card shares its clip", async ({ page }) => {
 
 test("a cartoon opens from its row, hands over to the next, closes with Escape, and has its own link", async ({ page }) => {
   await page.goto("/watch");
-  const row = page.getByRole("region", { name: "Cartoons" });
+  const row = page.getByRole("region", { name: "Well, That Was Awkward" });
   await row.getByRole("button", { name: toons[0].title }).click();
   const first = page.getByRole("dialog", { name: toons[0].title });
   await expect(first.locator("video")).toHaveAttribute("src", new RegExp(`/watch/clip/${toons[0].id}\\.mp4$`));
@@ -105,4 +105,12 @@ test("a phone that freezes for a second still gets the film's question", async (
     for (const end = performance.now() + 1600; performance.now() < end;); // the freeze, right across the moment
   });
   await expect(page.getByRole("group", { name: "What would you do?" })).toBeVisible();
+});
+
+test("the cartoons' chip takes you to their row, by its name", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 560 });
+  await page.goto("/watch/");
+  await page.getByRole("button", { name: "Well, That Was Awkward", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Well, That Was Awkward" })).toBeInViewport();
+  await expect(page.getByText(/cartoons?/i)).toHaveCount(0);
 });
