@@ -2,13 +2,16 @@
 /** The films' home: one big film to play now, then a row for each chapter. */
 import { useEffect, useRef, useState } from "react";
 import { Check, Play } from "lucide-react";
+import type { ToonInfo } from "@/lib/feed";
+import { Toons } from "./Toon";
 import { Film, type FilmData, type FilmInfo } from "./Film";
 
 type Src = { audio: (id: string) => string; whole?: (id: string) => Promise<string>; img: (key: string) => string; map?: (key: string) => string };
 const slug = (c: string) => c.toLowerCase().replace(/[^a-z]+/g, "-");
 const mins = (s: number) => `${Math.round(s / 60)} min`;
 
-export function Watch({ films, load, src, poster, seen = [], onSeen }: { films: FilmInfo[]; load: (f: FilmInfo) => Promise<FilmData>; src: Src; poster: Record<string, string>; seen?: string[]; onSeen?: (id: string) => void }) {
+export function Watch({ films, toons = [], load, src, poster, seen = [], onSeen }: { films: FilmInfo[]; toons?: ToonInfo[]; load: (f: FilmInfo) => Promise<FilmData>; src: Src; poster: Record<string, string>; seen?: string[]; onSeen?: (id: string) => void }) {
+  const [toon, setToon] = useState<string>();
   const [film, setFilm] = useState<FilmData | null>(null);
   const setOpen = (i: number) => void load(films[i]).then(setFilm, () => {}); // no signal: stay on the list
   // A shared clip opens its own film (?film=…), once.
@@ -16,9 +19,11 @@ export function Watch({ films, load, src, poster, seen = [], onSeen }: { films: 
   useEffect(() => {
     if (linked.current) return;
     linked.current = true;
-    const f = films.find((x) => x.id === new URLSearchParams(location.search).get("film"));
+    const id = new URLSearchParams(location.search).get("film");
+    const f = films.find((x) => x.id === id);
     if (f) void load(f).then(setFilm, () => {});
-  }, [films, load]);
+    else if (id && toons.some((x) => x.id === id)) queueMicrotask(() => setToon(id));
+  }, [films, toons, load]);
   const at = Math.max(0, films.findIndex((f) => !seen.includes(f.id)));
   const lead = films[at];
   const chapters = [...new Set(films.map((f) => f.chapter))];
@@ -35,8 +40,9 @@ export function Watch({ films, load, src, poster, seen = [], onSeen }: { films: 
         </div>
       </section>
       <nav aria-label="Topics" className="no-bar sticky top-0 z-10 flex gap-2 overflow-x-auto bg-bg/95 px-5 py-3 lg:px-14">
-        {chapters.map((c) => <button key={c} type="button" onClick={() => document.getElementById(slug(c))?.scrollIntoView({ behavior: "smooth" })} className="min-h-11 shrink-0 rounded-control bg-surface-muted px-4 text-[0.95rem] font-semibold">{c}</button>)}
+        {[...(toons.length ? ["Cartoons"] : []), ...chapters].map((c) => <button key={c} type="button" onClick={() => document.getElementById(slug(c))?.scrollIntoView({ behavior: "smooth" })} className="min-h-11 shrink-0 rounded-control bg-surface-muted px-4 text-[0.95rem] font-semibold">{c}</button>)}
       </nav>
+      {toons.length > 0 && <Toons key={toon} toons={toons} first={toon} />}
       {chapters.map((c) => (
         <section key={c} id={slug(c)} aria-label={c} className="scroll-mt-14 pt-7">
           <h2 className="mb-3 px-5 font-display text-[1.9rem] font-bold uppercase leading-none lg:px-14 lg:text-[2.4rem]">{c}</h2>

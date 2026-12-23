@@ -5,7 +5,7 @@ import { Share2 } from "lucide-react";
 import { asset } from "@/lib/base";
 import type { FilmInfo } from "./Film";
 
-export function Share({ film }: { film: FilmInfo }) {
+export function Share({ film, label: idle = "Share a clip" }: { film: Pick<FilmInfo, "id" | "line">; label?: string }) {
   const [state, setState] = useState<"idle" | "busy" | "ready" | "saved" | "off">("idle");
   const [file, setFile] = useState<File | null>(null);
   const link = () => `${location.origin}${asset("/watch/")}?film=${film.id}`;
@@ -40,6 +40,6 @@ export function Share({ film }: { film: FilmInfo }) {
       setState("off");
     }
   };
-  const label = { idle: "Share a clip", busy: "Getting the clip…", ready: "Send it", saved: "Clip saved, link copied", off: "No connection. Try again" }[state];
+  const label = { idle, busy: "Getting the clip…", ready: "Send it", saved: "Clip saved, link copied", off: "No connection. Try again" }[state];
   return <button type="button" onClick={() => void send()} disabled={state === "busy"} className="inline-flex min-h-14 items-center gap-3 rounded-control bg-surface-muted px-6 font-bold"><Share2 size={20} aria-hidden /><span aria-live="polite">{label}</span></button>;
 }

@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import films from "../../public/watch/films.json" with { type: "json" };
+import toons from "../../public/watch/toons.json" with { type: "json" };
 
 test.beforeEach(async ({ context }) => {
   await context.addInitScript(() => localStorage.getItem("bp_skip") ?? localStorage.setItem("bp_skip", "1"));
@@ -9,7 +10,7 @@ test("a film plays, skips, ends on its law, and the next one is offered after it
   await page.goto("/today");
   await page.getByRole("link", { name: new RegExp(films[0].title) }).click();
   await expect(page).toHaveURL(/\/watch\/?$/);
-  await expect(page.locator("main li")).toHaveCount(films.length);
+  await expect(page.locator("main li")).toHaveCount(films.length + toons.length);
   await page.getByRole("button", { name: `Play ${films[0].title}` }).click();
   const at = () => page.evaluate(() => document.querySelector("audio")?.currentTime ?? 0);
   await expect.poll(at).toBeGreaterThan(0.3);
@@ -64,4 +65,20 @@ test("a film's end card shares its clip", async ({ page }) => {
   await page.evaluate(() => { const a = document.querySelector("audio")!; a.currentTime = a.duration - 0.6; return a.play().catch(() => {}); });
   await page.getByRole("button", { name: "Share a clip" }).click();
   await expect.poll(() => page.evaluate(() => (window as unknown as { sent?: unknown[] }).sent)).toEqual(["ill-try.mp4", expect.any(Number), expect.stringContaining("/watch/?film=ill-try")]);
+});
+
+test("a cartoon opens from its row, hands over to the next, closes with Escape, and has its own link", async ({ page }) => {
+  await page.goto("/watch");
+  const row = page.getByRole("region", { name: "Cartoons" });
+  await row.getByRole("button", { name: toons[0].title }).click();
+  const first = page.getByRole("dialog", { name: toons[0].title });
+  await expect(first.locator("video")).toHaveAttribute("src", new RegExp(`/watch/clip/${toons[0].id}\\.mp4$`));
+  await first.getByRole("button", { name: toons[1].title }).click();
+  await expect(page.getByRole("dialog", { name: toons[1].title })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(row.getByRole("button", { name: toons[1].title })).toBeFocused();
+  for (const t of toons) for (const f of [`clip/${t.id}.mp4`, `img/${t.poster}.webp`]) expect((await page.request.head(`/watch/${f}`)).ok(), f).toBe(true);
+  await page.goto(`/watch/?film=${toons[0].id}`); // what a shared cartoon links to
+  await expect(page.getByRole("dialog", { name: toons[0].title })).toBeVisible();
 });

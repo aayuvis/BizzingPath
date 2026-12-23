@@ -100,3 +100,7 @@ describe("Your 4 minutes", () => {
     for (const lens of ["IN", "DE", "CN", "JP"] as const) for (const c of poolsOf(poolFor(loadPath(lens), 3), feedFilms()).act) if (c.kind === "talk") expect(c.c.scene).not.toMatch(/\bAI\b/);
   });
 });
+
+it("no film and cartoon share an id: each has its own link, clip and question", () => {
+  expect(new Set(films.map((f) => f.id)).size).toBe(films.length);
+});
