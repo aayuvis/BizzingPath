@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""toon.py: the sound of a cartoon: the recorded voices (tools/voice/record.py), with effects and a plucked tune made here.
+"""toon.py: the sound of a cartoon: the recorded voices (tools/voice/record.py), with effects made here and its own style of music (tools/watch/score.py).
     python3 tools/toon/toon.py <track.json> <seconds> <out.wav>"""
 import json, sys, wave
 import numpy as np
@@ -30,18 +30,15 @@ for s in track['s']:
     if k == 'yay': [add(tone(f, .5, 7), at + i * .08, .14) for i, f in enumerate((523, 659, 784, 1047))]
     if k == 'record': add(np.sin(2 * np.pi * np.cumsum(900 + 700 * np.sin(np.linspace(0, 16, int(.4 * SR)))) / SR) * np.linspace(1, 0, int(.4 * SR)) + .5 * hiss(.4, 5), at, .32)
     if k == 'boom': add(sweep(120, 50, .6), at, .8)
-def pluck(m, d=.9):
-    """A string: noise going round a short loop."""
-    n = int(SR / (440 * 2 ** ((m - 69) / 12))); b = rng.uniform(-1, 1, n); N = int(d * SR); y = np.empty(N)
-    for i in range(0, N, n): y[i:i + n] = b[:min(n, N - i)]; b = .496 * (b + np.roll(b, 1))
-    return y
-beat = 60 / 112; chords = [(48, 64, 67, 72), (45, 60, 64, 69), (41, 60, 65, 69), (43, 62, 67, 71)]; song = np.zeros_like(mix); keep = mix.copy(); mix[:] = 0
-stop = [s[1] for s in track['s'] if s[0] == 'record']; bar = 0; at = 0.
-while at < secs - 1.5:
-    c = chords[bar % 4]
-    for q, n in ((0, c[0]), (1, c[2]), (1.5, c[3]), (2, c[0] + 7), (2.5, c[1]), (3, c[3]), (3.5, c[2])):
-        if not any(s - .05 < at + q * beat < s + 2.4 for s in stop) and not any(a - .2 < at + q * beat < b for a, b in track.get('quiet', [])): add(pluck(n), at + q * beat, .10)
-    at += beat * 4; bar += 1
-level = np.convolve(np.abs(keep), np.ones(4000) / 4000, 'same'); mix *= np.convolve(np.where(level > .01, .4, 1.), np.ones(3000) / 3000, 'same'); mix = keep + mix
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../watch'))
+from score import MUSIC, play
+name = os.path.basename(sys.argv[1]).split('.')[0]; keep = mix.copy()
+song = play(MUSIC['toons'][name], secs + .5, len(name), 0., secs - 1.2, 1.06).mean(1)
+hush = [(s[1] - .05, s[1] + 2.4) for s in track['s'] if s[0] == 'record'] + [(a - .2, b) for a, b in track.get('quiet', [])]   # the band stops dead for the joke
+gate = np.ones(len(song))
+for a, b in hush: gate[max(0, int(a * SR)):int(b * SR)] = 0
+mix[:] = 0; mix[:len(song)] = (song * np.convolve(gate, np.ones(900) / 900, 'same'))[:len(mix)] * .75
+level = np.convolve(np.abs(keep), np.ones(4000) / 4000, 'same'); mix *= np.convolve(np.where(level > .01, .4, 1.), np.ones(3000) / 3000, 'same')
+said = level > .01; power = lambda v: np.sqrt((v[said] ** 2).mean()); mix = keep + mix * power(keep) / power(mix) * 10 ** (-17 / 20)   # 17 dB under the voices
 mix *= np.clip((secs - np.arange(len(mix)) / SR) / 1.2, 0, 1); mix = np.tanh(mix * 1.5) * .8
 w = wave.open(out, 'wb'); w.setparams((1, 2, SR, 0, 'NONE', '')); w.writeframes((mix[:int(secs * SR)] * 32000).astype('<i2').tobytes())

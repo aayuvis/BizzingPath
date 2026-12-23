@@ -15,7 +15,8 @@ const [id, out] = process.argv.slice(2), FPS = 24, here = __dirname;
   if (process.env.STILLS) { for (const t of process.env.STILLS.split(",")) fs.writeFileSync(`${out}/${id}-${t.padStart(5, "0")}.jpg`, await shot(+t)); return b.close(); }
   const { LEN, TRACK } = await p.evaluate(() => ({ LEN, TRACK }));
   fs.writeFileSync(`${out}/${id}.track.json`, JSON.stringify(TRACK)); execFileSync("python3", [path.join(here, "toon.py"), `${out}/${id}.track.json`, String(LEN), `${out}/${id}.wav`]);
-  const ff = spawn("ffmpeg", ["-v", "error", "-y", "-f", "image2pipe", "-c:v", "mjpeg", "-r", String(FPS), "-i", "-", "-i", `${out}/${id}.wav`, "-af", "loudnorm=I=-16:TP=-1.5", "-ar", "44100", "-c:v", "libx264", "-crf", "22", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "96k", "-shortest", "-movflags", "+faststart", `${out}/${id}.mp4`], { stdio: ["pipe", "inherit", "inherit"] });
+  if (process.env.SOUND) return b.close(); // only the sound: <out>/<id>.wav
+  const ff = spawn("ffmpeg", ["-v", "error", "-y", "-f", "image2pipe", "-c:v", "mjpeg", "-r", String(FPS), "-i", "-", "-i", `${out}/${id}.wav`, "-af", "loudnorm=I=-16:TP=-1.5,alimiter=limit=.75:level=0", "-ar", "44100", "-c:v", "libx264", "-crf", "22", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "96k", "-shortest", "-movflags", "+faststart", `${out}/${id}.mp4`], { stdio: ["pipe", "inherit", "inherit"] });
   for (let n = 0; n < LEN * FPS; n++) if (!ff.stdin.write(await shot(n / FPS))) await new Promise((ok) => ff.stdin.once("drain", ok));
   ff.stdin.end(); await new Promise((ok) => ff.on("close", ok)); await b.close(); fs.rmSync(`${out}/${id}.wav`); fs.rmSync(`${out}/${id}.track.json`); console.log(`${out}/${id}.mp4`, (fs.statSync(`${out}/${id}.mp4`).size / 1e6).toFixed(1), "MB");
 })();
