@@ -29,6 +29,7 @@ for s in track['s']:
     if k == 'thud': add(sweep(150, 55, .22), at, .9)
     if k == 'yay': [add(tone(f, .5, 7), at + i * .08, .14) for i, f in enumerate((523, 659, 784, 1047))]
     if k == 'record': add(np.sin(2 * np.pi * np.cumsum(900 + 700 * np.sin(np.linspace(0, 16, int(.4 * SR)))) / SR) * np.linspace(1, 0, int(.4 * SR)) + .5 * hiss(.4, 5), at, .32)
+    if k == 'toot': [add((np.sin(2 * np.pi * f * t_(d2)) + .15 * hiss(d2, 20)) * np.minimum(1, t_(d2) * 40) * np.minimum(1, (d2 - t_(d2)) * 25), at + a, .045) for a, d2 in ((0, .14), (.2, .4)) for f in (392, 494, 587)]   # a very small train
     if k == 'boom': add(sweep(120, 50, .6), at, .8)
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../watch'))
 from score import MUSIC, play
