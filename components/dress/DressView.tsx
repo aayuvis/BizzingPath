@@ -70,6 +70,21 @@ export function DressView({ film }: { film: FilmData }) {
         </div>
       </section>
 
+      <section aria-label="The styling guide" className="mt-10">
+        <h2 className="text-[2.3rem] lg:text-[3rem]">The styling guide</h2>
+        <p className="mb-4 mt-1 font-semibold">What to buy, what goes with what, and how it should fit.</p>
+        <div className="grid grid-cols-2 gap-3">
+          {([["men", "Men", "client-a"], ["women", "Women", "client-b"]] as const).map(([w, name, img]) => (
+            <Link key={w} href={`/dress/guide/${w}`} className="group relative isolate flex min-h-[250px] items-end justify-between overflow-hidden rounded-card bg-surface p-4 lg:min-h-[320px] lg:p-6">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={asset(`/dress/${img}.webp`)} alt="" loading="lazy" className="absolute inset-0 -z-10 h-full w-full object-cover object-[50%_20%] transition-transform duration-500 group-hover:scale-105" />
+              <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-night via-night/20 to-transparent" />
+              <span className="font-display text-[2rem] font-bold uppercase leading-none">{name}</span><ChevronRight size={24} aria-hidden />
+            </Link>
+          ))}
+        </div>
+      </section>
+
       <section className="relative isolate mt-10 flex min-h-[300px] flex-col justify-end overflow-hidden rounded-card bg-surface p-5 lg:p-7">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={pic("client", "room")} alt="" loading="lazy" className="absolute inset-0 -z-10 h-full w-full object-cover object-[50%_35%]" />

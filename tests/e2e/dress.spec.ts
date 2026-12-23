@@ -28,3 +28,27 @@ test("Read the room: eight rooms, then the best score is kept", async ({ page })
   await box.getByRole("button", { name: "Done" }).click();
   await expect(page.getByText("Your best: 7 of 8.")).toBeVisible();
 });
+
+test("The styling guide: a day dresses you, a clash is explained and mended, the fit answers a tap", async ({ page }) => {
+  await page.goto("/dress");
+  await page.getByRole("link", { name: "Women", exact: true }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "The styling guide" })).toBeVisible();
+  const build = page.getByRole("region", { name: "Build an outfit" });
+  await build.getByRole("button", { name: "Board meeting" }).click();
+  await expect(build.getByRole("listitem").filter({ hasText: "Board meeting" })).toBeVisible();
+  await page.getByRole("navigation", { name: "Whose clothes" }).getByRole("link", { name: "Men", exact: true }).click();
+  await expect(page).toHaveURL(/guide\/men/);
+  await expect(build.getByRole("img", { name: "Navy blazer" })).toBeVisible();
+  await build.getByRole("button", { name: "Next shoes" }).click(); // derbies → black oxfords: still fine
+  await build.getByRole("button", { name: "Next shoes" }).click(); // → sneakers, under a blazer and wool trousers
+  await expect(build.getByRole("listitem").filter({ hasText: "Conference" })).toBeVisible();
+  await build.getByRole("button", { name: "Previous shoes" }).click();
+  await build.getByRole("button", { name: "Previous bottom" }).click();
+  await build.getByRole("button", { name: "Previous bottom" }).click(); // jeans with black oxfords
+  await expect(build.getByRole("heading", { name: "Two different days." })).toBeVisible();
+  await build.getByRole("button", { name: /Try the/ }).click();
+  await expect(build.getByRole("heading", { name: /It works/ })).toBeVisible();
+  await page.getByRole("button", { name: "Show hem" }).click();
+  await expect(page.getByText("The trousers touch the shoe and fold once, or not at all.")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+});

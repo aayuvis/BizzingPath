@@ -1,0 +1,100 @@
+{
+ "levels": [
+  {"at": 1, "name": "Relaxed", "for": ["friday", "video"]},
+  {"at": 2, "name": "Everyday", "for": ["first", "dinner", "conference"]},
+  {"at": 3, "name": "Sharp", "for": ["interview", "client"]},
+  {"at": 4, "name": "Formal", "for": ["board"]}
+ ],
+ "men": {
+  "pieces": [
+   {"id": "sweater", "slot": "layer", "name": "Fine gray sweater", "min": 1, "max": 2},
+   {"id": "overshirt", "slot": "layer", "name": "Olive overshirt", "min": 1, "max": 1},
+   {"id": "navy-blazer", "slot": "layer", "name": "Navy blazer", "min": 2, "max": 3},
+   {"id": "suit-jacket", "slot": "layer", "name": "Charcoal suit jacket", "min": 3, "max": 4, "with": "suit-trousers"},
+   {"id": "white-shirt", "slot": "top", "name": "White shirt", "min": 2, "max": 4},
+   {"id": "blue-shirt", "slot": "top", "name": "Light blue shirt", "min": 1, "max": 4},
+   {"id": "polo", "slot": "top", "name": "Navy knit polo", "min": 1, "max": 2},
+   {"id": "tee", "slot": "top", "name": "Plain white T-shirt", "min": 1, "max": 1},
+   {"id": "jeans", "slot": "bottom", "name": "Dark jeans", "min": 1, "max": 2},
+   {"id": "chinos", "slot": "bottom", "name": "Stone chinos", "min": 1, "max": 3},
+   {"id": "gray-trousers", "slot": "bottom", "name": "Mid-gray trousers", "min": 2, "max": 3},
+   {"id": "suit-trousers", "slot": "bottom", "name": "Charcoal suit trousers", "min": 3, "max": 4},
+   {"id": "sneakers", "slot": "shoes", "name": "White leather sneakers", "min": 1, "max": 2},
+   {"id": "loafers", "slot": "shoes", "name": "Brown loafers", "min": 1, "max": 3},
+   {"id": "derbies", "slot": "shoes", "name": "Dark brown derbies", "min": 2, "max": 3},
+   {"id": "oxfords", "slot": "shoes", "name": "Black oxfords", "min": 3, "max": 4}
+  ],
+  "start": ["navy-blazer", "white-shirt", "gray-trousers", "derbies"],
+  "week": [
+   ["Monday", "Team meeting", ["blue-shirt", "chinos", "loafers"]],
+   ["Tuesday", "Client visit", ["navy-blazer", "white-shirt", "gray-trousers", "loafers"]],
+   ["Wednesday", "Desk day", ["sweater", "blue-shirt", "gray-trousers", "loafers"]],
+   ["Thursday", "Dinner after work", ["navy-blazer", "white-shirt", "chinos", "loafers"]],
+   ["Friday", "Casual Friday", ["sweater", "blue-shirt", "jeans", "loafers"]]
+  ],
+  "fit": [
+   {"name": "Shoulder", "x": 36, "y": 24, "right": "The seam ends where your shoulder ends.", "off": "If it hangs past the bone or pulls in front of it, leave it in the shop.", "tailor": false},
+   {"name": "Chest", "x": 55, "y": 37, "right": "One button closed, and your flat hand slides in.", "off": "If the closed button pulls the cloth into an X, it is too tight.", "tailor": true},
+   {"name": "Sleeve", "x": 40.5, "y": 54, "right": "The jacket stops at the wrist bone, and a finger of shirt cuff shows.", "off": "Over the hand looks borrowed.", "tailor": true},
+   {"name": "Waist", "x": 55, "y": 48.5, "right": "The trousers stay up without the belt.", "off": "If the belt makes pleats, take the waist in.", "tailor": true},
+   {"name": "Hem", "x": 45, "y": 90, "right": "The trousers touch the shoe and fold once, or not at all.", "off": "A pile of cloth on the shoe makes everybody shorter.", "tailor": true}
+  ],
+  "details": [
+   ["Belt and shoes", "Same family of color: brown with brown, black with black."],
+   ["Socks", "Long enough that no skin shows when you sit. Match them to the trousers."],
+   ["Beard and hair", "Any length works. The edges are what people see, so keep the neck and the neckline clean."],
+   ["Under the shirt", "A V-neck in a color close to your skin disappears. A white one shows."],
+   ["Tie", "Fewer rooms ask for one now. If you wear it, the tip touches the belt buckle."],
+   ["Jacket buttons", "Close the top or the middle one when you stand. The last one always stays open. Open it all when you sit."]
+  ]
+ },
+ "women": {
+  "pieces": [
+   {"id": "cardigan", "slot": "layer", "name": "Fine gray cardigan", "min": 1, "max": 2},
+   {"id": "camel-blazer", "slot": "layer", "name": "Camel blazer", "min": 2, "max": 3},
+   {"id": "black-blazer", "slot": "layer", "name": "Black blazer", "min": 2, "max": 4},
+   {"id": "suit-jacket", "slot": "layer", "name": "Navy suit jacket", "min": 3, "max": 4, "with": "suit-trousers"},
+   {"id": "ivory-blouse", "slot": "top", "name": "Ivory blouse", "min": 2, "max": 4},
+   {"id": "blue-shirt", "slot": "top", "name": "Light blue shirt", "min": 1, "max": 3},
+   {"id": "striped-knit", "slot": "top", "name": "Striped fine knit", "min": 1, "max": 2},
+   {"id": "dress", "slot": "top", "name": "Plain green dress", "min": 2, "max": 4, "whole": true},
+   {"id": "jeans", "slot": "bottom", "name": "Dark straight jeans", "min": 1, "max": 2},
+   {"id": "midi-skirt", "slot": "bottom", "name": "Gray midi skirt", "min": 2, "max": 3},
+   {"id": "black-trousers", "slot": "bottom", "name": "Black tailored trousers", "min": 2, "max": 4},
+   {"id": "suit-trousers", "slot": "bottom", "name": "Navy suit trousers", "min": 3, "max": 4},
+   {"id": "sneakers", "slot": "shoes", "name": "White leather sneakers", "min": 1, "max": 2},
+   {"id": "loafers", "slot": "shoes", "name": "Tan loafers", "min": 1, "max": 3},
+   {"id": "flats", "slot": "shoes", "name": "Black pointed flats", "min": 2, "max": 4},
+   {"id": "block-heels", "slot": "shoes", "name": "Low block heels", "min": 2, "max": 4}
+  ],
+  "start": ["camel-blazer", "ivory-blouse", "black-trousers", "flats"],
+  "week": [
+   ["Monday", "Team meeting", ["cardigan", "ivory-blouse", "black-trousers", "loafers"]],
+   ["Tuesday", "Client visit", ["camel-blazer", "ivory-blouse", "black-trousers", "flats"]],
+   ["Wednesday", "Desk day", ["cardigan", "blue-shirt", "jeans", "loafers"]],
+   ["Thursday", "Dinner after work", ["camel-blazer", "ivory-blouse", "jeans", "flats"]],
+   ["Friday", "Casual Friday", ["blue-shirt", "jeans", "loafers"]]
+  ],
+  "fit": [
+   {"name": "Shoulder", "x": 37, "y": 25, "right": "The seam ends where your shoulder ends.", "off": "This is the one part to get right in the shop. Everything else can be moved.", "tailor": false},
+   {"name": "Front", "x": 53, "y": 33, "right": "It closes flat, and nothing opens between the buttons.", "off": "Buy the size that fits here, then have the waist taken in.", "tailor": true},
+   {"name": "Sleeve", "x": 35.5, "y": 52, "right": "It stops at the wrist bone.", "off": "Too long? Shorten it, or push both sleeves up and call it a style.", "tailor": true},
+   {"name": "Waist", "x": 48, "y": 45, "right": "You can sit through lunch in it.", "off": "Gaps at the back are common, and quick to fix.", "tailor": true},
+   {"name": "Hem", "x": 47, "y": 89, "right": "Made for the shoes you will wear with it.", "off": "Take the shoes to the tailor. Flats and heels need two different hems.", "tailor": true}
+  ],
+  "details": [
+   ["Shoes", "Flat or low, both read senior. Walk ten minutes in them at home first."],
+   ["Bag", "One bag that stands up by itself and holds the laptop. Two bags look like moving day."],
+   ["Jewelry", "All yours to choose. On a video call or on a stage, pick pieces that do not make noise."],
+   ["Test it sitting", "Sit, bend, and reach for a marker. If you have to hold something in place, wear it another day."],
+   ["Pockets for the mic", "Speaking on a stage? The microphone box needs a waistband or a pocket."],
+   ["Hair", "However you wear it is fine. The only test is that you forget about it for an hour."]
+  ]
+ },
+ "colors": [
+  {"name": "The safe start", "hex": ["#1F2F4F", "#FFFFFF", "#7A4A2B"], "say": "Navy, white, brown. It works in every room on this page."},
+  {"name": "Quiet and sharp", "hex": ["#4A4E55", "#BFD4EA", "#15161A"], "say": "Charcoal, light blue, black. For the day they decide something."},
+  {"name": "Warm", "hex": ["#BE9467", "#F5EFE2", "#1B1C20"], "say": "Camel, ivory, black. Friendly, and still in charge."},
+  {"name": "One color, once", "hex": ["#5B6068", "#F2F2EF", "#1E6B52"], "say": "Two quiet colors and one that is yours. Only one."}
+ ]
+}
