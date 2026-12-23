@@ -37,6 +37,7 @@ const CAST = {
   lena: { skin: "#F3CFB3", shirt: "#8D7BE8", hair: "bob", glasses: true }, // means exactly what she says
   mei: { skin: "#EDC39A", shirt: "#4FC3A1", hair: "bun" },     // has the answer, tells you afterwards
   kenji: { skin: "#E9BC93", shirt: "#E9EDF2", hair: "part", tie: "#D94848" }, // sorry in advance
+  gary: { skin: "#E8A98A", shirt: "#FF9DB0", hair: "bald", stache: "#F4F1E8", glasses: true }, // retired. Knows why.
   bob: { skin: "#F3C7A6", shirt: "#7A5CA8", hair: "bald", stache: "#F4F1E8" }, // the big boss. Just Bob.
 };
 /**
