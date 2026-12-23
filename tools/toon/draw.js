@@ -37,6 +37,7 @@ const CAST = {
   lena: { skin: "#F3CFB3", shirt: "#8D7BE8", hair: "bob", glasses: true }, // means exactly what she says
   mei: { skin: "#EDC39A", shirt: "#4FC3A1", hair: "bun" },     // has the answer, tells you afterwards
   kenji: { skin: "#E9BC93", shirt: "#E9EDF2", hair: "part", tie: "#D94848" }, // sorry in advance
+  bob: { skin: "#F3C7A6", shirt: "#7A5CA8", hair: "bald", stache: "#F4F1E8" }, // the big boss. Just Bob.
 };
 /**
  * One person. x, y: the ground between the feet. s: size. dir: -1 looks left.
@@ -61,6 +62,7 @@ function head(c, x, y, o) {
   g.save(); g.translate(x, y); g.rotate((o.tilt ?? 0) + Math.sin(T * 1.7) * 0.02);
   if (c.hair === "curls") for (let i = 0; i < 9; i++) { const a = 2.9 + (i / 8) * 3.7; blob(Math.cos(a) * 82, Math.sin(a) * 78, 34, 34, "#2B1B17", 0); }
   if (c.hair === "bob") line([[-88, 60], [-102, -20], [-60, -100], [0, -112], [60, -100], [102, -20], [88, 60]], 9, INK, "#D9A441");
+  if (c.hair === "bald") for (const e of [-1, 1]) { blob(e * 84, -6, 24, 34, "#F4F1E8", 8); blob(e * 88, 26, 18, 22, "#F4F1E8", 8); }
   if (c.hair === "bun") blob(-10, -112, 38, 34, "#1B1B22");
   blob(0, 0, 84, 82, c.skin);
   if (c.hair === "mop") line([[-86, -8], [-92, -70], [-40, -108], [10, -98], [52, -112], [92, -60], [84, -14], [56, -48], [20, -34], [-16, -54], [-50, -32]], 9, INK, "#231A17");
@@ -77,6 +79,8 @@ function head(c, x, y, o) {
     if (m === "sad") line([[ex - 12 * e, ey - 33], [ex + 16 * e, ey - 21]], 6);
   }
   if (c.glasses) { blob(-30 + lx, 4, 24, 24, null, 6); blob(30 + lx, 4, 24, 24, null, 6); line([[-7 + lx, 2], [7 + lx, 2]], 6); }
+  if (c.stache) line([[-46 + lx, 34], [-24 + lx, 16], [lx, 24], [24 + lx, 16], [46 + lx, 34], [22 + lx, 38], [lx, 32], [-22 + lx, 38]], 6, INK, c.stache);
+  if (o.crown) line([[-62, -66], [-70, -140], [-34, -104], [0, -156], [34, -104], [70, -140], [62, -66]], 8, INK, "#FFD23F");
   if (o.hat) { line([[-34, -86], [4, -176], [42, -84]], 8, INK, o.hat); blob(4, -178, 13, 13, "#fff", 6); }
   if (o.beard) { const b = o.beard; line([[-70, 28], [-64, 60 + 40 * b], [-20, 70 + 105 * b], [0, 76 + 120 * b], [24, 70 + 100 * b], [62, 58 + 40 * b], [70, 28], [36, 26], [0, 34], [-36, 26]], 7, INK, b > 0.75 ? "#8E8A86" : "#3A2B26"); }
   const my = 42; // the mouth

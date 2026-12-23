@@ -93,3 +93,16 @@ test("a film with moving pictures plays on with still ones where a phone can't d
   await expect(film.locator("img").first()).toBeAttached();
   await expect(page.getByTestId("stage")).toHaveCount(0);
 });
+
+test("a phone that freezes for a second still gets the film's question", async ({ page }) => {
+  await page.goto("/watch/?film=ill-try");
+  await expect.poll(() => page.evaluate(() => document.querySelector("audio")?.readyState ?? 0)).toBeGreaterThan(0);
+  await page.evaluate(async () => {
+    const { ask } = await (await fetch("/watch/film/ill-try.json")).json(), a = document.querySelector("audio")!;
+    a.currentTime = ask.s - 1.5;
+    await a.play();
+    while (a.currentTime < ask.s - 0.6) await new Promise((r) => setTimeout(r, 20));
+    for (const end = performance.now() + 1600; performance.now() < end;); // the freeze, right across the moment
+  });
+  await expect(page.getByRole("group", { name: "What would you do?" })).toBeVisible();
+});

@@ -37,22 +37,29 @@ export function Film({ film, next, src, back = "All films", onClose, onNext, onS
   useEffect(() => {
     let raf = 0;
     let was = 0;
+    let clock = performance.now();
+    let away = false;
+    const left = () => { away = true; };
+    document.addEventListener("visibilitychange", left);
     const tick = () => {
       if (el.current) {
         const now = el.current.currentTime;
+        const spent = (performance.now() - clock) / 1000; // a slow phone can freeze for a second: that is playing, not a jump
         // Only when it plays into the moment: not on a jump, and never while the screen is off (someone is listening in the car).
-        if (film.ask && !asked.current && was < film.ask.s && now >= film.ask.s && now - was < 0.6) {
+        if (film.ask && !asked.current && was < film.ask.s && now >= film.ask.s && !away && now - was < spent + 0.6) {
           asked.current = true;
           el.current.pause();
           setAsking(true);
         }
         was = now;
+        clock = performance.now();
+        away = false;
         setT(now);
       }
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    return () => { cancelAnimationFrame(raf); document.removeEventListener("visibilitychange", left); };
   }, [film]);
   useEffect(() => {
     el.current?.play().catch(() => {}); // the tap that opened it usually allows this; if not, the play button is there
