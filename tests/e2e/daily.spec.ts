@@ -23,24 +23,21 @@ async function play(page: Page, n: number) {
   return kind;
 }
 
-test("the first card is live on Today; a round of twelve plays through, keeps its place, ends, and offers twelve more", async ({ page }) => {
+test("Today opens the cards on a video; a round of twelve plays through, keeps its place, ends, and offers twelve more", async ({ page }) => {
   test.setTimeout(60_000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/today");
-  await expect(page.getByRole("heading", { name: "Your 4 minutes" })).toBeVisible();
-  await page.getByRole("button", { name: "Lands", exact: true }).click();
+  await page.getByRole("link", { name: /Swipe.*Start/ }).click();
   await page.waitForURL(/\/daily/);
-  await expect(now(page).getByRole("status")).toBeVisible();
-  await now(page).getByRole("button", { name: "Next" }).click();
   const kinds: (string | null)[] = [];
-  for (let n = 2; n <= 5; n++) kinds.push(await play(page, n));
+  for (let n = 1; n <= 5; n++) kinds.push(await play(page, n));
   // Leaving loses nothing.
   await expect.poll(async () => (await day(page)).at).toBe(5);
   await page.goto("/today");
-  await page.getByRole("link", { name: "Carry on" }).click();
+  await page.getByRole("link", { name: /Carry on/ }).click();
   for (let n = 6; n <= 12; n++) kinds.push(await play(page, n));
-  expect(kinds.slice(1, 3)).toEqual(["clip", "ask"]);
+  expect(kinds.slice(0, 2)).toEqual(["clip", "ask"]);
   await expect(page.getByRole("heading", { name: "Done. Go use one." })).toBeVisible();
   await expect.poll(async () => (await day(page)).at).toBe(12);
   await page.getByRole("button", { name: "12 more" }).click();
@@ -51,7 +48,11 @@ test("the first card is live on Today; a round of twelve plays through, keeps it
 
 test("a line can be pushed; a nudge is not a choice; the wrong one is kept to come back", async ({ page }) => {
   await page.goto("/daily");
+  await play(page, 1);
+  await play(page, 2);
+  await expect(now(page)).toHaveAttribute("aria-label", "Card 3 of 12");
   const card = now(page).locator('[data-card="pair"]');
+  await page.waitForTimeout(400); // the scroll comes to rest
   const b = (await card.boundingBox())!;
   const x = b.x + b.width / 2, y = b.y + b.height / 2;
   const push = async (dx: number) => { await page.mouse.move(x, y); await page.mouse.down(); await page.mouse.move(x + dx, y, { steps: 5 }); await page.mouse.up(); };
@@ -59,20 +60,24 @@ test("a line can be pushed; a nudge is not a choice; the wrong one is kept to co
   await expect(now(page).getByRole("status")).toHaveCount(0);
   await push(150);
   await expect(now(page).getByRole("status")).toBeVisible();
-  const l = await log(page), d = Object.values(l.days)[0], id = d.rounds[0][0];
+  const l = await log(page), d = Object.values(l.days)[0], id = d.rounds[0][2];
   expect([0, 1]).toContain(d.marks[id]);
   expect(id in l.missed).toBe(d.marks[id] === 0);
 });
 
 test("the keyboard plays it: arrows push, move on and go back; Escape leaves", async ({ page }) => {
   await page.goto("/daily");
-  await expect(now(page)).toHaveAttribute("aria-label", "Card 1 of 12");
+  for (let n = 1; n < 3; n++) {
+    await expect(now(page)).toHaveAttribute("aria-label", `Card ${n} of 12`);
+    await page.waitForTimeout(400);
+    await page.keyboard.press("ArrowDown");
+  }
+  await expect(now(page)).toHaveAttribute("aria-label", "Card 3 of 12");
   await page.keyboard.press("ArrowRight");
   await expect(now(page).getByRole("status")).toBeVisible();
-  await page.keyboard.press("ArrowDown");
-  await expect(now(page)).toHaveAttribute("aria-label", "Card 2 of 12");
+  await page.waitForTimeout(400);
   await page.keyboard.press("ArrowUp");
-  await expect(now(page)).toHaveAttribute("aria-label", "Card 1 of 12");
+  await expect(now(page)).toHaveAttribute("aria-label", "Card 2 of 12");
   await page.keyboard.press("Escape");
   await page.waitForURL(/\/today/);
 });

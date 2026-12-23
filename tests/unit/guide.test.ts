@@ -10,6 +10,11 @@ describe.each(["men", "women"] as const)("The styling guide: %s", (who) => {
     expect(existsSync(`public/dress/fit-${who}.webp`)).toBe(true);
     for (const s of SLOTS) expect(g.pieces.filter((p) => p.slot === s)).toHaveLength(4);
   });
+  it("has the model in every upper and lower half", () => {
+    const id = (s: string) => g.pieces.filter((p) => p.slot === s).map((p) => p.id);
+    const need = [...["none", ...id("layer")].flatMap((l) => id("top").map((t) => `up-${l}-${t}`)), ...[...id("bottom"), ...(who === "women" ? ["legs"] : [])].flatMap((b) => id("shoes").map((x) => `low-${b}-${x}`))];
+    expect(need.filter((k) => !existsSync(`public/dress/fit/${who}-${k}.webp`))).toEqual([]);
+  });
   it("dresses you for every occasion, more than one way", () => { for (const o of DRESS.occasions) expect(outfits(who).filter((x) => judge(x).for.includes(o.id)).length, o.name).toBeGreaterThan(1); });
   it("uses every piece in something that works", () => { const all = outfits(who); for (const p of g.pieces) expect(all.some((o) => o[p.slot]?.id === p.id), p.name).toBe(true); });
   it("plans five days that work, for the day they are for", () => {

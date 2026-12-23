@@ -42,6 +42,17 @@ export function CardView({ card, ...p }: { card: Card } & Omit<P<Card["kind"]>, 
 }
 
 const top = "pt-[82px]";
+/** The room the line is said in: its lesson's own scene. */
+function Room({ packId }: { packId?: string }) {
+  if (!packId) return null;
+  return (
+    <div aria-hidden className="absolute inset-0 -z-10">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={asset(`/art/scene-${packId.split("-").at(-1)}.webp`)} alt="" className="drift h-full w-full object-cover" onError={(e) => (e.currentTarget.hidden = true)} />
+      <span className="absolute inset-0 bg-gradient-to-t from-night via-night/75 via-60% to-night/45" />
+    </div>
+  );
+}
 /** The way on. Always in the same place, and a swipe does the same. */
 function Next({ onNext, dark, label = "Next" }: { onNext: () => void; dark?: boolean; label?: string }) {
   return <button type="button" data-next onClick={onNext} className={`flex min-h-16 w-full items-center justify-center gap-2 rounded-card font-display text-[1.35rem] font-bold uppercase ${dark ? "bg-night text-ink" : "bg-surface-muted text-ink"}`}>{label}<ArrowUp size={20} aria-hidden /></button>;
@@ -66,6 +77,7 @@ const Ask = ({ children }: { children: ReactNode }) => <p className="tag mb-3 px
 function Pair({ card, kept, onMark, onNext }: P<"pair">) {
   return (
     <div className={`flex h-full flex-col ${top}`}>
+      <Room packId={card.packId} />
       <h2 className="px-6 text-[1.5rem] text-accent">Lands or falls flat?</h2>
       <PairPlay card={card} onPick={(v) => onMark(v === card.lands ? 1 : 0)} />
       {kept !== undefined && (
@@ -85,6 +97,7 @@ function Choice({ card, kept, onMark, onNext }: P<"quiz" | "ask" | "saying">) {
   const long = card.options.some((o) => o.text.length > 60);
   return (
     <div className={`flex h-full flex-col ${top}`}>
+      <Room packId={card.packId} />
       <div className="flex min-h-0 flex-1 flex-col justify-center px-6 pb-5">
         <p className="tag mb-3 text-accent">{card.kind === "saying" ? card.tag : card.kind === "ask" ? "Your turn" : card.tag}</p>
         <h2 className={`!normal-case !leading-[1] ${card.q.length > 90 ? "text-[2rem]" : "text-[2.5rem]"}`}>{card.q}</h2>

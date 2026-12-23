@@ -1,6 +1,6 @@
 /**
- * "Your 4 minutes": a feed that ends. Rounds of twelve, at most four a day (owner, 22 Dec 2026).
- * Each round: something to watch, eight things to do, two to read, one line to use today.
+ * "Swipe": a feed that ends. Rounds of twelve, at most four a day (owner, 22 Dec 2026).
+ * Each round: something to watch first, then eight things to do, two to read, one line to use today.
  * Pure: it SELECTS from the lessons, the films, the accent bank, the notes and the US pages,
  * and never writes a line of its own. A card comes back only when its kind has run out, or
  * when it was missed (three days later).
@@ -39,8 +39,8 @@ export type Card =
 export type Pool = "pair" | "quiz" | "word" | "ear" | "echo" | "act" | "ask" | "clip" | "film" | "us" | "tale" | "line";
 export type Pools = Record<Pool, Card[]>;
 
-const FIRST: Pool[] = ["pair", "word", "clip", "ask", "us", "quiz", "ear", "echo", "tale", "pair", "act", "line"];
-const LATER: Pool[] = ["pair", "word", "film", "quiz", "us", "ear", "echo", "word", "tale", "pair", "act", "line"];
+const FIRST: Pool[] = ["clip", "ask", "pair", "word", "us", "quiz", "ear", "echo", "tale", "pair", "act", "line"];
+const LATER: Pool[] = ["film", "pair", "word", "quiz", "us", "ear", "echo", "word", "tale", "pair", "act", "line"];
 export const DOING: Pool[] = ["pair", "word", "ask", "quiz", "ear", "echo", "act"];
 
 const OFF = /\b(visas?|sponsorship|immigration|trade war|politic\w*|religio\w*)\b/i;

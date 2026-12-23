@@ -1,7 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 import index from "../../content/index.json" with { type: "json" };
 
-const TABS = ["Today", "Path", "Watch", "Practice", "Tomorrow", "Me"];
+const TABS = ["Today", "Path", "Swipe", "Watch", "Practice", "Tomorrow", "Me"];
 
 /** Fails on any request that leaves this origin (fonts are self-hosted). */
 function noThirdParty(page: Page) {
@@ -29,16 +29,25 @@ test("the tabs, in order, each opening its screen", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveURL(/\/today\/?$/);
   const nav = page.getByRole("navigation", { name: "Main" }).filter({ visible: true });
+  const wide = test.info().project.name === "desktop";
+  const tabs = wide ? TABS : TABS.filter((t) => t !== "Tomorrow"); // on a phone it is under Practice
   await expect(nav.getByRole("link")).toHaveText(
     // the desktop rail also carries the wordmark
-    test.info().project.name === "desktop" ? ["Uprooters Club", ...TABS] : TABS,
+    wide ? ["Uprooters Club", ...tabs] : tabs,
   );
-  for (const t of TABS) {
+  for (const t of tabs) {
+    if (t === "Swipe") { // the whole screen, without the bar
+      await nav.getByRole("link", { name: t, exact: true }).click();
+      await expect(page.getByTestId("feed")).toBeVisible();
+      await page.goBack();
+      continue;
+    }
     await nav.getByRole("link", { name: t, exact: true }).click();
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await expect(nav.getByRole("link", { name: t, exact: true })).toHaveAttribute("aria-current", "page");
     await noSideScroll(page);
   }
+  if (!wide) { await page.goto("/practice"); await page.getByRole("link", { name: /^Tomorrow/ }).click(); await expect(page).toHaveURL(/tomorrow/); }
   expect(third).toEqual([]);
 });
 

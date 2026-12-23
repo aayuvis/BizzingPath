@@ -2,7 +2,8 @@
 /** The styling guide: build an outfit, five days from a few pieces, how it fits, colors, and the small things. */
 import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Check, ChevronLeft, ChevronRight, Scissors, Undo2 } from "lucide-react";
+import { ArrowLeft, Scissors, Shuffle, Undo2 } from "lucide-react";
+import { Dressed, Model } from "@/components/dress/Fitting";
 import { asset } from "@/lib/base";
 import { DRESS } from "@/lib/dress/data";
 import { GUIDE, judge, MAN, outfits, shopping, SLOTS, swap, wear, worn, type Outfit, type Piece, type Slot, type Who } from "@/lib/dress/guide";
@@ -23,6 +24,8 @@ export function GuideView({ who }: { who: Who }) {
   const [on, setOn] = useState<Outfit>(() => wear(who, g.start));
   const [goal, setGoal] = useState<string>();
   const [tries, setTries] = useState(1);
+  const [slot, setSlot] = useState<Slot>("layer");
+  const [first, setFirst] = useState(true);
   const builder = useRef<HTMLElement>(null);
   const all = useMemo(() => outfits(who), [who]);
   const list = useMemo(() => shopping(who), [who]);
@@ -36,12 +39,17 @@ export function GuideView({ who }: { who: Who }) {
     setOn(fit[(tries * 17) % fit.length]);
     setTries(tries + 1);
   };
-  const turn = (s: Slot, by: number) => {
-    const row: (Piece | undefined)[] = [...(s === "layer" ? [undefined] : []), ...g.pieces.filter((p) => p.slot === s)];
-    const at = row.findIndex((p) => p?.id === on[s]?.id);
-    const next = row[(at + by + row.length) % row.length];
-    put({ ...on, [s]: next, ...(s === "top" && !next?.whole && !on.bottom ? { bottom: g.pieces.find((p) => p.slot === "bottom") } : {}) });
+  const pick = (slot: Slot, piece?: Piece) => {
+    setFirst(false);
+    // out of a dress: back into trousers
+    put({ ...on, [slot]: piece, ...(slot === "top" && !piece?.whole && !on.bottom ? { bottom: g.pieces.find((p) => p.slot === "bottom") } : slot === "bottom" && on.top?.whole ? { top: g.pieces.find((p) => p.slot === "top") } : {}) });
   };
+  const another = () => {
+    if (goal) return dress(goal);
+    setOn(all[(tries * 53) % all.length]);
+    setTries(tries + 1);
+  };
+  const from = useRef<number | null>(null);
   return (
     <>
       <Link href="/dress" className="-ml-2 mb-3 inline-flex min-h-11 items-center gap-2 rounded-control px-2 font-bold text-ink-muted hover:text-ink"><ArrowLeft size={18} aria-hidden />Dress sharp</Link>
@@ -52,42 +60,58 @@ export function GuideView({ who }: { who: Who }) {
         </nav>
       </div>
 
-      <section ref={builder} aria-label="Build an outfit" className="scroll-mt-4">
-        <p className="mb-3 font-semibold">16 pieces, {all.length} outfits. Where to?</p>
-        <div role="group" aria-label="Dress me for" className="no-bar -mx-5 mb-4 flex gap-2 overflow-x-auto scroll-px-5 px-5 lg:mx-0 lg:gap-1.5 lg:px-0 lg:[&>button]:px-3">
+      <section ref={builder} aria-label="Fitting room" className="scroll-mt-4">
+        <div role="group" aria-label="Dress me for" className="no-bar -mx-5 mb-3 flex gap-2 overflow-x-auto scroll-px-5 px-5 lg:mx-0 lg:gap-1.5 lg:px-0 lg:[&>button]:px-3">
           {DRESS.occasions.map((o) => <button key={o.id} type="button" aria-pressed={goal === o.id} onClick={() => dress(o.id)} className={chip(goal === o.id)}>{o.name}</button>)}
         </div>
-        <div className="grid gap-4 lg:grid-cols-[minmax(0,min(520px,62vh))_1fr] lg:grid-rows-[auto_1fr] lg:gap-x-8">
-          <h2 aria-live="polite" className="sticky top-0 z-10 -mb-2 bg-bg py-2 text-[2.1rem] leading-none lg:static lg:mb-0 lg:py-0 lg:col-start-2 lg:text-[3rem]">{v.ok ? `${v.name}. It works.` : "Two different days."}</h2>
-          <div className="grid grid-cols-2 gap-1.5 overflow-hidden rounded-card lg:col-start-1 lg:row-span-2 lg:row-start-1">
-            {SLOTS.map((s) => {
-              const p = s === "bottom" && on.top?.whole ? undefined : on[s];
-              const bad = v.apart?.some((x) => x.id === p?.id);
-              return (
-                <div key={s} role="group" aria-label={LABEL[s]} className={`relative ${p ? "bg-[#E8E6E1] text-[#15161A]" : "bg-surface"}`}>
-                  {p ? <Photo key={p.id} who={who} piece={p} className="rise" /> : <p className="grid aspect-square place-items-center p-6 text-center font-semibold text-ink-muted">{s === "layer" ? "No jacket" : "The dress does both"}</p>}
-                  {bad && <span aria-hidden className="pointer-events-none absolute inset-0 border-4 border-[#E5484D]" />}
-                  {(p || s === "layer") && (
-                    <div className="flex items-center justify-between gap-1 p-1.5 pt-0">
-                      {([[-1, "Previous", ChevronLeft], [0, "", ChevronLeft], [1, "Next", ChevronRight]] as const).map(([by, name, Icon]) => !by ? <p key={by} className="flex min-h-[2.4em] flex-1 items-center justify-center text-center text-[0.88rem] font-bold leading-[1.15]">{p?.name}</p> : <button key={by} type="button" aria-label={`${name} ${LABEL[s].toLowerCase()}`} onClick={() => turn(s, by)} className="grid size-11 shrink-0 place-items-center rounded-full bg-night/85 text-ink hover:bg-night"><Icon size={22} aria-hidden /></button>)}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
+        <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-6">
+          <div className="overflow-hidden rounded-[26px] bg-surface">
+          <div
+            className="relative isolate h-[min(48dvh,560px)] touch-pan-y select-none lg:h-[min(60dvh,680px)]"
+            onPointerDown={(e) => { from.current = e.clientX; }}
+            onPointerUp={(e) => { if (from.current !== null && Math.abs(e.clientX - from.current) > 50) another(); from.current = null; }}
+            onPointerCancel={() => { from.current = null; }}
+          >
+            <Model who={who} on={on} room={goal ?? v.for[0] ?? "first"} alt={`Wearing: ${worn(on).map((p) => small(p.name)).join(", ")}`} />
+            <button type="button" onClick={another} aria-label="Another outfit" className="absolute right-4 top-4 grid size-14 place-items-center rounded-full bg-accent text-accent-ink"><Shuffle size={24} aria-hidden /></button>
           </div>
-          <div aria-live="polite" className="min-h-[190px] lg:col-start-2">
-            {v.ok ? (
-              <div className="rise" key="ok">
-                <p className="mb-3 text-ink-muted">Wear it to</p>
-                <ul className="flex flex-wrap gap-2">{v.for.map((id) => <li key={id} className="flex min-h-10 items-center gap-2 rounded-control bg-lens-tint px-3.5 font-bold"><Check size={17} strokeWidth={3} aria-hidden className="text-accent" />{named(id)}</li>)}</ul>
+            <div aria-live="polite" className="min-h-[104px] px-5 pb-4 pt-3.5">
+              {v.ok ? (
+                <div key="ok" className="rise">
+                  <h2 className="text-[2.2rem] !leading-[0.9] text-accent lg:text-[2.8rem]">{v.name}. It works.</h2>
+                  <p className="mt-1.5 text-[0.95rem] font-semibold text-ink-muted">{v.for.map(named).join(" · ")}</p>
+                </div>
+              ) : (
+                <div key="no" className="rise">
+                  <h2 className="text-[2.2rem] !leading-[0.9] lg:text-[2.8rem]">Two different days.</h2>
+                  <p className="mt-2 font-semibold">{why(on, v.apart!)}</p>
+                  {fix && <button type="button" onClick={() => put({ ...on, [fix.slot]: fix })} className="mt-3 flex min-h-14 w-full items-center gap-3 rounded-control bg-accent p-1.5 pr-4 text-left font-bold text-accent-ink"><Photo who={who} piece={fix} className="max-w-11 rounded-[7px]" /><span className="flex-1">Try the {small(fix.name)}</span><Undo2 size={20} aria-hidden /></button>}
+                </div>
+              )}
+            </div>
+          </div>
+          <div>
+            <div role="tablist" aria-label="What to change" className="mb-3 grid grid-cols-4 gap-1 rounded-control bg-surface p-1 lg:hidden">
+              {SLOTS.map((s) => <button key={s} type="button" role="tab" aria-selected={slot === s} onClick={() => setSlot(s)} className={`min-h-11 rounded-[9px] font-bold ${slot === s ? "bg-ink text-bg" : "text-ink-muted"}`}>{LABEL[s]}</button>)}
+            </div>
+            {SLOTS.map((s) => (
+              <div key={s} role="group" aria-label={LABEL[s]} className={`${slot === s ? "" : "hidden"} lg:mb-4 lg:block`}>
+                <p className="mb-1.5 hidden font-bold lg:block">{LABEL[s]}</p>
+                <div className="grid grid-cols-5 gap-1.5">
+                  {[...(s === "layer" ? [undefined] : []), ...g.pieces.filter((p) => p.slot === s)].map((p) => {
+                    const mine = s === "bottom" && on.top?.whole ? false : on[s]?.id === p?.id;
+                    const bad = mine && v.apart?.some((x) => x.id === p?.id);
+                    return (
+                      <button key={p?.id ?? "none"} type="button" aria-pressed={mine} aria-label={p?.name ?? "No jacket"} onClick={() => pick(s, p)} className={`relative overflow-hidden rounded-[12px] ${bad ? "outline-[3px] -outline-offset-[3px] outline-[#E5484D]" : mine ? "outline-[3px] -outline-offset-[3px] outline-accent" : "opacity-80 hover:opacity-100"} ${p ? "bg-[#E8E6E1]" : "grid aspect-square place-items-center bg-surface-muted text-[0.82rem] font-bold"}`}>
+                        {p ? <Photo who={who} piece={p} /> : "None"}
+                      </button>
+                    );
+                  })}
+                </div>
+                <p className="mt-1.5 min-h-6 text-[0.95rem] text-ink-muted">{s === "bottom" && on.top?.whole ? "The dress does both" : on[s]?.name ?? "No jacket"}</p>
               </div>
-            ) : (
-              <div className="rise" key="no">
-                <p className="text-[1.08rem]">{why(on, v.apart!)}</p>
-                {fix && <button type="button" onClick={() => put({ ...on, [fix.slot]: fix })} className="mt-4 flex min-h-[76px] w-full items-center gap-4 rounded-card bg-surface p-2.5 pr-4 text-left font-bold hover:bg-surface-muted"><Photo who={who} piece={fix} className="max-w-[64px] rounded-[9px]" /><span className="flex-1">Try the {small(fix.name)}</span><Undo2 size={20} aria-hidden className="text-accent" /></button>}
-              </div>
-            )}
+            ))}
+            <p className="mt-2 font-semibold">{first ? "Tap a piece and watch it change." : `16 pieces, ${all.length} outfits that work.`}</p>
           </div>
         </div>
       </section>
@@ -97,7 +121,7 @@ export function GuideView({ who }: { who: Who }) {
         {g.week.map(([day, what, ids]) => (
           <li key={day} className="w-[44vw] max-w-[210px] shrink-0 snap-start lg:w-auto">
             <button type="button" onClick={() => { put(wear(who, ids)); builder.current?.scrollIntoView({ behavior: "smooth" }); }} className="block w-full overflow-hidden rounded-card bg-surface text-left hover:bg-surface-muted">
-              <span className="grid aspect-square grid-cols-2 gap-px bg-[#E8E6E1]">{worn(wear(who, ids)).map((p, i, a) => <Photo key={p.id} who={who} piece={p} className={a.length === 3 && !i ? "col-span-2 !aspect-[2/1] !object-contain" : ""} />)}</span>
+              <span className="flex h-[300px] justify-center bg-gradient-to-b from-[#8C9097] to-[#5B5F66] pt-3"><Dressed who={who} on={wear(who, ids)} alt={worn(wear(who, ids)).map((p) => small(p.name)).join(", ")} /></span>
               <span className="block p-3.5"><span className="block font-display text-[1.35rem] font-bold uppercase leading-none">{day}</span><span className="mt-1 block text-[0.95rem] text-ink-muted">{what}</span></span>
             </button>
           </li>

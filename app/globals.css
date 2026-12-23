@@ -139,3 +139,12 @@ h1, h2, h3 {
 .ring { animation: ring 1.4s ease-out infinite; }
 @media (max-height: 720px) { .feed-card > * { zoom: 0.84; } }
 @media (max-height: 600px) { .feed-card > * { zoom: 0.72; } }
+
+/* The fitting room: new clothes come down over the old ones. */
+@keyframes fit-in { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes fit-out { from { clip-path: inset(0); } to { clip-path: inset(100% 0 0 0); } }
+@keyframes fit-line { from { top: 0; opacity: 1; } 85% { opacity: 1; } to { top: 100%; opacity: 0; } }
+.fit-in { animation: fit-in .55s cubic-bezier(.5, 0, .3, 1) both; }
+.fit-out { animation: fit-out .55s cubic-bezier(.5, 0, .3, 1) both; }
+.fit-line { animation: fit-line .55s cubic-bezier(.5, 0, .3, 1) both; }
+@media (prefers-reduced-motion: reduce) { .fit-in { animation: none; } .fit-out, .fit-line { display: none; } }

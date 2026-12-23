@@ -9,8 +9,8 @@ const films = feedFilms();
 const people = LENSES.flatMap((l) => [1, 3].map((rung) => ({ who: `${l} rung ${rung}`, path: poolFor(loadPath(l), rung) })));
 const doing = new Set(["pair", "quiz", "ask", "saying", "word", "ear", "echo", "talk", "region"]);
 
-describe("Your 4 minutes", () => {
-  it("a round is one to watch, eight to do, two to read and a line to use, for everyone, four rounds a day at most", () => {
+describe("Swipe", () => {
+  it("a round opens with one to watch, then eight to do, two to read and a line to use, for everyone, four rounds a day at most", () => {
     for (const { who, path } of people) {
       const pools = poolsOf(path, films), by = indexOf(pools);
       let log: FeedLog = EMPTY_FEED;
@@ -23,8 +23,8 @@ describe("Your 4 minutes", () => {
           const k = round.map((id) => by.get(id)!.kind);
           expect(k).toHaveLength(ROUND);
           expect(k.filter((x) => doing.has(x)), who).toHaveLength(8);
-          expect(k[2]).toBe(i ? "film" : "clip");
-          if (!i) expect(round[3]).toBe(round[2].replace("clip:", "ask:")); // the clip's own question
+          expect(k[0]).toBe(i ? "film" : "clip");
+          if (!i) expect(round[1]).toBe(round[0].replace("clip:", "ask:")); // the clip's own question
           expect(k[11]).toBe("line");
         }
       }
@@ -46,7 +46,7 @@ describe("Your 4 minutes", () => {
   it("a missed card returns three days later, and leaves once it is right", () => {
     const pools = poolsOf(people[0].path, films);
     let log = deal(EMPTY_FEED, 10, pools);
-    const id = log.days[10].rounds[0][0];
+    const id = log.days[10].rounds[0][2];
     log = mark(mark(log, 10, id, 0), 10, id, 1); // the first answer stands
     expect(log.days[10].marks[id]).toBe(0);
     for (let d = 11; d < 10 + BACK_AFTER; d++) { log = deal(log, d, pools); expect(log.days[d].rounds[0]).not.toContain(id); }

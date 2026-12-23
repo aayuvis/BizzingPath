@@ -1,6 +1,6 @@
 "use client";
 /**
- * Your 4 minutes. One card fills the screen; the thumb does something different on each.
+ * Swipe. One card fills the screen; the thumb does something different on each.
  * The scroll is the phone's own (snap), so going back is free. It ends at twelve.
  */
 import Link from "next/link";
@@ -74,7 +74,7 @@ function Round({ cards, today, day, done, onMore }: { cards: Card[]; today: Feed
   };
   return (
     <main className="fixed inset-0 z-50 bg-night lg:grid lg:place-items-center">
-      <h1 className="sr-only">Your 4 minutes</h1>
+      <h1 className="sr-only">Swipe</h1>
       <div className="relative mx-auto h-full w-full max-w-[480px] overflow-hidden bg-night p-[11px] pt-[max(11px,env(safe-area-inset-top))] lg:h-[min(100dvh,920px)]">
         <Edge ids={ids} marks={today.marks} at={now} />
         <Link href="/today" aria-label="Leave. Your place is kept" className="absolute left-[21px] top-[calc(max(11px,env(safe-area-inset-top))+10px)] z-40 grid size-11 place-items-center rounded-full bg-night/70 text-ink"><X size={21} aria-hidden /></Link>
