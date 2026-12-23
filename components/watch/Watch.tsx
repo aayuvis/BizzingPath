@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Check, Play } from "lucide-react";
 import { Film, type FilmData, type FilmInfo } from "./Film";
 
-type Src = { audio: (id: string) => string; whole?: (id: string) => Promise<string>; img: (key: string) => string };
+type Src = { audio: (id: string) => string; whole?: (id: string) => Promise<string>; img: (key: string) => string; map?: (key: string) => string };
 const slug = (c: string) => c.toLowerCase().replace(/[^a-z]+/g, "-");
 const mins = (s: number) => `${Math.round(s / 60)} min`;
 

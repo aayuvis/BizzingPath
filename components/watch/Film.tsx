@@ -3,20 +3,21 @@
  * One audio film: a recorded track, and pictures, charts and words drawn in time with it.
  * Every beat carries its own start, so scrubbing and speed never lose the sync. No text lives here.
  */
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Pause, Play, RotateCcw, RotateCw, X } from "lucide-react";
 import { Graphic, type Gfx } from "./Graphic";
 import { Weather, type Sky } from "./Weather";
 import { Ask } from "./Ask";
 import { Share } from "./Share";
+import { shotsOf, Stage, type Heads } from "./Stage";
 
-export interface Beat { s: number; d: number; v: string; t: string; i: string | null; g: Gfx | null }
+export interface Beat { s: number; d: number; v: string; t: string; i: string | null; g: Gfx | null; /** the shot from here on: look, camera move, paper colour */ c?: string }
 /** What the list of films knows about one; the beats come in the film's own file, when it is opened. */
 export interface FilmInfo { id: string; n: number; title: string; line: string; level: string; chapter: string; poster?: string; dur: number; clip?: boolean; asks?: boolean }
 /** "What would you say?": the film waits at `s` for a pick. Each option is [the line, how it is read here]. */
 export interface Question { s: number; q: string; opts: [string, string][]; ans: number }
 export interface FilmData extends FilmInfo { focus?: Record<string, string>; fx?: Record<string, Sky>; sources?: string[]; note?: string; ask?: Question; beats: Beat[] }
-type Src = { audio: (id: string) => string; whole?: (id: string) => Promise<string>; img: (key: string) => string };
+type Src = { audio: (id: string) => string; whole?: (id: string) => Promise<string>; img: (key: string) => string; map?: (key: string) => string };
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 const RATES = [1, 1.25, 1.5];
@@ -97,16 +98,27 @@ export function Film({ film, next, src, back = "All films", onClose, onNext, onS
   const b = film.beats[at];
   const g = b.g;
   const pics = [...new Set(film.beats.map((x) => x.i).filter((x): x is string => !!x))];
-  const dim = g && !["say", "place"].includes(g.k);
+  const dim = !!g && !["say", "place"].includes(g.k);
+  // A staged film moves (Stage); without its maps, or on a device that can't draw it, the still pictures do.
+  const shots = useMemo(() => (film.beats[0].c ? shotsOf(film.beats, film.dur) : null), [film]);
+  const [heads, setHeads] = useState<Heads | null>(null);
+  const [flat, setFlat] = useState(false);
+  const fail = useCallback(() => setFlat(true), []);
+  const mapOf = src.map;
+  useEffect(() => {
+    if (shots && mapOf) fetch(mapOf("heads.json")).then((r) => r.json()).then(setHeads).catch(fail);
+  }, [shots, mapOf, fail]);
+  const staged = !!shots && !!mapOf && !flat;
 
   return (
     <div role="dialog" aria-modal="true" aria-label={film.title} className="fixed inset-0 z-50 overflow-hidden bg-night text-ink">
       <audio ref={el} src={track} preload="auto" onPlay={() => { setOn(true); setEnded(false); }} onPause={() => setOn(false)} onEnded={() => { setEnded(true); onSeen?.(); }} />
-      {pics.map((p, i) => (
+      {staged && heads && <Stage shots={shots} t={t} dim={dim} img={src.img} map={mapOf} world={mapOf("world.webp")} heads={heads} onFail={fail} />}
+      {!staged && pics.map((p, i) => (
         // eslint-disable-next-line @next/next/no-img-element
         <img key={p} src={src.img(p)} alt="" style={{ objectPosition: film.focus?.[p] }} className={`film-pan absolute inset-0 h-full w-full object-cover object-[50%_12%] transition-[opacity,filter] duration-1000 ${i % 2 ? "film-pan-b" : ""} ${p === b.i ? (dim ? "opacity-25 blur-[3px]" : "opacity-100") : "opacity-0"}`} />
       ))}
-      {b.i && film.fx?.[b.i] && !dim && <Weather key={b.i} sky={film.fx[b.i]} />}
+      {!staged && b.i && film.fx?.[b.i] && !dim && <Weather key={b.i} sky={film.fx[b.i]} />}
       <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-night via-night/45 via-45% to-night/30" />
 
       <button type="button" onClick={toggle} aria-label={on ? "Pause" : "Play"} className="absolute inset-0 z-10 cursor-default focus-visible:outline-none" tabIndex={-1} />

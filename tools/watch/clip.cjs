@@ -14,13 +14,13 @@ const FPS = Number(process.env.FPS ?? 24), END = 1.8;
 async function clip(id) {
   const film = JSON.parse(fs.readFileSync(`public/watch/film/${id}.json`, "utf8")), B = film.beats;
   let i = B.findIndex((b) => b.g?.k === "split");
-  if (i < 0) throw new Error(`${id}: no split`);
+  if (i < 0) i = B.findLastIndex((b) => b.s + b.d < 36); // no "what each side heard": the first half minute
   while (B[i + 1]?.g?.k === "split" && B[i + 1].s + B[i + 1].d < 40) i++;
   const cut = B[i].s + B[i].d + 0.25, law = B.at(-1);
   const parts = [[0, cut], [law.s - 0.15, Math.min(film.dur, law.s + law.d + 0.7)]];
   const secs = parts.reduce((n, [a, b]) => n + b - a, 0) + END;
-  const browser = await chromium.launch(); // one each: a page that is not in front is slowed down
-  const page = await browser.newPage({ viewport: { width: 405, height: 720 } });
+  const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] }); // one each: a page that is not in front is slowed down
+  const page = await browser.newPage({ viewport: { width: 405, height: 720 }, deviceScaleFactor: 16 / 9 });
   await page.addInitScript(() => {
     localStorage.setItem("bp_skip", "1");
     window.__t = 0;
@@ -29,7 +29,7 @@ async function clip(id) {
   });
   const cdp = await page.context().newCDPSession(page);
   await page.goto(`${url}/watch/?film=${id}`, { waitUntil: "load" });
-  await page.waitForSelector("[role=dialog] img", { state: "attached" });
+  await page.waitForSelector(B[0].c ? "canvas[data-ready]" : "[role=dialog] img", { state: "attached" });
   await page.addStyleTag({ content: `
     [role=dialog] > header, [role=dialog] > footer { display: none !important }
     [role=dialog] > .pointer-events-none { top: 56px !important; bottom: 84px !important }
@@ -58,7 +58,7 @@ async function clip(id) {
   const f = (a, b, n) => `[0:a]atrim=${a}:${b},asetpts=PTS-STARTPTS,afade=t=in:d=0.08,afade=t=out:st=${b - a - 0.25}:d=0.25[a${n}]`;
   const ff = spawn("ffmpeg", ["-v", "error", "-y", "-i", `public/watch/${id}.mp3`, "-f", "image2pipe", "-c:v", "mjpeg", "-r", String(FPS), "-i", "-",
     "-filter_complex", `${f(...parts[0], 0)};${f(...parts[1], 1)};[a0][a1]concat=n=2:v=0:a=1,apad=pad_dur=${END}[a]`, "-map", "1:v", "-map", "[a]", "-t", secs.toFixed(3),
-    "-c:v", "libx264", "-preset", "medium", "-crf", "27", "-pix_fmt", "yuv420p", "-threads", "1", "-c:a", "aac", "-b:a", "80k", "-movflags", "+faststart", `${out}/${id}.mp4`], { stdio: ["pipe", "inherit", "inherit"] });
+    "-vf", "scale=720:1280", "-c:v", "libx264", "-preset", "medium", "-crf", "27", "-pix_fmt", "yuv420p", "-threads", "1", "-c:a", "aac", "-b:a", "80k", "-movflags", "+faststart", `${out}/${id}.mp4`], { stdio: ["pipe", "inherit", "inherit"] });
   process.once("exit", () => ff.kill("SIGKILL"));
   const done = new Promise((ok, no) => ff.on("close", (c) => (c ? no(new Error(`${id}: ffmpeg ${c}`)) : ok())));
   for (let n = 0; n < Math.floor(secs * FPS); n++) {
