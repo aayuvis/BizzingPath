@@ -1,7 +1,6 @@
 {
   "ill-try": {"0": "collage push 0", "2": "collage push 1", "4": "collage push 1", "5": "deep close", "6": "collage push 3", "7": "deep pull", "8": "collage push 4", "11": "deep right", "12": "collage push 2", "16": "collage push 0", "17": "deep push"},
   "moving-from-india": {"0": "sky left", "1": "map push", "3": "sky push", "4": "map push", "5": "night right", "8": "deep push", "9": "print push 3", "11": "map push", "13": "night left", "15": "sky push", "16": "deep close", "19": "print pull 4", "20": "deep pull"},
-  "speak-last": {"0": "paint push", "1": "paint close", "2": "paint left", "3": "paint pull", "5": "paint push", "6": "deep push", "7": "deep close", "9": "deep right", "10": "print push 0", "11": "night left", "16": "deep pull", "18": "deep push", "19": "deep close", "21": "sky push", "22": "print push 1", "23": "deep pull"},
   "boss-dinner": {"0": "steam push", "1": "night right", "3": "steam close", "4": "steam left", "5": "night left", "6": "deep pull", "7": "print push 2", "11": "deep push", "13": "steam pull", "14": "night push", "15": "steam rise", "16": "night left", "17": "deep push"},
   "boss-in-your-head": {"0": "print push 1", "2": "print close 1", "3": "print left 3", "5": "deep close", "6": "print pull 2", "8": "print push 0", "11": "deep push", "13": "print push 3", "15": "deep right", "16": "print left 1", "20": "night push", "21": "sky push"}
 }

@@ -173,7 +173,7 @@ export function Stage({ shots, t, dim, img, map, world, heads, onFail }: { shots
     const U = Object.fromEntries(["res", "t", "dim", "k", "look", "camA", "camB", "boxA", "boxB", "headA", "headB", "ageA", "ageB"].map((n) => [n, at(n)]));
     ["iA", "mA", "iB", "mB", "world"].forEach((n, i) => gl.uniform1i(at(n), i));
 
-    let gone = false, shade = 0, was = -1, last: [number, boolean] = [0, false];
+    let gone = false, shade = 0, was = -1, lean = 1, beat = 0, slow: number[] = [], last: [number, boolean] = [0, false];
     const tex = (src: string, repeat = false) => new Promise<WebGLTexture>((ok, no) => {
       const x = new Image();
       x.onload = () => {
@@ -200,11 +200,26 @@ export function Stage({ shots, t, dim, img, map, world, heads, onFail }: { shots
     Promise.all(all).then(() => { c.dataset.ready = "1"; paint(...last); }).catch(() => { if (!gone) onFail(); });
 
     const size = () => {
-      const s = Math.min(devicePixelRatio || 1, 1.75, 1500 / Math.max(innerWidth, innerHeight));
+      const s = lean * Math.min(devicePixelRatio || 1, 1.75, 1500 / Math.max(innerWidth, innerHeight));
       c.width = Math.round(c.clientWidth * s);
       c.height = Math.round(c.clientHeight * s);
       gl.viewport(0, 0, c.width, c.height);
       paint(...last);
+    };
+    // An older phone: two seconds of film at under 20 pictures a second, and the picture gets smaller; still slow at the
+    // smallest, and the film goes on with its still pictures. (Not in a driven browser: the clip maker is slow on purpose.)
+    const pace = (step: number) => {
+      const t = performance.now(), took = t - beat;
+      beat = t;
+      if (navigator.webdriver || document.hidden || step <= 0 || step > 1 || took > 1000) return;
+      slow.push(took);
+      if (slow.reduce((a, b) => a + b) < 2000) return;
+      const mid = slow.sort((a, b) => a - b)[slow.length >> 1];
+      slow = [];
+      if (mid < 50) return;
+      if (lean < 0.4) return onFail();
+      lean *= 0.6;
+      size();
     };
     const paint = (now: number, dark: boolean) => {
       const step = Math.abs(now - was); // the shade follows the film's clock, so a clip gets the same fade
@@ -234,10 +249,12 @@ export function Stage({ shots, t, dim, img, map, world, heads, onFail }: { shots
       gl.uniform2i(U.look, A.look, B.look);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
-    draw.current = paint;
+    const lost = () => onFail(); // the phone took the graphics back
+    c.addEventListener("webglcontextlost", lost);
+    draw.current = (now, dark) => { const step = now - was; paint(now, dark); pace(step); };
     size();
     addEventListener("resize", size);
-    return () => { gone = true; draw.current = null; removeEventListener("resize", size); for (const p of Object.values(pics)) { gl.deleteTexture(p.im); gl.deleteTexture(p.mp); } if (globe) gl.deleteTexture(globe); gl.deleteProgram(pr); };
+    return () => { gone = true; c.removeEventListener("webglcontextlost", lost); draw.current = null; removeEventListener("resize", size); for (const p of Object.values(pics)) { gl.deleteTexture(p.im); gl.deleteTexture(p.mp); } if (globe) gl.deleteTexture(globe); gl.deleteProgram(pr); };
   }, [shots, img, map, world, heads, onFail]);
   useEffect(() => { draw.current?.(t, dim); }, [t, dim]);
   return <canvas ref={el} aria-hidden data-testid="stage" className="absolute inset-0 h-full w-full" />;

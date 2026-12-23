@@ -77,6 +77,7 @@ function head(c, x, y, o) {
     if (m === "sad") line([[ex - 12 * e, ey - 33], [ex + 16 * e, ey - 21]], 6);
   }
   if (c.glasses) { blob(-30 + lx, 4, 24, 24, null, 6); blob(30 + lx, 4, 24, 24, null, 6); line([[-7 + lx, 2], [7 + lx, 2]], 6); }
+  if (o.hat) { line([[-34, -86], [4, -176], [42, -84]], 8, INK, o.hat); blob(4, -178, 13, 13, "#fff", 6); }
   if (o.beard) { const b = o.beard; line([[-70, 28], [-64, 60 + 40 * b], [-20, 70 + 105 * b], [0, 76 + 120 * b], [24, 70 + 100 * b], [62, 58 + 40 * b], [70, 28], [36, 26], [0, 34], [-36, 26]], 7, INK, b > 0.75 ? "#8E8A86" : "#3A2B26"); }
   const my = 42; // the mouth
   if (o.talk) blob(lx, my, 17 + 5 * Math.sin(R * 19), 6 + 11 * Math.abs(Math.sin(R * 15)), "#7A2230", 6);
@@ -98,10 +99,42 @@ function bubble(t, x, y, a, b, o = {}) {
   const W = Math.max(...L.map((l) => g.measureText(l).width)) + 76, H = L.length * size * 1.04 + 52, fill = o.fill ?? "#fff";
   const tx = o.tx ?? x, ty = o.ty ?? y + 150;
   box(x - W / 2, y - H / 2, W, H, fill, 9, 34);
-  g.beginPath(); g.moveTo(x + (tx - x) * 0.35 - 24, y + H / 2 - 5); g.lineTo(tx, ty); g.lineTo(x + (tx - x) * 0.35 + 24, y + H / 2 - 5); g.fillStyle = fill; g.fill(); g.lineWidth = 9; g.strokeStyle = INK; g.lineJoin = "round"; g.stroke(); g.fillRect(x + (tx - x) * 0.35 - 19, y + H / 2 - 13, 38, 10);
+  const under = ty < y, edge = under ? y - H / 2 + 5 : y + H / 2 - 5; // the speaker may be above
+  g.beginPath(); g.moveTo(x + (tx - x) * 0.35 - 24, edge); g.lineTo(tx, ty); g.lineTo(x + (tx - x) * 0.35 + 24, edge); g.fillStyle = fill; g.fill(); g.lineWidth = 9; g.strokeStyle = INK; g.lineJoin = "round"; g.stroke(); g.fillRect(x + (tx - x) * 0.35 - 19, under ? edge - 2 : edge - 8, 38, 10);
   L.forEach((l, i) => words(l, x, y - H / 2 + 26 + size * 0.84 + i * size * 1.04, size)); g.restore();
 }
 function mug(col = "#fff") { box(-16, -26, 36, 44, col, 7, 8); line([[20, -14], [36, -6], [20, 8]], 7); line([[-4, -40 - (T * 30) % 16], [4, -54 - (T * 30) % 16]], 4, "#9AA0A8"); }
 function room(wall, floor, fy) { g.fillStyle = wall; g.fillRect(0, 0, 720, 1280); g.fillStyle = floor; g.fillRect(0, fy, 720, 1280 - fy); line([[-10, fy], [240, fy + 1], [480, fy], [730, fy + 1]], 9); }
 /** What the narrator says, for a phone with the sound off. */
 function caption(t) { g.font = '700 50px "Barlow Condensed", "Arial Narrow", sans-serif'; const w = Math.min(640, g.measureText(t).width + 60), two = g.measureText(t).width > 580; box(360 - w / 2, two ? 1090 : 1130, w, two ? 136 : 84, INK, 0, 16); words(t, 360, two ? 1145 : 1189, 50, "#fff", "center", 700, 580); }
+
+/**
+ * A cartoon as scenes, one after another: [{ len, say: [[clip, at, seconds, narrator's words?]], fx: [[effect, at, seconds?]], quiet: [from, to], draw(u) }], every time counted from the scene's start.
+ */
+let speaking = () => false;
+function play(id, scenes) {
+  let at = 0; const TRACK = { voices: [], s: [], quiet: [] };
+  for (const s of scenes) { s.at = at; for (const [c, a, d] of s.say ?? []) TRACK.voices.push([`${id}-${c}`, at + a, d]); for (const [k, a, d] of s.fx ?? []) TRACK.s.push([k, at + a, d ?? 0]); if (s.quiet) TRACK.quiet.push(s.quiet.map((x) => x + at)); at += s.len; }
+  const frame = (t) => {
+    R = T = t; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 720, 1280);
+    const s = scenes.findLast((x) => x.at <= t), u = t - s.at;
+    speaking = (c) => (s.say ?? []).some(([k, a, d]) => k === c && u > a && u < a + d);
+    says = (words, x, y, c, o = {}) => { const l = s.say.find((k) => k[0] === c); bubble(words, x, y, s.at + l[1], s.at + (o.until ?? l[1] + l[2] + .35), o); };
+    s.draw(u);
+    for (const [, a, d, text] of s.say ?? []) if (text && u > a - .05 && u < a + d + .25) caption(text);
+  };
+  return { LEN: at, TRACK, frame };
+}
+let says;
+const up = (u, a, b) => ease((u - a) / (b - a)), pop = (u, a) => back((u - a) / .4);
+function big(t, y, size, k = 1, col = INK) { g.save(); g.translate(360, y); g.scale(k, k); g.rotate(-.04); words(t, 0, 0, size, col); g.restore(); }
+function endCard(u, a, b, who, col, mood = "joy") {
+  g.fillStyle = INK; g.fillRect(0, 0, 720, 1280); const k = pop(u, .3), j = pop(u, 2.3);
+  g.save(); g.translate(56, 400); g.scale(k, k); words(a, 0, 0, 96, "#fff", "left", 700, 610); g.restore(); g.save(); g.translate(56, 690); g.scale(j, j); words(b, 0, 0, 104, LIME, "left", 700, 610); g.restore();
+  if (u > 3.2) words("UPROOTERS CLUB", 56, 1130, 54, "#fff", "left"); blob(590, 1130, 130, 130, col, 0); person(who, 590, 1290 - 60 * up(u, 3, 3.5), .8, { mood, ra: [40, -90 + Math.sin(T * 12) * 20], dir: -1 });
+}
+function confetti(u, n = 40) { for (let i = 0; i < n; i++) { const x = (i * 173) % 720, y = ((i * 97) % 900) * .4 + u * (170 + (i % 5) * 40) - 200; if (y < 1100) { g.save(); g.translate(x + Math.sin(u * 3 + i) * 24, y); g.rotate(u * 3 + i); g.fillStyle = [LIME, "#FF6F52", "#5C9DE8", "#F2B632", "#8D7BE8"][i % 5]; g.fillRect(-9, -6, 18, 12); g.restore(); } } }
+function cake(x, y, k, t, size = 50) { g.save(); g.translate(x, y); g.scale(k, k); blob(0, 74, 215, 26, "#fff", 8); box(-180, -64, 360, 134, "#FFF3E0", 9, 22); line([[-180, -34], [-140, -6], [-96, -34], [-48, -4], [0, -34], [50, -4], [96, -34], [140, -6], [180, -34], [180, -62], [-180, -62]], 8, INK, "#FF9DB0"); for (let i = -2; i < 3; i++) { box(i * 68 - 6, -112, 12, 48, [LIME, "#5C9DE8"][Math.abs(i) % 2], 5, 3); blob(i * 68, -126 + Math.sin(T * 9 + i) * 2, 8, 13, "#FFB52E", 4); } words(t, 0, 46, size); g.restore(); }
+function cat(x, y, k, o = {}) { g.save(); g.translate(x, y); g.scale(k, k); line([[52, -20], [96, -50 + Math.sin(T * 3) * 16], [84, -104]], 14, "#4A4E5A"); blob(0, -36, 58, 44, "#4A4E5A", 8); line([[-52, -104], [-48, -150], [-20, -122], [10, -122], [36, -152], [42, -104]], 8, INK, "#4A4E5A"); blob(-6, -92, 50, 42, "#4A4E5A", 8); for (const e of [-1, 1]) o.stars ? star(-6 + e * 18, -94, 13, LIME) : blob(-6 + e * 18, -94, 6, 9, LIME, 3); line([[-16, -74], [-6, -68], [4, -74]], 5); g.restore(); }
+function muted(x, y, k) { g.save(); g.translate(x, y); g.scale(k, k); blob(0, 0, 40, 40, "#E5484D", 6); box(-9, -24, 18, 30, "#fff", 0, 9); line([[-17, -2], [-12, 13], [0, 17], [12, 13], [17, -2]], 5, "#fff"); line([[0, 17], [0, 25]], 5, "#fff"); line([[-24, -24], [24, 24]], 7, "#fff"); g.restore(); }
+function wall(col, floor = "#E8D9BE") { room(col, floor, 940); }

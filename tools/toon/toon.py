@@ -40,7 +40,7 @@ stop = [s[1] for s in track['s'] if s[0] == 'record']; bar = 0; at = 0.
 while at < secs - 1.5:
     c = chords[bar % 4]
     for q, n in ((0, c[0]), (1, c[2]), (1.5, c[3]), (2, c[0] + 7), (2.5, c[1]), (3, c[3]), (3.5, c[2])):
-        if not any(s - .05 < at + q * beat < s + 2.4 for s in stop): add(pluck(n), at + q * beat, .10)
+        if not any(s - .05 < at + q * beat < s + 2.4 for s in stop) and not any(a - .2 < at + q * beat < b for a, b in track.get('quiet', [])): add(pluck(n), at + q * beat, .10)
     at += beat * 4; bar += 1
 level = np.convolve(np.abs(keep), np.ones(4000) / 4000, 'same'); mix *= np.convolve(np.where(level > .01, .4, 1.), np.ones(3000) / 3000, 'same'); mix = keep + mix
 mix *= np.clip((secs - np.arange(len(mix)) / SR) / 1.2, 0, 1); mix = np.tanh(mix * 1.5) * .8

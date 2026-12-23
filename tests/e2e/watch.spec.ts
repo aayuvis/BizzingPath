@@ -82,3 +82,14 @@ test("a cartoon opens from its row, hands over to the next, closes with Escape, 
   await page.goto(`/watch/?film=${toons[0].id}`); // what a shared cartoon links to
   await expect(page.getByRole("dialog", { name: toons[0].title })).toBeVisible();
 });
+
+test("a film with moving pictures plays on with still ones where a phone can't draw them", async ({ page }) => {
+  await page.addInitScript(() => {
+    const get = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, kind: string, ...rest: unknown[]) { return kind === "webgl2" ? null : (get as (...a: unknown[]) => unknown).call(this, kind, ...rest); } as typeof get;
+  });
+  await page.goto("/watch/?film=boss-dinner");
+  const film = page.getByRole("dialog");
+  await expect(film.locator("img").first()).toBeAttached();
+  await expect(page.getByTestId("stage")).toHaveCount(0);
+});
