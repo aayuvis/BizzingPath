@@ -39,6 +39,6 @@ gate = np.ones(len(song))
 for a, b in hush: gate[max(0, int(a * SR)):int(b * SR)] = 0
 mix[:] = 0; mix[:len(song)] = (song * np.convolve(gate, np.ones(900) / 900, 'same'))[:len(mix)] * .75
 level = np.convolve(np.abs(keep), np.ones(4000) / 4000, 'same'); mix *= np.convolve(np.where(level > .01, .4, 1.), np.ones(3000) / 3000, 'same')
-said = level > .01; power = lambda v: np.sqrt((v[said] ** 2).mean()); mix = keep + mix * power(keep) / power(mix) * 10 ** (-17 / 20)   # 17 dB under the voices
+said = level > .01; power = lambda v: np.sqrt((v[said] ** 2).mean()); mix = keep + mix * power(keep) / power(mix) * 10 ** (-22 / 20)   # 22 dB under the voices
 mix *= np.clip((secs - np.arange(len(mix)) / SR) / 1.2, 0, 1); mix = np.tanh(mix * 1.5) * .8
 w = wave.open(out, 'wb'); w.setparams((1, 2, SR, 0, 'NONE', '')); w.writeframes((mix[:int(secs * SR)] * 32000).astype('<i2').tobytes())

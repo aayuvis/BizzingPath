@@ -79,11 +79,11 @@ def film(e, clips, out):
         cur += ((.42 if on else 1.) - cur) * (.12 if on else .022); g[j] = cur
     score *= np.interp(np.arange(len(score)) / hop, np.arange(len(g)), g)[:, None]
     on = voices[:, 0] != 0; power = lambda v: np.sqrt((v[on] ** 2).mean())
-    score *= power(voices) / power(score) * 10 ** (-14 / 20)   # the band sits 14 dB under the voice, whatever its style
+    score *= power(voices) / power(score) * 10 ** (-20 / 20)   # the band sits 20 dB under the voice, whatever its style
     fade = np.clip((total - np.arange(len(score)) / SR) / 2.0, 0, 1)[:, None]
     mix = voices + score * fade
     f = os.path.join(out, e['id'] + '.mp3')
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-i', '-', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11,alimiter=limit=.72:level=0', '-ar', str(SR), '-b:a', '64k', f],
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-i', '-', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11,alimiter=limit=.66:level=0', '-ar', str(SR), '-b:a', '64k', f],
                    input=mix.astype(np.float32).tobytes(), check=True)
     print(f"{e['id']}: {int(total // 60)}:{int(total % 60):02d}, {os.path.getsize(f) // 1024} KB, {MUSIC['films'][e['id']]}", flush=True)
     return {**{k: e[k] for k in ('id', 'n', 'title', 'line', 'level', 'chapter', 'poster', 'fx', 'focus', 'sources', 'note') if k in e}, 'dur': round(total, 2), 'beats': beats}
