@@ -9,11 +9,11 @@ import laws
 
 F = json.load(open(sys.argv[1]))
 laws.F = F
-laws.REF = {'b': 'a', 'c': 'ab', 'd': 'abc'}
+laws.REF = {'b': 'a', 'c': 'ab', 'd': 'ab', 'e': 'ab'}
 
 
 if __name__ == '__main__':
     keys = sys.argv[2].split(',') if len(sys.argv) > 2 else [k for k in F if not os.path.exists(f'{laws.OUT}/{k}.webp')]
     with cf.ThreadPoolExecutor(16) as ex:
-        for wave in 'abcd':
+        for wave in ('a', 'b', 'cde'):
             for line in ex.map(laws.draw, [k for k in keys if k[-1] in wave]): print(line, flush=True)

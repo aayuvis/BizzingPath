@@ -103,7 +103,7 @@ export function Film({ film, next, src, back = "All films", onClose, onNext, onS
   const found = film.beats.findIndex((b, i) => t < (film.beats[i + 1]?.s ?? Infinity) - 0.12);
   const at = found < 0 ? film.beats.length - 1 : found;
   const b = film.beats[at];
-  const g = b.g;
+  const g = bare(film, at, t) ? null : b.g;
   const pics = [...new Set(film.beats.map((x) => x.i).filter((x): x is string => !!x))];
   const dim = !!g && !["say", "place"].includes(g.k);
   // A staged film moves (Stage); without its maps, or on a device that can't draw it, the still pictures do.
@@ -174,6 +174,15 @@ export function Film({ film, next, src, back = "All films", onClose, onNext, onS
 }
 
 /** The same picture, one step further: it carries on instead of starting over. */
+/** In a staged film a new picture is seen before its card covers it; and when the line is long, again once the two sides are read. */
+const CARD_IN = 2.2, CARD_READ = 7;
+function bare(film: FilmData, at: number, t: number) {
+  const b = film.beats[at];
+  if (!b.c || !b.g || !["split", "list", "chain", "lines", "big", "test"].includes(b.g.k) || film.beats[at - 1]?.i === b.i) return false;
+  const into = t - b.s, start = Math.min(CARD_IN, b.d * 0.4);
+  return into < start || (b.g.k === "split" && b.d > start + CARD_READ + 2 && into > start + CARD_READ);
+}
+
 const same = (a: Gfx | null, b: Gfx | null) => !!a && !!b && a.k === b.k && a.h === b.h && a.k !== "say" && a.k !== "split" && a.k !== "big";
 function firstOf(film: FilmData, at: number) {
   let i = at;

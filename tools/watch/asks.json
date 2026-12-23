@@ -454,5 +454,195 @@
     "He is still holding it."
    ]
   ]
+ },
+ "how-promotions-get-decided": {
+  "beat": 13,
+  "q": "You’re Anil. The promotion went to somebody else. What do you do first?",
+  "ans": 1,
+  "opts": [
+   [
+    "Work even harder, and wait for next year.",
+    "They already know that you work hard. That was the whole problem."
+   ],
+   [
+    "Ask your boss: “When my name comes up, what will you say?”",
+    "Now he has to have an answer. And you can help him write it."
+   ],
+   [
+    "Ask why the other person got it.",
+    "He’ll defend the choice. You’ll learn nothing about yours."
+   ]
+  ]
+ },
+ "needs-more-presence": {
+  "beat": 5,
+  "q": "Your boss says you need “more presence”. What do you say?",
+  "ans": 2,
+  "opts": [
+   [
+    "“Thank you. I’ll work on it.”",
+    "On what? You don’t know, and maybe she doesn’t either."
+   ],
+   [
+    "“I don’t think that’s fair.”",
+    "Maybe it isn’t. But now you’re talking about fair."
+   ],
+   [
+    "“Can you tell me a meeting where you saw it?”",
+    "Now there’s a room and a day. You can fix a day."
+   ]
+  ]
+ },
+ "self-review": {
+  "beat": 9,
+  "q": "You built a new system this year, mostly alone. Which line goes in your review?",
+  "ans": 0,
+  "opts": [
+   [
+    "I built the new system. Orders go out in one day, not four.",
+    "What you did, and what it changed. That’s complete, not a boast."
+   ],
+   [
+    "I helped the team with the new system.",
+    "He’ll copy it into the form. Now it’s official. You helped."
+   ],
+   [
+    "I worked very hard on the new system.",
+    "Nobody doubts it. But what changed?"
+   ]
+  ]
+ },
+ "delegate-the-outcome": {
+  "beat": 10,
+  "q": "You’re Prakash. The client needs a report by Thursday. What do you tell Megan?",
+  "ans": 1,
+  "opts": [
+   [
+    "“Open the file, copy column B, make it blue.”",
+    "You’ll get exactly that. And you’ve hired only her hands."
+   ],
+   [
+    "“They should be able to read it in one minute. Show me something rough on Tuesday?”",
+    "She knows where, why and when. The road is hers."
+   ],
+   [
+    "“You’re smart. Do whatever you like.”",
+    "Friendly. But now she has to guess what good looks like."
+   ]
+  ]
+ },
+ "feedback-sixty-seconds": {
+  "beat": 9,
+  "q": "Josh has just interrupted the client three times. You’re Abena. What do you do?",
+  "ans": 2,
+  "opts": [
+   [
+    "Write it down for his review.",
+    "In eight months he won’t remember, and you’ll still be angry."
+   ],
+   [
+    "“You were rude in there.”",
+    "He’ll defend himself. A camera can’t see rude."
+   ],
+   [
+    "“You came in three times while she was talking. She stopped telling us things.”",
+    "What you saw, and what it did. He can’t argue with either."
+   ]
+  ]
+ },
+ "why-they-push-back": {
+  "beat": 12,
+  "q": "You say, “We start on Monday.” Abby says, “I don’t think that’ll work.” What now?",
+  "ans": 0,
+  "opts": [
+   [
+    "“Tell me more.”",
+    "It costs you three words. She may know something you don’t."
+   ],
+   [
+    "“We’ve already decided.”",
+    "Perhaps you have. And nobody will tell you anything next time."
+   ],
+   [
+    "Say nothing, and talk to her later about respect.",
+    "Everybody in the room saw your face. They’ve all learned to be quiet."
+   ]
+  ]
+ },
+ "yes-that-cost-a-million": {
+  "beat": 11,
+  "q": "The client wants it connected by June. You have no idea if you can. What do you say?",
+  "ans": 1,
+  "opts": [
+   [
+    "“Yes. Absolutely.”",
+    "It feels wonderful for one second. Then you tell the engineers."
+   ],
+   [
+    "“Let me check. You’ll have an answer tomorrow by noon.”",
+    "Not a no, and not a guess. And there’s a time on it."
+   ],
+   [
+    "“That’s impossible.”",
+    "Maybe. But you don’t know that either."
+   ]
+  ]
+ },
+ "credit-stolen-politely": {
+  "beat": 14,
+  "q": "Todd has just presented your work as “ours”. The vice president loves it. What do you say?",
+  "ans": 2,
+  "opts": [
+   [
+    "“Actually, that was my idea.”",
+    "It’s true. And now the meeting is about the two of you."
+   ],
+   [
+    "Nothing. They’ll find out in the end.",
+    "They have their answer already. It’s Todd."
+   ],
+   [
+    "“Thanks for raising that, Todd. When I tested it, the surprise was…”",
+    "You thanked him, you said “I”, and only you know the next sentence."
+   ]
+  ]
+ },
+ "answer-first": {
+  "beat": 11,
+  "q": "The CEO is holding the elevator. “Are we going to make the date?” What are your first words?",
+  "ans": 0,
+  "opts": [
+   [
+    "“Yes.”",
+    "Now she’s listening. You can add the reason and the risk."
+   ],
+   [
+    "“So, in March, we started with the first vendor…”",
+    "She got off in April."
+   ],
+   [
+    "“It’s complicated.”",
+    "She hears a no, and that you’re afraid to say it."
+   ]
+  ]
+ },
+ "fast-faster": {
+  "beat": 12,
+  "q": "It’s ten at night. You’ve just had an idea for Paul. What do you send?",
+  "ans": 1,
+  "opts": [
+   [
+    "“Quick question. Can we have it by morning?”",
+    "You’ll get it. For about six months."
+   ],
+   [
+    "“This week. No need to answer. Idea about pricing.”",
+    "It’s out of your head, and he can sleep."
+   ],
+   [
+    "“Sorry to bother you so late!”",
+    "Polite. But he still doesn’t know if he has to answer."
+   ]
+  ]
  }
 }

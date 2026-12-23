@@ -81,4 +81,5 @@ process.setMaxListeners(0);
   const todo = [...ids];
   const work = async () => { for (let id; (id = todo.shift()); ) await clip(id).catch((e) => { console.log("FAILED", id, e.message); process.exitCode = 1; }); };
   await Promise.all([work(), work(), work(), work()]);
+  process.exit(); // a clip that failed leaves its browser open
 })();
