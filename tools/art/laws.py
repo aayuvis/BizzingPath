@@ -114,7 +114,7 @@ def bordered(i):
 
 def draw(key):
     kind = key[-1]; painted = kind in 'ab' and int(key[:-1]) < 29  # history is painted; films from 29 on are today
-    ref = None if key in ('21b', '16b') or (int(key[:-1]) > 28 and ' same ' not in F[key][:90]) else REF.get(kind); text = (STYLE + F[key] + FULL) if painted else (CAMERA + F[key] + NO + ' The photograph fills the whole frame to all four edges; no border. Realistic body proportions, natural unposed moment. Any laptop is plain with no logo.')
+    ref = None if key in ('21b', '16b') or (int(key[:-1]) > 28 and ' same ' not in F[key][:90]) else REF.get(kind); text = (STYLE + F[key] + FULL) if painted else (CAMERA + F[key] + NO + ' The photograph fills the whole frame to all four edges; no border. One single continuous photograph from one camera, never two pictures stacked, no seam. No logo or brand on anything. Realistic body proportions, natural unposed moment. Any laptop is plain with no logo.')
     parts = [{'text': text}]
     if ref:
         lead = 'The attached picture shows the same person or people.' if len(ref) == 1 else 'The attached pictures show the people of this story.'; lead += ' Keep each returning person the same person, same face and hair, and the same style; make a NEW scene. '

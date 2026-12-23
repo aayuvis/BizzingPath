@@ -644,5 +644,195 @@
     "Polite. But he still doesn’t know if he has to answer."
    ]
   ]
+ },
+ "performance-image-exposure": {
+  "beat": 12,
+  "q": "Your team has fixed something clever. Nobody outside the team knows. What do you do?",
+  "ans": 0,
+  "opts": [
+   [
+    "Tell another team: “We fixed a thing you might have too. Want ten minutes on it?”",
+    "It’s useful to them. And now they know your name."
+   ],
+   [
+    "Send an email to the whole company.",
+    "Eight hundred people delete it before lunch."
+   ],
+   [
+    "Nothing. Good work gets noticed.",
+    "By whom? They’re all busy hoping the same thing."
+   ]
+  ]
+ },
+ "mentor-sponsor-coach": {
+  "beat": 13,
+  "q": "A senior VP has seen you deliver, twice. You want to run a region. What do you say?",
+  "ans": 1,
+  "opts": [
+   [
+    "“Would you be my sponsor?”",
+    "That’s “Will you marry me?” on the first evening."
+   ],
+   [
+    "“I want to run a region next. If something opens, would you think of me?”",
+    "Now it isn’t a secret. And it’s easy to say yes to."
+   ],
+   [
+    "Nothing. It would look pushy.",
+    "Then it’s a secret, and nobody can fight for a secret."
+   ]
+  ]
+ },
+ "brag-file": {
+  "beat": 6,
+  "q": "You finished something good this Friday. How will you remember it in December?",
+  "ans": 2,
+  "opts": [
+   [
+    "I’ll remember. It was big.",
+    "It was. So was February."
+   ],
+   [
+    "My boss will remember.",
+    "Your boss remembers November as well."
+   ],
+   [
+    "Ten minutes, one line, today.",
+    "In December you’ll have too much to choose from. That’s a nice problem."
+   ]
+  ]
+ },
+ "passed-over": {
+  "beat": 11,
+  "q": "The job went to Kevin. It’s the second day, and you’re in front of your boss. What do you say?",
+  "ans": 2,
+  "opts": [
+   [
+    "“I trained him. This isn’t fair.”",
+    "It may be true. But now he’s defending, not explaining."
+   ],
+   [
+    "“No problem at all. I understand.”",
+    "You don’t. And now he thinks it didn’t matter to you."
+   ],
+   [
+    "“I’m disappointed, and I want to understand it. What decided it?”",
+    "It’s honest, and it’s a question he has to answer."
+   ]
+  ]
+ },
+ "first-ninety-days": {
+  "beat": 5,
+  "q": "It’s your first week, and you can already see six things to change. What do you do?",
+  "ans": 0,
+  "opts": [
+   [
+    "Write them down. Ask everybody what I shouldn’t touch.",
+    "There’s a reason for every one of them. Somebody will tell you."
+   ],
+   [
+    "Show them the six changes. They hired me to change things.",
+    "They did. But today they only see somebody who doesn’t know them."
+   ],
+   [
+    "Say nothing until somebody asks me.",
+    "Listening isn’t hiding. Ask them."
+   ]
+  ]
+ },
+ "one-on-one": {
+  "beat": 16,
+  "q": "It’s your one-on-one with Ben. How do you start?",
+  "ans": 1,
+  "opts": [
+   [
+    "“So, project A?”",
+    "He’ll say fine. He’ll say fine about project B as well."
+   ],
+   [
+    "“What’s harder than it should be?”",
+    "Then you wait. It takes him a moment, and it’s worth it."
+   ],
+   [
+    "“Everything okay?”",
+    "Yes. It’s always yes. Then one day it’s a box."
+   ]
+  ]
+ },
+ "praise-that-isnt-empty": {
+  "beat": 12,
+  "q": "Kelsey found a mistake at nine at night, and saved the launch. What do you tell her?",
+  "ans": 2,
+  "opts": [
+   [
+    "“Okay. Good.”",
+    "For you, that’s a parade. She thinks that you hate her."
+   ],
+   [
+    "“Awesome! You’re amazing!”",
+    "She’s heard that about a sandwich."
+   ],
+   [
+    "“You found that error. It saved four hundred people a wrong bill. Thank you.”",
+    "What she did, and what it changed. She’ll tell her mother."
+   ]
+  ]
+ },
+ "managing-someone-older": {
+  "beat": 14,
+  "q": "Walt is thirty years older than you. You need the line running by the first. What do you say?",
+  "ans": 1,
+  "opts": [
+   [
+    "“Sorry, Walt, if you have time, only if it’s not a problem…”",
+    "Are you asking him, or telling him? He can’t know."
+   ],
+   [
+    "“I need this running by the first. What am I not seeing?”",
+    "He knows what you want. And you asked for what only he has."
+   ],
+   [
+    "“I’m the manager, and I need it by the first.”",
+    "He’ll fold his arms, and let you walk into the wall."
+   ]
+  ]
+ },
+ "managing-a-former-peer": {
+  "beat": 10,
+  "q": "Matt was your friend at the next desk. He wanted this job. Now you’re his boss. What do you say?",
+  "ans": 0,
+  "opts": [
+   [
+    "“This is weird, right? You could’ve had this job. I know that.”",
+    "It’s out on the table now. That’s where you can do something with it."
+   ],
+   [
+    "“Nothing’s going to change between us.”",
+    "You decide his raise. Something has changed."
+   ],
+   [
+    "Nothing. It’ll settle by itself.",
+    "It will. Like concrete."
+   ]
+  ]
+ },
+ "quiet-team-member": {
+  "beat": 11,
+  "q": "Aiko never speaks in the meeting, but she sees everything. How do you hear her?",
+  "ans": 2,
+  "opts": [
+   [
+    "Call on her in the meeting: “Aiko, any thoughts?”",
+    "It’s kind. It’s also a light in her eyes at three in the morning."
+   ],
+   [
+    "Tell her to speak up more.",
+    "She’s been told. It doesn’t come with instructions."
+   ],
+   [
+    "Send her the question the day before, and start with her.",
+    "She needs two minutes, not a microphone."
+   ]
+  ]
  }
 }
