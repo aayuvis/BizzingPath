@@ -1,16 +1,16 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CalendarClock, Clapperboard, GalleryVertical, Mic, Route, Sunrise, UserRound } from "lucide-react";
+import { Clapperboard, GalleryVertical, Mic, Route, Sunrise, UserRound } from "lucide-react";
 import { NAV } from "./nav";
 import { Brand } from "@/components/brand/Mark";
 
-const ICON = { "/today": Sunrise, "/path": Route, "/daily": GalleryVertical, "/watch": Clapperboard, "/practice": Mic, "/tomorrow": CalendarClock, "/me": UserRound };
+const ICON = { "/today": Sunrise, "/path": Route, "/daily": GalleryVertical, "/watch": Clapperboard, "/practice": Mic, "/me": UserRound };
 
 /** Bottom tab bar on phones, left rail on desktop (≥1024px). Same items. */
 export function AppNav() {
   const path = usePathname();
-  const active = (href: string) => path === href || path.startsWith(href + "/") || (href === "/practice" && /^\/(accent|dress)/.test(path));
+  const active = (href: string) => path === href || path.startsWith(href + "/") || (href === "/practice" && /^\/(accent|dress|usa|reference)/.test(path));
   return (
     <>
       <nav aria-label="Main" className="hidden lg:flex fixed inset-y-0 left-0 w-[232px] flex-col bg-night px-4 py-6">
@@ -41,7 +41,7 @@ export function AppNav() {
         className="lg:hidden fixed inset-x-0 bottom-0 z-20 border-t border-line bg-night/95 backdrop-blur pb-[env(safe-area-inset-bottom)]"
       >
         <ul className="mx-auto grid h-16 max-w-[720px] grid-cols-6">
-          {NAV.filter((n) => !n.wide).map(({ href, label }) => {
+          {NAV.map(({ href, label }) => {
             const Icon = ICON[href];
             const on = active(href);
             return (

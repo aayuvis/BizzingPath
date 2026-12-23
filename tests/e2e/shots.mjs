@@ -30,7 +30,7 @@ await Promise.all([["phone", { width: 390, height: 844 }, true], ["desktop", { w
     localStorage.setItem("bp_drills", JSON.stringify([{ packId: "IN-L1-1.6", from: d - 1 }]));
     localStorage.setItem("bp_activity", JSON.stringify({ [d - 5]: 420, [d - 3]: 900, [d - 1]: 600, [d]: 300 }));
   });
-  for (const t of ["today", "path", "me", "practice", "tomorrow"]) { await p.goto(`${base}/${t}`); await shot(`6-${t}`, true); }
+  for (const t of ["today", "path", "me", "practice", "reference"]) { await p.goto(`${base}/${t}`); await shot(`6-${t}`, true); }
   await p.goto(`${base}/session/coffee`); await shot("7-coffee");
   await p.goto(`${base}/session/drive`); await shot("7-drive");
 }));

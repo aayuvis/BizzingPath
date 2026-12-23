@@ -43,12 +43,12 @@ export function CardView({ card, ...p }: { card: Card } & Omit<P<Card["kind"]>, 
 
 const top = "pt-[82px]";
 /** The room the line is said in: its lesson's own scene. */
-function Room({ packId }: { packId?: string }) {
-  if (!packId) return null;
+function Room({ packId, photo }: { packId?: string; photo?: string }) {
+  if (!packId && !photo) return null;
   return (
     <div aria-hidden className="absolute inset-0 -z-10">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={asset(`/art/scene-${packId.split("-").at(-1)}.webp`)} alt="" className="drift h-full w-full object-cover" onError={(e) => (e.currentTarget.hidden = true)} />
+      <img src={asset(`/art/${photo ?? `scene-${packId!.split("-").at(-1)}`}.webp`)} alt="" className={`drift h-full w-full object-cover ${photo === "culture-sayings" ? "object-[88%_50%]" : photo ? "object-[22%_50%]" : ""}`} onError={(e) => (e.currentTarget.hidden = true)} />
       <span className="absolute inset-0 bg-gradient-to-t from-night via-night/75 via-60% to-night/45" />
     </div>
   );
@@ -97,9 +97,9 @@ function Choice({ card, kept, onMark, onNext }: P<"quiz" | "ask" | "saying">) {
   const long = card.options.some((o) => o.text.length > 60);
   return (
     <div className={`flex h-full flex-col ${top}`}>
-      <Room packId={card.packId} />
+      <Room packId={card.packId} photo={card.id.startsWith("office:") ? "culture-sayings" : card.id.startsWith("chat:") ? "culture-talk" : undefined} />
       <div className="flex min-h-0 flex-1 flex-col justify-center px-6 pb-5">
-        <p className="tag mb-3 text-accent">{card.kind === "saying" ? card.tag : card.kind === "ask" ? "Your turn" : card.tag}</p>
+        <p className="tag mb-3 text-accent">{card.kind === "saying" ? card.tag : card.kind === "ask" && !card.id.startsWith("chat:") ? "Your turn" : card.tag}</p>
         <h2 className={`!normal-case !leading-[1] ${card.q.length > 90 ? "text-[2rem]" : "text-[2.5rem]"}`}>{card.q}</h2>
         {card.kind === "saying" && <p className="mt-3 text-[1.1rem] text-ink-muted">What do they mean?</p>}
       </div>

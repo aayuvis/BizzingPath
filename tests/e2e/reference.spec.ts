@@ -1,0 +1,30 @@
+import { test, expect } from "@playwright/test";
+
+test("Get the reference: found on Practice; guess a saying, answer the small talk, follow a game, get the joke", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("bp_skip", "1"));
+  const bad: string[] = [];
+  page.on("response", (r) => r.status() >= 400 && bad.push(r.url()));
+  await page.goto("/practice");
+  await page.getByRole("link", { name: /Get the reference/ }).click();
+  const game = page.getByRole("region", { name: "What did they mean?" });
+  const first = await game.getByRole("heading").textContent();
+  await game.getByRole("button").first().click();
+  await expect(game.getByText(/You got it|Not that one/)).toBeVisible();
+  await game.getByRole("button", { name: "Next one" }).click();
+  await expect(game.getByRole("heading")).not.toHaveText(first!);
+  await page.getByRole("button", { name: /^Skip it/ }).click();
+  await page.getByText("Open the kimono").click();
+  await expect(page.getByText("“Let me show you the full numbers.”")).toBeVisible();
+  await page.getByRole("button", { name: "Small talk" }).click();
+  await page.getByRole("button", { name: "Show me a good one" }).click();
+  await expect(page.getByText("How about you? Do anything fun?")).toBeVisible();
+  await page.getByRole("button", { name: "Next moment" }).click();
+  await expect(page.getByText("Walking past in the hallway")).toBeVisible();
+  await page.getByRole("button", { name: "Sports" }).click();
+  await page.getByRole("button", { name: "Baseball" }).click();
+  await expect(page.getByText(/the pitcher is your bowler/)).toBeVisible();
+  await page.getByRole("button", { name: "Pop culture" }).click();
+  await expect(page.getByRole("heading", { name: /bigger boat/ })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+  expect(bad).toEqual([]);
+});

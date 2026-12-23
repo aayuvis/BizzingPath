@@ -7,6 +7,7 @@ import { buttonClass, ButtonLink, Stat } from "@/components/ui/Button";
 import { Inline } from "@/components/content/Inline";
 import { CheckpointScale } from "@/components/lesson/LessonPlayer";
 import { AccentCard } from "@/components/accent/AccentCard";
+import { CultureCard } from "@/components/culture/CultureCard";
 import { FeedHero } from "@/components/feed/FeedHero";
 import { NoteCard } from "@/components/founders/NotesView";
 import { PresencePanel } from "@/components/presence/PresenceMap";
@@ -116,6 +117,7 @@ export function TodayView({ photo, film, films }: { photo: ReactNode; film: Reac
         </div>
         <PresencePanel items={path.map((p) => p.itemId)} />
         <UsaCard />
+        <CultureCard />
         <NoteCard />
       </div>
     </div>

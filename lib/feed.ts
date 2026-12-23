@@ -7,6 +7,7 @@
  */
 import type { LessonPack } from "./content/schemas";
 import { BANK, type Word } from "./accent/data";
+import { choices, CULTURE, USE } from "./culture";
 import { beatsOf, cap, comebackOf, type Comeback } from "./daily";
 import { NOTES } from "./founders";
 import { BASICS, REGIONS } from "./usa";
@@ -36,12 +37,12 @@ export type Card =
   | (Base & { kind: "note"; title: string; quote: string; tryThis: string; route: string[]; noteId: string });
 
 /** What a slot can ask for. A slot draws from one pool; some pools mix kinds. */
-export type Pool = "pair" | "quiz" | "word" | "ear" | "echo" | "act" | "ask" | "clip" | "film" | "us" | "tale" | "line";
+export type Pool = "pair" | "quiz" | "word" | "ear" | "echo" | "act" | "ask" | "saying" | "clip" | "film" | "us" | "tale" | "line";
 export type Pools = Record<Pool, Card[]>;
 
-const FIRST: Pool[] = ["clip", "ask", "pair", "word", "us", "quiz", "ear", "echo", "tale", "pair", "act", "line"];
-const LATER: Pool[] = ["film", "pair", "word", "quiz", "us", "ear", "echo", "word", "tale", "pair", "act", "line"];
-export const DOING: Pool[] = ["pair", "word", "ask", "quiz", "ear", "echo", "act"];
+const FIRST: Pool[] = ["clip", "ask", "pair", "word", "us", "quiz", "ear", "echo", "tale", "saying", "act", "line"];
+const LATER: Pool[] = ["film", "pair", "word", "quiz", "us", "ear", "echo", "saying", "tale", "pair", "act", "line"];
+export const DOING: Pool[] = ["pair", "word", "ask", "quiz", "ear", "echo", "act", "saying"];
 
 const OFF = /\b(visas?|sponsorship|immigration|trade war|politic\w*|religio\w*)\b/i;
 /** A question makes sense alone when it puts "you" in a moment, or asks plainly when, how or what's best, and doesn't lean on its lesson. */
@@ -88,6 +89,16 @@ export function poolsOf(path: LessonPack[], films: FeedFilm[]): Pools {
     const by = hash(`saying:${r.id}`) % 3;
     return { id: `saying:${r.id}`, kind: "saying", tag: `You hear this in: ${r.name}`, q: r.hear.line, options: turn([r, ...wrong], by).map((x) => ({ text: x.hear.means })), ans: (3 - by) % 3 };
   });
+  // The office sayings, each with its verdict, and small talk: which answer opens the door?
+  const office = CULTURE.sayings.map((s): Card => {
+    const { options, ans } = choices(s);
+    const more = s.swap ? `${USE[s.use]}. ${s.why} Better: “${s.swap}”` : `${USE[s.use]}. “${s.line}”`;
+    return { id: `office:${s.id}`, kind: "saying", tag: "You hear this at work", q: `“${s.say}”`, options: options.map((text, i) => (i === ans ? { text, note: more } : { text })), ans };
+  });
+  const chat = CULTURE.talk.map((x): Card => {
+    const by = hash(`chat:${x.id}`) % 2;
+    return { id: `chat:${x.id}`, kind: "ask", tag: x.where, q: `“${x.they}”`, options: turn([{ text: `${x.you} ${x.ask}`, note: x.why }, { text: x.flop }], by), ans: by ? 1 : 0 };
+  });
   return {
     pair: mixed(pair as Card[]),
     quiz: mixed(quiz),
@@ -95,7 +106,8 @@ export function poolsOf(path: LessonPack[], films: FeedFilm[]): Pools {
     ear: mixed(BANK.sounds.flatMap((s) => s.pairs).map((p): Card => ({ id: `ear:${p[0]}/${p[1]}`, kind: "ear", pair: [p[0], p[1]], said: (hash(p.join()) % 2) as 0 | 1 }))),
     echo: mixed(said.filter((x) => x.i % 2 === 0).map((x): Card => ({ id: `echo:${x.packId}:${x.i}`, kind: "echo", packId: x.packId, text: x.text }))),
     line: mixed(said.filter((x) => x.i % 2 === 1).map((x): Card => ({ id: `line:${x.packId}:${x.i}`, kind: "line", packId: x.packId, text: x.text }))),
-    act: mixed([...talk, ...region, ...saying]),
+    act: mixed([...talk, ...region]),
+    saying: mixed([...saying, ...office, ...chat]),
     clip: films.filter((f) => f.clip && f.ask).map((film): Card => ({ id: `clip:${film.id}`, kind: "clip", film })),
     ask: films.filter((f) => f.clip && f.ask).map((f): Card => ({ id: `ask:${f.id}`, kind: "ask", tag: f.title, q: f.ask!.q, options: f.ask!.opts.map(([text, note]) => ({ text, note })), ans: f.ask!.ans })),
     film: mixed(films.filter((f) => !f.clip).map((film): Card => ({ id: `film:${film.id}`, kind: "film", film }))),
@@ -103,6 +115,8 @@ export function poolsOf(path: LessonPack[], films: FeedFilm[]): Pools {
       ...REGIONS.flatMap((r) => [...r.cities, ...MORE_CITIES[r.id]].map(([name, x, y, line]): Card => ({ id: `city:${name}`, kind: "city", name, region: r.id, x, y, line }))),
       ...BASICS.map((b): Card => ({ id: `fact:${b.title}`, kind: "fact", tag: b.group, title: b.title, body: b.body, doThis: b.doThis, tab: "business" })),
       ...YEAR.map((m): Card => ({ id: `fact:${m.month}`, kind: "fact", tag: "The work year", title: `${m.month}: ${m.mood}`, body: m.what, doThis: m.doThis, tab: "year" })),
+      ...CULTURE.sports.map((p): Card => ({ id: `fact:sport-${p.id}`, kind: "fact", tag: `${p.name}: ${p.when}`, title: p.name, body: p.big, doThis: `Ask: “${p.ask}”`, tab: "sports" })),
+      ...CULTURE.pop.flatMap((g) => g.items.map((x): Card => ({ id: `fact:pop-${x.ref}`, kind: "fact", tag: x.src, title: x.ref, body: x.means, doThis: "Didn’t get it? Ask, “What’s that from?” People love explaining.", tab: "pop" }))),
       ...INDUSTRIES.map((n): Card => ({ id: `fact:${n.name}`, kind: "fact", tag: n.where, title: n.name, body: n.counts, doThis: n.watch, tab: "industries" })),
     ]),
     tale: mixed([
