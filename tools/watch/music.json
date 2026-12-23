@@ -83,7 +83,11 @@
   "casual": "hands",
   "awesome": "funk",
   "vacation": "bossa",
-  "coffee": "caper"
+  "coffee": "caper",
+  "hello": "waltz",
+  "five": "bossa",
+  "optional": "funk",
+  "baseball": "hands"
  },
  "lower": {
   "nine-gems": 3
