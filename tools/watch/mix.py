@@ -79,7 +79,7 @@ def film(e, clips, out):
         cur += ((.42 if on else 1.) - cur) * (.12 if on else .022); g[j] = cur
     score *= np.interp(np.arange(len(score)) / hop, np.arange(len(g)), g)[:, None]
     on = voices[:, 0] != 0; power = lambda v: np.sqrt((v[on] ** 2).mean())
-    score *= power(voices) / power(score) * 10 ** (-20 / 20)   # the band sits 20 dB under the voice, whatever its style
+    score *= power(voices) / power(score) * 10 ** (-(20 + MUSIC['lower'].get(e['id'], 0)) / 20)   # the band sits 20 dB under the voice, whatever its style; music.json can set one film lower
     fade = np.clip((total - np.arange(len(score)) / SR) / 2.0, 0, 1)[:, None]
     mix = voices + score * fade
     f = os.path.join(out, e['id'] + '.mp3')

@@ -84,5 +84,8 @@
   "awesome": "funk",
   "vacation": "bossa",
   "coffee": "lofi"
+ },
+ "lower": {
+  "nine-gems": 6
  }
 }
