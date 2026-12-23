@@ -13,6 +13,7 @@ const FPS = Number(process.env.FPS ?? 24), END = 3.4;
 async function clip(id) {
   const film = JSON.parse(fs.readFileSync(`public/watch/film/${id}.json`, "utf8")), B = film.beats;
   let i = B.findIndex((b) => b.g?.k === "split");
+  if (film.ask && i >= 0 && B[i].s + B[i].d > film.ask.s) i = -1; // the question would stop the picture
   if (i < 0) i = B.findLastIndex((b) => b.s + b.d < 36); // no "what each side heard": the first half minute
   while (B[i + 1]?.g?.k === "split" && B[i + 1].s + B[i + 1].d < 40) i++;
   const cut = B[i].s + B[i].d + 0.25, law = B.at(-1);
