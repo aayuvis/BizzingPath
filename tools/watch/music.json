@@ -54,7 +54,7 @@
   "use-ai": "pulse",
   "spend-like-a-miser": "folk",
   "be-hooked": "bossa",
-  "nine-gems": "noir",
+  "nine-gems": "piano",
   "see-and-be-seen": "hands",
   "build-the-bench": "waltz",
   "be-consistent": "lofi",
@@ -86,6 +86,6 @@
   "coffee": "lofi"
  },
  "lower": {
-  "nine-gems": 6
+  "nine-gems": 3
  }
 }
