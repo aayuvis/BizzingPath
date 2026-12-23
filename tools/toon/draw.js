@@ -38,6 +38,8 @@ const CAST = {
   mei: { skin: "#EDC39A", shirt: "#4FC3A1", hair: "bun" },     // has the answer, tells you afterwards
   kenji: { skin: "#E9BC93", shirt: "#E9EDF2", hair: "part", tie: "#D94848" }, // sorry in advance
   gary: { skin: "#E8A98A", shirt: "#FF9DB0", hair: "bald", stache: "#F4F1E8", glasses: true }, // retired. Knows why.
+  hank: { skin: "#F0B99A", shirt: "#7CC68D", hair: "bald", stache: "#C96A3A" }, // next door. Waves.
+  zoe: { skin: "#F3CFB3", shirt: "#2E8B57", hair: "bun" }, // writes the names
   bob: { skin: "#F3C7A6", shirt: "#7A5CA8", hair: "bald", stache: "#F4F1E8" }, // the big boss. Just Bob.
 };
 /**
@@ -143,6 +145,11 @@ function endCard(u, a, b, who, col, mood = "joy") {
   g.save(); g.translate(56, 400); g.scale(k, k); words(a, 0, 0, 96, "#fff", "left", 700, 610); g.restore(); g.save(); g.translate(56, 690); g.scale(j, j); words(b, 0, 0, 104, LIME, "left", 700, 610); g.restore();
   if (u > 3.2) signoff(); blob(590, 1130, 130, 130, col, 0); person(who, 590, 1290 - 60 * up(u, 3, 3.5), .8, { mood, ra: [40, -90 + Math.sin(T * 12) * 20], dir: -1 });
 }
+/** A flame, standing on x, y. */
+function flame(x, y, k) { const w = Math.sin(T * 13 + x) * 8; g.save(); g.translate(x, y); g.scale(k, k); line([[-34, 0], [-44, -50], [-18 + w, -76], [w, -130], [26 + w, -70], [44, -44], [34, 0], [-34, 0]], 7, INK, "#FF6F52"); line([[-15, 0], [-20, -26], [w * .6, -64], [20, -24], [15, 0], [-15, 0]], 0, INK, "#FFE066"); g.restore(); }
+function pizza(x, y, k, left = 7) { g.save(); g.translate(x, y); g.scale(k, k * .55); const e = left * .8976, pie = (r, c) => { g.beginPath(); if (left < 7) g.moveTo(0, 0); g.arc(0, 0, r, 0, e); g.closePath(); g.fillStyle = c; g.fill(); g.lineWidth = 9; g.lineJoin = "round"; g.strokeStyle = INK; g.stroke(); }; pie(172, "#D9964A"); pie(142, "#FFD23F"); for (let i = 0; i < left; i++) { const a = i * .8976, m = a + .45; line([[0, 0], [Math.cos(a) * 172, Math.sin(a) * 172]], 7); blob(Math.cos(m) * 98, Math.sin(m) * 98, 23, 24, "#F4F1E8", 5); blob(Math.cos(m + .1) * 50, Math.sin(m + .1) * 50, 12, 13, "#E5484D", 4); } g.restore(); }
+/** Pajama trousers for somebody standing at x, y. */
+function pajamas(x, y, s, col, dot) { g.save(); g.translate(x, y); g.scale(s, s); line([[-46, -124], [46, -124], [50, -10], [8, -10], [0, -84], [-8, -10], [-50, -10], [-46, -124]], 9, INK, col); for (const [a, b] of [[-28, -88], [27, -88], [-30, -42], [30, -42]]) { g.save(); g.translate(a, b); dot(); g.restore(); } g.restore(); }
 function confetti(u, n = 40) { for (let i = 0; i < n; i++) { const x = (i * 173) % 720, y = ((i * 97) % 900) * .4 + u * (170 + (i % 5) * 40) - 200; if (y < 1100) { g.save(); g.translate(x + Math.sin(u * 3 + i) * 24, y); g.rotate(u * 3 + i); g.fillStyle = [LIME, "#FF6F52", "#5C9DE8", "#F2B632", "#8D7BE8"][i % 5]; g.fillRect(-9, -6, 18, 12); g.restore(); } } }
 function cake(x, y, k, t, size = 50) { g.save(); g.translate(x, y); g.scale(k, k); blob(0, 74, 215, 26, "#fff", 8); box(-180, -64, 360, 134, "#FFF3E0", 9, 22); line([[-180, -34], [-140, -6], [-96, -34], [-48, -4], [0, -34], [50, -4], [96, -34], [140, -6], [180, -34], [180, -62], [-180, -62]], 8, INK, "#FF9DB0"); for (let i = -2; i < 3; i++) { box(i * 68 - 6, -112, 12, 48, [LIME, "#5C9DE8"][Math.abs(i) % 2], 5, 3); blob(i * 68, -126 + Math.sin(T * 9 + i) * 2, 8, 13, "#FFB52E", 4); } words(t, 0, 46, size); g.restore(); }
 function cat(x, y, k, o = {}) { g.save(); g.translate(x, y); g.scale(k, k); line([[52, -20], [96, -50 + Math.sin(T * 3) * 16], [84, -104]], 14, "#4A4E5A"); blob(0, -36, 58, 44, "#4A4E5A", 8); line([[-52, -104], [-48, -150], [-20, -122], [10, -122], [36, -152], [42, -104]], 8, INK, "#4A4E5A"); blob(-6, -92, 50, 42, "#4A4E5A", 8); for (const e of [-1, 1]) o.stars ? star(-6 + e * 18, -94, 13, LIME) : blob(-6 + e * 18, -94, 6, 9, LIME, 3); line([[-16, -74], [-6, -68], [4, -74]], 5); g.restore(); }
