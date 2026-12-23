@@ -122,7 +122,12 @@
   "interrupt": "waltz",
   "slides": "piano",
   "bbq": "hands",
-  "demo": "pulse"
+  "demo": "pulse",
+  "timezone": "bossa",
+  "warmup": "lofi",
+  "subject": "caper",
+  "network": "funk",
+  "toast": "waltz"
  },
  "lower": {
   "nine-gems": 3
