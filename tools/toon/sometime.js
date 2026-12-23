@@ -6,7 +6,7 @@ const along = (x, i, o) => { let k = 1; while (k < WARP.length - 1 && WARP[k][i]
 const film = (x) => along(x, 1, 0);
 /** Who speaks, when in the scene, how long, and the recording; the narrator's words are written on the picture. s: effects. */
 const LINES = [["brad", 4.3, 2.78, "b1"], ["arjun", 8.3, 1.9, "a1"], ["brad", 10.4, 1.27, "b2"], ["arjun", 13.1, 2.4, "a2"], ["brad", 28.2, 3.74, "b3"], ["dana", 34.3, 2.98, "d1"], ["dana", 37.6, .96, "d2"], ["brad", 48.6, 3.7, "b5"],
-  ["narrator", .5, 4.2, "n1", "This is Arjun. Week two in America."], ["narrator", 16, 1.7, "n2", "So Arjun waited."], ["narrator", 19.1, 2.09, "n3", "He turned down two other lunches."], ["narrator", 21.7, 4.34, "n4", "In October, the beard got its own parking spot."],
+  ["narrator", .5, 3.36, "n1", "Week two in America. This is Arjun."], ["narrator", 16, 1.7, "n2", "So Arjun waited."], ["narrator", 19.1, 2.09, "n3", "He turned down two other lunches."], ["narrator", 21.7, 4.34, "n4", "In October, the beard got its own parking spot."],
   ["narrator", 40.7, 3.26, "n5", "So he did something brave. He picked a day."], ["brad", 43.5, .94, "b4"], ["narrator", 45.6, 3.94, "n6", "And just like that, there was lunch."], ["brad", 52.7, 2.02, "b6"], ["narrator", 53.9, 3.9, "n7"]];
 const TRACK = {
   voices: LINES.map(([, at, d, clip]) => [`sometime-${clip}`, film(at), d]),
