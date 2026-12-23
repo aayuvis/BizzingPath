@@ -4,7 +4,7 @@ const X = SEC.a22 + SEC.d11 + 1.3, Y = SEC.a12 + 1.1;
 /** In the hall Arjun asks first, and Brad says always. H: how long the drawing waits for them. */
 const Q1 = 9.8, Q2 = Q1 + SEC.a21 + .3, Q3 = Q2 + SEC.b21 + .4, H = Q3 + SEC.a23 - 12.6;
 /** The elevator waits twice: for Arjun's goodbye, and for Brad, who has to know. */
-const G = SEC.a32 + .3, W = SEC.b31 + .3, late = (at) => at + H + (at > 19.8 ? G : 0) + (at > 22.4 ? W : 0), LEN = late(62.2) + X + Y + 4.4;
+const G = SEC.a32 + .3, W = SEC.b31 + .3, late = (at) => at + H + (at > 19.8 ? G : 0) + (at > 22.4 ? W : 0), LEN = late(62.2) + X + Y + 4.4 + READ;
 /** Who speaks, from when, how long, the recording; the narrator's words are written on the picture. s: effects. */
 const LINES = [["brad", 6.3, 2.69, "b1"], ["arjun", Q1, SEC.a21, "a21"], ["brad", Q2, SEC.b21, "b21"], ["arjun", Q3, SEC.a23, "a23"], ...[["arjun", 16.4, 2.78, "a2"], ["arjun", 22.5, 2.4, "a3"], ["arjun", 30.5, 1.44, "a4"], ["brad", 39, 2.76, "b2"],
   ["dana", 44.5, 1.85, "d1"], ["dana", 46.9, 2.28, "d2"], ["brad", 51.3 + X, 2.28, "b3"], ["arjun", 54 + X, 1.06, "a5"], ["brad", 56.5 + X, 3.7, "b4"], ["narrator", 13.2, 2.11, "n2", "Nobody had ever answered before."], ["narrator", 33.6, 2.16, "n4", "Finally, silence."],
@@ -113,6 +113,6 @@ function end() {
   const a = back(span(62.4, 62.8)), b = back(span(64.8, 65.2));
   g.save(); g.translate(56, 400); g.scale(a, a); words("“How are you?” is hello.", 0, 0, 96, "#fff", "left", 700, 600); g.restore();
   g.save(); g.translate(56, 670); g.scale(b, b); words("“Good, you?” is hello back.", 0, 0, 108, LIME, "left", 700, 600); g.restore();
-  if (T > 66) words("UPROOTERS CLUB", 56, 1130, 54, "#fff", "left");
+  if (T > 66) signoff();
   blob(590, 1130, 130, 130, "#8CC4F5", 0); person("brad", 590, 1290 - 60 * ease(span(65.6, 66)), .8, { mood: "grin", ra: [40, -90 + Math.sin(T * 12) * 20], dir: -1 });
 }

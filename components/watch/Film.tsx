@@ -140,6 +140,7 @@ export function Film({ film, next, src, back = "All films", onClose, onNext, onS
       {ended && (
         <div className="absolute inset-0 z-20 mx-auto flex max-w-[1040px] flex-col justify-center px-5 lg:px-10">
           <p className="rise mb-8 max-w-[18ch] font-display text-[2.8rem] font-bold leading-[0.98] lg:text-[4.4rem]">{film.line}</p>
+          <p className="-mt-3 mb-8 text-[1.15rem]">Continue learning more at <b className="whitespace-nowrap text-accent">uprootersclub.com</b></p>
           {film.note && <p className="-mt-3 mb-8 max-w-[52ch] text-[1.05rem] text-ink-muted">{film.note}</p>}
           {film.sources && <div className="-mt-3 mb-8 max-w-[60ch] text-[0.95rem] leading-snug text-ink-muted"><p className="mb-1 font-bold text-ink">The research</p>{film.sources.map((s) => <p key={s} className="mb-1">{s}</p>)}</div>}
           <div className="flex flex-wrap gap-3">

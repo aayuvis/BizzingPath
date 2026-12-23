@@ -127,17 +127,20 @@ function play(id, scenes) {
     s.draw(u);
     for (const [, a, d, text] of s.say ?? []) if (text && u > a - .05 && u < a + d + .25) caption(text);
   };
-  return { LEN: at, TRACK, frame };
+  return { LEN: at + READ, TRACK, frame };
 }
 let says;
 /** Lines one after another: lay(start, [clip, pause before it, narrator's words?], …) → { say, at: when each starts, end }. SEC: how long each recording is (from toon.cjs). */
 const lay = (t, ...lines) => { const at = {}, say = lines.map(([c, gap, text]) => { t = +(t + gap).toFixed(2); at[c] = t; const l = [c, t, SEC[c], text]; t += SEC[c]; return l; }); return { say, at, end: t }; };
 const up = (u, a, b) => ease((u - a) / (b - a)), pop = (u, a) => back((u - a) / .4);
 function big(t, y, size, k = 1, col = INK) { g.save(); g.translate(360, y); g.scale(k, k); g.rotate(-.04); words(t, 0, 0, size, col); g.restore(); }
+/** The last words of every cartoon, and the seconds they stay up. */
+const READ = 2;
+function signoff() { words("Continue learning more at", 56, 1090, 42, "#fff", "left"); words("uprootersclub.com", 56, 1150, 56, LIME, "left"); }
 function endCard(u, a, b, who, col, mood = "joy") {
   g.fillStyle = INK; g.fillRect(0, 0, 720, 1280); const k = pop(u, .3), j = pop(u, 2.3);
   g.save(); g.translate(56, 400); g.scale(k, k); words(a, 0, 0, 96, "#fff", "left", 700, 610); g.restore(); g.save(); g.translate(56, 690); g.scale(j, j); words(b, 0, 0, 104, LIME, "left", 700, 610); g.restore();
-  if (u > 3.2) words("UPROOTERS CLUB", 56, 1130, 54, "#fff", "left"); blob(590, 1130, 130, 130, col, 0); person(who, 590, 1290 - 60 * up(u, 3, 3.5), .8, { mood, ra: [40, -90 + Math.sin(T * 12) * 20], dir: -1 });
+  if (u > 3.2) signoff(); blob(590, 1130, 130, 130, col, 0); person(who, 590, 1290 - 60 * up(u, 3, 3.5), .8, { mood, ra: [40, -90 + Math.sin(T * 12) * 20], dir: -1 });
 }
 function confetti(u, n = 40) { for (let i = 0; i < n; i++) { const x = (i * 173) % 720, y = ((i * 97) % 900) * .4 + u * (170 + (i % 5) * 40) - 200; if (y < 1100) { g.save(); g.translate(x + Math.sin(u * 3 + i) * 24, y); g.rotate(u * 3 + i); g.fillStyle = [LIME, "#FF6F52", "#5C9DE8", "#F2B632", "#8D7BE8"][i % 5]; g.fillRect(-9, -6, 18, 12); g.restore(); } } }
 function cake(x, y, k, t, size = 50) { g.save(); g.translate(x, y); g.scale(k, k); blob(0, 74, 215, 26, "#fff", 8); box(-180, -64, 360, 134, "#FFF3E0", 9, 22); line([[-180, -34], [-140, -6], [-96, -34], [-48, -4], [0, -34], [50, -4], [96, -34], [140, -6], [180, -34], [180, -62], [-180, -62]], 8, INK, "#FF9DB0"); for (let i = -2; i < 3; i++) { box(i * 68 - 6, -112, 12, 48, [LIME, "#5C9DE8"][Math.abs(i) % 2], 5, 3); blob(i * 68, -126 + Math.sin(T * 9 + i) * 2, 8, 13, "#FFB52E", 4); } words(t, 0, 46, size); g.restore(); }

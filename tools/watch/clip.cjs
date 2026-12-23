@@ -2,14 +2,13 @@
 /**
  * clip.cjs: a short vertical clip of a film to share, 720x1280, made from the player itself, frame by frame.
  *   node tools/watch/clip.cjs <url of a served build> <out dir> <film id>...
- * ADDRESS=uprootersclub.com prints the address on the last card; leave it out until the domain is ours.
  * It keeps the opening up to what each side heard, then the closing line, then our name. Needs ffmpeg and Playwright's Chromium.
  */
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs");
 const [url, out, ...ids] = process.argv.slice(2);
-const FPS = Number(process.env.FPS ?? 24), END = 1.8;
+const FPS = Number(process.env.FPS ?? 24), END = 3.4;
 
 async function clip(id) {
   const film = JSON.parse(fs.readFileSync(`public/watch/film/${id}.json`, "utf8")), B = film.beats;
@@ -38,7 +37,7 @@ async function clip(id) {
   await page.evaluate(async ([title, mark, address]) => {
     const card = document.createElement("div"); card.id = "end"; card.className = "font-display";
     const logo = new Image(84, 84); logo.src = mark; await logo.decode(); card.append(logo);
-    for (const [t, c] of [["Uprooters Club", "font-size:52px;font-weight:700;line-height:1;text-transform:uppercase;color:#D4FF3A"], [title, "font-size:25px;font-weight:700;line-height:1.15"], ["The whole film is in the app", "font-size:18px;opacity:.75"], ...(address ? [[address, "font-size:18px;opacity:.75"]] : []), ["Voices and pictures made with AI", "font-size:13px;opacity:.55;margin-top:18px"]]) {
+    for (const [t, c] of [["Uprooters Club", "font-size:52px;font-weight:700;line-height:1;text-transform:uppercase;color:#D4FF3A"], [title, "font-size:25px;font-weight:700;line-height:1.15"], ["Continue learning more at", "font-size:20px;margin-top:14px"], [address, "font-size:32px;font-weight:700;line-height:1;margin-top:-8px;color:#D4FF3A"], ["Voices and pictures made with AI", "font-size:13px;opacity:.55;margin-top:18px"]]) {
       const p = document.createElement("p"); p.textContent = t; p.style.cssText = c; card.append(p);
     }
     const tag = document.createElement("div"); tag.id = "tag"; tag.className = "font-display"; tag.textContent = "UPROOTERS CLUB";
@@ -52,7 +51,7 @@ async function clip(id) {
       for (const a of document.getAnimations()) { if (!born.has(a)) { born.set(a, clock); a.pause(); } }
       for (const [a, s] of born) try { a.currentTime = Math.max(0, clock - s) * 1000; } catch {}
     };
-  }, [film.title, `data:image/svg+xml;base64,${fs.readFileSync("public/brand/mark.svg").toString("base64")}`, process.env.ADDRESS ?? ""]);
+  }, [film.title, `data:image/svg+xml;base64,${fs.readFileSync("public/brand/mark.svg").toString("base64")}`, "uprootersclub.com"]);
 
   const t0 = Date.now();
   const f = (a, b, n) => `[0:a]atrim=${a}:${b},asetpts=PTS-STARTPTS,afade=t=in:d=0.08,afade=t=out:st=${b - a - 0.25}:d=0.25[a${n}]`;
