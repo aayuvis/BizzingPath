@@ -9,6 +9,8 @@ const [id, out] = process.argv.slice(2), FPS = 24, here = __dirname;
   const css = fs.readdirSync(path.join(here, "../../out/_next/static"), { recursive: true }).filter((f) => f.endsWith(".css")).map((f) => fs.readFileSync(path.join(here, "../../out/_next/static", f), "utf8")).join("");
   const faces = (css.match(/@font-face\{[^}]*Barlow[^}]*\}/g) ?? []).filter((f) => !/fallback|local\(/i.test(f)).map((f) => f.replace(/url\([^)]*\/([^/)]+)\)/g, (_, n) => (font.includes(n) ? `url(data:font/woff2;base64,${fs.readFileSync(path.join(here, "../../out/_next/static/media", n)).toString("base64")})` : "url()"))).join("\n");
   await p.setContent(`<style>${faces} body{margin:0}</style><canvas width=720 height=1280></canvas>`);
+  const dir = path.join(here, "../../docs/private/toons/voice"), sec = Object.fromEntries(fs.readdirSync(dir).filter((f) => f.startsWith(`${id}-`)).map((f) => [f.slice(id.length + 1, -4), +(+execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path.join(dir, f)])).toFixed(2)]));
+  await p.addScriptTag({ content: `const SEC = ${JSON.stringify(sec)};` });
   for (const f of ["draw.js", `${id}.js`]) await p.addScriptTag({ content: fs.readFileSync(path.join(here, f), "utf8") });
   await p.evaluate(async () => { await document.fonts.load('700 60px "Barlow Condensed"').catch(() => {}); g = document.querySelector("canvas").getContext("2d"); });
   const shot = (t) => p.evaluate((x) => { frame(x); return document.querySelector("canvas").toDataURL("image/jpeg", 0.93).slice(23); }, t).then((s) => Buffer.from(s, "base64"));

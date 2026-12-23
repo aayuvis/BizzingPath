@@ -1,17 +1,21 @@
 /* "How are you?": Brad said hello. Arjun answered the question. */
-const LEN = 69.5;
+/** X: how much longer Dana's advice runs than its drawing; Y: Arjun's last word. The scenes after them wait. */
+const X = SEC.a11 + SEC.d11 + 1.3, Y = SEC.a12 + 1.1, LEN = 62.2 + X + Y + 4.4;
 /** Who speaks, from when, how long, the recording; the narrator's words are written on the picture. s: effects. */
 const LINES = [["brad", 6.3, 2.69, "b1"], ["arjun", 9.8, 2.86, "a1"], ["arjun", 16.4, 2.78, "a2"], ["arjun", 22.5, 2.4, "a3"], ["arjun", 30.5, 1.44, "a4"], ["brad", 39, 2.76, "b2"],
-  ["dana", 44.5, 1.85, "d1"], ["dana", 46.9, 2.28, "d2"], ["brad", 51.3, 2.28, "b3"], ["arjun", 54, 1.06, "a5"], ["brad", 56.5, 3.7, "b4"],
-  ["narrator", .5, 4.34, "n1", "This is Brad. He is about to say hello."], ["narrator", 13.2, 2.11, "n2", "Nobody had ever answered before."], ["narrator", 25.9, 4.08, "n3", "Brad drove home. So did Arjun."], ["narrator", 33.6, 2.16, "n4", "Finally, silence."], ["narrator", 62.8, 5.35, "n5"]];
+  ["dana", 44.5, 1.85, "d1"], ["dana", 46.9, 2.28, "d2"], ["brad", 51.3 + X, 2.28, "b3"], ["arjun", 54 + X, 1.06, "a5"], ["brad", 56.5 + X, 3.7, "b4"],
+  ["narrator", .5, 4.34, "n1", "This is Brad. He is about to say hello."], ["narrator", 13.2, 2.11, "n2", "Nobody had ever answered before."], ["narrator", 33.6, 2.16, "n4", "Finally, silence."], ["arjun", 49.7, SEC.a11, "a11"], ["dana", 50.2 + SEC.a11, SEC.d11, "d11"], ["arjun", 60.9 + X, SEC.a12, "a12"]];
 const TRACK = {
   voices: LINES.map(([, at, d, clip]) => [`how-are-you-${clip}`, at, d]),
-  s: [["pop", .2], ["steps", 5.1, 1.2], ["ding", 9.5], ["record", 12.9], ["steps", 16, 3.4], ["ding", 19.9], ["thud", 21.2], ["ding", 25], ["wind", 25.5, 7], ["tick", 35.6, 3.2], ["bell", 38.1], ["yay", 42.1], ["steps", 43.7, .9], ["steps", 50.3, 1], ["ding", 55], ["record", 60.4], ["boom", 62.3]],
+  s: [["pop", .2], ["steps", 5.1, 1.2], ["ding", 9.5], ["thud", 12.9], ["steps", 16, 3.4], ["ding", 19.9], ["thud", 21.2], ["ding", 25], ["wind", 25.5, 7], ["tick", 35.6, 3.2], ["bell", 38.1], ["yay", 42.1], ["steps", 43.7, .9], ["steps", 50.3 + X, 1], ["ding", 55 + X], ["ding", 61 + X + SEC.a12], ["boom", 62.3 + X + Y]],
 };
+/** Where Arjun's last three lines sit in LINES. */
+const ASK = LINES.length - 3;
 const on = (i) => R > LINES[i][1] && R < LINES[i][1] + LINES[i][2];
 function frame(t) {
   R = T = t; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 720, 1280);
-  (t < 5 ? title : t < 15.9 ? hall : t < 19.7 ? chase : t < 25.4 ? elevator : t < 33 ? car : t < 43.6 ? night : t < 50.2 ? advice : t < 62.2 ? again : end)();
+  const F = 62.2 + X; if (t > 50.2 + X) T = t - X - (t > F + Y ? Y : 0);
+  (t < 5 ? title : t < 15.9 ? hall : t < 19.7 ? chase : t < 25.4 ? elevator : t < 33 ? car : t < 43.6 ? night : t < 50.2 + X ? advice : t < F + Y ? again : end)();
   for (const [, at, d, , text] of LINES) if (text && t > at - .05 && t < at + d + .25) caption(text);
 }
 function title() {
@@ -75,19 +79,22 @@ function night() {
 }
 function advice() {
   room("#D9CFF2", "#B9A9DD", 960);
-  person("arjun", 215, 1050, 1.15, { mood: T > 48.9 ? "joy" : T > 45.6 ? "wide" : "ok", look: .8 });
-  person("dana", 860 - 350 * ease(span(43.6, 44.5)), 1050, 1.2, { dir: -1, walk: T < 44.5, talk: on(6) || on(7), ra: [38, 30], hold: () => mug("#FF6F52"), la: T > 46.8 ? [-70, 10] : undefined });
+  person("arjun", 215, 1050, 1.15, { mood: T > 50.3 + SEC.a11 ? "grin" : on(ASK) ? "ok" : T > 48.9 ? "joy" : T > 45.6 ? "wide" : "ok", talk: on(ASK), look: .8 });
+  person("dana", 860 - 350 * ease(span(43.6, 44.5)), 1050, 1.2, { dir: -1, walk: T < 44.5, talk: on(6) || on(7) || on(ASK + 1), ra: [38, 30], hold: () => mug("#FF6F52"), la: T > 46.8 ? [-70, 10] : undefined });
   bubble("“How are you” just means hello.", 370, 360, 44.5, 46.7, { tx: 505, ty: 548, max: 520 });
-  bubble("Say: “Good! You?”", 380, 400, 46.9, 49.8, { tx: 505, ty: 548, fill: LIME, size: 76, max: 560 });
+  bubble("Say: “Good! You?”", 380, 400, 46.9, 49.5, { tx: 505, ty: 548, fill: LIME, size: 76, max: 560 });
+  bubble("So what do I ask, if I REALLY want to know?", 320, 390, 49.7, 49.9 + SEC.a11, { tx: 230, ty: 600, max: 540 });
+  bubble("Ask TWICE.", 420, 400, 50.2 + SEC.a11, 50.2 + X, { tx: 505, ty: 548, fill: LIME, size: 90, max: 560 });
 }
 function again() {
   office("#FFE3A3");
   const sad = T > 55.6, close = T > 56.4 ? 60 * ease(span(56.4, 57)) : 0;
   person("brad", 800 - 290 * ease(span(50.2, 51.3)) - close, 1010, 1.2, { dir: -1, walk: T < 51.3, mood: sad ? "sad" : "grin", talk: on(8) || on(10), tilt: sad ? .12 : 0, ra: sad ? [14, 100] : [36, 26], la: on(10) ? [-50, -20 + Math.sin(T * 6) * 20] : undefined, hold: sad ? undefined : mug });
-  person("arjun", 200, 1030, 1.12, { mood: T > 57.8 ? "wide" : T > 53.6 ? "joy" : "ok", twitch: T > 60.3, talk: on(9), ra: T > 53.9 && T < 55.6 ? [56, -70] : undefined, look: T > 60.4 ? 0 : .6 });
+  person("arjun", 200, 1030, 1.12, { mood: T > 60.7 ? "joy" : T > 57.8 ? "wide" : T > 53.6 ? "joy" : "ok", talk: on(9) || on(ASK + 2), ra: T > 53.9 && T < 55.6 ? [56, -70] : T > 60.8 ? [76, -30] : undefined, look: .8 });
   bubble("Hey! How are you?", 430, 400, 51.3, 53.8, { tx: 480, ty: 560 });
   bubble("Good! You?", 240, 440, 54, 55.8, { tx: 205, ty: 596, fill: LIME, size: 76 });
-  bubble("Well… it’s my knee.", 430, 390, 56.5, 60.9, { tx: 445, ty: 560, size: 70 });
+  bubble("Well… it’s my knee.", 430, 390, 56.5, 60.6, { tx: 445, ty: 560, size: 70 });
+  bubble("Walk with me, Brad. I know a LOT about knees.", 340, 390, 60.9, 62.1 + Y, { tx: 215, ty: 590, max: 560, fill: LIME });
 }
 function end() {
   g.fillStyle = INK; g.fillRect(0, 0, 720, 1280);

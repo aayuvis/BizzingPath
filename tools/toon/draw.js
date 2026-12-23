@@ -130,6 +130,8 @@ function play(id, scenes) {
   return { LEN: at, TRACK, frame };
 }
 let says;
+/** Lines one after another: lay(start, [clip, pause before it, narrator's words?], …) → { say, at: when each starts, end }. SEC: how long each recording is (from toon.cjs). */
+const lay = (t, ...lines) => { const at = {}, say = lines.map(([c, gap, text]) => { t = +(t + gap).toFixed(2); at[c] = t; const l = [c, t, SEC[c], text]; t += SEC[c]; return l; }); return { say, at, end: t }; };
 const up = (u, a, b) => ease((u - a) / (b - a)), pop = (u, a) => back((u - a) / .4);
 function big(t, y, size, k = 1, col = INK) { g.save(); g.translate(360, y); g.scale(k, k); g.rotate(-.04); words(t, 0, 0, size, col); g.restore(); }
 function endCard(u, a, b, who, col, mood = "joy") {
