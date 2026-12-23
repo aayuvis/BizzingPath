@@ -1,12 +1,11 @@
 "use client";
 import { useRef, useState } from "react";
 import { Inline } from "@/components/content/Inline";
-import type { Card } from "@/lib/feed";
 
 const FAR = 90;
 
 /** One line. Push it: right, it lands here; left, it falls flat. The colour comes in with it. */
-export function PairPlay({ card, onPick }: { card: Card & { kind: "pair" }; onPick: (lands: boolean) => void }) {
+export function PairPlay({ text, labels = ["Falls flat", "Lands"], low, tag, onPick }: { text: string; tag?: string; low?: boolean; labels?: [string, string]; onPick: (lands: boolean) => void }) {
   const [dx, setDx] = useState(0);
   const [held, setHeld] = useState(false);
   const from = useRef<number | null>(null);
@@ -26,16 +25,17 @@ export function PairPlay({ card, onPick }: { card: Card & { kind: "pair" }; onPi
         onPointerMove={(e) => from.current !== null && setDx(e.clientX - from.current)}
         onPointerUp={end}
         onPointerCancel={end}
-        className="relative flex flex-1 cursor-grab touch-pan-y select-none flex-col justify-center px-6 active:cursor-grabbing"
+        className={`relative flex flex-1 cursor-grab touch-pan-y select-none flex-col px-6 active:cursor-grabbing ${low ? "justify-end pb-9" : "justify-center"}`}
       >
         <span aria-hidden className={`absolute inset-y-0 right-0 bg-accent ${ease}`} style={{ width: Math.max(0, dx) * 1.25 }} />
         <span aria-hidden className={`absolute inset-y-0 left-0 bg-ink ${ease}`} style={{ width: Math.max(0, -dx) * 1.25 }} />
-        <p className={`relative font-display font-bold leading-[1.02] ${ease} ${card.text.length > 110 ? "text-[2rem]" : card.text.length > 60 ? "text-[2.5rem]" : "text-[3.2rem]"}`} style={{ transform: `translateX(${dx * 0.5}px) rotate(${dx / 40}deg)` }}>
-          <Inline text={card.text} />
+        {tag && <p className="tag relative mb-3 text-accent">{tag}</p>}
+        <p className={`relative font-display font-bold leading-[1.02] ${ease} ${text.length > 110 ? "text-[2rem]" : text.length > 60 ? "text-[2.5rem]" : "text-[3.2rem]"}`} style={{ transform: `translateX(${dx * 0.5}px) rotate(${dx / 40}deg)` }}>
+          <Inline text={text} />
         </p>
       </div>
       <div className="grid shrink-0 grid-cols-2">
-        {([[false, "Falls flat", "bg-surface-muted", "ArrowLeft"], [true, "Lands", "bg-accent text-accent-ink", "ArrowRight"]] as const).map(([v, label, tone, k]) => (
+        {([[false, labels[0], "bg-surface-muted", "ArrowLeft"], [true, labels[1], "bg-accent text-accent-ink", "ArrowRight"]] as const).map(([v, label, tone, k]) => (
           <button key={label} type="button" data-key={k} onClick={() => onPick(v)} className={`font-display text-[1.6rem] font-bold uppercase ${tone} min-h-[104px] pb-3`}>{label}</button>
         ))}
       </div>

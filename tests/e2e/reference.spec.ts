@@ -24,7 +24,36 @@ test("Get the reference: found on Practice; guess a saying, answer the small tal
   await page.getByRole("button", { name: "Baseball" }).click();
   await expect(page.getByText(/the pitcher is your bowler/)).toBeVisible();
   await page.getByRole("button", { name: "Pop culture" }).click();
-  await expect(page.getByRole("heading", { name: /bigger boat/ })).toBeVisible();
+  await page.getByText("bigger boat").click();
+  await expect(page.getByText("The problem is bigger than we thought.")).toBeVisible();
+  await page.getByRole("button", { name: "Don’t ask" }).click();
+  await expect(page.getByRole("heading", { name: "What’s your salary?" })).toBeVisible();
+  await page.getByRole("button", { name: "Age and looks" }).click();
+  await expect(page.getByText("How long have you been doing this?")).toBeVisible();
+  await page.getByRole("searchbox").fill("mary hail");
+  await expect(page.getByText("Hail Mary", { exact: false }).first()).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+  expect(bad).toEqual([]);
+});
+
+test("the reference cards: a round of twelve by keyboard and thumb, the place is kept, then twelve more", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("bp_skip", "1"));
+  const bad: string[] = [];
+  page.on("response", (r) => r.status() >= 400 && bad.push(r.url()));
+  await page.goto("/reference");
+  await page.getByRole("link", { name: /Swipe the cards/ }).click();
+  const card = page.locator("section[data-now]"), at = page.getByRole("progressbar", { name: "Cards" });
+  for (let i = 0; i < 12; i++) {
+    await expect(at).toHaveAttribute("aria-valuenow", String(i + 1));
+    const kind = await card.getAttribute("data-kind");
+    if (kind === "flip") { await card.getByRole("button", { name: /Turn it over/ }).click(); await card.getByRole("button", { name: i % 2 ? "Knew it" : "New to me" }).click(); }
+    else { await page.keyboard.press(kind === "push" ? "ArrowRight" : "1"); await expect(card.getByRole("status")).toBeVisible(); await card.getByRole("button", { name: "Next" }).click(); }
+    if (i === 3) { await expect(at).toHaveAttribute("aria-valuenow", "5"); await page.reload(); }
+  }
+  await expect(card.getByText(/of 12 read right/)).toBeVisible();
+  await card.getByRole("button", { name: "12 more" }).click();
+  await expect(at).toHaveAttribute("aria-valuenow", "1");
+  await page.keyboard.press("Escape");
+  await expect(page).toHaveURL(/\/reference\/?$/);
   expect(bad).toEqual([]);
 });

@@ -26,6 +26,8 @@ export function CardView({ card, ...p }: { card: Card } & Omit<P<Card["kind"]>, 
   switch (card.kind) {
     case "pair": return <Pair card={card} {...p} />;
     case "quiz": case "ask": case "saying": return <Choice card={card} {...p} />;
+    case "flip": return <Flip card={card} {...p} />;
+    case "push": return <Push card={card} {...p} />;
     case "word": return <Word card={card} {...p} />;
     case "ear": return <Ear card={card} {...p} />;
     case "echo": return <Echo card={card} {...p} />;
@@ -43,13 +45,15 @@ export function CardView({ card, ...p }: { card: Card } & Omit<P<Card["kind"]>, 
 
 const top = "pt-[82px]";
 /** The room the line is said in: its lesson's own scene. */
+const art = (p?: string) => p && (p.startsWith("scene-") ? p : `culture-${p}`);
+const AT: Record<string, string> = { "culture-sayings": "object-[88%_50%]", "culture-talk": "object-[22%_50%]", "culture-pop": "object-[22%_50%]" };
 function Room({ packId, photo }: { packId?: string; photo?: string }) {
   if (!packId && !photo) return null;
   return (
     <div aria-hidden className="absolute inset-0 -z-10">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={asset(`/art/${photo ?? `scene-${packId!.split("-").at(-1)}`}.webp`)} alt="" className={`drift h-full w-full object-cover ${photo === "culture-sayings" ? "object-[88%_50%]" : photo ? "object-[22%_50%]" : ""}`} onError={(e) => (e.currentTarget.hidden = true)} />
-      <span className="absolute inset-0 bg-gradient-to-t from-night via-night/75 via-60% to-night/45" />
+      <img src={asset(`/art/${photo ?? `scene-${packId!.split("-").at(-1)}`}.webp`)} alt="" className={`drift h-full w-full object-cover ${AT[photo ?? ""] ?? ""}`} onError={(e) => (e.currentTarget.hidden = true)} />
+      <span className={`absolute inset-0 bg-gradient-to-t from-night ${photo ? "via-night/80 via-45% to-transparent to-80%" : "via-night/75 via-60% to-night/45"}`} />
     </div>
   );
 }
@@ -79,7 +83,7 @@ function Pair({ card, kept, onMark, onNext }: P<"pair">) {
     <div className={`flex h-full flex-col ${top}`}>
       <Room packId={card.packId} />
       <h2 className="px-6 text-[1.5rem] text-accent">Lands or falls flat?</h2>
-      <PairPlay card={card} onPick={(v) => onMark(v === card.lands ? 1 : 0)} />
+      <PairPlay text={card.text} onPick={(v) => onMark(v === card.lands ? 1 : 0)} />
       {kept !== undefined && (
         <Flood right={kept === 1} big={kept === 1 ? "Good read." : "Not here."} onNext={onNext}>
           {!card.lands && <Said label="Falls flat" soft><Inline text={card.text} /></Said>}
@@ -97,11 +101,11 @@ function Choice({ card, kept, onMark, onNext }: P<"quiz" | "ask" | "saying">) {
   const long = card.options.some((o) => o.text.length > 60);
   return (
     <div className={`flex h-full flex-col ${top}`}>
-      <Room packId={card.packId} photo={card.id.startsWith("office:") ? "culture-sayings" : card.id.startsWith("chat:") ? "culture-talk" : undefined} />
-      <div className="flex min-h-0 flex-1 flex-col justify-center px-6 pb-5">
-        <p className="tag mb-3 text-accent">{card.kind === "saying" ? card.tag : card.kind === "ask" && !card.id.startsWith("chat:") ? "Your turn" : card.tag}</p>
+      <Room packId={card.packId} photo={art(card.photo)} />
+      <div className={`flex min-h-0 flex-1 flex-col px-6 pb-5 ${card.photo ? "justify-end" : "justify-center"}`}>
+        <p className="tag mb-3 text-accent">{card.kind === "ask" && !card.photo ? "Your turn" : card.tag}</p>
         <h2 className={`!normal-case !leading-[1] ${card.q.length > 90 ? "text-[2rem]" : "text-[2.5rem]"}`}>{card.q}</h2>
-        {card.kind === "saying" && <p className="mt-3 text-[1.1rem] text-ink-muted">What do they mean?</p>}
+        {(card.kind === "saying" || card.hint) && <p className="mt-3 text-[1.1rem] text-ink-muted">{card.hint ?? "What do they mean?"}</p>}
       </div>
       <div className="flex shrink-0 flex-col pb-3">
         {card.options.map((o, i) => (
@@ -112,7 +116,7 @@ function Choice({ card, kept, onMark, onNext }: P<"quiz" | "ask" | "saying">) {
       </div>
       {kept !== undefined && (
         <Flood right={kept === 1} big={kept === 1 ? "That’s it." : "Not quite."} onNext={onNext}>
-          <Said label={card.kind === "saying" ? card.q : "Lands best"} text={best.text}>{best.text}</Said>
+          <Said label={card.kind === "saying" || card.hint ? card.q : card.photo && card.photo !== "talk" ? "The answer" : "Lands best"} text={card.full ?? best.text}>{card.full ?? best.text}</Said>
           {(best.note ?? card.why) && <p className="text-[1.1rem] font-medium">{best.note ?? card.why}</p>}
           {card.packId && <Link href={`/lesson/${card.packId}`} className="inline-flex min-h-11 items-center font-bold underline underline-offset-4">Lesson: {card.topic}</Link>}
         </Flood>
@@ -365,6 +369,55 @@ function City({ card, live, onMark, onNext }: P<"city">) {
           <Next onNext={() => { onMark(2); onNext(); }} />
         </div>
       </div>
+    </div>
+  );
+}
+
+/** One reference, as big as the photo allows. Guess it, then turn it over. */
+function Flip({ card, kept, onMark, onNext }: P<"flip">) {
+  const [over, setOver] = useState(kept !== undefined);
+  const say = (m: Mark) => { onMark(m); onNext(); };
+  return (
+    <div className="h-full [perspective:1600px]">
+      <div className={`relative h-full transition-transform duration-500 [transform-style:preserve-3d] motion-reduce:transition-none ${over ? "[transform:rotateY(180deg)]" : ""}`}>
+        <button type="button" data-key=" " data-next={over ? undefined : true} inert={over} onClick={() => setOver(true)} className={`absolute inset-0 isolate flex flex-col text-left [backface-visibility:hidden] ${top}`}>
+          <Room photo={art(card.photo)} />
+          <span className="flex min-h-0 flex-1 flex-col justify-end px-6 pb-8">
+            <span className="tag mb-3 block text-accent">{card.tag}</span>
+            <span className={`block font-display font-bold !leading-[0.92] ${card.front.length > 46 ? "text-[2.9rem]" : card.front.length > 22 ? "text-[3.6rem]" : "text-[4.8rem]"}`}>{card.front}</span>
+          </span>
+          <span className="block w-full bg-accent py-6 text-center font-display text-[1.6rem] font-bold uppercase text-accent-ink">Turn it over</span>
+        </button>
+        <div inert={!over} className={`absolute inset-0 flex flex-col bg-ink text-night [backface-visibility:hidden] [transform:rotateY(180deg)] ${top}`}>
+          <div className="no-bar my-auto min-h-0 overflow-y-auto px-6 py-4">
+            <p className="tag !text-night">{card.front}</p>
+            <p className={`mt-3 border-t-2 border-night pt-4 font-display font-bold !leading-[0.98] ${card.big.length > 50 ? "text-[2.4rem]" : "text-[3.2rem]"}`}>{card.big}</p>
+            <div className="mt-5 flex items-start gap-3 text-[1.2rem] font-medium leading-snug">{card.hear && <button type="button" onClick={() => void speak(card.hear!, 1, "face-f3")} aria-label={`Hear: ${card.hear}`} className="grid size-11 shrink-0 place-items-center rounded-full bg-night text-ink"><Volume2 size={19} aria-hidden /></button>}<p>{card.body}</p></div>
+          </div>
+          <div className="grid shrink-0 grid-cols-2 pb-3">
+            <button type="button" data-key="1" onClick={() => say(0)} className="min-h-[96px] bg-night/10 font-display text-[1.5rem] font-bold uppercase">New to me</button>
+            <button type="button" data-key="2" data-next={over || undefined} onClick={() => say(1)} className="min-h-[96px] bg-accent font-display text-[1.5rem] font-bold uppercase">Knew it</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Push it: right, you'd say it; left, you'd leave it to them. */
+function Push({ card, kept, onMark, onNext }: P<"push">) {
+  const pick = (say: boolean) => { onMark(say === card.right ? 1 : 0); void speak(card.hear, 1, "face-f3"); };
+  return (
+    <div className={`flex h-full flex-col ${top}`}>
+      <Room photo={art(card.photo)} />
+      {!card.photo && <p className="tag px-6 text-accent">{card.tag}</p>}
+      <PairPlay text={card.say} tag={card.photo && card.tag} low={!!card.photo} labels={card.labels ?? ["Skip it", "Say it"]} onPick={pick} />
+      {kept !== undefined && (
+        <Flood right={kept === 1} big={card.head ?? (card.right ? "Say it." : "Skip it.")} onNext={onNext}>
+          <Said label={card.right ? "Like this" : card.head ? "Better" : "Say this"} text={card.big}>{card.big}</Said>
+          <p className="text-[1.1rem] font-medium">{card.body}</p>
+        </Flood>
+      )}
     </div>
   );
 }

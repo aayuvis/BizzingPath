@@ -7,7 +7,7 @@
  */
 import type { LessonPack } from "./content/schemas";
 import { BANK, type Word } from "./accent/data";
-import { choices, CULTURE, USE } from "./culture";
+import { choices, CULTURE, mix, USE } from "./culture";
 import { beatsOf, cap, comebackOf, type Comeback } from "./daily";
 import { NOTES } from "./founders";
 import { BASICS, REGIONS } from "./usa";
@@ -24,7 +24,9 @@ export interface Option { text: string; note?: string }
 interface Base { id: string }
 export type Card =
   | (Base & { kind: "pair"; packId: string; topic: string; text: string; lands: boolean; better: string; note: string | null })
-  | (Base & { kind: "quiz" | "ask" | "saying"; tag: string; q: string; options: Option[]; ans: number; why?: string; packId?: string; topic?: string })
+  | (Base & { kind: "quiz" | "ask" | "saying"; tag: string; q: string; photo?: string; hint?: string; full?: string; options: Option[]; ans: number; why?: string; packId?: string; topic?: string })
+  | (Base & { kind: "flip"; tag: string; front: string; photo: string; big: string; body: string; hear?: string })
+  | (Base & { kind: "push"; tag: string; say: string; right: boolean; labels?: [string, string]; photo?: string; head?: string; big: string; body: string; hear: string })
   | (Base & { kind: "word"; word: Word })
   | (Base & { kind: "ear"; pair: [string, string]; said: 0 | 1 })
   | (Base & { kind: "echo" | "line"; packId: string; text: string })
@@ -37,12 +39,14 @@ export type Card =
   | (Base & { kind: "note"; title: string; quote: string; tryThis: string; route: string[]; noteId: string });
 
 /** What a slot can ask for. A slot draws from one pool; some pools mix kinds. */
-export type Pool = "pair" | "quiz" | "word" | "ear" | "echo" | "act" | "ask" | "saying" | "clip" | "film" | "us" | "tale" | "line";
+export type Pool = "pair" | "quiz" | "word" | "ear" | "echo" | "act" | "ask" | "saying" | "clip" | "film" | "us" | "tale" | "line" | "office" | "ref" | "sport" | "chat" | "flip" | "push" | "finish" | "avoid";
 export type Pools = Record<Pool, Card[]>;
 
 const FIRST: Pool[] = ["clip", "ask", "pair", "word", "us", "quiz", "ear", "echo", "tale", "saying", "act", "line"];
 const LATER: Pool[] = ["film", "pair", "word", "quiz", "us", "ear", "echo", "saying", "tale", "pair", "act", "line"];
-export const DOING: Pool[] = ["pair", "word", "ask", "quiz", "ear", "echo", "act", "saying"];
+/** "Get the reference" on its own: the same screen, only these cards, as many rounds as they like. */
+export const REF: Pool[] = ["ref", "avoid", "office", "sport", "flip", "push", "finish", "chat", "avoid", "ref", "sport", "flip"];
+export const DOING: Pool[] = ["flip", "push", "pair", "word", "ask", "quiz", "ear", "echo", "act", "saying"];
 
 const OFF = /\b(visas?|sponsorship|immigration|trade war|politic\w*|religio\w*)\b/i;
 /** A question makes sense alone when it puts "you" in a moment, or asks plainly when, how or what's best, and doesn't lean on its lesson. */
@@ -89,16 +93,8 @@ export function poolsOf(path: LessonPack[], films: FeedFilm[]): Pools {
     const by = hash(`saying:${r.id}`) % 3;
     return { id: `saying:${r.id}`, kind: "saying", tag: `You hear this in: ${r.name}`, q: r.hear.line, options: turn([r, ...wrong], by).map((x) => ({ text: x.hear.means })), ans: (3 - by) % 3 };
   });
-  // The office sayings, each with its verdict, and small talk: which answer opens the door?
-  const office = CULTURE.sayings.map((s): Card => {
-    const { options, ans } = choices(s);
-    const more = s.swap ? `${USE[s.use]}. ${s.why} Better: “${s.swap}”` : `${USE[s.use]}. “${s.line}”`;
-    return { id: `office:${s.id}`, kind: "saying", tag: "You hear this at work", q: `“${s.say}”`, options: options.map((text, i) => (i === ans ? { text, note: more } : { text })), ans };
-  });
-  const chat = CULTURE.talk.map((x): Card => {
-    const by = hash(`chat:${x.id}`) % 2;
-    return { id: `chat:${x.id}`, kind: "ask", tag: x.where, q: `“${x.they}”`, options: turn([{ text: `${x.you} ${x.ask}`, note: x.why }, { text: x.flop }], by), ans: by ? 1 : 0 };
-  });
+  // what not to ask at work stays in its own deck when it names a subject the daily cards leave alone
+  const { office, ref, sport, chat, flip, push, finish, avoid } = Object.fromEntries(Object.entries(refPools()).map(([k, v]) => [k, v.filter((c) => !OFF.test(JSON.stringify(c)))])) as Pools;
   return {
     pair: mixed(pair as Card[]),
     quiz: mixed(quiz),
@@ -107,7 +103,8 @@ export function poolsOf(path: LessonPack[], films: FeedFilm[]): Pools {
     echo: mixed(said.filter((x) => x.i % 2 === 0).map((x): Card => ({ id: `echo:${x.packId}:${x.i}`, kind: "echo", packId: x.packId, text: x.text }))),
     line: mixed(said.filter((x) => x.i % 2 === 1).map((x): Card => ({ id: `line:${x.packId}:${x.i}`, kind: "line", packId: x.packId, text: x.text }))),
     act: mixed([...talk, ...region]),
-    saying: mixed([...saying, ...office, ...chat]),
+    office, ref, sport, chat, flip, push, finish, avoid,
+    saying: mixed([...saying, ...office, ...ref, ...sport, ...chat, ...flip, ...push, ...finish, ...avoid]),
     clip: films.filter((f) => f.clip && f.ask).map((film): Card => ({ id: `clip:${film.id}`, kind: "clip", film })),
     ask: films.filter((f) => f.clip && f.ask).map((f): Card => ({ id: `ask:${f.id}`, kind: "ask", tag: f.title, q: f.ask!.q, options: f.ask!.opts.map(([text, note]) => ({ text, note })), ans: f.ask!.ans })),
     film: mixed(films.filter((f) => !f.clip).map((film): Card => ({ id: `film:${film.id}`, kind: "film", film }))),
@@ -116,7 +113,6 @@ export function poolsOf(path: LessonPack[], films: FeedFilm[]): Pools {
       ...BASICS.map((b): Card => ({ id: `fact:${b.title}`, kind: "fact", tag: b.group, title: b.title, body: b.body, doThis: b.doThis, tab: "business" })),
       ...YEAR.map((m): Card => ({ id: `fact:${m.month}`, kind: "fact", tag: "The work year", title: `${m.month}: ${m.mood}`, body: m.what, doThis: m.doThis, tab: "year" })),
       ...CULTURE.sports.map((p): Card => ({ id: `fact:sport-${p.id}`, kind: "fact", tag: `${p.name}: ${p.when}`, title: p.name, body: p.big, doThis: `Ask: “${p.ask}”`, tab: "sports" })),
-      ...CULTURE.pop.flatMap((g) => g.items.map((x): Card => ({ id: `fact:pop-${x.ref}`, kind: "fact", tag: x.src, title: x.ref, body: x.means, doThis: "Didn’t get it? Ask, “What’s that from?” People love explaining.", tab: "pop" }))),
       ...INDUSTRIES.map((n): Card => ({ id: `fact:${n.name}`, kind: "fact", tag: n.where, title: n.name, body: n.counts, doThis: n.watch, tab: "industries" })),
     ]),
     tale: mixed([
@@ -124,6 +120,51 @@ export function poolsOf(path: LessonPack[], films: FeedFilm[]): Pools {
       ...NOTES.map((n): Card => ({ id: `note:${n.id}`, kind: "note", title: n.title, quote: n.quote[0], tryThis: n.tryThis, route: n.route, noteId: n.id })),
     ]),
   };
+}
+
+const ROOMS = ["0.3", "0.4", "0.6", "0.8", "1.1", "1.4", "1.5", "1.6", "2.1", "2.2", "2.6", "3.1", "3.2", "3.4", "3.6", "3.7", "4.6"];
+/** The cards of "Get the reference". They stand on their own, so nothing about the person is needed. */
+export function refPools(): Pools {
+  const room = (id: string) => (hash(id) % 6 ? `scene-${ROOMS[hash(id) % ROOMS.length]}` : "sayings"); // office talk happens in many rooms
+  const office = CULTURE.sayings.map((s): Card => {
+    const { options, ans } = choices(s);
+    const more = s.swap ? `${USE[s.use]}. ${s.why} Better: “${s.swap}”` : `${USE[s.use]}. “${s.line}”`;
+    return { id: `office:${s.id}`, kind: "saying", tag: "You hear this at work", photo: room(s.id), q: `“${s.say}”`, options: options.map((text, i) => (i === ans ? { text, note: more } : { text })), ans };
+  });
+  const chat = CULTURE.talk.map((x): Card => {
+    const by = hash(`chat:${x.id}`) % 2;
+    return { id: `chat:${x.id}`, kind: "ask", tag: x.where, photo: "talk", q: `“${x.they}”`, options: turn([{ text: `${x.you} ${x.ask}`, note: x.why }, { text: x.flop }], by), ans: by ? 1 : 0 };
+  });
+  const ask = (id: string, x: { tag: string; photo: string; q: string; hint?: string; full?: string }, right: string, wrong: readonly string[], note: string): Card => {
+    const { options, ans } = mix(id, right, wrong);
+    return { id, kind: "ask", ...x, options: options.map((text, i) => (i === ans ? { text, note } : { text })), ans };
+  };
+  const ref = CULTURE.pop.flatMap((g) => g.items.map((x) => ask(`ref:${x.id}`, { tag: g.name, photo: g.photo, q: x.ref, hint: "What do they mean?" }, x.short, x.wrong, `${x.src}. ${x.means}`)));
+  const nameOf = (id: string) => CULTURE.sports.find((p) => p.id === id)!.name;
+  const sport = [
+    ...CULTURE.quiz.map((x) => ask(`sport:${x.sport}:${hash(x.q)}`, { tag: nameOf(x.sport), photo: x.sport, q: x.q }, x.right, x.wrong, x.why)),
+    // a word against two other words of the same game
+    ...CULTURE.sports.flatMap((p) => p.words.map(([w, m], i) => ask(`sport:${p.id}:${w}`, { tag: p.name, photo: p.id, q: w, hint: "What does it mean?" }, cap(m), [1, 2].map((k) => cap(p.words[(i + k) % p.words.length][1])), `One question is all you need: “${p.ask}”`))),
+  ];
+  const finish = CULTURE.finish.map((x) => ask(`finish:${hash(x.q)}`, { tag: "Finish the line", photo: room(x.q), q: x.q, full: x.q.replace("…", x.right) }, x.right, x.wrong, x.why));
+  const flip = [
+    ...CULTURE.pop.flatMap((g) => g.items.map((x): Card => ({ id: `flip:${x.id}`, kind: "flip", tag: g.name, front: x.ref, photo: g.photo, big: x.short, body: `${x.src}. ${x.means}` }))),
+    ...CULTURE.sports.flatMap((p) => p.names.map(([n, m]): Card => ({ id: `flip:${p.id}:${n}`, kind: "flip", tag: p.name, front: n, photo: p.id, big: cap(m), body: `Didn’t know? Ask: “${p.ask}”` }))),
+    ...CULTURE.sayings.filter((s) => s.use === "know").map((s): Card => ({ id: `flip:${s.id}`, kind: "flip", tag: "Office talk", front: `“${s.say}”`, photo: room(s.id), big: s.means, body: `“${s.line}”`, hear: s.line })),
+  ];
+  // as many to say as to skip, or the thumb learns to go one way
+  const skip = CULTURE.sayings.filter((s) => s.use === "skip"), good = mixed(CULTURE.sayings.filter((s) => s.use === "say")).slice(0, skip.length);
+  const push = [
+    ...skip.map((s): Card => ({ id: `push:${s.id}`, kind: "push", tag: "Say it, or skip it?", say: `“${s.say}”`, right: false, big: s.swap!, body: s.why!, hear: s.swap! })),
+    ...good.map((s): Card => ({ id: `push:${s.id}`, kind: "push", tag: "Say it, or skip it?", say: `“${s.say}”`, right: true, big: s.line, body: `It means: ${s.means}.`, hear: s.line })),
+  ];
+  // Two of the ones that land badly for each good question, so no thumb learns the way
+  const nosy = CULTURE.avoid.flatMap((g) => g.items.map((x) => ({ ...x, group: g.name })));
+  const avoid = nosy.map((x): Card => hash(`avoid:${x.id}`) % 3 || x.id.startsWith("are-you-pregnant")
+    ? { id: `avoid:${x.id}`, kind: "push", tag: x.group, photo: hash(x.id) % 4 ? room(x.id) : "avoid", labels: ["Leave it", "Go ahead"], say: `“${x.say}”`, right: false, head: "Leave it.", big: x.instead, body: `At home: ${x.home} Here: ${x.here}`, hear: x.instead }
+    : { id: `avoid:${x.id}`, kind: "push", tag: x.group, photo: hash(x.id) % 4 ? room(x.id) : "avoid", labels: ["Leave it", "Go ahead"], say: `“${x.instead}”`, right: true, head: "Go ahead.", big: x.instead, body: `Better than “${x.say}” Here’s how that one is read: ${x.here}`, hear: x.instead });
+  const none = { pair: [], quiz: [], word: [], ear: [], echo: [], act: [], ask: [], saying: [], clip: [], film: [], us: [], tale: [], line: [] };
+  return { ...none, office: mixed(office), chat: mixed(chat), ref: mixed(ref), sport: mixed(sport), finish: mixed(finish), flip: mixed(flip), push: mixed(push), avoid: mixed(avoid) };
 }
 export const indexOf = (pools: Pools) => new Map(Object.values(pools).flat().map((c) => [c.id, c]));
 
@@ -133,17 +174,18 @@ export interface FeedDay { rounds: string[][]; marks: Record<string, Mark>; at: 
 export interface FeedLog { seen: string[]; missed: Record<string, number>; days: Record<string, FeedDay> }
 export const EMPTY_FEED: FeedLog = { seen: [], missed: {}, days: {} };
 
-/** Deal the next round of the day. Nothing changes when four have been dealt. */
-export function deal(log: FeedLog, day: number, pools: Pools): FeedLog {
+/** Deal the next round of the day. Nothing changes when four have been dealt. With a `plan`, every round follows it and there is no last one. */
+export function deal(log: FeedLog, day: number, pools: Pools, plan?: Pool[]): FeedLog {
   const today = log.days[day] ?? { rounds: [], marks: {}, at: 0 };
-  if (today.rounds.length >= ROUNDS) return log;
+  if (!plan && today.rounds.length >= ROUNDS) return log;
   let seen = new Set(log.seen);
   const used = new Set(today.rounds.flat());
   const round: string[] = [];
   const back = Object.entries(log.missed).filter(([, d]) => day - d >= BACK_AFTER).map(([id]) => id);
-  for (const slot of today.rounds.length ? LATER : FIRST) {
+  const about = (id: string) => id.slice(id.indexOf(":") + 1); // the same saying, asked another way, waits for another round
+  for (const slot of plan ?? (today.rounds.length ? LATER : FIRST)) {
     const pool = pools[slot];
-    const free = (c: Card) => !used.has(c.id);
+    const free = (c: Card) => !used.has(c.id) && !(plan && round.some((id) => about(id) === about(c.id)));
     // the question after a clip is that clip's own
     const own = slot === "ask" ? pool.find((c) => c.id === `ask:${round[round.length - 1]?.split(":")[1]}`) : undefined;
     const again = pool.find((c) => back.includes(c.id) && free(c));

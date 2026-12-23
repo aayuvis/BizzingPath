@@ -22,7 +22,7 @@ import { EMPTY, type AccentLog } from "../accent/plan";
 import { EMPTY_FEED, type FeedLog } from "../feed";
 
 const EVT = "bp-store";
-export const KEYS = ["bp_lens", "bp_at", "bp_lessons", "bp_phrases", "bp_challenges", "bp_checkpoints", "bp_drills", "bp_hooks", "bp_activity", "bp_profile", "bp_skip", "bp_heard", "bp_daily", "bp_feed", "bp_watched", "bp_used", "bp_accent", "bp_coach", "bp_dress"] as const;
+export const KEYS = ["bp_lens", "bp_at", "bp_lessons", "bp_phrases", "bp_challenges", "bp_checkpoints", "bp_drills", "bp_hooks", "bp_activity", "bp_profile", "bp_skip", "bp_heard", "bp_daily", "bp_feed", "bp_ref", "bp_watched", "bp_used", "bp_accent", "bp_coach", "bp_dress"] as const;
 
 const raw = (k: string) => {
   try {
@@ -136,9 +136,11 @@ export const markHeard = (ids: string[]) => write("bp_heard", [...new Set([...re
 export const skipStart = () => write("bp_skip", 1);
 
 // ── Your 4 minutes ───────────────────────────────────────────
-export const saveFeed = (f: (l: FeedLog) => FeedLog) => {
-  const was = read<FeedLog>("bp_feed", EMPTY_FEED), now = f(was);
-  if (now !== was) write("bp_feed", now);
+/** `bp_feed`: Swipe. `bp_ref`: the cards of Get the reference. */
+export type FeedKey = "bp_feed" | "bp_ref";
+export const saveFeed = (f: (l: FeedLog) => FeedLog, key: FeedKey = "bp_feed") => {
+  const was = read<FeedLog>(key, EMPTY_FEED), now = f(was);
+  if (now !== was) write(key, now);
 };
 
 // ── hook answers ─────────────────────────────────────────────

@@ -1,15 +1,16 @@
 "use client";
 /** What everybody around you already knows: guess the saying, answer the small talk, survive the game. */
+import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Check, Volume2, X } from "lucide-react";
+import { ArrowUp, Check, Search, Volume2, X } from "lucide-react";
 import { buttonClass } from "@/components/ui/Button";
 import { asset } from "@/lib/base";
-import { choices, CULTURE, THEM, USE, YOU, type Saying, type Use } from "@/lib/culture";
+import { choices, CULTURE, mix, THEM, USE, YOU, type Saying, type Use } from "@/lib/culture";
 import { speak, stopSpeaking } from "@/lib/speech/device";
 import type { Voice } from "@/lib/speech/clips";
 import { dayNumber } from "@/lib/today";
 
-const TABS = [["sayings", "Sayings"], ["talk", "Small talk"], ["sports", "Sports"], ["pop", "Pop culture"]] as const;
+const TABS = [["sayings", "Sayings"], ["talk", "Small talk"], ["sports", "Sports"], ["pop", "Pop culture"], ["avoid", "Don’t ask"]] as const;
 type Tab = (typeof TABS)[number][0];
 const chip = (on: boolean) => `min-h-11 rounded-control px-3.5 text-[0.92rem] font-semibold ${on ? "bg-accent text-accent-ink" : "bg-surface-muted hover:bg-line"}`;
 const STAMP: Record<Use, string> = { say: "bg-accent text-accent-ink", know: "bg-ink text-bg", skip: "bg-[#E5484D] text-white" };
@@ -25,13 +26,64 @@ export function CultureView() {
     if (t) queueMicrotask(() => setTab(t[0]));
     return stopSpeaking;
   }, []);
+  const [find, setFind] = useState("");
   return (
     <>
-      <div className="mb-5 flex gap-1.5 lg:gap-2" role="group" aria-label="Sections">
-        {TABS.map(([k, name]) => <button key={k} type="button" aria-pressed={tab === k} onClick={() => { stopSpeaking(); setTab(k); }} className={`grow lg:grow-0 ${chip(tab === k).replace("px-3.5", "px-1.5 lg:px-3.5")}`}>{name}</button>)}
+      <Door />
+      <label className="mb-6 flex min-h-14 items-center gap-3 rounded-card bg-surface px-4 focus-within:outline-2 focus-within:outline-accent">
+        <Search size={20} aria-hidden className="shrink-0 text-accent" />
+        <input type="search" value={find} onChange={(e) => setFind(e.target.value)} placeholder="Heard something? Look it up" aria-label="Look something up" className="min-w-0 flex-1 bg-transparent text-[1.05rem] !outline-none placeholder:text-ink-muted" />
+      </label>
+      {find.trim().length > 1 ? <Found q={find} /> : <>
+      <div className="no-bar -mx-5 mb-5 flex gap-1.5 overflow-x-auto px-5 lg:mx-0 lg:gap-2 lg:px-0" role="group" aria-label="Sections">
+        {TABS.map(([k, name]) => <button key={k} type="button" aria-pressed={tab === k} onClick={() => { stopSpeaking(); setTab(k); }} className={`shrink-0 ${chip(tab === k)}`}>{name}</button>)}
       </div>
-      {tab === "sayings" ? <Sayings /> : tab === "talk" ? <Talk /> : tab === "sports" ? <Sports /> : <Pop />}
+      {tab === "sayings" ? <Sayings /> : tab === "talk" ? <Talk /> : tab === "sports" ? <Sports /> : tab === "pop" ? <Pop /> : <Avoid />}
+      </>}
     </>
+  );
+}
+
+const FAN = ["movies", "football", "days"];
+/** The way into the cards. */
+function Door() {
+  return (
+    <Link href="/reference-cards" className="group mb-3 flex items-center gap-5 overflow-hidden rounded-[26px] bg-accent p-5 text-accent-ink lg:p-7">
+      <span className="min-w-0 flex-1">
+        <span className="block font-display text-[2.5rem] font-bold uppercase !leading-[0.88] lg:text-[4rem]">Swipe the cards</span>
+        <span className="mt-2 block font-semibold leading-snug">Guess it, flip it, push it. Twelve at a time.</span>
+        <span className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-control bg-night px-5 font-bold text-ink">Start<ArrowUp size={18} aria-hidden /></span>
+      </span>
+      <span aria-hidden className="relative h-[170px] w-[118px] shrink-0 lg:h-[220px] lg:w-[260px]">
+        {FAN.map((k, i) => (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img key={k} src={asset(`/art/culture-${k}.webp`)} alt="" className="absolute inset-y-0 right-0 h-full w-[112px] rounded-[16px] border-4 border-night object-cover transition-transform duration-500 group-hover:-translate-y-1 lg:w-[150px]" style={{ transform: `rotate(${(i - 1) * 9}deg) translateX(${(i - 1) * 12}px)` }} />
+        ))}
+      </span>
+    </Link>
+  );
+}
+
+const INDEX: { t: string; m: string; at: string }[] = [
+  ...CULTURE.sayings.map((s) => ({ t: s.say, m: s.means, at: USE[s.use] })),
+  ...CULTURE.pop.flatMap((g) => g.items.map((x) => ({ t: x.ref, m: `${x.short}. ${x.means}`, at: g.name }))),
+  ...CULTURE.sports.flatMap((p) => [{ t: p.name, m: p.big, at: "Sports" }, ...[...p.words, ...p.names].map(([t, m]) => ({ t, m, at: p.name }))]),
+  ...CULTURE.avoid.flatMap((g) => g.items.map((x) => ({ t: x.say, m: `${x.here} Better: ${x.instead}`, at: "Don’t ask" }))),
+  ...CULTURE.finish.map((f) => ({ t: f.q.replace("…", f.right), m: f.why, at: "An old saying" })),
+];
+const flat = (x: string) => x.toLowerCase().replace(/[^a-z0-9 ]/g, "");
+/** Words typed on a train, half remembered: every one of them has to be there, in any order. The title counts first. */
+function Found({ q }: { q: string }) {
+  const words = flat(q).split(" ").filter(Boolean);
+  const inside = (x: string) => words.every((w) => ` ${flat(x)}`.includes(` ${w}`));
+  const hits = [...INDEX.filter((x) => inside(x.t)), ...INDEX.filter((x) => !inside(x.t) && inside(`${x.t} ${x.m}`))].slice(0, 20);
+  return (
+    <div aria-live="polite">
+      {hits.length === 0 && <p className="rounded-card bg-surface p-5 leading-snug">Not in here yet. Ask whoever said it: “What’s that from?” People love explaining.</p>}
+      <ul className="grid items-start gap-2 lg:grid-cols-2">
+        {hits.map((x) => <li key={x.t + x.at} className="rounded-card bg-surface p-5"><p className="text-[0.92rem] font-semibold text-accent">{x.at}</p><p className="mt-1 font-display text-[1.6rem] font-bold leading-none">{x.t}</p><p className="mt-2 leading-snug">{x.m}</p></li>)}
+      </ul>
+    </div>
   );
 }
 
@@ -123,14 +175,20 @@ function Verdict({ s }: { s: Saying }) {
 }
 
 /* ---------- small talk ---------- */
+const PLACES = [...new Set(CULTURE.talk.map((x) => x.group))];
 function Talk() {
+  const [place, setPlace] = useState(PLACES[0]);
+  const all = CULTURE.talk.filter((x) => x.group === place);
   const [i, setI] = useState(0);
   const [step, setStep] = useState(0);
-  const x = CULTURE.talk[i];
+  const x = all[i];
   const go = (n: number) => { stopSpeaking(); setI(n); setStep(0); };
   const answer = () => { setStep(1); void speak(x.you, 1, YOU); };
   return (
     <>
+      <div className="no-bar -mx-5 mb-3 flex gap-2 overflow-x-auto px-5 lg:mx-0 lg:px-0" role="group" aria-label="Where">
+        {PLACES.map((p) => <button key={p} type="button" aria-pressed={p === place} onClick={() => { setPlace(p); go(0); }} className={`shrink-0 ${chip(p === place)}`}>{p}</button>)}
+      </div>
       <section aria-label="Small talk" className="overflow-hidden rounded-[26px] bg-surface lg:grid lg:grid-cols-2">
         <div className="relative isolate flex min-h-[200px] flex-col justify-end p-5 lg:min-h-[520px] lg:p-7">
           <Back name="talk" className="object-[50%_25%]" />
@@ -147,8 +205,8 @@ function Talk() {
             )}
           </div>
           <div className="mt-5">
-            {step === 0 ? <button type="button" onClick={answer} className={buttonClass("primary", "w-full")}>Show me a good one</button> : <button type="button" onClick={() => go((i + 1) % CULTURE.talk.length)} className={buttonClass("primary", "w-full")}>Next moment</button>}
-            <p className="mt-3 text-center text-[0.92rem] text-ink-muted">{i + 1} of {CULTURE.talk.length}</p>
+            {step === 0 ? <button type="button" onClick={answer} className={buttonClass("primary", "w-full")}>Show me a good one</button> : <button type="button" onClick={() => go((i + 1) % all.length)} className={buttonClass("primary", "w-full")}>Next moment</button>}
+            <p className="mt-3 text-center text-[0.92rem] text-ink-muted">{i + 1} of {all.length}</p>
           </div>
         </div>
       </section>
@@ -193,36 +251,104 @@ function Sports() {
           <div className="grid gap-3 lg:col-span-2 lg:grid-cols-2">
             {([["Say", x.say], ["Or just ask", x.ask]] as const).map(([t, l]) => <div key={t} className="flex items-center gap-3 rounded-card bg-accent p-4 text-accent-ink"><p className="flex-1 text-[1.2rem] font-bold leading-snug"><span className="block text-[0.9rem] font-semibold">{t}</span>“{l}”</p><Hear text={l} voice={YOU} dark /></div>)}
           </div>
+          {([["Words you’ll hear", x.words], ["Names to know", x.names]] as const).map(([t, rows]) => (
+            <div key={t}>
+              <h3 className="mb-1 font-display text-[1.5rem] font-bold uppercase">{t}</h3>
+              <dl>{rows.map(([w, m]) => <div key={w} className="border-t border-line py-2.5 leading-snug first:border-0"><dt className="font-bold">{w}</dt><dd className="text-ink-muted">{m}</dd></div>)}</dl>
+            </div>
+          ))}
           {x.work.length > 0 && <p className="leading-snug text-ink-muted lg:col-span-2">At work you’ll hear: {x.work.map((w, i) => <span key={w}>{i > 0 && ", "}<b className="text-ink">{w}</b> ({CULTURE.sayings.find((s) => s.say === w)!.means.replace(/^[A-Z](?=[a-z ’])/, (c) => c.toLowerCase())})</span>)}.</p>}
         </div>
       </article>
+      <Quiz key={id} sport={id} name={x.name} />
     </>
+  );
+}
+
+/** Could you sit through one? */
+function Quiz({ sport, name }: { sport: string; name: string }) {
+  const all = CULTURE.quiz.filter((q) => q.sport === sport);
+  const [i, setI] = useState(0);
+  const [picked, setPicked] = useState<number | null>(null);
+  const q = all[i], { options, ans } = mix(q.q, q.right, q.wrong);
+  return (
+    <section aria-label={`${name} questions`} className="mt-3 overflow-hidden rounded-[26px] bg-surface">
+      <div className="p-5 lg:p-7"><p className="text-ink-muted">{all.length > 1 ? `Question ${i + 1} of ${all.length}` : "One question"}</p><h2 className="mt-2 !normal-case text-[2rem] !leading-none">{q.q}</h2></div>
+      <div aria-live="polite">
+        {options.map((o, k) => <button key={o} type="button" disabled={picked !== null} onClick={() => setPicked(k)} className={`flex min-h-[64px] w-full items-center gap-4 border-t border-line px-5 py-3 text-left font-semibold leading-snug lg:px-7 ${picked === null ? "hover:bg-surface-muted" : k === ans ? "bg-accent text-accent-ink" : k === picked ? "bg-surface-muted" : "text-ink-muted"}`}><span aria-hidden className="stat w-6 shrink-0 text-[1.5rem]">{k + 1}</span>{o}</button>)}
+        {picked !== null && <div className="rise p-5 lg:px-7"><p className="leading-snug"><b className="text-accent">{picked === ans ? "You got it. " : "Not that one. "}</b>{q.why}</p>{all.length > 1 && <button type="button" onClick={() => { setI((i + 1) % all.length); setPicked(null); }} className={buttonClass("primary", "mt-4 w-full lg:w-auto")}>Next question</button>}</div>}
+      </div>
+    </section>
   );
 }
 
 /* ---------- pop culture ---------- */
 function Pop() {
+  const [name, setName] = useState(CULTURE.pop[0].name);
+  const g = CULTURE.pop.find((x) => x.name === name)!;
   return (
     <>
-      <section className="relative isolate mb-8 flex min-h-[250px] flex-col justify-end overflow-hidden rounded-[26px] p-5 lg:min-h-[340px] lg:p-7">
-        <Back name="pop" className="object-[50%_35%]" />
-        <h2 className="max-w-[16ch] text-[2.4rem] !leading-[0.92] lg:text-[3.6rem]">Everybody laughed. Here’s why.</h2>
+      <div className="no-bar -mx-5 mb-3 flex gap-2 overflow-x-auto px-5 lg:mx-0 lg:px-0" role="group" aria-label="What about">
+        {CULTURE.pop.map((x) => <button key={x.name} type="button" aria-pressed={x.name === name} onClick={() => setName(x.name)} className={`shrink-0 ${chip(x.name === name)}`}>{x.name}</button>)}
+      </div>
+      <section key={name} aria-label={g.name}>
+        <div className="rise relative isolate mb-3 flex min-h-[260px] flex-col justify-end overflow-hidden rounded-[26px] p-5 lg:min-h-[360px] lg:p-7">
+          <Back name={g.photo} className="object-[50%_30%]" />
+          <h2 className="text-[3.4rem] !leading-[0.88] lg:text-[5rem]">{g.name}</h2>
+          <p className="mt-2">Guess first. Then tap to see.</p>
+        </div>
+        <ul className="grid items-start gap-2 lg:grid-cols-2">
+          {g.items.map((x) => (
+            <li key={x.id}>
+              <details className="group rounded-card bg-surface p-5">
+                <summary className="flex cursor-pointer list-none items-center gap-4 [&::-webkit-details-marker]:hidden">
+                  <h3 className="min-w-0 flex-1 !normal-case font-display text-[1.65rem] font-bold leading-[1]">{x.ref}</h3>
+                  <span aria-hidden className="font-display text-[1.7rem] text-accent transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <p className="mt-3 text-[1.1rem] font-semibold leading-snug">{x.short}.</p>
+                <p className="mt-1.5 leading-snug">{x.means}</p>
+                <p className="mt-2 text-[0.92rem] font-semibold text-accent">{x.src}</p>
+              </details>
+            </li>
+          ))}
+        </ul>
       </section>
-      {CULTURE.pop.map((g) => (
-        <section key={g.name} aria-label={g.name} className="mb-9">
-          <h2 className="mb-3 text-[1.9rem]">{g.name}</h2>
-          <ul className="grid gap-3 lg:grid-cols-2">
-            {g.items.map((x) => (
-              <li key={x.ref} className="rounded-card bg-surface p-5">
-                <h3 className="!normal-case font-display text-[1.75rem] font-bold leading-[1]">{x.ref}</h3>
-                <p className="mt-1.5 text-[0.92rem] font-semibold text-accent">{x.src}</p>
-                <p className="mt-2.5 leading-snug">{x.means}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
-      <p className="rounded-card bg-surface p-5 text-[1.1rem] leading-snug"><b className="text-accent">Didn’t get it? </b>“I grew up on different movies. What’s that from?” People love explaining, and now you have something to talk about.</p>
+      <p className="mt-8 rounded-card bg-surface p-5 text-[1.1rem] leading-snug"><b className="text-accent">Didn’t get it? </b>“I grew up on different movies. What’s that from?” People love explaining, and now you have something to talk about.</p>
+    </>
+  );
+}
+
+/* ---------- friendly at home, awkward here ---------- */
+function Avoid() {
+  const [name, setName] = useState(CULTURE.avoid[0].name);
+  const g = CULTURE.avoid.find((x) => x.name === name)!;
+  return (
+    <>
+      <section className="relative isolate mb-3 flex min-h-[300px] flex-col justify-end overflow-hidden rounded-[26px] p-5 lg:min-h-[400px] lg:p-7">
+        <Back name="avoid" className="object-[50%_25%]" />
+        <h2 className="max-w-[14ch] text-[2.7rem] !leading-[0.9] lg:text-[4.4rem]">Kind at home. Awkward here.</h2>
+        <p className="mt-3 max-w-[52ch] leading-snug">You ask because you care. Here the same question can close the door. This is how it’s read, and what to ask instead.</p>
+      </section>
+      <div className="no-bar -mx-5 mb-3 flex gap-2 overflow-x-auto px-5 lg:mx-0 lg:px-0" role="group" aria-label="What about">
+        {CULTURE.avoid.map((x) => <button key={x.name} type="button" aria-pressed={x.name === name} onClick={() => setName(x.name)} className={`shrink-0 ${chip(x.name === name)}`}>{x.name}</button>)}
+      </div>
+      <ul key={name} className="rise grid gap-3 lg:grid-cols-2" aria-label={name}>
+        {g.items.map((x) => (
+          <li key={x.id} className="flex flex-col overflow-hidden rounded-card bg-surface">
+            <div className="flex-1 p-5">
+              <h3 className="flex items-start gap-3 !normal-case font-display text-[1.75rem] font-bold leading-[1]"><X size={24} strokeWidth={3} aria-hidden className="mt-0.5 shrink-0 text-[#FF7A7E]" />“{x.say}”</h3>
+              <p className="mt-3 leading-snug text-ink-muted"><b>At home: </b>{x.home}</p>
+              <p className="mt-2 leading-snug"><b>Here: </b>{x.here}</p>
+            </div>
+            <div className="flex items-center gap-3 bg-accent px-5 py-3.5 text-accent-ink"><Check size={22} strokeWidth={3} aria-hidden className="shrink-0" /><p className="flex-1 text-[1.1rem] font-bold leading-snug">{x.instead}</p><Hear text={x.instead} voice={YOU} dark /></div>
+          </li>
+        ))}
+      </ul>
+      <h2 className="mb-3 mt-10 text-[1.9rem]">If somebody asks you</h2>
+      <p className="mb-4 max-w-[60ch] text-ink-muted">You don’t owe an answer. Stay warm, stay short, and hand the question back.</p>
+      <ul className="grid gap-2 lg:grid-cols-2">
+        {CULTURE.dodge.map(([q, a]) => <li key={q} className="flex items-center gap-3 rounded-card bg-surface p-4"><p className="flex-1 leading-snug"><span className="block text-ink-muted">{q}</span><b className="mt-1 block text-[1.08rem]">“{a}”</b></p><Hear text={a} voice={YOU} /></li>)}
+      </ul>
     </>
   );
 }

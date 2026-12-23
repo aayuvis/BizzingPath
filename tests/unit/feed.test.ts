@@ -7,7 +7,7 @@ import { feedFilms } from "../../lib/films";
 
 const films = feedFilms();
 const people = LENSES.flatMap((l) => [1, 3].map((rung) => ({ who: `${l} rung ${rung}`, path: poolFor(loadPath(l), rung) })));
-const doing = new Set(["pair", "quiz", "ask", "saying", "word", "ear", "echo", "talk", "region"]);
+const doing = new Set(["flip", "push", "pair", "quiz", "ask", "saying", "word", "ear", "echo", "talk", "region"]);
 
 describe("Swipe", () => {
   it("a round opens with one to watch, then eight to do, two to read and a line to use, for everyone, four rounds a day at most", () => {

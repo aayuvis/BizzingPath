@@ -15,6 +15,17 @@ JOBS = {
  'hockey': "Ice hockey: two players in full gear, plain helmets with clear visors, padded gloves, plain red and plain white uniforms, chase the puck, a spray of ice from the skates, blurred lights behind the glass.",
  'college': "A tailgate party in a parking lot on a sunny fall morning: a mixed group of friends in plain matching yellow sweatshirts around a smoking grill and folding chairs beside an open truck, a big stadium blurred far behind.",
  'golf': "Early morning on a green golf course: three colleagues, an Indian woman and two men, laugh beside a white golf cart while one lines up a short putt, long soft shadows.",
+ 'soccer': "A kids' soccer game on a cold sunny Saturday morning: small children in plain orange and plain blue shirts chase a ball, parents of different backgrounds in folding chairs cheer, orange slices on a cooler.",
+ 'tennis': "Four office colleagues of different backgrounds, men and women of about thirty-five, laugh in the middle of a pickleball rally on a small outdoor court in evening light, paddles up, a plastic ball in the air.",
+ 'nascar': "Stock car racing: two plain unmarked race cars, one red and one white, inches apart on a banked oval track, heat haze and smoke, a full grandstand blurred behind.",
+ 'movies': "The dark inside of an old American movie theater seen from the side: a mixed row of adults in red velvet seats, faces lit silver by the screen out of frame, one wide-eyed with a hand in a popcorn bucket.",
+ 'tv': "A cosy American living room at night: two friends, a Black man and an Indian woman in their thirties, argue happily on a couch about the show, remote control in hand, blue television light on their faces.",
+ 'stars': "A karaoke night: a woman of about thirty-five in a silver jacket sings with her eyes shut and one fist up, colleagues behind her cheering, pink and gold lights.",
+ 'days': "A Thanksgiving table seen from one end: a big mixed family passing dishes over a roast turkey, candles, somebody telling a story and everybody laughing.",
+ 'school': "A yellow American school bus stopped on a leafy street in fall, its door open: children with backpacks running to it, a father in a business suit waving with a coffee cup.",
+ 'food': "Neon light at an American diner counter at night: a waitress in a plain apron pours coffee for a man in an office shirt, a burger, fries and a slice of pie in front of him.",
+ 'life': "A Saturday garage sale on a suburban driveway in bright sun: a South Asian couple bargain cheerfully with an older white neighbor over a lamp, tables of old things, a bicycle, a small dog.",
+ 'avoid': "An office lunch table: a cheerful South Asian man in his thirties has just asked something; the white woman and the Black man opposite have frozen, forks in the air, polite tight smiles, eyes sliding to each other. Gently comic.",
  'pop': "Friends of different backgrounds on a big sofa at home in the evening, lit by the glow of a television out of frame, popcorn in the air, everybody laughing at the same moment.",
 }
 
