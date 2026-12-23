@@ -117,7 +117,12 @@
   "asap": "pulse",
   "pizza": "caper",
   "camera": "funk",
-  "name": "lofi"
+  "name": "lofi",
+  "no": "noir",
+  "interrupt": "waltz",
+  "slides": "piano",
+  "bbq": "hands",
+  "demo": "pulse"
  },
  "lower": {
   "nine-gems": 3
