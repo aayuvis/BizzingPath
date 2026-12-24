@@ -742,7 +742,8 @@
     "line": "Six lines the whole team agrees on.",
     "group": "Write",
     "items": [
-      "3.7"
+      "3.7",
+      "W8"
     ],
     "fields": [
       {
@@ -915,7 +916,9 @@
       "H3",
       "M6",
       "U2",
-      "W7"
+      "W7",
+      "W9",
+      "W10"
     ],
     "log": {
       "ask": "Name, where you know them from, and what you’ll do next",
@@ -951,7 +954,9 @@
     "group": "You",
     "items": [
       "2.10",
-      "M8"
+      "M8",
+      "W9",
+      "W10"
     ],
     "steps": [
       {
@@ -1873,5 +1878,57 @@
         "do": "I’d be fine if they called me about line four"
       }
     ]
+  },
+  {
+    "id": "ten-days",
+    "title": "The first ten days",
+    "line": "Your job just went. One thing at a time, in this order.",
+    "group": "Hard days",
+    "items": [
+      "W10",
+      "2.8"
+    ],
+    "private": true,
+    "steps": [
+      {
+        "do": "In the room: ask for it in writing, and when they need it back. Sign nothing.",
+        "words": "“I’ll read it at home. When do you need it back?”"
+      },
+      {
+        "do": "Before you leave: ask what happens to your pay, your health insurance and your vacation days, and from which date"
+      },
+      {
+        "do": "Take what’s yours. Leave what’s the company’s: files, lists, messages."
+      },
+      {
+        "do": "If your right to stay here depends on this job, call your own immigration attorney today. Not the company’s."
+      },
+      {
+        "do": "Tell one person at home. Tonight.",
+        "words": "“I’m okay. I lost my job. Sit with me.”"
+      },
+      {
+        "do": "Have your own employment attorney read the paper before you sign it"
+      },
+      {
+        "do": "File for unemployment benefits with your state, if you can. Ask the attorney if you’re not sure that you can."
+      },
+      {
+        "do": "Write your one sentence, and say it until it’s boring",
+        "words": "“My team was cut in March. I’ve run claims for nine years.”"
+      },
+      {
+        "do": "Write to ten people who’ve worked with you",
+        "words": "“My team was cut last week. I’m not asking you for a job. Who should I be talking to?”"
+      },
+      {
+        "do": "Ask two of them the best question there is",
+        "words": "“What did people come to me for?”"
+      },
+      {
+        "do": "Keep one thing in the week that isn’t about work. Same time, same people."
+      }
+    ],
+    "note": "This is not legal advice, and it isn’t immigration, tax or medical advice. If you can’t sleep or you can’t stop thinking dark things, talk to a doctor. In the United States you can call or text 988, day or night."
   }
 ]

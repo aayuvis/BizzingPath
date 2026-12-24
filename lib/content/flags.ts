@@ -9,7 +9,7 @@ import type { PackDraft } from "./parse-pack";
 type Flag = PackDraft["flags"][number];
 
 /** Items whose every pack goes to the employment lawyer. */
-export const LEGAL_ITEMS = new Set(["2.5", "2.8", "2.9", "3.10", "4.9", "4.12", "H1", "H2", "H6", "M8", "U9", "U10"]);
+export const LEGAL_ITEMS = new Set(["2.5", "2.8", "2.9", "3.10", "4.9", "4.12", "H1", "H2", "H6", "M8", "U9", "U10", "W10"]);
 
 /** Text that sends a pack to legal review wherever it appears. */
 export const LEGAL_TERMS: [RegExp, string][] = [

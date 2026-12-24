@@ -10,7 +10,7 @@ const none: Records = { lessons: {}, challenges: {}, checks: {}, watched: [], us
 describe("the journeys", () => {
   it("every lesson is in one, exists, has its picture, and builds real skills", () => {
     const items = new Set(loadFramework().items.map((i) => i.id));
-    expect(packs).toHaveLength(33);
+    expect(packs).toHaveLength(36);
     expect(new Set(JOURNEYS.journeys.flatMap((j) => j.lessons.map(journeyPackId)))).toEqual(new Set(JOURNEY_LESSONS));
     for (const j of JOURNEYS.journeys) {
       expect(new Set(j.lessons).size).toBe(j.lessons.length);

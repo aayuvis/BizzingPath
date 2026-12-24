@@ -2,7 +2,7 @@
 
 A journey for anyone whose work a machine can now do a part of. Opt-in: nobody is asked who they are, and nothing about it leaves the device.
 
-DRAFT for the owner’s review, written 24 December 2026 at his request; seven of ten planned. Research was read as search summaries, not in full: the payroll study is Stanford Digital Economy Lab’s “Canaries in the Coal Mine?” (August 2026), the experiments on how AI help is judged are Reif, Larrick and Soll (PNAS, 2025), the survey in W4 is BetterUp Labs and Stanford (September 2025), the consultants study in W5 is Dell’Acqua and others, “Navigating the Jagged Technological Frontier”, and the trial in W7 is Shen and Tamkin, “How AI Impacts Skill Formation” (January 2026: a preprint, 52 mostly junior engineers, one session, with authors at an AI company). The stories are composites. The words are not his. Findings are named without figures (except the friendship hours in H3), because the studies could only be read in search excerpts; check them before adding numbers.
+DRAFT for the owner’s review, written 24 December 2026 at his request. Research was read as search summaries, not in full: the payroll study is Stanford Digital Economy Lab’s “Canaries in the Coal Mine?” (August 2026), the experiments on how AI help is judged are Reif, Larrick and Soll (PNAS, 2025), the survey in W4 is BetterUp Labs and Stanford (September 2025), the consultants study in W5 is Dell’Acqua and others, “Navigating the Jagged Technological Frontier”, and the trial in W7 is Shen and Tamkin, “How AI Impacts Skill Formation” (January 2026: a preprint, 52 mostly junior engineers, one session, with authors at an AI company). W8: many surveys, most of them by companies that sell something, find that people hide their AI use; their numbers disagree, so none is given. W10: the study of closed firms is about former coworkers in Portugal (Banco de Portugal and CESifo working papers), not the United States. W9 rests on judgment, not on research. The stories are composites. The words are not his. Findings are named without figures (except the friendship hours in H3), because the studies could only be read in search excerpts; check them before adding numbers.
 
 ## Lesson W1: What do they really pay you for?
 
@@ -815,3 +815,351 @@ New? Ask to sit beside one person for twenty minutes. A boss? Give one new perso
 ### Checkpoint
 
 Self-rating: Is there someone at work you’re learning from by watching? Or someone who’s learning from you? Proof: you can name them, and the day.
+
+## Lesson W8: Lead a team that’s scared of it
+
+### Meta
+
+| Field | Value |
+|---|---|
+| Time | 9 minutes + role-play |
+| Builds | 3.7, 3.6 |
+| Score | The fear named first; only true promises made; one job picked by the team, and the time saved shared out |
+
+### Hook
+
+> You say, “This is a great opportunity for all of us.” Eleven people look at the table. Somebody writes something down, very slowly. You’ve just told them that they’re going to lose their jobs. That’s what they heard.
+
+Prompt: *What’s your team doing about AI?* Buttons: Using it, and telling me / Using it, and hiding it / Waiting for it to go away / I honestly don’t know
+
+### Lesson cards
+
+**Card 1: They’re already using it. They’re not telling you.** Survey after survey finds the same thing: a lot of people hide it. They think they’ll look lazy, or that you’ll need fewer of them. So before you buy a tool, ask what they’re doing now, and make it safe to answer.
+
+**Card 2: Say the scary part first.** They’re all thinking it, so you say it. “You’re wondering if this costs you your job.” Watch the shoulders come down. A fear that’s been said out loud gets smaller. One that hasn’t been said sits in every meeting.
+
+**Card 3: Promise only what you can keep.** “Nobody will lose their job” is a lovely sentence, and it may not be yours to say. Try “I don’t know what happens in two years. Here’s what I do know until June. And if that changes, you’ll hear it from me first.” Then make sure that they do.
+
+**Card 4: You go first, and you go badly.** Show them your own screen. Show them the time it gave you a customer who doesn’t exist. A boss who learns out loud gives everybody permission to be a beginner. A boss who sends a link to a training video gives them homework.
+
+**Card 5: Let them pick the job.** “What’s the part of your week that you hate?” Start there. Not where you’d save the most, where they’d thank you the most. Nobody has ever fought to keep typing in invoices.
+
+**Card 6: Say who gets the hour.** If they save an hour and you fill it by lunch, they’ve learned something, and they’ll hide the next one. Decide it together, before you start. Some for the work, some for learning, some to go home on time.
+
+### What you’re told vs what works
+
+| What you’re told | What works |
+|---|---|
+| Be positive about it | Say the scary part first |
+| Promise that nobody will lose their job | Say what you know, and until when |
+| Roll it out to everyone on Monday | Start with one job that they hate |
+| Measure who uses it most | Ask what got better, and what went wrong |
+
+### Phrase bank
+
+- “You’re wondering if this costs you your job. Let’s start there.”
+
+- “I don’t know yet. When I do, you’ll hear it from me first.”
+
+- “What’s the part of your week that you hate?”
+
+- “Here’s where it made a fool of me on Tuesday.”
+
+- “Who’s using it already? Nobody’s in trouble. I want to learn it from you.”
+
+- “We saved four hours. What do we want to do with them?”
+
+### Before and after
+
+1.  Before: “This is an exciting opportunity for us all.” After: “You’re wondering if this costs you your job. Let’s start there.”
+
+2.  Before: “Nobody’s going to lose their job, I promise.” After: “Nothing changes before June. After that I don’t know, and I’ll tell you first.”
+
+3.  Before: Sends everyone a link to forty minutes of training. After: Shows them his own screen, and the mistake on it.
+
+4.  Before: “Great, so now you can take on two more accounts.” After: “We saved four hours. What do we want to do with them?”
+
+### Story: Teresa and the eleven faces
+
+Teresa ran the billing team at a hospital in San Antonio. She stood up with a slide that said Opportunity. She looked at eleven faces and she’d seen those faces before, in the waiting room downstairs. So she turned the slide off. “You think I’m here to tell you that you’re being replaced,” she said. Nobody moved. “Are you?” said Dolores, who’d been there for twenty-six years and wasn’t afraid of anyone. “I asked,” said Teresa. “The answer is no, until the end of the year. After that nobody would tell me. So I’m telling you that nobody would tell me.” It was quiet, but it was a different quiet. “What do you hate?” she asked them. They all said it at once. The Friday codes. They gave it the Friday codes. The first week it sent a man a bill for having a baby. Teresa put it up on the wall. In the third week it worked, and there were six hours left over, and everybody looked at her. “Well?” said Teresa. Dolores wanted to phone the people who got the scary letters, before they got the letters. She’s very good at it. In December they asked Teresa how many people she could do without. She took Dolores with her.
+
+**Lesson:** don’t tell them not to be scared. Tell them what you know.
+
+### Quiz
+
+1.  You’re telling the team about AI. How do you open? (a) With what they’re afraid of ✓ (b) With the exciting things that it’ll make possible for all of them
+
+2.  You don’t know if there’ll be cuts next year. (a) Say that nobody will lose their job (b) Say nothing until you know more about it yourself (c) Say what you know, until when, and that you’ll tell them first ✓
+
+3.  Where do you start? (a) With the job that would save the company the most money (b) With a job that the team hates doing ✓ (c) With everybody, on the same Monday
+
+4.  You find out that Sam’s been using AI in secret for months. (a) Ask him to show everybody how he does it ✓ (b) Remind him of the policy, in front of the team
+
+5.  The team saves six hours a week. (a) Give them six hours of new work (b) Keep quiet about it, so that nobody upstairs asks (c) Decide with them what the hours are for ✓
+
+### Role-play
+
+- **Scene:** your team meeting. You’ve just said that AI will do part of the work from next month. Nobody’s said a word.
+
+- **Goal:** get the real worry into the room, and answer it without lying.
+
+- **Persona:** the one who’s been there the longest. Respected, dry, not afraid of you.
+
+- **Twist:** “Just tell us. How many of us are you keeping?”
+
+- **Pass:** names the fear, says what’s known and until when, promises nothing that isn’t theirs to promise.
+
+| Score area | What good looks like |
+|---|---|
+| The fear | Said first, in plain words |
+| The truth | What you know, and until when |
+| The start | One hated job, and they pick it |
+| Twist | “I don’t have a number, and I won’t make one up. When there is one, you’ll hear it from me, in this room.” |
+
+### Daily drills
+
+1.  Ask one person, “What’s the part of your week that you hate?”
+
+2.  Show somebody one thing that AI got wrong for you.
+
+3.  Write down what you really know about next year. It’s probably three lines.
+
+### This week’s assignment
+
+Ask your team what they’re already using it for. Say first that nobody’s in trouble. Then pick one hated job together.
+
+### Checkpoint
+
+Self-rating: Would your team tell you if they were using it? Proof: someone showed you, without being asked.
+
+## Lesson W9: The twenty-year career
+
+### Meta
+
+| Field | Value |
+|---|---|
+| Time | 9 minutes + role-play |
+| Builds | 2.6, 2.10 |
+| Score | One thing you’re trusted for; one thing you’re learning; a few people who’d vouch for you, from more than one place |
+
+### Hook
+
+> You learned to do it on paper. Then on a big computer in the basement. Then in the cloud. Now they tell you the cloud can do it on its own. And you’ve got twenty years to go.
+
+Prompt: *How long do you still want to work?* Buttons: Five years or less / About ten / Twenty or more / I hadn’t thought about it
+
+### Lesson cards
+
+**Card 1: Nobody knows. That’s the good news.** Anyone who tells you which jobs will be safe in twenty years is selling something. We won’t. So don’t bet on one job. Build something that’s useful when you’re wrong.
+
+**Card 2: The tool changes. The problem doesn’t.** People will still get sick, build things, fight over money and need the truck to arrive. Pick a problem you like, not a tool you’re good with. “I run the scheduling software” is short. “I get the right nurse to the right bed” is long.
+
+**Card 3: Two legs.** One thing you’re really trusted for, and one thing next to it that you’re still bad at. The nurse who learns numbers. The engineer who can talk to a customer. Either one, there are lots of people. Both, there’s you.
+
+**Card 4: Be a beginner every year.** Not a degree. One thing a year that makes you feel a bit stupid. It’s like stretching, and it hurts in the same way. The people who get stuck aren’t the old ones. They’re the ones who haven’t been bad at anything for ten years.
+
+**Card 5: Your name has to travel.** Inside one company you’re “ask Joe, he knows.” Outside, nobody’s heard of Joe. Leave something they can find: a talk, a page you wrote, three people in other companies who’d say, “Call Joe.” Do it while you don’t need it.
+
+**Card 6: Save for it like you mean it.** Careers have holes in them now. A year between jobs, a step down so that you can learn the next thing. It’s easier to be brave with some months in the bank. How many, and where you put it, ask someone who’s licensed to tell you. Not an app.
+
+### What you’re told vs what works
+
+| What you’re told | What works |
+|---|---|
+| Find a job that AI can’t do | Find a problem that won’t go away |
+| Be the best at one thing | Stand on two legs |
+| Go back to school when it gets bad | Be a beginner at one thing, every year |
+| Loyalty pays | Be loyal, and be known outside too |
+
+### Phrase bank
+
+- “I’ve been doing this for twenty years, and I started learning that in March.”
+
+- “What are you learning that I should know about?”
+
+- “The software’s new. The problem isn’t.”
+
+- “I’m not good at this yet. Show me again.”
+
+- “Who else is working on this problem?”
+
+- “I’d rather be bad at it now than in five years.”
+
+### Before and after
+
+1.  Before: “I’m a scheduling software person.” After: “I get the right nurse to the right bed. The software’s changed four times.”
+
+2.  Before: “I’m too old for this.” After: “I’m not good at this yet. Show me again.”
+
+3.  Before: Twenty years in one building. Nobody outside knows him. After: Has coffee once a month with someone from another company.
+
+4.  Before: “Which jobs are safe?” After: “Which problem won’t go away?”
+
+### Story: Victor and the four machines
+
+Victor made maps for the water company in Milwaukee. He started with a pen. In 1998 they took his pen away and gave him a mouse, and he was the worst in the room, and he hated it, and then he was fine. They took the mouse away, more or less, in 2011. Now there was a thing that drew the whole city while he ate a sandwich. “So that’s it,” said his friend Ed, who’d also had a pen. Ed had stopped at the mouse. Victor looked at the map. It was beautiful. “There’s a pipe missing,” he said. “On Vine Street. It isn’t on any map. I put my foot in it in 1996.” They sent a boy with a machine that sees under the road, and there it was, and it was about to go. The boy was called Kofi. “How many more of those do you know?” said Kofi. Victor thought about it. “About sixty,” he said, “but I don’t know how your machine works.” “I don’t know where the pipes are,” said Kofi. They drive around together on Wednesdays. Victor is the worst in the truck at the machine. He’s sixty-one. He says that it feels like 1998, and he doesn’t say it like a complaint.
+
+**Lesson:** they can take away the pen. Know where the pipes are.
+
+### Quiz
+
+1.  Which one’s the longer career? (a) “I’m an expert in this software” (b) “I get the right nurse to the right bed” ✓ (c) “I’m the fastest one here”
+
+2.  Someone tells you which ten jobs are safe for twenty years. (a) Pick one of them, and start learning tonight (b) Be polite. Nobody knows ✓
+
+3.  You’re very good at one thing. What do you add? (a) Something next to it, where you’re still a beginner ✓ (b) Another ten years of getting better at that same one thing (c) Nothing. Focus
+
+4.  When do you get to know people outside your company? (a) When you start looking for a job (b) At the big conference every other year (c) Now, while you don’t need anything ✓
+
+5.  You feel stupid with the new tool. What does that tell you? (a) That you’re learning something ✓ (b) That it’s time to leave it to the young ones, since they grew up with it
+
+### Role-play
+
+- **Scene:** a coffee with the youngest person on your team. She knows the new tool. You know the work.
+
+- **Goal:** make a trade: what you know for what she knows.
+
+- **Persona:** quick, friendly, a little shy about teaching someone older.
+
+- **Twist:** “Oh, it’s easy, I’ll just do it for you.”
+
+- **Pass:** says what they don’t know, says what they can offer, fixes a day.
+
+| Score area | What good looks like |
+|---|---|
+| The honesty | “I’m not good at this yet” |
+| The trade | Names one thing you’d teach in return |
+| The day | A weekday and a time |
+| Twist | “Thanks, but then you’ll know it and I won’t. Show me, slowly.” |
+
+### Daily drills
+
+1.  Finish this without naming a tool: “The problem I solve is…”
+
+2.  Write to one person outside your company. Ask for nothing.
+
+3.  Do one thing today that you’re bad at.
+
+### This week’s assignment
+
+Write down your two legs: what you’re trusted for, and what you’re learning. If the second one is empty, pick it this week.
+
+### Checkpoint
+
+Self-rating: If your company closed tomorrow, who outside it would vouch for your work? Proof: three names, from more than one place.
+
+## Lesson W10: If your job is the one that goes
+
+### Meta
+
+| Field | Value |
+|---|---|
+| Time | 9 minutes + role-play |
+| Builds | 2.8, 2.3 |
+| Score | The signs read early; nothing signed the same day; one sentence about it that’s true and short |
+
+### Hook
+
+> “Do you have a minute?” It’s Tuesday. She’s never asked if you had a minute. There’s someone from HR in the room, and there’s a box of tissues on the table, and it’s new.
+
+Prompt: *Where are you with this?* Buttons: I think it’s coming / It’s happened / It happened to someone close to me / I want to be ready
+
+### Lesson cards
+
+**Card 1: It’s the job, not you.** They’ll say it, and you won’t believe it. But listen: a job is a list of things that somebody needed done. The list changed. Everything you know about people, and trouble, and the Toledo account is leaving the building with you.
+
+**Card 2: Read the signs early.** You’re left out of next year’s planning. They ask you to write down everything you do. Nobody replaces the person who left. One sign is a Tuesday. Three signs, and you quietly update your résumé and call two people. If you’re wrong, you’ve had two nice lunches.
+
+**Card 3: In the room, do very little.** You don’t have to be brave, or clever, or okay. “I’d like to have that in writing. When do you need it back?” Then go home. Don’t sign on the day. If there’s a paper, have your own employment lawyer look at it. If your right to stay here depends on the job, call your own immigration attorney that same day.
+
+**Card 4: Tell people. Today.** You’ll want to hide until you’ve got good news. Don’t. In one study of companies that closed, people who knew a former colleague at a place that was hiring were far more likely to be hired there. Nobody can say “call Joe” if they don’t know that Joe’s free.
+
+**Card 5: Have one sentence.** “My team was cut in March. I’ve run claims for nine years, and I’m looking for a place that has too many of them.” That’s it. No story about the boss, and no sorry. Practice it until it’s boring, because they’ll ask you every single day.
+
+**Card 6: Go toward the third pile.** Don’t look for the same job somewhere else. It’s probably on the same list there. Look at what people came to you for, and ask who else needs that. It may have a different title. It may pay less for a year. It’s allowed to be a bend, and not a fall.
+
+### What you’re told vs what works
+
+| What you’re told | What works |
+|---|---|
+| Sign it and get it over with | Take it home. Get it read |
+| Wait until you have good news | Tell ten people this week |
+| Apply for a hundred jobs online | Call the people who’ve worked with you |
+| Find the same job somewhere else | Find who else needs what only you did |
+
+### Phrase bank
+
+- “I’d like to have that in writing. When do you need it back?”
+
+- “My team was cut in March. I’m looking for my next one.”
+
+- “I’m not asking you for a job. Who should I be talking to?”
+
+- “What did people come to me for? You were there.”
+
+- “I’m okay today. Ask me again on Thursday.”
+
+- “Thank you for telling me yourself.”
+
+### Before and after
+
+1.  Before: Signs it, so that he can leave the room. After: “I’ll read it at home. When do you need it back?”
+
+2.  Before: Tells no one for six weeks. Puts on a tie every morning. After: “My team was cut on Tuesday. Who should I be talking to?”
+
+3.  Before: “They replaced me with a computer.” After: “My team was cut in March. I’ve run claims for nine years.”
+
+4.  Before: Applies for the same job ninety times. After: “What did people come to me for? You were there.”
+
+### Story: Nadia and the tissues
+
+Nadia had translated contracts for a shipping company in Baltimore for fourteen years. On a Tuesday they told her that the machine did it now. There was a box of tissues. She looked at it, and she thought, somebody went out and bought those. “I’d like it in writing,” said Nadia, “and I’ll read it at home.” She cried in the car, outside a tire shop, for quite a long time. A man came out and asked if it was the tires. On Wednesday she wrote to ten people. Three wrote back. One was Costa, who’d left for the port years ago, and who used to stand at her desk. “You know why I always came to you?” said Costa. “Because my contracts were good,” said Nadia. “I never read your contracts,” said Costa. “You told me when they were lying.” She didn’t say anything. “The captains,” said Costa. “On the phone. You’d put your hand over it, and you’d say, he’s lying, and you were always right.” It took her until June. It was half the pay until Christmas. Now, when a ship and the port are shouting at each other in two languages, somebody goes and gets Nadia. The machine translates every word. She listens to the rest. On her desk there’s a box of tissues. They’re for the captains.
+
+**Lesson:** they took the work. What people came to you for, you took home with you.
+
+### Quiz
+
+1.  They’ve put a paper in front of you, and a pen. (a) Sign it. It’s kinder to everybody in the room (b) “I’ll read it at home. When do you need it back?” ✓ (c) Ask them for more money right there
+
+2.  When do you tell people? (a) This week ✓ (b) When you’ve got something new, so that nobody worries about you
+
+3.  Your visa depends on this job. Who do you call first? (a) A friend who’s been through the same thing (b) The person from HR who was in the room (c) Your own immigration attorney, the same day ✓
+
+4.  They ask what happened. What do you say? (a) “My team was cut in March. I’ve run claims for nine years.” ✓ (b) The whole story, so that they understand it wasn’t your fault (c) “It’s complicated”
+
+5.  Where do you look next? (a) The same job, with the same title, at another company in town (b) Wherever somebody needs what people came to you for ✓
+
+### Role-play
+
+- **Scene:** a phone call with someone you worked with six years ago. You lost your job last Tuesday.
+
+- **Goal:** tell them plainly, and leave with one name.
+
+- **Persona:** warm, surprised, doesn’t know what to say.
+
+- **Twist:** “Oh no. That’s terrible. I wish I could help.”
+
+- **Pass:** one calm sentence, one easy question, no sorry.
+
+| Score area | What good looks like |
+|---|---|
+| The sentence | What happened and what you do, in ten seconds |
+| The ask | A name, not a job |
+| The next step | When you’ll write, and to whom |
+| Twist | “You can. What did people come to me for? And who needs that now?” |
+
+### Daily drills
+
+1.  Say your one sentence out loud, five times, until it’s boring.
+
+2.  Write to one person who’s worked with you. Even if your job’s fine.
+
+3.  Think of someone who lost theirs this year. Call them. Don’t fix it.
+
+### This week’s assignment
+
+Job’s fine? Update your résumé and have lunch with one old colleague. Job’s gone? Ten people, one sentence each, by Friday.
+
+### Checkpoint
+
+Self-rating: If it happened on Tuesday, who are the first three people you’d call? Proof: you’ve talked to them this year.
