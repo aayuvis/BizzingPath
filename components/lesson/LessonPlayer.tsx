@@ -34,7 +34,9 @@ import { useActiveTime } from "@/lib/lesson/useActive";
 import { positionOf, savePosition } from "@/lib/store";
 import { usePath } from "@/lib/usePath";
 import { useAdded, useDone, useJourneyPacks } from "@/components/journey/useJourneys";
+import { Piles } from "@/components/tools/Piles";
 import { ToolLinks } from "@/components/tools/ToolLinks";
+import { pilesAt } from "@/lib/tools";
 import { isJourney, journeyOf, journeyPackId, nextIn } from "@/lib/journeys";
 import { AxisGain } from "@/components/presence/PresenceMap";
 import { Listen } from "@/components/speech/Listen";
@@ -265,6 +267,7 @@ export function StepView({
     case "card": {
       const c = pack.cards[step.i];
       const parts = shapeOf(c.body);
+      const piles = pilesAt(pack.itemId, step.i);
       const lines = [cardSaid(pack, step.i), doSaid(pack, step.i)].filter((x) => x !== null);
       let k = 0;
       const wait = () => ({ animationDelay: `${120 + 110 * k++}ms` });
@@ -302,6 +305,7 @@ export function StepView({
               <p className="rise rounded-card bg-lens-tint p-5 font-semibold" style={wait()}><span className="tag mb-1.5 block text-accent">What to do</span><Inline text={c.whatToDo} /></p>
             )}
           </div>
+          {piles && <div className="mt-6"><Piles tool={piles} hourOnly={piles.piles!.hour === step.i} /></div>}
         </article>
       );
     }
@@ -344,7 +348,7 @@ export function StepView({
       return <Phrases pack={pack} />;
 
     case "beforeAfter":
-      return <Pick pair={pack.beforeAfter[step.i]} picked={p.answers[pairKey(step.i)]} onPick={answer} />;
+      return <Pick topic={pack.title} why={pack.meta.score} pair={pack.beforeAfter[step.i]} picked={p.answers[pairKey(step.i)]} onPick={answer} />;
 
     case "story": {
       const beats = beatsOf(pack.story.body);

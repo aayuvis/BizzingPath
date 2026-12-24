@@ -138,7 +138,7 @@ function UnitView({ unit, pack, answered, onAnswer }: { unit: Unit; pack: Lesson
       );
     }
     case "beforeAfter":
-      return <Pick pair={pack.beforeAfter[unit.index]} picked={answered} onPick={onAnswer} />;
+      return <Pick topic={pack.title} why={pack.meta.score} pair={pack.beforeAfter[unit.index]} picked={answered} onPick={onAnswer} />;
     default: {
       // Everything else is the lesson player's own screen.
       const step: Step = unit.kind === "card" || unit.kind === "quiz" ? { kind: unit.kind, i: unit.index } : { kind: unit.kind === "roleplay" || unit.kind === "drill" ? "practice" : unit.kind };

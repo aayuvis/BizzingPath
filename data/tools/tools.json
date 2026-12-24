@@ -620,7 +620,8 @@
     "line": "You own this meeting. Send it the day before.",
     "group": "Write",
     "items": [
-      "1.2"
+      "1.2",
+      "W7"
     ],
     "fields": [
       {
@@ -727,7 +728,8 @@
     "line": "Write it down now. In six months nobody will remember why.",
     "group": "Write",
     "items": [
-      "3.3"
+      "3.3",
+      "W5"
     ],
     "log": {
       "ask": "The decision, who made it, and why",
@@ -912,7 +914,8 @@
       "2.6",
       "H3",
       "M6",
-      "U2"
+      "U2",
+      "W7"
     ],
     "log": {
       "ask": "Name, where you know them from, and what you’ll do next",
@@ -1327,7 +1330,8 @@
     "group": "Lead",
     "items": [
       "3.4",
-      "3.2"
+      "3.2",
+      "W6"
     ],
     "fields": [
       {
@@ -1784,33 +1788,51 @@
     "items": [
       "W1"
     ],
-    "fields": [
-      {
-        "label": "Pile one: the machine could do this",
-        "eg": "The Monday report. First drafts. Looking things up."
-      },
-      {
-        "label": "Pile two: it helps, and I’m still driving",
-        "eg": "The budget. The supplier letters."
-      },
-      {
-        "label": "Pile three: it needs me",
-        "eg": "The client who only picks up for me. Knowing when the number’s wrong."
-      },
-      {
-        "label": "What I’ll hand over first, and show the others",
-        "eg": "The Monday report"
-      },
-      {
-        "label": "The hour that moves to pile three, and when",
-        "eg": "Thursday at two: call one client"
-      },
-      {
-        "label": "What someone would miss if I were gone for a month",
-        "eg": "I asked Dana. She said, “The trucks.”"
-      }
-    ],
-    "out": "My job map"
+    "piles": {
+      "sort": 1,
+      "hour": 5,
+      "ask": "What did you do last week?",
+      "eg": "Something else you did",
+      "start": [
+        "Made a regular report",
+        "Wrote emails",
+        "Made slides",
+        "Took meeting notes",
+        "Looked things up",
+        "Checked numbers",
+        "Updated a spreadsheet",
+        "Planned the work",
+        "Talked to a customer",
+        "Calmed someone down",
+        "Taught someone new",
+        "Interviewed someone",
+        "Decided what to drop",
+        "Got two teams to agree",
+        "Went to see the problem myself",
+        "Said no to someone"
+      ],
+      "names": [
+        {
+          "title": "It could do this",
+          "button": "The machine could do this"
+        },
+        {
+          "title": "It helps, I drive",
+          "button": "It helps, I’m driving"
+        },
+        {
+          "title": "It needs me",
+          "button": "It needs me"
+        }
+      ],
+      "verdicts": [
+        "Most of your week is in the first pile. Better that you see it first. Hand one over, and be the one who shows how.",
+        "It helps, and you’re driving. Good. Keep hold of the wheel, and keep checking what it gives you.",
+        "Most of it needs you. Now ask someone who works with you if they’d make the same piles.",
+        "No pile wins. So choose which one grows."
+      ]
+    },
+    "note": "These are your piles, not a forecast. Nobody can promise you a safe job, and neither can we."
   },
   {
     "id": "two-minutes",
@@ -1819,7 +1841,8 @@
     "group": "Write",
     "items": [
       "W4",
-      "W3"
+      "W3",
+      "W5"
     ],
     "steps": [
       {

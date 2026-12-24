@@ -14,7 +14,7 @@ async function play(page: Page, n: number) {
   await expect(at).toHaveAttribute("aria-label", `Card ${n} of 12`);
   const kind = await at.getAttribute("data-kind");
   const tap = (name: string | RegExp) => at.getByRole("button", { name }).first().click();
-  if (kind === "pair") { await tap("Lands"); await tap("Next"); }
+  if (kind === "pair") { await tap("Yes"); await tap("Next"); }
   else if (["quiz", "ask", "saying", "ear", "region"].includes(kind!)) { await at.locator('[data-key="1"]').click(); await tap("Next"); }
   else if (kind === "talk") { await tap(/Answer out loud/); await tap("I’ve answered"); await tap("Nearly"); }
   else if (kind === "story") { for (let i = 0; i < 25 && (await at.getByRole("status").count()) === 0; i++) await at.locator("[data-next]").first().click(); await tap("Next"); }

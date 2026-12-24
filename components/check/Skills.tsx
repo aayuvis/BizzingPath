@@ -17,7 +17,7 @@ import { videosFor } from "@/lib/watch";
 
 export const dayOf = (t: number) => new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric" });
 const r = Math.round;
-const NOTE = { "not-landing": "You do it. It isn’t landing yet.", "better-than-you-think": "It lands better than you think." } as const;
+const NOTE = { "not-landing": "You do it. People aren’t noticing it yet.", "better-than-you-think": "You’re better at this than you think." } as const;
 export interface VideoCard { id: string; title: string; poster: string; dur: number }
 
 export function Skills({ videos }: { videos: VideoCard[] }) {

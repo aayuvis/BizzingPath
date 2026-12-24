@@ -1,22 +1,14 @@
 "use client";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
-import { Check, Copy, Lock, X } from "lucide-react";
+import { Check, Lock, X } from "lucide-react";
 import { buttonClass } from "@/components/ui/Button";
 import { saveTool, useKey, type ToolNotes } from "@/lib/lesson/state";
+import { BOX, CopyButton } from "./bits";
+import { Piles } from "./Piles";
 import { assemble, compOf, findWords, wordCount, type Tool } from "@/lib/tools";
 
-const BOX = "w-full rounded-[14px] bg-surface-muted p-3.5 text-[1.02rem] leading-relaxed placeholder:text-ink-muted/70 focus:outline-2 focus:outline-accent";
 const dollars = (n: number) => `${n < 0 ? "−" : ""}$${Math.abs(n).toLocaleString("en-US")}`;
-
-function CopyButton({ text, label = "Copy", className = "" }: { text: string; label?: string; className?: string }) {
-  const [said, setSaid] = useState("");
-  return (
-    <button type="button" className={className} onClick={() => navigator.clipboard.writeText(text).then(() => setSaid("Copied"), () => setSaid("Select it and copy"))}>
-      <Copy size={16} aria-hidden /> <span role="status">{said || label}</span>
-    </button>
-  );
-}
 
 /** What was typed. The "hard days" tools live in this page only and are gone when it closes. */
 function useNotes(t: Tool) {
@@ -37,6 +29,7 @@ export function ToolView({ tool: t, lessons }: { tool: Tool; lessons: { href: st
         <p className="mb-6 flex gap-3 rounded-card border-l-4 border-accent bg-surface p-4"><Lock size={18} aria-hidden className="mt-1 shrink-0 text-accent" /> Use your own phone, not the company’s. Nothing you type here is saved.</p>
       )}
       <div className="flex flex-col gap-9">
+        {t.piles && <Piles tool={t} />}
         {t.checks && <Words checks={t.checks} />}
         {t.steps && <Steps steps={t.steps} />}
         {t.calc && <Calc rows={t.calc} />}

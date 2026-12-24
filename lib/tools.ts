@@ -22,11 +22,17 @@ export const Tool = z
     log: z.object({ ask: s, eg: s }).optional(),
     calc: z.array(z.object({ id: s, label: s, start: z.number().optional() })).optional(),
     checks: z.array(z.object({ find: s, kind: z.enum(["smaller", "longer", "colder"]), instead: s })).optional(),
+    /** a week, sorted by hand into three piles; `sort` and `hour` are the cards of its lesson that ask for it */
+    piles: z.object({
+      sort: z.number().int(), hour: z.number().int(), ask: s, eg: s, start: z.array(s).min(8),
+      names: z.array(z.object({ title: s, button: s })).length(3),
+      verdicts: z.array(s).length(4),
+    }).optional(),
     note: z.string().optional(),
     /** hard days: what is typed is never kept, not even here */
     private: z.boolean().optional(),
   })
-  .refine((t) => t.entries || t.steps || t.fields || t.log || t.calc || t.checks, { message: "an empty tool" });
+  .refine((t) => t.entries || t.steps || t.fields || t.log || t.calc || t.checks || t.piles, { message: "an empty tool" });
 export type Tool = z.infer<typeof Tool>;
 
 export const TOOLS = DATA as Tool[];
@@ -36,6 +42,16 @@ export const toolById = (id: string) => TOOLS.find((t) => t.id === id);
 /** The tools for a lesson: the one made for it first. */
 export const toolsFor = (item: string): Tool[] =>
   TOOLS.filter((t) => t.items.includes(item)).sort((a, b) => a.items.indexOf(item) - b.items.indexOf(item));
+
+/** Which line the finished piles get: the tallest pile, or 3 when none is. */
+export function pileVerdict(items: { p?: number }[]): number {
+  const n = [0, 1, 2].map((p) => items.filter((x) => x.p === p).length);
+  const top = Math.max(...n);
+  return n.filter((x) => x === top).length > 1 ? 3 : n.indexOf(top);
+}
+export const hourLine = (p: { from?: string; to?: string }) => (p.from && p.to ? `One hour a week: from “${p.from}” to “${p.to}”.` : null);
+/** The sorter a lesson card asks for, if it does. */
+export const pilesAt = (item: string, card: number) => TOOLS.find((t) => t.items[0] === item && t.piles && (t.piles.sort === card || t.piles.hour === card));
 
 /** What the fields make, as text to paste anywhere. Empty lines are left out. */
 export const assemble = (t: Tool, typed: string[]) =>

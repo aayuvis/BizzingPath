@@ -2,7 +2,7 @@
 
 A journey for anyone whose work a machine can now do a part of. Opt-in: nobody is asked who they are, and nothing about it leaves the device.
 
-DRAFT for the owner’s review, written 24 December 2026 at his request; four of ten planned. Research was read as search summaries, not in full: the payroll study is Stanford Digital Economy Lab’s “Canaries in the Coal Mine?” (August 2026), the experiments on how AI help is judged are Reif, Larrick and Soll (PNAS, 2025), the survey in W4 is BetterUp Labs and Stanford (September 2025). The stories are composites. The words are not his. Findings are named without figures (except the friendship hours in H3), because the studies could only be read in search excerpts; check them before adding numbers.
+DRAFT for the owner’s review, written 24 December 2026 at his request; seven of ten planned. Research was read as search summaries, not in full: the payroll study is Stanford Digital Economy Lab’s “Canaries in the Coal Mine?” (August 2026), the experiments on how AI help is judged are Reif, Larrick and Soll (PNAS, 2025), the survey in W4 is BetterUp Labs and Stanford (September 2025), the consultants study in W5 is Dell’Acqua and others, “Navigating the Jagged Technological Frontier”, and the trial in W7 is Shen and Tamkin, “How AI Impacts Skill Formation” (January 2026: a preprint, 52 mostly junior engineers, one session, with authors at an AI company). The stories are composites. The words are not his. Findings are named without figures (except the friendship hours in H3), because the studies could only be read in search excerpts; check them before adding numbers.
 
 ## Lesson W1: What do they really pay you for?
 
@@ -24,7 +24,7 @@ Prompt: *How did it feel the first time AI did your work?* Buttons: Great / A bi
 
 **Card 1: Your job isn’t one thing.** It’s forty small things that someone put under one title. AI doesn’t come for the title. It comes for the small things, one at a time, and the easy ones first. So stop asking, “Will it take my job?” Ask, “Which parts, and what’s left?”
 
-**Card 2: Make three piles.** Take last week. Write down what you did, ten or twelve lines. Pile one: the machine could do this. Pile two: the machine helps, and I’m still driving. Pile three: it needs me. Be honest. Nobody’s looking.
+**Card 2: Make three piles.** Take last week, piece by piece. Could the machine do it? Does it help, while you drive? Or does it need you? Be honest. Nobody’s looking.
 
 **Card 3: Pile one is not your friend.** It feels safe because you’re good at it. But it’s the pile everybody can now do in eleven minutes. Hand it over before someone hands it over for you, and be the one who shows how.
 
@@ -467,3 +467,351 @@ For one week, nothing leaves with your name on it until it’s passed the two-mi
 ### Checkpoint
 
 Self-rating: Have you read everything you sent this week? Proof: someone told you, “Yours are the ones I read.”
+
+## Lesson W5: Judgment is the job
+
+### Meta
+
+| Field | Value |
+|---|---|
+| Time | 9 minutes + role-play |
+| Builds | 1.12, 3.3 |
+| Score | Own guess written down first; one thing found that doesn’t fit; a decision made and explained |
+
+### Hook
+
+> You ask it, and it answers in four seconds. It’s sure. It’s always sure. You have a small bad feeling, and no reason. What do you do with the feeling?
+
+Prompt: *When it sounds sure and you’re not, what do you do?* Buttons: I go with it / I check / I ask a person / I didn’t know that was an option
+
+### Lesson cards
+
+**Card 1: It’s good until it isn’t, and it won’t tell you where.** In one well-known study, consultants with AI were faster and better at a lot of tasks. Then came a task it wasn’t good at, and the ones who used it did worse than the ones who didn’t. Nobody rang a bell in between.
+
+**Card 2: Guess first.** Before you ask it, write down your own answer. One line, thirty seconds. If you read its answer first, you’ll never know what you thought. And if the two don’t match, that’s not a problem. That’s where the work starts.
+
+**Card 3: Ask a better question.** “Is this a good plan?” gets you a yes. Try “What would have to be true for this to fail?” Or “Who’d be angry about this, and why?” Or “What did you not know when you answered?” A lazy question gets a polite answer.
+
+**Card 4: Look for the thing that doesn’t fit.** A town that’s closed. A number that’s too round. A customer who never complains and just did. It knows what usually happens. You know that Bill is on vacation and nobody else has the key. Say that part out loud.
+
+**Card 5: Your bad feeling is a file with no name.** You’ve seen something like this before, and you can’t say where. Don’t hide it, and don’t bow to it either. Follow it for ten minutes. “Something’s off with May” is a fine way to start. Then go and find out what.
+
+**Card 6: Then decide.** It can give you ten options, and it won’t lose a night’s sleep over any of them. You will. That’s what the job is. Say what you chose, say why, and say what would change your mind.
+
+### What you’re told vs what works
+
+| What you’re told | What works |
+|---|---|
+| It’s usually right, so trust it | Usually isn’t this one. Look |
+| Ask it what to do | Ask it what could go wrong |
+| Trust your gut | Follow your gut for ten minutes, then check |
+| Wait until you’re certain | Decide, and say what would change your mind |
+
+### Phrase bank
+
+- “What would have to be true for this to fail?”
+
+- “I had a different number in my head. Let me find out why.”
+
+- “It doesn’t know that Bill is on vacation.”
+
+- “Something’s off with May. Give me ten minutes.”
+
+- “I’m going with the second one. If the price moves, I’ll change my mind.”
+
+- “It’s a good answer to a different question.”
+
+### Before and after
+
+1.  Before: “It says we should go with the first one.” After: “It says the first one. I’d go with the second, and here’s what it doesn’t know.”
+
+2.  Before: “Is this a good plan?” After: “Who’d be angry about this plan, and why?”
+
+3.  Before: Has a bad feeling. Says nothing. After: “Something’s off with May. Give me ten minutes.”
+
+4.  Before: Asks for five more options. After: “I’m going with this one. I’d change my mind if the price moves.”
+
+### Story: Priya and the quiet customer
+
+Priya ran the service desk for a company in Tulsa that rents out big machines. Every Friday the AI gave her a list of customers who might leave. It was a good list. This Friday there were nine names, and a man named Hank wasn’t one of them. “Hank’s fine,” said the list. “No complaints in thirty days.” Priya looked at that for a while. Hank complained about everything. He’d once complained about a card they sent him for his birthday. “It’s a green light,” said the new guy. “Look, he’s happy.” “Hank’s never been happy in his life,” said Priya, and she picked up the phone. It rang for a long time. “I was wondering when you’d notice,” said Hank. He had a contract from somebody else on his table, and he had a pen. She drove out there. He complained for an hour. It was wonderful. The list has a new line now, one she asked for: people who’ve gone quiet. Hank is on it every time he goes fishing.
+
+**Lesson:** it can tell you what usually happens. You have to notice when it’s Hank.
+
+### Quiz
+
+1.  What do you do before you ask the machine? (a) Write down your own guess, in one line ✓ (b) Clear your head completely, so that you’re neutral (c) Ask it to be honest with you
+
+2.  Which question gets you the most? (a) “Is this a good plan?” (b) “What would have to be true for this to fail?” ✓ (c) “Can you make this plan sound better?”
+
+3.  It says one thing, and you have a bad feeling. (a) Forget the feeling. It’s seen much more data than you have (b) Go with the feeling, always (c) Give the feeling ten minutes, and check ✓
+
+4.  In the study, what happened on the task that AI wasn’t good at? (a) People using it did worse than people who weren’t ✓ (b) Everybody noticed right away, and stopped using it
+
+5.  You have five options and they’re all fine. What’s next? (a) Ask for five more, to be on the safe side (b) Pick one, and say what would change your mind ✓ (c) Let the team vote
+
+### Role-play
+
+- **Scene:** a planning meeting. The AI’s plan is on the screen and everyone likes it. You know something about one customer that it doesn’t.
+
+- **Goal:** get the room to stop for ten minutes and look.
+
+- **Persona:** impatient, fond of the tool, wants to finish by noon.
+
+- **Twist:** “So you know better than the data?”
+
+- **Pass:** names the one fact it’s missing, asks for ten minutes, says what would change your mind.
+
+| Score area | What good looks like |
+|---|---|
+| The missing fact | One thing, and it’s specific |
+| The ask | Ten minutes, not a new project |
+| The decision | Says what they’d do, and what would change it |
+| Twist | “About Hank, yes. About the other nine, it’s better than me.” |
+
+### Daily drills
+
+1.  Write your guess before you ask. Compare the two.
+
+2.  Ask it: “What did you not know when you answered this?”
+
+3.  Find one number today that’s too round.
+
+### This week’s assignment
+
+Take one answer from AI that everyone’s happy with. Spend ten minutes trying to break it. Tell someone what you found, even if it’s nothing.
+
+### Checkpoint
+
+Self-rating: When did you last disagree with it, and check? Proof: you can say who was right.
+
+## Lesson W6: The part it can’t do
+
+### Meta
+
+| Field | Value |
+|---|---|
+| Time | 9 minutes + role-play |
+| Builds | 3.4, 2.6 |
+| Score | One talk had in person that would’ve been an email; something noticed in the room; a yes that a person gave a person |
+
+### Hook
+
+> The email was perfect. Kind, clear, and the right length. He read it, and he resigned.
+
+Prompt: *Which talk are you putting off right now?* Buttons: Bad news / A no / A sorry / Asking for something big / None, I’m brave
+
+### Lesson cards
+
+**Card 1: It can write the words. It can’t be the one who came.** You can have the best sentence in the world about a hard thing. What people remember is that you closed the door, and sat down, and didn’t look at your phone.
+
+**Card 2: Trust is slow on purpose.** You said you’d call, and you called. You said Thursday, and it was Thursday. You told them something that wasn’t good for you. Do it for a year and they’ll pick up when you ring. There’s no button for that. That’s why it’s worth something.
+
+**Card 3: Read the room. It’s full.** The one who always talks isn’t talking. Two people look at each other when you say “June”. Somebody says “fine” in a way that isn’t. None of that will be in the meeting notes. You were there. Use it.
+
+**Card 4: People don’t say yes to a page.** They say yes to somebody. Before the big meeting, go and see the two who could stop it. “What worries you about this?” And then be quiet for longer than is comfortable. What they tell you isn’t in any file.
+
+**Card 5: Use it to get ready, not to go for you.** Let it play your angry customer. Let it ask you the worst question. Practice until you’re bored. Then leave the phone in your pocket and go in with your own face.
+
+**Card 6: If everyone sounds perfect, sound like you.** Everybody’s emails are lovely now. Nobody’s English is broken anymore, at least on paper. So your accent, your odd little story about your uncle and your bad joke aren’t a weakness. They’re how people know that it’s you.
+
+### What you’re told vs what works
+
+| What you’re told | What works |
+|---|---|
+| Write a really good email | Walk over, or call |
+| Send a summary of the meeting | Say what you noticed in the meeting |
+| Convince them with the numbers | Ask what worries them first |
+| Sound perfect | Sound like you |
+
+### Phrase bank
+
+- “I didn’t want to send you this in an email.”
+
+- “What worries you about this?”
+
+- “You went quiet when I said June.”
+
+- “I said Thursday. It’s Thursday.”
+
+- “I don’t have a good answer. I wanted to tell you myself.”
+
+- “Have you got ten minutes? I’ll come to you.”
+
+### Before and after
+
+1.  Before: Sends the bad news at 5:58 on Friday. After: “I didn’t want to send you this in an email. Can I sit down?”
+
+2.  Before: “As we all agreed in the meeting…” After: “You went quiet when I said June. What did I miss?”
+
+3.  Before: “The numbers clearly show that we should…” After: “What worries you about this?”
+
+4.  Before: Has the machine answer the angry customer. After: Practices with the machine. Then calls the customer.
+
+### Story: George and the perfect email
+
+George ran a plant near Dayton, and he had to tell Earl that the night shift was closing. Earl had been there for thirty-one years. George is a shy man. So he wrote an email with a lot of help, and it was perfect. It had the word “journey” in it. He looked at it for an hour with his finger over the button. Then he put on his coat. It was eleven at night. Earl was at the end of the line with his lunch, and he saw George, and he saw the coat. “It’s us, isn’t it,” said Earl. George had practiced a first sentence. He’d lost it somewhere by the parking lot. “Yes,” he said. He sat down on a box. Nobody said anything for a while. “I’ve got day shift for eleven of you,” said George, “and I don’t have it for the other six, and I don’t know yet what I’m going to do.” Earl gave him half a sandwich. They went through the six names together, and Earl knew something about every one of them that George didn’t. By Friday four of them had a place. George found the email in his drafts, a year later. He read it again. It was very good. He couldn’t remember who it was about.
+
+**Lesson:** the words were never the hard part. Going was.
+
+### Quiz
+
+1.  You have bad news for someone on your team. (a) Go and sit down with them ✓ (b) Send something kind and well written, so they can read it at their own speed
+
+2.  Two people look at each other when you say the date. (a) Carry on, there’s a lot to get through (b) Send the notes and ask for comments by Friday (c) Ask them about it, today ✓
+
+3.  What makes people trust you? (a) Doing what you said you’d do, again and again ✓ (b) Explaining things better than anybody else can (c) Always having an answer
+
+4.  What’s a good way to use AI before a hard talk? (a) To write what you’ll read out to them (b) To play the other person while you practice ✓ (c) To decide if you need to have it
+
+5.  You need a yes from someone who worries you. (a) Send more numbers, with better charts (b) Wait for the big meeting and see how it goes (c) Ask what worries them, and be quiet ✓
+
+### Role-play
+
+- **Scene:** a colleague’s desk, late afternoon. You need her team in June. She’s said “fine” twice, and it isn’t fine.
+
+- **Goal:** find out what’s really wrong, and get an honest yes or no.
+
+- **Persona:** loyal, tired, doesn’t like to complain.
+
+- **Twist:** “It’s all in the plan, isn’t it? So it’s fine.”
+
+- **Pass:** says what they noticed, asks one question, leaves a silence alone.
+
+| Score area | What good looks like |
+|---|---|
+| What you saw | One thing, said kindly |
+| The question | What worries her, not what’s wrong with her |
+| The silence | Doesn’t fill it |
+| Twist | “It’s in the plan. You’re not. What did I miss?” |
+
+### Daily drills
+
+1.  Turn one email into a walk or a call.
+
+2.  In one meeting, watch who’s not talking. Ask them after.
+
+3.  Do one small thing on the day you said you would.
+
+### This week’s assignment
+
+Pick the talk you’re putting off. Practice it twice, with a person or with AI. Then go, without your phone.
+
+### Checkpoint
+
+Self-rating: Who’d pick up if you called them at work with a real problem? Proof: someone did.
+
+## Lesson W7: When the bottom step is gone
+
+### Meta
+
+| Field | Value |
+|---|---|
+| Time | 9 minutes + role-play |
+| Builds | 1.8, 2.6, 3.6 |
+| Score | One person to learn beside; the work tried before AI does it; for leaders, one real piece given to someone new |
+
+### Hook
+
+> You learned this job by doing the boring parts, badly, for two years, next to somebody who sighed. Now the boring parts take four seconds. So how does anyone learn it?
+
+Prompt: *Where are you in this?* Buttons: I’m new, and nobody’s teaching me / I manage someone new / I learned the old way / I’m starting over
+
+### Lesson cards
+
+**Card 1: The first step is getting narrower.** A large American payroll study found that young people’s jobs in work AI can do have fallen behind. Mostly they weren’t fired. They weren’t hired. It’s early, and nobody can say for sure how much of it is AI. But if you’re new and it feels hard, you’re not imagining it.
+
+**Card 2: The boring work was the school.** You don’t learn what a good contract looks like from a good contract. You learn it from forty bad ones, and from someone who sighs at page two. If a machine does the forty, somebody has to put the school back. Mostly that’ll have to be you.
+
+**Card 3: Do it first, then compare.** In one trial, beginners who let AI do the work learned less, and they hardly saved any time. The ones who asked it to explain, and made themselves understand it, did fine. So try it yourself. Then ask it, “What did I miss, and why?”
+
+**Card 4: Sit next to someone.** Learning moved out of the task and into the chair beside it. “Can I listen in when you call them?” “Can I watch you say no to this?” Nobody minds being asked. They mind being asked for a program. Ask for twenty minutes.
+
+**Card 5: Get near something real, early.** One customer. One small thing with your name on it that can go wrong. You’ll learn more from being a bit frightened on a Tuesday than from a hundred perfect summaries. Ask for the smallest real piece there is.
+
+**Card 6: If you’re the boss, this one’s on you.** It’s quicker to give it to the machine than to the new person. This year. In five years you’ll need someone who knows why, and there won’t be one. Give them the piece, tell them what you’d look for, and let them get it wrong while it’s cheap.
+
+### What you’re told vs what works
+
+| What you’re told | What works |
+|---|---|
+| Let AI do the basics and learn the hard stuff | Do the basics once by hand, then compare |
+| Ask for a mentor | Ask to listen in on one call |
+| Wait until you’re ready for real work | Ask for the smallest real piece |
+| Juniors cost too much now | In five years you’ll need one |
+
+### Phrase bank
+
+- “Can I listen in when you call them?”
+
+- “I did it myself first. Then I asked it what I’d missed.”
+
+- “What did you see on page two that I didn’t?”
+
+- “Give me the smallest piece that’s real.”
+
+- “I’m going to do this one slowly so you can see it.”
+
+- “Get it wrong now, while it’s cheap.”
+
+### Before and after
+
+1.  Before: “Would you be my mentor?” After: “Can I listen in on Thursday’s call? I’ll be quiet.”
+
+2.  Before: Lets AI do it, and hands it in. After: “I did it by hand first. Here’s what it found that I missed.”
+
+3.  Before: “It’s faster if I just do it with the tool.” After: “Take this one. Here’s what I’d look for. Show me on Wednesday.”
+
+4.  Before: “I’ve only done training so far.” After: “I have one customer. It’s a small one. It’s mine.”
+
+### Story: Grace and the man who sighed
+
+Grace started at an insurance company in Des Moines in January. Her job was to check claims, and a machine checked them first, and it was nearly always right, so for five weeks she pressed Yes. Next to her sat a man called Walt, who had eight months left and a cushion. One day he looked at her screen and sighed. She’d been waiting for somebody to do that. “What?” said Grace. “Nothing,” said Walt. “Roof’s wrong.” It said Yes. It looked fine. “How do you know?” “Hail comes from the west,” said Walt. “That’s the east side.” She rolled her chair over to his. After that she did ten a day by hand, before she looked at the answer, and he sighed at them. She counted. In March it was seven sighs out of ten. By June it was two. In August he got a cake and a fishing rod. In September there was a new boy at Walt’s desk, pressing Yes. Grace looked at his screen for a while. She heard herself do it before she knew what it was.
+
+**Lesson:** sit next to the one who sighs, and ask why.
+
+### Quiz
+
+1.  You’re new, and AI can do your task. How do you learn it? (a) Do it yourself first, then compare ✓ (b) Let it do the task a hundred times and read the answers carefully
+
+2.  What’s the easiest way to get someone to teach you? (a) Ask them to be your mentor for the year (b) Ask to listen in on one call ✓ (c) Wait until they notice how hard you’re working
+
+3.  In the trial, who still learned while using AI? (a) The ones who let it do the most, because they saw more examples (b) Nobody did (c) The ones who asked it to explain, and worked to understand ✓
+
+4.  You manage someone new, and the tool is faster than they are. (a) Give them a small real piece, and look at it together ✓ (b) Give it to the tool until they’re ready (c) Tell them to watch the videos first, and come back to you with questions
+
+5.  You want real work, and they say you’re too new. (a) Ask again next year (b) Ask for the smallest piece that’s real ✓
+
+### Role-play
+
+- **Scene:** your boss’s desk. You’ve been checking the machine’s work for three months, and you’re not learning anything.
+
+- **Goal:** get one real piece, and one person to learn beside.
+
+- **Persona:** kind, rushed, really does think that you’re fine.
+
+- **Twist:** “But the system’s working so well. Why change it?”
+
+- **Pass:** no complaint. One small piece, one person, one date.
+
+| Score area | What good looks like |
+|---|---|
+| The reason | What they’ll be able to do for the team |
+| The piece | Small, real, and named |
+| The person | One name, twenty minutes a week |
+| Twist | “It is. And when it’s wrong, right now, I wouldn’t know.” |
+
+### Daily drills
+
+1.  Do one thing by hand before you ask AI. Then compare.
+
+2.  Ask someone, “What did you see that I didn’t?”
+
+3.  If you lead people: let one of them watch you do something hard.
+
+### This week’s assignment
+
+New? Ask to sit beside one person for twenty minutes. A boss? Give one new person one real thing, and look at it together on Wednesday.
+
+### Checkpoint
+
+Self-rating: Is there someone at work you’re learning from by watching? Or someone who’s learning from you? Proof: you can name them, and the day.

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import DATA from "../../data/tools/tools.json";
 import { loadFramework, loadJourneyPacks } from "../../lib/content/load";
 import { KEYS } from "../../lib/lesson/state";
-import { assemble, compOf, findWords, Tool, toolById, TOOLS, toolsFor, wordCount } from "../../lib/tools";
+import { assemble, compOf, findWords, hourLine, pilesAt, pileVerdict, Tool, toolById, TOOLS, toolsFor, wordCount } from "../../lib/tools";
 
 const checks = toolById("rewrite")!.checks!;
 const found = (t: string) => findWords(t, checks).map((h) => h.check.find);
@@ -32,6 +32,16 @@ describe("the tools", () => {
     expect(found("If it's not too much trouble, does that make sense?")).toEqual(["if it’s not too much trouble", "does that make sense"]);
     expect(found("Hi Jake, the report is ready. Can you sign it by noon?")).toEqual([]);
     expect(wordCount("I’ll send $40K by 9 a.m., okay?")).toBe(7);
+  });
+  it("reads the three piles, and opens on the two cards that ask for them", () => {
+    const of = (...p: number[]) => pileVerdict(p.map((x) => ({ p: x })));
+    expect([of(0, 0, 1), of(1, 1, 2), of(2, 2, 0), of(0, 1, 2), of(0, 0, 2, 2)]).toEqual([0, 1, 2, 3, 3]);
+    expect(hourLine({ from: "a" })).toBeNull();
+    const w1 = loadJourneyPacks().find((p) => p.itemId === "W1")!;
+    const { sort, hour } = toolById("job-map")!.piles!;
+    expect(w1.cards[sort].title).toBe("Make three piles.");
+    expect(w1.cards[hour].title).toBe("Move one hour.");
+    expect(pilesAt("W1", 0)).toBeUndefined();
   });
   it("adds up an offer", () => {
     const c = compOf({ base: 120000, bonus: 10, paid: 50, equity: 40000, years: 4, match: 4000, sign: 5000, health: 3000 });

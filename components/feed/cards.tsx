@@ -82,12 +82,13 @@ function Pair({ card, kept, onMark, onNext }: P<"pair">) {
   return (
     <div className={`flex h-full flex-col ${top}`}>
       <Room packId={card.packId} />
-      <h2 className="px-6 text-[1.5rem] text-accent">Lands or falls flat?</h2>
+      <p className="tag px-6">{card.topic}</p>
+      <h2 className="px-6 text-[1.5rem] text-accent">Does this work well?</h2>
       <PairPlay text={card.text} onPick={(v) => onMark(v === card.lands ? 1 : 0)} />
       {kept !== undefined && (
-        <Flood right={kept === 1} big={kept === 1 ? "Good read." : "Not here."} onNext={onNext}>
-          {!card.lands && <Said label="Falls flat" soft><Inline text={card.text} /></Said>}
-          <Said label="Lands" text={card.better}><Inline text={card.better} /></Said>
+        <Flood right={kept === 1} big={kept === 1 ? "You got it." : card.lands ? "It does work." : "Not so well."} onNext={onNext}>
+          {!card.lands && <Said label="Works less well" soft><Inline text={card.text} /></Said>}
+          <Said label="Works better" text={card.better}><Inline text={card.better} /></Said>
           {card.note && <p className="text-[1.05rem] font-medium"><Inline text={card.note} /></p>}
         </Flood>
       )}
@@ -116,7 +117,7 @@ function Choice({ card, kept, onMark, onNext }: P<"quiz" | "ask" | "saying">) {
       </div>
       {kept !== undefined && (
         <Flood right={kept === 1} big={kept === 1 ? "That’s it." : "Not quite."} onNext={onNext}>
-          <Said label={card.kind === "saying" || card.hint ? card.q : card.photo && card.photo !== "talk" ? "The answer" : "Lands best"} text={card.full ?? best.text}>{card.full ?? best.text}</Said>
+          <Said label={card.kind === "saying" || card.hint ? card.q : card.photo && card.photo !== "talk" ? "The answer" : "Works best"} text={card.full ?? best.text}>{card.full ?? best.text}</Said>
           {(best.note ?? card.why) && <p className="text-[1.1rem] font-medium">{best.note ?? card.why}</p>}
           {card.packId && <Link href={`/lesson/${card.packId}`} className="inline-flex min-h-11 items-center font-bold underline underline-offset-4">Lesson: {card.topic}</Link>}
         </Flood>

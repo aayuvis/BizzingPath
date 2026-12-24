@@ -20,7 +20,7 @@ export function Ask({ ask, onGo }: { ask: Question; onGo: () => void }) {
             return (
               <li key={line}>
                 <button type="button" disabled={pick !== null} aria-pressed={pick === i} onClick={() => setPick(i)} className={`block min-h-14 w-full rounded-card px-4 py-3 text-left transition-colors ${best ? "bg-accent text-accent-ink" : pick === i ? "bg-surface-muted ring-2 ring-ink/60" : "bg-surface-muted"}`}>
-                  <span className="flex items-start gap-2 text-[1.1rem] font-bold leading-snug lg:text-[1.25rem]">{best && <Check size={22} className="shrink-0" aria-label="Lands best" />}{line}</span>
+                  <span className="flex items-start gap-2 text-[1.1rem] font-bold leading-snug lg:text-[1.25rem]">{best && <Check size={22} className="shrink-0" aria-label="Works best" />}{line}</span>
                   {pick !== null && <span className={`mt-1 block text-[0.98rem] leading-snug ${best ? "" : "text-ink-muted"}`}>{read}</span>}
                 </button>
               </li>

@@ -4,8 +4,8 @@ import { Inline } from "@/components/content/Inline";
 
 const FAR = 90;
 
-/** One line. Push it: right, it lands here; left, it falls flat. The colour comes in with it. */
-export function PairPlay({ text, labels = ["Falls flat", "Lands"], low, tag, onPick }: { text: string; tag?: string; low?: boolean; labels?: [string, string]; onPick: (lands: boolean) => void }) {
+/** One line. Push it: right, it works well here; left, it does not. The colour comes in with it. */
+export function PairPlay({ text, labels = ["No", "Yes"], low, tag, onPick }: { text: string; tag?: string; low?: boolean; labels?: [string, string]; onPick: (lands: boolean) => void }) {
   const [dx, setDx] = useState(0);
   const [held, setHeld] = useState(false);
   const from = useRef<number | null>(null);

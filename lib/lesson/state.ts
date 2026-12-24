@@ -234,7 +234,12 @@ export const toggleJourney = (id: string) => {
   const all = read<string[]>("bp_journeys", []);
   write("bp_journeys", all.includes(id) ? all.filter((x) => x !== id) : [id, ...all]);
 };
-export interface ToolNotes { f?: string[]; log?: { at: number; t: string }[] }
+export interface ToolNotes {
+  f?: string[];
+  log?: { at: number; t: string }[];
+  /** the week in three piles: p is the pile, `go` once the sorting has begun, `last` the one just placed */
+  piles?: { items: { t: string; p?: 0 | 1 | 2 }[]; go?: boolean; last?: string; from?: string; to?: string };
+}
 export const saveTool = (id: string, f: (n: ToolNotes) => ToolNotes) => {
   const all = read<Record<string, ToolNotes>>("bp_tools", {});
   write("bp_tools", { ...all, [id]: f(all[id] ?? {}) });

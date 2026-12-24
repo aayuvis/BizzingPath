@@ -118,7 +118,7 @@ function Situation({ n, scene, picked, onPick, onNext }: { n: number; scene: Sce
             <button type="button" aria-pressed={i === picked} aria-disabled={done} onClick={() => !done && onPick(i)}
               className={`flex min-h-16 w-full flex-col justify-center rounded-card px-4 py-3 text-left text-[1.02rem] font-semibold leading-snug ${i === picked ? "bg-lens-tint ring-2 ring-accent" : `bg-surface ${done ? "" : "hover:bg-surface-muted active:bg-accent active:text-accent-ink"}`}`}>
               <span>{o.text}</span>
-              {done && <span className="mt-1 text-[0.92rem] font-normal leading-snug text-ink-muted">{i === scene.best && <b className="text-accent">Lands best. </b>}{o.read}</span>}
+              {done && <span className="mt-1 text-[0.92rem] font-normal leading-snug text-ink-muted">{i === scene.best && <b className="text-accent">Works best. </b>}{o.read}</span>}
             </button>
           </li>
         ))}

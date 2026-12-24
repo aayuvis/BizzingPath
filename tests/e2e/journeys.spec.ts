@@ -54,5 +54,34 @@ test("the AI journey opens for anyone, and its lesson leads to its tool", async 
   await page.getByRole("button", { name: "Back" }).click();
   await page.getByRole("link", { name: "Job map" }).click();
   await page.waitForURL(/\/tools\/job-map/);
-  await expect(page.getByLabel(/Pile three/)).toBeVisible();
+  await expect(page.getByRole("heading", { name: "What did you do last week?" })).toBeVisible();
+});
+
+test("you make the three piles in the lesson, and the tool has them too", async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("bp_skip", "1");
+    if (!localStorage.getItem("bp_lessons")) localStorage.setItem("bp_lessons", JSON.stringify({ "US-L2-W1": { step: 2, steps: 24, order: 3, answers: {}, revealed: 1, beats: 1 } }));
+  });
+  await page.goto("/lesson/US-L2-W1");
+  await expect(page.getByRole("heading", { name: "Make three piles" })).toBeVisible();
+  await page.getByRole("button", { name: "Made slides" }).click();
+  await page.getByRole("button", { name: "Talked to a customer" }).click();
+  await expect(page.getByRole("button", { name: "Pick 1 more" })).toBeDisabled();
+  await page.getByLabel("Something else you did").fill("Fixed the peas");
+  await page.keyboard.press("Enter"); // adds it, and does not turn the page
+  await page.getByRole("button", { name: "Sort these 3" }).click();
+  await page.getByRole("button", { name: "It needs me" }).click(); // slides: a slip
+  await page.getByRole("button", { name: "Back one" }).click();
+  await page.getByRole("button", { name: "The machine could do this" }).click();
+  await page.getByRole("button", { name: /It helps, I’m driving/ }).click();
+  await page.getByRole("button", { name: "It needs me" }).click();
+  await expect(page.getByRole("group", { name: "It could do this" })).toContainText("Made slides");
+  await page.getByRole("button", { name: /^Talked to a customer: move/ }).click();
+  await expect(page.getByRole("group", { name: "It needs me" })).toContainText("Talked to a customer");
+
+  await page.goto("/tools/job-map");
+  await page.getByRole("button", { name: "Made slides", exact: true }).click();
+  await page.getByRole("button", { name: "Talked to a customer", exact: true }).click();
+  await expect(page.getByText("One hour a week: from “Made slides” to “Talked to a customer”.")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });

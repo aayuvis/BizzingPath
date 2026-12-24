@@ -20,7 +20,7 @@ test("a first visit finds the start by tap, and the plan answers what was picked
   for (let i = 1; i <= 3; i++) {
     await expect(page.getByText(`Situation ${i} of 3`)).toBeVisible();
     await page.locator("main ul button").first().click();
-    await expect(page.getByText("Lands best.")).toHaveCount(1);
+    await expect(page.getByText("Works best.")).toHaveCount(1);
     await page.getByRole("button", { name: "Continue" }).click();
   }
   await expect(page.getByRole("heading", { name: "Level 2. Career." })).toBeVisible();

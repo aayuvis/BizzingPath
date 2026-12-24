@@ -42,7 +42,7 @@ test("a Crossed Wires film stops, asks, says how each line is read, and goes on"
   await expect(ask.getByText(s.opts[s.ans][1])).toHaveCount(0); // nothing is given away before the pick
   await ask.getByRole("button", { name: s.opts[0][0] }).click();
   for (const [, read] of s.opts) await expect(ask.getByText(read)).toBeVisible();
-  await expect(ask.getByLabel("Lands best")).toHaveCount(1);
+  await expect(ask.getByLabel("Works best")).toHaveCount(1);
   await ask.getByRole("button", { name: "See what happens" }).click();
   await expect(ask).toBeHidden();
   await expect.poll(() => audio("a.currentTime")).toBeGreaterThan(s.s + 0.5);
