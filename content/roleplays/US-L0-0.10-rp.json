@@ -1,0 +1,42 @@
+{
+  "id": "US-L0-0.10-rp",
+  "packId": "US-L0-0.10",
+  "lens": "US",
+  "level": "L0",
+  "itemId": "0.10",
+  "scene": "a 15-minute call with an HR partner. You’ve been here two years and have never asked a single question about benefits.",
+  "goal": "ask about the retirement match, the learning budget and the raise calendar, and get the answers in writing.",
+  "persona": "helpful, busy HR partner. She has six more calls today.",
+  "twist": "she says, “It’s all in the handbook.”",
+  "pass": "stays friendly and leaves with a link, a page or a date.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Questions",
+      "good": "Three, short and specific",
+      "bands": null
+    },
+    {
+      "area": "Record",
+      "good": "Asks for it in writing",
+      "bands": null
+    },
+    {
+      "area": "Tone",
+      "good": "Curious, no embarrassment",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Great. Could you send me the link and the page for those three?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

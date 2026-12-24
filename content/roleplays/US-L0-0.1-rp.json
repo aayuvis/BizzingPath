@@ -1,0 +1,42 @@
+{
+  "id": "US-L0-0.1-rp",
+  "packId": "US-L0-0.1",
+  "lens": "US",
+  "level": "L0",
+  "itemId": "0.1",
+  "scene": "your weekly 1:1 with your manager. She has ten minutes and just came out of a budget meeting.",
+  "goal": "report your week in 60 seconds: result, number, next step, one risk.",
+  "persona": "friendly, distracted manager who has to report up to her own boss tomorrow.",
+  "twist": "she says, “I know you’re working hard. I just don’t know what on.”",
+  "pass": "answers with one result and one number, with no list of hours.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Result first",
+      "good": "Opens with what got finished",
+      "bands": null
+    },
+    {
+      "area": "Number",
+      "good": "One concrete figure, or a before and after",
+      "bands": null
+    },
+    {
+      "area": "Next step",
+      "good": "A date on it",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Fair. The short version: late shipments are down by a third.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

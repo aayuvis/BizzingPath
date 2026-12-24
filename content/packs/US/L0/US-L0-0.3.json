@@ -1,0 +1,369 @@
+{
+  "id": "US-L0-0.3",
+  "lens": "US",
+  "level": "L0",
+  "itemId": "0.3",
+  "title": "Say what you mean",
+  "meta": {
+    "extra": {},
+    "level": "0 Landing",
+    "item": "0.3 Say what you mean",
+    "itemLabel": "Rule",
+    "time": "9 minutes + role-play",
+    "lens": "United States",
+    "unlocks": "Full-plate role-play; Decoder",
+    "score": "Clean answer, priority question asked, the real message said out loud"
+  },
+  "hook": {
+    "quote": "You tell a teammate, “You might want to take another look at that slide.” She says thanks. The slide goes to the client exactly as it was. You’re annoyed. But what did you actually ask her to do?",
+    "prompt": "When something needs to change, what do you say?",
+    "buttons": [
+      "I hint",
+      "I say it straight",
+      "I fix it myself"
+    ]
+  },
+  "cards": [
+    {
+      "id": "US-L0-0.3-c1",
+      "n": 1,
+      "label": "Card 1: Office English is a second language.",
+      "title": "Office English is a second language.",
+      "body": [
+        "You grew up speaking English. Nobody told you the office has its own. “Let’s circle back” and “great start” sound friendly, and often they mean no. You need to read it, and you need to stop hiding behind it."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L0-0.3-c2",
+      "n": 2,
+      "label": "Card 2: Decode it.",
+      "title": "Decode it.",
+      "body": [
+        "Ten phrases, one level down:"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": {
+        "columns": [
+          "They say",
+          "Often means"
+        ],
+        "rows": [
+          [
+            "“Let’s circle back.”",
+            "Not now, maybe never."
+          ],
+          [
+            "“Great start.”",
+            "It needs a lot more work."
+          ],
+          [
+            "“Interesting.”",
+            "I don’t agree yet."
+          ],
+          [
+            "“You might want to…”",
+            "Please do this."
+          ],
+          [
+            "“Let’s take that offline.”",
+            "Not in front of everyone."
+          ],
+          [
+            "“I’ll let you run with it.”",
+            "It’s yours, and so is the result."
+          ],
+          [
+            "“Per my last email…”",
+            "I already told you."
+          ],
+          [
+            "“We’re aligned.”",
+            "Let’s stop discussing it."
+          ],
+          [
+            "“With all due respect…”",
+            "I’m about to disagree."
+          ],
+          [
+            "“Let me push back a little.”",
+            "I disagree."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "US-L0-0.3-c3",
+      "n": 3,
+      "label": "Card 3: The three clean answers.",
+      "title": "The three clean answers.",
+      "body": [
+        "“Yes, by Friday.” “No, because of the audit.” “Yes, if we move the report.” Anything else sounds like yes and turns into trouble later."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L0-0.3-c4",
+      "n": 4,
+      "label": "Card 4: The priority question.",
+      "title": "The priority question.",
+      "body": [
+        "Your plate is full and your boss adds one more thing. Don’t sigh and don’t swallow it. “Happy to. What should move down the list?” You’re not refusing. You’re letting them choose."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L0-0.3-c5",
+      "n": 5,
+      "label": "Card 5: Hints don’t travel.",
+      "title": "Hints don’t travel.",
+      "body": [
+        "Half your team may have grown up somewhere else, or on the other side of this country. “Might want to” is a polite order to you and a loose idea to them. Say the thing: “Please change the headline before noon.”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L0-0.3-c6",
+      "n": 6,
+      "label": "Card 6: “I don’t know” is a complete answer.",
+      "title": "“I don’t know” is a complete answer.",
+      "body": [
+        "Bluffing is easy to spot. Say “I don’t know. I’ll find out by three,” and then be back by three."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "told",
+    "columns": [
+      "What you’re told",
+      "What works"
+    ],
+    "rows": [
+      [
+        "If you can’t say something nice, say nothing",
+        "Say it, kindly and clearly"
+      ],
+      [
+        "Drop a hint",
+        "Ask for the thing"
+      ],
+      [
+        "Never say no to the boss",
+        "“What should move down?”"
+      ],
+      [
+        "Fake it till you make it",
+        "“I don’t know. I’ll find out by three.”"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "Happy to. What should move down the list?",
+      "note": null
+    },
+    {
+      "text": "Just so I’m clear, is that a yes or a not now?",
+      "note": null
+    },
+    {
+      "text": "Please change the headline before noon.",
+      "note": null
+    },
+    {
+      "text": "I don’t know. I’ll find out by three.",
+      "note": null
+    },
+    {
+      "text": "I hinted earlier, so let me be clear. This needs to be redone.",
+      "note": null
+    },
+    {
+      "text": "Yes, if we push the report to Tuesday.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "“You might want to take another look at slide six.”",
+      "after": "“Slide six has last year’s numbers. Can you fix it before noon?”",
+      "note": null
+    },
+    {
+      "before": "“Sure, no problem.” (It is a problem.)",
+      "after": "“I can do it Friday, or today if the audit waits. Which one?”",
+      "note": null
+    },
+    {
+      "before": "Hears “let’s circle back” and starts building anyway.",
+      "after": "“Is that a not now? I’d rather know before I start.”",
+      "note": null
+    },
+    {
+      "before": "“I think the number is around forty, maybe fifty.”",
+      "after": "“I don’t have the number. You’ll have it by three.”",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Kyle and the hint",
+    "body": [
+      "Kyle grew up in Ohio, in a house where nobody ever raised their voice or finished a complaint. At a software company in Columbus he reviewed the work of Mei, a developer in the Taipei office. “This is great,” he wrote. “You might want to think about the error messages at some point.” Mei read it, saw “great,” and shipped. Customers complained for a week. Kyle told his boss that Mei didn’t listen. His boss read the message and said, “I’m from Ohio too, and I didn’t know that was an order.” Now Kyle writes two lines: what’s good, and what has to change before it goes out."
+    ],
+    "lesson": "if they missed your hint, the problem is the hint.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "US-L0-0.3-q1",
+      "kind": "mcq",
+      "question": "Your boss says “great start” about your draft. What do you do?",
+      "options": [
+        "Send it to the client, since your boss clearly likes it",
+        "Ask which two things would make it finished"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "US-L0-0.3-q2",
+      "kind": "mcq",
+      "question": "You’re full, and your boss hands you another task. What do you say?",
+      "options": [
+        "“Happy to. What should move down?”",
+        "“Sure,” and work the weekend",
+        "“I’m kind of swamped, but okay.”"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "US-L0-0.3-q3",
+      "kind": "mcq",
+      "question": "You want a teammate to fix a slide. Which line gets it fixed?",
+      "options": [
+        "“You might want to look at slide six.”",
+        "“Slide six is interesting.”",
+        "“Please fix the numbers on slide six by noon.”"
+      ],
+      "answerIndex": 2,
+      "why": null
+    },
+    {
+      "id": "US-L0-0.3-q4",
+      "kind": "mcq",
+      "question": "Someone asks you for a figure you don’t have. What do you say?",
+      "options": [
+        "“I don’t have it. You’ll get it by three.”",
+        "Your best guess, said with a lot of confidence"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "US-L0-0.3-q5",
+      "kind": "mcq",
+      "question": "You hear “let’s circle back on that.” What’s the safest way to read it?",
+      "options": [
+        "They love it and will come back to you soon",
+        "It’s a not now, so ask"
+      ],
+      "answerIndex": 1,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "US-L0-0.3-rp",
+    "packId": "US-L0-0.3",
+    "lens": "US",
+    "level": "L0",
+    "itemId": "0.3",
+    "scene": "Tuesday, 4 p.m. Your manager stops by with “one quick thing” that is two days of work. He is in a good mood.",
+    "goal": "give a clean answer and let him choose what moves.",
+    "persona": "cheerful, fast-talking manager who assumes silence means yes.",
+    "twist": "he says, “You’ll figure it out. You always do.”",
+    "pass": "stays warm and still gets a decision on what moves.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Clean answer",
+        "good": "Yes with a condition, or no with a reason",
+        "bands": null
+      },
+      {
+        "area": "Priority",
+        "good": "Asks what should move",
+        "bands": null
+      },
+      {
+        "area": "Tone",
+        "good": "Warm, no sigh, no apology",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“I will. Tell me which one waits: this or the audit?”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Catch one hint you gave today. Say it again as a request.",
+    "Decode three phrases from today’s emails.",
+    "Practice “What should move down the list?” until it sounds friendly."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Replace one “might want to” with a clear ask and a time. See what comes back."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "When you ask for something, do people know they’ve been asked?",
+    "scale": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "scaleFromContent": false,
+    "proof": "one clear ask, done on time.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/US/US-L0.md",
+    "headingLine": 247,
+    "heading": "Lesson 0.3: Say what you mean",
+    "v1Number": null
+  },
+  "flags": []
+}

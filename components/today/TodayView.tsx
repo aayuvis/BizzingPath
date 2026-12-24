@@ -76,7 +76,7 @@ export function TodayView({ photo, film, films }: { photo: ReactNode; film: Reac
 
         <section className="relative isolate flex min-h-[300px] flex-col justify-end overflow-hidden rounded-card bg-surface p-5 lg:p-7">
           {photo}
-          <p className="tag mb-2 text-accent">{allDone ? "Path complete" : pct > 0 ? `Lesson ${learned + 1} · ${pct}% done` : `Lesson ${learned + 1}`}</p>
+          <p className="tag mb-2 text-accent">{allDone ? (path[0].lens === "US" ? "Ground rules done" : "Path complete") : pct > 0 ? `Lesson ${learned + 1} · ${pct}% done` : `Lesson ${learned + 1}`}</p>
           <h2 className="text-[2.4rem] !leading-[0.95] lg:text-[3rem]">{cur.title}</h2>
           {profile?.reasons[cur.itemId] && <p className="mt-2 text-[0.95rem] text-ink-muted">{profile.reasons[cur.itemId]}</p>}
           <ButtonLink href={`/lesson/${cur.id}`} variant={played ? "primary" : "secondary"} className="mt-5 w-full">
@@ -86,7 +86,7 @@ export function TodayView({ photo, film, films }: { photo: ReactNode; film: Reac
 
         {film}
 
-        <AccentCard />
+        {path[0].lens !== "US" && <AccentCard />}
 
         <section aria-labelledby="moments">
           <h2 id="moments" className="mb-3 mt-3 text-[1.7rem]">Got a minute?</h2>

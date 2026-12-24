@@ -2,7 +2,7 @@ import { describe, it, expect, beforeAll } from "vitest";
 import { convert, type ConvertResult } from "../../scripts/convert-docs";
 import { parsePack, type PackInput } from "../../lib/content/parse-pack";
 import { tokenize } from "../../lib/content/blocks";
-import { LessonPack, LENSES, LEVELS, EXPECTED_PER_LEVEL } from "../../lib/content/schemas";
+import { LessonPack, LENSES, LEVELS, EXPECTED_TOTAL, expected } from "../../lib/content/schemas";
 
 let r: ConvertResult;
 beforeAll(() => {
@@ -15,13 +15,14 @@ describe("the whole corpus (BUILD.md §14 content)", () => {
     expect(r.errors).toEqual([]);
   });
 
-  it("has 320 packs, 64 per lens, the right count per level", () => {
-    expect(r.packs).toHaveLength(320);
+  it("has 330 packs: 64 per country, and the ground rules for the United States", () => {
+    expect(r.packs).toHaveLength(EXPECTED_TOTAL);
+    expect(EXPECTED_TOTAL).toBe(330);
     for (const lens of LENSES) {
-      expect(r.packs.filter((p) => p.lens === lens)).toHaveLength(64);
+      expect(r.packs.filter((p) => p.lens === lens)).toHaveLength(lens === "US" ? 10 : 64);
       for (const level of LEVELS)
         expect(r.packs.filter((p) => p.lens === lens && p.level === level), `${lens} ${level}`).toHaveLength(
-          EXPECTED_PER_LEVEL[level],
+          expected(lens, level),
         );
     }
   });
@@ -38,7 +39,7 @@ describe("the whole corpus (BUILD.md §14 content)", () => {
   it("every pack has a role-play or a drill, never both", () => {
     for (const p of r.packs) expect(!!p.roleplay !== !!p.drill, p.id).toBe(true);
     const drills = r.packs.filter((p) => p.drill).map((p) => p.id).sort();
-    expect(drills).toEqual(["DE-L0-0.7", "IN-L0-0.7", "KR-L0-0.7"]);
+    expect(drills).toEqual(["DE-L0-0.7", "IN-L0-0.7", "KR-L0-0.7", "US-L0-0.7"]);
   });
 
   it("every pack passes its schema", () => {
@@ -81,7 +82,7 @@ describe("flags", () => {
   it("carries the sweep's flags", () => {
     expect(kinds("KR-L4-4.11")).toContain("sensitive_story");
     for (const lens of ["IN", "CN", "DE", "KR"]) expect(kinds(`${lens}-L1-1.12`)).toContain("cosmetic");
-    for (const lens of LENSES) {
+    for (const lens of LENSES.filter((l) => l !== "US")) {
       for (const item of ["2.5", "2.8", "2.9"]) expect(kinds(`${lens}-L2-${item}`)).toContain("legal_review");
       expect(kinds(`${lens}-L3-3.10`)).toContain("legal_review");
       for (const item of ["4.9", "4.12"]) expect(kinds(`${lens}-L4-${item}`)).toContain("legal_review");
@@ -204,6 +205,24 @@ describe("tokenizer", () => {
     const b = tokenize(["> q", "", "| a | b |", "|---|---|", "| 1 | 2 |", "", "- x", "", "- y", "", "para \\$5"]);
     expect(b.map((x) => x.type)).toEqual(["quote", "table", "list", "para"]);
     expect(b[3]).toMatchObject({ text: "para $5" });
+  });
+});
+
+describe("the United States", () => {
+  const usPacks = () => r.packs.filter((p) => p.lens === "US");
+  it("compares what you're told with what works, and never sends anyone back home", () => {
+    for (const p of usPacks()) {
+      expect(p.compare?.kind, p.id).toBe("told");
+      expect(JSON.stringify({ ...p, source: 0 }), p.id).not.toMatch(/back home|in the US\b|Americans? (like|expect|find)|\bvisa|immigra/i);
+      expect(p.phrases).toHaveLength(6);
+      expect(p.unparsed).toEqual([]);
+    }
+  });
+  it("the right answer has no favourite place and is not always the longest", () => {
+    const q = usPacks().flatMap((p) => p.quiz);
+    const at = [0, 1, 2].map((i) => q.filter((x) => x.answerIndex === i).length / q.length);
+    expect(Math.max(...at)).toBeLessThan(0.5);
+    expect(q.filter((x) => x.options.every((o, i) => i === x.answerIndex || o.length < x.options[x.answerIndex].length)).length / q.length).toBeLessThan(0.6);
   });
 });
 

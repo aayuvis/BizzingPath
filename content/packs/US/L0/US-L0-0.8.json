@@ -1,0 +1,323 @@
+{
+  "id": "US-L0-0.8",
+  "lens": "US",
+  "level": "L0",
+  "itemId": "0.8",
+  "title": "Read the room",
+  "meta": {
+    "extra": {},
+    "level": "0 Landing",
+    "item": "0.8 Read the room",
+    "itemLabel": "Rule",
+    "time": "9 minutes + role-play",
+    "lens": "United States",
+    "unlocks": "Five coffee-line chats; Monthly culture brief",
+    "score": "Asked, shared, asked again; safe topic; brought someone in"
+  },
+  "hook": {
+    "quote": "Monday morning. They’re talking about ski passes, a lake house and somebody’s golf handicap. You spent the weekend helping your dad fix a roof. You say, “Nothing much,” and look at your coffee.",
+    "prompt": "What’s hardest about small talk at work?",
+    "buttons": [
+      "I don’t have their life",
+      "It feels fake",
+      "I run out",
+      "Nothing"
+    ]
+  },
+  "cards": [
+    {
+      "id": "US-L0-0.8-c1",
+      "n": 1,
+      "label": "Card 1: Small talk is how trust starts.",
+      "title": "Small talk is how trust starts.",
+      "body": [
+        "It feels like wasted time. It’s the part where people decide whether they’d like to be stuck in an airport with you. That decision follows you into bigger rooms."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L0-0.8-c2",
+      "n": 2,
+      "label": "Card 2: You don’t need their weekend.",
+      "title": "You don’t need their weekend.",
+      "body": [
+        "“I helped my dad fix a roof. My back has opinions about it” beats “nothing much” every time. Real and short is better than impressive."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L0-0.8-c3",
+      "n": 3,
+      "label": "Card 3: Ask, share, ask.",
+      "title": "Ask, share, ask.",
+      "body": [
+        "Ask something easy. Share one sentence of yours. Ask a follow-up about theirs. Never played golf? “I’ve never tried it. What got you into it?”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L0-0.8-c4",
+      "n": 4,
+      "label": "Card 4: Topics to leave at home.",
+      "title": "Topics to leave at home.",
+      "body": [
+        "Politics, faith, money, bodies and other people’s private lives. You may feel sure everyone in the room agrees with you. Someone doesn’t, and they won’t say so."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L0-0.8-c5",
+      "n": 5,
+      "label": "Card 5: This country has several offices.",
+      "title": "This country has several offices.",
+      "body": [
+        "New York talks fast and gets to the point. In the South, you ask about the person before the work. The Midwest may never tell you it’s annoyed. The West Coast sounds relaxed and still has a deadline. When you travel, slow down and copy the pace."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L0-0.8-c6",
+      "n": 6,
+      "label": "Card 6: Open the circle.",
+      "title": "Open the circle.",
+      "body": [
+        "Someone near you is new, or grew up in another country, and doesn’t know what a bye week is. Explain it in one line and ask them something. Ask where they live now, or what they’re working on. Skip “No, where are you really from?”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "told",
+    "columns": [
+      "What you’re told",
+      "What works"
+    ],
+    "rows": [
+      [
+        "Just be yourself",
+        "Be yourself, in one sentence"
+      ],
+      [
+        "Fake it",
+        "Say you’ve never tried it, and ask"
+      ],
+      [
+        "Everybody here thinks like us",
+        "Someone doesn’t, and stays quiet"
+      ],
+      [
+        "It’s just banter",
+        "Check who isn’t laughing"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "I’ve never tried it. What got you into it?",
+      "note": null
+    },
+    {
+      "text": "I helped my dad fix a roof. My back has opinions about it.",
+      "note": null
+    },
+    {
+      "text": "How was the lake?",
+      "note": null
+    },
+    {
+      "text": "What are you looking forward to this week?",
+      "note": null
+    },
+    {
+      "text": "They’re talking about football. Want the ten-second version?",
+      "note": null
+    },
+    {
+      "text": "I’m going to grab a refill. Good talking to you.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "“Nothing much. You?”",
+      "after": "“I tried to cook for eight people. Six of them ate. How was yours?”",
+      "note": null
+    },
+    {
+      "before": "Pretends to know golf for ten minutes.",
+      "after": "“I’ve never played. What got you into it?”",
+      "note": null
+    },
+    {
+      "before": "“Can you believe what he said on the news last night?”",
+      "after": "“What are you looking forward to this week?”",
+      "note": null
+    },
+    {
+      "before": "Lets the new person stand at the edge of the group.",
+      "after": "“Ravi just joined the finance team. Ravi, how’s week one?”",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Maria and the ski trip",
+    "body": [
+      "Maria grew up in El Paso, and her family’s idea of a winter trip was her grandmother’s house. At a consulting firm in Denver, every Monday was about skiing. She laughed along and never said she’d never been. In February a partner asked which slopes she liked. Maria said, “Honestly? I’ve never skied. I’m from El Paso. We have mountains. We just don’t have snow.” He laughed, and then he told her he learned at thirty-four and fell off the lift. He asked about El Paso. Two weeks later he put her on a project with a client from Texas. She has still never skied."
+    ],
+    "lesson": "you don’t need their life. You need one honest sentence about yours.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "US-L0-0.8-q1",
+      "kind": "mcq",
+      "question": "Everyone’s talking about golf and you’ve never played. What do you say?",
+      "options": [
+        "“I love golf.”",
+        "“I’ve never played. What got you into it?”",
+        "Nothing, until the topic changes"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "US-L0-0.8-q2",
+      "kind": "mcq",
+      "question": "Someone asks about your quiet weekend. What’s your best answer?",
+      "options": [
+        "One real sentence, and a question back",
+        "“Nothing much, just the usual. Pretty boring, really.”"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "US-L0-0.8-q3",
+      "kind": "mcq",
+      "question": "You’re sure everyone at the table votes like you. What do you do with the news?",
+      "options": [
+        "Joke about it",
+        "Ask who they voted for",
+        "Leave it alone"
+      ],
+      "answerIndex": 2,
+      "why": null
+    },
+    {
+      "id": "US-L0-0.8-q4",
+      "kind": "mcq",
+      "question": "You’re visiting the Atlanta office for the first time. How do you start?",
+      "options": [
+        "With the agenda",
+        "With the person"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "US-L0-0.8-q5",
+      "kind": "mcq",
+      "question": "A new colleague from abroad looks lost while you talk about the playoffs. What do you do?",
+      "options": [
+        "Give the ten-second version and ask them something",
+        "Keep going, they’ll pick it up"
+      ],
+      "answerIndex": 0,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "US-L0-0.8-rp",
+    "packId": "US-L0-0.8",
+    "lens": "US",
+    "level": "L0",
+    "itemId": "0.8",
+    "scene": "Monday, 8:50 a.m., the coffee line. He is a senior colleague you’ve never really talked to. He just got back from a ski trip.",
+    "goal": "two minutes of ask, share, ask, and a clean exit.",
+    "persona": "friendly senior colleague who likes people who are easy to talk to.",
+    "twist": "he asks, “So where do you usually ski?”",
+    "pass": "answers honestly in one sentence and turns it back to him.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Ask",
+        "good": "An easy, open question",
+        "bands": null
+      },
+      {
+        "area": "Share",
+        "good": "One real sentence",
+        "bands": null
+      },
+      {
+        "area": "Follow-up",
+        "good": "About something he said",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“I’ve never been. What should a beginner know?”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Write one sentence about your weekend that’s true and short.",
+    "Ask one follow-up question today, and listen to the answer.",
+    "Practice one exit line: “I’m going to grab a refill.”"
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Have two short chats with people outside your team. Bring one new person into a group conversation."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "Can you talk to anyone at work for two minutes?",
+    "scale": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "scaleFromContent": false,
+    "proof": "two chats, one name you didn’t know before.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/US/US-L0.md",
+    "headingLine": 843,
+    "heading": "Lesson 0.8: Read the room",
+    "v1Number": null
+  },
+  "flags": []
+}

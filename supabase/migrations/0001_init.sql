@@ -16,8 +16,8 @@ create table public.users (
 create table public.profiles (
   user_id uuid primary key references auth.users (id) on delete cascade,
   door text check (door in ('expat', 'american')),
-  lens text check (lens in ('IN', 'CN', 'DE', 'JP', 'KR', 'OTHER')),
-  secondary_lens text check (secondary_lens in ('IN', 'CN', 'DE', 'JP', 'KR')),
+  lens text check (lens in ('IN', 'CN', 'DE', 'JP', 'KR', 'US', 'OTHER')),
+  secondary_lens text check (secondary_lens in ('IN', 'CN', 'DE', 'JP', 'KR', 'US')),
   other_country_text text,
   years_in_us_band text check (years_in_us_band in ('not_yet', 'lt_6m', '6_24m', 'gt_2y')),
   role_level text,

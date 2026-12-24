@@ -86,3 +86,42 @@ test("a director new to the US is Level 3, also when an earlier version saved th
   await page.waitForURL(/\/lesson\/IN-L3-/);
   await expect(page.getByRole("button", { name: "Continue" })).toBeVisible();
 });
+
+test("someone who grew up here: the United States lessons, and nothing that assumes they came from elsewhere", async ({ page }) => {
+  await page.goto("/start");
+  const tap = (name: string | RegExp) => page.getByRole("button", { name }).click();
+  await tap("United States");
+  await expect(page.getByRole("button", { name: "Not there yet" })).toHaveCount(0);
+  await tap("I grew up here");
+  await tap("Director");
+  await expect(page.getByRole("button", { name: /home country/ })).toHaveCount(0);
+  await tap("I lose people when I explain");
+  await tap("Continue");
+  await expect(page.getByRole("button", { name: "Settle in fast" })).toHaveCount(0);
+  await tap("Get promoted");
+  for (let i = 0; i < 3; i++) {
+    await expect(page.getByText(`Situation ${i + 1} of 3`)).toBeVisible();
+    await page.locator("main ul li button").first().click();
+    await tap("Continue");
+  }
+  await expect(page.getByText("10 lessons on your path")).toBeVisible();
+  await expect(page.getByText(/next levels are being written/)).toBeVisible();
+  await expect(page.getByRole("group", { name: "Where your lessons start" })).toHaveCount(0);
+  await page.getByRole("link", { name: "See my day first" }).click();
+  await page.waitForURL(/\/today/);
+  await expect(page.getByRole("heading", { name: "Got a minute?" })).toBeVisible();
+  await expect(page.getByText("Americanize your English")).toHaveCount(0);
+  await page.goto("/path");
+  await expect(page.getByText("0 of 10 done")).toBeVisible();
+  await expect(page.getByText("Coming soon", { exact: true }).first()).toBeVisible();
+  await page.goto("/daily");
+  await expect(page.locator("main")).toContainText(/\w/);
+  await page.goto("/accent");
+  await expect(page.getByRole("button", { name: /^Say five words/ })).toBeVisible();
+  await page.evaluate(() => localStorage.setItem("bp_lessons", JSON.stringify({ "US-L0-0.9": { step: 0, steps: 1, order: 3, answers: { pair0: 1, pair1: 1, pair2: 1, pair3: 1 }, beats: 99, revealed: 1 } })));
+  await page.goto("/lesson/US-L0-0.9");
+  const told = page.getByRole("heading", { name: "What you’re told vs what works" });
+  for (let i = 0; i < 20 && !(await told.isVisible()); i++) await tap(/^(Continue|Go on)$/);
+  await expect(told).toBeVisible();
+  await expect(page.getByText(/back home/i)).toHaveCount(0);
+});

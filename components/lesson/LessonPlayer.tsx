@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Check, Lock, Star, Volume2, X } from "lucide-react";
+import { COMPARE_LABEL } from "@/lib/content/labels";
 import type { LessonPack } from "@/lib/content/schemas";
 import { Inline } from "@/components/content/Inline";
 import { HookChoice } from "@/components/lesson/HookChoice";
@@ -310,7 +311,7 @@ export function StepView({
       return (
         <article>
           <div className="mb-5 flex items-end justify-between gap-4">
-            <h1 className="text-[2.5rem] lg:text-[3.2rem]">{cmp.kind === "their-norm" ? "Their norm vs yours" : "Back home vs here"}</h1>
+            <h1 className="text-[2.5rem] lg:text-[3.2rem]">{COMPARE_LABEL[cmp.kind]}</h1>
             <span className="stat text-[1.6rem] text-accent">{shown}<span className="text-[1rem] text-ink-muted">/{cmp.rows.length}</span></span>
           </div>
           <div key={shown}>

@@ -1,0 +1,42 @@
+{
+  "id": "US-L0-0.2-rp",
+  "packId": "US-L0-0.2",
+  "lens": "US",
+  "level": "L0",
+  "itemId": "0.2",
+  "scene": "the last two minutes of a team call. Four things came up and nobody has claimed any of them. He is already closing his laptop.",
+  "goal": "claim one task with a date, and get a name on the other three.",
+  "persona": "upbeat team lead who hates awkward silences and moves on fast.",
+  "twist": "he says, “Love it. We’ll all pitch in on those.”",
+  "pass": "stops the goodbye once, kindly, and leaves with four names.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Claim",
+      "good": "“I’ve got the first one, Thursday.”",
+      "bands": null
+    },
+    {
+      "area": "Others",
+      "good": "A name on each task",
+      "bands": null
+    },
+    {
+      "area": "Tone",
+      "good": "Quick and friendly, no lecture",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Quick one before we go: who has the other three?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

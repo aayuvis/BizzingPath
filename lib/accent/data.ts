@@ -20,14 +20,25 @@ const Word = z
     fix: z.string(),
     sentence: z.string(),
     /** How it is often heard from each country, and the sound behind it. No `as`: nothing much to change. */
-    heard: z.record(Lens, z.object({ sound: SoundKey, as: z.string().optional() })),
+    heard: z.partialRecord(Lens, z.object({ sound: SoundKey, as: z.string().optional() })),
   })
   .refine((w) => w.phones.length === w.say.length, "a beat without its sounds")
   .refine((w) => w.stress < w.say.length, "stress outside the word");
-export type Word = z.infer<typeof Word>;
-export const Bank = z.object({ sounds: z.array(Sound), order: z.record(Lens, z.array(SoundKey)), words: z.array(Word), pairPhones: z.record(z.string(), z.array(z.string())), watch: z.record(SoundKey, z.array(z.string())) });
+type Heard = { sound: SoundKey; as?: string };
+export type Word = Omit<z.infer<typeof Word>, "heard"> & { heard: Record<Lens, Heard> };
+export const Bank = z.object({ sounds: z.array(Sound), order: z.partialRecord(Lens, z.array(SoundKey)), words: z.array(Word), pairPhones: z.record(z.string(), z.array(z.string())), watch: z.record(SoundKey, z.array(z.string())) });
 
-export const BANK = Bank.parse(raw);
+const bank = Bank.parse(raw);
+/** From the United States: no common slip to show, so a word goes by the sound most others meet in it. */
+const mainSound = (h: Partial<Record<Lens, Heard>>): SoundKey => {
+  const all = Object.values(h).map((x) => x.sound);
+  return all.reduce((a, b) => (all.filter((x) => x === b).length > all.filter((x) => x === a).length ? b : a));
+};
+export const BANK = {
+  ...bank,
+  order: { ...bank.order, US: bank.sounds.map((s) => s.key) } as Record<Lens, SoundKey[]>,
+  words: bank.words.map((w): Word => ({ ...w, heard: { ...w.heard, US: { sound: mainSound(w.heard) } } as Record<Lens, Heard> })),
+};
 
 const Point = z.tuple([z.number(), z.number()]);
 const Pose = z.object({

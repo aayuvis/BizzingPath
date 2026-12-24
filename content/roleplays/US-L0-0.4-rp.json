@@ -1,0 +1,42 @@
+{
+  "id": "US-L0-0.4-rp",
+  "packId": "US-L0-0.4",
+  "lens": "US",
+  "level": "L0",
+  "itemId": "0.4",
+  "scene": "a peer keeps sending you work with missing pieces. You’ve been fixing it quietly for a month. She thinks everything is fine.",
+  "goal": "name the problem, its effect and one fix, without a sandwich.",
+  "persona": "likeable, slightly defensive coworker who does good work when she knows what’s needed.",
+  "twist": "she says, “Wow. Why didn’t you say something earlier?”",
+  "pass": "owns the delay in one sentence and gets back to the fix.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Problem",
+      "good": "One specific thing, no “always”",
+      "bands": null
+    },
+    {
+      "area": "Effect",
+      "good": "What it costs you or the team",
+      "bands": null
+    },
+    {
+      "area": "Fix",
+      "good": "One concrete change",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“You’re right, I should have. Can we try a checklist this week?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

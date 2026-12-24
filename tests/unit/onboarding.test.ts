@@ -11,6 +11,15 @@ const fw = JSON.parse(readFileSync("content/framework.json", "utf8"));
 const items: string[] = fw.items.filter((i: { levelKey: string }) => i.levelKey !== "AD").map((i: { id: string }) => i.id);
 const A = (x: Partial<Answers> = {}): Answers => ({ time: "6to24", role: "ic", issues: [], goal: "land", scenarios: { "0.3": true, "0.6": true, "1.1": true }, ...x });
 
+it("a path with only the ground rules still answers what was picked, and drops nothing", () => {
+  const ground = items.filter((i) => i.startsWith("0."));
+  const right = Object.fromEntries(scenesFor("director").map((s) => [s.item, true]));
+  const p = buildPlan(A({ time: "always", role: "director", issues: ["ramble", "credit"], goal: "pay", scenarios: right }), ground);
+  expect(p.order.slice(0, 3)).toEqual(["0.9", "0.2", "0.10"]);
+  expect(Object.keys(p.reasons)).toHaveLength(3);
+  expect([...p.order].sort()).toEqual([...ground].sort());
+});
+
 describe("config points at real content", () => {
   it("every mapped item exists; the six skills cover each item exactly once", () => {
     for (const x of [...ISSUES, ...GOALS]) for (const id of [...x.items, ...x.lead]) expect(items, id).toContain(id);

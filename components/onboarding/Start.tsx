@@ -66,15 +66,15 @@ export function Start() {
         {Array.from({ length: STEPS }, (_, i) => <span key={i} className={`h-1.5 flex-1 rounded-full ${i <= step ? "bg-accent" : "bg-surface-muted"}`} />)}
       </div>
       <div key={step} className="flex flex-1 flex-col">
-        {step === 0 && <List title="Which country’s work culture do you know best?" options={LENSES.map((l) => ({ id: l, label: LENS_LABEL[l] }))} value={d.lens} onPick={(lens) => { setFailed(false); go({ lens, scenarios: {}, picks: {} }); }} />}
-        {step === 1 && <List title="How long have you worked in the US?" options={TIMES} value={d.time} onPick={(time) => go({ time, goal: undefined })} />}
+        {step === 0 && <List title="Which country’s work culture do you know best?" options={LENSES.map((l) => ({ id: l, label: LENS_LABEL[l] }))} value={d.lens} onPick={(lens) => { setFailed(false); go({ lens, time: undefined, issues: [], scenarios: {}, picks: {} }); }} />}
+        {step === 1 && <List title="How long have you worked in the US?" options={d.lens === "US" ? TIMES.filter((t) => t.id !== "none") : TIMES} value={d.time} onPick={(time) => go({ time, goal: undefined })} />}
         {step === 2 && <List title="Your role today" options={ROLES} value={d.role} onPick={(role) => go({ role, scenarios: {}, picks: {} })} />}
         {step === 3 && (
           <>
             <h1 className="mb-2 text-[2.4rem] lg:text-[3rem]">What’s in your way?</h1>
             <p className="tag mb-5" aria-live="polite">Pick up to {MAX_ISSUES} · {d.issues.length} picked</p>
             <ul className="grid gap-2 sm:grid-cols-2">
-              {ISSUES.map((o) => {
+              {ISSUES.filter((o) => o.id !== "zones" || d.lens !== "US").map((o) => {
                 const on = d.issues.includes(o.id);
                 return (
                   <li key={o.id}>
@@ -173,7 +173,7 @@ function Reveal({ answers, lens, path, level, setLevel, onBack }: { answers: Ans
           <PresenceMap start={pr.start} />
           <p className="mb-6 mt-2 text-center text-[0.85rem] text-ink-muted">An estimate from your answers. Lessons and real use move it.</p>
           <LevelLadder start={rung} now={rung} role={answers.role} items={pr.order} />
-          <div className="mt-5" role="group" aria-label="Where your lessons start">
+          {path.some((p) => p.level !== "L0") && <div className="mt-5" role="group" aria-label="Where your lessons start">
             <p className="tag mb-2">Lessons start at</p>
             <div className="grid grid-cols-5 gap-1.5">
               {([0, 1, 2, 3, 4] as const).map((l) => (
@@ -181,7 +181,7 @@ function Reveal({ answers, lens, path, level, setLevel, onBack }: { answers: Ans
                   className={`min-h-12 rounded-control text-[0.82rem] font-bold ${l === pr.startLevel ? "ring-2 ring-accent" : "bg-surface-muted hover:bg-line"}`}>Level {l}</button>
               ))}
             </div>
-          </div>
+          </div>}
         </section>
         <section>
           <h2 className="mb-3 text-[1.7rem]">Your first three</h2>
@@ -197,6 +197,7 @@ function Reveal({ answers, lens, path, level, setLevel, onBack }: { answers: Ans
             ))}
           </ol>
           <p className="tag mt-4">{path.length} lessons on your path</p>
+          {!path.some((p) => p.level !== "L0") && <p className="mt-2 text-[0.92rem] text-ink-muted">These are the 10 ground rules. The next levels are being written. The films, the full check and the daily cards are open now.</p>}
           <button type="button" onClick={() => { save(); router.push(`/lesson/${first[0].id}`); }} className={buttonClass("primary", "mt-6 w-full")}>Start lesson 1</button>
           <Link href="/today" onClick={save} className={buttonClass("ghost", "mt-1 w-full")}>See my day first</Link>
         </section>

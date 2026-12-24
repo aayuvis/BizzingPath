@@ -3026,5 +3026,97 @@
     "title": "Decode before you judge",
     "flags": [],
     "warnings": 0
+  },
+  {
+    "id": "US-L0-0.1",
+    "lens": "US",
+    "level": "L0",
+    "itemId": "0.1",
+    "title": "Outcomes beat effort",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "US-L0-0.2",
+    "lens": "US",
+    "level": "L0",
+    "itemId": "0.2",
+    "title": "One name on every task",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "US-L0-0.3",
+    "lens": "US",
+    "level": "L0",
+    "itemId": "0.3",
+    "title": "Say what you mean",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "US-L0-0.4",
+    "lens": "US",
+    "level": "L0",
+    "itemId": "0.4",
+    "title": "Direct, but positive",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "US-L0-0.5",
+    "lens": "US",
+    "level": "L0",
+    "itemId": "0.5",
+    "title": "Flat talk, real hierarchy",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "US-L0-0.6",
+    "lens": "US",
+    "level": "L0",
+    "itemId": "0.6",
+    "title": "Show up, speak up",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "US-L0-0.7",
+    "lens": "US",
+    "level": "L0",
+    "itemId": "0.7",
+    "title": "Look the part",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "US-L0-0.8",
+    "lens": "US",
+    "level": "L0",
+    "itemId": "0.8",
+    "title": "Read the room",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "US-L0-0.9",
+    "lens": "US",
+    "level": "L0",
+    "itemId": "0.9",
+    "title": "Write so busy people answer",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "US-L0-0.10",
+    "lens": "US",
+    "level": "L0",
+    "itemId": "0.10",
+    "title": "Know the system",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 0
   }
 ]

@@ -1,0 +1,42 @@
+{
+  "id": "US-L0-0.5-rp",
+  "packId": "US-L0-0.5",
+  "lens": "US",
+  "level": "L0",
+  "itemId": "0.5",
+  "scene": "you’re alone in the elevator with the CEO. Forty seconds, twelve floors. She says hi first.",
+  "goal": "your name, one result, one question. Then let her go.",
+  "persona": "warm, curious CEO who remembers people who say something specific.",
+  "twist": "she asks, “So how’s it really going down there?”",
+  "pass": "gives an honest answer that wouldn’t embarrass your boss.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Intro",
+      "good": "Name and team in one breath",
+      "bands": null
+    },
+    {
+      "area": "Result",
+      "good": "One specific thing",
+      "bands": null
+    },
+    {
+      "area": "Judgment",
+      "good": "Honest, without going around your boss",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Busy and good. Denver’s wait times are down by half. Hiring is the hard part.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

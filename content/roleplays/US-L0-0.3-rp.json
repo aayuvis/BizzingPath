@@ -1,0 +1,42 @@
+{
+  "id": "US-L0-0.3-rp",
+  "packId": "US-L0-0.3",
+  "lens": "US",
+  "level": "L0",
+  "itemId": "0.3",
+  "scene": "Tuesday, 4 p.m. Your manager stops by with “one quick thing” that is two days of work. He is in a good mood.",
+  "goal": "give a clean answer and let him choose what moves.",
+  "persona": "cheerful, fast-talking manager who assumes silence means yes.",
+  "twist": "he says, “You’ll figure it out. You always do.”",
+  "pass": "stays warm and still gets a decision on what moves.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Clean answer",
+      "good": "Yes with a condition, or no with a reason",
+      "bands": null
+    },
+    {
+      "area": "Priority",
+      "good": "Asks what should move",
+      "bands": null
+    },
+    {
+      "area": "Tone",
+      "good": "Warm, no sigh, no apology",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I will. Tell me which one waits: this or the audit?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

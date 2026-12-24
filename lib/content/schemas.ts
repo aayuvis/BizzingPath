@@ -9,7 +9,7 @@
  */
 import { z } from "zod";
 
-export const LENSES = ["IN", "CN", "DE", "JP", "KR"] as const;
+export const LENSES = ["IN", "CN", "DE", "JP", "KR", "US"] as const;
 export const Lens = z.enum(LENSES);
 export type Lens = z.infer<typeof Lens>;
 
@@ -17,7 +17,7 @@ export const LEVELS = ["L0", "L1", "L2", "L3", "L4", "AD"] as const;
 export const LevelKey = z.enum(LEVELS);
 export type LevelKey = z.infer<typeof LevelKey>;
 
-/** Packs expected per level, per lens (BUILD.md §5.6). */
+/** Packs in a level (BUILD.md §5.6). */
 export const EXPECTED_PER_LEVEL: Record<LevelKey, number> = {
   L0: 10,
   L1: 12,
@@ -26,6 +26,10 @@ export const EXPECTED_PER_LEVEL: Record<LevelKey, number> = {
   L4: 12,
   AD: 8,
 };
+/** Levels written so far. The United States (the owner, 24 Dec 2026) starts with the ground rules; add a level here when its file is in docs/. */
+export const writtenFor = (lens: Lens): readonly LevelKey[] => (lens === "US" ? ["L0"] : LEVELS);
+export const expected = (lens: Lens, level: LevelKey) => (writtenFor(lens).includes(level) ? EXPECTED_PER_LEVEL[level] : 0);
+export const EXPECTED_TOTAL = LENSES.reduce((n, l) => n + LEVELS.reduce((m, k) => m + expected(l, k), 0), 0);
 
 export const PILLARS = ["Clarity", "Power", "Network", "Execution", "Strategy"] as const;
 export const Pillar = z.enum(PILLARS);
@@ -73,7 +77,7 @@ export const FrameworkItem = z.object({
   order: z.number().int(),
   pillar: Pillar.optional(),
   meaning: z.string().optional(),
-  bridge: z.record(Lens, z.string()).optional(),
+  bridge: z.partialRecord(Lens, z.string()).optional(),
   skills: z.array(z.string()).min(1),
   signatureRoleplay: z.string(),
   tool: z.string().optional(),
@@ -133,7 +137,7 @@ export const Card = z.object({
 });
 
 export const Compare = z.object({
-  kind: z.enum(["back-home", "their-norm"]),
+  kind: z.enum(["back-home", "their-norm", "told"]),
   columns: z.array(z.string()).min(2),
   rows: z.array(z.array(z.string())).min(1),
 });
@@ -220,7 +224,7 @@ export const Checkpoint = z.object({
 
 export const LessonPack = z
   .object({
-    id: z.string().regex(/^(IN|CN|DE|JP|KR)-(L[0-4]|AD)-(\d\.\d{1,2}|A\d)$/),
+    id: z.string().regex(/^(IN|CN|DE|JP|KR|US)-(L[0-4]|AD)-(\d\.\d{1,2}|A\d)$/),
     lens: Lens,
     level: LevelKey,
     itemId: z.string(),

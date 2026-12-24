@@ -15,7 +15,7 @@ export interface PackDraft {
   meta: Record<string, unknown> & { extra: Record<string, string> };
   hook: { quote: string | null; prompt: string | null; buttons: string[] };
   cards: CardDraft[];
-  compare: { kind: "back-home" | "their-norm"; columns: string[]; rows: string[][] } | null;
+  compare: { kind: "back-home" | "their-norm" | "told"; columns: string[]; rows: string[][] } | null;
   phrasesHeading: string;
   phrases: { text: string; note: string | null }[];
   beforeAfter: { before: string; after: string; note: string | null }[];
@@ -274,7 +274,7 @@ function parseCards(blocks: Block[], ctx: Ctx): CardDraft[] {
   return cards;
 }
 
-function parseCompare(blocks: Block[], ctx: Ctx, kind: "back-home" | "their-norm", section: string) {
+function parseCompare(blocks: Block[], ctx: Ctx, kind: "back-home" | "their-norm" | "told", section: string) {
   let compare: PackDraft["compare"] = null;
   for (const b of blocks) {
     if (b.type === "table" && !compare) {
@@ -757,6 +757,9 @@ export function parsePack(input: PackInput): ParseResult {
     } else if (hk === "their norm vs yours") {
       once("compare");
       draft.compare = parseCompare(blocks, ctx, "their-norm", h);
+    } else if (hk === "what you're told vs what works") {
+      once("compare");
+      draft.compare = parseCompare(blocks, ctx, "told", h);
     } else if (hk.startsWith("phrase bank")) {
       once("phrases");
       draft.phrasesHeading = h;

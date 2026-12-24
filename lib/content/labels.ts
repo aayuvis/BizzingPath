@@ -10,4 +10,7 @@ export const LEVEL_LABEL: Record<LevelKey, string> = {
   AD: "American door",
 };
 
-export const LENS_LABEL = { IN: "India", CN: "China", DE: "Germany", JP: "Japan", KR: "South Korea" } as const;
+export const LENS_LABEL = { IN: "India", CN: "China", DE: "Germany", JP: "Japan", KR: "South Korea", US: "United States" } as const;
+
+/** The comparison screen. People who grew up here have no "back home": they have what they were told. */
+export const COMPARE_LABEL = { "back-home": "Back home vs here", "their-norm": "Their norm vs yours", told: "What you’re told vs what works" } as const;

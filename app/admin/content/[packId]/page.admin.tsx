@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
+import { COMPARE_LABEL } from "@/lib/content/labels";
 import { loadPack, loadFramework, loadIndex, LENS_LABEL, LEVEL_LABEL } from "@/lib/content/load";
 import { Inline } from "@/components/content/Inline";
 import { FlagChip } from "@/components/admin/FlagChip";
@@ -193,7 +194,7 @@ async function PackView({ params }: { params: Promise<{ packId: string }> }) {
           </ol>
         </Section>
 
-        <Section title={p.compare?.kind === "their-norm" ? "Their norm vs yours" : "Back home vs here"}>
+        <Section title={COMPARE_LABEL[p.compare?.kind ?? "back-home"]}>
           {p.compare ? <TableView t={p.compare} /> : <Muted>None in the doc (compare = null).</Muted>}
         </Section>
 

@@ -173,7 +173,7 @@ export function parseFramework(md: string): FrameworkParse {
       if (extra && extra.title && extra.title !== title)
         warnings.push(`Framework ${id}: v2 title "${title}" vs bridge table "${extra.title}"`);
       const bridgeLines = extra?.bridge;
-      if (bridgeLines && Object.keys(bridgeLines).length !== LENSES.length)
+      if (bridgeLines && Object.keys(bridgeLines).length !== LENSES.length - 1) // none for the United States: nothing to bridge
         warnings.push(`Framework ${id}: ${Object.keys(bridgeLines).length} bridge lines`);
       const item: Record<string, unknown> = {
         id,

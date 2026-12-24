@@ -16,7 +16,8 @@ import {
   PackIndex,
   LENSES,
   LEVELS,
-  EXPECTED_PER_LEVEL,
+  EXPECTED_TOTAL,
+  expected,
 } from "../lib/content/schemas";
 
 const ROOT = join(__dirname, "..");
@@ -37,8 +38,8 @@ for (const lens of LENSES) {
   for (const level of LEVELS) {
     const dir = join(C, "packs", lens, level);
     const files = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".json")) : [];
-    if (files.length !== EXPECTED_PER_LEVEL[level])
-      errors.push(`${lens} ${level}: ${files.length} packs, expected ${EXPECTED_PER_LEVEL[level]}`);
+    if (files.length !== expected(lens, level))
+      errors.push(`${lens} ${level}: ${files.length} packs, expected ${expected(lens, level)}`);
     for (const f of files) {
       total++;
       const raw = read(join(dir, f));
@@ -71,7 +72,7 @@ for (const lens of LENSES) {
     }
   }
 }
-if (total !== 320) errors.push(`${total} packs, expected 320`);
+if (total !== EXPECTED_TOTAL) errors.push(`${total} packs, expected ${EXPECTED_TOTAL}`);
 
 // index
 const idx = PackIndex.safeParse(read(join(C, "index.json")));
@@ -96,4 +97,4 @@ if (errors.length) {
   for (const e of errors.slice(0, 50)) console.error(`  - ${e}`);
   process.exit(1);
 }
-console.log(`✓ content valid: ${total} packs (64 × 5 lenses), ${items.size} framework items, no drift from docs/`);
+console.log(`✓ content valid: ${total} packs, ${items.size} framework items, no drift from docs/`);

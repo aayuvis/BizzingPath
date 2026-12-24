@@ -1,0 +1,327 @@
+{
+  "id": "US-L0-0.5",
+  "lens": "US",
+  "level": "L0",
+  "itemId": "0.5",
+  "title": "Flat talk, real hierarchy",
+  "meta": {
+    "extra": {},
+    "level": "0 Landing",
+    "item": "0.5 Flat talk, real hierarchy",
+    "itemLabel": "Rule",
+    "time": "9 minutes + role-play",
+    "lens": "United States",
+    "unlocks": "60 seconds with the CEO role-play; Name card",
+    "score": "First names, one clear point, respect for who decides, no groveling, no oversharing"
+  },
+  "hook": {
+    "quote": "The CEO wears sneakers, goes by “Jen” and says her door is always open. So you walk in and tell her your boss’s plan won’t work. By lunch your boss knows. The door was open. You weren’t supposed to walk through it like that.",
+    "prompt": "How do you feel around very senior people?",
+    "buttons": [
+      "Nervous",
+      "Relaxed",
+      "I avoid them"
+    ]
+  },
+  "cards": [
+    {
+      "id": "US-L0-0.5-c1",
+      "n": 1,
+      "label": "Card 1: Casual is a style. Power is still power.",
+      "title": "Casual is a style. Power is still power.",
+      "body": [
+        "First names, jokes and hoodies are how American offices talk. They are not how they decide. One person signs off on your budget, your raise and your next job. Know who."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L0-0.5-c2",
+      "n": 2,
+      "label": "Card 2: “My door is always open” has a hallway.",
+      "title": "“My door is always open” has a hallway.",
+      "body": [
+        "Senior people mean it. They still expect your boss to hear it first. Before you go up, tell your boss: “I’d like to run this by Jen. Okay with you?”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L0-0.5-c3",
+      "n": 3,
+      "label": "Card 3: You don’t need “sir.”",
+      "title": "You don’t need “sir.”",
+      "body": [
+        "If you were raised on sir and ma’am, or served in uniform, it’s a habit to be proud of. In most offices it makes people feel old. Use the first name and keep the respect in how prepared you are."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L0-0.5-c4",
+      "n": 4,
+      "label": "Card 4: Don’t shrink, and don’t get too comfortable.",
+      "title": "Don’t shrink, and don’t get too comfortable.",
+      "body": [
+        "Two traps. Shrinking: “Sorry to bother you, I know you’re busy.” Too comfortable: complaining about your weekend to the vice president. The middle is friendly, brief and useful."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L0-0.5-c5",
+      "n": 5,
+      "label": "Card 5: The five people who matter.",
+      "title": "The five people who matter.",
+      "body": [
+        "Your boss. Your boss’s boss. The person who runs the budget. The person everyone asks before deciding. The assistant who controls the calendar. Learn their names and what each one needs."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L0-0.5-c6",
+      "n": 6,
+      "label": "Card 6: Sixty seconds in the elevator.",
+      "title": "Sixty seconds in the elevator.",
+      "body": [
+        "Who you are, what you’re working on, why it matters to them. “Hi Jen, I’m Dani, on the service team. We just cut wait times in half in Denver.” Then ask one question and stop."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "told",
+    "columns": [
+      "What you’re told",
+      "What works"
+    ],
+    "rows": [
+      [
+        "We’re like a family here",
+        "It’s a company, and someone decides"
+      ],
+      [
+        "My door is always open",
+        "Tell your boss before you walk in"
+      ],
+      [
+        "Respect means “sir”",
+        "Respect means being prepared"
+      ],
+      [
+        "Titles don’t matter",
+        "Know who signs off"
+      ],
+      [
+        "Don’t bother important people",
+        "One useful minute is welcome"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "I’d like to run this by Jen. Okay with you?",
+      "note": null
+    },
+    {
+      "text": "Hi Jen, I’m Dani, on the service team.",
+      "note": null
+    },
+    {
+      "text": "Who makes the final call on this?",
+      "note": null
+    },
+    {
+      "text": "Two minutes, one question. Is now okay?",
+      "note": null
+    },
+    {
+      "text": "I see it differently, and it’s your call.",
+      "note": null
+    },
+    {
+      "text": "What are you watching most closely this quarter?",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "“Sorry to bother you, sir, I know you’re super busy.”",
+      "after": "“Hi Dave. One question, two minutes. Is now okay?”",
+      "note": null
+    },
+    {
+      "before": "Goes straight to the CEO with a problem.",
+      "after": "“I’d like to take this to Jen. Do you want to come, or shall I go?”",
+      "note": null
+    },
+    {
+      "before": "“So who’s, like, in charge of this?”",
+      "after": "“Who makes the final call on this?”",
+      "note": null
+    },
+    {
+      "before": "Rides up with the CEO and studies the floor numbers.",
+      "after": "“Hi Jen, I’m Dani. We just cut wait times in half in Denver.”",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Danielle and “ma’am”",
+    "body": [
+      "Danielle spent eight years in the Navy before she joined a software company in San Diego. She stood when the vice president walked in. She called her ma’am. The vice president was kind about it, and a little uncomfortable. Danielle also did something rare: she always knew who decided. In her second month the team argued for a week about a tool. Danielle asked, “Who makes the final call on this?” The room went quiet, because nobody knew. They found out, and the decision took a day. She dropped the ma’am. She kept the question."
+    ],
+    "lesson": "the words are casual. The chain is real. Learn both.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "US-L0-0.5-q1",
+      "kind": "mcq",
+      "question": "The CEO says her door is always open. You have a worry about your boss’s plan. What do you do first?",
+      "options": [
+        "Talk to your boss",
+        "Walk in, she invited you",
+        "Email her and copy your boss"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "US-L0-0.5-q2",
+      "kind": "mcq",
+      "question": "You meet a senior VP in the elevator. What do you do?",
+      "options": [
+        "Nod and check your phone",
+        "Say your name, your work and one result",
+        "Tell her what’s broken in the company"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "US-L0-0.5-q3",
+      "kind": "mcq",
+      "question": "You were raised to say “sir.” What works in most offices?",
+      "options": [
+        "“Sir,” until he corrects you or laughs about it",
+        "His first name, and good preparation"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "US-L0-0.5-q4",
+      "kind": "mcq",
+      "question": "Your team has argued about a choice for a week. What do you ask?",
+      "options": [
+        "“Can we all just agree?”",
+        "“Should we take a vote?”",
+        "“Who makes the final call on this?”"
+      ],
+      "answerIndex": 2,
+      "why": null
+    },
+    {
+      "id": "US-L0-0.5-q5",
+      "kind": "mcq",
+      "question": "You disagree with your boss. She has heard you out and decided. What do you say?",
+      "options": [
+        "“I see it differently, and I’m on board.”",
+        "“Fine,” and then tell the team it’s a mistake"
+      ],
+      "answerIndex": 0,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "US-L0-0.5-rp",
+    "packId": "US-L0-0.5",
+    "lens": "US",
+    "level": "L0",
+    "itemId": "0.5",
+    "scene": "you’re alone in the elevator with the CEO. Forty seconds, twelve floors. She says hi first.",
+    "goal": "your name, one result, one question. Then let her go.",
+    "persona": "warm, curious CEO who remembers people who say something specific.",
+    "twist": "she asks, “So how’s it really going down there?”",
+    "pass": "gives an honest answer that wouldn’t embarrass your boss.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Intro",
+        "good": "Name and team in one breath",
+        "bands": null
+      },
+      {
+        "area": "Result",
+        "good": "One specific thing",
+        "bands": null
+      },
+      {
+        "area": "Judgment",
+        "good": "Honest, without going around your boss",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“Busy and good. Denver’s wait times are down by half. Hiring is the hard part.”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Say your 60-second intro out loud. Then cut it to 30.",
+    "Write down the five people who matter for your work.",
+    "Send one message to someone senior with no “sorry” in it."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Find out who makes the final call on your most important project. Ask, don’t guess."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "Do you know who decides your budget, your raise and your next role?",
+    "scale": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "scaleFromContent": false,
+    "proof": "three names written down.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/US/US-L0.md",
+    "headingLine": 499,
+    "heading": "Lesson 0.5: Flat talk, real hierarchy",
+    "v1Number": null
+  },
+  "flags": []
+}

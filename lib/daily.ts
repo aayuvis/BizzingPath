@@ -78,4 +78,7 @@ export function beatsOf(body: string[]): string[] {
 }
 
 /** Lines at your own height: Levels 2–4 for people who lead, Levels 0–2 for everyone else. */
-export const poolFor = (path: LessonPack[], rung: number) => path.filter((p) => (rung > 2 ? p.level >= "L2" : p.level <= "L2"));
+export const poolFor = (path: LessonPack[], rung: number) => {
+  const mine = path.filter((p) => (rung > 2 ? p.level >= "L2" : p.level <= "L2"));
+  return mine.length ? mine : path; // a lens whose higher levels aren't written yet
+};

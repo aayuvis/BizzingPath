@@ -1,0 +1,42 @@
+{
+  "id": "US-L0-0.9-rp",
+  "packId": "US-L0-0.9",
+  "lens": "US",
+  "level": "L0",
+  "itemId": "0.9",
+  "scene": "a client asks if the project will finish on time. It will be a week late. She is reading on her phone in a taxi.",
+  "goal": "a five-line reply: answer, reason, fix, next step.",
+  "persona": "busy client who can take bad news and hates surprises.",
+  "twist": "she writes back, “A week? What happened?”",
+  "pass": "one honest sentence, one fix and one date.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Line 1",
+      "good": "The answer: one week late",
+      "bands": null
+    },
+    {
+      "area": "Length",
+      "good": "Five lines or fewer",
+      "bands": null
+    },
+    {
+      "area": "Tone",
+      "good": "No groveling, no blaming",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“A part failed testing. The new one arrives Monday, and we finish on the 21st.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

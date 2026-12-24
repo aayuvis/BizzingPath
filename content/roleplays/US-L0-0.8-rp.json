@@ -1,0 +1,42 @@
+{
+  "id": "US-L0-0.8-rp",
+  "packId": "US-L0-0.8",
+  "lens": "US",
+  "level": "L0",
+  "itemId": "0.8",
+  "scene": "Monday, 8:50 a.m., the coffee line. He is a senior colleague you’ve never really talked to. He just got back from a ski trip.",
+  "goal": "two minutes of ask, share, ask, and a clean exit.",
+  "persona": "friendly senior colleague who likes people who are easy to talk to.",
+  "twist": "he asks, “So where do you usually ski?”",
+  "pass": "answers honestly in one sentence and turns it back to him.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Ask",
+      "good": "An easy, open question",
+      "bands": null
+    },
+    {
+      "area": "Share",
+      "good": "One real sentence",
+      "bands": null
+    },
+    {
+      "area": "Follow-up",
+      "good": "About something he said",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I’ve never been. What should a beginner know?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

@@ -15,7 +15,7 @@ export const loadFramework = cache(() => Framework.parse(readJson("framework.jso
 
 export const loadIndex = cache(() => PackIndex.parse(readJson("index.json")));
 
-export const PACK_ID = /^(IN|CN|DE|JP|KR)-(L[0-4]|AD)-(\d\.\d{1,2}|A\d)$/;
+export const PACK_ID = /^(IN|CN|DE|JP|KR|US)-(L[0-4]|AD)-(\d\.\d{1,2}|A\d)$/;
 
 export const loadPack = cache((id: string) => {
   const m = PACK_ID.exec(id);

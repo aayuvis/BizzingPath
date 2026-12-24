@@ -55,7 +55,7 @@ export const SECTION: Record<Step["kind"], string> = {
   private: "Said privately",
   hook: "Start",
   card: "Lesson",
-  compare: "Back home vs here",
+  compare: "Side by side",
   phrases: "Phrases",
   beforeAfter: "Your call",
   story: "Story",

@@ -9,6 +9,7 @@ export const DEFAULTS = [
   "lens.DE",
   "lens.JP",
   "lens.KR",
+  "lens.US",
   "level.0",
   "level.1",
   "level.2",

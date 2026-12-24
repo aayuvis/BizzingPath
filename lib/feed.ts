@@ -95,11 +95,13 @@ export function poolsOf(path: LessonPack[], films: FeedFilm[]): Pools {
   });
   // what not to ask at work stays in its own deck when it names a subject the daily cards leave alone
   const { office, ref, sport, chat, flip, push, finish, avoid } = Object.fromEntries(Object.entries(refPools()).map(([k, v]) => [k, v.filter((c) => !OFF.test(JSON.stringify(c)))])) as Pools;
+  // Someone who grew up here doesn't need the pronunciation cards: two more kinds of office talk instead
+  const grewUpHere = path[0]?.lens === "US";
   return {
     pair: mixed(pair as Card[]),
     quiz: mixed(quiz),
-    word: mixed(BANK.words.map((word): Card => ({ id: `word:${word.word}`, kind: "word", word }))),
-    ear: mixed(BANK.sounds.flatMap((s) => s.pairs).map((p): Card => ({ id: `ear:${p[0]}/${p[1]}`, kind: "ear", pair: [p[0], p[1]], said: (hash(p.join()) % 2) as 0 | 1 }))),
+    word: grewUpHere ? mixed([...office, ...push]) : mixed(BANK.words.map((word): Card => ({ id: `word:${word.word}`, kind: "word", word }))),
+    ear: grewUpHere ? mixed([...chat, ...finish]) : mixed(BANK.sounds.flatMap((s) => s.pairs).map((p): Card => ({ id: `ear:${p[0]}/${p[1]}`, kind: "ear", pair: [p[0], p[1]], said: (hash(p.join()) % 2) as 0 | 1 }))),
     echo: mixed(said.filter((x) => x.i % 2 === 0).map((x): Card => ({ id: `echo:${x.packId}:${x.i}`, kind: "echo", packId: x.packId, text: x.text }))),
     line: mixed(said.filter((x) => x.i % 2 === 1).map((x): Card => ({ id: `line:${x.packId}:${x.i}`, kind: "line", packId: x.packId, text: x.text }))),
     act: mixed([...talk, ...region]),

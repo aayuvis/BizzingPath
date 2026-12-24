@@ -20,6 +20,9 @@ import {
   LENSES,
   LEVELS,
   EXPECTED_PER_LEVEL,
+  EXPECTED_TOTAL,
+  expected,
+  writtenFor,
   FLAG_KINDS,
   type Lens,
   type LevelKey,
@@ -76,7 +79,7 @@ export function convert(): ConvertResult {
 
   // ── packs
   for (const lens of LENSES) {
-    for (const level of LEVELS) {
+    for (const level of writtenFor(lens)) {
       const rel = `docs/lessons/${lens}/${lens}-${level}.md`;
       const path = join(ROOT, rel);
       if (!existsSync(path)) {
@@ -190,9 +193,9 @@ export function convert(): ConvertResult {
   }
   for (const lens of LENSES)
     for (const level of LEVELS)
-      if (counts[lens][level] !== EXPECTED_PER_LEVEL[level])
-        errors.push(`count ${lens} ${level}: ${counts[lens][level]}, expected ${EXPECTED_PER_LEVEL[level]}`);
-  if (packs.length !== 320) errors.push(`total packs ${packs.length}, expected 320`);
+      if (counts[lens][level] !== expected(lens, level))
+        errors.push(`count ${lens} ${level}: ${counts[lens][level]}, expected ${expected(lens, level)}`);
+  if (packs.length !== EXPECTED_TOTAL) errors.push(`total packs ${packs.length}, expected ${EXPECTED_TOTAL}`);
 
   const report = buildReport({ counts, packs, perPack, errors, ignored, fwWarnings: fw.warnings, fwCount: fw.framework.items.length });
   files.set("_report.md", report);
@@ -223,7 +226,8 @@ function buildReport(a: {
   for (const lens of LENSES) {
     const row = LEVELS.map((lv) => {
       const n = a.counts[lens][lv];
-      return n === EXPECTED_PER_LEVEL[lv] ? String(n) : `**${n}** (want ${EXPECTED_PER_LEVEL[lv]})`;
+      const want = expected(lens, lv);
+      return n !== want ? `**${n}** (want ${want})` : want ? String(n) : "not written";
     });
     L.push(`| ${lens} | ${row.join(" | ")} | ${LEVELS.reduce((s, lv) => s + a.counts[lens][lv], 0)} |`);
   }

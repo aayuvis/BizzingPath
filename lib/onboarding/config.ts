@@ -38,6 +38,8 @@ export const ISSUES = [
   { id: "small-talk", label: "Small talk is hard work", items: ["0.8", "2.6"], lead: ["3.6", "3.7"] },
   { id: "zones", label: "Late-night calls with my home country", items: ["1.11", "1.10"], lead: ["3.11", "3.9"] },
 ] as const;
+/** The ground rule closest to each situation or goal, for a path that has only the ground rules so far. */
+export const GROUND: Record<string, string> = { credit: "0.2", "passed-over": "0.1", ramble: "0.9", promoted: "0.1", lead: "0.2", pay: "0.10" };
 export type IssueId = (typeof ISSUES)[number]["id"];
 export const MAX_ISSUES = 3;
 
