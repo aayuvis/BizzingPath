@@ -1,15 +1,20 @@
 "use client";
 /** The cartoons: a row of them, and one played on the whole screen. Made by tools/toon. */
 import { useEffect, useRef, useState } from "react";
-import { Play, X } from "lucide-react";
+import Link from "next/link";
+import { Check, Play, X } from "lucide-react";
 import { asset } from "@/lib/base";
 import type { ToonInfo } from "@/lib/feed";
 import { Share } from "./Share";
 
+/** The lesson a video belongs to, at your place in it. */
+export interface LessonLink { href: string; title: string }
+export type LessonOf = (video: string) => LessonLink | undefined;
+
 /** What the section is called. Never "cartoons" on screen. */
 export const TOONS = "Well, That Was Awkward";
 
-export function Toons({ toons, first }: { toons: ToonInfo[]; /** the one a shared link opens */ first?: string }) {
+export function Toons({ toons, first, seen = {}, onSeen, lesson }: { toons: ToonInfo[]; /** the one a shared link opens */ first?: string; seen?: Record<string, number>; onSeen?: (id: string) => void; lesson?: LessonOf }) {
   const [open, setOpen] = useState(() => toons.findIndex((t) => t.id === first));
   const cards = useRef<(HTMLButtonElement | null)[]>([]);
   const close = () => { const card = cards.current[open]; setOpen(-1); requestAnimationFrame(() => card?.focus()); }; // once the page behind is live again
@@ -26,17 +31,17 @@ export function Toons({ toons, first }: { toons: ToonInfo[]; /** the one a share
                 <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-night via-night/10 to-transparent" />
                 <span className="absolute inset-x-4 bottom-4 block font-display text-[1.75rem] font-bold uppercase leading-[0.95]">{t.title}</span>
               </span>
-              <span className="tnum mt-2 block text-[0.95rem] text-ink-muted">{Math.round(t.dur / 60)} min</span>
+              <span className="tnum mt-2 flex items-center gap-1.5 text-[0.95rem] text-ink-muted">{seen[t.id] && <Check size={16} className="text-accent" aria-label="Seen" />}{Math.round(t.dur / 60)} min</span>
             </button>
           </li>
         ))}
       </ul>
-      {toons[open] && <Player key={open} toon={toons[open]} next={toons[(open + 1) % toons.length]} onNext={() => setOpen((open + 1) % toons.length)} onClose={close} />}
+      {toons[open] && <ToonPlayer key={open} toon={toons[open]} onSeen={() => onSeen?.(toons[open].id)} lesson={lesson?.(toons[open].id)} next={toons[(open + 1) % toons.length]} onNext={() => setOpen((open + 1) % toons.length)} onClose={close} />}
     </section>
   );
 }
 
-function Player({ toon, next, onNext, onClose }: { toon: ToonInfo; next: ToonInfo; onNext: () => void; onClose: () => void }) {
+export function ToonPlayer({ toon, next, back, lesson, onNext, onSeen, onClose }: { toon: ToonInfo; next?: ToonInfo; /** a button that says where closing leads */ back?: string; lesson?: LessonLink; onNext?: () => void; onSeen?: () => void; onClose: () => void }) {
   const box = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const d = box.current!;
@@ -50,9 +55,11 @@ function Player({ toon, next, onNext, onClose }: { toon: ToonInfo; next: ToonInf
           <button type="button" onClick={onClose} aria-label="Close" className="grid size-12 shrink-0 place-items-center rounded-full bg-surface-muted"><X size={24} aria-hidden /></button>
           <h2 className="font-display text-[1.6rem] font-bold uppercase leading-none">{toon.title}</h2>
         </div>
-        <video src={asset(`/watch/clip/${toon.id}.mp4`)} poster={asset(`/watch/img/${toon.poster}.webp`)} controls playsInline preload="auto" aria-label={toon.title} className="min-h-0 w-full flex-1 object-contain" />
+        <video src={asset(`/watch/clip/${toon.id}.mp4`)} poster={asset(`/watch/img/${toon.poster}.webp`)} controls playsInline preload="auto" onEnded={onSeen} aria-label={toon.title} className="min-h-0 w-full flex-1 object-contain" />
         <div className="flex flex-wrap justify-center gap-3">
-          <button type="button" onClick={onNext} className="inline-flex min-h-14 items-center gap-3 rounded-control bg-accent px-6 text-left font-bold text-accent-ink"><Play size={20} fill="currentColor" aria-hidden />{next.title}</button>
+          {back && <button type="button" onClick={onClose} className="min-h-14 rounded-control bg-accent px-6 font-bold text-accent-ink">{back}</button>}
+          {next && <button type="button" onClick={onNext} className="inline-flex min-h-14 items-center gap-3 rounded-control bg-accent px-6 text-left font-bold text-accent-ink"><Play size={20} fill="currentColor" aria-hidden />{next.title}</button>}
+          {lesson && <Link href={lesson.href} className="inline-flex min-h-14 items-center rounded-control bg-surface-muted px-6 font-bold">Lesson: {lesson.title}</Link>}
           <Share film={toon} label="Share" />
         </div>
       </div>

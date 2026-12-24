@@ -1,5 +1,7 @@
 import { LessonPlayer } from "@/components/lesson/LessonPlayer";
 import { LEVEL_LABEL, loadFramework, loadPack, loadPath } from "@/lib/content/load";
+import { films, toons } from "@/lib/films";
+import { videosFor } from "@/lib/watch";
 import { LENSES } from "@/lib/content/schemas";
 
 export const dynamicParams = false;
@@ -19,6 +21,7 @@ export default async function LessonPage({ params }: { params: Promise<{ packId:
   return (
     <LessonPlayer
       pack={pack}
+      videos={{ films: videosFor(pack.itemId, films()), toons: videosFor(pack.itemId, toons()) }}
       meta={{
         itemNoun: item?.itemNoun ?? "Lesson",
         levelLabel: LEVEL_LABEL[pack.level],

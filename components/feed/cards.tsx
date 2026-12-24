@@ -12,7 +12,7 @@ import { said } from "@/lib/accent/plan";
 import { asset } from "@/lib/base";
 import { LENS_LABEL } from "@/lib/content/labels";
 import type { Card, Mark } from "@/lib/feed";
-import { saveAccent, togglePhrase, useKey, type SavedPhrase } from "@/lib/lesson/state";
+import { markToon, saveAccent, togglePhrase, useKey, type SavedPhrase } from "@/lib/lesson/state";
 import { plain, speak, stopSpeaking } from "@/lib/speech/device";
 import { useLens } from "@/lib/store";
 import { dayNumber } from "@/lib/today";
@@ -317,7 +317,7 @@ function Clip({ card, live, onMark, onNext }: P<"clip" | "film">) {
   return (
     <div className="h-full bg-night">
       <h2 className="sr-only">{card.film.title}</h2>
-      <video ref={v} src={asset(`/watch/clip/${card.film.id}.mp4`)} poster={asset(`/watch/img/${card.film.poster}.webp`)} playsInline preload="auto" aria-label={`Short film: ${card.film.title}`} onPlay={() => setStill(false)} onPause={() => setStill(true)} onTimeUpdate={(e) => setAt(e.currentTarget.currentTime / (e.currentTarget.duration || 1))} onEnded={() => onMark(2)} onClick={(e) => (e.currentTarget.paused ? void e.currentTarget.play().catch(() => {}) : e.currentTarget.pause())} className="h-full w-full object-contain object-top" />
+      <video ref={v} src={asset(`/watch/clip/${card.film.id}.mp4`)} poster={asset(`/watch/img/${card.film.poster}.webp`)} playsInline preload="auto" aria-label={`Short film: ${card.film.title}`} onPlay={() => setStill(false)} onPause={() => setStill(true)} onTimeUpdate={(e) => setAt(e.currentTarget.currentTime / (e.currentTarget.duration || 1))} onEnded={() => { if (card.film.id.startsWith("toon-")) markToon(card.film.id); onMark(2); }} onClick={(e) => (e.currentTarget.paused ? void e.currentTarget.play().catch(() => {}) : e.currentTarget.pause())} className="h-full w-full object-contain object-top" />
       {still && <button type="button" data-key=" " onClick={() => void v.current!.play().catch(() => {})} aria-label="Play" className="absolute left-1/2 top-[42%] grid size-24 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-accent text-accent-ink"><Play size={38} fill="currentColor" className="ml-1.5" aria-hidden /></button>}
       <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-night from-75% to-transparent px-6 pb-6 pt-8">
         <div className="mb-3 h-1 rounded-full bg-ink/25"><span className="block h-full rounded-full bg-accent" style={{ width: `${at * 100}%` }} /></div>

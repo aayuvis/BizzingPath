@@ -10,7 +10,7 @@ describe("founders' notes", () => {
     for (const n of NOTES) {
       expect(!!n.item !== !!n.href, n.id).toBe(true);
       if (n.item) expect(items, n.id).toContain(n.item);
-      if (n.href) expect(existsSync(`app/(app)${n.href.to}/page.tsx`), n.id).toBe(true);
+      if (n.href) expect(existsSync(`app/(app)${n.href.to}/page.tsx`) || existsSync(`app${n.href.to}/page.tsx`), n.id).toBe(true);
     }
   });
   it("never names an employer, a colleague's job or an HR matter: this is public", () => {

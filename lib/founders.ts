@@ -25,6 +25,13 @@ export const FOUNDERS: Founder[] = [
     route: ["India", "Germany", "California"],
     notes: [
       {
+        id: "feed-your-learning-soul",
+        title: "Feed your learning soul",
+        quote: ["In today’s information-packed, busy and uncertain world, we as professionals often forget to feed our learning soul.", "Working the mind is the same as working the body. Daily habits show small improvements in a short time. Stacked over a month, three months and a year, they give significant gains.", "Micro information that gives you a kick, but compounds through repetition. Five minutes a day, over 200 days."],
+        tryThis: "Pick one five-minute slot you already have: the coffee, the train, the parking lot. Use the same one tomorrow.",
+        href: { to: "/daily", label: "Today’s cards" },
+      },
+      {
         id: "catch-up-sometime",
         title: "“We should catch up sometime”",
         quote: ["When I came here, people were overly friendly, and I mistook their friendliness as being authentic.", "When they said we should catch up sometime, they didn’t really mean that. They just were being friendly."],

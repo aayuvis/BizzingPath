@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Star, Volume2 } from "lucide-react";
 import { Inline } from "@/components/content/Inline";
+import { CheckCard } from "@/components/check/CheckCard";
 import { PresencePanel } from "@/components/presence/PresenceMap";
 import { Card } from "@/components/shell/Page";
 import { buttonClass } from "@/components/ui/Button";
@@ -22,6 +23,7 @@ export function MeView() {
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:items-start">
       <div className="flex min-w-0 flex-col gap-4">
         <PresencePanel items={s.ready ? s.path.map((p) => p.itemId) : []} />
+        <CheckCard />
         {profile && <Link href="/start" className={buttonClass("secondary", "w-full")}>Redo my start</Link>}
       </div>
       <div className="flex min-w-0 flex-col gap-4">

@@ -1,5 +1,5 @@
 /** Placement and curriculum (BUILD.md §6.3). Pure; every row is unit-tested. */
-import { goalLabel, GOALS, ISSUES, type GoalId, type IssueId, type RoleId, type TimeId } from "./config";
+import { goalLabel, GOALS, ISSUES, settled, type GoalId, type IssueId, type RoleId, type TimeId } from "./config";
 
 export type StartLevel = 0 | 1 | 2 | 3 | 4;
 export interface Answers {
@@ -31,7 +31,7 @@ export function place(a: Answers): Placement {
     first: first ?? weak[0] ?? null,
     refreshers: refreshers || over,
   });
-  if (a.role !== "ic") return mk(a.role === "exec" ? 4 : 3, null, a.time !== "2plus");
+  if (a.role !== "ic") return mk(a.role === "exec" ? 4 : 3, null, !settled(a.time));
   if (a.time === "none" || a.time === "lt6m") return mk(0, "0.1");
   if (a.time === "6to24") return mk(0, l0Gaps[0] ?? null);
   return mk(a.goal === "promoted" || a.goal === "pay" ? 2 : 1, null);

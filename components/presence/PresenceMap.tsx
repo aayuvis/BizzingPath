@@ -2,7 +2,9 @@
 import Link from "next/link";
 import { ALL_ITEMS, AXES, type RoleId } from "@/lib/onboarding/config";
 import { rungOf } from "@/lib/onboarding/placement";
-import { axisShare, levelNow, nowShape, topFor, type Shape } from "@/lib/presence";
+import { overall } from "@/lib/check";
+import { levelNow, type Shape } from "@/lib/presence";
+import { useRating } from "@/lib/useRating";
 import { useEvidence, useProfile } from "@/lib/profile";
 import { usePath } from "@/lib/usePath";
 import { buttonClass } from "@/components/ui/Button";
@@ -16,7 +18,6 @@ const at = (i: number, r: number) => {
   return { x: C.x + r * Math.cos(a), y: C.y + r * Math.sin(a) };
 };
 const poly = (f: (i: number) => number) => AXES.map((_, i) => { const p = at(i, f(i)); return `${p.x.toFixed(1)},${p.y.toFixed(1)}`; }).join(" ");
-const mean = (s: Shape) => Math.round(AXES.reduce((n, a) => n + s[a.id], 0) / AXES.length);
 
 /** Six skills: the dashed outline is where you started, the solid shape is now. */
 export function PresenceMap({ start, now }: { start: Shape; now?: Shape }) {
@@ -89,8 +90,10 @@ export function LevelLadder({ start, now, role, items }: { start: number; now: n
 export function PresencePanel({ items, className = "" }: { items: string[]; className?: string }) {
   const profile = useProfile();
   const ev = useEvidence();
-  if (profile === undefined) return <section className={`min-h-[420px] rounded-card bg-surface ${className}`} aria-busy="true" />;
-  if (!profile)
+  const rating = useRating(items);
+  if (profile === undefined || !rating) return <section className={`min-h-[420px] rounded-card bg-surface ${className}`} aria-busy="true" />;
+  const measured = rating.measuredAt !== null;
+  if (!profile && !measured)
     return (
       <section className={`rounded-card bg-surface p-5 ${className}`}>
         <h2 className="mb-2 text-[1.7rem]">Where are you today?</h2>
@@ -98,9 +101,8 @@ export function PresencePanel({ items, className = "" }: { items: string[]; clas
         <Link href="/start" className={buttonClass("secondary", "w-full")}>Find my start</Link>
       </section>
     );
-  const rung = rungOf(profile.answers, profile.startLevel);
-  const now = nowShape(profile.start, ev, items, topFor(rung));
-  const [a, b] = [mean(profile.start), mean(now)];
+  const rung = profile ? rungOf(profile.answers, profile.startLevel) : 0;
+  const [a, b] = [overall(rating.start), overall(rating.now)];
   return (
     <section className={`rounded-card bg-surface p-5 ${className}`} aria-labelledby="presence">
       <div className="flex items-start justify-between gap-4">
@@ -112,12 +114,12 @@ export function PresencePanel({ items, className = "" }: { items: string[]; clas
           <span aria-hidden className="stat text-[2.8rem] text-accent">{b}</span>
         </p>
       </div>
-      <PresenceMap start={profile.start} now={now} />
+      <PresenceMap start={rating.start} now={rating.now} />
       <p className="mb-6 mt-1 flex justify-center gap-5 text-[0.8rem] text-ink-muted">
-        <span className="inline-flex items-center gap-2"><span aria-hidden className="w-5 border-t-2 border-dashed border-ink" /> Start (estimate)</span>
+        <span className="inline-flex items-center gap-2"><span aria-hidden className="w-5 border-t-2 border-dashed border-ink" /> {measured ? "First check" : "Start (estimate)"}</span>
         <span className="inline-flex items-center gap-2"><span aria-hidden className="h-2.5 w-5 rounded-sm border-2 border-accent bg-accent/25" /> Now</span>
       </p>
-      <LevelLadder start={rung} now={Math.max(rung, levelNow(profile.startLevel, ev, items))} role={profile.answers.role} items={items} />
+      {profile && <LevelLadder start={rung} now={Math.max(rung, levelNow(profile.startLevel, ev, items))} role={profile.answers.role} items={items} />}
     </section>
   );
 }
@@ -130,9 +132,18 @@ export function AxisGain({ itemId }: { itemId: string }) {
   const s = profile?.start[ax.id];
   const p = usePath();
   const open = p.ready ? p.path.map((x) => x.itemId) : ALL_ITEMS;
-  const top = topFor(profile ? rungOf(profile.answers, profile.startLevel) : 4);
-  const without = { ...ev, [itemId]: { learned: false, quiz: 0, applied: false, proved: false } };
-  const n = s === undefined ? 0 : Math.round((100 - s) * (axisShare(ax.items, ev, open, top) - axisShare(ax.items, without, open, top)));
+  const now = useRating(open), before = useRating(open, itemId);
+  // After a full check, the sub-skill it builds; before one, the skill.
+  const sub = now?.subs?.find((x) => x.sub.items.includes(itemId));
+  const was = before?.subs?.find((x) => x.sub.id === sub?.sub.id);
+  if (sub && sub.now !== null)
+    return (
+      <div className="rounded-card bg-surface p-5">
+        <p className="stat text-[3rem] text-accent">+{Math.round(sub.now - (was?.now ?? sub.now))}</p>
+        <p className="tag mt-1">{sub.sub.label}</p>
+      </div>
+    );
+  const n = now && before ? now.now[ax.id] - before.now[ax.id] : 0;
   const all = ax.items.filter((i) => open.includes(i));
   return (
     <div className="rounded-card bg-surface p-5">

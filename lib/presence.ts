@@ -2,10 +2,12 @@
  * The Presence Map: where you started, where you are now. Pure.
  * Start is an ESTIMATE from onboarding taps, and the screen says so. Now only moves
  * on evidence: a lesson finished, its questions, a challenge logged done, a checkpoint
- * rated higher later. Time in the app moves nothing.
+ * rated higher later, and, a little, its videos seen to the end. Time in the app moves nothing.
+ * The full check (lib/check.ts) replaces the estimate and uses the same evidence from that day on.
  */
 import { AXES, ISSUES, type AxisId } from "./onboarding/config";
 import type { Answers } from "./onboarding/placement";
+import LINKS from "../data/watch/links.json";
 
 export type Shape = Record<AxisId, number>;
 export interface Evidence {
@@ -13,6 +15,10 @@ export interface Evidence {
   quiz: number; // 0–1
   applied: boolean;
   proved: boolean;
+  /** videos about it seen to the end */
+  seen?: number;
+  /** a film's line, used at work */
+  used?: boolean;
 }
 
 const clamp = (n: number) => Math.max(15, Math.min(75, n));
@@ -30,7 +36,42 @@ export function startShape(a: Answers): Shape {
   return out;
 }
 
-export const itemScore = (e?: Evidence) => (e?.learned ? 0.4 + 0.1 * e.quiz + (e.applied ? 0.3 : 0) + (e.proved ? 0.2 : 0) : 0);
+/** Reading gets you half way; the rest is real use. Watching alone never passes a fifth. */
+export const itemScore = (e?: Evidence) =>
+  e ? Math.min(1, (e.learned ? 0.4 + 0.1 * e.quiz + (e.applied ? 0.3 : 0) + (e.proved ? 0.2 : 0) : 0) + Math.min(0.2, 0.1 * (e.seen ?? 0)) + (e.used ? 0.2 : 0)) : 0;
+
+/** What the device remembers of the work done, with the day of each. */
+export interface Records {
+  lessons: Record<string, { completedAt?: number; quizRight?: number; quizTotal?: number }>;
+  challenges: Record<string, { outcome?: string; outcomeAt?: number }>;
+  checks: Record<string, { rating: number; of: number; askedAt: number; first?: number }>;
+  /** films seen, whenever; `used` has the days */
+  watched: string[];
+  used: Record<string, { at: number; said?: string }>;
+  toons: Record<string, number>;
+}
+const itemOf = (packId: string) => packId.split("-")[2];
+
+/** Evidence per framework item, whatever lens it was learned in; only what happened after `since`. */
+export function evidenceSince(r: Records, since: number): Record<string, Evidence> {
+  const ev: Record<string, Evidence> = {};
+  const at = (id: string) => (ev[id] ??= { learned: false, quiz: 0, applied: false, proved: false });
+  const after = (t: number | undefined) => since === 0 || (t ?? 0) > since;
+  for (const [id, l] of Object.entries(r.lessons))
+    if (l.completedAt && after(l.completedAt)) {
+      const e = at(itemOf(id));
+      e.learned = true;
+      e.quiz = Math.max(e.quiz, l.quizTotal ? (l.quizRight ?? 0) / l.quizTotal : 0);
+    }
+  for (const [id, c] of Object.entries(r.challenges)) if (c.outcome === "done" && after(c.outcomeAt)) at(itemOf(id)).applied = true;
+  // Rated higher the second time, or at the top both times: someone who starts at the top can prove it too.
+  for (const [id, c] of Object.entries(r.checks)) if (c.first !== undefined && (c.rating > c.first || c.rating === c.of - 1) && after(c.askedAt)) at(itemOf(id)).proved = true;
+  const links = LINKS as Record<string, string[]>;
+  const watched = [...r.watched.filter((id) => after(r.used[id]?.at)), ...Object.keys(r.toons).filter((id) => after(r.toons[id]))];
+  for (const id of new Set(watched)) for (const item of links[id] ?? []) { const e = at(item); e.seen = (e.seen ?? 0) + 1; }
+  for (const [id, u] of Object.entries(r.used)) if (u.said === "used" && after(u.at)) for (const item of links[id] ?? []) at(item).used = true;
+  return ev;
+}
 
 /**
  * How far a skill has come, 0–1. What counts is the lessons open to this person: up to Level 2

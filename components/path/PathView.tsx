@@ -7,6 +7,7 @@ import type { Framework } from "@/lib/content/schemas";
 import { levelAccent, pillar as pillarColor } from "@/lib/design/tokens";
 import type { Evidence } from "@/lib/presence";
 import { useEvidence, useProfile } from "@/lib/profile";
+import { videoCount } from "@/lib/watch";
 import { usePath } from "@/lib/usePath";
 
 type Level = Framework["levels"][number] & { live: boolean; photo: string | null };
@@ -74,7 +75,7 @@ export function PathView({ levels, items }: { levels: Level[]; items: Item[] }) 
                       <MasteryRing state={mastery(ev[x.id])} color={x.pillar ? pillarColor[x.pillar] : levelAccent[lv.key]} />
                       <span className="min-w-0 flex-1">
                         <span className="block font-medium leading-snug">{pack?.title ?? x.title}</span>
-                        <span className="block text-[0.78rem] text-ink-muted">{x.itemNoun} {x.id}{x.pillar ? ` · ${x.pillar}` : ""}{lv.live && !pack ? " · Coming soon" : ""}</span>
+                        <span className="block text-[0.78rem] text-ink-muted">{x.itemNoun} {x.id}{x.pillar ? ` · ${x.pillar}` : ""}{pack ? ` · ${videoCount(x.id)} to watch` : ""}{lv.live && !pack ? " · Coming soon" : ""}</span>
                       </span>
                     </>
                   );

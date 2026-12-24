@@ -4,6 +4,7 @@
  * Every beat carries its own start, so scrubbing and speed never lose the sync. No text lives here.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import { Pause, Play, RotateCcw, RotateCw, X } from "lucide-react";
 import { Graphic, type Gfx } from "./Graphic";
 import { Weather, type Sky } from "./Weather";
@@ -24,7 +25,7 @@ const RATES = [1, 1.25, 1.5];
 /** Screens that already say the narrator's words, large. */
 const SAYS_IT = new Set(["say", "title", "law"]);
 
-export function Film({ film, next, src, back = "All films", onClose, onNext, onSeen }: { film: FilmData; next?: FilmInfo; src: Src; back?: string; onClose: () => void; onNext?: () => void; onSeen?: () => void }) {
+export function Film({ film, next, src, back = "All films", lesson, onClose, onNext, onSeen }: { film: FilmData; lesson?: { href: string; title: string }; next?: FilmInfo; src: Src; back?: string; onClose: () => void; onNext?: () => void; onSeen?: () => void }) {
   const el = useRef<HTMLAudioElement>(null);
   const [t, setT] = useState(0);
   const [on, setOn] = useState(false);
@@ -145,6 +146,7 @@ export function Film({ film, next, src, back = "All films", onClose, onNext, onS
           {film.sources && <div className="-mt-3 mb-8 max-w-[60ch] text-[0.95rem] leading-snug text-ink-muted"><p className="mb-1 font-bold text-ink">The research</p>{film.sources.map((s) => <p key={s} className="mb-1">{s}</p>)}</div>}
           <div className="flex flex-wrap gap-3">
             {next && <button type="button" onClick={onNext} className="inline-flex min-h-14 items-center gap-3 rounded-control bg-accent px-6 text-left font-bold text-accent-ink"><Play size={20} fill="currentColor" aria-hidden />{next.title}</button>}
+            {lesson && <Link href={lesson.href} className="inline-flex min-h-14 items-center rounded-control bg-surface-muted px-6 font-bold">Lesson: {lesson.title}</Link>}
             <button type="button" onClick={() => { seek(0); toggle(); }} className="min-h-14 rounded-control bg-surface-muted px-6 font-bold">Play again</button>
             {film.clip && <Share film={film} />}
             <button type="button" onClick={onClose} className="min-h-14 rounded-control bg-surface-muted px-6 font-bold">{back}</button>

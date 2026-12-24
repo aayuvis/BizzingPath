@@ -8,7 +8,7 @@ import { PresenceMap, LevelLadder, rungName } from "@/components/presence/Presen
 import { buttonClass } from "@/components/ui/Button";
 import { LENS_LABEL } from "@/lib/content/labels";
 import { LENSES, type Lens, type LessonPack } from "@/lib/content/schemas";
-import { goalLabel, GOALS, ISSUES, MAX_ISSUES, ROLES, TIMES, type GoalId, type IssueId, type RoleId, type TimeId } from "@/lib/onboarding/config";
+import { atHome, goalLabel, GOALS, ISSUES, MAX_ISSUES, ROLES, TIMES, type GoalId, type IssueId, type RoleId, type TimeId } from "@/lib/onboarding/config";
 import { scenesFor, type Scene } from "@/lib/onboarding/scenes";
 import { rungOf, type Answers, type StartLevel } from "@/lib/onboarding/placement";
 import { makeProfile, saveProfile } from "@/lib/profile";
@@ -67,7 +67,7 @@ export function Start() {
       </div>
       <div key={step} className="flex flex-1 flex-col">
         {step === 0 && <List title="Which country’s work culture do you know best?" options={LENSES.map((l) => ({ id: l, label: LENS_LABEL[l] }))} value={d.lens} onPick={(lens) => { setFailed(false); go({ lens, scenarios: {}, picks: {} }); }} />}
-        {step === 1 && <List title="How long have you worked in the US?" options={TIMES} value={d.time} onPick={(time) => go({ time })} />}
+        {step === 1 && <List title="How long have you worked in the US?" options={TIMES} value={d.time} onPick={(time) => go({ time, goal: undefined })} />}
         {step === 2 && <List title="Your role today" options={ROLES} value={d.role} onPick={(role) => go({ role, scenarios: {}, picks: {} })} />}
         {step === 3 && (
           <>
@@ -92,7 +92,7 @@ export function Start() {
             </div>
           </>
         )}
-        {step === 4 && <List title="What do you want next?" options={GOALS.map((g) => ({ id: g.id, label: goalLabel(g, d.role!) }))} value={d.goal} onPick={(goal) => go({ goal })} />}
+        {step === 4 && <List title="What do you want next?" options={GOALS.filter((g) => g.id !== "land" || !atHome(d.time!)).map((g) => ({ id: g.id, label: goalLabel(g, d.role!) }))} value={d.goal} onPick={(goal) => go({ goal })} />}
         {scene && (
           <Situation n={step - 4} scene={scene} picked={d.picks[scene.item]}
             onPick={(i) => setD((x) => ({ ...x, picks: { ...x.picks, [scene.item]: i }, scenarios: { ...x.scenarios, [scene.item]: i === scene.best } }))}

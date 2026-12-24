@@ -12,6 +12,7 @@ import { Pick } from "@/components/lesson/Pick";
 import { Coached, coachOn } from "@/components/lesson/Coached";
 import { Rehearse } from "@/components/lesson/Rehearse";
 import { Stage } from "@/components/lesson/Stage";
+import { WatchStep, type LessonVideos } from "@/components/watch/WatchStep";
 import { beatsOf } from "@/lib/daily";
 import { buildSteps, blocked, movedStep, pairKey, quizScore, type Step } from "@/lib/lesson/steps";
 import {
@@ -54,9 +55,11 @@ function startStep(packId: string, steps: Step[]) {
  * primary action at the bottom, and every step saved as you go so leaving and
  * coming back — here or on another device — resumes exactly where you were.
  */
-export function LessonPlayer({ pack, meta }: { pack: LessonPack; meta: LessonMeta }) {
+export function LessonPlayer({ pack, meta, videos }: { pack: LessonPack; meta: LessonMeta; videos: LessonVideos }) {
   const router = useRouter();
-  const steps = useMemo(() => buildSteps(pack), [pack]);
+  const watch = videos.films.length + videos.toons.length > 0;
+  const steps = useMemo(() => buildSteps(pack, watch), [pack, watch]);
+  const [playing, setPlaying] = useState(false); // a video is open: its keys and swipes are its own
   const [p, setP] = useState<LessonProgress | null>(null);
   useActiveTime(true);
   const where = usePath();
@@ -69,12 +72,12 @@ export function LessonPlayer({ pack, meta }: { pack: LessonPack; meta: LessonMet
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time restore from the device
     setP(
       jump >= 0
-        ? { ...saved, done: false, steps: steps.length, order: 2, step: jump, answers: saved?.answers ?? {}, revealed: saved?.revealed ?? 1 }
+        ? { ...saved, done: false, steps: steps.length, order: 3, step: jump, answers: saved?.answers ?? {}, revealed: saved?.revealed ?? 1 }
         : saved && !saved.done
-        ? { ...saved, steps: steps.length, order: 2, step: saved.order === 2 ? Math.min(saved.step, steps.length - 1) : movedStep(pack, saved.step) }
-        : { ...saved, done: false, step: saved?.done ? 0 : startStep(pack.id, steps), steps: steps.length, order: 2, answers: {}, revealed: 1, beats: 1 }, // again: the completion (completedAt) stays
+        ? { ...saved, steps: steps.length, order: 3, step: saved.order === 3 ? Math.min(saved.step, steps.length - 1) : movedStep(pack, saved.step, watch, saved.order ?? 1) }
+        : { ...saved, done: false, step: saved?.done ? 0 : startStep(pack.id, steps), steps: steps.length, order: 3, answers: {}, revealed: 1, beats: 1 }, // again: the completion (completedAt) stays
     );
-  }, [pack, steps]);
+  }, [pack, steps, watch]);
 
   const update = useCallback(
     (patch: Partial<LessonProgress>) => {
@@ -136,6 +139,7 @@ export function LessonPlayer({ pack, meta }: { pack: LessonPack; meta: LessonMet
   // Keys: Enter / → next, ← back, Esc out, 1–9 answer, Space flips.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (playing) return;
       if (e.target instanceof HTMLElement && ["INPUT", "TEXTAREA"].includes(e.target.tagName)) return;
       if (e.key === "ArrowRight" || (e.key === "Enter" && !(e.target instanceof HTMLButtonElement || e.target instanceof HTMLAnchorElement))) {
         e.preventDefault();
@@ -147,7 +151,7 @@ export function LessonPlayer({ pack, meta }: { pack: LessonPack; meta: LessonMet
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [next, back, answer, step, router, pack]);
+  }, [next, back, answer, step, router, pack, playing]);
 
   // Swipe: left = next, right = back (cards are "swipeable", §6.4).
   const touch = useRef<{ x: number; y: number } | null>(null);
@@ -155,7 +159,7 @@ export function LessonPlayer({ pack, meta }: { pack: LessonPack; meta: LessonMet
   const onPointerUp = (e: React.PointerEvent) => {
     const t = touch.current;
     touch.current = null;
-    if (!t || e.pointerType === "mouse") return;
+    if (!t || playing || e.pointerType === "mouse") return;
     const dx = e.clientX - t.x;
     if (Math.abs(dx) > 60 && Math.abs(dx) > 1.5 * Math.abs(e.clientY - t.y)) (dx < 0 ? next : back)();
   };
@@ -193,7 +197,7 @@ export function LessonPlayer({ pack, meta }: { pack: LessonPack; meta: LessonMet
 
       <main className="mx-auto flex w-full max-w-[760px] flex-1 flex-col px-5 pb-6 lg:px-12 lg:pt-6" onPointerDown={onPointerDown} onPointerUp={onPointerUp}>
         <div className="flex flex-1 flex-col lg:justify-center" key={p.step}>
-          <StepView step={step} pack={pack} p={p} meta={meta} update={update} answer={answer} />
+          {step.kind === "watch" ? <WatchStep videos={videos} onPlaying={setPlaying} /> : <StepView step={step} pack={pack} p={p} meta={meta} update={update} answer={answer} />}
         </div>
         <div className="sticky bottom-0 -mx-5 mt-8 flex gap-2 bg-gradient-to-t from-bg via-bg to-transparent px-5 pb-[max(env(safe-area-inset-bottom),14px)] pt-5">
           {p.step > 0 && (
@@ -360,6 +364,9 @@ export function StepView({
         </article>
       );
     }
+
+    case "watch": // the player shows it: it needs the videos
+      return null;
 
     case "quiz": {
       const q = pack.quiz[step.i];

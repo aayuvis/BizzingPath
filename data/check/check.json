@@ -1,0 +1,419 @@
+{
+ "v": 1,
+ "scale": [
+  "Never",
+  "Rarely",
+  "Sometimes",
+  "Usually",
+  "Every time"
+ ],
+ "none": "It hasn’t come up",
+ "subs": [
+  {
+   "axis": "clarity",
+   "id": "answer",
+   "label": "Answer first",
+   "items": [
+    "1.1",
+    "2.3"
+   ],
+   "do": {
+    "q": "I say the answer first, then the reasons."
+   },
+   "back": {
+    "q": "People stop me to ask, “So what do you need?”",
+    "rev": true
+   }
+  },
+  {
+   "axis": "clarity",
+   "id": "mean",
+   "label": "Say what you mean",
+   "items": [
+    "0.3",
+    "4.3"
+   ],
+   "do": {
+    "q": "When I can’t do something, I say no clearly."
+   },
+   "back": {
+    "q": "Someone finds out later that my yes was really a maybe.",
+    "rev": true
+   }
+  },
+  {
+   "axis": "clarity",
+   "id": "follow",
+   "label": "Understand and be understood",
+   "items": [
+    "0.3"
+   ],
+   "do": {
+    "q": "When I don’t follow something, I ask right then."
+   },
+   "back": {
+    "q": "People ask me to repeat what I said.",
+    "rev": true
+   }
+  },
+  {
+   "axis": "clarity",
+   "id": "write",
+   "label": "Short writing",
+   "items": [
+    "0.9",
+    "1.9"
+   ],
+   "do": {
+    "q": "My emails say what I need in the first two lines."
+   },
+   "back": {
+    "q": "People answer my emails without asking what I meant."
+   }
+  },
+  {
+   "axis": "clarity",
+   "id": "goal",
+   "label": "Goals people can repeat",
+   "items": [
+    "3.1",
+    "3.2",
+    "4.2"
+   ],
+   "do": {
+    "q": "When I ask for work, I say why it matters."
+   },
+   "back": {
+    "q": "People deliver something different from what I asked for.",
+    "rev": true
+   }
+  },
+  {
+   "axis": "voice",
+   "id": "early",
+   "label": "Speak early",
+   "items": [
+    "0.6",
+    "1.5"
+   ],
+   "do": {
+    "q": "I speak in the first ten minutes of a meeting."
+   },
+   "back": {
+    "q": "Someone builds on something I said in a meeting."
+   }
+  },
+  {
+   "axis": "voice",
+   "id": "disagree",
+   "label": "Disagree out loud",
+   "items": [
+    "1.4",
+    "4.6"
+   ],
+   "do": {
+    "q": "When I disagree, I say it in the room, not after."
+   },
+   "back": {
+    "q": "When I disagree, people discuss my point."
+   }
+  },
+  {
+   "axis": "voice",
+   "id": "room",
+   "label": "Run the room",
+   "items": [
+    "1.10",
+    "3.3",
+    "3.7"
+   ],
+   "do": {
+    "q": "I end my meetings by saying who does what, by when."
+   },
+   "back": {
+    "q": "In meetings I run, the quiet people speak too."
+   }
+  },
+  {
+   "axis": "voice",
+   "id": "stage",
+   "label": "Own the stage",
+   "items": [
+    "4.1"
+   ],
+   "do": {
+    "q": "When I present, I start with the one thing to remember."
+   },
+   "back": {
+    "q": "After I present, people ask about my main point."
+   }
+  },
+  {
+   "axis": "ownership",
+   "id": "date",
+   "label": "Take it, with a date",
+   "items": [
+    "0.1",
+    "0.2"
+   ],
+   "do": {
+    "q": "When I take on work, I give a date."
+   },
+   "back": {
+    "q": "People chase me for an update.",
+    "rev": true
+   }
+  },
+  {
+   "axis": "ownership",
+   "id": "surprise",
+   "label": "No surprises",
+   "items": [
+    "1.2",
+    "1.3"
+   ],
+   "do": {
+    "q": "I tell my boss about a problem within a day of seeing it."
+   },
+   "back": {
+    "q": "My boss hears bad news about my work from someone else.",
+    "rev": true
+   }
+  },
+  {
+   "axis": "ownership",
+   "id": "distance",
+   "label": "Work across distance",
+   "items": [
+    "1.11",
+    "3.11"
+   ],
+   "do": {
+    "q": "When I hand work over, I write down what’s done and what’s next."
+   },
+   "back": {
+    "q": "After I hand work over, people ask me for something I left out.",
+    "rev": true
+   }
+  },
+  {
+   "axis": "ownership",
+   "id": "focus",
+   "label": "Do what matters",
+   "items": [
+    "1.12",
+    "3.9",
+    "4.9",
+    "4.10"
+   ],
+   "do": {
+    "q": "When there’s too much to do, I delay the less important work."
+   },
+   "back": {
+    "q": "My boss asks me to change what I put first.",
+    "rev": true
+   }
+  },
+  {
+   "axis": "tone",
+   "id": "warm",
+   "label": "Straight and kind",
+   "items": [
+    "0.4",
+    "1.7",
+    "3.10"
+   ],
+   "do": {
+    "q": "When someone’s work has a problem, I tell that person first."
+   },
+   "back": {
+    "q": "People change something after I give them feedback."
+   }
+  },
+  {
+   "axis": "tone",
+   "id": "hear",
+   "label": "Hear the feedback",
+   "items": [
+    "1.8"
+   ],
+   "do": {
+    "q": "When I get feedback, I ask what exactly to change."
+   },
+   "back": {
+    "q": "I find out later that a comment was more serious than I thought.",
+    "rev": true
+   }
+  },
+  {
+   "axis": "tone",
+   "id": "small",
+   "label": "Small talk and trust",
+   "items": [
+    "0.8",
+    "3.6",
+    "4.7"
+   ],
+   "do": {
+    "q": "When I meet a colleague, I ask about something other than work."
+   },
+   "back": {
+    "q": "A colleague starts talking to me about something other than work."
+   }
+  },
+  {
+   "axis": "tone",
+   "id": "rank",
+   "label": "At ease with anyone",
+   "items": [
+    "0.5",
+    "0.7",
+    "3.12"
+   ],
+   "do": {
+    "q": "When senior people are in the room, I still say what I think."
+   },
+   "back": {
+    "q": "Senior people ask me what I think."
+   }
+  },
+  {
+   "axis": "visibility",
+   "id": "part",
+   "label": "Name your part",
+   "items": [
+    "1.6",
+    "3.5"
+   ],
+   "do": {
+    "q": "When the team wins, I say what my part was."
+   },
+   "back": {
+    "q": "People are surprised to learn that I did a piece of work.",
+    "rev": true
+   }
+  },
+  {
+   "axis": "visibility",
+   "id": "proof",
+   "label": "Keep proof",
+   "items": [
+    "2.4"
+   ],
+   "do": {
+    "q": "At the end of the week, I write down one result of my work."
+   },
+   "back": {
+    "q": "When someone asks what I got done, I have an example ready."
+   }
+  },
+  {
+   "axis": "visibility",
+   "id": "known",
+   "label": "Known beyond your team",
+   "items": [
+    "2.1",
+    "2.10",
+    "4.12"
+   ],
+   "do": {
+    "q": "When I finish something useful, I show it to someone outside my team."
+   },
+   "back": {
+    "q": "People outside my team come to me for what I’m good at."
+   }
+  },
+  {
+   "axis": "visibility",
+   "id": "before",
+   "label": "Talk before the meeting",
+   "items": [
+    "3.4",
+    "4.4"
+   ],
+   "do": {
+    "q": "Before a big decision, I talk to the people involved, one by one."
+   },
+   "back": {
+    "q": "In the meeting, someone objects and I didn’t see it coming.",
+    "rev": true
+   }
+  },
+  {
+   "axis": "career",
+   "id": "rules",
+   "label": "Know how you’re judged",
+   "items": [
+    "0.10",
+    "2.7"
+   ],
+   "do": {
+    "q": "When I meet my boss one-to-one, I ask how I’m doing."
+   },
+   "back": {
+    "q": "My boss tells me clearly where I stand."
+   }
+  },
+  {
+   "axis": "career",
+   "id": "backers",
+   "label": "People who back you",
+   "items": [
+    "2.2",
+    "2.6"
+   ],
+   "do": {
+    "q": "I talk with someone senior outside my team."
+   },
+   "back": {
+    "q": "Someone senior offers to help me, or to introduce me to someone."
+   }
+  },
+  {
+   "axis": "career",
+   "id": "ask",
+   "label": "Ask for it",
+   "items": [
+    "2.5",
+    "4.5"
+   ],
+   "do": {
+    "q": "When I want something at work, I ask for it directly."
+   },
+   "back": {
+    "q": "When I ask, I get it or a clear next step."
+   }
+  },
+  {
+   "axis": "career",
+   "id": "next",
+   "label": "Ready for what’s next",
+   "items": [
+    "2.8",
+    "2.9",
+    "4.11"
+   ],
+   "do": {
+    "q": "When I plan my week, I set aside time for my next move."
+   },
+   "back": {
+    "q": "Someone tells me about a job, a project or a chance."
+   }
+  },
+  {
+   "axis": "career",
+   "id": "others",
+   "label": "Bring others up",
+   "items": [
+    "3.8",
+    "4.8"
+   ],
+   "do": {
+    "q": "When someone does good work, I tell them exactly what was good."
+   },
+   "back": {
+    "q": "People come to me for advice."
+   }
+  }
+ ]
+}

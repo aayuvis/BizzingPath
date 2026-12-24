@@ -28,7 +28,9 @@ The lesson packs are **finished content**. Your job is to turn them into structu
 **Tagline:** the unwritten rules of American work nobody tells you.
 **Founder:** Aayush Vishnoi, a President who built his career in India, Germany and the US. His voice and stories run through the content.
 
-**Who it's for**
+**Philosophy (the founder, 24 Dec 2026):** micro-learning. Training the mind is like training the body: a small daily habit shows a little in days and a lot once it stacks over one month, three months and a year. Information comes the way people already consume it, short and fun, with a kick, and it compounds through repetition: about five minutes a day over 200 days. Every input should lead quickly to something the person can do. The aim is that people who moved here fit into American work and reach their full potential. (An aim, never a promise on screen. Still no streaks.)
+
+**Who it's for (the founder, 24 Dec 2026):** an uprooter is anyone who wants to learn how American work works and do well in it: someone who arrived last month, someone who came ten years ago, the second generation, and Americans who grew up here and want to get ahead in corporate life. Never write as if everyone has just landed.
 - **Expat door (consumer, primary):** "I'm building my career in America." Professionals raised outside the US, working in American companies. Five country lenses: India (IN), China (CN), Germany (DE), Japan (JP), South Korea (KR).
 - **American door (mostly employer-paid):** "I work with people from ___." Americans who manage, work with or report to colleagues from those five countries.
 
@@ -49,7 +51,7 @@ The lesson packs are **finished content**. Your job is to turn them into structu
 
 **What makes it work (don't lose these in the build)**
 1. **Voice role-play with AI personas, scored on named laws.** This is the core value; everything else supports it.
-2. **The country lens:** every lesson shows "back home vs here" for the user's own country.
+2. **The country lens** (gap: there is no lens yet for people whose first work culture is American): every lesson shows "back home vs here" for the user's own country.
 3. **Tomorrow prep:** "I have something big tomorrow" → a plan and a rehearsal in 60 seconds.
 4. **Premium executive feel.** Users are high earners. It must never feel like a language school.
 

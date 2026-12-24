@@ -8,8 +8,10 @@ test.beforeEach(async ({ context }) => {
 
 test("a film plays, skips, ends on its law, and the next one is offered after it", async ({ page }) => {
   await page.goto("/today");
-  await page.getByRole("link", { name: new RegExp(films[0].title) }).click();
-  await expect(page).toHaveURL(/\/watch\/?$/);
+  await page.getByRole("link", { name: /Goes with your lesson/ }).click(); // opens that film
+  await expect(page).toHaveURL(/\/watch\/?\?film=/);
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.goto("/watch");
   await expect(page.locator("main li")).toHaveCount(films.length + toons.length);
   await page.getByRole("button", { name: `Play ${films[0].title}` }).click();
   const at = () => page.evaluate(() => document.querySelector("audio")?.currentTime ?? 0);
@@ -18,6 +20,7 @@ test("a film plays, skips, ends on its law, and the next one is offered after it
   await page.mouse.click(bar.x + bar.width * 0.985, bar.y + bar.height / 2); // a tap near the end, as a person does it
   await expect.poll(at).toBeGreaterThan(films[0].dur * 0.95);
   await expect(page.getByRole("dialog").getByRole("button", { name: films[1].title })).toBeVisible({ timeout: 8000 });
+  await expect(page.getByRole("dialog").getByRole("link", { name: /^Lesson: / })).toBeVisible();
   await page.getByRole("button", { name: "All films" }).click();
   await expect(page.getByRole("button", { name: `Play ${films[1].title}` })).toBeVisible();
   await page.reload();

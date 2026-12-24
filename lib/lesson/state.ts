@@ -12,6 +12,8 @@
  *   bp_feed        Your 4 minutes: card ids dealt, right or missed (bp_daily: the game it replaced)
  *   bp_watched     films seen to the end
  *   bp_used        films seen: when, and whether the line was used at work (a tap)
+ *   bp_toons       the short funny ones seen to the end, and when
+ *   bp_check       the full check: taps on a scale, per check, and one half done
  *   bp_accent      accent coach: words said well, ear-drill bests (never a recording)
  *   bp_coach       rehearsal coach: the pilot code, if turned on (never a recording, transcript or score)
  *   bp_dress       Dress Sharp: the best "Read the room" score
@@ -20,9 +22,10 @@
 import { useSyncExternalStore } from "react";
 import { EMPTY, type AccentLog } from "../accent/plan";
 import { EMPTY_FEED, type FeedLog } from "../feed";
+import { EMPTY_CHECK, type CheckLog } from "../check";
 
 const EVT = "bp-store";
-export const KEYS = ["bp_lens", "bp_at", "bp_lessons", "bp_phrases", "bp_challenges", "bp_checkpoints", "bp_drills", "bp_hooks", "bp_activity", "bp_profile", "bp_skip", "bp_heard", "bp_daily", "bp_feed", "bp_ref", "bp_watched", "bp_used", "bp_accent", "bp_coach", "bp_dress"] as const;
+export const KEYS = ["bp_lens", "bp_at", "bp_lessons", "bp_phrases", "bp_challenges", "bp_checkpoints", "bp_drills", "bp_hooks", "bp_activity", "bp_profile", "bp_skip", "bp_heard", "bp_daily", "bp_feed", "bp_ref", "bp_watched", "bp_used", "bp_toons", "bp_check", "bp_accent", "bp_coach", "bp_dress"] as const;
 
 const raw = (k: string) => {
   try {
@@ -89,7 +92,7 @@ export interface LessonProgress {
   answers: Record<string, number>; // quiz item id → chosen index; "pair0" → 1 when the line that lands was picked
   revealed?: number; // compare rows revealed
   beats?: number; // story beats shown
-  order?: 2; // saved in the order of lib/lesson/steps.ts
+  order?: 2 | 3; // saved in the order of lib/lesson/steps.ts (3: with "See it happen")
   done?: boolean;
   completedAt?: number;
   quizRight?: number;
@@ -121,6 +124,9 @@ export const markWatched = (id: string) => {
   const used = read<UsedLog>("bp_used", {});
   if (!used[id]) write("bp_used", { ...used, [id]: { at: Date.now() } });
 };
+export const markToon = (id: string) => { const all = read<Record<string, number>>("bp_toons", {}); if (!all[id]) write("bp_toons", { ...all, [id]: Date.now() }); };
+/** The full check (lib/check.ts). */
+export const saveCheck = (f: (l: CheckLog) => CheckLog) => write("bp_check", f(read<CheckLog>("bp_check", EMPTY_CHECK)));
 /** Did the line of a film get used at work? Asked two days on, once more after a "not yet", then never again. */
 export interface Used { at: number; said?: "used" | "not-yet" | "no"; asked?: number }
 export type UsedLog = Record<string, Used>;

@@ -1,11 +1,12 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Car, Coffee, Mic, Timer, type LucideIcon } from "lucide-react";
 import { buttonClass, ButtonLink, Stat } from "@/components/ui/Button";
 import { Inline } from "@/components/content/Inline";
 import { CheckpointScale } from "@/components/lesson/LessonPlayer";
+import { CheckDue } from "@/components/check/CheckCard";
 import { AccentCard } from "@/components/accent/AccentCard";
 import { CultureCard } from "@/components/culture/CultureCard";
 import { FeedHero } from "@/components/feed/FeedHero";
@@ -16,7 +17,8 @@ import type { LessonPack } from "@/lib/content/schemas";
 import { cardsDone, EMPTY_FEED, ROUND, type FeedFilm, type FeedLog } from "@/lib/feed";
 import { challengeOutcome, DRILL_DAYS, useKey, type Challenge, type CheckpointRating, type DrillSet, type Lessons } from "@/lib/lesson/state";
 import { buildSteps } from "@/lib/lesson/steps";
-import { useEvidence, useProfile } from "@/lib/profile";
+import { remind } from "@/lib/check";
+import { useCheck, useEvidence, useProfile } from "@/lib/profile";
 import { compose, MOMENT_META, MOMENTS, type Moment, type Session } from "@/lib/sessions/compose";
 import { driveQueue } from "@/lib/sessions/advance";
 import { buildScript, scriptSeconds } from "@/lib/sessions/drive";
@@ -55,7 +57,7 @@ export function TodayView({ photo, film, films }: { photo: ReactNode; film: Reac
   const learned = path.filter((p) => ev[p.itemId]?.learned).length;
   const applied = path.filter((p) => ev[p.itemId]?.applied).length;
   const prog = lessons[cur.id];
-  const steps = buildSteps(cur).length;
+  const steps = prog?.steps || buildSteps(cur).length;
   const pct = prog && !prog.done ? Math.round((prog.step / steps) * 100) : Math.round(((at.cardsDone + at.quizDone) / (cur.cards.length + cur.quiz.length + 1)) * 100);
   const played = cardsDone(feed?.days[day]) >= ROUND;
   const allDone = learned === path.length;
@@ -147,11 +149,15 @@ function Due({ byId, day }: { byId: Record<string, LessonPack>; day: number }) {
   const open = Object.entries(challenges).filter(([id, c]) => byId[id] && c.outcome !== "done" && !(c.outcomeAt && dayNumber(c.outcomeAt) >= day));
   const live = drills.filter((d) => byId[d.packId]?.dailyDrills.length && day - d.from >= 0 && day - d.from < DRILL_DAYS);
   const drill = live[live.length - 1];
+  const log = useCheck();
+  const [now] = useState(() => Date.now());
+  const full = !!log && remind(log, now);
   const check = Object.entries(checks).find(([id, c]) => byId[id] && dayNumber(c.reAskAt) <= day);
-  if (!open.length && !drill && !check) return null;
+  if (!open.length && !drill && !check && !full) return null;
   return (
     <section aria-labelledby="due" className="flex flex-col gap-3">
       <h2 id="due" className="mt-3 text-[1.7rem]">At work</h2>
+      <CheckDue />
       {open.map(([id]) => (
         <article key={id} className="rounded-card bg-surface p-5">
           <p className="tag mb-2">Challenge</p>

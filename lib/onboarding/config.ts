@@ -7,7 +7,9 @@ export const TIMES = [
   { id: "none", label: "Not there yet" },
   { id: "lt6m", label: "Under 6 months" },
   { id: "6to24", label: "6 to 24 months" },
-  { id: "2plus", label: "2 years or more" },
+  { id: "2plus", label: "2 to 10 years" },
+  { id: "10plus", label: "10 years or more" },
+  { id: "always", label: "I grew up here" },
 ] as const;
 export type TimeId = (typeof TIMES)[number]["id"];
 
@@ -18,6 +20,10 @@ export const ROLES = [
   { id: "exec", label: "VP or C-suite" },
 ] as const;
 export type RoleId = (typeof ROLES)[number]["id"];
+
+/** An uprooter is anyone who wants to do well in American work, however long they have been here (the owner, 24 Dec 2026). */
+export const settled = (t: TimeId) => t === "2plus" || atHome(t);
+export const atHome = (t: TimeId) => t === "10plus" || t === "always";
 
 /** Most useful lesson first. `lead` is for people who lead others: those come first for them. */
 export const ISSUES = [

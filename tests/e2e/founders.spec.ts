@@ -8,7 +8,7 @@ test("a founder's note on Today opens that note, and it leads to a lesson", asyn
   await card.click();
   await page.waitForURL(/\/notes/);
   await expect(page.locator(`[id="${id}"]`)).toBeInViewport();
-  await expect(page.locator("blockquote")).toHaveCount(12);
+  await expect(page.locator("blockquote")).toHaveCount(13);
   await page.locator("#outcome-first").getByRole("link", { name: /^Lesson: / }).click();
   await page.waitForURL(/\/lesson\/[A-Z]{2}-L1-1\.1/);
 });
