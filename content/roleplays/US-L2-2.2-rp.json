@@ -1,0 +1,42 @@
+{
+  "id": "US-L2-2.2-rp",
+  "packId": "US-L2-2.2",
+  "lens": "US",
+  "level": "L2",
+  "itemId": "2.2",
+  "scene": "ten minutes with Lorraine, who runs operations. You helped her once, in a crisis. The Nashville job opens in the fall.",
+  "goal": "ask her to bring up your name, and make it easy to say yes or no.",
+  "persona": "warm, blunt, allergic to flattery.",
+  "twist": "she says, “I like you. I’m not sure you’re ready.”",
+  "pass": "one exact request, no speech, and the “no” is used.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "The request",
+      "good": "One job, one sentence",
+      "bands": null
+    },
+    {
+      "area": "The reason",
+      "good": "Something she saw herself",
+      "bands": null
+    },
+    {
+      "area": "The way out",
+      "good": "“If you think I’m ready”",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“That’s fair. What would you have to see by fall?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

@@ -1,0 +1,330 @@
+{
+  "id": "US-L2-2.5",
+  "lens": "US",
+  "level": "L2",
+  "itemId": "2.5",
+  "title": "Ask, and negotiate",
+  "meta": {
+    "extra": {},
+    "level": "2 Career",
+    "item": "2.5 Ask, and negotiate",
+    "itemLabel": "Move",
+    "time": "10 minutes + role-play",
+    "lens": "United States",
+    "unlocks": "Comp calculator; Negotiation planner; Offer role-play",
+    "score": "Thanked first; one number with a reason; quiet after it"
+  },
+  "hook": {
+    "quote": "They call. They want you. They say a number. It’s more than you make now, so you say “Yes!” before they’ve finished the sentence. There’s a tiny pause on the line. It’s the sound of the number they were ready for.",
+    "prompt": "Someone offers you a job. What do you say about the money?",
+    "buttons": [
+      "Yes!",
+      "I ask for more",
+      "I ask for a day",
+      "I feel sick"
+    ]
+  },
+  "cards": [
+    {
+      "id": "US-L2-2.5-c1",
+      "n": 1,
+      "label": "Card 1: They left room.",
+      "title": "They left room.",
+      "body": [
+        "Not always, but often. The person who calls you usually expects you to ask once. If you do it nicely, nobody’s offended. It’s a normal Tuesday for them."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L2-2.5-c2",
+      "n": 2,
+      "label": "Card 2: Know the street price.",
+      "title": "Know the street price.",
+      "body": [
+        "Not what you make now, and not what you need for the roof. What does this job pay, in this town, this year? In many places the ad has to show a range. Look at five ads, and ask two people. Now you have a number, not a feeling."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L2-2.5-c3",
+      "n": 3,
+      "label": "Card 3: Thank you. One number. Quiet.",
+      "title": "Thank you. One number. Quiet.",
+      "body": [
+        "“I’m really glad you called. I want to do this. I was expecting something closer to 92.” And then nothing. Don’t explain it. Don’t laugh. The next person who speaks is them."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L2-2.5-c4",
+      "n": 4,
+      "label": "Card 4: Look at all of it.",
+      "title": "Look at all of it.",
+      "body": [
+        "Pay, bonus, stock, health plan, retirement money, days off, days at home, the start date. If the pay won’t move, something else will. And add it up: a big salary with bad health insurance can be a small salary."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L2-2.5-c5",
+      "n": 5,
+      "label": "Card 5: A raise is the same talk, earlier.",
+      "title": "A raise is the same talk, earlier.",
+      "body": [
+        "Don’t ask in the review. By then it’s spent. Ask two or three months before, right after something went well. “I took on Tampa in May. The range for that job is 85 to 95. I’m at 78. How do we fix that?”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L2-2.5-c6",
+      "n": 6,
+      "label": "Card 6: Get it on paper.",
+      "title": "Get it on paper.",
+      "body": [
+        "“You’ll be looked after” is a lovely thing to hear, and you can’t cash it. Ask for the offer in writing, and read it at home. If there’s a page that says what you can’t do after you leave, have a lawyer read it before you sign."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "told",
+    "columns": [
+      "What you’re told",
+      "What works"
+    ],
+    "rows": [
+      [
+        "Be grateful and say yes",
+        "Be grateful, and ask for a day"
+      ],
+      [
+        "Never say a number first",
+        "Know the street price, so that either way works"
+      ],
+      [
+        "Explain why you need it",
+        "Say what the job is worth"
+      ],
+      [
+        "A handshake’s good enough",
+        "Get it in writing"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "I’m really glad you called. Can I have until Thursday?",
+      "note": null
+    },
+    {
+      "text": "I was expecting something closer to 92.",
+      "note": null
+    },
+    {
+      "text": "What’s the range for this job?",
+      "note": null
+    },
+    {
+      "text": "If the pay can’t move, what can?",
+      "note": null
+    },
+    {
+      "text": "I took on Tampa in May. How do we fix the pay?",
+      "note": null
+    },
+    {
+      "text": "Could you put that in an email?",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "“Yes! Wow, thank you, yes!”",
+      "after": "“I’m so glad. Can I look it over and call you on Thursday?”",
+      "note": null
+    },
+    {
+      "before": "“I hate to ask, but is there maybe any wiggle room?”",
+      "after": "“I was expecting something closer to 92.” (Quiet.)",
+      "note": null
+    },
+    {
+      "before": "“My rent went up.”",
+      "after": "“This job pays 85 to 95 in this town. I’m at 78.”",
+      "note": null
+    },
+    {
+      "before": "“He said he’d take care of me.”",
+      "after": "“Could you put that in an email, so I’ve got it right?”",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Nate and the four seconds",
+    "body": [
+      "Nate’s father had sold used cars in Tulsa for thirty years, and it had embarrassed Nate all his life. So when a company offered Nate 80, he said yes, politely, right away. His father was at the kitchen table. “What was the first thing you said?” he asked. Nate told him. His father closed his eyes. Two years later there was another offer, 95 this time. Nate said, “I’m really glad you called. I was expecting something closer to 104.” Then he stopped. It was the longest four seconds of his life. He could hear his refrigerator. He counted the magnets on it. “Let me see what I can do,” said the voice. It was 101. He called his father. “Did you say anything after the number?” his father asked. “No.” It was quiet on the line, for a good four seconds. “That’s my boy,” said his father."
+    ],
+    "lesson": "say the number, and then listen to the refrigerator.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "US-L2-2.5-q1",
+      "kind": "mcq",
+      "question": "You get an offer you’d happily take. What do you say first?",
+      "options": [
+        "“Yes!”",
+        "“I’m really glad. Can I have until Thursday?”",
+        "“Is that your best offer?”"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "US-L2-2.5-q2",
+      "kind": "mcq",
+      "question": "You’ve said your number, and it’s quiet. What now?",
+      "options": [
+        "You wait",
+        "You explain how you got to that number, so it doesn’t sound greedy",
+        "You say you’re flexible"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "US-L2-2.5-q3",
+      "kind": "mcq",
+      "question": "What’s a good reason for a higher number?",
+      "options": [
+        "Your rent",
+        "Your loyalty",
+        "What this job pays in this town"
+      ],
+      "answerIndex": 2,
+      "why": null
+    },
+    {
+      "id": "US-L2-2.5-q4",
+      "kind": "mcq",
+      "question": "When do you ask for a raise?",
+      "options": [
+        "In the yearly review",
+        "Two or three months before the money’s decided",
+        "Right after someone else gets one"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "US-L2-2.5-q5",
+      "kind": "mcq",
+      "question": "They can’t move on the pay. What’s your next question?",
+      "options": [
+        "“What can move?”",
+        "“Then why did you bother calling me about this in the first place?”"
+      ],
+      "answerIndex": 0,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "US-L2-2.5-rp",
+    "packId": "US-L2-2.5",
+    "lens": "US",
+    "level": "L2",
+    "itemId": "2.5",
+    "scene": "a recruiter calls with an offer: 80. The range you found is 80 to 95, and you want the job.",
+    "goal": "thank them, say one number with one reason, and be quiet.",
+    "persona": "friendly, in a hurry to close, has done this a thousand times.",
+    "twist": "“That’s really the top of what we have for this role.”",
+    "pass": "warm the whole way through. One number. No apology.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Thanks",
+        "good": "Real, and before the number",
+        "bands": null
+      },
+      {
+        "area": "The number",
+        "good": "One, with the street price behind it",
+        "bands": null
+      },
+      {
+        "area": "The quiet",
+        "good": "Four full seconds",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“I understand. Then let’s look at the bonus and the days at home.”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Look up what your job pays in your town. Write down three sources.",
+    "Say your number out loud ten times, until it’s boring.",
+    "Ask for something small today, and don’t explain why."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Find your street price. If you’re under it, pick the date for the talk, and write your three sentences."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "Do you know what your job pays in your town this year?",
+    "scale": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "scaleFromContent": false,
+    "proof": "you’ve got a range, and you know where it came from.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/US/US-L2.md",
+    "headingLine": 483,
+    "heading": "Lesson 2.5: Ask, and negotiate",
+    "v1Number": null
+  },
+  "flags": [
+    {
+      "kind": "legal_review",
+      "reason": "item 2.5 (whole item under review)"
+    }
+  ]
+}

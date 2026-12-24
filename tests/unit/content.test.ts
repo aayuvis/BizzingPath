@@ -15,11 +15,11 @@ describe("the whole corpus (BUILD.md §14 content)", () => {
     expect(r.errors).toEqual([]);
   });
 
-  it("has 354 packs: 64 per country, and three levels for the United States", () => {
+  it("has 364 packs: 64 per country, and four levels for the United States", () => {
     expect(r.packs).toHaveLength(EXPECTED_TOTAL);
-    expect(EXPECTED_TOTAL).toBe(354);
+    expect(EXPECTED_TOTAL).toBe(364);
     for (const lens of LENSES) {
-      expect(r.packs.filter((p) => p.lens === lens)).toHaveLength(lens === "US" ? 34 : 64);
+      expect(r.packs.filter((p) => p.lens === lens)).toHaveLength(lens === "US" ? 44 : 64);
       for (const level of LEVELS)
         expect(r.packs.filter((p) => p.lens === lens && p.level === level), `${lens} ${level}`).toHaveLength(
           expected(lens, level),

@@ -199,7 +199,7 @@ function Reveal({ answers, lens, path, level, setLevel, onBack }: { answers: Ans
             ))}
           </ol>
           <p className="tag mt-4">{path.length} lessons on your path</p>
-          {starts.length < 5 && <p className="mt-2 text-[0.92rem] text-ink-muted">Open now: {starts.map((l) => (l === 0 ? "the ground rules" : `the ${rungName(l, "manager")} level`)).join(", ").replace(/, ([^,]*)$/, " and $1")}. The other levels are being written. The films, the full check and the daily cards are open too.</p>}
+          {starts.length < 5 && <p className="mt-2 text-[0.92rem] text-ink-muted">Open now: {starts.map((l) => (l === 0 ? "the ground rules" : `the ${rungName(l, "manager")} level`)).join(", ").replace(/, ([^,]*)$/, " and $1")}. The Executive level is being written. The films, the full check and the daily cards are open too.</p>}
           <button type="button" onClick={() => { save(); router.push(`/lesson/${first[0].id}`); }} className={buttonClass("primary", "mt-6 w-full")}>Start lesson 1</button>
           <Link href="/today" onClick={save} className={buttonClass("ghost", "mt-1 w-full")}>See my day first</Link>
         </section>

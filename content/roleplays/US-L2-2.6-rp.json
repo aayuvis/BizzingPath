@@ -1,0 +1,42 @@
+{
+  "id": "US-L2-2.6-rp",
+  "packId": "US-L2-2.6",
+  "lens": "US",
+  "level": "L2",
+  "itemId": "2.6",
+  "scene": "an evening event at a hotel. You know nobody. A person is standing alone next to a plant, holding a plate.",
+  "goal": "have a real conversation, and leave with something to write to them about.",
+  "persona": "shy, funny once they start, in a business that has nothing to do with yours.",
+  "twist": "“So, are you selling something?”",
+  "pass": "one honest opening, more questions than answers, and a way to follow up.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "The opening",
+      "good": "True and simple, no pitch",
+      "bands": null
+    },
+    {
+      "area": "The question",
+      "good": "How they got here, and then listening",
+      "bands": null
+    },
+    {
+      "area": "The hook",
+      "good": "One detail to write about on Thursday",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Not tonight. Tonight I’m hiding from the shrimp.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

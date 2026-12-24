@@ -1,0 +1,324 @@
+{
+  "id": "US-L2-2.2",
+  "lens": "US",
+  "level": "L2",
+  "itemId": "2.2",
+  "title": "Win a sponsor",
+  "meta": {
+    "extra": {},
+    "level": "2 Career",
+    "item": "2.2 Win a sponsor",
+    "itemLabel": "Move",
+    "time": "9 minutes + role-play",
+    "lens": "United States",
+    "unlocks": "Sponsor role-play",
+    "score": "Someone who’s seen you work; one clear favor asked; kept up to date"
+  },
+  "hook": {
+    "quote": "They’re deciding who runs the new region. It takes eleven minutes. Someone says, “What about Curtis?” That’s all it takes, somebody saying it. You weren’t there. Nobody said yours.",
+    "prompt": "Who’d bring up your name if you weren’t in the room?",
+    "buttons": [
+      "My boss",
+      "Someone senior",
+      "I’m not sure",
+      "Nobody"
+    ]
+  },
+  "cards": [
+    {
+      "id": "US-L2-2.2-c1",
+      "n": 1,
+      "label": "Card 1: Advice is cheap.",
+      "title": "Advice is cheap.",
+      "body": [
+        "A mentor gives you an hour and a book. A sponsor stands up in a meeting and puts their own name next to yours. You can thank a mentor with a coffee. You thank a sponsor by not making them look stupid."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L2-2.2-c2",
+      "n": 2,
+      "label": "Card 2: You don’t find one at the mentor lunch.",
+      "title": "You don’t find one at the mentor lunch.",
+      "body": [
+        "You find one in the middle of a mess. Somebody senior had a problem, you helped, and they saw how you work. Go through the last two years. Who was that?"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L2-2.2-c3",
+      "n": 3,
+      "label": "Card 3: Your boss may not be enough.",
+      "title": "Your boss may not be enough.",
+      "body": [
+        "Bosses leave. Bosses get moved. If only one person in the building thinks you’re great, your whole career has one screw in it. Get a second one."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L2-2.2-c4",
+      "n": 4,
+      "label": "Card 4: Ask for something small and exact.",
+      "title": "Ask for something small and exact.",
+      "body": [
+        "Not “would you be my sponsor?” They’ll look at the door. Try, “When the Nashville job opens, would you bring up my name, if you think I’m ready?” It takes them five seconds, and they’re allowed to say no."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L2-2.2-c5",
+      "n": 5,
+      "label": "Card 5: If they say, “You’re not ready.”",
+      "title": "If they say, “You’re not ready.”",
+      "body": [
+        "That’s a gift, and it’s expensive. “What would you have to see?” Most people get hurt at this point and walk away. Stay for one more minute. You’ll never get a more honest answer."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L2-2.2-c6",
+      "n": 6,
+      "label": "Card 6: Tell them how it went.",
+      "title": "Tell them how it went.",
+      "body": [
+        "They stuck their neck out. So send three lines every few months. What you did with it, what happened, thank you. People back the ones they hear from, and they hate finding out from someone else."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "told",
+    "columns": [
+      "What you’re told",
+      "What works"
+    ],
+    "rows": [
+      [
+        "Find a mentor",
+        "Fine. And find somebody with a vote"
+      ],
+      [
+        "Your boss will take care of you",
+        "Have two people who’d say your name"
+      ],
+      [
+        "Don’t ask, it’s awkward",
+        "Ask for one small, exact thing"
+      ],
+      [
+        "Say thank you once",
+        "Tell them how it turned out"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "When the Nashville job opens, would you bring up my name, if you think I’m ready?",
+      "note": null
+    },
+    {
+      "text": "What would you have to see?",
+      "note": null
+    },
+    {
+      "text": "You backed me in March. Here’s how it went.",
+      "note": null
+    },
+    {
+      "text": "Who else should see my work?",
+      "note": null
+    },
+    {
+      "text": "If the answer’s no, I’d rather hear it from you.",
+      "note": null
+    },
+    {
+      "text": "Here are three things you can say about me, with numbers.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "“Would you be my mentor?”",
+      "after": "“Would you say my name when they talk about Nashville?”",
+      "note": null
+    },
+    {
+      "before": "“I’d love to pick your brain sometime.”",
+      "after": "“You ran a region. What would you want to see from me first?”",
+      "note": null
+    },
+    {
+      "before": "“Oh. Okay. No, that’s fine.”",
+      "after": "“Thanks for telling me straight. What’s missing?”",
+      "note": null
+    },
+    {
+      "before": "Gets the job, forgets who helped.",
+      "after": "“First month done. We’re up a little. You were right about the warehouse.”",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Curtis and the flood",
+    "body": [
+      "Curtis in Memphis had done four years of mentor lunches. He’d been told to read eleven books, and he’d read nine. In the spring the warehouse flooded on a Sunday night. He drove over because he lived close. The only other person there was Lorraine, who ran operations for half the country, in her church shoes, holding a mop. They moved boxes until four in the morning, and they didn’t talk about his career. In August she was in a room where they needed somebody for Nashville. “What about Curtis?” she said. “Who’s Curtis?” somebody asked. “He’s the one who showed up,” said Lorraine. When he called to thank her, he asked if there was a book she’d recommend. She laughed so hard she had to put the phone down."
+    ],
+    "lesson": "people don’t say your name because you had lunch. They say it because they’ve seen you work.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "US-L2-2.2-q1",
+      "kind": "mcq",
+      "question": "Which one is a sponsor?",
+      "options": [
+        "Someone who sends you good articles",
+        "Someone who says your name in the meeting",
+        "Someone who listens"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "US-L2-2.2-q2",
+      "kind": "mcq",
+      "question": "What’s the best way to ask?",
+      "options": [
+        "“Would you be my sponsor?”",
+        "“Bring up my name for Nashville, if you think I’m ready?”"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "US-L2-2.2-q3",
+      "kind": "mcq",
+      "question": "They tell you that you aren’t ready. What do you say?",
+      "options": [
+        "“What would you have to see?”",
+        "“I understand,” and you change the subject",
+        "“With respect, I’ve been doing this job for four years now”"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "US-L2-2.2-q4",
+      "kind": "mcq",
+      "question": "Your boss loves you and you know nobody else. What’s the risk?",
+      "options": [
+        "None, that’s the one that counts",
+        "You’ll get too much work",
+        "The day your boss leaves"
+      ],
+      "answerIndex": 2,
+      "why": null
+    },
+    {
+      "id": "US-L2-2.2-q5",
+      "kind": "mcq",
+      "question": "Someone backed you in March. It’s June. What do they get from you?",
+      "options": [
+        "Three lines on how it went",
+        "Nothing yet, you don’t want to bother them"
+      ],
+      "answerIndex": 0,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "US-L2-2.2-rp",
+    "packId": "US-L2-2.2",
+    "lens": "US",
+    "level": "L2",
+    "itemId": "2.2",
+    "scene": "ten minutes with Lorraine, who runs operations. You helped her once, in a crisis. The Nashville job opens in the fall.",
+    "goal": "ask her to bring up your name, and make it easy to say yes or no.",
+    "persona": "warm, blunt, allergic to flattery.",
+    "twist": "she says, “I like you. I’m not sure you’re ready.”",
+    "pass": "one exact request, no speech, and the “no” is used.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "The request",
+        "good": "One job, one sentence",
+        "bands": null
+      },
+      {
+        "area": "The reason",
+        "good": "Something she saw herself",
+        "bands": null
+      },
+      {
+        "area": "The way out",
+        "good": "“If you think I’m ready”",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“That’s fair. What would you have to see by fall?”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Write down who’s seen you do something hard in the last two years.",
+    "Send one of them three lines on what you’re doing now.",
+    "Write the three things you’d want someone to say about you."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Pick the person with a vote who’s seen you at your best. Ask for one small, exact thing."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "Would two people with a vote say your name this year?",
+    "scale": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "scaleFromContent": false,
+    "proof": "you asked them, and they told you yes.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/US/US-L2.md",
+    "headingLine": 126,
+    "heading": "Lesson 2.2: Win a sponsor",
+    "v1Number": null
+  },
+  "flags": []
+}

@@ -1,0 +1,42 @@
+{
+  "id": "US-L2-2.1-rp",
+  "packId": "US-L2-2.1",
+  "lens": "US",
+  "level": "L2",
+  "itemId": "2.1",
+  "scene": "twenty minutes with Karen, your boss’s boss. She has your name on a sticky note, and she got it slightly wrong.",
+  "goal": "leave her knowing one thing you did and one thing you see.",
+  "persona": "curious, quick, kind, has a call after this.",
+  "twist": "“So, how’s your boss doing?”",
+  "pass": "no complaints and no request. One result, one question, and she talks more than you do.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Your name",
+      "good": "Corrected once, lightly",
+      "bands": null
+    },
+    {
+      "area": "Your one thing",
+      "good": "A result that’s about her worries",
+      "bands": null
+    },
+    {
+      "area": "The question",
+      "good": "About what she’s worried about, and then quiet",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“She’s good to work for. She took the heat for us on Hartley.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

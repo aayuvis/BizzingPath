@@ -1,0 +1,42 @@
+{
+  "id": "US-L2-2.7-rp",
+  "packId": "US-L2-2.7",
+  "lens": "US",
+  "level": "L2",
+  "itemId": "2.7",
+  "scene": "you and your boss, five months before the list is made. You want the next level.",
+  "goal": "leave with the gap in plain words, one job that would prove it, and a date.",
+  "persona": "on your side, vague, avoids bad news.",
+  "twist": "“I think you just need a bit more… presence.”",
+  "pass": "gets a verb, gets a date, and offers to write the card.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "The list",
+      "good": "Knows what the next level does",
+      "bands": null
+    },
+    {
+      "area": "The gap",
+      "good": "Named as something you can see a person do",
+      "bands": null
+    },
+    {
+      "area": "The date",
+      "good": "When the list is made, and when you’ll talk again",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Help me see it. If I walked in tomorrow with presence, what would I do?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

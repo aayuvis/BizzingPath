@@ -1,0 +1,42 @@
+{
+  "id": "US-L2-2.5-rp",
+  "packId": "US-L2-2.5",
+  "lens": "US",
+  "level": "L2",
+  "itemId": "2.5",
+  "scene": "a recruiter calls with an offer: 80. The range you found is 80 to 95, and you want the job.",
+  "goal": "thank them, say one number with one reason, and be quiet.",
+  "persona": "friendly, in a hurry to close, has done this a thousand times.",
+  "twist": "“That’s really the top of what we have for this role.”",
+  "pass": "warm the whole way through. One number. No apology.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Thanks",
+      "good": "Real, and before the number",
+      "bands": null
+    },
+    {
+      "area": "The number",
+      "good": "One, with the street price behind it",
+      "bands": null
+    },
+    {
+      "area": "The quiet",
+      "good": "Four full seconds",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I understand. Then let’s look at the bonus and the days at home.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

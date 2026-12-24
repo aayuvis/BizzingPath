@@ -3228,6 +3228,102 @@
     "warnings": 0
   },
   {
+    "id": "US-L2-2.1",
+    "lens": "US",
+    "level": "L2",
+    "itemId": "2.1",
+    "title": "See and be seen",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "US-L2-2.2",
+    "lens": "US",
+    "level": "L2",
+    "itemId": "2.2",
+    "title": "Win a sponsor",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "US-L2-2.3",
+    "lens": "US",
+    "level": "L2",
+    "itemId": "2.3",
+    "title": "Tell your story",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "US-L2-2.4",
+    "lens": "US",
+    "level": "L2",
+    "itemId": "2.4",
+    "title": "Keep the receipts",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "US-L2-2.5",
+    "lens": "US",
+    "level": "L2",
+    "itemId": "2.5",
+    "title": "Ask, and negotiate",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "US-L2-2.6",
+    "lens": "US",
+    "level": "L2",
+    "itemId": "2.6",
+    "title": "Build a broad network",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "US-L2-2.7",
+    "lens": "US",
+    "level": "L2",
+    "itemId": "2.7",
+    "title": "Read the promotion system",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "US-L2-2.8",
+    "lens": "US",
+    "level": "L2",
+    "itemId": "2.8",
+    "title": "Handle setbacks",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "US-L2-2.9",
+    "lens": "US",
+    "level": "L2",
+    "itemId": "2.9",
+    "title": "Change jobs well",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "US-L2-2.10",
+    "lens": "US",
+    "level": "L2",
+    "itemId": "2.10",
+    "title": "Build your brand",
+    "flags": [],
+    "warnings": 0
+  },
+  {
     "id": "US-L3-3.1",
     "lens": "US",
     "level": "L3",

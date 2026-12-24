@@ -1,0 +1,42 @@
+{
+  "id": "US-L2-2.4-rp",
+  "packId": "US-L2-2.4",
+  "lens": "US",
+  "level": "L2",
+  "itemId": "2.4",
+  "scene": "your review talk. You rated yourself above what was expected. Your boss has you in the middle, and looks uncomfortable.",
+  "goal": "show your proof and find out what’s in the way, without arguing.",
+  "persona": "fair, badly prepared, hates this day.",
+  "twist": "“Honestly, almost everybody gets the middle.”",
+  "pass": "calm, three facts, and a question at the end.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Proof",
+      "good": "Three results, each with a before and an after",
+      "bands": null
+    },
+    {
+      "area": "Tone",
+      "good": "Curious, not hurt",
+      "bands": null
+    },
+    {
+      "area": "The gap",
+      "good": "One, said by you",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I understand. What did the ones who didn’t get the middle do?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

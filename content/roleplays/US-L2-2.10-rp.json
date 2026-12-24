@@ -1,0 +1,42 @@
+{
+  "id": "US-L2-2.10-rp",
+  "packId": "US-L2-2.10",
+  "lens": "US",
+  "level": "L2",
+  "itemId": "2.10",
+  "scene": "a small panel at a local event. The host says, “We’ve got a question for you,” and it’s about something you don’t know much about.",
+  "goal": "give an honest answer that people remember, in under a minute.",
+  "persona": "thirty people, friendly, a bit sleepy after lunch.",
+  "twist": "someone in the front row says, “Isn’t that just common sense?”",
+  "pass": "plain words, one real example, and no pretending.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Honest",
+      "good": "Says what you don’t know",
+      "bands": null
+    },
+    {
+      "area": "One story",
+      "good": "Something that really happened",
+      "bands": null
+    },
+    {
+      "area": "Plain",
+      "good": "No word you wouldn’t use at dinner",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“It is. I still got it wrong in 2019. Let me tell you about the hole.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

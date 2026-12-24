@@ -1,0 +1,42 @@
+{
+  "id": "US-L2-2.3-rp",
+  "packId": "US-L2-2.3",
+  "lens": "US",
+  "level": "L2",
+  "itemId": "2.3",
+  "scene": "you’re at a company dinner. The head of the division turns to you and says, “So, what’s your story?”",
+  "goal": "tell it in under a minute, with one real moment and what you want.",
+  "persona": "relaxed, curious, bored of titles.",
+  "twist": "“Huh. So how does a drummer end up in finance?”",
+  "pass": "starts with now, no list, and the odd part is told with pride.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Now",
+      "good": "The first sentence says what people call you for",
+      "bands": null
+    },
+    {
+      "area": "The moment",
+      "good": "One night or one day, with something broken in it",
+      "bands": null
+    },
+    {
+      "area": "The end",
+      "good": "What you want, out loud",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Same job. Everybody else gets to rush, and you don’t.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

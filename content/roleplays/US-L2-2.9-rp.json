@@ -1,0 +1,42 @@
+{
+  "id": "US-L2-2.9-rp",
+  "packId": "US-L2-2.9",
+  "lens": "US",
+  "level": "L2",
+  "itemId": "2.9",
+  "scene": "a recruiter calls at lunch. The job sounds good. You like your company, but you’ve stopped learning.",
+  "goal": "find out the job, the pay and why it’s open, in five minutes, without promising anything.",
+  "persona": "fast, charming, paid when you say yes.",
+  "twist": "“So what are you making right now?”",
+  "pass": "friendly, curious, and says what you’re looking for in one sentence.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Open door",
+      "good": "Glad to listen, not desperate",
+      "bands": null
+    },
+    {
+      "area": "Three questions",
+      "good": "The job, the pay, why it’s open",
+      "bands": null
+    },
+    {
+      "area": "What you want",
+      "good": "One sentence, about something you’re going toward",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I’d rather talk about the range for this job. What is it?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

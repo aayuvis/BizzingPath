@@ -1,0 +1,42 @@
+{
+  "id": "US-L2-2.8-rp",
+  "packId": "US-L2-2.8",
+  "lens": "US",
+  "level": "L2",
+  "itemId": "2.8",
+  "scene": "four o’clock. Your boss closes the door. “We’ve decided to go with someone else for the job.” You were sure it was yours.",
+  "goal": "get out of the room with your dignity, and with tomorrow in the calendar.",
+  "persona": "sorry, nervous, wants you to say it’s okay.",
+  "twist": "“You’re not going to leave us, are you?”",
+  "pass": "honest about being disappointed, no threats, no “it’s fine.”",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "The first sentence",
+      "good": "Short, true and calm",
+      "bands": null
+    },
+    {
+      "area": "Tomorrow",
+      "good": "A time, not “sometime”",
+      "bands": null
+    },
+    {
+      "area": "The three questions",
+      "good": "Saved for tomorrow",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I’m not deciding anything today. I’d like to understand it first.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}
