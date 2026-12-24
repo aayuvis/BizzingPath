@@ -2,7 +2,7 @@
 
 A journey for women who came to America for work, for study or with a partner. Opt-in: nobody is asked who they are, and nothing about it leaves the device.
 
-DRAFT for the owner’s review, written 24 December 2026 at his request, after the research “Women at work in America”. The stories are composites. The words are not his. Findings are named without figures (except the friendship hours in H3), because the studies could only be read in search excerpts; check them before adding numbers.
+DRAFT for the owner’s review, written 24 December 2026 at his request, after the research “Women at work in America”. The stories are composites. The other words are not his. Findings are named without figures (except the friendship hours in H3), because the studies could only be read in search excerpts; check them before adding numbers.
 
 ## Lesson M1: Same degree, different starting line
 

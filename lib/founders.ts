@@ -115,6 +115,27 @@ export const FOUNDERS: Founder[] = [
         tryThis: "Bring one number from a deal you closed here. It answers the question nobody asks aloud.",
         item: "2.4",
       },
+      {
+        id: "two-kinds-of-push",
+        title: "Two ways to push AI, both wrong",
+        quote: ["There are two extremes. One is: just do it, but I’m not going to do AI myself.", "The other one was a little bit like me, who would go very deep into AI and then tell the team to do everything with AI. That would also lead to a failure."],
+        tryThis: "Before you ask the team to use it, show them one thing you did with it this week, and one thing it got wrong.",
+        href: { to: "/journeys/ai", label: "Working next to AI" },
+      },
+      {
+        id: "where-humans-come-in",
+        title: "Where should the humans come in?",
+        quote: ["Find the right, meaningful places where AI can come in, where humans should, where the leader should, where I should. What’s my role in this process?"],
+        tryThis: "Take one piece of work and write a name next to every step: the machine, a person, the lead, you.",
+        href: { to: "/tools/who-does-what", label: "Who does what" },
+      },
+      {
+        id: "still-by-hand",
+        title: "Some things still need to be done by hand",
+        quote: ["There was a lot of slop. The creative images weren’t on brand.", "So it’s finding that right rhythm: where to use AI, what humans should prompt, what humans should look at, how to enforce quality checks in a creative process.", "Some things still need to be done by hand, like basic photo shoots."],
+        tryThis: "Name one thing your team will keep doing by hand this year, and say why.",
+        href: { to: "/tools/two-minutes", label: "The two-minute check" },
+      },
     ],
   },
 ];

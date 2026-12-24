@@ -356,7 +356,7 @@ export function StepView({
       return (
         <article>
           <div className="mb-3 flex items-center justify-between">
-            <p className="tag text-ink">Composite story</p>
+            <p className="tag text-ink">{pack.story.composite ? "Composite story" : "True story"}</p>
             <Listen label="Listen to this story" lines={storySaid(pack)} onLine={(i) => i > n && update({ beats: i })} />
           </div>
           <H1>{pack.story.title}</H1>

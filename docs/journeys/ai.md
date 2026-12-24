@@ -2,7 +2,7 @@
 
 A journey for anyone whose work a machine can now do a part of. Opt-in: nobody is asked who they are, and nothing about it leaves the device.
 
-DRAFT for the owner’s review, written 24 December 2026 at his request. Research was read as search summaries, not in full: the payroll study is Stanford Digital Economy Lab’s “Canaries in the Coal Mine?” (August 2026), the experiments on how AI help is judged are Reif, Larrick and Soll (PNAS, 2025), the survey in W4 is BetterUp Labs and Stanford (September 2025), the consultants study in W5 is Dell’Acqua and others, “Navigating the Jagged Technological Frontier”, and the trial in W7 is Shen and Tamkin, “How AI Impacts Skill Formation” (January 2026: a preprint, 52 mostly junior engineers, one session, with authors at an AI company). W8: many surveys, most of them by companies that sell something, find that people hide their AI use; their numbers disagree, so none is given. W10: the study of closed firms is about former coworkers in Portugal (Banco de Portugal and CESifo working papers), not the United States. W9 rests on judgment, not on research. The stories are composites. The words are not his. Findings are named without figures (except the friendship hours in H3), because the studies could only be read in search excerpts; check them before adding numbers.
+DRAFT for the owner’s review, written 24 December 2026 at his request. Research was read as search summaries, not in full: the payroll study is Stanford Digital Economy Lab’s “Canaries in the Coal Mine?” (August 2026), the experiments on how AI help is judged are Reif, Larrick and Soll (PNAS, 2025), the survey in W4 is BetterUp Labs and Stanford (September 2025), the consultants study in W5 is Dell’Acqua and others, “Navigating the Jagged Technological Frontier”, and the trial in W7 is Shen and Tamkin, “How AI Impacts Skill Formation” (January 2026: a preprint, 52 mostly junior engineers, one session, with authors at an AI company). W8: many surveys, most of them by companies that sell something, find that people hide their AI use; their numbers disagree, so none is given. W10: the study of closed firms is about former coworkers in Portugal (Banco de Portugal and CESifo working papers), not the United States. W9 rests on judgment, not on research. The story in W8 is the owner’s own, dictated 24 December 2026, trimmed, with no employer or colleague named; the others are composites. The other words are not his. Findings are named without figures (except the friendship hours in H3), because the studies could only be read in search excerpts; check them before adding numbers.
 
 ## Lesson W1: What do they really pay you for?
 
@@ -824,7 +824,7 @@ Self-rating: Is there someone at work you’re learning from by watching? Or som
 |---|---|
 | Time | 9 minutes + role-play |
 | Builds | 3.7, 3.6 |
-| Score | The fear named first; only true promises made; one job picked by the team, and the time saved shared out |
+| Score | The fear named first; only true promises made; one step at a time; who does what, written down |
 
 ### Hook
 
@@ -840,11 +840,13 @@ Prompt: *What’s your team doing about AI?* Buttons: Using it, and telling me /
 
 **Card 3: Promise only what you can keep.** “Nobody will lose their job” is a lovely sentence, and it may not be yours to say. Try “I don’t know what happens in two years. Here’s what I do know until June. And if that changes, you’ll hear it from me first.” Then make sure that they do.
 
-**Card 4: You go first, and you go badly.** Show them your own screen. Show them the time it gave you a customer who doesn’t exist. A boss who learns out loud gives everybody permission to be a beginner. A boss who sends a link to a training video gives them homework.
+**Card 4: There are two ways for the boss to get it wrong.** One pushes it and has never opened it. The other falls in love with it and wants it everywhere by Friday. Either way, the team stops listening. So use it yourself, show them your own screen, and show them the time it gave you a customer who doesn’t exist. Then slow down.
 
-**Card 5: Let them pick the job.** “What’s the part of your week that you hate?” Start there. Not where you’d save the most, where they’d thank you the most. Nobody has ever fought to keep typing in invoices.
+**Card 5: One step, then the next.** “What’s the part of your week that you hate?” Start there. Not where you’d save the most, where they’d thank you the most. Nobody has ever fought to keep typing in invoices. When that works, and only then, take the next one.
 
-**Card 6: Say who gets the hour.** If they save an hour and you fill it by lunch, they’ve learned something, and they’ll hide the next one. Decide it together, before you start. Some for the work, some for learning, some to go home on time.
+**Card 6: Write down who does what.** Take one piece of work from start to finish. Here the machine does it. Here a person checks it. Here the lead decides. Here it’s you. And here nobody uses the machine at all, because it isn’t good enough. If it’s not written down, everybody guesses, and slop gets through.
+
+**Card 7: Say who gets the hour.** If they save an hour and you fill it by lunch, they’ve learned something, and they’ll hide the next one. Decide it together, before you start. Some for the work, some for learning, some to go home on time.
 
 ### What you’re told vs what works
 
@@ -879,11 +881,11 @@ Prompt: *What’s your team doing about AI?* Buttons: Using it, and telling me /
 
 4.  Before: “Great, so now you can take on two more accounts.” After: “We saved four hours. What do we want to do with them?”
 
-### Story: Teresa and the eleven faces
+### Story: Two and a half hours (true)
 
-Teresa ran the billing team at a hospital in San Antonio. She stood up with a slide that said Opportunity. She looked at eleven faces and she’d seen those faces before, in the waiting room downstairs. So she turned the slide off. “You think I’m here to tell you that you’re being replaced,” she said. Nobody moved. “Are you?” said Dolores, who’d been there for twenty-six years and wasn’t afraid of anyone. “I asked,” said Teresa. “The answer is no, until the end of the year. After that nobody would tell me. So I’m telling you that nobody would tell me.” It was quiet, but it was a different quiet. “What do you hate?” she asked them. They all said it at once. The Friday codes. They gave it the Friday codes. The first week it sent a man a bill for having a baby. Teresa put it up on the wall. In the third week it worked, and there were six hours left over, and everybody looked at her. “Well?” said Teresa. Dolores wanted to phone the people who got the scary letters, before they got the letters. She’s very good at it. In December they asked Teresa how many people she could do without. She took Dolores with her.
+This one’s true. It’s the founder’s own, only trimmed. It has a lunch and learn in it: that’s when a sales rep brings lunch and teaches. “We were doing a lot of small experiments, pushing leads to sales reps, just throwing things on a board. I took over an overarching program, without making it too complex, taking one step at a time. The first step was a CRM that was friendly to AI. The second was to get everybody a subscription, and they started experimenting on their own. Research for a lunch and learn went from two and a half hours to seven minutes, then down to thirty seconds. Then AI for the calls: figuring out what sales reps are getting wrong, giving them scripts. We went from a quarterly rhythm to weekly sprints. There were multiple friction points. I would go very deep into AI, and then tell the team to do everything with AI, and that would also lead to a failure. We failed fast, improved, brought everybody along. Where can AI come in? Where should humans? Where should the leader? Where should I? What’s my role in this process?”
 
-**Lesson:** don’t tell them not to be scared. Tell them what you know.
+**Lesson:** take one step at a time, and bring everybody along.
 
 ### Quiz
 
@@ -891,7 +893,7 @@ Teresa ran the billing team at a hospital in San Antonio. She stood up with a sl
 
 2.  You don’t know if there’ll be cuts next year. (a) Say that nobody will lose their job (b) Say nothing until you know more about it yourself (c) Say what you know, until when, and that you’ll tell them first ✓
 
-3.  Where do you start? (a) With the job that would save the company the most money (b) With a job that the team hates doing ✓ (c) With everybody, on the same Monday
+3.  Who should decide where a person checks the work? (a) Nobody. People will notice when something’s wrong (b) You and the team, in writing, step by step ✓ (c) The company that sells you the tool
 
 4.  You find out that Sam’s been using AI in secret for months. (a) Ask him to show everybody how he does it ✓ (b) Remind him of the policy, in front of the team
 

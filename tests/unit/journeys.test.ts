@@ -56,4 +56,9 @@ describe("the journeys", () => {
     const src = ["JourneyCards", "JourneyView"].map((f) => readFileSync(`components/journey/${f}.tsx`, "utf8")).join("");
     expect(src).not.toMatch(/<input|<textarea|gender|visa/i);
   });
+  it("says which story is true, and only that one", () => {
+    const real = loadJourneyPacks().filter((p) => !p.story.composite);
+    expect(real.map((p) => p.itemId)).toEqual(["W8"]);
+    expect(real[0].story.title).toBe("Two and a half hours");
+  });
 });

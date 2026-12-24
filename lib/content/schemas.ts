@@ -160,7 +160,8 @@ export const Story = z.object({
   body: z.array(z.string()).min(1),
   lesson: z.string().nullable(),
   founderNote: z.string().nullable(),
-  composite: z.literal(true),
+  /** false only for a founder's own true story, marked "(true)" in the doc's heading */
+  composite: z.boolean(),
   videoUrl: z.string().nullable(),
 });
 

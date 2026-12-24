@@ -239,7 +239,7 @@ async function PackView({ params }: { params: Promise<{ packId: string }> }) {
         </Section>
 
         <Section title={`Story: ${p.story.title}`}>
-          <p className="mb-2 text-[0.78rem] font-medium uppercase tracking-[0.08em] text-ink-muted">Composite story</p>
+          <p className="mb-2 text-[0.78rem] font-medium uppercase tracking-[0.08em] text-ink-muted">{p.story.composite ? "Composite story" : "True story"}</p>
           {p.story.body.map((b, i) => (
             <p key={i} className="mb-2">
               <Inline text={b} />

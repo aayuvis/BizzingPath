@@ -444,7 +444,7 @@ function Story({ card, kept, onMark, onNext }: P<"story">) {
   const step = () => (i + 1 >= card.beats.length ? (setI(i + 1), onMark(2)) : setI(i + 1));
   return (
     <div className={`flex h-full flex-col ${top}`}>
-      <div className="px-6"><p className="tag">Composite story</p><h2 className="mt-2 text-[1.7rem] text-accent">{card.title}</h2></div>
+      <div className="px-6"><p className="tag">{card.real ? "True story" : "Composite story"}</p><h2 className="mt-2 text-[1.7rem] text-accent">{card.title}</h2></div>
       <button type="button" data-next onClick={step} aria-label={i + 1 >= card.beats.length ? "So?" : "Go on"} className="flex min-h-0 flex-1 flex-col justify-center px-6 pb-6 text-left">
         <span key={i} aria-live="polite" className={`rise my-auto block font-semibold leading-[1.28] ${(card.beats[i] ?? "").length > 170 ? "text-[1.35rem]" : "text-[1.65rem]"}`}><Inline text={card.beats[Math.min(i, card.beats.length - 1)]} /></span>
         <span aria-hidden className="mb-4 flex gap-1.5">{card.beats.map((_, k) => <span key={k} className={`h-1.5 flex-1 rounded-full ${k <= i ? "bg-accent" : "bg-line"}`} />)}</span>

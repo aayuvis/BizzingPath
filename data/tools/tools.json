@@ -1930,5 +1930,47 @@
       }
     ],
     "note": "This is not legal advice, and it isn’t immigration, tax or medical advice. If you can’t sleep or you can’t stop thinking dark things, talk to a doctor. In the United States you can call or text 988, day or night."
+  },
+  {
+    "id": "who-does-what",
+    "title": "Who does what",
+    "line": "One piece of work, start to finish. Where the machine helps, and where a person has to.",
+    "group": "Lead",
+    "items": [
+      "W8",
+      "W5",
+      "W4"
+    ],
+    "fields": [
+      {
+        "label": "The piece of work, from where to where",
+        "eg": "From a new lead to the first call"
+      },
+      {
+        "label": "What the machine does",
+        "eg": "Finds the company, the last project, three questions to ask"
+      },
+      {
+        "label": "What a person checks, and who",
+        "eg": "Every name and number. The rep, before the call."
+      },
+      {
+        "label": "What the team lead does with it",
+        "eg": "Looks at the calls once a week. Coaches one thing."
+      },
+      {
+        "label": "What only I decide",
+        "eg": "Which customers we go after, and which we leave"
+      },
+      {
+        "label": "What we still do by hand, because the machine isn’t good enough",
+        "eg": "Photo shoots. The first call."
+      },
+      {
+        "label": "How we’ll know in four weeks that it’s better, not just faster",
+        "eg": "More calls a week, and nobody’s had to say sorry"
+      }
+    ],
+    "out": "Who does what"
   }
 ]

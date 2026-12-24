@@ -24,7 +24,7 @@ export interface PackDraft {
     body: string[];
     lesson: string | null;
     founderNote: string | null;
-    composite: true;
+    composite: boolean;
     videoUrl: string | null;
   } | null;
   quiz: QuizDraft[];
@@ -353,11 +353,11 @@ function parseBeforeAfter(blocks: Block[], ctx: Ctx) {
 
 function parseStory(title: string, blocks: Block[], ctx: Ctx): PackDraft["story"] {
   const story = {
-    title: title.replace(/\s*\(composite\)\s*$/i, "").trim(),
+    title: title.replace(/\s*\((?:composite|true)\)\s*$/i, "").trim(),
     body: [] as string[],
     lesson: null as string | null,
     founderNote: null as string | null,
-    composite: true as const,
+    composite: !/\(true\)\s*$/i.test(title),
     videoUrl: null as string | null,
   };
   for (const b of blocks) {
