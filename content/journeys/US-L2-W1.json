@@ -1,0 +1,321 @@
+{
+  "id": "US-L2-W1",
+  "lens": "US",
+  "level": "L2",
+  "itemId": "W1",
+  "title": "What do they really pay you for?",
+  "meta": {
+    "extra": {},
+    "time": "9 minutes + role-play",
+    "builds": "2.4, 1.12",
+    "score": "The job split into three piles; the third pile named in plain words; one hour a week moved toward it"
+  },
+  "hook": {
+    "quote": "You used to need a day for the Monday report. This morning it took eleven minutes. You sat there and thought, “Great.” And then you thought, “Oh.”",
+    "prompt": "How did it feel the first time AI did your work?",
+    "buttons": [
+      "Great",
+      "A bit cold",
+      "Both",
+      "It hasn’t happened yet"
+    ]
+  },
+  "cards": [
+    {
+      "id": "US-L2-W1-c1",
+      "n": 1,
+      "label": "Card 1: Your job isn’t one thing.",
+      "title": "Your job isn’t one thing.",
+      "body": [
+        "It’s forty small things that someone put under one title. AI doesn’t come for the title. It comes for the small things, one at a time, and the easy ones first. So stop asking, “Will it take my job?” Ask, “Which parts, and what’s left?”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L2-W1-c2",
+      "n": 2,
+      "label": "Card 2: Make three piles.",
+      "title": "Make three piles.",
+      "body": [
+        "Take last week. Write down what you did, ten or twelve lines. Pile one: the machine could do this. Pile two: the machine helps, and I’m still driving. Pile three: it needs me. Be honest. Nobody’s looking."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L2-W1-c3",
+      "n": 3,
+      "label": "Card 3: Pile one is not your friend.",
+      "title": "Pile one is not your friend.",
+      "body": [
+        "It feels safe because you’re good at it. But it’s the pile everybody can now do in eleven minutes. Hand it over before someone hands it over for you, and be the one who shows how."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L2-W1-c4",
+      "n": 4,
+      "label": "Card 4: Pile three is why they hired you, even if nobody said so.",
+      "title": "Pile three is why they hired you, even if nobody said so.",
+      "body": [
+        "The client who only picks up for you. The number you didn’t believe, and you were right. The two teams who don’t speak, and both speak to you. It’s hardly ever in the job description."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L2-W1-c5",
+      "n": 5,
+      "label": "Card 5: How it’s used matters more than whether it’s used.",
+      "title": "How it’s used matters more than whether it’s used.",
+      "body": [
+        "One large American payroll study found that young people’s jobs shrank where AI did the task, and held up or grew where it helped a person do it. It’s an early sign, not a verdict. But you’d rather be the person it helps."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L2-W1-c6",
+      "n": 6,
+      "label": "Card 6: Move one hour.",
+      "title": "Move one hour.",
+      "body": [
+        "Not your whole life. One hour a week that used to go to pile one goes to pile three. Call the client. Sit with the night shift. Go and see where the number comes from. In a year that’s fifty hours in a place where the machine can’t follow you."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "told",
+    "columns": [
+      "What you’re told",
+      "What works"
+    ],
+    "rows": [
+      [
+        "AI will take your job",
+        "It takes tasks. Know which ones"
+      ],
+      [
+        "Get faster at what you do",
+        "Do more of what only you do"
+      ],
+      [
+        "Hide how quick it is now",
+        "Show it, and say what you’ll do with the time"
+      ],
+      [
+        "Learn every new tool",
+        "Know your third pile"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "That report takes eleven minutes now. I’d like to use the day for the client calls.",
+      "note": null
+    },
+    {
+      "text": "What’s the part of my work that you’d miss the most?",
+      "note": null
+    },
+    {
+      "text": "The machine can write it. Someone still has to know if it’s true.",
+      "note": null
+    },
+    {
+      "text": "I’ll show the team how I do it.",
+      "note": null
+    },
+    {
+      "text": "Which of these would you still want a person to do?",
+      "note": null
+    },
+    {
+      "text": "I don’t need the hours back. I need to use them better.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "Finishes in eleven minutes. Tells no one. Looks busy until five.",
+      "after": "“It takes eleven minutes now. Here’s what I’d do with the day.”",
+      "note": null
+    },
+    {
+      "before": "“I’m the person who does the Monday report.”",
+      "after": "“I’m the person who knows when the Monday report is wrong.”",
+      "note": null
+    },
+    {
+      "before": "Reads one more article about which jobs will die.",
+      "after": "Makes three piles out of last week.",
+      "note": null
+    },
+    {
+      "before": "“They’ll always need somebody for this.”",
+      "after": "“Which of these would you still want a person to do?”",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Ravi and the eleven minutes",
+    "body": [
+      "Ravi made the Monday report for a food company in Omaha. It had thirty pages and it took a day, and for six years he’d been proud of that day. Then it took eleven minutes. He didn’t tell anyone. For three weeks he moved his mouse around and felt like a thief. In week four he read the thing properly, because he had the time, and on page nineteen the frozen peas were wrong. They’d been wrong for two years. A truck went to Denver every week, half empty. He printed page nineteen and took it to his boss. “The report takes eleven minutes now,” he said. “I should’ve told you. I used the rest of the day to read it.” She looked at the peas for a long time. “Nobody reads it?” she said. “I didn’t,” said Ravi. “I was too busy making it.” The machine makes the report now. Ravi reads it. They gave him the trucks, too."
+    ],
+    "lesson": "they never paid you to make the report. They paid you to know what’s in it.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "US-L2-W1-q1",
+      "kind": "mcq",
+      "question": "AI now does a big piece of your week. What’s the best move?",
+      "options": [
+        "Keep it quiet for as long as you can",
+        "Tell your boss, and say what you’ll do with the time"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "US-L2-W1-q2",
+      "kind": "mcq",
+      "question": "What’s in the third pile?",
+      "options": [
+        "The things you’ve practiced for years and can do the fastest of anyone",
+        "The things that need you: trust, judgment, knowing when it’s wrong",
+        "Whatever’s left at the end of the day"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "US-L2-W1-q3",
+      "kind": "mcq",
+      "question": "You’re the best in the building at a task the machine now does.",
+      "options": [
+        "Let it go, and show others how",
+        "Get even faster, so that you can beat it",
+        "Say that yours has more soul"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "US-L2-W1-q4",
+      "kind": "mcq",
+      "question": "What did the payroll study suggest?",
+      "options": [
+        "All jobs go, sooner or later",
+        "It makes a difference whether AI replaces the task or helps the person",
+        "Nothing has changed for anybody"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "US-L2-W1-q5",
+      "kind": "mcq",
+      "question": "How do you start moving toward the third pile?",
+      "options": [
+        "Go back to school for two years, and then look again",
+        "Wait for a new job description",
+        "One hour a week"
+      ],
+      "answerIndex": 2,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "US-L2-W1-rp",
+    "packId": "US-L2-W1",
+    "lens": "US",
+    "level": "L2",
+    "itemId": "W1",
+    "scene": "your weekly talk with your boss. The report that took you a day now takes eleven minutes, and she doesn’t know.",
+    "goal": "tell her, and leave with better work, not just more work.",
+    "persona": "practical, a bit worried about her own budget.",
+    "twist": "“So what do I need you for on Mondays?”",
+    "pass": "says it plainly, names what only you do, asks for one specific thing.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "The truth",
+        "good": "Eleven minutes, said first and without a sorry",
+        "bands": null
+      },
+      {
+        "area": "The third pile",
+        "good": "One real example of what you caught or fixed",
+        "bands": null
+      },
+      {
+        "area": "The ask",
+        "good": "One thing, not “more responsibility”",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“To tell you when it’s wrong. Page nineteen was wrong for two years.”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Write down ten things you did yesterday. Mark each one: 1, 2 or 3.",
+    "Ask one person, “What would you miss if I were gone for a month?”",
+    "Give one task from pile one to the machine, and check what it did."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Make your three piles from last week. Move one hour from the first to the third, and put it in the calendar."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "Could you say in one line what you do that the machine can’t?",
+    "scale": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "scaleFromContent": false,
+    "proof": "someone at work said it about you, without being asked.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/journeys/ai.md",
+    "headingLine": 7,
+    "heading": "Lesson W1: What do they really pay you for?",
+    "v1Number": null
+  },
+  "flags": []
+}

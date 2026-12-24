@@ -226,7 +226,7 @@ export const Checkpoint = z.object({
 
 export const LessonPack = z
   .object({
-    id: z.string().regex(/^(IN|CN|DE|JP|KR|US)-(L[0-4]|AD)-(\d\.\d{1,2}|A\d|[MUH]\d{1,2})$/),
+    id: z.string().regex(/^(IN|CN|DE|JP|KR|US)-(L[0-4]|AD)-(\d\.\d{1,2}|A\d|[MUHW]\d{1,2})$/),
     lens: Lens,
     level: LevelKey,
     itemId: z.string(),

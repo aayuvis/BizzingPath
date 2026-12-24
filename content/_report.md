@@ -22,7 +22,7 @@ None.
 
 ## Journeys
 
-Opt-in lessons from docs/journeys: 26. For the lawyer before anything stronger is said: M8 The gap on your résumé; U9 Coming back; U10 Too young, then too old; H1 Speak up when your visa hangs on your job; H2 When speaking up costs you; H6 When it crosses a line.
+Opt-in lessons from docs/journeys: 30. For the lawyer before anything stronger is said: M8 The gap on your résumé; U9 Coming back; U10 Too young, then too old; H1 Speak up when your visa hangs on your job; H2 When speaking up costs you; H6 When it crosses a line.
 
 ## Content gaps (needs Aayush)
 

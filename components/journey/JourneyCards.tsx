@@ -11,7 +11,7 @@ export function JourneyCards() {
   return (
     <section aria-labelledby="journeys">
       <h2 id="journeys" className="mb-3 text-[1.7rem]">Journeys</h2>
-      <ul className="grid gap-3 sm:grid-cols-3">
+      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {JOURNEYS.journeys.map((j) => {
           const n = j.lessons.filter((x) => done(journeyPackId(x))).length;
           return (

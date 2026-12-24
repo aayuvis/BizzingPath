@@ -39,3 +39,20 @@ test("finishing a journey lesson opens the next one of that journey", async ({ p
   await page.getByRole("link", { name: /^Next: Mentors talk to you/ }).click();
   await page.waitForURL(/US-L2-U2/);
 });
+
+test("the AI journey opens for anyone, and its lesson leads to its tool", async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("bp_skip", "1");
+    localStorage.setItem("bp_lessons", JSON.stringify({ "US-L2-W1": { step: 99, steps: 100, order: 3, answers: {}, revealed: 99, beats: 99 } }));
+  });
+  await page.goto("/path");
+  await page.getByRole("link", { name: /Working next to AI/ }).click();
+  await page.waitForURL(/\/journeys\/ai/);
+  await expect(page.getByRole("link", { name: /Don’t send slop/ })).toBeVisible();
+  await page.goto("/lesson/US-L2-W1");
+  // the assignment is just before the last step
+  await page.getByRole("button", { name: "Back" }).click();
+  await page.getByRole("link", { name: "Job map" }).click();
+  await page.waitForURL(/\/tools\/job-map/);
+  await expect(page.getByLabel(/Pile three/)).toBeVisible();
+});

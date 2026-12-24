@@ -62,7 +62,7 @@ test("the Path shows what is next, then every level; held lessons are named but 
     await expect(page.getByText(name, { exact: true })).toBeVisible();
   await expect(page.getByText("Coming soon", { exact: true })).toHaveCount(1);
   // The next lesson is marked; Level 3 is folded; its lessons open, and one waiting for the lawyer does not.
-  await expect(page.getByRole("link", { name: "Next" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Next", exact: true })).toBeVisible();
   await expect(page.getByText("Pre-wire every decision")).toBeHidden();
   await page.getByText("The 12 Laws of Leading Across Cultures", { exact: true }).click();
   await expect(page.getByRole("link", { name: /Pre-wire every decision/ })).toBeVisible();

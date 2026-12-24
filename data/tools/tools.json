@@ -398,7 +398,8 @@
       "0.9",
       "1.7",
       "1.9",
-      "H5"
+      "H5",
+      "W4"
     ],
     "checks": [
       {
@@ -879,7 +880,8 @@
       "2.4",
       "1.8",
       "M1",
-      "U3"
+      "U3",
+      "W2"
     ],
     "log": {
       "ask": "What you did, the number, and who noticed",
@@ -1026,7 +1028,8 @@
     "line": "Copy one, fill the gaps, check every line it gives you. Never paste anything confidential into a tool your company hasn’t approved.",
     "group": "You",
     "items": [
-      "1.12"
+      "1.12",
+      "W3"
     ],
     "entries": [
       {
@@ -1772,5 +1775,80 @@
       }
     ],
     "note": "This is not legal or tax advice. Pay for an hour with your own attorney. It’s the cheapest hour of the deal."
+  },
+  {
+    "id": "job-map",
+    "title": "Job map",
+    "line": "Last week, in three piles. The third one is why they hired you.",
+    "group": "Career",
+    "items": [
+      "W1"
+    ],
+    "fields": [
+      {
+        "label": "Pile one: the machine could do this",
+        "eg": "The Monday report. First drafts. Looking things up."
+      },
+      {
+        "label": "Pile two: it helps, and I’m still driving",
+        "eg": "The budget. The supplier letters."
+      },
+      {
+        "label": "Pile three: it needs me",
+        "eg": "The client who only picks up for me. Knowing when the number’s wrong."
+      },
+      {
+        "label": "What I’ll hand over first, and show the others",
+        "eg": "The Monday report"
+      },
+      {
+        "label": "The hour that moves to pile three, and when",
+        "eg": "Thursday at two: call one client"
+      },
+      {
+        "label": "What someone would miss if I were gone for a month",
+        "eg": "I asked Dana. She said, “The trucks.”"
+      }
+    ],
+    "out": "My job map"
+  },
+  {
+    "id": "two-minutes",
+    "title": "The two-minute check",
+    "line": "Before anything leaves with your name on it.",
+    "group": "Write",
+    "items": [
+      "W4",
+      "W3"
+    ],
+    "steps": [
+      {
+        "do": "What do I want them to do? It’s in the first line.",
+        "words": "“I need a yes from you by Thursday.”"
+      },
+      {
+        "do": "Every name, number, date and quote: I’ve seen where it comes from",
+        "words": "“I checked these with finance. The fourth is a guess.”"
+      },
+      {
+        "do": "I cut every line that’s true for any company in the world"
+      },
+      {
+        "do": "There’s something in it that only we could know"
+      },
+      {
+        "do": "I’d say it out loud, to their face"
+      },
+      {
+        "do": "Nothing secret or private went into a tool that isn’t approved for it"
+      },
+      {
+        "do": "If it matters to them how it was made, I’ve said so",
+        "words": "“First draft by AI. The numbers and the argument are mine.”"
+      },
+      {
+        "do": "I’d be fine if they called me about line four"
+      }
+    ]
   }
 ]

@@ -842,7 +842,7 @@ export function parsePack(input: PackInput): ParseResult {
   const metaNum = /^(\d\.\d{1,2}|A\d)\b/.exec(metaItem)?.[1];
   if (metaNum && metaNum !== input.itemId)
     ctx.warnings.push(`Meta says item ${metaNum}, heading says ${input.itemId}`);
-  if (!/^[MUH]/.test(input.itemId) && !input.itemId.startsWith(LEVEL_NUM[input.level]))
+  if (!/^[MUHW]/.test(input.itemId) && !input.itemId.startsWith(LEVEL_NUM[input.level]))
     ctx.errors.push(`Item ${input.itemId} does not belong to level ${input.level}`);
 
   if (!draft.unparsed.length) {

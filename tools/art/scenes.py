@@ -64,6 +64,10 @@ SCENES = {
     '4.10': "An elderly founder turning a single coin between finger and thumb in a workshop, a large bright new machine glowing behind him.",
     '4.11': "A woman studying a huge dark table map of plain relief terrain from above, moving one small brass marker.",
     # The journeys (docs/journeys).
+    'W1': "An Indian man of about forty in a food company office late in the morning, leaning back from a dark monitor with his hands off the keyboard, unsettled and thoughtful, one thick stack of blank paper on the desk, grey prairie light through the window.",
+    'W2': "A Latina woman of about thirty-eight in a green coat, phone at her side, standing at the barrier of a closed green steel truss road bridge in the American Northwest in early spring, broad river, pine hills and parked pickup trucks behind, one small wooden storefront bakery with a warm lit window on the far bank.",
+    'W3': "A Black American man of about forty-five standing at a colleague's desk with empty open hands, awkward and sincere, the woman seated there looking up at him and starting to laugh through wet eyes, soft window light.",
+    'W4': "A long boardroom table: an old man with white hair putting on his glasses over one sheet of blank paper, a middle-aged red-faced man in a suit across from him frozen mid-gesture, others very still, cool morning light.",
     'M1': 'An Indian woman of about thirty-eight in a green blazer in a small interview room, hands calm on the table, waiting out a silence with a slight confident smile, Dallas skyline soft behind her.',
     'M2': 'A Korean woman of about thirty shaking hands with a client in a bright lobby, saying her name, an embarrassed older man beside her turning towards her.',
     'M3': 'A South Asian woman of about thirty-five beside a half-eaten plain cake in an office kitchen, looking past it, thoughtful and determined, colleagues laughing out of focus.',

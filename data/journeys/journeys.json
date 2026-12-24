@@ -53,6 +53,18 @@
         "H6"
       ],
       "cover": "H3"
+    },
+    {
+      "id": "ai",
+      "title": "Working next to AI",
+      "line": "It can do a part of your job now. Know which part, show the rest, and never send slop.",
+      "lessons": [
+        "W1",
+        "W2",
+        "W3",
+        "W4"
+      ],
+      "cover": "W2"
     }
   ],
   "builds": {
@@ -158,6 +170,22 @@
     ],
     "H6": [
       "2.8",
+      "1.9"
+    ],
+    "W1": [
+      "2.4",
+      "1.12"
+    ],
+    "W2": [
+      "2.4",
+      "2.1"
+    ],
+    "W3": [
+      "1.12",
+      "1.2"
+    ],
+    "W4": [
+      "1.12",
       "1.9"
     ]
   }

@@ -30,7 +30,7 @@ import {
 
 import { JOURNEYS, JOURNEY_LESSONS } from "../lib/journeys";
 
-const JOURNEY_DOCS = ["moved", "grew", "life"];
+const JOURNEY_DOCS = ["moved", "grew", "life", "ai"];
 const ROOT = join(__dirname, "..");
 const DOCS = join(ROOT, "docs");
 const OUT = join(ROOT, "content");
@@ -165,7 +165,7 @@ export function convert(): ConvertResult {
   for (const j of JOURNEY_DOCS) {
     const rel = `docs/journeys/${j}.md`;
     for (const sec of splitH2(readFileSync(join(ROOT, rel), "utf8"))) {
-      const m = /^Lesson ([MUH]\d{1,2}): (.*)$/.exec(sec.heading);
+      const m = /^Lesson ([MUHW]\d{1,2}): (.*)$/.exec(sec.heading);
       if (!m) {
         errors.push(`${rel}:${sec.line}: not a lesson: ${sec.heading}`);
         continue;
