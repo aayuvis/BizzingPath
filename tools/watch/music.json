@@ -127,7 +127,12 @@
   "warmup": "lofi",
   "subject": "caper",
   "network": "funk",
-  "toast": "waltz"
+  "toast": "waltz",
+  "offline": "noir",
+  "eyes": "hands",
+  "thumb": "pulse",
+  "unread": "lofi",
+  "plusone": "caper"
  },
  "lower": {
   "nine-gems": 3
