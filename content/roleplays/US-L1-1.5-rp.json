@@ -1,0 +1,42 @@
+{
+  "id": "US-L1-1.5-rp",
+  "packId": "US-L1-1.5",
+  "lens": "US",
+  "level": "L1",
+  "itemId": "1.5",
+  "scene": "quarterly review, twelve people, you’re there for the first time. They’re talking about why customers leave. You take the calls.",
+  "goal": "get one sentence into the first ten minutes.",
+  "persona": "a fast room of senior people who like each other and talk over each other.",
+  "twist": "a vice president says, “Sorry, who are you?”",
+  "pass": "one sentence, tied to customers, no apology.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Early",
+      "good": "Inside ten minutes",
+      "bands": null
+    },
+    {
+      "area": "The way in",
+      "good": "A name, or a hook onto the last point",
+      "bands": null
+    },
+    {
+      "area": "The point",
+      "good": "About their problem, not about your work",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I’m Mina. I take the calls you’re talking about.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

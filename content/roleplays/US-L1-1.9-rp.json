@@ -1,0 +1,42 @@
+{
+  "id": "US-L1-1.9-rp",
+  "packId": "US-L1-1.9",
+  "lens": "US",
+  "level": "L1",
+  "itemId": "1.9",
+  "scene": "you’ve got two minutes with your boss’s boss about your proposal. They haven’t read it, and they say so.",
+  "goal": "say what you want, what it costs, the risk and the date, in under a minute.",
+  "persona": "fair, quick, allergic to long words.",
+  "twist": "“What are you not telling me?”",
+  "pass": "the first sentence is the request. The risk comes from you.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "The request",
+      "good": "First sentence, with a number",
+      "bands": null
+    },
+    {
+      "area": "The reason",
+      "good": "One, that matters to them",
+      "bands": null
+    },
+    {
+      "area": "The risk",
+      "good": "Said before they ask, or right when they do",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“It could slip to August. If it does, we keep the old desk open.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

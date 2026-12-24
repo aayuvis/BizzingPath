@@ -1,0 +1,42 @@
+{
+  "id": "US-L1-1.2-rp",
+  "packId": "US-L1-1.2",
+  "lens": "US",
+  "level": "L1",
+  "itemId": "1.2",
+  "scene": "your weekly 1:1, on video. Your boss joins four minutes late and says, “I’ve got nothing. Do you want your time back?”",
+  "goal": "keep the meeting, get one decision, and say one sentence about where you want to go.",
+  "persona": "kind, tired, three meetings behind.",
+  "twist": "he says, “Honestly, I thought you were happy where you are.”",
+  "pass": "the decision is a yes-or-no question. The career line is said out loud.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "The list",
+      "good": "Four things, already sent",
+      "bands": null
+    },
+    {
+      "area": "The decision",
+      "good": "Your pick first, then “okay with you?”",
+      "bands": null
+    },
+    {
+      "area": "You",
+      "good": "One plain sentence about what’s next",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I am happy. I’d also like to be ready for more. What’s missing?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

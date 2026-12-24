@@ -1,0 +1,42 @@
+{
+  "id": "US-L1-1.4-rp",
+  "packId": "US-L1-1.4",
+  "lens": "US",
+  "level": "L1",
+  "itemId": "1.4",
+  "scene": "planning meeting, eight people. Trevor, who everyone likes, wants to move the launch up by three weeks. You know the training won’t be done.",
+  "goal": "say you see it differently, with one fact, and leave Trevor standing.",
+  "persona": "cheerful, a little competitive, close to the boss.",
+  "twist": "Trevor laughs and says, “Come on, don’t be negative.”",
+  "pass": "in the room, about the work, and no parking lot.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Opening",
+      "good": "“I see it differently,” with no apology",
+      "bands": null
+    },
+    {
+      "area": "The fact",
+      "good": "One, and it can be checked",
+      "bands": null
+    },
+    {
+      "area": "Trevor",
+      "good": "His idea is treated with respect",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I want it to work. That’s why I’m asking about the training.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

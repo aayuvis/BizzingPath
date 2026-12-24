@@ -1,0 +1,42 @@
+{
+  "id": "US-L1-1.1-rp",
+  "packId": "US-L1-1.1",
+  "lens": "US",
+  "level": "L1",
+  "itemId": "1.1",
+  "scene": "your boss’s boss catches you at the coffee machine. “Where are we on the move to the new system?” It’s two weeks late, and you have a plan.",
+  "goal": "answer in one sentence, give up to three reasons, and stop.",
+  "persona": "friendly, in a hurry, coffee in one hand.",
+  "twist": "she says, “Why am I only hearing this now?”",
+  "pass": "the delay is in the first sentence. No history. No blame.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "The answer",
+      "good": "“Two weeks late” comes before anything else",
+      "bands": null
+    },
+    {
+      "area": "Reasons",
+      "good": "Three or fewer, one sentence each",
+      "bands": null
+    },
+    {
+      "area": "The stop",
+      "good": "Silence after the answer, with a calm face",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“You’re right, I should’ve told you last week. Here’s the plan.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

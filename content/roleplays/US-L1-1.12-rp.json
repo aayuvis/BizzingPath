@@ -1,0 +1,42 @@
+{
+  "id": "US-L1-1.12-rp",
+  "packId": "US-L1-1.12",
+  "lens": "US",
+  "level": "L1",
+  "itemId": "1.12",
+  "scene": "the review is in ten minutes. You’ve prepared with AI. Your boss points at a number on your page.",
+  "goal": "say where it’s from, what you checked, and what you think.",
+  "persona": "curious, a little suspicious of AI.",
+  "twist": "“Did a robot write this?”",
+  "pass": "no hiding, no apology, and the thinking is clearly yours.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Open",
+      "good": "Says how it was used, in one line",
+      "bands": null
+    },
+    {
+      "area": "Checked",
+      "good": "Knows where the number comes from",
+      "bands": null
+    },
+    {
+      "area": "Yours",
+      "good": "One opinion that’s clearly your own",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“It helped me get it shorter. The idea’s mine, and I checked every number.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

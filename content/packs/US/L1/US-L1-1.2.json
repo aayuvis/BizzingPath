@@ -1,0 +1,325 @@
+{
+  "id": "US-L1-1.2",
+  "lens": "US",
+  "level": "L1",
+  "itemId": "1.2",
+  "title": "Own your 1:1",
+  "meta": {
+    "extra": {},
+    "level": "1 Contributor",
+    "item": "1.2 Own your 1:1",
+    "itemLabel": "Habit",
+    "time": "9 minutes + role-play",
+    "lens": "United States",
+    "unlocks": "1:1 agenda template; Weekly 1:1 role-play",
+    "score": "Your own agenda sent before; one decision asked for; one line about what’s next for you"
+  },
+  "hook": {
+    "quote": "Thirty minutes a week with the person who decides your raise. You spend the first ten on football and the next ten on a list they could’ve read. Then one of you says, “Give you some time back?” You both look so happy.",
+    "prompt": "Who decides what your 1:1 is about?",
+    "buttons": [
+      "My boss",
+      "I do",
+      "Nobody",
+      "We cancel it a lot"
+    ]
+  },
+  "cards": [
+    {
+      "id": "US-L1-1.2-c1",
+      "n": 1,
+      "label": "Card 1: It’s your meeting.",
+      "title": "It’s your meeting.",
+      "body": [
+        "Your boss has six of these, and most of the people walk in with nothing. Be the one who walks in with something. You’ll stand out by Thursday."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L1-1.2-c2",
+      "n": 2,
+      "label": "Card 2: It isn’t a status report.",
+      "title": "It isn’t a status report.",
+      "body": [
+        "Send the status the day before, in five lines. Then don’t read it to them. You’ve just bought yourself twenty-five minutes with someone who can say yes."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L1-1.2-c3",
+      "n": 3,
+      "label": "Card 3: Four things on the list.",
+      "title": "Four things on the list.",
+      "body": [
+        "One thing that went well, with a number. One thing that’s stuck. One decision you need. One thing about you. Send it the night before, so nobody’s surprised."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L1-1.2-c4",
+      "n": 4,
+      "label": "Card 4: Ask for a decision, not for “thoughts.”",
+      "title": "Ask for a decision, not for “thoughts.”",
+      "body": [
+        "“Any thoughts?” gets you thoughts. “I’d go with the cheaper one. Okay with you?” gets you a yes. Do the thinking, and bring the last ten percent."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L1-1.2-c5",
+      "n": 5,
+      "label": "Card 5: Once a month, talk about you.",
+      "title": "Once a month, talk about you.",
+      "body": [
+        "They like you, they’re busy, and they think you’re happy, because you’ve never said you weren’t. “I’d like to be ready for the next level by spring. What’s missing?” Then be quiet and write."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L1-1.2-c6",
+      "n": 6,
+      "label": "Card 6: Don’t give the time back.",
+      "title": "Don’t give the time back.",
+      "body": [
+        "It feels generous. But do it every week, and your boss knows you as someone with nothing going on. If the list is done, ask: “What’s on your mind this month?” That’s where the good stuff is."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "told",
+    "columns": [
+      "What you’re told",
+      "What works"
+    ],
+    "rows": [
+      [
+        "Wait to see what they bring up",
+        "Send four lines the night before"
+      ],
+      [
+        "Tell them everything you did",
+        "Tell them what’s stuck, and what you need"
+      ],
+      [
+        "They’ll bring up your career when it’s time",
+        "You bring it up, once a month"
+      ],
+      [
+        "Give them their time back",
+        "Ask what’s worrying them"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "I sent four things last night. Can we start with the stuck one?",
+      "note": null
+    },
+    {
+      "text": "I’d go with the cheaper one. Okay with you?",
+      "note": null
+    },
+    {
+      "text": "I’d like to be ready for the next level by spring. What’s missing?",
+      "note": null
+    },
+    {
+      "text": "What’s the one thing you’d want me to do differently?",
+      "note": null
+    },
+    {
+      "text": "What’s worrying you this month?",
+      "note": null
+    },
+    {
+      "text": "I’ll write down what we said and send it.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "“Not much from my side. You?”",
+      "after": "“Four things. The first one needs a yes from you.”",
+      "note": null
+    },
+    {
+      "before": "“I wanted to get your thoughts on the vendors.”",
+      "after": "“I’d pick the second vendor. It’s cheaper, and they answer the phone. Okay?”",
+      "note": null
+    },
+    {
+      "before": "Waits for the yearly review to say “I want to move up.”",
+      "after": "Says it in March, and asks again in April.",
+      "note": null
+    },
+    {
+      "before": "“I’m good! Give you twenty minutes back.”",
+      "after": "“We’ve got twenty minutes. What’s keeping you up?”",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Joanna and the twenty minutes",
+    "body": [
+      "Joanna in Columbus loved her boss. They both had beagles. For two years they spent their thirty minutes on beagles, and then Joanna gave him his time back. In December a job opened on the next level up, and it went to Wes, who was allergic to dogs. She asked her boss why. He looked honestly shocked. “I didn’t know you wanted it,” he said. “You always seemed so happy.” The next Monday she sent him four lines. The fourth one said, “I want the next one of those jobs. What’s missing?” He told her. It was two things, and one of them she’d already done and never mentioned. They still do beagles. They do them last."
+    ],
+    "lesson": "if you don’t say what you want, everybody will think you have it.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "US-L1-1.2-q1",
+      "kind": "mcq",
+      "question": "It’s the night before your 1:1. What do you send?",
+      "options": [
+        "Nothing, you’ll see how it goes",
+        "Four lines: a win, a problem, a decision, and you",
+        "The full list of everything you worked on, so they can prepare"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "US-L1-1.2-q2",
+      "kind": "mcq",
+      "question": "You want to move up. When does your boss find out?",
+      "options": [
+        "At the yearly review",
+        "When a job opens",
+        "This month"
+      ],
+      "answerIndex": 2,
+      "why": null
+    },
+    {
+      "id": "US-L1-1.2-q3",
+      "kind": "mcq",
+      "question": "You’re choosing between two suppliers. What do you say?",
+      "options": [
+        "“I’d take the second one. Okay with you?”",
+        "“What do you think we should do?”"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "US-L1-1.2-q4",
+      "kind": "mcq",
+      "question": "You finish ten minutes early. What’s the best use of them?",
+      "options": [
+        "Give them back",
+        "Ask what’s worrying your boss",
+        "Go over the status one more time"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "US-L1-1.2-q5",
+      "kind": "mcq",
+      "question": "Your boss keeps canceling. What do you do?",
+      "options": [
+        "Take it as a sign that things are going well",
+        "Ask for fifteen minutes on a better day",
+        "Save it all up for the review"
+      ],
+      "answerIndex": 1,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "US-L1-1.2-rp",
+    "packId": "US-L1-1.2",
+    "lens": "US",
+    "level": "L1",
+    "itemId": "1.2",
+    "scene": "your weekly 1:1, on video. Your boss joins four minutes late and says, “I’ve got nothing. Do you want your time back?”",
+    "goal": "keep the meeting, get one decision, and say one sentence about where you want to go.",
+    "persona": "kind, tired, three meetings behind.",
+    "twist": "he says, “Honestly, I thought you were happy where you are.”",
+    "pass": "the decision is a yes-or-no question. The career line is said out loud.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "The list",
+        "good": "Four things, already sent",
+        "bands": null
+      },
+      {
+        "area": "The decision",
+        "good": "Your pick first, then “okay with you?”",
+        "bands": null
+      },
+      {
+        "area": "You",
+        "good": "One plain sentence about what’s next",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“I am happy. I’d also like to be ready for more. What’s missing?”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Write your four lines for the next 1:1. Send them the night before.",
+    "Turn one “any thoughts?” into “I’d do this. Okay with you?”",
+    "Write one sentence about what you want next. Read it out loud."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "In your next 1:1, ask what’s missing for the next level. Write the answer down, send it back in two lines, and put a date on the first one."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "Could your boss say today what you want next?",
+    "scale": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "scaleFromContent": false,
+    "proof": "you told them this month, in plain words.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/US/US-L1.md",
+    "headingLine": 126,
+    "heading": "Lesson 1.2: Own your 1:1",
+    "v1Number": null
+  },
+  "flags": []
+}

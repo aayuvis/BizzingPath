@@ -11,6 +11,15 @@ const fw = JSON.parse(readFileSync("content/framework.json", "utf8"));
 const items: string[] = fw.items.filter((i: { levelKey: string }) => i.levelKey !== "AD").map((i: { id: string }) => i.id);
 const A = (x: Partial<Answers> = {}): Answers => ({ time: "6to24", role: "ic", issues: [], goal: "land", scenarios: { "0.3": true, "0.6": true, "1.1": true }, ...x });
 
+it("someone who grew up here and leads nobody starts with the Contributor level, not the Manager one", () => {
+  const us = items.filter((i) => /^[013]\./.test(i));
+  const right = Object.fromEntries(scenesFor("ic").map((s) => [s.item, true]));
+  const order = buildPlan(A({ time: "always", role: "ic", issues: ["ramble"], goal: "promoted", scenarios: right }), us).order;
+  expect(order).toHaveLength(us.length);
+  expect(order.slice(0, 10).filter((i) => i.startsWith("1.")).length).toBeGreaterThanOrEqual(7);
+  expect(order.slice(0, 10).filter((i) => i.startsWith("3.")).length).toBeLessThanOrEqual(1);
+});
+
 it("a path with some levels missing starts at the nearest one below, and nobody who leads no one gets the Manager level first", () => {
   const us = items.filter((i) => /^[03]\./.test(i));
   const plan = (role: Answers["role"], time: Answers["time"]) => {

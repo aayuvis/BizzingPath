@@ -1,0 +1,42 @@
+{
+  "id": "US-L1-1.10-rp",
+  "packId": "US-L1-1.10",
+  "lens": "US",
+  "level": "L1",
+  "itemId": "1.10",
+  "scene": "your first project meeting. Five people. You need a launch date by the end. Trevor talks, Mina doesn’t, and someone’s late.",
+  "goal": "get to a date, with a name on every task, in ten minutes.",
+  "persona": "a friendly group with no wish to decide anything.",
+  "twist": "someone says, “I think we need more information before we pick a date.”",
+  "pass": "starts on time, asks Mina by name, ends with names and days.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "The start",
+      "good": "On time, with the purpose in one line",
+      "bands": null
+    },
+    {
+      "area": "The room",
+      "good": "The quiet one is asked something she knows",
+      "bands": null
+    },
+    {
+      "area": "The end",
+      "good": "Who, what, by when, said out loud",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“What information, and who can get it by Friday? Then we pick the date Friday at ten.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

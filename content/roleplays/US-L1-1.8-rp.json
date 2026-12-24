@@ -1,0 +1,42 @@
+{
+  "id": "US-L1-1.8-rp",
+  "packId": "US-L1-1.8",
+  "lens": "US",
+  "level": "L1",
+  "itemId": "1.8",
+  "scene": "your yearly review. It’s very positive. On the last page it says you could “maybe be a little more visible.” Your boss is already closing the laptop.",
+  "goal": "find out what “visible” means, with one example, before the laptop is closed.",
+  "persona": "kind, uncomfortable, wants this to end well.",
+  "twist": "your boss says, “Oh, it’s nothing, really. You’re doing great.”",
+  "pass": "asks twice, doesn’t defend, leaves with one thing to do.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Finding it",
+      "good": "Goes straight to the soft sentence",
+      "bands": null
+    },
+    {
+      "area": "The question",
+      "good": "One example asked for",
+      "bands": null
+    },
+    {
+      "area": "The face",
+      "good": "No explaining, some writing",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I’m glad. I still want to get it right. What would you see me doing?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

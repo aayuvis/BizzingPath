@@ -1,0 +1,42 @@
+{
+  "id": "US-L1-1.3-rp",
+  "packId": "US-L1-1.3",
+  "lens": "US",
+  "level": "L1",
+  "itemId": "1.3",
+  "scene": "it’s Wednesday at four. The big customer demo is Friday at ten, and the main feature doesn’t work. Your boss is putting on a coat to leave.",
+  "goal": "say it before the coat is on, with two ways out and your pick.",
+  "persona": "stressed, proud of this customer, already told them yes.",
+  "twist": "your boss says, “Whose fault is this?”",
+  "pass": "said today. No names. A clear choice.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Early",
+      "good": "The first sentence says Friday’s at risk",
+      "bands": null
+    },
+    {
+      "area": "Two ways out",
+      "good": "Both real, one recommended",
+      "bands": null
+    },
+    {
+      "area": "Facts",
+      "good": "What happened, without a name",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“We can go through that next week. Right now I need a yes on Monday.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

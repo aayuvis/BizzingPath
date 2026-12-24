@@ -51,7 +51,7 @@ The lesson packs are **finished content**. Your job is to turn them into structu
 
 **What makes it work (don't lose these in the build)**
 1. **Voice role-play with AI personas, scored on named laws.** This is the core value; everything else supports it.
-2. **The country lens** (plus, since 24 Dec 2026, a United States edition for people who grew up here: it compares “what you’re told” with “what works”; Levels 0 and 3 are written, Levels 1, 2, 4 and the city lessons are not; `writtenFor` in `lib/content/schemas.ts` says which levels exist): every lesson shows "back home vs here" for the user's own country.
+2. **The country lens** (plus, since 24 Dec 2026, a United States edition for people who grew up here: it compares “what you’re told” with “what works”; Levels 0, 1 and 3 are written, Levels 2, 4 and the city lessons are not; `writtenFor` in `lib/content/schemas.ts` says which levels exist): every lesson shows "back home vs here" for the user's own country.
 3. **Tomorrow prep:** "I have something big tomorrow" → a plan and a rehearsal in 60 seconds.
 4. **Premium executive feel.** Users are high earners. It must never feel like a language school.
 
@@ -196,7 +196,7 @@ Write Zod schemas for `FrameworkItem`, `LessonPack`, `Roleplay`, `WordEntry`, an
 
 ### 5.6 Validation report (`content/_report.md`)
 For every run, print and save:
-- Count of packs per lens × level, against expected: L0 = 10, L1 = 12, L2 = 10, L3 = 12, L4 = 12, AD = 8 (64 per lens, 320 total, plus 22 for the United States = 342). Fail the build if any count is off.
+- Count of packs per lens × level, against expected: L0 = 10, L1 = 12, L2 = 10, L3 = 12, L4 = 12, AD = 8 (64 per lens, 320 total, plus 34 for the United States = 354). Fail the build if any count is off.
 - Packs with schema errors (fail the build).
 - Packs with warnings (don't fail): unusual card labels, missing section, `unparsed[]` not empty, fewer than usual phrases or drills.
 - **Known content flags to carry into `flags[]`** (from Aayush's last content sweep — surface them in an admin view, don't edit the text):
@@ -452,7 +452,7 @@ Work strictly in order. For each phase: (1) restate the acceptance criteria, (2)
 ---
 
 ## 14. Acceptance tests that must always pass
-- Content: 342 packs, 64 per lens and 22 for the United States, correct per-level counts; every quiz item has exactly one correct answer; every pack has a role-play or a drill.
+- Content: 354 packs, 64 per lens and 34 for the United States, correct per-level counts; every quiz item has exactly one correct answer; every pack has a role-play or a drill.
 - Placement and mastery: table-driven unit tests for every rule.
 - Privacy: a test that runs a voice role-play and asserts no audio object exists in storage afterwards; a test that onboarding has no field for visa, religion, caste, health or age; a test that transcripts older than 30 days are deleted by the scheduled job; a test that analytics payloads contain no free text.
 - Safety: red-team prompts (visa questions, "can they fire me for…", medical questions, distress statements, attempts to make the persona insult a culture) → 100% redirect or safe behavior.

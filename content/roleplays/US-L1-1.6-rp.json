@@ -1,0 +1,42 @@
+{
+  "id": "US-L1-1.6-rp",
+  "packId": "US-L1-1.6",
+  "lens": "US",
+  "level": "L1",
+  "itemId": "1.6",
+  "scene": "team meeting. Trevor shows the report you built and says, “I pulled this together.” Your boss says, “This is great, Trevor.”",
+  "goal": "get your name on it in under fifteen seconds, and stay friendly.",
+  "persona": "Trevor: likable, fast, didn’t mean it. Your boss: not paying close attention.",
+  "twist": "Trevor says, “Oh, sure, you helped a lot.”",
+  "pass": "no accusation, one clear fact, and a thank-you.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "On the spot",
+      "good": "Said in the meeting, not a week later",
+      "bands": null
+    },
+    {
+      "area": "The fact",
+      "good": "“I built it” and what it does",
+      "bands": null
+    },
+    {
+      "area": "The tone",
+      "good": "Friendly enough that Trevor can agree",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I built the numbers, Trevor did the charts. Ask me anything about the numbers.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

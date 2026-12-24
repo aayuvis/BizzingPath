@@ -1,0 +1,42 @@
+{
+  "id": "US-L1-1.7-rp",
+  "packId": "US-L1-1.7",
+  "lens": "US",
+  "level": "L1",
+  "itemId": "1.7",
+  "scene": "you need a coworker from another team to redo part of a report by Thursday. It’s their mistake, and you like them.",
+  "goal": "say the mistake, the fix and the day, in under thirty seconds.",
+  "persona": "nice, overloaded, gets defensive when surprised.",
+  "twist": "they say, “You said last week it looked great!”",
+  "pass": "one warm line, no pillows, and a day.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Warm",
+      "good": "One true line about the person",
+      "bands": null
+    },
+    {
+      "area": "Clear",
+      "good": "The mistake and the fix, each in one sentence",
+      "bands": null
+    },
+    {
+      "area": "When",
+      "good": "A day and an hour",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Most of it does. The total on page four doesn’t. Can you have it by Thursday at noon?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

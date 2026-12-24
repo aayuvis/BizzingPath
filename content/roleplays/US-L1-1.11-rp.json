@@ -1,0 +1,42 @@
+{
+  "id": "US-L1-1.11-rp",
+  "packId": "US-L1-1.11",
+  "lens": "US",
+  "level": "L1",
+  "itemId": "1.11",
+  "scene": "five o’clock your time. You’re on a call, handing a half-finished job to Deepa. Her day is just starting, and yours is over.",
+  "goal": "hand it over so she can finish without you.",
+  "persona": "experienced, exact, a little tired of thumbs-ups.",
+  "twist": "Deepa says, “This was different yesterday. Which one is right?”",
+  "pass": "done is described, someone’s named for trouble, and she’s asked what she’d do.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "The why",
+      "good": "One line on what it’s for",
+      "bands": null
+    },
+    {
+      "area": "Done",
+      "good": "Things she can check herself",
+      "bands": null
+    },
+    {
+      "area": "Trouble",
+      "good": "A name and a number",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Today’s is right. I should’ve said so. I’ve deleted the old one.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}
