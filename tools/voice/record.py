@@ -42,9 +42,14 @@ def post(model, body):
         time.sleep(3 * 2 ** k)
 
 
+# Names the transcriber spells its own way, though they sound the same.
+SAME = {'may': 'mei', 'mira': 'meera', 'sua': 'sooah', 'sooa': 'sooah'}
+
+
 def words(s):
     """Letters only, no spaces: numbers are left out (18 / eighteen) and "end-to-end" equals "end to end"."""
     ws = re.sub(r"[^a-z0-9 ]", ' ', re.sub(r"[’']", '', s.lower())).split()
+    ws = [SAME.get(w, w) for w in ws]
     return ''.join(w for w in ws if not re.search(r'\d', w) and w not in NUM)
 
 
