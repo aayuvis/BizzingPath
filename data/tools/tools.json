@@ -1971,6 +1971,50 @@
         "eg": "More calls a week, and nobody’s had to say sorry"
       }
     ],
-    "out": "Who does what"
+    "out": "Who does what",
+    "example": "One that’s filled in: a sales team, from a new building to a signed deal",
+    "entries": [
+      {
+        "say": "Find out who’s building what",
+        "means": "The machine reads the public pages and makes a list, with the source next to every line.",
+        "next": "The rep opens the source before believing it."
+      },
+      {
+        "say": "Find the right person",
+        "means": "The machine shows who’s on the project, and who has worked with whom before.",
+        "next": "If there’s no email address, there’s no email address. Nobody lets it guess one."
+      },
+      {
+        "say": "Decide who comes first",
+        "means": "The machine puts them in order: how big, and how soon.",
+        "next": "The rep picks from the top ten, and crosses out the one they know is wrong."
+      },
+      {
+        "say": "Get ready",
+        "means": "The machine does the research and a first draft of the email. Hours turn into seconds.",
+        "next": "The rep reads every line, changes it, and sends it as their own."
+      },
+      {
+        "say": "Talk to them",
+        "means": "Nothing. The machine stays out of it.",
+        "next": "The rep. This is what the saved hours are for."
+      },
+      {
+        "say": "Learn from the call",
+        "means": "The machine goes through the calls, finds what gets missed, and suggests a script.",
+        "next": "The director coaches one thing at a time, in person."
+      },
+      {
+        "say": "Look at the week",
+        "means": "The machine counts, by area. Not by person.",
+        "next": "The director asks two questions: what do we do next week, and what do we stop?"
+      },
+      {
+        "say": "Look at the whole thing",
+        "means": "The machine shows what moved and what didn’t.",
+        "next": "The president decides where to go next, and which market to leave alone."
+      }
+    ],
+    "note": "The example is modeled on a real sales team, with the names taken out."
   }
 ]

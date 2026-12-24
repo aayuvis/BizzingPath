@@ -13,6 +13,8 @@ export const Tool = z
     items: z.array(z.string()).min(1),
     /** say → means → next: the decoders */
     entries: z.array(z.object({ say: s, means: s, next: s })).min(3).optional(),
+    /** the heading when the entries are a worked example under the fields */
+    example: s.optional(),
     /** the middle line is something to copy */
     copy: z.boolean().optional(),
     steps: z.array(z.object({ do: s, words: s.optional() })).min(3).optional(),

@@ -53,7 +53,8 @@ function Entries({ t }: { t: Tool }) {
   const flat = (x: string) => x.toLowerCase().replace(/’/g, "'");
   const list = t.entries!.filter((e) => flat(`${e.say} ${e.means}`).includes(flat(q.trim())));
   return (
-    <section>
+    <section aria-label={t.example}>
+      {t.example && <h2 className="mb-4 text-[1.9rem] !leading-[1.05]">{t.example}</h2>}
       {t.entries!.length > 8 && <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="What did they say?" aria-label="Search" className={`${BOX} mb-4 min-h-14 bg-surface`} />}
       <ul className="space-y-3">
         {list.map((e) => (

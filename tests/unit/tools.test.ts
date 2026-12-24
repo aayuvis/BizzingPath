@@ -43,6 +43,12 @@ describe("the tools", () => {
     expect(w1.cards[hour].title).toBe("Move one hour.");
     expect(pilesAt("W1", 0)).toBeUndefined();
   });
+  it("the worked example gives every step to a person, and names no company", () => {
+    const t = toolById("who-does-what")!;
+    expect(t.example && t.fields && t.entries).toBeTruthy();
+    for (const e of t.entries!) expect(e.next, e.say).toMatch(/rep|director|president|nobody/i);
+    expect(JSON.stringify(t)).not.toMatch(/bromic|hubspot|infratech/i);
+  });
   it("adds up an offer", () => {
     const c = compOf({ base: 120000, bonus: 10, paid: 50, equity: 40000, years: 4, match: 4000, sign: 5000, health: 3000 });
     expect(c.year).toBe(120000 + 6000 + 10000 + 4000 - 3000);
