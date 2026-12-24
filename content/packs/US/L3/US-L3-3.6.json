@@ -1,0 +1,322 @@
+{
+  "id": "US-L3-3.6",
+  "lens": "US",
+  "level": "L3",
+  "itemId": "3.6",
+  "title": "Give before you ask",
+  "meta": {
+    "extra": {},
+    "level": "3 Manager",
+    "item": "3.6 Give before you ask",
+    "itemLabel": "Law",
+    "time": "9 minutes + role-play",
+    "lens": "United States",
+    "unlocks": "Ask a peer for resources role-play",
+    "score": "Gave first, asked in their interest, no public contest, promise kept"
+  },
+  "hook": {
+    "quote": "You need two people from Ken’s team for a month. You haven’t talked to Ken since the holiday party. He sees your name on his phone and already knows it’s a favor.",
+    "prompt": "How do your peers feel when you call?",
+    "buttons": [
+      "Glad",
+      "Neutral",
+      "They wonder what I want"
+    ]
+  },
+  "cards": [
+    {
+      "id": "US-L3-3.6-c1",
+      "n": 1,
+      "label": "Card 1: Your peers decide your year.",
+      "title": "Your peers decide your year.",
+      "body": [
+        "Your boss signs your review. Your peers decide how fast your work moves, what you hear, and what gets said about you when the door is closed. You can’t order them to do anything."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L3-3.6-c2",
+      "n": 2,
+      "label": "Card 2: Networking is a bad word for a good habit.",
+      "title": "Networking is a bad word for a good habit.",
+      "body": [
+        "Many of us were taught to network when we need something. People can smell it. Do it when you need nothing. “I saw this and thought of your project” takes thirty seconds."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L3-3.6-c3",
+      "n": 3,
+      "label": "Card 3: Small promises, always kept.",
+      "title": "Small promises, always kept.",
+      "body": [
+        "“I’ll send you that list tonight.” Then it’s there tonight. That’s the whole secret of being trusted, and hardly anyone does it."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L3-3.6-c4",
+      "n": 4,
+      "label": "Card 4: Don’t win in public.",
+      "title": "Don’t win in public.",
+      "body": [
+        "You grew up with scoreboards. Beating a peer in front of the boss feels wonderful for an hour, and you’ll pay for it for two years. Disagree in private. In the room, make them look good."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L3-3.6-c5",
+      "n": 5,
+      "label": "Card 5: Know what keeps them up.",
+      "title": "Know what keeps them up.",
+      "body": [
+        "Ask each peer, once a quarter, “What’s the hardest thing on your plate?” Then help with one small piece of it. Don’t send a bill."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L3-3.6-c6",
+      "n": 6,
+      "label": "Card 6: The ask.",
+      "title": "The ask.",
+      "body": [
+        "Say it straight, and start with what’s in it for them. “If I can borrow two people in March, your team gets the new system first.” And make it easy to say no: “If it’s a bad month, tell me.”"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "told",
+    "columns": [
+      "What you’re told",
+      "What works"
+    ],
+    "rows": [
+      [
+        "Network before you need a job",
+        "Help when you need nothing"
+      ],
+      [
+        "It’s a competition",
+        "Your peers aren’t the other team"
+      ],
+      [
+        "Just ask, the worst they can say is no",
+        "Give three times, then ask"
+      ],
+      [
+        "You owe me one",
+        "Never mention it"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "I saw this and thought of your project.",
+      "note": null
+    },
+    {
+      "text": "What’s the hardest thing on your plate right now?",
+      "note": null
+    },
+    {
+      "text": "If I can borrow two people in March, your team goes first in April.",
+      "note": null
+    },
+    {
+      "text": "If it’s a bad month, tell me. We’re fine either way.",
+      "note": null
+    },
+    {
+      "text": "Ken’s team made this possible.",
+      "note": null
+    },
+    {
+      "text": "I said I’d send it tonight, so here it is.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "“Hey stranger! Quick favor.”",
+      "after": "“I saw this report and thought of your launch. No need to answer.”",
+      "note": null
+    },
+    {
+      "before": "“With respect, Ken’s numbers are wrong,” in front of everyone.",
+      "after": "“Ken, can we look at the numbers together before we show them?”",
+      "note": null
+    },
+    {
+      "before": "“I need two of your people. It’s for the CEO.”",
+      "after": "“If I can borrow two people in March, your team goes first in April.”",
+      "note": null
+    },
+    {
+      "before": "“After everything I’ve done for you.”",
+      "after": "“No problem. Is there a better month?”",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Steve and the scoreboard",
+    "body": [
+      "Steve played hockey in college in Duluth and never really stopped. At the monthly business review he loved to find the hole in someone else’s numbers. He was usually right, and he usually smiled. Then his own project needed help from three other departments, and all three were very sorry and very busy. His wife, a school principal, listened to the whole story and said, “So who have you made look good this year?” Steve started small. He sent Ken a customer lead that he could have kept. He praised a peer in the review and bit his tongue twice. It took about six months. The help came back slowly, and then all at once."
+    ],
+    "lesson": "count what you gave. Forget what you’re owed.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "US-L3-3.6-q1",
+      "kind": "mcq",
+      "question": "You’ll need a peer’s help in the spring. When do you start?",
+      "options": [
+        "In the spring, with a good reason and a short deck",
+        "Now, by helping with something small"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "US-L3-3.6-q2",
+      "kind": "mcq",
+      "question": "You spot an error in a peer’s numbers during the review with your boss. What do you do?",
+      "options": [
+        "Tell them quietly afterwards",
+        "Point it out, accuracy matters",
+        "Look at your boss and raise an eyebrow"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "US-L3-3.6-q3",
+      "kind": "mcq",
+      "question": "How do you open your ask?",
+      "options": [
+        "With how urgent it is and who’s behind it",
+        "With what’s in it for them"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "US-L3-3.6-q4",
+      "kind": "mcq",
+      "question": "Your peer says no. What’s your best answer?",
+      "options": [
+        "“I helped you in October.”",
+        "“I’ll have to take this up with your boss.”",
+        "“No problem. Is there a better month?”"
+      ],
+      "answerIndex": 2,
+      "why": null
+    },
+    {
+      "id": "US-L3-3.6-q5",
+      "kind": "mcq",
+      "question": "Which habit builds the most trust with your peers?",
+      "options": [
+        "Keeping very small promises",
+        "Sending a long and thoughtful note at the end of the year"
+      ],
+      "answerIndex": 0,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "US-L3-3.6-rp",
+    "packId": "US-L3-3.6",
+    "lens": "US",
+    "level": "L3",
+    "itemId": "3.6",
+    "scene": "you ask a peer manager for two of his people for a month. His team is stretched too.",
+    "goal": "get a yes, or a real no with another idea, and keep the friendship.",
+    "persona": "fair and tired. He helps people who have helped him.",
+    "twist": "he says, “I really can’t spare anyone in March.”",
+    "pass": "no pressure. Offers something, and asks what would work.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Opening",
+        "good": "Something about him, and it’s real",
+        "bands": null
+      },
+      {
+        "area": "Ask",
+        "good": "Clear, with what’s in it for him",
+        "bands": null
+      },
+      {
+        "area": "Exit",
+        "good": "He can say no and still feel fine",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“Fair enough. What if I cover your reports in March and we talk about April?”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Send one useful thing to a peer and ask for nothing.",
+    "Keep one tiny promise today, early.",
+    "Praise a peer in a room they’re not in."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Have coffee with one peer you don’t need anything from. Ask what’s hardest right now. Help with one piece of it."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "Do your peers call you back quickly?",
+    "scale": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "scaleFromContent": false,
+    "proof": "three things given, nothing asked.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/US/US-L3.md",
+    "headingLine": 600,
+    "heading": "Lesson 3.6: Give before you ask",
+    "v1Number": null
+  },
+  "flags": []
+}

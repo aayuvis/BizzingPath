@@ -61,9 +61,9 @@ export function PathView({ levels, items }: { levels: Level[]; items: Item[] }) 
                   <span className={`stat w-12 shrink-0 !leading-[0.8] ${lv.key === "AD" ? "text-[2.6rem]" : "text-[4rem]"}`} style={{ color: levelAccent[lv.key] }}>{lv.key === "AD" ? "US" : lv.level}</span>
                   <span className="min-w-0 flex-1">
                     <span className="block font-display text-[1.35rem] font-bold uppercase leading-none">{lv.frameworkName}</span>
-                    <span className="tag mt-1.5 block">{lv.live ? `${done} of ${open} done` : "Coming soon"}</span>
+                    <span className="tag mt-1.5 block">{lv.live && open ? `${done} of ${open} done` : "Coming soon"}</span>
                   </span>
-                  {!lv.live && <Lock aria-hidden size={16} className="mb-1" />}
+                  {!(lv.live && open) && <Lock aria-hidden size={16} className="mb-1" />}
                   <ChevronDown aria-hidden size={20} className="shrink-0 transition-transform group-open:rotate-180" />
                 </span>
               </summary>

@@ -1,0 +1,323 @@
+{
+  "id": "US-L3-3.12",
+  "lens": "US",
+  "level": "L3",
+  "itemId": "3.12",
+  "title": "Be the same person in every room",
+  "meta": {
+    "extra": {},
+    "level": "3 Manager",
+    "item": "3.12 Be the same person in every room",
+    "itemLabel": "Law",
+    "time": "9 minutes + role-play",
+    "lens": "United States",
+    "unlocks": "All-hands favoritism question role-play",
+    "score": "Same tone up and down, honest answer in public, own story owned, one promise kept"
+  },
+  "hook": {
+    "quote": "You’re charming with the client. You’re sharp with the assistant who booked the room. The client is looking at the assistant.",
+    "prompt": "Where are you most yourself at work?",
+    "buttons": [
+      "With my team",
+      "With my peers",
+      "With my boss",
+      "Nowhere, really"
+    ]
+  },
+  "cards": [
+    {
+      "id": "US-L3-3.12-c1",
+      "n": 1,
+      "label": "Card 1: People compare notes.",
+      "title": "People compare notes.",
+      "body": [
+        "What you say to your team, your boss and the person at the front desk ends up at the same lunch table. If there are three of you, they’ll work out which one is real, and they’ll pick the worst."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L3-3.12-c2",
+      "n": 2,
+      "label": "Card 2: Watch who gets your warmth.",
+      "title": "Watch who gets your warmth.",
+      "body": [
+        "Anyone can be nice to the CEO. The driver, the intern, the night cleaner: they can do nothing for you, and everyone knows it. That’s why it counts."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L3-3.12-c3",
+      "n": 3,
+      "label": "Card 3: Favorites don’t look like favorites to you.",
+      "title": "Favorites don’t look like favorites to you.",
+      "body": [
+        "They look like the people you get along with. The golf group. The ones from your school. The ones who stay for a drink. Look at the last five good projects you gave out. What do the names have in common?"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L3-3.12-c4",
+      "n": 4,
+      "label": "Card 4: Own where you’re from.",
+      "title": "Own where you’re from.",
+      "body": [
+        "The farm, the projects, the trailer, the good school, the family business. Don’t hide it and don’t perform it. If you had help, say so. If you didn’t, you don’t need to mention it every week."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L3-3.12-c5",
+      "n": 5,
+      "label": "Card 5: When they ask you in public.",
+      "title": "When they ask you in public.",
+      "body": [
+        "Don’t get smaller and don’t get louder. “Fair question. Here’s how I choose today. Here’s what I’m going to change.” Then change it. They’ll remember the answer for a month and what you did about it for years."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L3-3.12-c6",
+      "n": 6,
+      "label": "Card 6: Private and public are one place.",
+      "title": "Private and public are one place.",
+      "body": [
+        "Write every message as if it will be read aloud. Joke only about yourself. If you’d say it differently with the door closed, stop and ask yourself why."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "told",
+    "columns": [
+      "What you’re told",
+      "What works"
+    ],
+    "rows": [
+      [
+        "Know your audience",
+        "Change the words, keep the person"
+      ],
+      [
+        "Fake it with the big shots",
+        "Say hello to the cleaner first"
+      ],
+      [
+        "I treat everyone the same",
+        "Count your last five projects"
+      ],
+      [
+        "Never let them see you sweat",
+        "“Fair question. Here’s what I’ll change.”"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "Fair question. Here’s how I choose today.",
+      "note": null
+    },
+    {
+      "text": "I got that wrong, and here’s what I’ll change.",
+      "note": null
+    },
+    {
+      "text": "Good morning, Gloria. How was your son’s game?",
+      "note": null
+    },
+    {
+      "text": "I had help getting here, and I try to remember it.",
+      "note": null
+    },
+    {
+      "text": "I’d say the same thing if she were in the room.",
+      "note": null
+    },
+    {
+      "text": "Let me look at the last five, and I’ll come back to you on Friday.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "“I don’t have favorites.”",
+      "after": "“Fair question. I looked at the last five projects, and four went to the same two people.”",
+      "note": null
+    },
+    {
+      "before": "Walks past the front desk on the phone, every day.",
+      "after": "“Good morning, Gloria. How was your son’s game?”",
+      "note": null
+    },
+    {
+      "before": "“Between us, she’s not that great.”",
+      "after": "“I’d say the same thing if she were in the room.”",
+      "note": null
+    },
+    {
+      "before": "Answers a hard question with a long speech about values.",
+      "after": "“I got that wrong. From this quarter, every big project is posted.”",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Paul and the five names",
+    "body": [
+      "Paul was a director in Phoenix, and he truly believed he had no favorites. At a town hall a young analyst stood up and asked why the best projects always went to the same people. It went very quiet. Paul felt his neck get hot. He wanted to say something about merit. Instead he said, “I don’t think that’s true, and I haven’t checked. Give me until Friday.” On Friday he wrote to all two hundred people. “I checked. Four of the last five went to people I play softball with. They were good. So are others I didn’t ask. From now on every project gets posted for a week.” Some people were angry. The analyst applied for the next one. She didn’t get it. She got the one after that."
+    ],
+    "lesson": "they don’t need you to be perfect. They need you to be the same on Friday.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "US-L3-3.12-q1",
+      "kind": "mcq",
+      "question": "Someone asks you in public if you have favorites. What do you say?",
+      "options": [
+        "“Absolutely not, I treat everyone the same.”",
+        "“Let’s discuss that one privately.”",
+        "“Fair question. I’ll check and tell you on Friday.”"
+      ],
+      "answerIndex": 2,
+      "why": null
+    },
+    {
+      "id": "US-L3-3.12-q2",
+      "kind": "mcq",
+      "question": "How do you find out whether you have favorites?",
+      "options": [
+        "Look at who got the last five good projects",
+        "Ask the people you’re closest to on the team what they think"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "US-L3-3.12-q3",
+      "kind": "mcq",
+      "question": "A colleague invites you to complain about someone who isn’t there. What’s your rule?",
+      "options": [
+        "It’s fine if it’s true and it stays between the two of you",
+        "Only what you’d say if she were in the room"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "US-L3-3.12-q4",
+      "kind": "mcq",
+      "question": "You grew up with more help than most of your team. How do you handle it?",
+      "options": [
+        "Never mention it",
+        "Say it plainly, once, when it matters",
+        "Apologize for it often"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "US-L3-3.12-q5",
+      "kind": "mcq",
+      "question": "Which moment tells your team the most about you?",
+      "options": [
+        "How you treat someone who can’t help you",
+        "How well you present to the board when the pressure is on"
+      ],
+      "answerIndex": 0,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "US-L3-3.12-rp",
+    "packId": "US-L3-3.12",
+    "lens": "US",
+    "level": "L3",
+    "itemId": "3.12",
+    "scene": "a town hall with 200 people. You have five minutes left for questions.",
+    "goal": "answer a hard question about favorites without getting defensive, and make one promise you can keep.",
+    "persona": "a young analyst who is nervous and well prepared. Many people agree with her.",
+    "twist": "she says, “With respect, you said that last year.”",
+    "pass": "accepts it, gives a date and says how they’ll be able to check.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Calm",
+        "good": "Same voice as before the question",
+        "bands": null
+      },
+      {
+        "area": "Honest",
+        "good": "Says what is fair about it",
+        "bands": null
+      },
+      {
+        "area": "Promise",
+        "good": "One, with a date",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“I did, and I didn’t do it. By Friday you’ll see the list, and so will everyone.”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Learn one name you should have known by now.",
+    "Read your last ten messages. Would you read them out loud?",
+    "Write down who got your last five good projects."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Do the five-project check. Change one thing because of it, and tell your team."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "Would your boss, your team and the front desk describe the same person?",
+    "scale": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "scaleFromContent": false,
+    "proof": "one promise made in public, kept by its date.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/US/US-L3.md",
+    "headingLine": 1316,
+    "heading": "Lesson 3.12: Be the same person in every room",
+    "v1Number": null
+  },
+  "flags": []
+}

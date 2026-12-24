@@ -3118,5 +3118,115 @@
       "legal_review"
     ],
     "warnings": 0
+  },
+  {
+    "id": "US-L3-3.1",
+    "lens": "US",
+    "level": "L3",
+    "itemId": "3.1",
+    "title": "Provide ruthless clarity",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "US-L3-3.2",
+    "lens": "US",
+    "level": "L3",
+    "itemId": "3.2",
+    "title": "Repeat three things thrice",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "US-L3-3.3",
+    "lens": "US",
+    "level": "L3",
+    "itemId": "3.3",
+    "title": "Decide at seventy percent",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "US-L3-3.4",
+    "lens": "US",
+    "level": "L3",
+    "itemId": "3.4",
+    "title": "Pre-wire every decision",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "US-L3-3.5",
+    "lens": "US",
+    "level": "L3",
+    "itemId": "3.5",
+    "title": "Impress up, protect down",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "US-L3-3.6",
+    "lens": "US",
+    "level": "L3",
+    "itemId": "3.6",
+    "title": "Give before you ask",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "US-L3-3.7",
+    "lens": "US",
+    "level": "L3",
+    "itemId": "3.7",
+    "title": "Include everyone, in plain English",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "US-L3-3.8",
+    "lens": "US",
+    "level": "L3",
+    "itemId": "3.8",
+    "title": "Build the bench",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "US-L3-3.9",
+    "lens": "US",
+    "level": "L3",
+    "itemId": "3.9",
+    "title": "Lead by outcomes, not hours",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "US-L3-3.10",
+    "lens": "US",
+    "level": "L3",
+    "itemId": "3.10",
+    "title": "Make tough calls fast, and fairly",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "US-L3-3.11",
+    "lens": "US",
+    "level": "L3",
+    "itemId": "3.11",
+    "title": "Bridge headquarters and the room",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "US-L3-3.12",
+    "lens": "US",
+    "level": "L3",
+    "itemId": "3.12",
+    "title": "Be the same person in every room",
+    "flags": [],
+    "warnings": 0
   }
 ]

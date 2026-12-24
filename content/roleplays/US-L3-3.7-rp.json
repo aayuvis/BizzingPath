@@ -1,0 +1,42 @@
+{
+  "id": "US-L3-3.7-rp",
+  "packId": "US-L3-3.7",
+  "lens": "US",
+  "level": "L3",
+  "itemId": "3.7",
+  "scene": "a one-on-one. A strong engineer on your team tells you she has stopped trying in meetings. She is calm about it, and that worries you.",
+  "goal": "understand what happens to her in your meetings, and change one thing by next week.",
+  "persona": "precise and polite. She has said this once before, to a manager who told her to be more confident.",
+  "twist": "she says, “By the time I have the sentence, you’re already laughing about something else.”",
+  "pass": "doesn’t explain or defend. Asks one more question and commits to one change.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Listening",
+      "good": "No “but,” no “I’m sure they didn’t mean it”",
+      "bands": null
+    },
+    {
+      "area": "Question",
+      "good": "One real question about what would help",
+      "bands": null
+    },
+    {
+      "area": "Change",
+      "good": "One thing, by next week",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Thank you for telling me. If I send the questions the day before, would that help?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

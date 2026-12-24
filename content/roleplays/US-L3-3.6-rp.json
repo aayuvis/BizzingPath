@@ -1,0 +1,42 @@
+{
+  "id": "US-L3-3.6-rp",
+  "packId": "US-L3-3.6",
+  "lens": "US",
+  "level": "L3",
+  "itemId": "3.6",
+  "scene": "you ask a peer manager for two of his people for a month. His team is stretched too.",
+  "goal": "get a yes, or a real no with another idea, and keep the friendship.",
+  "persona": "fair and tired. He helps people who have helped him.",
+  "twist": "he says, “I really can’t spare anyone in March.”",
+  "pass": "no pressure. Offers something, and asks what would work.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Opening",
+      "good": "Something about him, and it’s real",
+      "bands": null
+    },
+    {
+      "area": "Ask",
+      "good": "Clear, with what’s in it for him",
+      "bands": null
+    },
+    {
+      "area": "Exit",
+      "good": "He can say no and still feel fine",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Fair enough. What if I cover your reports in March and we talk about April?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

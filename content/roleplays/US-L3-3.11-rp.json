@@ -1,0 +1,42 @@
+{
+  "id": "US-L3-3.11-rp",
+  "packId": "US-L3-3.11",
+  "lens": "US",
+  "level": "L3",
+  "itemId": "3.11",
+  "scene": "headquarters wants every expense over $100 approved in advance. Your field crews buy parts on the road every day. He is the finance director, and he wrote the rule.",
+  "goal": "understand his reason, show what it costs, and leave with a trial.",
+  "persona": "careful and polite. He was asked to stop a real problem.",
+  "twist": "he says, “The rule applies to everyone. No exceptions.”",
+  "pass": "stays respectful, goes back to his problem, and offers another way to solve it.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Reason",
+      "good": "Asks what the rule is for",
+      "bands": null
+    },
+    {
+      "area": "Cost",
+      "good": "One number from the field",
+      "bands": null
+    },
+    {
+      "area": "Proposal",
+      "good": "A trial, with an end date",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Understood. If our crews send photos of every receipt the same day, would that solve it?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

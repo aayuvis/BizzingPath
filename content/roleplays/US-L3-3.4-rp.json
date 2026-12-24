@@ -1,0 +1,42 @@
+{
+  "id": "US-L3-3.4-rp",
+  "packId": "US-L3-3.4",
+  "lens": "US",
+  "level": "L3",
+  "itemId": "3.4",
+  "scene": "three short talks before a review: a careful finance lead, a busy sales head, and an operations manager who has been burned before.",
+  "goal": "learn what worries each of them and change one thing because of it.",
+  "persona": "the finance lead goes first. She is fair, precise and hates surprises.",
+  "twist": "she says, “So you’re counting votes before the meeting?”",
+  "pass": "honest and light, and turns it back to her worry.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Ask",
+      "good": "Opens with a question, not a pitch",
+      "bands": null
+    },
+    {
+      "area": "Listening",
+      "good": "She talks more than you do",
+      "bands": null
+    },
+    {
+      "area": "Change",
+      "good": "One thing moves in the plan",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I’m looking for holes. I’d rather you find them today than on Thursday.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

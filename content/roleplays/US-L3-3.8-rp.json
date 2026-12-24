@@ -1,0 +1,42 @@
+{
+  "id": "US-L3-3.8-rp",
+  "packId": "US-L3-3.8",
+  "lens": "US",
+  "level": "L3",
+  "itemId": "3.8",
+  "scene": "a one-on-one with someone who has real talent and three weak months behind him.",
+  "goal": "name the gap, find out what’s in the way, and agree on one next step with a date.",
+  "persona": "he used to be the best in his last team. He is embarrassed, and it comes out as jokes.",
+  "twist": "he says, “Maybe I’m just not cut out for this.”",
+  "pass": "no pep talk. Says what he’s good at, with an example, and goes back to the next step.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Gap",
+      "good": "One, with an example",
+      "bands": null
+    },
+    {
+      "area": "Questions",
+      "good": "Two before any advice",
+      "bands": null
+    },
+    {
+      "area": "Next step",
+      "good": "Small, with a date",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I’ve seen you do this. The Miller account, in May. What was different then?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

@@ -11,6 +11,24 @@ const fw = JSON.parse(readFileSync("content/framework.json", "utf8"));
 const items: string[] = fw.items.filter((i: { levelKey: string }) => i.levelKey !== "AD").map((i: { id: string }) => i.id);
 const A = (x: Partial<Answers> = {}): Answers => ({ time: "6to24", role: "ic", issues: [], goal: "land", scenarios: { "0.3": true, "0.6": true, "1.1": true }, ...x });
 
+it("a path with some levels missing starts at the nearest one below, and nobody who leads no one gets the Manager level first", () => {
+  const us = items.filter((i) => /^[03]\./.test(i));
+  const plan = (role: Answers["role"], time: Answers["time"]) => {
+    const right = Object.fromEntries(scenesFor(role).map((s) => [s.item, true]));
+    return buildPlan(A({ time, role, issues: ["ramble"], goal: "promoted", scenarios: right }), us).order;
+  };
+  for (const t of ["lt6m", "2plus", "always"] as const) {
+    const ic = plan("ic", t);
+    expect(ic.slice(0, 10).filter((i) => i.startsWith("3.")).length, t).toBeLessThanOrEqual(1); // only one they asked for
+    expect(ic).toHaveLength(us.length);
+  }
+  for (const r of ["director", "exec"] as const) {
+    const top = plan(r, "always");
+    expect(top.slice(-8).every((i) => i.startsWith("0.")), r).toBe(true);
+  }
+  expect(plan("exec", "lt6m").slice(8, 14).map((i) => i[0]).sort().join("")).toBe("000333");
+});
+
 it("a path with only the ground rules still answers what was picked, and drops nothing", () => {
   const ground = items.filter((i) => i.startsWith("0."));
   const right = Object.fromEntries(scenesFor("director").map((s) => [s.item, true]));

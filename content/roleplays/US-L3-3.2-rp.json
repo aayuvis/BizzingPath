@@ -1,0 +1,42 @@
+{
+  "id": "US-L3-3.2-rp",
+  "packId": "US-L3-3.2",
+  "lens": "US",
+  "level": "L3",
+  "itemId": "3.2",
+  "scene": "the quarterly kickoff, twenty people, half on video. You have ten minutes.",
+  "goal": "land three priorities with one story each, and get them said back.",
+  "persona": "a polite, busy team that has seen many strategy slides.",
+  "twist": "someone asks, “Last quarter we had ten priorities. What happened to those?”",
+  "pass": "owns it, and names at least two things that were dropped.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Three",
+      "good": "Short enough to say in one breath",
+      "bands": null
+    },
+    {
+      "area": "Stories",
+      "good": "One real example for each",
+      "bands": null
+    },
+    {
+      "area": "Said back",
+      "good": "Two people repeat them",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“We had too many. That’s on me. Seven are gone, and here they are.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

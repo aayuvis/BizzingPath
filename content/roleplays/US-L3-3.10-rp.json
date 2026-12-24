@@ -1,0 +1,42 @@
+{
+  "id": "US-L3-3.10-rp",
+  "packId": "US-L3-3.10",
+  "lens": "US",
+  "level": "L3",
+  "itemId": "3.10",
+  "scene": "a first formal warning, agreed with HR. She has worked for you for four years.",
+  "goal": "say what has to change, by when and with what help, and hear it said back.",
+  "persona": "proud, hurt and surprised. She thought things were fine.",
+  "twist": "she asks, “Is this because of my age?”",
+  "pass": "stays with the facts, doesn’t argue about it, and says HR will hear any concern.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Clear",
+      "good": "Two things, with examples and a date",
+      "bands": null
+    },
+    {
+      "area": "Warm",
+      "good": "Respect in every sentence",
+      "bands": null
+    },
+    {
+      "area": "Careful",
+      "good": "Only behavior and results",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“It’s about the three missed calls. If you’re worried about that, HR will listen, and I’ll set it up today.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

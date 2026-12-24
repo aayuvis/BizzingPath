@@ -1,0 +1,42 @@
+{
+  "id": "US-L3-3.1-rp",
+  "packId": "US-L3-3.1",
+  "lens": "US",
+  "level": "L3",
+  "itemId": "3.1",
+  "scene": "kickoff with a new team of six. Half of them are remote. You have 15 minutes.",
+  "goal": "state the goal, the owner, the date and the why, and get one person to say it back.",
+  "persona": "a capable team that has been through three reorganizations and is tired of slogans.",
+  "twist": "one of them says, “The last manager said this was the top priority too.”",
+  "pass": "no speech. Names what is different, and what the team can stop doing.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "The four",
+      "good": "Goal, owner, date and why, in under a minute",
+      "bands": null
+    },
+    {
+      "area": "The how",
+      "good": "Asked, not told",
+      "bands": null
+    },
+    {
+      "area": "The no",
+      "good": "One thing the team can stop",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Fair. So here’s what we’re stopping to make room for it.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

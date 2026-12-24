@@ -1,0 +1,42 @@
+{
+  "id": "US-L3-3.9-rp",
+  "packId": "US-L3-3.9",
+  "lens": "US",
+  "level": "L3",
+  "itemId": "3.9",
+  "scene": "three weeks before a big launch. One of your best people asks for next week off.",
+  "goal": "protect the time off and the launch, without guilt and without asking for private details.",
+  "persona": "loyal and nervous. She has never asked before.",
+  "twist": "she says, “I can take my laptop and work in the evenings.”",
+  "pass": "says no to the laptop, warmly, and agrees on cover in two minutes.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Answer",
+      "good": "Clear and quick",
+      "bands": null
+    },
+    {
+      "area": "Cover",
+      "good": "A name and five lines",
+      "bands": null
+    },
+    {
+      "area": "Privacy",
+      "good": "Doesn’t ask why",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Leave the laptop. Who should have your two open items?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

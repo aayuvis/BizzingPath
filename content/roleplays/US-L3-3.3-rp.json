@@ -1,0 +1,42 @@
+{
+  "id": "US-L3-3.3-rp",
+  "packId": "US-L3-3.3",
+  "lens": "US",
+  "level": "L3",
+  "itemId": "3.3",
+  "scene": "your team is split down the middle on two software tools. You have 20 minutes left and no more meetings this month.",
+  "goal": "hear both sides, decide in the room, set a review date.",
+  "persona": "two smart people who each want to win, and an analyst who sees both sides.",
+  "twist": "the analyst says, “I could have better numbers in two weeks.”",
+  "pass": "thanks the analyst, decides anyway, and says what the numbers will be used for.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Voices",
+      "good": "Both sides heard, and the quiet one too",
+      "bands": null
+    },
+    {
+      "area": "Undo",
+      "good": "Says whether it can be taken back",
+      "bands": null
+    },
+    {
+      "area": "Decision",
+      "good": "Made before the meeting ends",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Great, bring them to the May 1 review. Today we start with the first one.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

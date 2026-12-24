@@ -10,7 +10,7 @@ import { LENS_LABEL } from "@/lib/content/labels";
 import { LENSES, type Lens, type LessonPack } from "@/lib/content/schemas";
 import { atHome, goalLabel, GOALS, ISSUES, MAX_ISSUES, ROLES, TIMES, type GoalId, type IssueId, type RoleId, type TimeId } from "@/lib/onboarding/config";
 import { scenesFor, type Scene } from "@/lib/onboarding/scenes";
-import { rungOf, type Answers, type StartLevel } from "@/lib/onboarding/placement";
+import { baseLevel, rungOf, type Answers, type StartLevel } from "@/lib/onboarding/placement";
 import { makeProfile, saveProfile } from "@/lib/profile";
 import { skipStart } from "@/lib/lesson/state";
 import { fetchPath } from "@/lib/store";
@@ -159,6 +159,8 @@ function Reveal({ answers, lens, path, level, setLevel, onBack }: { answers: Ans
   const router = useRouter();
   const pr = makeProfile(answers, path.map((p) => p.itemId), level);
   const rung = rungOf(answers, pr.startLevel);
+  const starts = ([0, 1, 2, 3, 4] as const).filter((l) => path.some((p) => p.level === `L${l}`));
+  const base = baseLevel(path.map((p) => p.itemId), pr.startLevel);
   const first = pr.order.slice(0, 3).map((id) => path.find((p) => p.itemId === id)!);
   const save = () => saveProfile(pr, lens, (item) => path.find((p) => p.itemId === item)?.id);
   return (
@@ -173,12 +175,12 @@ function Reveal({ answers, lens, path, level, setLevel, onBack }: { answers: Ans
           <PresenceMap start={pr.start} />
           <p className="mb-6 mt-2 text-center text-[0.85rem] text-ink-muted">An estimate from your answers. Lessons and real use move it.</p>
           <LevelLadder start={rung} now={rung} role={answers.role} items={pr.order} />
-          {path.some((p) => p.level !== "L0") && <div className="mt-5" role="group" aria-label="Where your lessons start">
+          {starts.length > 1 && <div className="mt-5" role="group" aria-label="Where your lessons start">
             <p className="tag mb-2">Lessons start at</p>
-            <div className="grid grid-cols-5 gap-1.5">
-              {([0, 1, 2, 3, 4] as const).map((l) => (
-                <button key={l} type="button" aria-pressed={l === pr.startLevel} onClick={() => setLevel(l)}
-                  className={`min-h-12 rounded-control text-[0.82rem] font-bold ${l === pr.startLevel ? "ring-2 ring-accent" : "bg-surface-muted hover:bg-line"}`}>Level {l}</button>
+            <div className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${starts.length}, minmax(0, 1fr))` }}>
+              {starts.map((l) => (
+                <button key={l} type="button" aria-pressed={l === base} onClick={() => setLevel(l)}
+                  className={`min-h-12 rounded-control text-[0.82rem] font-bold ${l === base ? "ring-2 ring-accent" : "bg-surface-muted hover:bg-line"}`}>Level {l}</button>
               ))}
             </div>
           </div>}
@@ -197,7 +199,7 @@ function Reveal({ answers, lens, path, level, setLevel, onBack }: { answers: Ans
             ))}
           </ol>
           <p className="tag mt-4">{path.length} lessons on your path</p>
-          {!path.some((p) => p.level !== "L0") && <p className="mt-2 text-[0.92rem] text-ink-muted">These are the 10 ground rules. The next levels are being written. The films, the full check and the daily cards are open now.</p>}
+          {starts.length < 5 && <p className="mt-2 text-[0.92rem] text-ink-muted">Open now: {starts.map((l) => (l === 0 ? "the ground rules" : `the ${rungName(l, "manager")} level`)).join(" and ")}. The other levels are being written. The films, the full check and the daily cards are open too.</p>}
           <button type="button" onClick={() => { save(); router.push(`/lesson/${first[0].id}`); }} className={buttonClass("primary", "mt-6 w-full")}>Start lesson 1</button>
           <Link href="/today" onClick={save} className={buttonClass("ghost", "mt-1 w-full")}>See my day first</Link>
         </section>

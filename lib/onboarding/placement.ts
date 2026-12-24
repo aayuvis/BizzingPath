@@ -47,6 +47,10 @@ export interface Plan {
 
 const FOCUS = 8;
 
+/** Where the path really begins: the nearest level at or below yours that has lessons (the United States has only some levels so far). */
+export const baseLevel = (items: readonly string[], level: StartLevel): StartLevel =>
+  ([4, 3, 2, 1, 0] as const).find((l) => l <= level && items.some((id) => id.startsWith(`${l}.`))) ?? 0;
+
 /**
  * The order: the placement's first item, scenario gaps, then the lessons for the
  * situations picked (best lesson of each, then the second…), then the goal; after
@@ -56,11 +60,12 @@ const FOCUS = 8;
 export function buildPlan(a: Answers, items: string[], level: StartLevel = place(a).level): Plan {
   const pl = place(a);
   const lv = (id: string) => Number(id[0]);
+  const base = baseLevel(items, level);
   const reasons: Record<string, string> = {};
   const focus: string[] = [];
   // Lessons two levels up wait, except the main lesson for something the person told us.
   const push = (id: string, why: string, asked = false) => {
-    if (!items.includes(id) || focus.includes(id) || focus.length >= FOCUS || (!asked && lv(id) > level + 1)) return;
+    if (!items.includes(id) || focus.includes(id) || focus.length >= FOCUS || (!asked && lv(id) > base + 1)) return;
     focus.push(id);
     reasons[id] = why;
   };
@@ -72,14 +77,14 @@ export function buildPlan(a: Answers, items: string[], level: StartLevel = place
   const list = (x: { items: readonly string[]; lead: readonly string[] }) => (leads ? x.lead.flatMap((l, k) => [l, x.items[k]]).concat(x.items.slice(x.lead.length)) : x.items);
   const deep = leads ? 4 : 3;
   for (let k = 0; k < deep; k++) picked.forEach((i) => list(i)[k] && push(list(i)[k], `“${i.label}”`, k === 0));
-  const onPath = (ids: readonly string[]) => ids.some((id) => items.includes(id));
-  picked.forEach((i) => { if (!onPath(list(i)) && GROUND[i.id]) push(GROUND[i.id], `“${i.label}”`); });
+  const answered = (ids: readonly string[]) => ids.some((id) => focus.includes(id));
+  picked.forEach((i) => { if (!answered(list(i)) && GROUND[i.id]) push(GROUND[i.id], `“${i.label}”`); });
   const goal = GOALS.find((g) => g.id === a.goal);
   if (goal) list(goal).forEach((id, k) => push(id, `Goal: ${goalLabel(goal, a.role).toLowerCase()}`, k === 0));
-  if (goal && !onPath(list(goal)) && GROUND[goal.id]) push(GROUND[goal.id], `Goal: ${goalLabel(goal, a.role).toLowerCase()}`);
+  if (goal && !answered(list(goal)) && GROUND[goal.id]) push(GROUND[goal.id], `Goal: ${goalLabel(goal, a.role).toLowerCase()}`);
   const rest = items.filter((id) => !focus.includes(id));
-  const ahead = rest.filter((id) => lv(id) >= level);
-  const behind = rest.filter((id) => lv(id) < level).sort((x, y) => lv(y) - lv(x)); // stable: framework order inside a level
+  const ahead = rest.filter((id) => lv(id) >= base);
+  const behind = rest.filter((id) => lv(id) < base).sort((x, y) => lv(y) - lv(x)); // stable: framework order inside a level
   if (!pl.refreshers) return { order: [...focus, ...ahead, ...behind], reasons };
   // Refreshers (leaders new here; two Level 0 gaps): one ground rule after each lesson of their own level.
   const ground = behind.filter((id) => lv(id) === 0);

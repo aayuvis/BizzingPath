@@ -1,0 +1,42 @@
+{
+  "id": "US-L3-3.5-rp",
+  "packId": "US-L3-3.5",
+  "lens": "US",
+  "level": "L3",
+  "itemId": "3.5",
+  "scene": "a missed shipment. Your vice president calls ten minutes before he walks into his own boss’s office.",
+  "goal": "give him what he needs, own the mistake, protect the person.",
+  "persona": "he is under pressure, fair on good days, and today isn’t one.",
+  "twist": "he says, “Just tell me who messed up.”",
+  "pass": "gives him facts, a fix and a time. No name, and no lecture about blame.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Short",
+      "good": "Facts in three sentences",
+      "bands": null
+    },
+    {
+      "area": "Ownership",
+      "good": "“That’s on me”",
+      "bands": null
+    },
+    {
+      "area": "Fix",
+      "good": "One change, with a time",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“It’s my team, so it’s me. The replacement ships at noon, and the labels change today.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

@@ -1,0 +1,42 @@
+{
+  "id": "US-L3-3.12-rp",
+  "packId": "US-L3-3.12",
+  "lens": "US",
+  "level": "L3",
+  "itemId": "3.12",
+  "scene": "a town hall with 200 people. You have five minutes left for questions.",
+  "goal": "answer a hard question about favorites without getting defensive, and make one promise you can keep.",
+  "persona": "a young analyst who is nervous and well prepared. Many people agree with her.",
+  "twist": "she says, “With respect, you said that last year.”",
+  "pass": "accepts it, gives a date and says how they’ll be able to check.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Calm",
+      "good": "Same voice as before the question",
+      "bands": null
+    },
+    {
+      "area": "Honest",
+      "good": "Says what is fair about it",
+      "bands": null
+    },
+    {
+      "area": "Promise",
+      "good": "One, with a date",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I did, and I didn’t do it. By Friday you’ll see the list, and so will everyone.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

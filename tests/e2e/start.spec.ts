@@ -104,15 +104,19 @@ test("someone who grew up here: the United States lessons, and nothing that assu
     await page.locator("main ul li button").first().click();
     await tap("Continue");
   }
-  await expect(page.getByText("10 lessons on your path")).toBeVisible();
-  await expect(page.getByText(/next levels are being written/)).toBeVisible();
-  await expect(page.getByRole("group", { name: "Where your lessons start" })).toHaveCount(0);
+  await expect(page.getByText("21 lessons on your path")).toBeVisible();
+  await expect(page.getByText(/Open now: the ground rules and the .* level\. The other levels are being written/)).toBeVisible();
+  const starts = page.getByRole("group", { name: "Where your lessons start" }).getByRole("button");
+  await expect(starts).toHaveText(["Level 0", "Level 3"]);
+  await expect(starts.nth(1)).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("link", { name: "See my day first" }).click();
   await page.waitForURL(/\/today/);
   await expect(page.getByRole("heading", { name: "Got a minute?" })).toBeVisible();
   await expect(page.getByText("Americanize your English")).toHaveCount(0);
   await page.goto("/path");
   await expect(page.getByText("0 of 10 done")).toBeVisible();
+  await expect(page.getByText("0 of 11 done")).toBeVisible();
+  await expect(page.getByText(/0 of 0/)).toHaveCount(0);
   await expect(page.getByText("Coming soon", { exact: true }).first()).toBeVisible();
   await page.goto("/daily");
   await expect(page.locator("main")).toContainText(/\w/);
