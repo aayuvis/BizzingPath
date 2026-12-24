@@ -132,7 +132,12 @@
   "eyes": "hands",
   "thumb": "pulse",
   "unread": "lofi",
-  "plusone": "caper"
+  "plusone": "caper",
+  "cash": "funk",
+  "forecast": "noir",
+  "margin": "bossa",
+  "counter": "pulse",
+  "recruiter": "lofi"
  },
  "lower": {
   "nine-gems": 3
