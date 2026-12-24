@@ -1,0 +1,10 @@
+:HL["/BizzingPath/_next/static/chunks/0y3xbguu4-3i3.css","style"]
+:HL["/BizzingPath/_next/static/media/066ba92c8fc1c222-s.p.3lj349bs9hfu1.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/BizzingPath/_next/static/media/26cfda139e115385-s.p.2oeto2j5aaelm.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/BizzingPath/_next/static/media/2da4f60ed3b00b11-s.p.0xxdg0o7uh536.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/BizzingPath/_next/static/media/4a0b7dd978568ff2-s.p.3fofz6dws3mg0.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+4:[["children",{"s":"__PAGE__","h":160}]]
+3:[["children",{"s":{"n":"id","t":"d","k":"two-minutes","s":[]},"h":131168,"c":"$Q4"}]]
+2:[["children",{"s":"tools","h":262240,"c":"$Q3"}]]
+1:[["children",{"s":"(app)","h":262240,"c":"$Q2"}]]
+0:{"b":"ueaI06OKWjOp-Sfap7gmq","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
