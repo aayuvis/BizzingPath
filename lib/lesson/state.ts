@@ -17,7 +17,10 @@
  *   bp_accent      accent coach: words said well, ear-drill bests (never a recording)
  *   bp_coach       rehearsal coach: the pilot code, if turned on (never a recording, transcript or score)
  *   bp_dress       Dress Sharp: the best "Read the room" score
- * plus bp_lens and bp_at (lib/store.ts). No free text is ever stored.
+ *   bp_journeys    the journeys someone added to their plan
+ *   bp_tools       what someone typed into a tool. Their own notes: on this device only, never in the
+ *                  code that moves progress to another one, and never for the "hard days" tools.
+ * plus bp_lens and bp_at (lib/store.ts). No other free text is ever stored.
  */
 import { useSyncExternalStore } from "react";
 import { EMPTY, type AccentLog } from "../accent/plan";
@@ -25,7 +28,7 @@ import { EMPTY_FEED, type FeedLog } from "../feed";
 import { EMPTY_CHECK, type CheckLog } from "../check";
 
 const EVT = "bp-store";
-export const KEYS = ["bp_lens", "bp_at", "bp_lessons", "bp_phrases", "bp_challenges", "bp_checkpoints", "bp_drills", "bp_hooks", "bp_activity", "bp_profile", "bp_skip", "bp_heard", "bp_daily", "bp_feed", "bp_ref", "bp_watched", "bp_used", "bp_toons", "bp_check", "bp_accent", "bp_coach", "bp_dress"] as const;
+export const KEYS = ["bp_lens", "bp_at", "bp_lessons", "bp_phrases", "bp_challenges", "bp_checkpoints", "bp_drills", "bp_hooks", "bp_activity", "bp_profile", "bp_skip", "bp_heard", "bp_daily", "bp_feed", "bp_ref", "bp_watched", "bp_used", "bp_toons", "bp_check", "bp_accent", "bp_coach", "bp_dress", "bp_journeys"] as const;
 
 const raw = (k: string) => {
   try {
@@ -226,6 +229,17 @@ export function exportCode(): string {
   return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 
+// ── journeys and tools ───────────────────────────────────────
+export const toggleJourney = (id: string) => {
+  const all = read<string[]>("bp_journeys", []);
+  write("bp_journeys", all.includes(id) ? all.filter((x) => x !== id) : [id, ...all]);
+};
+export interface ToolNotes { f?: string[]; log?: { at: number; t: string }[] }
+export const saveTool = (id: string, f: (n: ToolNotes) => ToolNotes) => {
+  const all = read<Record<string, ToolNotes>>("bp_tools", {});
+  write("bp_tools", { ...all, [id]: f(all[id] ?? {}) });
+};
+
 /** Restore a code from exportCode(). Only known keys, only JSON values; returns how many were restored. */
 export function importCode(code: string): number {
   try {
@@ -236,7 +250,7 @@ export function importCode(code: string): number {
     const good = KEYS.filter((k) => typeof data?.[k] === "string");
     for (const k of good) if (k !== "bp_lens") JSON.parse(data[k]); // all of it must be JSON before anything is replaced
     if (!good.length) return 0;
-    Object.keys(localStorage).filter((k) => k.startsWith("bp_")).forEach((k) => localStorage.removeItem(k));
+    Object.keys(localStorage).filter((k) => k.startsWith("bp_") && k !== "bp_tools").forEach((k) => localStorage.removeItem(k)); // notes typed here stay here
     good.forEach((k) => localStorage.setItem(k, data[k]));
     const n = good.length;
     window.dispatchEvent(new Event(EVT));

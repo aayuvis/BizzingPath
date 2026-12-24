@@ -1,0 +1,41 @@
+import { test, expect } from "@playwright/test";
+
+test("a journey is found on Path, goes on Today by a tap, and leads from one lesson to the next", async ({ page }) => {
+  const missing: string[] = [];
+  page.on("response", (r) => void (r.status() >= 400 && missing.push(r.url())));
+  await page.addInitScript(() => localStorage.setItem("bp_skip", "1"));
+  await page.goto("/path");
+  await page.getByRole("link", { name: /Women who moved here/ }).click();
+  await page.waitForURL(/\/journeys\/moved/);
+  await page.getByRole("button", { name: "Put it on Today" }).click();
+  await expect(page.getByRole("button", { name: "On Today" })).toHaveAttribute("aria-pressed", "true");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  await page.goto("/today");
+  await expect(page.getByRole("heading", { name: "Same degree, different starting line" })).toBeVisible();
+  // finish the first: the last step, then on to the second
+  await page.evaluate(() => {
+    localStorage.setItem("bp_lessons", JSON.stringify({ "US-L2-M1": { step: 0, steps: 5, order: 3, answers: {}, revealed: 1, done: true, completedAt: 1, quizRight: 3, quizTotal: 3 } }));
+    localStorage.setItem("bp_challenges", JSON.stringify({ "US-L2-M1": { committedAt: 1 } }));
+  });
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Your name, your accent, your way" })).toBeVisible();
+  await expect(page.getByText("Challenge", { exact: true })).toBeVisible(); // what the lesson left is here too
+  await page.goto("/journeys/moved");
+  await page.getByRole("link", { name: "Go on" }).click();
+  await page.waitForURL(/US-L2-M2/);
+  await expect(page.getByText("Women who moved here")).toBeVisible();
+  expect(missing).toEqual([]);
+});
+
+test("finishing a journey lesson opens the next one of that journey", async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("bp_skip", "1");
+    if (!localStorage.getItem("bp_lessons")) localStorage.setItem("bp_lessons", JSON.stringify({ "US-L2-U1": { step: 99, steps: 100, order: 3, answers: {}, revealed: 99, beats: 99 } }));
+  });
+  await page.goto("/lesson/US-L2-U1");
+  await page.getByRole("button", { name: "Finish lesson" }).click();
+  await expect(page.getByText("Lesson complete")).toBeVisible();
+  await expect(page.getByText("1/12")).toBeVisible();
+  await page.getByRole("link", { name: /^Next: Mentors talk to you/ }).click();
+  await page.waitForURL(/US-L2-U2/);
+});

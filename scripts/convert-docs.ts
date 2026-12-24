@@ -28,6 +28,9 @@ import {
   type LevelKey,
 } from "../lib/content/schemas";
 
+import { JOURNEYS, JOURNEY_LESSONS } from "../lib/journeys";
+
+const JOURNEY_DOCS = ["moved", "grew", "life"];
 const ROOT = join(__dirname, "..");
 const DOCS = join(ROOT, "docs");
 const OUT = join(ROOT, "content");
@@ -49,6 +52,7 @@ export interface ConvertResult {
   errors: string[];
   report: string;
   packs: PackDraft[];
+  journeyPacks: PackDraft[];
 }
 
 const json = (v: unknown) => JSON.stringify(v, null, 2) + "\n";
@@ -156,6 +160,31 @@ export function convert(): ConvertResult {
     }
   }
 
+  // ── the opt-in journeys: same lesson format, their own files
+  const journeyPacks: PackDraft[] = [];
+  for (const j of JOURNEY_DOCS) {
+    const rel = `docs/journeys/${j}.md`;
+    for (const sec of splitH2(readFileSync(join(ROOT, rel), "utf8"))) {
+      const m = /^Lesson ([MUH]\d{1,2}): (.*)$/.exec(sec.heading);
+      if (!m) {
+        errors.push(`${rel}:${sec.line}: not a lesson: ${sec.heading}`);
+        continue;
+      }
+      const r = parsePack({ file: rel, lens: "US", level: "L2", itemId: m[1], v1Number: null, title: m[2].trim(), heading: sec.heading, headingLine: sec.line, lines: sec.lines });
+      r.pack.flags = detectFlags(r.pack, r.warnings);
+      const ok = LessonPack.safeParse(r.pack);
+      if (!ok.success) for (const iss of ok.error.issues) r.errors.push(`schema: ${iss.path.join(".") || "(pack)"}: ${iss.message}`);
+      const builds = JOURNEYS.builds[m[1]];
+      if (!builds || builds.join(", ") !== r.pack.meta.builds) r.errors.push(`builds: the doc says ${r.pack.meta.builds}, data/journeys says ${builds?.join(", ")}`);
+      for (const b of builds ?? []) if (!fwItems.has(b)) r.errors.push(`builds: ${b} is not in framework.json`);
+      perPack.push({ id: r.pack.id, warnings: r.warnings, errors: r.errors });
+      errors.push(...r.errors.map((e) => `${r.pack.id}: ${e}`));
+      journeyPacks.push(r.pack);
+      files.set(`journeys/${r.pack.id}.json`, json(r.pack));
+    }
+  }
+  if (journeyPacks.length !== JOURNEY_LESSONS.length) errors.push(`journeys: ${journeyPacks.length} lessons, expected ${JOURNEY_LESSONS.length}`);
+
   // ── stable order: lens, then level, then framework order
   const orderOf = (id: string) => (fwItems.get(id)?.order as number) ?? 99;
   packs.sort(
@@ -197,14 +226,15 @@ export function convert(): ConvertResult {
         errors.push(`count ${lens} ${level}: ${counts[lens][level]}, expected ${expected(lens, level)}`);
   if (packs.length !== EXPECTED_TOTAL) errors.push(`total packs ${packs.length}, expected ${EXPECTED_TOTAL}`);
 
-  const report = buildReport({ counts, packs, perPack, errors, ignored, fwWarnings: fw.warnings, fwCount: fw.framework.items.length });
+  const report = buildReport({ counts, packs, journeys: journeyPacks, perPack, errors, ignored, fwWarnings: fw.warnings, fwCount: fw.framework.items.length });
   files.set("_report.md", report);
-  return { files, errors, report, packs };
+  return { files, errors, report, packs, journeyPacks };
 }
 
 function buildReport(a: {
   counts: Record<string, Record<string, number>>;
   packs: PackDraft[];
+  journeys: PackDraft[];
   perPack: { id: string; warnings: string[]; errors: string[] }[];
   errors: string[];
   ignored: Ignored[];
@@ -240,6 +270,10 @@ function buildReport(a: {
   else for (const e of a.errors) L.push(`- ${e}`);
   L.push("");
 
+  L.push("## Journeys");
+  L.push("");
+  L.push(`Opt-in lessons from docs/journeys: ${a.journeys.length}. For the lawyer before anything stronger is said: ${a.journeys.filter((p) => p.flags.some((f) => f.kind === "legal_review")).map((p) => `${p.itemId} ${p.title}`).join("; ")}.`);
+  L.push("");
   L.push("## Content gaps (needs Aayush)");
   L.push("");
   L.push("The doc has nothing for these. The converter records them on the pack as `gaps[]` and does not fill them in.");
@@ -333,7 +367,7 @@ function buildReport(a: {
 }
 
 // Directories under content/ that the converter owns (the rest — words/, tools/ — it leaves alone).
-const OWNED = ["packs", "roleplays"];
+const OWNED = ["packs", "roleplays", "journeys"];
 const OWNED_FILES = ["framework.json", "index.json", "_report.md"];
 
 function listFiles(dir: string, base = dir): string[] {

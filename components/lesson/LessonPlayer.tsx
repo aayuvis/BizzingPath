@@ -33,6 +33,9 @@ import {
 import { useActiveTime } from "@/lib/lesson/useActive";
 import { positionOf, savePosition } from "@/lib/store";
 import { usePath } from "@/lib/usePath";
+import { useAdded, useDone, useJourneyPacks } from "@/components/journey/useJourneys";
+import { ToolLinks } from "@/components/tools/ToolLinks";
+import { isJourney, journeyOf, journeyPackId, nextIn } from "@/lib/journeys";
 import { AxisGain } from "@/components/presence/PresenceMap";
 import { Listen } from "@/components/speech/Listen";
 import { cardSaid, doSaid, lessonLine, storySaid } from "@/lib/speech/clips";
@@ -247,7 +250,7 @@ export function StepView({
       return (
         <article>
           <p className="tag rise mb-3 text-accent">
-            {meta ? `${meta.itemNoun} ${pack.itemId} · ${meta.levelLabel}` : "Where we are"}
+            {isJourney(pack.itemId) ? journeyOf(pack.itemId)?.title : meta ? `${meta.itemNoun} ${pack.itemId} · ${meta.levelLabel}` : "Where we are"}
           </p>
           <h1 className="rise mb-5 text-[3.4rem] !leading-[0.9] lg:text-[4.6rem]">{pack.title}</h1>
           {pack.hook.quote && (
@@ -442,6 +445,7 @@ export function StepView({
               </li>
             ))}
           </ol>
+          <ToolLinks itemId={pack.itemId} />
         </article>
       );
 
@@ -541,6 +545,7 @@ function Assignment({ pack }: { pack: LessonPack }) {
           I commit
         </button>
       )}
+      <ToolLinks itemId={pack.itemId} />
     </article>
   );
 }
@@ -600,7 +605,14 @@ function CheckpointView({ pack }: { pack: LessonPack }) {
 function Finish({ pack, p, onAgain }: { pack: LessonPack; p: LessonProgress; onAgain: () => void }) {
   // The next lesson is the next unfinished one on THEIR plan, not the next in the book.
   const s = usePath();
-  const nxt = s.ready ? s.path.find((x) => x.id === s.at.packId && x.itemId !== pack.itemId) : null;
+  const onPlan = s.ready ? s.path.find((x) => x.id === s.at.packId && x.itemId !== pack.itemId) : null;
+  // A journey lesson goes on to the next one of that journey, or back to its page.
+  const added = useAdded() ?? [];
+  const done = useDone();
+  const j = isJourney(pack.itemId) ? journeyOf(pack.itemId, added) : undefined;
+  const packs = useJourneyPacks(!!j);
+  const nj = j && nextIn(j, done, pack.itemId);
+  const nxt = j ? packs.find((x) => x.itemId === nj) : onPlan;
   return (
     <Stage pack={pack} kind="finish" at={3}>
       <main className="mx-auto flex w-full max-w-[760px] flex-1 flex-col justify-end px-5 pb-10 lg:justify-center lg:px-12">
@@ -614,7 +626,12 @@ function Finish({ pack, p, onAgain }: { pack: LessonPack; p: LessonProgress; onA
             </p>
             <p className="tag mt-1">Questions right</p>
           </div>
-          <AxisGain itemId={pack.itemId} />
+          {j ? (
+            <div className="rounded-card bg-surface p-5">
+              <p className="stat text-[3rem] text-accent">{j.lessons.filter((x) => done(journeyPackId(x))).length}<span className="text-[1.4rem] text-ink-muted">/{j.lessons.length}</span></p>
+              <p className="tag mt-1">{j.title}</p>
+            </div>
+          ) : <AxisGain itemId={pack.itemId} />}
         </div>
         <div className="flex flex-col gap-2.5">
           {nxt ? (
@@ -622,7 +639,7 @@ function Finish({ pack, p, onAgain }: { pack: LessonPack; p: LessonProgress; onA
               Next: {nxt.title}
             </Link>
           ) : (
-            <Link href="/path" className={buttonClass("primary", "w-full")}>Your path</Link>
+            <Link href={j ? `/journeys/${j.id}` : "/path"} className={buttonClass("primary", "w-full")}>{j ? j.title : "Your path"}</Link>
           )}
           <Link href="/today" className={buttonClass("secondary", "w-full")}>Today</Link>
           <button type="button" onClick={onAgain} className={buttonClass("ghost", "w-full")}>Do it again</button>

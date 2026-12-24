@@ -1,0 +1,164 @@
+{
+  "journeys": [
+    {
+      "id": "moved",
+      "title": "Women who moved here",
+      "line": "Same work, different starting line. Your name, your accent, your title, the gap, the call from home.",
+      "lessons": [
+        "M1",
+        "M2",
+        "M4",
+        "M5",
+        "M3",
+        "H2",
+        "M6",
+        "M7",
+        "M8",
+        "M9",
+        "M10",
+        "H6"
+      ],
+      "cover": "M6"
+    },
+    {
+      "id": "grew",
+      "title": "Women who grew up here",
+      "line": "You know the language. This is about the first step up, the no, the label and the sandwiches.",
+      "lessons": [
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "H2",
+        "U7",
+        "U8",
+        "U9",
+        "U10",
+        "H6"
+      ],
+      "cover": "U1"
+    },
+    {
+      "id": "life",
+      "title": "Life around the job",
+      "line": "Speaking up when your visa hangs on it. Real friends. The partner who moved too. For anyone.",
+      "lessons": [
+        "H1",
+        "H2",
+        "H3",
+        "H4",
+        "H5",
+        "H6"
+      ],
+      "cover": "H3"
+    }
+  ],
+  "builds": {
+    "M1": [
+      "2.5",
+      "2.3"
+    ],
+    "M2": [
+      "0.5",
+      "1.4"
+    ],
+    "M3": [
+      "2.1",
+      "2.7"
+    ],
+    "M4": [
+      "1.6",
+      "1.9"
+    ],
+    "M5": [
+      "1.4",
+      "2.7"
+    ],
+    "M6": [
+      "2.6",
+      "2.1"
+    ],
+    "M7": [
+      "1.9",
+      "2.8"
+    ],
+    "M8": [
+      "2.10",
+      "2.3"
+    ],
+    "M9": [
+      "2.4",
+      "1.8"
+    ],
+    "M10": [
+      "2.2",
+      "1.9"
+    ],
+    "U1": [
+      "2.1",
+      "1.8"
+    ],
+    "U2": [
+      "2.6",
+      "2.1"
+    ],
+    "U3": [
+      "2.5",
+      "2.4"
+    ],
+    "U4": [
+      "1.6",
+      "1.9"
+    ],
+    "U5": [
+      "1.8",
+      "2.7"
+    ],
+    "U6": [
+      "1.4",
+      "1.6"
+    ],
+    "U7": [
+      "1.9",
+      "2.6"
+    ],
+    "U8": [
+      "0.6",
+      "2.6"
+    ],
+    "U9": [
+      "2.4",
+      "2.1"
+    ],
+    "U10": [
+      "2.7",
+      "4.10"
+    ],
+    "H1": [
+      "1.4",
+      "2.8"
+    ],
+    "H2": [
+      "1.6",
+      "2.7"
+    ],
+    "H3": [
+      "0.6",
+      "2.6"
+    ],
+    "H4": [
+      "0.5",
+      "2.6"
+    ],
+    "H5": [
+      "0.6",
+      "1.7"
+    ],
+    "H6": [
+      "2.8",
+      "1.9"
+    ]
+  }
+}

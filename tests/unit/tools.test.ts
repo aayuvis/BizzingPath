@@ -1,0 +1,46 @@
+import { describe, expect, it } from "vitest";
+import DATA from "../../data/tools/tools.json";
+import { loadFramework, loadJourneyPacks } from "../../lib/content/load";
+import { KEYS } from "../../lib/lesson/state";
+import { assemble, compOf, findWords, Tool, toolById, TOOLS, toolsFor, wordCount } from "../../lib/tools";
+
+const checks = toolById("rewrite")!.checks!;
+const found = (t: string) => findWords(t, checks).map((h) => h.check.find);
+
+describe("the tools", () => {
+  it("are well formed, and every tool a lesson of Levels 0 to 4 names is there", () => {
+    for (const t of DATA) expect(Tool.safeParse(t).success, t.id).toBe(true);
+    expect(new Set(TOOLS.map((t) => t.id)).size).toBe(TOOLS.length);
+    const items = new Set([...loadFramework().items.map((i) => i.id), ...loadJourneyPacks().map((p) => p.itemId)]);
+    for (const t of TOOLS) for (const i of t.items) expect(items.has(i), `${t.id}: ${i}`).toBe(true);
+    const missing = loadFramework().items.filter((i) => i.tool && !i.id.startsWith("A") && !toolsFor(i.id).length).map((i) => `${i.id} ${i.tool}`);
+    expect(missing).toEqual([]);
+  });
+  it("the ones for hard days keep nothing and send you to someone who can help", () => {
+    const hard = TOOLS.filter((t) => t.group === "Hard days");
+    expect(hard.length).toBeGreaterThan(1);
+    for (const t of hard) {
+      expect(t.private, t.id).toBe(true);
+      expect(t.note).toMatch(/not legal advice/i);
+      expect(t.log).toBeUndefined();
+    }
+    expect(KEYS as readonly string[]).not.toContain("bp_tools"); // notes never travel in the move link
+  });
+  it("finds the words, whole words only, the longest phrase first", () => {
+    expect(found("I just wanted to check. Justin agrees.")).toEqual(["just"]);
+    expect(found("Please revert back at the earliest.")).toEqual(["revert back", "at the earliest"]);
+    expect(found("If it's not too much trouble, does that make sense?")).toEqual(["if it’s not too much trouble", "does that make sense"]);
+    expect(found("Hi Jake, the report is ready. Can you sign it by noon?")).toEqual([]);
+    expect(wordCount("I’ll send $40K by 9 a.m., okay?")).toBe(7);
+  });
+  it("adds up an offer", () => {
+    const c = compOf({ base: 120000, bonus: 10, paid: 50, equity: 40000, years: 4, match: 4000, sign: 5000, health: 3000 });
+    expect(c.year).toBe(120000 + 6000 + 10000 + 4000 - 3000);
+    expect(c.first).toBe(c.year + 5000);
+    expect(compOf({}).year).toBe(0);
+  });
+  it("puts what was typed together and leaves out the empty lines", () => {
+    const t = toolById("update")!;
+    expect(assemble(t, ["Returns are down", " ", ""])).toBe("Friday update\n\nWhat changed this week:\nReturns are down");
+  });
+});

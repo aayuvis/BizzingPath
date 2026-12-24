@@ -1,0 +1,326 @@
+{
+  "id": "US-L2-U10",
+  "lens": "US",
+  "level": "L2",
+  "itemId": "U10",
+  "title": "Too young, then too old",
+  "meta": {
+    "extra": {},
+    "time": "9 minutes + role-play",
+    "builds": "2.7, 4.10",
+    "score": "Age left out of it; judgment shown; the next move made on her terms"
+  },
+  "hook": {
+    "quote": "At thirty-two they asked if you were the intern. At fifty-four they ask if you’ve thought about slowing down. You’re still waiting for the good year.",
+    "prompt": "Which one do you hear?",
+    "buttons": [
+      "“You look so young!”",
+      "“With your experience…”",
+      "Something about energy",
+      "Nothing, just a look"
+    ]
+  },
+  "cards": [
+    {
+      "id": "US-L2-U10-c1",
+      "n": 1,
+      "label": "Card 1: There may not be a right age.",
+      "title": "There may not be a right age.",
+      "body": [
+        "In one survey of American women leaders, no age was the right one. Young was “not ready”. Middle was “has a lot going on”. Older was “not current”. So don’t wait to be the right age. Do the thing at this one."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L2-U10-c2",
+      "n": 2,
+      "label": "Card 2: If they see young, show judgment.",
+      "title": "If they see young, show judgment.",
+      "body": [
+        "Not your degree. A decision. “I’ve seen this twice. The second time, we waited, and it cost us the summer.” Nobody asks your age after that sentence."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L2-U10-c3",
+      "n": 3,
+      "label": "Card 3: If they see old, show this year.",
+      "title": "If they see old, show this year.",
+      "body": [
+        "Leave out “back when we…”. Lead with something from last month. A tool you use, a person of twenty-six you’ve learned from, a result with this year on it."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L2-U10-c4",
+      "n": 4,
+      "label": "Card 4: Don’t do the joke for them.",
+      "title": "Don’t do the joke for them.",
+      "body": [
+        "“I’m a dinosaur.” “Sorry, senior moment!” You mean it lightly. They write it down. You’d never let someone else say it about you."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L2-U10-c5",
+      "n": 5,
+      "label": "Card 5: What your body does is your business.",
+      "title": "What your body does is your business.",
+      "body": [
+        "Hot, tired, foggy, or none of it. You can ask for what you need without saying why. “I work better with the window seat.” “Can we do it in the morning?” For anything more, talk to a doctor, and to HR."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L2-U10-c6",
+      "n": 6,
+      "label": "Card 6: Make the next move yourself.",
+      "title": "Make the next move yourself.",
+      "body": [
+        "Stay and ask for the big one. Teach what you know, with your name on it. Go to a board, a business, a smaller place that needs a grown-up. The worst plan is waiting to be told. If you think that your age is being used against you, a lawyer can tell you where you stand."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "told",
+    "columns": [
+      "What you’re told",
+      "What works"
+    ],
+    "rows": [
+      [
+        "Dress older, or dress younger",
+        "Show one good decision"
+      ],
+      [
+        "Mention your thirty years",
+        "Mention last month"
+      ],
+      [
+        "Joke about your age",
+        "Leave the joke out"
+      ],
+      [
+        "Wait for the right time",
+        "There isn’t one. Go"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "I’ve seen this twice. The second time, waiting cost us the summer.",
+      "note": null
+    },
+    {
+      "text": "I’m the one you’ll be working with.",
+      "note": null
+    },
+    {
+      "text": "I tried it last month. It cut the work in half.",
+      "note": null
+    },
+    {
+      "text": "I’m not slowing down. What’s the biggest thing you’ve got?",
+      "note": null
+    },
+    {
+      "text": "Can we do it in the morning? I’m sharper then.",
+      "note": null
+    },
+    {
+      "text": "I’d like to run it, and I’d like Maya to run it with me.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "“I know I look young, but I’m actually thirty-two!”",
+      "after": "“I’ve seen this twice. Here’s what happened.”",
+      "note": null
+    },
+    {
+      "before": "“Back when we did it by fax…”",
+      "after": "“I tried it last month. Here’s the result.”",
+      "note": null
+    },
+    {
+      "before": "“Sorry, senior moment!”",
+      "after": "“Let me find that. One second.”",
+      "note": null
+    },
+    {
+      "before": "Waits for them to bring up her future.",
+      "after": "“I’m not slowing down. What’s the biggest thing you’ve got?”",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Grace and Maya",
+    "body": [
+      "Grace was fifty-six and Maya was twenty-seven, and the client in Denver managed to insult both of them in one sentence. “So who’s in charge,” he said, “the intern or the mother?” It went very quiet. Maya had a graph. Grace had been in that building’s basement in 1999, when the pipe burst. They looked at each other. “The pipe’s going to go again,” said Grace. “March,” said Maya, and turned her laptop around. He looked at the graph. He looked at Grace. “How do you know about the pipe?” he said. “How do YOU not?” said Grace. In the car, Maya couldn’t stop laughing. “Which one of us was the intern?” said Grace. They bill him together now. They charge him a little extra. He’s never asked why."
+    ],
+    "lesson": "the right age is the one you are when you know the answer.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "US-L2-U10-q1",
+      "kind": "mcq",
+      "question": "A client asks if you’re the intern. What works best?",
+      "options": [
+        "“I’m the one you’ll be working with.”",
+        "“I’m actually thirty-two, I just look young!”",
+        "A list of your degrees"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "US-L2-U10-q2",
+      "kind": "mcq",
+      "question": "How do you show that you’re current?",
+      "options": [
+        "Mention your thirty years here",
+        "Say what you tried last month",
+        "Make a joke about fax machines"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "US-L2-U10-q3",
+      "kind": "mcq",
+      "question": "You forget a name in a meeting.",
+      "options": [
+        "“Sorry, senior moment!”",
+        "“I’m getting so old.”",
+        "“Let me find that. One second.”"
+      ],
+      "answerIndex": 2,
+      "why": null
+    },
+    {
+      "id": "US-L2-U10-q4",
+      "kind": "mcq",
+      "question": "When’s the right age for the big job?",
+      "options": [
+        "Now, there isn’t a better one",
+        "Once they stop asking about your children"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "US-L2-U10-q5",
+      "kind": "mcq",
+      "question": "You need a change at work for health reasons. What do you have to tell your boss?",
+      "options": [
+        "Everything, with the details",
+        "What you need. Not why",
+        "Nothing, just suffer through it"
+      ],
+      "answerIndex": 1,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "US-L2-U10-rp",
+    "packId": "US-L2-U10",
+    "lens": "US",
+    "level": "L2",
+    "itemId": "U10",
+    "scene": "a first meeting. The client looks at you, then behind you, for the person in charge.",
+    "goal": "be taken seriously without mentioning your age.",
+    "persona": "important, impatient, not subtle.",
+    "twist": "“No offense, but how long have you been doing this?”",
+    "pass": "one line and one good decision.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "The line",
+        "good": "Dry, short, no birthday in it",
+        "bands": null
+      },
+      {
+        "area": "The judgment",
+        "good": "Something you’ve seen, and what it cost",
+        "bands": null
+      },
+      {
+        "area": "The next step",
+        "good": "You set it",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“Long enough to know that the pipe’s going to burst in March.”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Leave out one joke about your age.",
+    "Tell one story of a decision, not of a year.",
+    "Learn one thing from someone twenty years older or younger."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Name the next big thing you want. Say it to the person who decides."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "Would people describe you by your judgment or by your age?",
+    "scale": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "scaleFromContent": false,
+    "proof": "you heard someone say what you decided.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/journeys/grew.md",
+    "headingLine": 1051,
+    "heading": "Lesson U10: Too young, then too old",
+    "v1Number": null
+  },
+  "flags": [
+    {
+      "kind": "legal_review",
+      "reason": "item U10 (whole item under review)"
+    }
+  ]
+}

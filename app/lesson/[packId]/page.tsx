@@ -1,14 +1,14 @@
 import { LessonPlayer } from "@/components/lesson/LessonPlayer";
-import { LEVEL_LABEL, loadFramework, loadPack, loadPath } from "@/lib/content/load";
+import { LEVEL_LABEL, loadFramework, loadJourneyPacks, loadPack, loadPath } from "@/lib/content/load";
 import { films, toons } from "@/lib/films";
 import { videosFor } from "@/lib/watch";
 import { LENSES } from "@/lib/content/schemas";
 
 export const dynamicParams = false;
 
-/** One static page per live lesson (levels 0–2 × five lenses in R1). */
+/** One static page per live lesson (every lens, and the journeys). */
 export function generateStaticParams() {
-  return LENSES.flatMap((l) => loadPath(l).map((p) => ({ packId: p.id })));
+  return [...LENSES.flatMap((l) => loadPath(l)), ...loadJourneyPacks()].map((p) => ({ packId: p.id }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ packId: string }> }) {

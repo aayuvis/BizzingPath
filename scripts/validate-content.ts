@@ -19,6 +19,7 @@ import {
   EXPECTED_TOTAL,
   expected,
 } from "../lib/content/schemas";
+import { JOURNEY_LESSONS } from "../lib/journeys";
 
 const ROOT = join(__dirname, "..");
 const C = join(ROOT, "content");
@@ -74,6 +75,17 @@ for (const lens of LENSES) {
 }
 if (total !== EXPECTED_TOTAL) errors.push(`${total} packs, expected ${EXPECTED_TOTAL}`);
 
+// the journeys: the same shape, filed apart
+const jdir = join(C, "journeys");
+const jfiles = readdirSync(jdir).filter((f) => f.endsWith(".json"));
+for (const f of jfiles) {
+  const r = LessonPack.safeParse(read(join(jdir, f)));
+  if (!r.success) errors.push(...r.error.issues.map((i) => `${f}: ${i.path.join(".")}: ${i.message}`));
+  else if (`${r.data.id}.json` !== f || !JOURNEY_LESSONS.includes(r.data.id)) errors.push(`${f}: not a journey lesson`);
+  else for (const q of r.data.quiz) if (!q.options[q.answerIndex] || new Set(q.options).size !== q.options.length) errors.push(`${q.id}: options`);
+}
+if (jfiles.length !== JOURNEY_LESSONS.length) errors.push(`${jfiles.length} journey lessons, expected ${JOURNEY_LESSONS.length}`);
+
 // index
 const idx = PackIndex.safeParse(read(join(C, "index.json")));
 if (!idx.success) errors.push(`index.json: ${idx.error.message}`);
@@ -97,4 +109,4 @@ if (errors.length) {
   for (const e of errors.slice(0, 50)) console.error(`  - ${e}`);
   process.exit(1);
 }
-console.log(`✓ content valid: ${total} packs, ${items.size} framework items, no drift from docs/`);
+console.log(`✓ content valid: ${total} packs, ${jfiles.length} journey lessons, ${items.size} framework items, no drift from docs/`);

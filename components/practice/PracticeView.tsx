@@ -5,6 +5,7 @@ import { Inline } from "@/components/content/Inline";
 import { AccentCard } from "@/components/accent/AccentCard";
 import { CultureCard } from "@/components/culture/CultureCard";
 import { DressCard } from "@/components/dress/DressCard";
+import { ToolsCard } from "@/components/tools/ToolsCard";
 import { UsaCard } from "@/components/usa/UsaCard";
 import { ButtonLink } from "@/components/ui/Button";
 import { usePath } from "@/lib/usePath";
@@ -16,7 +17,7 @@ export function PracticeView({ photo }: { photo: React.ReactNode }) {
   const list = s.path.filter((p) => p.roleplay);
   return (
     <>
-      <div className="mb-4 grid gap-4 lg:grid-cols-2"><AccentCard /><DressCard /><UsaCard /><CultureCard />
+      <div className="mb-4 grid gap-4 lg:grid-cols-2"><AccentCard /><DressCard /><ToolsCard /><UsaCard /><CultureCard />
       </div>
       <section className="relative isolate mb-8 flex min-h-[280px] flex-col justify-end overflow-hidden rounded-card bg-surface p-5 lg:p-7">
         {photo}

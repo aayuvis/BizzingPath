@@ -115,6 +115,8 @@ export const Meta = z.object({
   legacyId: z.string().optional(),
   goal: z.string().optional(),
   triggers: z.string().optional(),
+  /** Journeys: the framework items a lesson adds to. */
+  builds: z.string().optional(),
   extra: z.record(z.string(), z.string()),
 });
 
@@ -224,7 +226,7 @@ export const Checkpoint = z.object({
 
 export const LessonPack = z
   .object({
-    id: z.string().regex(/^(IN|CN|DE|JP|KR|US)-(L[0-4]|AD)-(\d\.\d{1,2}|A\d)$/),
+    id: z.string().regex(/^(IN|CN|DE|JP|KR|US)-(L[0-4]|AD)-(\d\.\d{1,2}|A\d|[MUH]\d{1,2})$/),
     lens: Lens,
     level: LevelKey,
     itemId: z.string(),

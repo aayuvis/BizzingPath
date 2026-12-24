@@ -8,6 +8,7 @@
 import { AXES, ISSUES, type AxisId } from "./onboarding/config";
 import type { Answers } from "./onboarding/placement";
 import LINKS from "../data/watch/links.json";
+import { isJourney, JOURNEYS } from "./journeys";
 
 export type Shape = Record<AxisId, number>;
 export interface Evidence {
@@ -69,6 +70,13 @@ export function evidenceSince(r: Records, since: number): Record<string, Evidenc
   const links = LINKS as Record<string, string[]>;
   const watched = [...r.watched.filter((id) => after(r.used[id]?.at)), ...Object.keys(r.toons).filter((id) => after(r.toons[id]))];
   for (const id of new Set(watched)) for (const item of links[id] ?? []) { const e = at(item); e.seen = (e.seen ?? 0) + 1; }
+  // A journey lesson adds to the skills it builds, as much as a video does; used at work, as much as a film's line.
+  for (const item of Object.keys(ev).filter(isJourney))
+    for (const b of JOURNEYS.builds[item] ?? []) {
+      const e = at(b);
+      if (ev[item].learned) e.seen = (e.seen ?? 0) + 1;
+      if (ev[item].applied) e.used = true;
+    }
   for (const [id, u] of Object.entries(r.used)) if (u.said === "used" && after(u.at)) for (const item of links[id] ?? []) at(item).used = true;
   return ev;
 }

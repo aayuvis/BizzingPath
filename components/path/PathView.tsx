@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { ChevronDown, Lock } from "lucide-react";
 import { MasteryRing, type MasteryState } from "@/components/MasteryRing";
+import { JourneyCards } from "@/components/journey/JourneyCards";
 import { ButtonLink } from "@/components/ui/Button";
 import type { Framework } from "@/lib/content/schemas";
 import { levelAccent, pillar as pillarColor } from "@/lib/design/tokens";
@@ -43,6 +44,7 @@ export function PathView({ levels, items }: { levels: Level[]; items: Item[] }) 
           </ol>
         </section>
       )}
+      <JourneyCards />
       <section aria-labelledby="levels" className="flex flex-col gap-3">
         <h2 id="levels" className="text-[1.7rem]">Every level</h2>
         {levels.map((lv) => {

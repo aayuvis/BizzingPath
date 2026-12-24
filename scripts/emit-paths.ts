@@ -5,7 +5,7 @@
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { LENSES } from "../lib/content/schemas";
-import { loadPath } from "../lib/content/load";
+import { loadJourneyPacks, loadPath } from "../lib/content/load";
 
 mkdirSync("public/data", { recursive: true });
 for (const lens of LENSES) {
@@ -13,3 +13,5 @@ for (const lens of LENSES) {
   writeFileSync(`public/data/path-${lens}.json`, JSON.stringify(path));
   console.log(`path-${lens}.json: ${path.length} packs`);
 }
+writeFileSync("public/data/journeys.json", JSON.stringify(loadJourneyPacks()));
+console.log(`journeys.json: ${loadJourneyPacks().length} packs`);

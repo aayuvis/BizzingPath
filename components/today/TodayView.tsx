@@ -13,9 +13,12 @@ import { FeedHero } from "@/components/feed/FeedHero";
 import { NoteCard } from "@/components/founders/NotesView";
 import { PresencePanel } from "@/components/presence/PresenceMap";
 import { UsaCard } from "@/components/usa/UsaCard";
+import { JourneyNext } from "@/components/journey/JourneyCards";
+import { useJourneyPacks } from "@/components/journey/useJourneys";
+import { isJourney } from "@/lib/journeys";
 import type { LessonPack } from "@/lib/content/schemas";
 import { cardsDone, EMPTY_FEED, ROUND, type FeedFilm, type FeedLog } from "@/lib/feed";
-import { challengeOutcome, DRILL_DAYS, useKey, type Challenge, type CheckpointRating, type DrillSet, type Lessons } from "@/lib/lesson/state";
+import { challengeOutcome, DRILL_DAYS, itemOf, useKey, type Challenge, type CheckpointRating, type DrillSet, type Lessons } from "@/lib/lesson/state";
 import { buildSteps } from "@/lib/lesson/steps";
 import { remind } from "@/lib/check";
 import { useCheck, useEvidence, useProfile } from "@/lib/profile";
@@ -84,6 +87,8 @@ export function TodayView({ photo, film, films }: { photo: ReactNode; film: Reac
           </ButtonLink>
         </section>
 
+        <JourneyNext />
+
         {film}
 
         {path[0].lens !== "US" && <AccentCard />}
@@ -142,10 +147,13 @@ function Week({ day }: { day: number }) {
 }
 
 /** What is waiting for a tap: challenges, today's drill, a checkpoint 30 days on. */
-function Due({ byId, day }: { byId: Record<string, LessonPack>; day: number }) {
+function Due({ byId: onPath, day }: { byId: Record<string, LessonPack>; day: number }) {
   const challenges = useKey<Record<string, Challenge>>("bp_challenges", {}) ?? {};
   const drills = useKey<DrillSet[]>("bp_drills", []) ?? [];
   const checks = useKey<Record<string, CheckpointRating>>("bp_checkpoints", {}) ?? {};
+  // Journey lessons are not on the path: fetched only if one of them left something here.
+  const extra = useJourneyPacks([...Object.keys(challenges), ...Object.keys(checks), ...drills.map((d) => d.packId)].some((id) => isJourney(itemOf(id))));
+  const byId = { ...onPath, ...Object.fromEntries(extra.map((p) => [p.id, p])) };
   const open = Object.entries(challenges).filter(([id, c]) => byId[id] && c.outcome !== "done" && !(c.outcomeAt && dayNumber(c.outcomeAt) >= day));
   const live = drills.filter((d) => byId[d.packId]?.dailyDrills.length && day - d.from >= 0 && day - d.from < DRILL_DAYS);
   const drill = live[live.length - 1];

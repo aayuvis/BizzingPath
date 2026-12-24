@@ -77,6 +77,14 @@ export function fetchPath(lens: Lens): Promise<LessonPack[]> {
   return cache.get(lens)!;
 }
 
+let journeys: Promise<LessonPack[]> | null = null;
+/** The journey lessons (scripts/emit-paths.ts); asked again if it failed. */
+export const fetchJourneys = (): Promise<LessonPack[]> =>
+  (journeys ??= fetch(asset("/data/journeys.json")).then((r) => {
+    if (!r.ok) throw new Error(`journeys: ${r.status}`);
+    return r.json();
+  }).catch((e) => { journeys = null; throw e; }));
+
 /** Cards already done in short sessions for this lesson, if it is the current one. */
 export function positionOf(packId: string): number {
   try {
