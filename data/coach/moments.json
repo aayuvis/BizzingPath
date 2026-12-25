@@ -699,7 +699,7 @@
   "id": "feedback",
   "name": "Give hard feedback",
   "short": "Your feedback talk",
-  "photo": "scene-1.7",
+  "photo": "scene-3.6",
   "face": "face-m3",
   "start": {
    "q": "What is it about?",
