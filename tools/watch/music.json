@@ -87,6 +87,11 @@
   "speak-last": "hands"
  },
  "toons": {
+  "door": "piano",
+  "susan": "waltz",
+  "team": "hands",
+  "email": "noir",
+  "goodbye": "folk",
   "bob": "folk",
   "sorry": "caper",
   "sandwich": "funk",

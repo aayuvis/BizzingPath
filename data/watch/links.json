@@ -134,5 +134,10 @@
  "toon-forecast": ["4.3", "4.2"],
  "toon-margin": ["4.2"],
  "toon-counter": ["2.5", "4.5"],
- "toon-recruiter": ["2.9"]
+ "toon-recruiter": ["2.9"],
+ "toon-door": ["1.2", "0.5"],
+ "toon-susan": ["0.6", "0.8"],
+ "toon-team": ["1.6", "2.1"],
+ "toon-email": ["0.9", "1.9"],
+ "toon-goodbye": ["0.8", "2.6"]
 }
