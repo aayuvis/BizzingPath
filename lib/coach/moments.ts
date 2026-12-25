@@ -8,7 +8,7 @@ const t = z.string().min(2);
 const line = z.string().regex(/^[^{}]*(\{[^{}]+\}[^{}]*)*$/);
 const After = z.strictObject({ q: t, opts: z.array(z.strictObject({ id: t, label: t, next: t })).length(3).or(z.array(z.strictObject({ id: t, label: t, next: t })).length(4)) });
 export const Moments = z.array(z.strictObject({
-  id: t, name: t, short: t, photo: t, pos: t.optional(), face: t,
+  id: t, name: t, short: t, group: t, photo: t, pos: t.optional(), face: t,
   /** The first tap picks the first line. */
   start: z.strictObject({ q: t, opts: z.array(z.strictObject({ id: t, label: t, say: line.min(20), note: t.optional() })).length(4) }),
   /** The second tap picks the advice, and which replies come first. */
@@ -23,9 +23,11 @@ export const Moments = z.array(z.strictObject({
   /** The lesson to rehearse with, and the row of its comparison that matters here, per home country. */
   lesson: t, home: z.strictObject({ IN: z.number(), CN: z.number(), DE: z.number(), JP: z.number(), KR: z.number(), US: z.number() } satisfies Record<Lens, z.ZodNumber>),
   well: After, mixed: After,
-})).length(8);
+})).length(20);
 export const MOMENTS = Moments.parse(raw);
 export type Moment = (typeof MOMENTS)[number];
+/** The rooms they happen in, in the order of the data. */
+export const GROUPS = [...new Set(MOMENTS.map((m) => m.group))];
 export const momentOf = (id: string) => MOMENTS.find((m) => m.id === id);
 
 /** What is kept, on this device: taps and days, never a word typed. Days are dayNumber(). */
@@ -56,6 +58,11 @@ export function planOf(m: Moment, [start, worry]: readonly [string, string]) {
   const s = m.start.opts.find((o) => o.id === start) ?? m.start.opts[0], w = m.worry.opts.find((o) => o.id === worry) ?? m.worry.opts[0];
   const first = w.first.map((id) => m.replies.find((r) => r.id === id)!);
   return { say: s.say, note: s.note, tip: w.tip, replies: [...first, ...m.replies.filter((r) => !first.includes(r))] };
+}
+/** Two of a comparison's columns: what's done at home, and what to do here. Some tables name the situation first, or say how it's read in between. */
+export function homeLine(c: { columns: string[]; rows: string[][] }, row: number): [string, string][] | undefined {
+  const r = c.rows[row];
+  return r && [c.columns[0] === "Situation" ? 1 : 0, r.length - 1].map((i) => [c.columns[i], r[i]]);
 }
 /** The line in pieces: [text, is it yours to swap?]. */
 export const parts = (s: string) => s.split(/[{}]/).map((x, i) => [x, i % 2 === 1] as const).filter(([x]) => x);

@@ -49,13 +49,13 @@ test("The raise: three taps, a plan, the pocket card, and the next day it asks",
   expect(bad).toEqual([]);
 });
 
-test("All eight open, and none is wider than the screen; no day yet gives a line to get one", async ({ page }) => {
+for (const half of [0, 1]) test(`All twenty open, half ${half + 1}, and none is wider than the screen; the card fits`, async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("bp_skip", "1"));
   await page.goto("/coach/up");
   const tiles = page.getByRole("main").locator("li a");
-  await expect(tiles).toHaveCount(8);
+  await expect(tiles).toHaveCount(20);
   const hrefs = await tiles.evaluateAll((a) => a.map((x) => x.getAttribute("href")!));
-  for (const h of hrefs) {
+  for (const h of hrefs.filter((_, i) => i % 2 === half)) {
     await page.goto(h);
     for (let i = 0; i < 2; i++) await page.getByRole("region").getByRole("button").first().click();
     await page.getByRole("button", { name: "No day yet" }).click();

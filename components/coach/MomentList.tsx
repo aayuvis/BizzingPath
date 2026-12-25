@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { asset } from "@/lib/base";
-import { current, dayName, isOver, momentOf, MOMENTS, NO_ENTRIES, open, type Entry } from "@/lib/coach/moments";
+import { current, dayName, isOver, momentOf, GROUPS, MOMENTS, NO_ENTRIES, open, type Entry } from "@/lib/coach/moments";
 import { useKey } from "@/lib/lesson/state";
 import { dayNumber } from "@/lib/today";
 import { After } from "./bits";
@@ -17,8 +17,11 @@ export function MomentList() {
     <>
       {over && <div className="mb-8"><After key={over.id + over.at} m={momentOf(over.id)!} e={over} today={today} /></div>}
       <h2 className="mb-5 max-w-[16ch] text-[2.5rem] !leading-[0.92] lg:max-w-none lg:text-[3.4rem]">What’s coming up?</h2>
+      {GROUPS.map((g) => (
+      <section key={g} aria-label={g} className="mb-9">
+      <h3 className="mb-3 font-display text-[1.6rem] font-bold uppercase leading-none">{g}</h3>
       <ul className="grid grid-cols-2 gap-2.5 lg:grid-cols-4 lg:gap-4">
-        {MOMENTS.map((m) => {
+        {MOMENTS.filter((m) => m.group === g).map((m) => {
           const e = current(all, m.id), live = e && !e.how;
           return (
             <li key={m.id}>
@@ -33,6 +36,8 @@ export function MomentList() {
           );
         })}
       </ul>
+      </section>
+      ))}
     </>
   );
 }

@@ -7,7 +7,7 @@ import { ArrowRight, Check, ChevronRight, X } from "lucide-react";
 import { Listen } from "@/components/speech/Listen";
 import { buttonClass } from "@/components/ui/Button";
 import { asset } from "@/lib/base";
-import { current, dayName, drop, isOver, isScene, momentOf, moveTo, NO_ENTRIES, plan, planOf, spoken, type Entry, type Moment } from "@/lib/coach/moments";
+import { current, dayName, drop, isOver, isScene, momentOf, moveTo, NO_ENTRIES, plan, homeLine, planOf, spoken, type Entry, type Moment } from "@/lib/coach/moments";
 import { saveMoments, useKey } from "@/lib/lesson/state";
 import { speak, stopSpeaking, warm } from "@/lib/speech/device";
 import { YOU } from "@/lib/culture";
@@ -74,7 +74,7 @@ function Plan({ m, e, today, onChange }: { m: Moment; e: Entry; today: number; o
   const [card, setCard] = useState(false);
   const p = planOf(m, e.picks);
   const pack = s.ready ? s.path.find((x) => x.itemId === m.lesson) : undefined;
-  const row = s.ready ? pack?.compare?.rows[m.home[s.lens]] : undefined;
+  const row = s.ready && pack?.compare ? homeLine(pack.compare, m.home[s.lens]) : undefined;
   return (
     <div>
       <section aria-label="Your first line" className="relative isolate overflow-hidden rounded-[26px] bg-night lg:grid lg:min-h-[520px] lg:grid-cols-[1.35fr_1fr]">
@@ -105,9 +105,9 @@ function Plan({ m, e, today, onChange }: { m: Moment; e: Entry; today: number; o
         ))}
       </div>
 
-      {row && pack?.compare && (
+      {row && (
         <section aria-label="How it’s read here" className="mt-10 grid overflow-hidden rounded-card sm:grid-cols-2">
-          {row.map((x, i) => <div key={x} className={`p-5 ${i ? "bg-accent text-accent-ink" : "bg-surface"}`}><p className={i ? "" : "text-ink-muted"}>{pack.compare!.columns[i]}</p><p className="mt-1 text-[1.25rem] font-bold leading-snug">{x}</p></div>)}
+          {row.map(([where, x], i) => <div key={x} className={`p-5 ${i ? "bg-accent text-accent-ink" : "bg-surface"}`}><p className={i ? "" : "text-ink-muted"}>{where}</p><p className="mt-1 text-[1.25rem] font-bold leading-snug">{x}</p></div>)}
         </section>
       )}
 

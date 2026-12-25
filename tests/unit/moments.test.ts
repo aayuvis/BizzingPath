@@ -1,15 +1,18 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { current, dayName, drop, isOver, MOMENTS, notYet, open, parts, plan, planOf, spoken, wentHow, type Entry } from "@/lib/coach/moments";
+import { current, dayName, drop, GROUPS, homeLine, isOver, MOMENTS, notYet, open, parts, plan, planOf, spoken, wentHow, type Entry } from "@/lib/coach/moments";
 import { loadPath } from "@/lib/content/load";
 import { LENSES } from "@/lib/content/schemas";
 
 const uniq = (x: string[]) => expect(new Set(x).size).toBe(x.length);
 
 describe("Coach: the moments", () => {
-  it("eight of them, each with its own picture and no name used twice", () => {
+  it("twenty of them, each with its own picture and no name used twice", () => {
     uniq(MOMENTS.map((m) => m.id));
     uniq(MOMENTS.map((m) => m.photo));
+    uniq(MOMENTS.map((m) => m.name));
+    uniq(MOMENTS.map((m) => m.short));
+    expect(GROUPS).toHaveLength(5);
     for (const m of MOMENTS) {
       for (const f of [m.photo, m.face]) expect(existsSync(`public/art/${f}.webp`), f).toBe(true);
       for (const l of [m.start.opts, m.worry.opts, m.replies, m.well.opts, m.mixed.opts]) uniq(l.map((x) => x.id));
@@ -36,7 +39,9 @@ describe("Coach: the moments", () => {
       for (const m of MOMENTS) {
         const p = path.find((x) => x.itemId === m.lesson);
         expect(p?.roleplay, `${lens} ${m.lesson}`).toBeTruthy();
-        expect(p!.compare?.rows[m.home[lens]], `${lens} ${m.id}`).toHaveLength(2);
+        const line = homeLine(p!.compare!, m.home[lens]);
+        expect(line, `${lens} ${m.id}`).toHaveLength(2);
+        expect(line!.flat().every(Boolean)).toBe(true);
       }
     }
   });
