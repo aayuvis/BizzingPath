@@ -46,6 +46,13 @@ const FIRST: Pool[] = ["clip", "ask", "pair", "word", "us", "quiz", "ear", "echo
 const LATER: Pool[] = ["film", "pair", "word", "quiz", "us", "ear", "echo", "saying", "tale", "pair", "act", "line"];
 /** "Get the reference" on its own: the same screen, only these cards, as many rounds as they like. */
 export const REF: Pool[] = ["ref", "avoid", "office", "sport", "flip", "push", "finish", "chat", "avoid", "ref", "sport", "flip"];
+/** The rounds of the other tabs: the same screen and twelve cards, about one thing. */
+export const DECKS = {
+  speak: { key: "bp_speak", out: "/accent", plan: ["word", "office", "ear", "chat", "word", "push", "ear", "flip", "word", "finish", "ear", "chat"] },
+  watch: { key: "bp_clips", out: "/watch", plan: ["clip", "ask", "clip", "ask", "clip", "ask", "clip", "ask", "clip", "ask", "clip", "ask"] },
+  coach: { key: "bp_replies", out: "/coach", plan: ["act", "pair", "echo", "act", "pair", "act", "echo", "pair", "act", "pair", "echo", "act"] },
+} as const satisfies Record<string, { key: string; out: string; plan: readonly Pool[] }>;
+export type DeckId = keyof typeof DECKS;
 export const DOING: Pool[] = ["flip", "push", "pair", "word", "ask", "quiz", "ear", "echo", "act", "saying"];
 
 const OFF = /\b(visas?|sponsorship|immigration|trade war|politic\w*|religio\w*)\b/i;
@@ -64,6 +71,15 @@ const hash = (s: string) => [...s].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0
 /** A fixed shuffle: every id has its own place in the order, so new content never moves the old. */
 const mixed = <T extends { id: string }>(xs: T[]) => [...xs].sort((a, b) => hash(a.id) - hash(b.id) || a.id.localeCompare(b.id));
 const turn = <T,>(xs: T[], by: number) => xs.map((_, i) => xs[(i + by) % xs.length]);
+
+const wordCards = () => mixed(BANK.words.map((word): Card => ({ id: `word:${word.word}`, kind: "word", word })));
+const earCards = () => mixed(BANK.sounds.flatMap((s) => s.pairs).map((p): Card => ({ id: `ear:${p[0]}/${p[1]}`, kind: "ear", pair: [p[0], p[1]], said: (hash(p.join()) % 2) as 0 | 1 })));
+/** What a deck draws from. Speak is the same for everybody; Watch needs only the films; Coach, the lessons, and only what somebody says to you. */
+export function deckPools(id: DeckId, path: LessonPack[], films: FeedFilm[]): Pools {
+  if (id === "speak") return { ...refPools(), word: wordCards(), ear: earCards() };
+  const all = poolsOf(path, films);
+  return id === "coach" ? { ...all, act: all.act.filter((c) => c.kind === "talk") } : all;
+}
 
 /** Every card this person could be dealt. `path`: the lessons at their height (poolFor). */
 export function poolsOf(path: LessonPack[], films: FeedFilm[]): Pools {
@@ -100,8 +116,8 @@ export function poolsOf(path: LessonPack[], films: FeedFilm[]): Pools {
   return {
     pair: mixed(pair as Card[]),
     quiz: mixed(quiz),
-    word: grewUpHere ? mixed([...office, ...push]) : mixed(BANK.words.map((word): Card => ({ id: `word:${word.word}`, kind: "word", word }))),
-    ear: grewUpHere ? mixed([...chat, ...finish]) : mixed(BANK.sounds.flatMap((s) => s.pairs).map((p): Card => ({ id: `ear:${p[0]}/${p[1]}`, kind: "ear", pair: [p[0], p[1]], said: (hash(p.join()) % 2) as 0 | 1 }))),
+    word: grewUpHere ? mixed([...office, ...push]) : wordCards(),
+    ear: grewUpHere ? mixed([...chat, ...finish]) : earCards(),
     echo: mixed(said.filter((x) => x.i % 2 === 0).map((x): Card => ({ id: `echo:${x.packId}:${x.i}`, kind: "echo", packId: x.packId, text: x.text }))),
     line: mixed(said.filter((x) => x.i % 2 === 1).map((x): Card => ({ id: `line:${x.packId}:${x.i}`, kind: "line", packId: x.packId, text: x.text }))),
     act: mixed([...talk, ...region]),
@@ -177,7 +193,7 @@ export interface FeedLog { seen: string[]; missed: Record<string, number>; days:
 export const EMPTY_FEED: FeedLog = { seen: [], missed: {}, days: {} };
 
 /** Deal the next round of the day. Nothing changes when four have been dealt. With a `plan`, every round follows it and there is no last one. */
-export function deal(log: FeedLog, day: number, pools: Pools, plan?: Pool[]): FeedLog {
+export function deal(log: FeedLog, day: number, pools: Pools, plan?: readonly Pool[]): FeedLog {
   const today = log.days[day] ?? { rounds: [], marks: {}, at: 0 };
   if (!plan && today.rounds.length >= ROUNDS) return log;
   let seen = new Set(log.seen);
@@ -187,7 +203,7 @@ export function deal(log: FeedLog, day: number, pools: Pools, plan?: Pool[]): Fe
   const about = (id: string) => id.slice(id.indexOf(":") + 1); // the same saying, asked another way, waits for another round
   for (const slot of plan ?? (today.rounds.length ? LATER : FIRST)) {
     const pool = pools[slot];
-    const free = (c: Card) => !used.has(c.id) && !(plan && round.some((id) => about(id) === about(c.id)));
+    const free = (c: Card) => !used.has(c.id) && !(plan && slot !== "ask" && round.some((id) => about(id) === about(c.id)));
     // the question after a clip is that clip's own
     const own = slot === "ask" ? pool.find((c) => c.id === `ask:${round[round.length - 1]?.split(":")[1]}`) : undefined;
     const again = pool.find((c) => back.includes(c.id) && free(c));

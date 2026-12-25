@@ -9,6 +9,7 @@ import { LENSES } from "@/lib/content/schemas";
 import { useLens } from "@/lib/store";
 import { dayNumber } from "@/lib/today";
 import { buttonClass, Stat } from "@/components/ui/Button";
+import { SwipeDoor } from "@/components/feed/SwipeDoor";
 import { Beats } from "./Beats";
 import { EarDrill } from "./EarDrill";
 import { WordRun } from "./WordRun";
@@ -31,10 +32,12 @@ export function AccentView({ photo }: { photo: React.ReactNode }) {
     <>
       <section className="relative isolate flex min-h-[470px] lg:min-h-[400px] flex-col justify-end overflow-hidden rounded-card bg-surface p-5 lg:p-7">
         {photo}
-        <h1 className="text-[2.9rem] lg:text-[4rem]">Americanize your English</h1>
+        <h2 className="text-[2.9rem] !leading-[0.92] lg:text-[4rem]">Americanize your English</h2>
         <p className="mt-4 flex flex-wrap items-center gap-1.5">{today.map((w) => <span key={w.word} className="rounded-full bg-night/60 px-3 py-1 text-[0.9rem] font-semibold">{w.word}</span>)}</p>
         <button type="button" onClick={() => setRun(today)} className={buttonClass("primary", "mt-5 min-h-14 w-full sm:w-auto sm:self-start")}>Say five words · 3 min</button>
       </section>
+
+      <SwipeDoor href="/swipe/speak" line="Words, sounds, sayings, small talk." photos={["/art/culture-days.webp", "/art/culture-talk.webp", "/art/culture-sayings.webp"]} className="mt-3" />
 
       <div className="mt-6 grid grid-cols-2 gap-3">
         <Stat value={BANK.words.filter((w) => known(log, w.word)).length} unit={`/${BANK.words.length}`} label="Words known" />

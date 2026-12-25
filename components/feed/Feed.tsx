@@ -8,7 +8,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { buttonClass } from "@/components/ui/Button";
-import { mark, reach, ROUND, ROUNDS, type Card, type FeedDay, type FeedFilm, type Mark } from "@/lib/feed";
+import { DECKS, mark, reach, ROUND, ROUNDS, type Card, type DeckId, type FeedDay, type FeedFilm, type Mark } from "@/lib/feed";
 import { saveFeed, type FeedKey } from "@/lib/lesson/state";
 import { useActiveTime } from "@/lib/lesson/useActive";
 import { stopSpeaking, warm } from "@/lib/speech/device";
@@ -17,9 +17,9 @@ import { usePath } from "@/lib/usePath";
 import { CardView } from "./cards";
 import { Edge } from "./Edge";
 import { FeedWeek } from "./FeedHero";
-import { useFeed, useRefCards } from "./useFeed";
+import { useDeckCards, useFeed, useRefCards } from "./useFeed";
 
-/** What differs between Swipe and the cards of Get the reference. */
+/** What differs between the rounds of the day and those inside a tab. */
 interface Deck { key: FeedKey; name: string; out: string }
 const SWIPE: Deck = { key: "bp_feed", name: "Swipe", out: "/today" };
 const REFERENCE: Deck = { key: "bp_ref", name: "Get the reference", out: "/reference" };
@@ -31,6 +31,18 @@ export function RefFeed() {
   useEffect(warm, []);
   if (!cards || !today) return <main className="min-h-dvh" aria-busy="true" />;
   return <Round key={today.rounds.length} deck={REFERENCE} cards={cards} today={today} day={day} done={done} onMore={more} />;
+}
+
+const NONE: never[] = [];
+/** Speak, Watch and Coach, each with its own twelve. */
+export function DeckFeed({ id, films }: { id: DeckId; films: FeedFilm[] }) {
+  const s = usePath();
+  const [day] = useState(() => dayNumber());
+  const { cards, today, done, more } = useDeckCards(id, id === "coach" ? (s.ready ? s.path : null) : NONE, films, day);
+  useActiveTime(true);
+  useEffect(warm, []);
+  if (!cards || !today) return <main className="min-h-dvh" aria-busy="true" />;
+  return <Round key={today.rounds.length} deck={{ key: DECKS[id].key, name: "Swipe", out: DECKS[id].out }} cards={cards} today={today} day={day} done={done} onMore={more} />;
 }
 
 export function Feed({ films }: { films: FeedFilm[] }) {
@@ -121,7 +133,7 @@ function End({ deck, cards, today, day, done, onMore }: { deck: Deck; cards: Car
     <div className="flex h-full flex-col justify-end px-6 pb-6 pt-20">
       <div className="my-auto">
         <p className="stat text-[9.5rem] !leading-[0.78] text-accent">{full ? ROUND * ROUNDS : done}</p>
-        <h2 className="mt-4 text-[2.7rem]">{full ? "That’s the day. Go use one." : swipe ? "Done. Go use one." : "Now you’ll catch it."}</h2>
+        <h2 className="mt-4 text-[2.7rem]">{full ? "That’s the day. Go use one." : swipe || deck.key === "bp_replies" ? "Done. Go use one." : deck.key === "bp_clips" ? "That’s a good dozen." : "Now you’ll catch it."}</h2>
         {asked > 0 && <p className="mt-3 text-[1.1rem]">{right} of {asked} read right.{missed.length > 0 && ` ${missed.length === 1 ? "The other one comes" : "The others come"} back in three days.`}</p>}
         {swipe && <div className="mt-7"><FeedWeek day={day} /></div>}
       </div>

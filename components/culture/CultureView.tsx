@@ -2,7 +2,9 @@
 /** What everybody around you already knows: guess the saying, answer the small talk, survive the game. */
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ArrowUp, Check, Search, Volume2, X } from "lucide-react";
+import { Check, Search, Volume2, X } from "lucide-react";
+import { SwipeDoor } from "@/components/feed/SwipeDoor";
+import { subChip, subRow } from "@/components/shell/SubNav";
 import { buttonClass } from "@/components/ui/Button";
 import { asset } from "@/lib/base";
 import { choices, CULTURE, mix, THEM, USE, YOU, type Saying, type Use } from "@/lib/culture";
@@ -29,38 +31,19 @@ export function CultureView() {
   const [find, setFind] = useState("");
   return (
     <>
-      <Door />
-      <label className="mb-6 flex min-h-14 items-center gap-3 rounded-card bg-surface px-4 focus-within:outline-2 focus-within:outline-accent">
+      <div className={subRow} role="group" aria-label="Speak">
+        <Link href="/accent" className={subChip(false)}>Accent</Link>
+        {TABS.map(([k, name]) => <button key={k} type="button" aria-pressed={tab === k} onClick={() => { stopSpeaking(); setFind(""); setTab(k); }} className={subChip(tab === k)}>{name}</button>)}
+      </div>
+      <label className="mb-3 flex min-h-14 items-center gap-3 rounded-card bg-surface px-4 focus-within:outline-2 focus-within:outline-accent">
         <Search size={20} aria-hidden className="shrink-0 text-accent" />
         <input type="search" value={find} onChange={(e) => setFind(e.target.value)} placeholder="Heard something? Look it up" aria-label="Look something up" className="min-w-0 flex-1 bg-transparent text-[1.05rem] !outline-none placeholder:text-ink-muted" />
       </label>
       {find.trim().length > 1 ? <Found q={find} /> : <>
-      <div className="no-bar -mx-5 mb-5 flex gap-1.5 overflow-x-auto px-5 lg:mx-0 lg:gap-2 lg:px-0" role="group" aria-label="Sections">
-        {TABS.map(([k, name]) => <button key={k} type="button" aria-pressed={tab === k} onClick={() => { stopSpeaking(); setTab(k); }} className={`shrink-0 ${chip(tab === k)}`}>{name}</button>)}
-      </div>
+      <SwipeDoor href="/reference-cards" line="Guess it, flip it, push it." photos={["/art/culture-movies.webp", "/art/culture-football.webp", "/art/culture-days.webp"]} className="mb-5" />
       {tab === "sayings" ? <Sayings /> : tab === "talk" ? <Talk /> : tab === "sports" ? <Sports /> : tab === "pop" ? <Pop /> : <Avoid />}
       </>}
     </>
-  );
-}
-
-const FAN = ["movies", "football", "days"];
-/** The way into the cards. */
-function Door() {
-  return (
-    <Link href="/reference-cards" className="group mb-3 flex items-center gap-5 overflow-hidden rounded-[26px] bg-accent p-5 text-accent-ink lg:p-7">
-      <span className="min-w-0 flex-1">
-        <span className="block font-display text-[2.5rem] font-bold uppercase !leading-[0.88] lg:text-[4rem]">Swipe the cards</span>
-        <span className="mt-2 block font-semibold leading-snug">Guess it, flip it, push it. Twelve at a time.</span>
-        <span className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-control bg-night px-5 font-bold text-ink">Start<ArrowUp size={18} aria-hidden /></span>
-      </span>
-      <span aria-hidden className="relative h-[170px] w-[118px] shrink-0 lg:h-[220px] lg:w-[260px]">
-        {FAN.map((k, i) => (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img key={k} src={asset(`/art/culture-${k}.webp`)} alt="" className="absolute inset-y-0 right-0 h-full w-[112px] rounded-[16px] border-4 border-night object-cover transition-transform duration-500 group-hover:-translate-y-1 lg:w-[150px]" style={{ transform: `rotate(${(i - 1) * 9}deg) translateX(${(i - 1) * 12}px)` }} />
-        ))}
-      </span>
-    </Link>
   );
 }
 

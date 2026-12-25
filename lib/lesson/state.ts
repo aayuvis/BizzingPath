@@ -10,6 +10,8 @@
  *   bp_skip        "find my start" was skipped
  *   bp_heard       lessons played in drive mode
  *   bp_feed        Your 4 minutes: card ids dealt, right or missed (bp_daily: the game it replaced)
+ *   bp_ref, bp_speak, bp_clips, bp_replies   the same, for the rounds inside Speak, Watch and Coach
+ *   bp_moments     Coach: which moment is coming, the taps, the day to ask, how it went (never a word typed)
  *   bp_watched     films seen to the end
  *   bp_used        films seen: when, and whether the line was used at work (a tap)
  *   bp_toons       the short funny ones seen to the end, and when
@@ -28,7 +30,7 @@ import { EMPTY_FEED, type FeedLog } from "../feed";
 import { EMPTY_CHECK, type CheckLog } from "../check";
 
 const EVT = "bp-store";
-export const KEYS = ["bp_lens", "bp_at", "bp_lessons", "bp_phrases", "bp_challenges", "bp_checkpoints", "bp_drills", "bp_hooks", "bp_activity", "bp_profile", "bp_skip", "bp_heard", "bp_daily", "bp_feed", "bp_ref", "bp_watched", "bp_used", "bp_toons", "bp_check", "bp_accent", "bp_coach", "bp_dress", "bp_journeys"] as const;
+export const KEYS = ["bp_lens", "bp_at", "bp_lessons", "bp_phrases", "bp_challenges", "bp_checkpoints", "bp_drills", "bp_hooks", "bp_activity", "bp_profile", "bp_skip", "bp_heard", "bp_daily", "bp_feed", "bp_ref", "bp_speak", "bp_clips", "bp_replies", "bp_moments", "bp_watched", "bp_used", "bp_toons", "bp_check", "bp_accent", "bp_coach", "bp_dress", "bp_journeys"] as const;
 
 const raw = (k: string) => {
   try {
@@ -145,8 +147,8 @@ export const markHeard = (ids: string[]) => write("bp_heard", [...new Set([...re
 export const skipStart = () => write("bp_skip", 1);
 
 // ── Your 4 minutes ───────────────────────────────────────────
-/** `bp_feed`: Swipe. `bp_ref`: the cards of Get the reference. */
-export type FeedKey = "bp_feed" | "bp_ref";
+/** `bp_feed`: Swipe. the others: the rounds inside a tab. */
+export type FeedKey = "bp_feed" | "bp_ref" | "bp_speak" | "bp_clips" | "bp_replies";
 export const saveFeed = (f: (l: FeedLog) => FeedLog, key: FeedKey = "bp_feed") => {
   const was = read<FeedLog>(key, EMPTY_FEED), now = f(was);
   if (now !== was) write(key, now);
