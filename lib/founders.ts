@@ -20,6 +20,8 @@ export interface Founder {
   schools: string[];
   /** Countries lived and worked in, as the founder listed them. */
   places: string[];
+  /** A square picture, "/art/founder-aayush.webp". The first letter stands in until there is one. */
+  photo?: string;
   /** Empty until the founder has told a story and read it back. */
   notes: FounderNote[];
 }
@@ -28,10 +30,18 @@ export const FOUNDERS: Founder[] = [
   {
     id: "aayush",
     name: "Aayush",
+    photo: "/art/founder-aayush.webp",
     role: "President",
     schools: ["IIT", "IIM"],
     places: ["India", "Australia", "Germany", "US", "Singapore"],
     notes: [
+      {
+        id: "who-its-for",
+        title: "Who is Uprooters Club for?",
+        quote: ["Uprooters Club is for anyone who has uprooted their life and replanted it elsewhere.", "It could be from one geography to the other. It could be from an international location to the US. It could be from one level of your work to another, or from one industry to the other. It’s all about taking bold risks, but finding yourself in an uncomfortable situation.", "I’ve uprooted myself almost every other year, be it geographically, be it in terms of levels, be it industry, and replanted. And I could have used a friend.", "That’s what Uprooters Club is. It’s a friend for people who love to uproot and replant themselves."],
+        tryThis: "What did you uproot last: a country, a level, an industry? Think of the talk it’s about to bring you, and practice that one first.",
+        href: { to: "/coach", label: "Open Coach" },
+      },
       {
         id: "feed-your-learning-soul",
         title: "Feed your learning soul",
@@ -156,6 +166,7 @@ export const FOUNDERS: Founder[] = [
   {
     id: "amrita",
     name: "Amrita",
+    photo: "/art/founder-amrita.webp",
     role: "Vice President",
     schools: ["IIT"],
     places: ["India", "Germany", "US"],

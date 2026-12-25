@@ -1,64 +1,77 @@
 "use client";
 import Link from "next/link";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight } from "lucide-react";
+import { asset } from "@/lib/base";
 import { buttonClass } from "@/components/ui/Button";
 import { FOUNDERS, NOTES, type Founder } from "@/lib/founders";
 import { dayNumber } from "@/lib/today";
 import { usePath } from "@/lib/usePath";
 
-/** Who is talking: one card per founder, and a jump to that founder's notes. */
-const Who = ({ f }: { f: Founder }) => (
-  <li className="flex flex-col rounded-card bg-surface p-5 lg:p-7">
-    <div className="flex items-center gap-4">
-      <span aria-hidden className="grid size-14 shrink-0 place-items-center rounded-full bg-accent font-display text-[1.9rem] font-bold leading-none text-night">{f.name[0]}</span>
-      <div>
-        <h2 className="text-[1.9rem] !leading-[1]">{f.name}</h2>
-        <p className="mt-1 text-[1rem] text-ink-muted">{f.role}</p>
-      </div>
-    </div>
-    <dl className="mb-5 mt-5 space-y-3 text-[1rem]">
-      <div><dt className="text-[0.9rem] text-ink-muted">Studied at</dt><dd className="font-semibold">{f.schools.join(" and ")}</dd></div>
-      <div><dt className="text-[0.9rem] text-ink-muted">Lived and worked in</dt><dd className="font-semibold">{f.places.join(", ")}</dd></div>
-    </dl>
-    {f.notes.length
-      ? <a href={`#${f.id}`} className={buttonClass("secondary", "mt-auto w-full")}>{f.name}’s {f.notes.length} notes</a>
-      : <p className="mt-auto text-[1rem] text-ink-muted">{f.name}’s notes are coming.</p>}
-  </li>
-);
+/** The founder's picture, or the first letter of the name until there is one. */
+const Face = ({ f, className }: { f: Founder; className: string }) =>
+  f.photo ? (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={asset(f.photo)} alt="" className={`${className} shrink-0 rounded-full object-cover`} />
+  ) : (
+    <span aria-hidden className={`${className} grid shrink-0 place-items-center rounded-full bg-surface-muted font-display text-[1.9rem] font-bold leading-none text-ink`}>{f.name[0]}</span>
+  );
 
-/** Every note: the founder's words, one thing to try, and where to work on it. */
+/** One founder at a time: who they are, then their words, one thing to try, and where to work on it. */
 export function NotesView() {
   const s = usePath();
+  const [who, setWho] = useState(FOUNDERS[0].id);
+  const f = FOUNDERS.find((x) => x.id === who)!;
   const lesson = (item?: string) => (s.ready ? s.path.find((p) => p.itemId === item) : undefined);
-  // Opened from Today: go to that note once it is on the page.
+  // Opened from Today: show the founder who wrote that note, then go to it.
   useEffect(() => {
-    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    const id = location.hash.slice(1);
+    const by = FOUNDERS.find((x) => x.notes.some((n) => n.id === id));
+    if (!by) return;
+    const t = setTimeout(() => {
+      setWho(by.id);
+      requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());
+    });
+    return () => clearTimeout(t);
   }, []);
   return (
     <>
-      <ul className="grid gap-4 sm:grid-cols-2">{FOUNDERS.map((f) => <Who key={f.id} f={f} />)}</ul>
-      {FOUNDERS.filter((f) => f.notes.length).map((f) => (
-        <section key={f.id} id={f.id} aria-label={`${f.name}’s notes`} className="mt-10 scroll-mt-6">
-          <h2 className="text-[2.2rem] !leading-[1]">{f.name}’s notes</h2>
-          <ul className="mt-5 grid gap-4 lg:grid-cols-2">
-            {f.notes.map((n) => {
-              const l = lesson(n.item);
-              const to = n.href ?? (l && { to: `/lesson/${l.id}`, label: `Lesson: ${l.title}` });
-              return (
-                <li key={n.id} id={n.id} className="flex scroll-mt-6 flex-col rounded-card bg-surface p-5 lg:p-7">
-                  <h3 className="mb-4 text-[1.9rem] !leading-[1]">{n.title}</h3>
-                  <blockquote className="space-y-3 border-l-4 border-accent pl-4 text-[1.1rem] leading-relaxed">
-                    {n.quote.map((q) => <p key={q}>{q}</p>)}
-                  </blockquote>
-                  <p className="mb-5 mt-5 text-[1rem]"><b className="text-accent">Try this. </b>{n.tryThis}</p>
-                  {to && <Link href={to.to} className={buttonClass("secondary", "mt-auto w-full")}>{to.label}</Link>}
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      ))}
+      <div role="group" aria-label="Whose notes" className="grid max-w-xl grid-cols-2 gap-2 rounded-card bg-surface p-2">
+        {FOUNDERS.map((x) => (
+          <button key={x.id} type="button" aria-pressed={x.id === who} onClick={() => setWho(x.id)}
+            className={`flex min-h-16 items-center gap-3 rounded-card p-2 text-left text-[1.15rem] font-bold ${x.id === who ? "bg-ink text-night" : "text-ink-muted hover:text-ink"}`}>
+            <Face f={x} className="size-12" />{x.name}
+          </button>
+        ))}
+      </div>
+      <section aria-label={`${f.name}’s notes`} className="mt-6">
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-7">
+          {f.photo && <Face f={f} className="size-32 lg:size-40" />}
+          <div>
+            <h2 className="text-[2.2rem] !leading-[1]">{f.name}</h2>
+            <p className="mt-2 text-[1.1rem] font-semibold">{f.role}</p>
+            <p className="mt-1 text-[1rem] text-ink-muted">{f.schools.join(" and ")}</p>
+            <p className="text-[1rem] text-ink-muted">{f.places.join(", ")}</p>
+          </div>
+        </div>
+        {!f.notes.length && <p className="mt-6 rounded-card bg-surface p-5 text-[1.1rem] lg:p-7">{f.name}’s notes are coming.</p>}
+        <ul className="mt-6 grid gap-4 lg:grid-cols-2">
+          {f.notes.map((n) => {
+            const l = lesson(n.item);
+            const to = n.href ?? (l && { to: `/lesson/${l.id}`, label: `Lesson: ${l.title}` });
+            return (
+              <li key={n.id} id={n.id} className="flex scroll-mt-6 flex-col rounded-card bg-surface p-5 lg:p-7">
+                <h3 className="mb-4 text-[1.9rem] !leading-[1]">{n.title}</h3>
+                <blockquote className="space-y-3 border-l-4 border-accent pl-4 text-[1.1rem] leading-relaxed">
+                  {n.quote.map((q) => <p key={q}>{q}</p>)}
+                </blockquote>
+                <p className="mb-5 mt-5 text-[1rem]"><b className="text-accent">Try this. </b>{n.tryThis}</p>
+                {to && <Link href={to.to} className={buttonClass("secondary", "mt-auto w-full")}>{to.label}</Link>}
+              </li>
+            );
+          })}
+        </ul>
+      </section>
     </>
   );
 }
