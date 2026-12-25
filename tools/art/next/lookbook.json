@@ -1,0 +1,98 @@
+[
+ {
+  "id": "red-suit",
+  "name": "The red suit",
+  "who": "A woman executive in her late thirties, Indian, glossy shoulder-length blowout,",
+  "pose": "strides towards the camera, one hand in her trouser pocket, half a smile.",
+  "wears": "She wears a sharply tailored deep-red double-breasted trouser suit with strong shoulders and a nipped waist, a black silk shell top, sculptural gold earrings and pointed black pumps.",
+  "place": "A sunlit modern office lobby."
+ },
+ {
+  "id": "sheath-cape",
+  "name": "The cape dress",
+  "who": "A Black woman in her forties, close-cropped natural hair,",
+  "pose": "stands tall, turned three-quarters, a slim folder in one hand.",
+  "wears": "She wears a knee-length emerald crepe sheath dress with a short built-in cape over the shoulders, a gold cuff and nude pumps.",
+  "place": "A boardroom with tall windows."
+ },
+ {
+  "id": "ivory-suit",
+  "name": "Head-to-toe ivory",
+  "who": "A Korean woman in her thirties, sleek low bun,",
+  "pose": "walks down a wide staircase, looking ahead.",
+  "wears": "She wears an ivory trouser suit, long single-breasted jacket with a slim self belt, high-waisted wide-leg trousers, a tonal silk blouse and gold hoops.",
+  "place": "A stone staircase in a museum-like office."
+ },
+ {
+  "id": "plum-pencil",
+  "name": "Silk and pencil skirt",
+  "who": "A Latina woman in her thirties, long loose waves,",
+  "pose": "leans lightly on a high table, laughing at something out of frame.",
+  "wears": "She wears a jewel-toned plum silk blouse with a soft bow at the neck, a high-waisted charcoal pencil skirt below the knee, a slim belt and burgundy slingback heels.",
+  "place": "A bright hotel lounge before a conference."
+ },
+ {
+  "id": "trench-dress",
+  "name": "The coat dress",
+  "who": "A German woman in her fifties, silver bob,",
+  "pose": "stands with her hands in her pockets, calm and direct.",
+  "wears": "She wears a navy tailored coat dress, double-breasted with gold buttons, falling to mid-calf, and cognac knee-high leather boots.",
+  "place": "A city street outside a glass tower, early light."
+ },
+ {
+  "id": "teal-velvet",
+  "name": "The velvet jacket",
+  "who": "An Indian woman in her forties, wavy lob,",
+  "pose": "turns towards the camera holding a glass of sparkling water.",
+  "wears": "She wears a deep-teal velvet blazer, a black silk camisole-neck top with a modest neckline, slim black cropped trousers, statement gold jhumka-inspired earrings and black heels.",
+  "place": "A warm restaurant at a client dinner."
+ },
+ {
+  "id": "leopard-midi",
+  "name": "The print skirt",
+  "who": "A white American woman in her thirties, copper hair, side part,",
+  "pose": "walks across a studio-like office, mid-step, the skirt moving.",
+  "wears": "She wears a fine black merino turtleneck, a satin leopard-print midi skirt, a wide black belt, a fitted camel coat over the shoulders and black ankle boots.",
+  "place": "A creative agency with brick walls."
+ },
+ {
+  "id": "vest-suit",
+  "name": "The waistcoat",
+  "who": "A Vietnamese woman in her late twenties, long straight hair,",
+  "pose": "stands with arms loosely crossed, amused.",
+  "wears": "She wears a tailored charcoal pinstripe waistcoat worn as a top with a high neckline over a crisp white shirt, matching wide-leg trousers and pointed burgundy heels.",
+  "place": "A loft office with plants."
+ },
+ {
+  "id": "cobalt-dress",
+  "name": "The cobalt dress",
+  "who": "A Black woman in her thirties, shoulder-length braids,",
+  "pose": "speaks on a stage, one hand open towards the audience.",
+  "wears": "She wears a cobalt-blue belted midi dress with long sleeves, structured shoulders and a pleated skirt, bold silver earrings and silver pumps.",
+  "place": "A conference stage with soft blurred lights."
+ },
+ {
+  "id": "silk-stand",
+  "name": "The jade jacket",
+  "who": "A Chinese woman in her forties, elegant chignon,",
+  "pose": "stands beside a window, hands lightly joined.",
+  "wears": "She wears a jade silk-jacquard stand-collar jacket with knot buttons, cut like a modern blazer, slim black trousers, pearl drop earrings and black pumps.",
+  "place": "A quiet executive office."
+ },
+ {
+  "id": "sari-blazer",
+  "name": "The sari, at the gala",
+  "who": "An Indian woman in her fifties, hair in a low bun,",
+  "pose": "enters a room, smiling.",
+  "wears": "She wears a midnight-blue silk sari with a narrow gold border, worn with a tailored long-sleeved jacket-style blouse, a slim belt at the waist and gold earrings.",
+  "place": "A company awards evening, warm lights."
+ },
+ {
+  "id": "denim-friday",
+  "name": "Friday, sharpened",
+  "who": "A Japanese woman in her thirties, chin-length bob,",
+  "pose": "perches on the edge of a desk, coffee in hand.",
+  "wears": "She wears a cropped cream boucle jacket with gold buttons, a fine striped knit, dark high-waisted wide-leg jeans, a silk scarf tied on her bag and red slingback heels.",
+  "place": "A relaxed open office on a Friday."
+ }
+]
