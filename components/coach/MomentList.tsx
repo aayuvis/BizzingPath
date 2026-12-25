@@ -1,43 +1,50 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { asset } from "@/lib/base";
-import { current, dayName, isOver, momentOf, GROUPS, MOMENTS, NO_ENTRIES, open, type Entry } from "@/lib/coach/moments";
+import { CHAT, current, dayName, GROUPS, isOver, momentOf, MOMENTS, NO_ENTRIES, open, type Entry, type Moment } from "@/lib/coach/moments";
 import { useKey } from "@/lib/lesson/state";
 import { dayNumber } from "@/lib/today";
-import { After } from "./bits";
+import { After, Bubble, Pick, Picks } from "./bits";
 
 const cap = (s: string) => s.replace(/^./, (c) => c.toUpperCase());
+function Tile({ m, e, today }: { m: Moment; e?: Entry; today: number }) {
+  return (
+    <Link href={`/coach/up/${m.id}`} className={`group relative isolate flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-[22px] bg-surface p-4 ${e ? "outline-3 -outline-offset-3 outline-accent" : ""}`}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={asset(`/art/${m.photo}.webp`)} alt="" className="absolute inset-0 -z-10 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" style={{ objectPosition: m.pos ?? "50% 25%" }} />
+      <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-night via-night/45 via-50% to-transparent" />
+      {e && <span className="mb-2 self-start rounded-full bg-accent px-3 py-1 text-[0.92rem] font-bold text-accent-ink">{e.due === null ? "No day yet" : cap(dayName(e.due, today))}</span>}
+      <span className="font-display text-[1.5rem] font-bold uppercase leading-[0.94]">{m.name}</span>
+    </Link>
+  );
+}
+const grid = "grid grid-cols-2 gap-2.5 lg:grid-cols-4 lg:gap-4";
+
+/** The coach asks what's coming; you pick the room, then the talk. */
 export function MomentList() {
   const all = useKey<Entry[]>("bp_moments", NO_ENTRIES);
   const [today] = useState(() => dayNumber());
+  const [room, setRoom] = useState<string>();
+  const end = useRef<HTMLDivElement>(null);
+  useEffect(() => { if (room) end.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }); }, [room]);
   if (!all) return <div className="min-h-[80dvh]" aria-busy="true" />;
-  const over = open(all).find((e) => isOver(e, today));
+  const still = open(all), over = still.find((e) => isOver(e, today)), ahead = still.filter((e) => !isOver(e, today));
   return (
-    <>
+    <div className="space-y-3">
       {over && <div className="mb-8"><After key={over.id + over.at} m={momentOf(over.id)!} e={over} today={today} /></div>}
-      <h2 className="mb-5 max-w-[16ch] text-[2.5rem] !leading-[0.92] lg:max-w-none lg:text-[3.4rem]">What’s coming up?</h2>
-      {GROUPS.map((g) => (
-      <section key={g} aria-label={g} className="mb-9">
-      <h3 className="mb-3 font-display text-[1.6rem] font-bold uppercase leading-none">{g}</h3>
-      <ul className="grid grid-cols-2 gap-2.5 lg:grid-cols-4 lg:gap-4">
-        {MOMENTS.filter((m) => m.group === g).map((m) => {
-          const e = current(all, m.id), live = e && !e.how;
-          return (
-            <li key={m.id}>
-              <Link href={`/coach/up/${m.id}`} className={`group relative isolate flex aspect-[3/4] flex-col justify-end overflow-hidden rounded-[22px] bg-surface p-4 ${live ? "outline-3 -outline-offset-3 outline-accent" : ""}`}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={asset(`/art/${m.photo}.webp`)} alt="" className="absolute inset-0 -z-10 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" style={{ objectPosition: m.pos ?? "50% 25%" }} />
-                <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-night via-night/45 via-50% to-transparent" />
-                {live && <span className="mb-2 self-start rounded-full bg-accent px-3 py-1 text-[0.92rem] font-bold text-accent-ink">{e.due === null ? "No day yet" : cap(dayName(e.due, today))}</span>}
-                <span className="font-display text-[1.5rem] font-bold uppercase leading-[0.94] lg:text-[1.9rem]">{m.name}</span>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-      </section>
-      ))}
-    </>
+      {ahead.length > 0 && <ul aria-label="Your next talks" className={`mb-6 ${grid}`}>{ahead.map((e) => <li key={e.id}><Tile m={momentOf(e.id)!} e={e} today={today} /></li>)}</ul>}
+      <div className="max-w-[640px] space-y-3">
+        <Bubble m={{ k: "coach", text: CHAT.open }} />
+        {!room ? <Picks>{GROUPS.map((g) => <Pick key={g} text={g} onClick={() => setRoom(g)} />)}</Picks> : <>
+          <Bubble m={{ k: "me", text: room }} />
+          <Bubble m={{ k: "coach", text: CHAT.which }} />
+        </>}
+      </div>
+      {room && <div ref={end} className="rise scroll-mb-28 pt-2 lg:scroll-mb-6">
+        <ul className={grid}>{MOMENTS.filter((m) => m.group === room).map((m) => { const e = current(all, m.id); return <li key={m.id}><Tile m={m} e={e && !e.how ? e : undefined} today={today} /></li>; })}</ul>
+        <button type="button" onClick={() => setRoom(undefined)} className="mt-4 min-h-12 font-semibold text-ink-muted underline underline-offset-4">Something else</button>
+      </div>}
+    </div>
   );
 }

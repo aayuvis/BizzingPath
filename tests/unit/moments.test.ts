@@ -1,6 +1,7 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import { clipId } from "@/lib/speech/clips";
 import { describe, expect, it } from "vitest";
-import { current, dayName, drop, GROUPS, homeLine, isOver, MOMENTS, notYet, open, parts, plan, planOf, spoken, wentHow, type Entry } from "@/lib/coach/moments";
+import { choices, current, dayName, drop, GROUPS, homeLine, isOver, momentClips, MOMENTS, notYet, open, parts, plan, planOf, spoken, wentHow, yourVoice, type Entry } from "@/lib/coach/moments";
 import { loadPath } from "@/lib/content/load";
 import { LENSES } from "@/lib/content/schemas";
 
@@ -44,6 +45,28 @@ describe("Coach: the moments", () => {
         expect(line!.flat().every(Boolean)).toBe(true);
       }
     }
+  });
+
+  it("two answers to every line: they differ, the good one has no favorite place, and the coach says how the other is taken", () => {
+    let first = 0, n = 0;
+    for (const m of MOMENTS) m.replies.forEach((r, i) => {
+      const c = choices(r, i);
+      expect(c.map((x) => x.right).sort()).toEqual([false, true]);
+      expect(c[0].text).not.toBe(c[1].text);
+      expect(Math.max(...c.map((x) => spoken(x.text).length)), `${m.id} ${r.id}`).toBeLessThan(190);
+      if (c[0].right) first++;
+      n++;
+    });
+    expect(first / n).toBeGreaterThan(0.4);
+    expect(first / n).toBeLessThan(0.6);
+  });
+
+  it("you never sound like the person in front of you, and every line is recorded", () => {
+    const have = new Set(JSON.parse(readFileSync("public/audio/index.json", "utf8")) as string[]);
+    expect(momentClips().filter((c) => !have.has(clipId(c.text, c.voice)) || !existsSync(`public/audio/${clipId(c.text, c.voice)}.mp3`)).map((c) => c.text)).toEqual([]);
+    const list = momentClips().map((c) => c.text);
+    for (const m of MOMENTS) for (const o of m.start.opts) expect(list).toContain(spoken(o.say));
+    for (const m of MOMENTS) expect(yourVoice(m)).not.toBe(m.face);
   });
 
   it("plain words: nothing from a consultant, no guilt, nothing the app may not say", () => {

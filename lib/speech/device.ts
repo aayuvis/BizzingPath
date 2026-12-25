@@ -27,6 +27,9 @@ let settle: (() => void) | null = null;
 
 export const canSpeak = () => typeof window !== "undefined" && ("Audio" in window || "speechSynthesis" in window);
 
+/** The device has one voice, so two people can only talk to each other in recorded clips. */
+export const recorded = async (text: string, voice: string) => (await clips()).has(clipId(text, voice));
+
 /** Speak one line; resolves true when it was heard to the end, false when it was cut off. */
 export async function speak(text: string, rate = 1, voice: string = NARRATOR): Promise<boolean> {
   stopSpeaking();

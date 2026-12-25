@@ -1,16 +1,7 @@
-import { COACH_NEXT } from "@/components/coach/next";
-import { MomentList } from "@/components/coach/MomentList";
-import { Page } from "@/components/shell/Page";
-import { SubNav } from "@/components/shell/SubNav";
+import { Moved } from "@/components/shell/Moved";
 
-export const metadata = { title: "Coming up" };
+export const metadata = { title: "Coach" };
 
-/** Not linked from anywhere until the owner has said yes to the raise (25 Dec 2026). */
-export default function ComingUp() {
-  return (
-    <Page title="Coach">
-      <SubNav label="Coach" items={COACH_NEXT} at="/coach/up" />
-      <MomentList />
-    </Page>
-  );
+export default function Old() {
+  return <Moved to="/coach" name="Open Coach" />;
 }

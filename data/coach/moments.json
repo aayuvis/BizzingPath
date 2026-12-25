@@ -77,38 +77,52 @@
       {
         "id": "budget",
         "they": "There’s no budget this year.",
-        "you": "I understand. When is the next budget set, and what would have to be true for me to be in it?"
+        "you": "I understand. When is the next budget set, and what would have to be true for me to be in it?",
+        "slip": "Oh, okay. I understand. Maybe next year.",
+        "why": "You just closed it yourself. Ask when the next budget is set, and what gets you in it."
       },
       {
         "id": "review",
         "they": "Let’s wait for the review.",
-        "you": "I’d like to do it before then. By the review it’s mostly decided. Can we pick a day this month?"
+        "you": "I’d like to do it before then. By the review it’s mostly decided. Can we pick a day this month?",
+        "slip": "Sure, that makes sense. I’ll wait.",
+        "why": "By the review, the money is mostly given out. Get a day before it."
       },
       {
         "id": "top",
         "they": "You’re already at the top of the range.",
-        "you": "Then what can move? A bonus, days at home, or the next title?"
+        "you": "Then what can move? A bonus, days at home, or the next title?",
+        "slip": "So there’s nothing you can do?",
+        "why": "That one’s easy to answer with a no. Ask what else can move."
       },
       {
         "id": "deserve",
         "they": "Why do you think you deserve it?",
-        "you": "Fair question. {Returns are down by half}, and {Tampa renewed for two years}. That’s the job at the next level."
+        "you": "Fair question. {Returns are down by half}, and {Tampa renewed for two years}. That’s the job at the next level.",
+        "slip": "I work really hard. I’m often the last one here.",
+        "why": "Hours are your cost, not their gain. Give them a result with a number in it."
       },
       {
         "id": "value",
         "they": "We really value you.",
-        "you": "Thank you. What would that look like as a number and a date?"
+        "you": "Thank you. What would that look like as a number and a date?",
+        "slip": "Thank you so much. That means a lot.",
+        "why": "It’s nice to hear, and it doesn’t pay the rent. Ask for a number and a date."
       },
       {
         "id": "silence",
         "they": "(They say nothing.)",
         "you": "",
-        "note": "Neither do you. Count four seconds. Whoever talks first usually gives something away."
+        "note": "Neither do you. Count four seconds. Whoever talks first usually gives something away.",
+        "slip": "I mean, if it’s a bad time, we can leave it.",
+        "why": "You just bargained against yourself. They were only thinking."
       },
       {
         "id": "surprised",
         "they": "I’m surprised you’re bringing this up.",
-        "you": "I’d rather ask you than wonder about it. What would you need to see?"
+        "you": "I’d rather ask you than wonder about it. What would you need to see?",
+        "slip": "Sorry, I didn’t mean to put you on the spot.",
+        "why": "You asked a fair question. No need to be sorry for it."
       }
     ],
     "bring": [
@@ -256,38 +270,52 @@
       {
         "id": "how",
         "they": "How did this happen?",
-        "you": "{The files came in on Tuesday}, so we lost two days. Next time I’ll check on {Monday}."
+        "you": "{The files came in on Tuesday}, so we lost two days. Next time I’ll check on {Monday}.",
+        "slip": "It wasn’t really us. The other team was late, and then the system went down.",
+        "why": "It may all be true, and it sounds like an excuse. One cause, then what changes."
       },
       {
         "id": "fault",
         "they": "Whose fault is it?",
-        "you": "I’ll take this one. Can we fix it first, and then look at how it happened?"
+        "you": "I’ll take this one. Can we fix it first, and then look at how it happened?",
+        "slip": "Well, Ana had the file.",
+        "why": "Now Ana heard you’re a person who gives names. Take it, fix it, and look at it later."
       },
       {
         "id": "now",
         "they": "Why am I only hearing this now?",
-        "you": "You should have heard it yesterday. From today you get two lines from me every morning until it’s fixed."
+        "you": "You should have heard it yesterday. From today you get two lines from me every morning until it’s fixed.",
+        "slip": "I didn’t want to worry you.",
+        "why": "Kind, and it cost them a day. Tell them how they’ll hear from now on."
       },
       {
         "id": "friday",
         "they": "Can’t you just get it done by Friday?",
-        "you": "Part of it, yes. All of it, no. Which part matters most on Friday?"
+        "you": "Part of it, yes. All of it, no. Which part matters most on Friday?",
+        "slip": "I’ll try my best.",
+        "why": "They heard yes. Say which part is real by Friday."
       },
       {
         "id": "silence",
         "they": "(They say nothing.)",
         "you": "",
-        "note": "Let it be quiet. They’re thinking about who they have to call. Don’t fill it with excuses."
+        "note": "Let it be quiet. They’re thinking about who they have to call. Don’t fill it with excuses.",
+        "slip": "I’m so sorry, I should have checked, it’s just that the week was crazy…",
+        "why": "The quiet was theirs. You filled it with reasons to be angry."
       },
       {
         "id": "client",
         "they": "Does the client know?",
-        "you": "Not yet. I wanted you to hear it first. I’d like to call them at {two}. Okay with you?"
+        "you": "Not yet. I wanted you to hear it first. I’d like to call them at {two}. Okay with you?",
+        "slip": "Not yet. Should I have told them?",
+        "why": "Now there are two problems on the table. Say when you’d like to call, and ask if that’s okay."
       },
       {
         "id": "need",
         "they": "What do you need from me?",
-        "you": "One thing: {Ana until Friday}."
+        "you": "One thing: {Ana until Friday}.",
+        "slip": "Nothing, I’ve got it.",
+        "why": "They offered. One clear ask makes it easier for both of you."
       }
     ],
     "bring": [
@@ -430,37 +458,51 @@
       {
         "id": "met",
         "they": "You met expectations.",
-        "you": "Thank you. What would “above” have looked like?"
+        "you": "Thank you. What would “above” have looked like?",
+        "slip": "Okay. Thank you.",
+        "why": "You left without the map. Ask what “above” looks like."
       },
       {
         "id": "presence",
         "they": "You need more presence.",
-        "you": "If I had it tomorrow, what would you see me doing?"
+        "you": "If I had it tomorrow, what would you see me doing?",
+        "slip": "I’m just a quiet person.",
+        "why": "Now it’s who you are, and it can’t change. Ask what they’d see you doing."
       },
       {
         "id": "room",
         "they": "There wasn’t room for a higher rating.",
-        "you": "I understand. When is the list made next time, and what would have to be on it from me?"
+        "you": "I understand. When is the list made next time, and what would have to be on it from me?",
+        "slip": "But I worked harder than anybody.",
+        "why": "They can’t fix this year in this room. Go after the next list."
       },
       {
         "id": "difficult",
         "they": "Some people find you difficult.",
-        "you": "I’d like to fix that. Can you give me one example?"
+        "you": "I’d like to fix that. Can you give me one example?",
+        "slip": "Who said that?",
+        "why": "It’s the first thing anybody wants to know, and it proves the point. Ask for an example."
       },
       {
         "id": "late",
         "they": "The project was late.",
-        "you": "It was. {I asked for help too late}. Since {June} I {ask on day two}."
+        "you": "It was. {I asked for help too late}. Since {June} I {ask on day two}.",
+        "slip": "The requirements kept changing.",
+        "why": "True or not, they’ve stopped listening. Own your part, then say what’s different now."
       },
       {
         "id": "great",
         "they": "Great job. Keep it up.",
-        "you": "Thank you. What’s the one thing that gets me to the next level?"
+        "you": "Thank you. What’s the one thing that gets me to the next level?",
+        "slip": "Thanks! I will.",
+        "why": "A warm nothing. Ask for the one thing that gets you up a level."
       },
       {
         "id": "questions",
         "they": "Any questions?",
-        "you": "One. What should I do less of?"
+        "you": "One. What should I do less of?",
+        "slip": "No, I think we covered everything.",
+        "why": "This was your best minute. Never leave it empty."
       }
     ],
     "bring": [
@@ -603,37 +645,51 @@
       {
         "id": "fine",
         "they": "Everything’s fine. Keep going.",
-        "you": "Good to hear. What’s one thing you’d want me to do differently?"
+        "you": "Good to hear. What’s one thing you’d want me to do differently?",
+        "slip": "Great. Then I have nothing else.",
+        "why": "“Fine” is where these talks go to sleep. Ask for one thing."
       },
       {
         "id": "skip",
         "they": "Let’s skip it this week.",
-        "you": "Sure. I need one answer by {Thursday}, so I’ll send it in two lines. Okay?"
+        "you": "Sure. I need one answer by {Thursday}, so I’ll send it in two lines. Okay?",
+        "slip": "No problem at all!",
+        "why": "And next week too. Let it go, and keep your one question alive."
       },
       {
         "id": "think",
         "they": "What do you think we should do?",
-        "you": "I’d go with {the second vendor}. It’s cheaper, and they answer the phone."
+        "you": "I’d go with {the second vendor}. It’s cheaper, and they answer the phone.",
+        "slip": "Whatever you think is best.",
+        "why": "They asked because they want to know. Pick one, and say why."
       },
       {
         "id": "email",
         "they": "Just send me an email.",
-        "you": "I will, tonight. Can I have your answer by {Wednesday}?"
+        "you": "I will, tonight. Can I have your answer by {Wednesday}?",
+        "slip": "Okay.",
+        "why": "It’ll sit there with two hundred others. Ask for a day."
       },
       {
         "id": "career",
         "they": "We can talk about your career later.",
-        "you": "Happy to. Can we put twenty minutes on {the first of the month} for it?"
+        "you": "Happy to. Can we put twenty minutes on {the first of the month} for it?",
+        "slip": "Sure, whenever you have time.",
+        "why": "Nobody has time. Put it on a day."
       },
       {
         "id": "phone",
         "they": "(They’re looking at their phone.)",
-        "you": "Is this a bad time? I can do five minutes now and the rest {tomorrow}."
+        "you": "Is this a bad time? I can do five minutes now and the rest {tomorrow}.",
+        "slip": "So, as I was saying, the second point is…",
+        "why": "You’re talking to the top of a head. Give them a way out, and you’ll get them back."
       },
       {
         "id": "report",
         "they": "Did you finish the report?",
-        "you": "Yes, it’s in your inbox. Can I use our time for the thing that’s stuck?"
+        "you": "Yes, it’s in your inbox. Can I use our time for the thing that’s stuck?",
+        "slip": "Yes. So the first section covers…",
+        "why": "They can read that part. Use the time for what’s stuck."
       }
     ],
     "bring": [
@@ -776,39 +832,53 @@
       {
         "id": "both",
         "they": "I need both.",
-        "you": "Both, yes. Both by {Friday}, no. Which one can be {Tuesday}?"
+        "you": "Both, yes. Both by {Friday}, no. Which one can be {Tuesday}?",
+        "slip": "Okay, I’ll figure it out.",
+        "why": "You’ll figure it out at midnight. Let them pick which one waits."
       },
       {
         "id": "quick",
         "they": "It’ll only take five minutes.",
         "you": "Then let’s do it now, together. Five minutes.",
-        "note": "If it’s really an hour, you’ll both see it by minute six."
+        "note": "If it’s really an hour, you’ll both see it by minute six.",
+        "slip": "Sure, send it over.",
+        "why": "Five minutes, sent over, is an hour. Do it together, now."
       },
       {
         "id": "teamwork",
         "they": "I thought you were a team player.",
-        "you": "I am. That’s why I’m telling you today, and not on {Friday}."
+        "you": "I am. That’s why I’m telling you today, and not on {Friday}.",
+        "slip": "No, no, I am! I’ll do it.",
+        "why": "That word gets a yes out of everybody. Tell them this is teamwork."
       },
       {
         "id": "urgent",
         "they": "This is really urgent.",
-        "you": "Okay. I’ll stop {the audit} and start now. Can you tell {Linda} it moves?"
+        "you": "Okay. I’ll stop {the audit} and start now. Can you tell {Linda} it moves?",
+        "slip": "Everything’s urgent with you.",
+        "why": "You may be right. Say what stops, and who needs to know."
       },
       {
         "id": "guilt",
         "they": "You’re the only one who can do it.",
-        "you": "Thank you. Let me show {Ana} on this one, so next time there are two of us."
+        "you": "Thank you. Let me show {Ana} on this one, so next time there are two of us.",
+        "slip": "Well, if it’s really only me.",
+        "why": "It’s a compliment with a job inside. Bring somebody with you this time."
       },
       {
         "id": "later",
         "they": "Fine, I’ll ask somebody else.",
-        "you": "Good. If they get stuck, I have {twenty minutes} on {Thursday}."
+        "you": "Good. If they get stuck, I have {twenty minutes} on {Thursday}.",
+        "slip": "No, wait, I can do it.",
+        "why": "You were out. Let it go, and offer twenty minutes."
       },
       {
         "id": "silence",
         "they": "(They look at you and wait.)",
         "you": "",
-        "note": "Wait too. You asked a good question. It’s theirs to answer."
+        "note": "Wait too. You asked a good question. It’s theirs to answer.",
+        "slip": "I mean, I could probably squeeze it in.",
+        "why": "They hadn’t even asked again. Let them answer your question."
       }
     ],
     "bring": [
@@ -950,38 +1020,52 @@
       {
         "id": "mind",
         "they": "I’ve made up my mind.",
-        "you": "Okay. Then I’m with you. What would make you look at it again?"
+        "you": "Okay. Then I’m with you. What would make you look at it again?",
+        "slip": "Okay. You’re the boss.",
+        "why": "It’s true, and it sounds like a door closing. Go with them, and ask what would reopen it."
       },
       {
         "id": "sure",
         "they": "Are you sure about that?",
-        "you": "About {eighty percent}. I can be sure by {Thursday}, if it can wait."
+        "you": "About {eighty percent}. I can be sure by {Thursday}, if it can wait.",
+        "slip": "A hundred percent.",
+        "why": "Nobody is, and they know it. An honest number is stronger."
       },
       {
         "id": "idea",
         "they": "So what would you do?",
-        "you": "I’d {keep both suppliers until June}, and look at the cost then."
+        "you": "I’d {keep both suppliers until June}, and look at the cost then.",
+        "slip": "I don’t know. I just don’t think this works.",
+        "why": "Now you’re the one with the problem. Always carry your own answer."
       },
       {
         "id": "trust",
         "they": "Don’t you trust me on this?",
-        "you": "I do. That’s why I’m telling you, and not the hallway."
+        "you": "I do. That’s why I’m telling you, and not the hallway.",
+        "slip": "That’s not what I said!",
+        "why": "It stung, and it shows. Tell them it’s because you trust them."
       },
       {
         "id": "already",
         "they": "We’ve been through this.",
-        "you": "You’re right. The one new thing is {the Denver number}. If that doesn’t change it, I’m done."
+        "you": "You’re right. The one new thing is {the Denver number}. If that doesn’t change it, I’m done.",
+        "slip": "I know, but I still think…",
+        "why": "The same thing twice is just louder. Bring what’s new, or stop."
       },
       {
         "id": "later",
         "they": "Not now.",
-        "you": "Sure. It’s worth ten minutes before {Friday}, because after that we can’t undo it. When’s good?"
+        "you": "Sure. It’s worth ten minutes before {Friday}, because after that we can’t undo it. When’s good?",
+        "slip": "Okay, some other time.",
+        "why": "Some other time is after it’s done. Say why it matters before Friday."
       },
       {
         "id": "okay",
         "they": "You know what, you may be right.",
         "you": "Thank you for hearing me out. Want me to write up the change?",
-        "note": "Then stop talking. You won."
+        "note": "Then stop talking. You won.",
+        "slip": "I knew it. I’ve been saying that for weeks.",
+        "why": "You won, and then you charged them for it. Say thank you."
       }
     ],
     "bring": [
@@ -1124,37 +1208,51 @@
         "id": "minor",
         "they": "It’s a small thing, really.",
         "you": "I’d still like to fix it. What would you want to see next time?",
-        "note": "“A small thing” from a boss is often the real thing."
+        "note": "“A small thing” from a boss is often the real thing.",
+        "slip": "Okay, good. I was worried.",
+        "why": "You let them off the hook. Ask what they’d want to see next time."
       },
       {
         "id": "example",
         "they": "You can be a bit much in meetings.",
-        "you": "Thanks for telling me. Can you give me one example, so I know it when I see it?"
+        "you": "Thanks for telling me. Can you give me one example, so I know it when I see it?",
+        "slip": "I’m just passionate.",
+        "why": "It explains you. It doesn’t help you. Ask for one example."
       },
       {
         "id": "unfair",
         "they": "(It isn’t true.)",
-        "you": "That’s not how I remember it. Let me look at it tonight and come back tomorrow. Okay?"
+        "you": "That’s not how I remember it. Let me look at it tonight and come back tomorrow. Okay?",
+        "slip": "That never happened.",
+        "why": "You may be right, and today it sounds like a wall. Take the night."
       },
       {
         "id": "others",
         "they": "Other people have said it too.",
-        "you": "Okay. I don’t need the names. What do they see me doing?"
+        "you": "Okay. I don’t need the names. What do they see me doing?",
+        "slip": "Who?",
+        "why": "They won’t say, and you’ll look at everybody funny for a month. Ask what they see."
       },
       {
         "id": "many",
         "they": "(It’s five things at once.)",
-        "you": "That’s a lot, and I want to get it right. Which one matters most?"
+        "you": "That’s a lot, and I want to get it right. Which one matters most?",
+        "slip": "Yes, but the first one wasn’t my fault, and the second…",
+        "why": "You’ll lose five small cases in a row. Ask for the one that matters."
       },
       {
         "id": "good",
         "they": "You’re doing great, just keep going.",
-        "you": "Thank you. And if I wanted the next level, what’s in the way?"
+        "you": "Thank you. And if I wanted the next level, what’s in the way?",
+        "slip": "Great, thank you!",
+        "why": "Sweet, and empty. Ask what’s in the way of the next level."
       },
       {
         "id": "next",
         "they": "So, how do you want to handle it?",
-        "you": "I’ll {let others go first} in the next {three meetings}. Can I ask you on {the 15th} if it’s better?"
+        "you": "I’ll {let others go first} in the next {three meetings}. Can I ask you on {the 15th} if it’s better?",
+        "slip": "I’ll try to do better.",
+        "why": "Better at what, by when? One thing, one day."
       }
     ],
     "bring": [
@@ -1295,38 +1393,52 @@
       {
         "id": "skip",
         "they": "Skip this. What’s the bottom line?",
-        "you": "Yes, if we start by {March}. That’s the whole deck in one line. Where do you want to go deeper?"
+        "you": "Yes, if we start by {March}. That’s the whole deck in one line. Where do you want to go deeper?",
+        "slip": "I’ll just finish this slide. It gives the background.",
+        "why": "They’ve already left the slide. Give them the answer, and go where they ask."
       },
       {
         "id": "source",
         "they": "Where does that number come from?",
-        "you": "From {finance}, as of {last Friday}. The biggest piece is {freight}."
+        "you": "From {finance}, as of {last Friday}. The biggest piece is {freight}.",
+        "slip": "I’d have to check. I think it’s from finance.",
+        "why": "“I think” took the number down with it. Know the source of the one that matters."
       },
       {
         "id": "wrong",
         "they": "What if you’re wrong?",
-        "you": "Then we lose {two weeks} and go back to {the old vendor}. We’d know by {the end of April}."
+        "you": "Then we lose {two weeks} and go back to {the old vendor}. We’d know by {the end of April}.",
+        "slip": "I don’t think we are.",
+        "why": "Nobody asked if you’re sure. They asked what it costs. Tell them, and how early you’d know."
       },
       {
         "id": "lastyear",
         "they": "How does that compare with last year?",
         "you": "I don’t know. I’ll send it to you by {three} today.",
-        "note": "Then send it by half past two."
+        "note": "Then send it by half past two.",
+        "slip": "It’s about the same, I believe.",
+        "why": "Now it’s a fact in somebody’s notes. Say you don’t know, and say the hour."
       },
       {
         "id": "before",
         "they": "We tried this before.",
-        "you": "What went wrong then? I want to see if we’ve fixed it."
+        "you": "What went wrong then? I want to see if we’ve fixed it.",
+        "slip": "This time is different.",
+        "why": "That’s what they said last time, too. Ask what went wrong first."
       },
       {
         "id": "argue",
         "they": "(Two of them start arguing.)",
-        "you": "It sounds like the real question is {cost}. Can I give you the number?"
+        "you": "It sounds like the real question is {cost}. Can I give you the number?",
+        "slip": "(You wait until they finish.)",
+        "why": "They could take the whole half hour. Name the real question, kindly."
       },
       {
         "id": "time",
         "they": "We’re out of time.",
-        "you": "Then just one thing. Can we go ahead with {the new vendor}, yes or no?"
+        "you": "Then just one thing. Can we go ahead with {the new vendor}, yes or no?",
+        "slip": "No problem, I’ll send the deck around.",
+        "why": "The deck will never be opened. Ask for the one yes."
       }
     ],
     "bring": [
@@ -1468,38 +1580,52 @@
       {
         "id": "over",
         "they": "(Somebody talks over you.)",
-        "you": "Let me finish this one thought, then it’s yours."
+        "you": "Let me finish this one thought, then it’s yours.",
+        "slip": "(You stop, and let them have it.)",
+        "why": "It happens in half a second, and your point goes with it. One friendly line keeps it."
       },
       {
         "id": "anyway",
         "they": "Interesting. Anyway…",
-        "you": "Can we stay on it for a minute? It changes {the date}."
+        "you": "Can we stay on it for a minute? It changes {the date}.",
+        "slip": "(You let it go.)",
+        "why": "They moved on because nobody stopped them. Tell them what it changes."
       },
       {
         "id": "mine",
         "they": "(Five minutes later, somebody else says your idea.)",
-        "you": "Yes, that’s what I was getting at earlier. Here’s how I’d start."
+        "you": "Yes, that’s what I was getting at earlier. Here’s how I’d start.",
+        "slip": "That’s what I said!",
+        "why": "You’re right, and now it’s about you. Add the next step, and it’s yours again."
       },
       {
         "id": "shoulder",
         "they": "You’ve been quiet. What do you think?",
-        "you": "First reaction: I like it, and I’d check {the cost}."
+        "you": "First reaction: I like it, and I’d check {the cost}.",
+        "slip": "No, nothing from my side.",
+        "why": "They opened the door. A first reaction is plenty."
       },
       {
         "id": "wontwork",
         "they": "That won’t work.",
-        "you": "Maybe not. Which part worries you?"
+        "you": "Maybe not. Which part worries you?",
+        "slip": "Okay, never mind.",
+        "why": "One “no” isn’t a vote. Ask which part."
       },
       {
         "id": "again",
         "they": "Sorry, can you say that again?",
         "you": "Sure. {The client asked for this in March}.",
-        "note": "Same words, a little slower. No apology."
+        "note": "Same words, a little slower. No apology.",
+        "slip": "Sorry, my English. I was trying to say…",
+        "why": "Your English is fine. They missed it, that’s all. Say it again, slower."
       },
       {
         "id": "quiet",
         "they": "(You said it, and nobody reacts.)",
-        "you": "{Dev}, you ran this last year. What did you see?"
+        "you": "{Dev}, you ran this last year. What did you see?",
+        "slip": "Anyway, it was just an idea.",
+        "why": "You took it back before anybody could like it. Hand it to one person by name."
       }
     ],
     "bring": [
@@ -1641,33 +1767,45 @@
       {
         "id": "didnt",
         "they": "I didn’t realize.",
-        "you": "I figured. That’s why I’m telling you."
+        "you": "I figured. That’s why I’m telling you.",
+        "slip": "Really? You didn’t realize?",
+        "why": "You may be right to doubt it. You’ll get more by believing them once."
       },
       {
         "id": "team",
         "they": "It was a team effort.",
-        "you": "It was. I did {the model}, {Priya} did {the calls}. Let’s say it that way on {Friday}."
+        "you": "It was. I did {the model}, {Priya} did {the calls}. Let’s say it that way on {Friday}.",
+        "slip": "It wasn’t. I did it alone.",
+        "why": "Hardly anything is done alone, and they’ll all remember who helped. Say who did what."
       },
       {
         "id": "sowhat",
         "they": "Does it matter who said it?",
-        "you": "Not to the idea. It does to my review."
+        "you": "Not to the idea. It does to my review.",
+        "slip": "I guess not. Forget it.",
+        "why": "It matters in March, when somebody writes your review. Say so, lightly."
       },
       {
         "id": "always",
         "they": "You’re too sensitive.",
-        "you": "Maybe. I’d still like my name on my work."
+        "you": "Maybe. I’d still like my name on my work.",
+        "slip": "I am not!",
+        "why": "That’s the argument they’d like to have. Stay with your name on your work."
       },
       {
         "id": "boss",
         "they": "(Your boss says “Great idea, Dan!”)",
-        "you": "It is. I’ll send you the version I wrote on {Tuesday}, it has the costs in it."
+        "you": "It is. I’ll send you the version I wrote on {Tuesday}, it has the costs in it.",
+        "slip": "(You look at the table.)",
+        "why": "Your boss just learned the wrong thing. One friendly fact fixes it."
       },
       {
         "id": "sorry",
         "they": "You’re right. Sorry.",
         "you": "Thank you. We’re good.",
-        "note": "And mean it. Then say something nice about their part, out loud."
+        "note": "And mean it. Then say something nice about their part, out loud.",
+        "slip": "It’s fine. It just really hurt, because…",
+        "why": "They said it. Take it, and be done."
       }
     ],
     "bring": [
@@ -1809,33 +1947,45 @@
       {
         "id": "guess",
         "they": "Just give me a guess.",
-        "you": "Between {eight} and {twelve} percent. It’s a guess, so please don’t write it down yet."
+        "you": "Between {eight} and {twelve} percent. It’s a guess, so please don’t write it down yet.",
+        "slip": "I’d really rather not guess.",
+        "why": "They need something to stand on. Give a range, and call it a guess."
       },
       {
         "id": "surprised",
         "they": "I’m surprised you don’t know that.",
-        "you": "Fair. You’ll have it by {three}, and it’ll be on page one next time."
+        "you": "Fair. You’ll have it by {three}, and it’ll be on page one next time.",
+        "slip": "I just started on this last month.",
+        "why": "It’s a reason, and it helps nobody. Give them the hour."
       },
       {
         "id": "prove",
         "they": "How do you know that’s right?",
-        "you": "{Finance} checked it on {Friday}. I’ll send you where it comes from."
+        "you": "{Finance} checked it on {Friday}. I’ll send you where it comes from.",
+        "slip": "Because I checked it.",
+        "why": "“Trust me” is a hard sell to a stranger. Say who checked, and when."
       },
       {
         "id": "repeat",
         "they": "(You didn’t catch it.)",
-        "you": "Sorry, could you say that once more? I want to get it right."
+        "you": "Sorry, could you say that once more? I want to get it right.",
+        "slip": "(You nod, and answer what you think it was.)",
+        "why": "You may answer beautifully, and to the wrong question. Ask them to say it again."
       },
       {
         "id": "five",
         "they": "(Three questions at once.)",
-        "you": "Let me take {the cost} first, because the other two depend on it."
+        "you": "Let me take {the cost} first, because the other two depend on it.",
+        "slip": "(You answer all three at once.)",
+        "why": "They’ll remember none of them. Take the one the others hang on."
       },
       {
         "id": "wrong",
         "they": "(You gave a wrong number earlier.)",
         "you": "I need to fix something I said. It’s {nine percent}, not {six}. The plan doesn’t change.",
-        "note": "Do it before the meeting ends. It gets heavier every hour."
+        "note": "Do it before the meeting ends. It gets heavier every hour.",
+        "slip": "(You hope nobody noticed.)",
+        "why": "Somebody will, on their way home. Fix it now, while it’s small."
       }
     ],
     "bring": [
@@ -1976,32 +2126,44 @@
       {
         "id": "data",
         "they": "We need more data.",
-        "you": "Which number would change your answer? If there isn’t one, we can decide now."
+        "you": "Which number would change your answer? If there isn’t one, we can decide now.",
+        "slip": "Okay, let’s meet again when we have it.",
+        "why": "You’ll meet four more times. Ask which number would change anything."
       },
       {
         "id": "who",
         "they": "(Nobody says who decides.)",
-        "you": "Who makes the call on this one? Is it you, {Karen}?"
+        "you": "Who makes the call on this one? Is it you, {Karen}?",
+        "slip": "So, what does everybody think?",
+        "why": "Everybody will tell you. Ask who makes the call."
       },
       {
         "id": "offline",
         "they": "Let’s take it offline.",
-        "you": "Okay. Who with who, and by when? I’ll write it down."
+        "you": "Okay. Who with who, and by when? I’ll write it down.",
+        "slip": "Sounds good.",
+        "why": "Offline is where decisions go to die. Get two names and a day."
       },
       {
         "id": "boss",
         "they": "We should check with the boss first.",
-        "you": "Let’s write the two lines we’d send, right now. I’ll send them before we leave the room."
+        "you": "Let’s write the two lines we’d send, right now. I’ll send them before we leave the room.",
+        "slip": "Good idea. Let’s do that.",
+        "why": "Who will, and with what words? Write it before you all stand up."
       },
       {
         "id": "other",
         "they": "While we’re here, what about the website?",
-        "you": "Good one, not today. I’ll put it on the list for {Tuesday}."
+        "you": "Good one, not today. I’ll put it on the list for {Tuesday}.",
+        "slip": "Sure, what about it?",
+        "why": "There go your twenty minutes. Give it a good home on Tuesday."
       },
       {
         "id": "later",
         "they": "Let’s sleep on it.",
-        "you": "Fine. What will we know tomorrow that we don’t know now?"
+        "you": "Fine. What will we know tomorrow that we don’t know now?",
+        "slip": "Yes, let’s all think about it.",
+        "why": "Nobody will think about it. Ask what will be different tomorrow."
       }
     ],
     "bring": [
@@ -2142,40 +2304,54 @@
       {
         "id": "fair",
         "they": "That’s not fair.",
-        "you": "Tell me what I’m missing."
+        "you": "Tell me what I’m missing.",
+        "slip": "I think it’s very fair.",
+        "why": "Now it’s a court case. Ask what you’re missing, and mean it."
       },
       {
         "id": "never",
         "they": "You never told me that.",
-        "you": "Then I’m telling you now, and that part’s on me. Here’s what I need."
+        "you": "Then I’m telling you now, and that part’s on me. Here’s what I need.",
+        "slip": "I’m sure I mentioned it.",
+        "why": "You can both be sure all afternoon. Say it now, clearly."
       },
       {
         "id": "everybody",
         "they": "Everybody does it.",
-        "you": "Right now it’s just you and me. What can you do by {Thursday}?"
+        "you": "Right now it’s just you and me. What can you do by {Thursday}?",
+        "slip": "Who else does it?",
+        "why": "You’ll get three names and no change. Stay with the two of you."
       },
       {
         "id": "fine",
         "they": "Fine.",
-        "you": "I want to be sure I said it right. What did you hear?"
+        "you": "I want to be sure I said it right. What did you hear?",
+        "slip": "Great. Glad we talked.",
+        "why": "“Fine” often means they stopped listening. Ask what they heard."
       },
       {
         "id": "upset",
         "they": "(They get upset.)",
         "you": "Take a minute. We’ve got time.",
-        "note": "Then wait. Don’t take it back to make the room feel better."
+        "note": "Then wait. Don’t take it back to make the room feel better.",
+        "slip": "It’s really not a big deal. Forget I said it.",
+        "why": "It was kind, and now they don’t know what’s true. Wait with them."
       },
       {
         "id": "home",
         "they": "It’s been a hard time at home.",
         "you": "I’m sorry. Thank you for telling me. What would help this week?",
-        "note": "Don’t ask for details. If it’s serious, HR can tell them what help there is."
+        "note": "Don’t ask for details. If it’s serious, HR can tell them what help there is.",
+        "slip": "Oh no. What happened?",
+        "why": "You meant well. It isn’t yours to ask. Offer help with the week."
       },
       {
         "id": "trouble",
         "they": "Am I in trouble?",
         "you": "I’m telling you because I think you can fix it.",
-        "note": "Say it only if it’s true. If it’s more serious than that, talk to HR before this talk, not after."
+        "note": "Say it only if it’s true. If it’s more serious than that, talk to HR before this talk, not after.",
+        "slip": "No, no, not at all!",
+        "why": "If that’s not certain, don’t promise it. Say why you’re telling them."
       }
     ],
     "bring": [
@@ -2318,33 +2494,45 @@
       {
         "id": "busy",
         "they": "I’m really swamped.",
-        "you": "I believe you. What could I take off, so this one gets done by {Tuesday}?"
+        "you": "I believe you. What could I take off, so this one gets done by {Tuesday}?",
+        "slip": "We’re all busy.",
+        "why": "True, and now you’re comparing bags. Ask what could come off."
       },
       {
         "id": "sorry",
         "they": "Sorry, sorry. I’ll get to it.",
         "you": "Thanks. What day can I count on?",
-        "note": "“I’ll get to it” isn’t a day. Wait for the day."
+        "note": "“I’ll get to it” isn’t a day. Wait for the day.",
+        "slip": "No worries!",
+        "why": "You were kind, and you still have no day. Ask for one."
       },
       {
         "id": "mine",
         "they": "That’s not really my part.",
-        "you": "Okay, then we both thought it was somebody else’s. Whose name should be on it?"
+        "you": "Okay, then we both thought it was somebody else’s. Whose name should be on it?",
+        "slip": "Yes it is. Read the email.",
+        "why": "Maybe the email says so. You need the work, not the win."
       },
       {
         "id": "boss",
         "they": "Are you going to tell Karen?",
-        "you": "Only if the date moves. I’d much rather tell her we’re done."
+        "you": "Only if the date moves. I’d much rather tell her we’re done.",
+        "slip": "I might have to.",
+        "why": "Now they’ll be careful with you instead of quick. Say when you would, and that you’d rather not."
       },
       {
         "id": "you",
         "they": "You could have asked me earlier.",
-        "you": "True. I’m asking now. What works?"
+        "you": "True. I’m asking now. What works?",
+        "slip": "I did ask you. Twice.",
+        "why": "You can win that one and still not have the file. Ask what works now."
       },
       {
         "id": "again",
         "they": "(They promise, and it’s late again.)",
-        "you": "It didn’t come {Tuesday}. I have to tell {Karen} today that the date moves. Want to do it together?"
+        "you": "It didn’t come {Tuesday}. I have to tell {Karen} today that the date moves. Want to do it together?",
+        "slip": "(You do it yourself at eleven at night.)",
+        "why": "Now it’s your job, and nobody knows. Tell them you have to move the date."
       }
     ],
     "bring": [
@@ -2486,33 +2674,45 @@
       {
         "id": "favor",
         "they": "Come on, it’s me. Can I skip this one?",
-        "you": "It’s you, and I need it too. {Friday}, like everybody."
+        "you": "It’s you, and I need it too. {Friday}, like everybody.",
+        "slip": "Okay, just this once.",
+        "why": "Everybody will know by lunch. Same date for friends."
       },
       {
         "id": "before",
         "they": "We’ve always done it this way.",
-        "you": "Tell me why it started. If the reason’s still there, we keep it."
+        "you": "Tell me why it started. If the reason’s still there, we keep it.",
+        "slip": "Well, things are going to change now.",
+        "why": "You just lost the room for the summer. Ask why it started."
       },
       {
         "id": "test",
         "they": "So you’re the boss now, huh?",
-        "you": "Looks like it. Coffee’s still on me. {The report} is still {Thursday}."
+        "you": "Looks like it. Coffee’s still on me. {The report} is still {Thursday}.",
+        "slip": "Yes, I am. Is that a problem?",
+        "why": "It was half a joke. Answer the half that was."
       },
       {
         "id": "job",
         "they": "I should have gotten that job.",
-        "you": "I understand. I’d like to help you get the next one. What would you want to own this quarter?"
+        "you": "I understand. I’d like to help you get the next one. What would you want to own this quarter?",
+        "slip": "It wasn’t my decision.",
+        "why": "It’s true, and it leaves them alone with it. Ask what they’d want next."
       },
       {
         "id": "alone",
         "they": "(Everybody goes quiet when you walk in.)",
         "you": "Don’t stop for me. I just came to say {Friday’s} lunch is on.",
-        "note": "It passes. Don’t take it home."
+        "note": "It passes. Don’t take it home.",
+        "slip": "What? What were you talking about?",
+        "why": "About you, probably, and it’s fine. Be normal, and leave."
       },
       {
         "id": "gossip",
         "they": "Between us, what’s going to happen with Mike?",
-        "you": "I can’t talk about that one anymore. How’s {the launch} going?"
+        "you": "I can’t talk about that one anymore. How’s {the launch} going?",
+        "slip": "I really shouldn’t say, but…",
+        "why": "You’ve just told them you can be opened. Change the subject, warmly."
       }
     ],
     "bring": [
@@ -2654,32 +2854,44 @@
       {
         "id": "now",
         "they": "I don’t have time to talk.",
-        "you": "Two minutes, then. Or {four o’clock}. I’d rather not do it by email."
+        "you": "Two minutes, then. Or {four o’clock}. I’d rather not do it by email.",
+        "slip": "Fine. Then read my email again.",
+        "why": "Now it’s longer and colder. Offer two minutes, or a time."
       },
       {
         "id": "fault",
         "they": "You’re the one who changed the plan.",
-        "you": "I did change it, on {Monday}, and I should have told you. What do we need to do now?"
+        "you": "I did change it, on {Monday}, and I should have told you. What do we need to do now?",
+        "slip": "That’s not true. Look at Monday’s message.",
+        "why": "You’ll both be scrolling until six. Own your piece, and move on."
       },
       {
         "id": "tone",
         "they": "I didn’t mean it like that.",
-        "you": "I thought so. Same here. So, {Thursday} for the file?"
+        "you": "I thought so. Same here. So, {Thursday} for the file?",
+        "slip": "Well, that’s how it sounded.",
+        "why": "They held out a hand. Take it."
       },
       {
         "id": "written",
         "they": "Just put it in an email.",
-        "you": "I will, right after. I want to make sure I’ve got your side first."
+        "you": "I will, right after. I want to make sure I’ve got your side first.",
+        "slip": "Okay, I’ll write it all down.",
+        "why": "That’s how it got here. Say it first, write it after."
       },
       {
         "id": "boss",
         "they": "(Their boss joins in.)",
-        "you": "Thanks for stepping in. {Mark} and I are talking at {two}. You’ll have one answer from both of us today."
+        "you": "Thanks for stepping in. {Mark} and I are talking at {two}. You’ll have one answer from both of us today.",
+        "slip": "Thank you! Finally somebody who can see it.",
+        "why": "You just called a judge. Show them you two have it."
       },
       {
         "id": "no",
         "they": "(They don’t pick up.)",
-        "you": "Hi, it’s {Priya}. No emergency. I think we got crossed on {the file}, and I’d like to fix it. Call me when you can."
+        "you": "Hi, it’s {Priya}. No emergency. I think we got crossed on {the file}, and I’d like to fix it. Call me when you can.",
+        "slip": "(You send another long email.)",
+        "why": "A voice does what six paragraphs can’t. Leave one."
       }
     ],
     "bring": [
@@ -2822,44 +3034,60 @@
       {
         "id": "trips",
         "they": "Any trips coming up?",
-        "you": "We’re trying {Yosemite in May}. First time in a tent, so wish us luck. How about you?"
+        "you": "We’re trying {Yosemite in May}. First time in a tent, so wish us luck. How about you?",
+        "slip": "No, just working.",
+        "why": "End of conversation. Give them one small thing to ask about."
       },
       {
         "id": "drink",
         "they": "What are you drinking?",
         "you": "{Sparkling water} for me, please. What are you having?",
-        "note": "No reason needed. Nobody asks twice."
+        "note": "No reason needed. Nobody asks twice.",
+        "slip": "I don’t drink, because…",
+        "why": "You don’t owe anybody a reason. Name your drink, and ask about theirs."
       },
       {
         "id": "from",
         "they": "Are you from around here?",
-        "you": "{Irvine} now, {Pune} before that. How about you?"
+        "you": "{Irvine} now, {Pune} before that. How about you?",
+        "slip": "It’s a long story. Originally I’m from…",
+        "why": "Short is warmer. Two places, then a question back."
       },
       {
         "id": "do",
         "they": "So what do you do, exactly?",
-        "you": "I make sure {your order shows up on Tuesday}. What does a bad Tuesday look like for you?"
+        "you": "I make sure {your order shows up on Tuesday}. What does a bad Tuesday look like for you?",
+        "slip": "I’m a Senior Manager for Cross-Regional Operations.",
+        "why": "That’s a badge, not an answer. Tell them what goes right because of you."
       },
       {
         "id": "cheaper",
         "they": "Your competitor is cheaper.",
-        "you": "They are. What would you want to see from us that they don’t do?"
+        "you": "They are. What would you want to see from us that they don’t do?",
+        "slip": "You get what you pay for.",
+        "why": "It’s a little insult for whoever was thinking about it. Ask what they’d want to see."
       },
       {
         "id": "politics",
         "they": "So what do you think about the election?",
-        "you": "I stay out of that one at dinner. What’s good for dessert here?"
+        "you": "I stay out of that one at dinner. What’s good for dessert here?",
+        "slip": "Well, since you ask…",
+        "why": "Half the table will like you less by dessert. Step around it with a smile."
       },
       {
         "id": "quiet",
         "they": "(It goes quiet.)",
-        "you": "What’s the best meal you’ve had this year?"
+        "you": "What’s the best meal you’ve had this year?",
+        "slip": "So, about the contract…",
+        "why": "Quiet makes everybody reach for work. Reach for food instead."
       },
       {
         "id": "check",
         "they": "(The check comes.)",
         "you": "{This one’s ours}.",
-        "note": "If you’re the guest, say thank you once and mean it. Don’t fight for the check."
+        "note": "If you’re the guest, say thank you once and mean it. Don’t fight for the check.",
+        "slip": "No, no, please, I insist!",
+        "why": "One offer is manners. Three is a wrestling match. If you’re the host, take it early."
       }
     ],
     "bring": [
@@ -3001,38 +3229,52 @@
       {
         "id": "shouting",
         "they": "This is unacceptable!",
-        "you": "You’re right. Tell me what it did to you this week, so I fix the right thing."
+        "you": "You’re right. Tell me what it did to you this week, so I fix the right thing.",
+        "slip": "Please calm down.",
+        "why": "Nobody ever has, from hearing that. Ask what it did to their week."
       },
       {
         "id": "again",
         "they": "This is the third time!",
-        "you": "It is. So I’m not going to tell you it won’t happen again. I’m going to tell you what we changed."
+        "you": "It is. So I’m not going to tell you it won’t happen again. I’m going to tell you what we changed.",
+        "slip": "It won’t happen again, I promise.",
+        "why": "They’ve heard that twice. Tell them what’s different now."
       },
       {
         "id": "when",
         "they": "When will it be fixed?",
-        "you": "I’ll know at {two}. You’ll have a call from me at {two fifteen}, whatever the answer is."
+        "you": "I’ll know at {two}. You’ll have a call from me at {two fifteen}, whatever the answer is.",
+        "slip": "It should be fixed by tonight.",
+        "why": "“Should” sounds like a promise until tonight. Promise the call instead."
       },
       {
         "id": "discount",
         "they": "I want twenty percent off.",
-        "you": "I can’t do {twenty}. I can do {five}, if we go to {two years}. Would that help?"
+        "you": "I can’t do {twenty}. I can do {five}, if we go to {two years}. Would that help?",
+        "slip": "Let me see what I can do.",
+        "why": "They heard yes, and they’re already spending it. Give your number, and what you want for it."
       },
       {
         "id": "cheaper",
         "they": "Your competitor is thirty percent less.",
-        "you": "They may be. Is it the same thing? Let’s put them side by side for ten minutes."
+        "you": "They may be. Is it the same thing? Let’s put them side by side for ten minutes.",
+        "slip": "Then maybe you should go with them.",
+        "why": "It feels wonderful for about a minute. Put the two side by side."
       },
       {
         "id": "money",
         "they": "Who’s going to pay for this?",
         "you": "Fair question, and I don’t want to answer it wrong. I’ll take it to {my boss} today and call you by {five}.",
-        "note": "Don’t promise money, and don’t say who’s at fault, before you’ve asked on your side."
+        "note": "Don’t promise money, and don’t say who’s at fault, before you’ve asked on your side.",
+        "slip": "Don’t worry, we’ll cover it.",
+        "why": "You may have just spent money that isn’t yours. Say when you’ll know."
       },
       {
         "id": "boss",
         "they": "I want to talk to your boss.",
-        "you": "Of course. I’ll set it up today. Can I tell her what you need, so you don’t have to say it twice?"
+        "you": "Of course. I’ll set it up today. Can I tell her what you need, so you don’t have to say it twice?",
+        "slip": "I can handle this myself.",
+        "why": "You probably can. Now it looks like you’re hiding something. Set it up, and stay in it."
       }
     ],
     "bring": [
@@ -3175,45 +3417,61 @@
       {
         "id": "we",
         "they": "You keep saying “we.” What did you do?",
-        "you": "Good catch. I {built the model and ran the pilot}. Two others {trained the stores}."
+        "you": "Good catch. I {built the model and ran the pilot}. Two others {trained the stores}.",
+        "slip": "Well, it was really a team effort.",
+        "why": "Lovely, and they still don’t know what you did. Say your part, then theirs."
       },
       {
         "id": "example",
         "they": "Give me an example.",
-        "you": "{Last spring} we had {four hundred returns waiting}. I {moved two people to mornings}. {Three weeks} later it was zero."
+        "you": "{Last spring} we had {four hundred returns waiting}. I {moved two people to mornings}. {Three weeks} later it was zero.",
+        "slip": "I do that every day, really.",
+        "why": "Every day is nobody’s story. Pick one day."
       },
       {
         "id": "salary",
         "they": "What are you making now?",
         "you": "I’d rather talk about this job. What’s the range for it?",
-        "note": "If they ask what you want, give a range you’ve looked up, with your number at the bottom of it."
+        "note": "If they ask what you want, give a range you’ve looked up, with your number at the bottom of it.",
+        "slip": "I’m making ninety-five now.",
+        "why": "That number becomes their starting point. Ask for the range first."
       },
       {
         "id": "fit",
         "they": "You haven’t done this in the US before.",
-        "you": "True. I’ve done it with {three countries and two time zones}. What would you need to see in the first month?"
+        "you": "True. I’ve done it with {three countries and two time zones}. What would you need to see in the first month?",
+        "slip": "No, but I’m a fast learner.",
+        "why": "So is everybody who sits in that chair. Tell them what you’ve done that’s close."
       },
       {
         "id": "kids",
         "they": "Do you have kids?",
         "you": "I can do the hours this job needs. What does a busy week look like here?",
-        "note": "Friendly or not, you don’t have to answer that one."
+        "note": "Friendly or not, you don’t have to answer that one.",
+        "slip": "Yes, two. But my mother helps a lot!",
+        "why": "You just argued a case nobody should have opened. Talk about the job."
       },
       {
         "id": "repeat",
         "they": "(You didn’t get the question.)",
-        "you": "Let me make sure I’ve got it. Are you asking {how I’d do it}, or {when I did it}?"
+        "you": "Let me make sure I’ve got it. Are you asking {how I’d do it}, or {when I did it}?",
+        "slip": "(You answer what you think they asked.)",
+        "why": "Asking takes three seconds. A great answer to the wrong question takes three minutes."
       },
       {
         "id": "quiet",
         "they": "(They write, and nobody talks.)",
         "you": "",
-        "note": "Leave it. You answered. Don’t add a worse ending to a good story."
+        "note": "Leave it. You answered. Don’t add a worse ending to a good story.",
+        "slip": "And also, um, I’m very organized.",
+        "why": "You had a good ending, and then you kept going. Let them write."
       },
       {
         "id": "questions",
         "they": "Do you have any questions for us?",
-        "you": "Two. What would make you say in a year, “good thing we hired them”? And what happens next?"
+        "you": "Two. What would make you say in a year, “good thing we hired them”? And what happens next?",
+        "slip": "No, you’ve answered everything.",
+        "why": "It sounds like you don’t mind either way. Ask two."
       }
     ],
     "bring": [
@@ -3356,39 +3614,53 @@
         "id": "fine",
         "they": "Just settle in, take your time.",
         "you": "Thank you. What would a good first month look like to you?",
-        "note": "They mean the kindness. They also have something in mind. Ask."
+        "note": "They mean the kindness. They also have something in mind. Ask.",
+        "slip": "Thanks, I will!",
+        "why": "They have something in mind, and you won’t hear it till March. Ask what good looks like."
       },
       {
         "id": "ask",
         "they": "How are you finding it so far?",
-        "you": "Good. People have been kind. I’m still working out {who decides on orders}. Who should I ask?"
+        "you": "Good. People have been kind. I’m still working out {who decides on orders}. Who should I ask?",
+        "slip": "It’s great. Everything’s great.",
+        "why": "It’s polite, and they can’t help you with it. Give them one thing."
       },
       {
         "id": "lunch",
         "they": "We’re going for lunch.",
         "you": "I’d love to come.",
-        "note": "Whatever you had planned. The first weeks are for lunch."
+        "note": "Whatever you had planned. The first weeks are for lunch.",
+        "slip": "Thanks, I’m okay. I’ve got a lot to do.",
+        "why": "They’ll ask twice more, and then they’ll stop. Go."
       },
       {
         "id": "name",
         "they": "(You forgot their name.)",
-        "you": "I’ve met {forty people} since {Monday}. Tell me your name once more?"
+        "you": "I’ve met {forty people} since {Monday}. Tell me your name once more?",
+        "slip": "Hey… you!",
+        "why": "You’ll be doing that until Christmas. Ask now. Now it’s free."
       },
       {
         "id": "old",
         "they": "That’s not how we do it here.",
         "you": "Good to know. How did it end up that way?",
-        "note": "Count how often you say “at my last company.” Then stop."
+        "note": "Count how often you say “at my last company.” Then stop.",
+        "slip": "At my last company, we did it another way.",
+        "why": "It may well be better. First ask how it ended up here."
       },
       {
         "id": "who",
         "they": "Who are you again?",
-        "you": "{Ravi}. I started {Monday}, I look after {returns}. What do you do here?"
+        "you": "{Ravi}. I started {Monday}, I look after {returns}. What do you do here?",
+        "slip": "Oh, I’m nobody, I just started.",
+        "why": "You’re somebody who looks after something. Say that, and ask back."
       },
       {
         "id": "boss",
         "they": "Do you have any questions?",
-        "you": "One. Who here should I get to know that I wouldn’t think of?"
+        "you": "One. Who here should I get to know that I wouldn’t think of?",
+        "slip": "Not yet, I’m still settling in.",
+        "why": "You’d get a name out of it. One question is enough."
       }
     ],
     "bring": [

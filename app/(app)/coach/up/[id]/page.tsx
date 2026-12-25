@@ -1,4 +1,4 @@
-import { COACH_NEXT } from "@/components/coach/next";
+import { COACH } from "@/components/coach/nav";
 import { MomentView } from "@/components/coach/MomentView";
 import { Page } from "@/components/shell/Page";
 import { SubNav } from "@/components/shell/SubNav";
@@ -12,7 +12,7 @@ export const generateMetadata = async ({ params }: Props) => ({ title: momentOf(
 export default async function MomentScreen({ params }: Props) {
   return (
     <Page title="Coach">
-      <SubNav label="Coach" items={COACH_NEXT} at="/coach/up" />
+      <SubNav label="Coach" items={COACH} at="/coach" />
       <MomentView id={(await params).id} />
     </Page>
   );

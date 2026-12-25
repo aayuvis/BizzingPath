@@ -9,6 +9,7 @@ import { CheckpointScale } from "@/components/lesson/LessonPlayer";
 import { CheckDue } from "@/components/check/CheckCard";
 import { AccentCard } from "@/components/accent/AccentCard";
 import { CultureCard } from "@/components/culture/CultureCard";
+import { NextMoment } from "@/components/coach/NextMoment";
 import { FeedHero } from "@/components/feed/FeedHero";
 import { NoteCard } from "@/components/founders/NotesView";
 import { PresencePanel } from "@/components/presence/PresenceMap";
@@ -75,6 +76,7 @@ export function TodayView({ photo, film, films }: { photo: ReactNode; film: Reac
   return (
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1.25fr_1fr] lg:items-start">
       <div className="flex min-w-0 flex-col gap-4">
+        <NextMoment />
         <FeedHero path={path} day={day} films={films} />
 
         <section className="relative isolate flex min-h-[300px] flex-col justify-end overflow-hidden rounded-card bg-surface p-5 lg:p-7">

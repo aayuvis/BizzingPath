@@ -1,6 +1,8 @@
-/** Coach, "Coming up": a hard talk on a real day. The words are in data/coach/moments.json, every one a draft until the owner has read it. */
+/** Coach, "Coming up": a hard talk on a real day. The words are in data/coach/moments.json. */
 import { z } from "zod";
+import chat from "@/data/coach/chat.json";
 import raw from "@/data/coach/moments.json";
+import type { Voice } from "@/lib/speech/clips";
 import type { Lens } from "@/lib/content/schemas";
 
 const t = z.string().min(2);
@@ -13,8 +15,8 @@ export const Moments = z.array(z.strictObject({
   start: z.strictObject({ q: t, opts: z.array(z.strictObject({ id: t, label: t, say: line.min(20), note: t.optional() })).length(4) }),
   /** The second tap picks the advice, and which replies come first. */
   worry: z.strictObject({ q: t, opts: z.array(z.strictObject({ id: t, label: t, tip: t, first: z.array(t).length(2) })).length(4) }),
-  /** What they may say, and your answer. No words: there is nothing to say, and the note says what to do. */
-  replies: z.array(z.strictObject({ id: t, they: t, you: line, note: t.optional() }).refine((r) => r.you || r.note, "a reply needs words or a note")).min(6),
+  /** What they may say, and your answer; the answer most of us would give, and how it's taken. No words: there is nothing to say, and the note says what to do. */
+  replies: z.array(z.strictObject({ id: t, they: t, you: line, note: t.optional(), slip: t, why: t }).refine((r) => r.you || r.note, "a reply needs words or a note")).min(6),
   bring: z.array(t).length(3), avoid: z.array(t).length(3),
   /** What to have in hand when you walk out. */
   leave: t,
@@ -64,11 +66,32 @@ export function homeLine(c: { columns: string[]; rows: string[][] }, row: number
   const r = c.rows[row];
   return r && [c.columns[0] === "Situation" ? 1 : 0, r.length - 1].map((i) => [c.columns[i], r[i]]);
 }
+/** What the coach says between the lines. */
+export const CHAT = chat;
+/** The two answers to pick from; the good one has no favorite place. */
+export function choices(r: Moment["replies"][number], at: number): { text: string; right: boolean }[] {
+  const two = [{ text: r.you || CHAT.quiet, right: true }, { text: r.slip, right: false }];
+  return (r.they.length + at) % 2 ? two : two.reverse();
+}
 /** The line in pieces: [text, is it yours to swap?]. */
 export const parts = (s: string) => s.split(/[{}]/).map((x, i) => [x, i % 2 === 1] as const).filter(([x]) => x);
 export const spoken = (s: string) => s.replace(/[{}]/g, "");
 /** (Somebody talks over you.) happens; it isn't said. */
 export const isScene = (they: string) => they.startsWith("(");
+
+/** You never sound like the person in front of you. */
+export const yourVoice = (m: Moment): Voice => (m.face === "face-f3" ? "face-m2" : "face-f3");
+/** One exchange, out loud: them in their own voice, then you. */
+export const saidIn = (m: Moment, r: Moment["replies"][number]): { text: string; voice: Voice }[] => [
+  ...(isScene(r.they) ? [] : [{ text: r.they, voice: m.face as Voice }]),
+  ...(r.you ? [{ text: spoken(r.you), voice: yourVoice(m) }] : []),
+];
+/** What Coach reads aloud (tools/voice/clips.ts records the same). */
+export const momentClips = (): { text: string; voice: Voice }[] => MOMENTS.flatMap((m) => [
+  ...m.start.opts.map((o) => ({ text: spoken(o.say), voice: yourVoice(m) })),
+  ...m.replies.flatMap((r) => saidIn(m, r)),
+  ...(m.book ? [{ text: spoken(m.book), voice: yourVoice(m) }] : []),
+]);
 
 const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 export const weekday = (day: number) => DAYS[new Date(day * 86_400_000).getUTCDay()];

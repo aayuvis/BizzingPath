@@ -51,7 +51,7 @@ export const REF: Pool[] = ["ref", "avoid", "office", "sport", "flip", "push", "
 export const DECKS = {
   speak: { key: "bp_speak", out: "/accent", plan: ["better", "word", "fast", "office", "ear", "better", "chat", "word", "fast", "push", "better", "flip"] },
   watch: { key: "bp_clips", out: "/watch", plan: ["clip", "ask", "clip", "ask", "clip", "ask", "clip", "ask", "clip", "ask", "clip", "ask"] },
-  coach: { key: "bp_replies", out: "/coach", plan: ["act", "pair", "echo", "quiz", "act", "pair", "line", "quiz", "pair", "echo", "act", "quiz"] },
+  coach: { key: "bp_replies", out: "/coach/rehearsals", plan: ["act", "pair", "echo", "quiz", "act", "pair", "line", "quiz", "pair", "echo", "act", "quiz"] },
 } as const satisfies Record<string, { key: string; out: string; plan: readonly Pool[] }>;
 export type DeckId = keyof typeof DECKS;
 export const DOING: Pool[] = ["flip", "push", "pair", "word", "ask", "quiz", "ear", "echo", "act", "saying"];

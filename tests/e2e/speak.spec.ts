@@ -24,12 +24,16 @@ test("Speak: a sentence from home, fast talk, a number", async ({ page }) => {
 test("Coach: rehearsals folded by room, one opens its lesson; the old address still works", async ({ page }) => {
   await page.goto("/practice");
   await expect(page).toHaveURL(/\/coach\/?$/);
+  await expect(page.getByText("What’s coming up?")).toBeVisible();
+  await page.getByRole("navigation", { name: "Coach" }).getByRole("link", { name: "Rehearsals" }).click();
+  await expect(page).toHaveURL(/\/coach\/rehearsals\/?$/);
+  await expect(page.getByText("What’s coming up?")).toHaveCount(0);
   await page.getByText("With your boss").click();
   await page.locator("details[open] a").first().click();
   await expect(page).toHaveURL(/\/lesson\/.*at=practice/);
 });
 
-for (const [tab, deck] of [["/accent", "speak"], ["/watch", "watch"], ["/coach", "coach"]] as const)
+for (const [tab, deck] of [["/accent", "speak"], ["/watch", "watch"], ["/coach/rehearsals", "coach"]] as const)
   test(`Swipe inside ${tab}: its own twelve, and the way back`, async ({ page }) => {
     await page.goto(tab);
     await page.getByRole("link", { name: /Swipe.*12 cards/ }).click();

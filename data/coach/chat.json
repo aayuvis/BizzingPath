@@ -1,0 +1,20 @@
+{
+  "open": "What’s coming up?",
+  "which": "Which one?",
+  "when": "When is it?",
+  "line": "Good. Open with this:",
+  "swap": "Open with this, and swap the green for yours:",
+  "try": "Let’s practice. I’ll be them. You pick what to say.",
+  "right": ["Yes. That one.", "Good. Short and calm.", "That’s it.", "Right. And then stop.", "Good. They can work with that."],
+  "instead": "Try this:",
+  "more": "Want a few more?",
+  "done": "That’s everything I’d expect them to say.",
+  "carry": "Take these in with you:",
+  "home": "One thing that’s different here:",
+  "book": "No day yet? Say this to get one:",
+  "saved": "I’ll ask you how it went.",
+  "back": "What do you need?",
+  "how": "How did it go?",
+  "later": "Okay. I’ll ask again in three days.",
+  "quiet": "(Say nothing. Wait.)"
+}
