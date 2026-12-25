@@ -2,10 +2,10 @@ import type { NextConfig } from "next";
 
 /**
  * A static site, like every Bizzing app: `next build` writes out/, and
- * app/deploy.sh publishes it to gh-pages → https://aayuvis.github.io/BizzingPath/.
+ * deploy.sh publishes it to gh-pages → https://uprootersclub.com/.
  * Nothing runs on a server; the user's lens and place live on the device.
  *
- * BASE_PATH: "/BizzingPath" for Pages (deploy.sh sets it), "" for local and e2e.
+ * BASE_PATH: "" everywhere now that we have our own domain; a sub-path (e.g. "/BizzingPath") still works.
  * ADMIN_BUILD=1 adds the internal content browser (files named *.admin.tsx);
  * it is never in the published site, because the site is public.
  */

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # deploy.sh — build Uprooters Club as a static site and publish it to gh-pages,
-# served at https://aayuvis.github.io/BizzingPath/ (the family's way: Maths, India…).
+# served at https://uprootersclub.com/ (the old aayuvis.github.io/BizzingPath/ links are sent there by GitHub).
 #
 #   ./deploy.sh          build and deploy (commit and push first; tests are run by the chat before every commit)
 #   ./deploy.sh --test   run unit tests and the content check first
@@ -26,8 +26,9 @@ if [ "${1:-}" = "--test" ]; then npx vitest run && npm run content:check; fi
 rm -rf out
 # A build id per deploy: the live page offers a reload when it changes (UpdateBanner).
 export NEXT_PUBLIC_BUILD_ID="${SHA:0:7}-$(date +%s)"
-# DOMAIN=uprootersclub.com ./deploy.sh serves it at the root of our own domain. Only once it is bought and its
-# DNS points at GitHub Pages: before that, the CNAME file would take the live site down.
+# The site lives at the root of our own domain (DNS at GoDaddy points at GitHub Pages; the CNAME file claims it).
+# DOMAIN= ./deploy.sh goes back to the old address, /BizzingPath.
+DOMAIN="${DOMAIN-uprootersclub.com}"
 if [ -n "${DOMAIN:-}" ]; then BASE_PATH="" ADMIN_BUILD=0 npm run build; echo "$DOMAIN" > out/CNAME
 else BASE_PATH=/BizzingPath ADMIN_BUILD=0 npm run build; fi
 [ -d out/admin ] && { echo "REFUSING TO DEPLOY: the admin browser is in the build." >&2; exit 1; }

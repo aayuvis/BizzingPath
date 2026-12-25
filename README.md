@@ -1,6 +1,6 @@
 # Uprooters Club
 
-Formerly BizzingPath; the repository and its Pages address keep the old name until uprootersclub.com is live.
+Formerly BizzingPath; the repository keeps the old name. The app lives at uprootersclub.com.
 
 *The unwritten rules of American work nobody tells you.* A mobile-first web app that coaches
 professionals raised outside the US — India, China, Germany, Japan, South Korea — to build careers in
@@ -48,8 +48,8 @@ admin opens only in development (or with `ADMIN_OPEN=1` for a private preview).
 
 ## Live
 
-**https://aayuvis.github.io/BizzingPath/** — a static site on GitHub Pages, like every Bizzing app.
-`./deploy.sh` builds `out/` under `/BizzingPath` and publishes it to `gh-pages`. Your lens and
+**https://uprootersclub.com/** — a static site on GitHub Pages, like every Bizzing app.
+`./deploy.sh` builds `out/` for the root of uprootersclub.com and publishes it to `gh-pages`; old `/BizzingPath` links are sent on by GitHub. Your lens and
 place on the path are kept on the device. The server half (Supabase sign-in, the request-time
 admin gate) is parked in `cloud/` for the cloud release. The content browser is local-only:
 `ADMIN_BUILD=1 npm run build`, or `npm run dev`.
