@@ -139,5 +139,10 @@
  "toon-susan": ["0.6", "0.8"],
  "toon-team": ["1.6", "2.1"],
  "toon-email": ["0.9", "1.9"],
- "toon-goodbye": ["0.8", "2.6"]
+ "toon-goodbye": ["0.8", "2.6"],
+ "toon-orgchart": ["0.5", "0.10"],
+ "toon-cleanno": ["0.3", "0.4"],
+ "toon-cancel": ["1.10"],
+ "toon-skip": ["2.1", "2.2"],
+ "toon-decides": ["0.2", "3.3"]
 }

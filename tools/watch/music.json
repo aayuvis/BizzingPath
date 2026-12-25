@@ -87,6 +87,11 @@
   "speak-last": "hands"
  },
  "toons": {
+  "orgchart": "piano",
+  "cleanno": "bossa",
+  "cancel": "folk",
+  "skip": "noir",
+  "decides": "waltz",
   "door": "piano",
   "susan": "waltz",
   "team": "hands",
