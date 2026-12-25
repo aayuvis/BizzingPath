@@ -8,7 +8,7 @@ import { LENSES } from "@/lib/content/schemas";
 const uniq = (x: string[]) => expect(new Set(x).size).toBe(x.length);
 
 describe("Coach: the moments", () => {
-  it("twenty-six of them, each with its own picture and no name used twice", () => {
+  it("thirty-two of them, each with its own picture and no name used twice", () => {
     uniq(MOMENTS.map((m) => m.id));
     uniq(MOMENTS.map((m) => m.photo));
     uniq(MOMENTS.map((m) => m.name));

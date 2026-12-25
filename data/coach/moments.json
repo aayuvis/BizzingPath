@@ -1317,6 +1317,192 @@
     }
   },
   {
+    "id": "greatjob",
+    "name": "“Great job.” But was it?",
+    "short": "Your question to your boss",
+    "group": "With your boss",
+    "photo": "scene-1.6",
+    "face": "face-f3",
+    "start": {
+      "q": "What did they say?",
+      "opts": [
+        {
+          "id": "great",
+          "label": "“Great job!”",
+          "say": "Thank you! What made it work for you? I’d like to do that part again."
+        },
+        {
+          "id": "maybe",
+          "label": "“Great! Maybe think about the ending”",
+          "say": "Got it. If the ending were yours, what would you change first?"
+        },
+        {
+          "id": "interesting",
+          "label": "“Interesting”",
+          "say": "Tell me more. Is it interesting like {“let’s try it”}, or interesting like {“not this year”}?"
+        },
+        {
+          "id": "nothing",
+          "label": "Nothing at all",
+          "say": "I sent you {the plan} on {Monday}. Is it what you needed? If something’s off, I’d like to fix it this week."
+        }
+      ]
+    },
+    "worry": {
+      "q": "What worries you?",
+      "opts": [
+        {
+          "id": "fish",
+          "label": "It’ll sound like I want praise",
+          "tip": "Then ask what to change, not what was good. Nobody fishes for that.",
+          "first": [
+            "fine",
+            "small"
+          ]
+        },
+        {
+          "id": "bad",
+          "label": "It might be worse than I think",
+          "tip": "Then you’d know today, and not in your review. It’s a much cheaper day.",
+          "first": [
+            "but",
+            "honest"
+          ]
+        },
+        {
+          "id": "annoy",
+          "label": "I’ll get on their nerves",
+          "tip": "One question, after one big piece of work. That’s four or five times a year.",
+          "first": [
+            "fine",
+            "busy"
+          ]
+        },
+        {
+          "id": "read",
+          "label": "I can’t read them at all",
+          "tip": "Listen to what they do. If they use it, forward it or ask for more, it was good.",
+          "first": [
+            "but",
+            "passed"
+          ]
+        }
+      ]
+    },
+    "replies": [
+      {
+        "id": "fine",
+        "they": "No, really, it was great.",
+        "you": "Good. If you had to change one thing, what would it be?",
+        "slip": "Oh, good. Thanks!",
+        "why": "You may be right. One more question gets you the thing they were too polite to say."
+      },
+      {
+        "id": "but",
+        "they": "It’s great, but maybe a bit long.",
+        "you": "How long would you like it? {One page}?",
+        "slip": "Okay, I’ll keep it in mind.",
+        "why": "After “but” comes the message, and “maybe” often means please. Ask for the number."
+      },
+      {
+        "id": "honest",
+        "they": "Honestly? The numbers were hard to follow.",
+        "you": "Thank you, that helps. If I put {three numbers} on {the first page}, would that fix it?",
+        "slip": "They were all there, on page nine.",
+        "why": "They were, and nobody found them. Say thank you, and offer the fix."
+      },
+      {
+        "id": "small",
+        "they": "Just tiny little things.",
+        "you": "Tiny is good. Which one would you fix first?",
+        "slip": "Oh, okay, then it’s fine.",
+        "why": "“Tiny” is how people wrap something. Ask for one."
+      },
+      {
+        "id": "busy",
+        "they": "I haven’t really looked at it.",
+        "you": "No problem. The only thing I need is a yes on {page one}. Can I have it by {Thursday}?",
+        "slip": "Okay, whenever you can.",
+        "why": "It’ll sink. Tell them the one page, and the day."
+      },
+      {
+        "id": "passed",
+        "they": "I sent it on to Karen.",
+        "you": "Oh, good! Did she say anything? And is there something she’d want more of?",
+        "slip": "Is that bad?",
+        "why": "It’s the best praise there is. Find out what Karen thought."
+      },
+      {
+        "id": "awesome",
+        "they": "Awesome. Amazing. Love it.",
+        "you": "Thank you! So can we use it on {Friday}?",
+        "slip": "(You float home.)",
+        "why": "Enjoy it! And then check: will they use it? That’s the real answer."
+      }
+    ],
+    "bring": [
+      "The piece of work, open on the page you wonder about",
+      "One question that starts with “What would you change”",
+      "A pen"
+    ],
+    "avoid": [
+      "Asking “Was it okay?”",
+      "Explaining why you did it that way",
+      "Asking six people the same thing"
+    ],
+    "leave": "One thing to keep, and one thing to change.",
+    "book": "Can I get five minutes on {the plan}? I want to know what you’d change.",
+    "lesson": "1.8",
+    "home": {
+      "IN": 0,
+      "CN": 1,
+      "DE": 0,
+      "JP": 0,
+      "KR": 1,
+      "US": 1
+    },
+    "well": {
+      "q": "How did it end?",
+      "opts": [
+        {
+          "id": "real",
+          "label": "They told me something real",
+          "next": "Change it in the next one, and say so. “You told me it was long. This one’s a page.”"
+        },
+        {
+          "id": "good",
+          "label": "It really was good",
+          "next": "Keep the line they said. You’ll want it for your review."
+        },
+        {
+          "id": "used",
+          "label": "They’re going to use it",
+          "next": "Ask when, and be there if you can. That’s how people learn your name."
+        }
+      ]
+    },
+    "mixed": {
+      "q": "What happened?",
+      "opts": [
+        {
+          "id": "vague",
+          "label": "Still “great”",
+          "next": "Ask somebody who gets a lot from them: “How do you know when she’s not happy?”"
+        },
+        {
+          "id": "hurt",
+          "label": "It was worse than I thought",
+          "next": "Good that you asked now. Pick the biggest thing, fix it this week, and show it."
+        },
+        {
+          "id": "annoyed",
+          "label": "They seemed annoyed",
+          "next": "Let it go for a month. Next time ask in one line, right after they’ve used it."
+        }
+      ]
+    }
+  },
+  {
     "id": "seniors",
     "name": "Present to senior leaders",
     "short": "Your big presentation",
@@ -2223,6 +2409,192 @@
           "id": "took",
           "label": "Somebody else took it over",
           "next": "Next time open with the question and the hour. Whoever says it first runs it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "notes",
+    "name": "You always take the notes",
+    "short": "Your talk about the notes",
+    "group": "In the room",
+    "photo": "scene-U5",
+    "face": "face-m1",
+    "start": {
+      "q": "What do they keep asking you for?",
+      "opts": [
+        {
+          "id": "notes",
+          "label": "The notes",
+          "say": "I’ve taken the notes {the last four times}. {Dan}, can you take them today? I want to be in this one."
+        },
+        {
+          "id": "party",
+          "label": "Parties, cakes, gifts",
+          "say": "I loved doing {Sam’s} party. I’ve done {three} now, so somebody else gets the fun. Who’s next?"
+        },
+        {
+          "id": "new",
+          "label": "Looking after every new person",
+          "say": "I’ve started {the last five} new people, and I enjoy it. Can we share it out? I need {Mondays} for {the client work}."
+        },
+        {
+          "id": "fix",
+          "label": "All the little things",
+          "say": "I’ve got {the audit} this month, so I can’t take {the room bookings}. Who else could?"
+        }
+      ]
+    },
+    "worry": {
+      "q": "What worries you?",
+      "opts": [
+        {
+          "id": "nice",
+          "label": "I won’t be nice anymore",
+          "tip": "You can say it with a smile, and you can mean the smile. Nice people have work to do, too.",
+          "first": [
+            "good",
+            "second"
+          ]
+        },
+        {
+          "id": "petty",
+          "label": "It’s such a small thing",
+          "tip": "One time is small. Fifty times is a month of your year, and nobody puts it in your review.",
+          "first": [
+            "second",
+            "boss"
+          ]
+        },
+        {
+          "id": "bad",
+          "label": "They’ll do it badly",
+          "tip": "They might. Let them. The world will go on with a bad cake.",
+          "first": [
+            "bad",
+            "forget"
+          ]
+        },
+        {
+          "id": "only",
+          "label": "I’m the only woman, or the youngest",
+          "tip": "It’s often how it goes, and many don’t notice they do it. Say how many times. Let the number talk.",
+          "first": [
+            "good",
+            "turn"
+          ]
+        }
+      ]
+    },
+    "replies": [
+      {
+        "id": "good",
+        "they": "But you’re so good at it!",
+        "you": "Thank you. {Dan} will be too, by the third time.",
+        "slip": "Aw. Okay, fine.",
+        "why": "It’s a real compliment, and it has a job tied to its tail. Take the first, leave the second."
+      },
+      {
+        "id": "second",
+        "they": "It only takes a minute.",
+        "you": "Great, then it’s a minute for {Dan} today.",
+        "slip": "It takes a lot longer than that!",
+        "why": "True, and now you’re arguing about minutes. Hand it on, with a smile."
+      },
+      {
+        "id": "bad",
+        "they": "I’m terrible at taking notes.",
+        "you": "Three things are enough: what we decided, who, by when. You’ll be fine.",
+        "slip": "Okay, I’ll do it, then.",
+        "why": "It works every time, doesn’t it? Make it easy for them, and don’t take it back."
+      },
+      {
+        "id": "forget",
+        "they": "(Nobody answers.)",
+        "you": "Let’s go by the alphabet, then. {Alex}, you’re today. {Ben} next week.",
+        "slip": "(You pick up the pen.)",
+        "why": "They were all waiting for exactly that. Name somebody, nicely."
+      },
+      {
+        "id": "boss",
+        "they": "I’d really like you to do it.",
+        "you": "Sure, today. Can we take turns from {next week}? I keep missing half of what I came to say.",
+        "slip": "Of course.",
+        "why": "Say yes for today. And ask for turns while they still owe you one."
+      },
+      {
+        "id": "turn",
+        "they": "Why are you making this a thing?",
+        "you": "I’m not. I’ve done it {twelve} times, and I’d like us to take turns.",
+        "slip": "It’s because I’m the only woman here, isn’t it?",
+        "why": "You may be right. In that minute, a number is harder to argue with. If it goes on, take it to your boss, or HR."
+      },
+      {
+        "id": "credit",
+        "they": "Thanks for doing all this, by the way.",
+        "you": "You’re welcome. Could you mention it to {Karen}? It never shows up anywhere.",
+        "slip": "Oh, it’s nothing.",
+        "why": "It’s twelve afternoons. Let somebody with a vote hear about it."
+      }
+    ],
+    "bring": [
+      "How many times, since when",
+      "The name of who could do it next",
+      "What you’d do with the time"
+    ],
+    "avoid": [
+      "A sigh, and then doing it anyway",
+      "Doing it badly on purpose",
+      "“Why is it always me?”"
+    ],
+    "leave": "A list with names on it, and yours is only there once.",
+    "book": "Can I have two minutes before {Monday’s meeting}? It’s about who takes the notes.",
+    "lesson": "0.3",
+    "home": {
+      "IN": 3,
+      "CN": 1,
+      "DE": 3,
+      "JP": 3,
+      "KR": 2,
+      "US": 1
+    },
+    "well": {
+      "q": "How did it end?",
+      "opts": [
+        {
+          "id": "turns",
+          "label": "We take turns now",
+          "next": "Put the list where everybody sees it. When it slips, point at the list, not at anybody."
+        },
+        {
+          "id": "one",
+          "label": "Somebody took it today",
+          "next": "Thank them, and don’t fix their notes. Really. Don’t."
+        },
+        {
+          "id": "seen",
+          "label": "My boss noticed",
+          "next": "Good moment. Tell them what you’d rather spend that time on."
+        }
+      ]
+    },
+    "mixed": {
+      "q": "What happened?",
+      "opts": [
+        {
+          "id": "back",
+          "label": "It came back to me",
+          "next": "Say it before the meeting next time, to whoever runs it. “Can you ask Dan today?”"
+        },
+        {
+          "id": "yes",
+          "label": "I said yes again",
+          "next": "It’s one more time, not forever. Say now who does the next one."
+        },
+        {
+          "id": "cold",
+          "label": "Somebody made a face",
+          "next": "Let them have their face. Be friendly, be on time, and don’t pick up the pen."
         }
       ]
     }
@@ -3912,6 +4284,565 @@
     }
   },
   {
+    "id": "offer",
+    "name": "Negotiate a job offer",
+    "short": "Your offer call",
+    "group": "Your career",
+    "photo": "scene-0.3",
+    "face": "face-f2",
+    "start": {
+      "q": "Where are you?",
+      "opts": [
+        {
+          "id": "fresh",
+          "label": "They just called with a number",
+          "say": "Thank you, I’m really happy about this. Can I look at the whole thing tonight and call you {tomorrow at two}?"
+        },
+        {
+          "id": "low",
+          "label": "It’s lower than I hoped",
+          "say": "I want this job. The range I see for it here is {110 to 125}. Can we get to {120}?"
+        },
+        {
+          "id": "max",
+          "label": "They say it’s their best",
+          "say": "I hear you on the base. What could you do on {a signing bonus}, or a pay review {after six months}?"
+        },
+        {
+          "id": "two",
+          "label": "I have another offer",
+          "say": "You’re my first choice. I also have an offer at {118}. If you can match it, I’ll say yes {today}.",
+          "note": "Say this only if it’s true. They sometimes ask to see it."
+        }
+      ]
+    },
+    "worry": {
+      "q": "What worries you?",
+      "opts": [
+        {
+          "id": "lose",
+          "label": "They’ll take it back",
+          "tip": "It’s very rare over one polite question. They’ve spent weeks finding you, and they don’t want to start again.",
+          "first": [
+            "final",
+            "why"
+          ]
+        },
+        {
+          "id": "greedy",
+          "label": "I’ll look greedy",
+          "tip": "They kept a little room, because they expect you to ask. Ask once, kindly, with a number.",
+          "first": [
+            "expect",
+            "why"
+          ]
+        },
+        {
+          "id": "number",
+          "label": "I don’t know what to ask for",
+          "tip": "Look up the range tonight. Take a number near the top that you can say with a straight face.",
+          "first": [
+            "expect",
+            "fast"
+          ]
+        },
+        {
+          "id": "bad",
+          "label": "I need this job",
+          "tip": "Then ask for something small. Ten more days off, or a start date after your trip. Practice on that.",
+          "first": [
+            "fast",
+            "yes"
+          ]
+        }
+      ]
+    },
+    "replies": [
+      {
+        "id": "expect",
+        "they": "What number did you have in mind?",
+        "you": "{120}. That’s near the top of the range, and I’d like to earn it.",
+        "slip": "Whatever you think is fair.",
+        "why": "They think the first number was fair. Say yours, and then stop talking."
+      },
+      {
+        "id": "why",
+        "they": "Why should we go higher?",
+        "you": "Because I’ve already done this job. I took {returns from nine days to two}, and I’d start on yours in week one.",
+        "slip": "Well, my rent just went up.",
+        "why": "It’s true, and it’s not their problem. Talk about what they get."
+      },
+      {
+        "id": "final",
+        "they": "This is our final offer.",
+        "you": "Thank you for being straight with me. Is that just the base, or the whole package?",
+        "slip": "Oh. Okay, then yes.",
+        "why": "Final is often one line of the offer, not all of it. Ask which one."
+      },
+      {
+        "id": "fast",
+        "they": "We need an answer today.",
+        "you": "I want to say yes properly. Can you give me until {noon tomorrow}?",
+        "slip": "Okay, okay. Yes!",
+        "why": "Maybe they do. Most people will give you a night, if you ask nicely."
+      },
+      {
+        "id": "policy",
+        "they": "Everybody at this level gets the same.",
+        "you": "That sounds fair. Then is this the right level for me? I’ve been {leading a team of six}.",
+        "slip": "I understand.",
+        "why": "If the pay is fixed, the level usually isn’t. Ask about that one."
+      },
+      {
+        "id": "yes",
+        "they": "Okay, we can do that.",
+        "you": "Thank you! Could you send it to me in writing? I’ll sign as soon as I have it.",
+        "slip": "Great, I’ll resign tomorrow!",
+        "why": "Not yet. First the paper, then you read it, then you resign."
+      },
+      {
+        "id": "quiet",
+        "they": "(They go quiet after your number.)",
+        "you": "",
+        "slip": "But I could be flexible, of course!",
+        "why": "You just took money back from yourself. They were only writing it down.",
+        "note": "Say nothing. Count to five. They’re thinking, or typing."
+      }
+    ],
+    "bring": [
+      "The range for this job, from three places",
+      "Your number, and one thing besides money",
+      "One sentence on why you want this job"
+    ],
+    "avoid": [
+      "Your old salary, unless it helps you",
+      "“I need at least”",
+      "An offer you don’t really have"
+    ],
+    "leave": "The number and the start date, in writing.",
+    "lesson": "2.5",
+    "home": {
+      "IN": 0,
+      "CN": 0,
+      "DE": 0,
+      "JP": 2,
+      "KR": 1,
+      "US": 0
+    },
+    "well": {
+      "q": "How did it end?",
+      "opts": [
+        {
+          "id": "more",
+          "label": "They came up",
+          "next": "Get it in writing, read all of it, then say yes. And then tell the others no, kindly."
+        },
+        {
+          "id": "other",
+          "label": "I got something else",
+          "next": "A review in six months only counts with a date on it. Ask for that line in the letter."
+        },
+        {
+          "id": "same",
+          "label": "It stayed the same, and I’m okay",
+          "next": "Good. You asked, and they still want you. Say yes like you mean it."
+        }
+      ]
+    },
+    "mixed": {
+      "q": "What happened?",
+      "opts": [
+        {
+          "id": "no",
+          "label": "They said no to everything",
+          "next": "Look at the whole job, not only the pay. You can still say yes, and you can still say no."
+        },
+        {
+          "id": "pushed",
+          "label": "I said yes too fast",
+          "next": "If you haven’t signed, call back once. “I was so happy that I forgot to ask about one thing.”"
+        },
+        {
+          "id": "gone",
+          "label": "They took it back",
+          "next": "That’s hard, and it’s rare. Ask what happened, thank them, and call the next one on your list today."
+        }
+      ]
+    }
+  },
+  {
+    "id": "resign",
+    "name": "Resign well",
+    "short": "Your goodbye talk",
+    "group": "Your career",
+    "photo": "scene-2.9",
+    "face": "face-m2",
+    "start": {
+      "q": "Where are you going?",
+      "opts": [
+        {
+          "id": "job",
+          "label": "To a better job",
+          "say": "I wanted you to hear it from me first. I’ve taken another job, and my last day here will be {the 16th}. Thank you for a lot."
+        },
+        {
+          "id": "nothing",
+          "label": "I’m just leaving",
+          "say": "I’ve decided to leave. My last day will be {the 16th}. I’d like to use the time to hand things over well."
+        },
+        {
+          "id": "rival",
+          "label": "To a competitor",
+          "say": "I’ve taken a job at {Northfield}. You should know that today, not next week. How would you like to handle my last two weeks?"
+        },
+        {
+          "id": "hurt",
+          "label": "Away from here",
+          "say": "I’ve decided to leave, and {the 16th} is my last day. I’d like us to end this well."
+        }
+      ]
+    },
+    "worry": {
+      "q": "What worries you?",
+      "opts": [
+        {
+          "id": "angry",
+          "label": "They’ll be angry",
+          "tip": "Maybe for a day. Say it in the first minute, say it once, and let them have their moment.",
+          "first": [
+            "now",
+            "loyal"
+          ]
+        },
+        {
+          "id": "counter",
+          "label": "They’ll offer me more",
+          "tip": "Decide tonight what you’d say. Money doesn’t fix a boss, or a Sunday evening.",
+          "first": [
+            "counter",
+            "stay"
+          ]
+        },
+        {
+          "id": "truth",
+          "label": "They’ll ask me why",
+          "tip": "One true, kind reason is enough. You’re leaving. You don’t have to fix the place on your way out.",
+          "first": [
+            "why",
+            "bad"
+          ]
+        },
+        {
+          "id": "guilt",
+          "label": "I’m leaving my team alone",
+          "tip": "You’re leaving them a good list. That’s the kindest thing you can do, and they’ll be fine.",
+          "first": [
+            "loyal",
+            "finish"
+          ]
+        }
+      ]
+    },
+    "replies": [
+      {
+        "id": "why",
+        "they": "Why are you leaving?",
+        "you": "I got the chance to {run a team of my own}. I learned a lot here, and that’s part of why they asked me.",
+        "slip": "Where do I start?",
+        "why": "It would feel good for ten minutes. You may need these people for ten years."
+      },
+      {
+        "id": "counter",
+        "they": "What if we matched it?",
+        "you": "That means a lot, thank you. It isn’t about the money, and I’ve given them my word.",
+        "slip": "Really? How much?",
+        "why": "Now you’re selling yourself twice. If more money would really keep you, know that before you walk in."
+      },
+      {
+        "id": "loyal",
+        "they": "After everything we did for you?",
+        "you": "You did a lot, and I won’t forget it. I’d like to finish well. What matters most to you in these two weeks?",
+        "slip": "I did a lot for you too!",
+        "why": "You did, and now you’re counting. Say thank you, and move to the plan."
+      },
+      {
+        "id": "now",
+        "they": "This is a terrible time.",
+        "you": "I know, and I’m sorry about that. Here’s the list of {what’s open}, and who could take it.",
+        "slip": "I could stay another month or two…",
+        "why": "You came in with a date. Keep it, or you’ll be there till summer."
+      },
+      {
+        "id": "stay",
+        "they": "Can you stay until June?",
+        "you": "I can’t, they need me on {the 19th}. I can be on the phone twice in the first week, if it helps.",
+        "slip": "Let me ask them.",
+        "why": "If you want to, fine. If you don’t, say so. Give something small and exact."
+      },
+      {
+        "id": "bad",
+        "they": "Be honest. Is it me?",
+        "you": "I’ve learned from you, really. If I’d change one thing, it’d be {more time together, one on one}.",
+        "slip": "(You tell them everything.)",
+        "why": "They asked for honest, and one thing is honest. Eleven things is a bill."
+      },
+      {
+        "id": "finish",
+        "they": "Then you can go today.",
+        "you": "I understand. Can I say goodbye to the team, and who should I give {my laptop} to?",
+        "slip": "What? You can’t do that!",
+        "why": "It happens, and it’s often just a rule. Have your own things and your phone numbers ready before you go in."
+      }
+    ],
+    "bring": [
+      "The signed offer from the new place, not a promise",
+      "Your last day, and a list of what’s open",
+      "One true thank-you"
+    ],
+    "avoid": [
+      "Telling a colleague before your boss",
+      "Your list of everything that’s broken",
+      "Files that belong to the company"
+    ],
+    "leave": "Your last day, and who tells the team.",
+    "book": "Do you have fifteen minutes today? I’d like to tell you something in person.",
+    "lesson": "2.9",
+    "home": {
+      "IN": 2,
+      "CN": 1,
+      "DE": 1,
+      "JP": 3,
+      "KR": 3,
+      "US": 3
+    },
+    "well": {
+      "q": "How did it end?",
+      "opts": [
+        {
+          "id": "kind",
+          "label": "They were kind",
+          "next": "Send the letter today, three lines. Then work the last two weeks like the first two."
+        },
+        {
+          "id": "plan",
+          "label": "We have a plan",
+          "next": "Write the notes you’d have liked to get when you started. They’ll talk about it for years."
+        },
+        {
+          "id": "tears",
+          "label": "It got emotional",
+          "next": "It means you mattered to each other. Coffee in a month. Put it in the calendar."
+        }
+      ]
+    },
+    "mixed": {
+      "q": "What happened?",
+      "opts": [
+        {
+          "id": "cold",
+          "label": "They went cold",
+          "next": "Stay warm. Hand over well, thank them on the last day, and leave it there."
+        },
+        {
+          "id": "today",
+          "label": "I had to leave the same day",
+          "next": "Ask HR when your last pay comes, and what happens to your health plan. Then tell your new boss you may be free early."
+        },
+        {
+          "id": "wavering",
+          "label": "Now I’m not sure",
+          "next": "Take out the list of why you started looking. If it still holds, go."
+        }
+      ]
+    }
+  },
+  {
+    "id": "backing",
+    "name": "Ask someone senior to back you",
+    "short": "Your ask",
+    "group": "Your career",
+    "photo": "scene-U10",
+    "face": "face-m4",
+    "start": {
+      "q": "What would you like from them?",
+      "opts": [
+        {
+          "id": "name",
+          "label": "My name in the room",
+          "say": "You’ve seen my work on {the Tampa launch}. When {the director job} comes up, would you be okay putting my name forward?"
+        },
+        {
+          "id": "project",
+          "label": "A bigger project",
+          "say": "I’d like to work on {the Denver plant}. I think I can take {the supplier part} off your hands. Would you try me on it?"
+        },
+        {
+          "id": "door",
+          "label": "To meet somebody",
+          "say": "You know {Linda} well, and I’d like to learn how she {built the west team}. Would you introduce us? I’ll write the note."
+        },
+        {
+          "id": "start",
+          "label": "To get to know them first",
+          "say": "I liked what you said about {saying no to good ideas}. Could I buy you a coffee and ask how you learned that?"
+        }
+      ]
+    },
+    "worry": {
+      "q": "What worries you?",
+      "opts": [
+        {
+          "id": "bother",
+          "label": "They’re too busy for me",
+          "tip": "Ask for something that takes them two minutes. Busy people like a small, clear question.",
+          "first": [
+            "busy",
+            "what"
+          ]
+        },
+        {
+          "id": "use",
+          "label": "It feels like using them",
+          "tip": "It only does if you disappear afterwards. Tell them how it turned out. Almost nobody does.",
+          "first": [
+            "why",
+            "proof"
+          ]
+        },
+        {
+          "id": "know",
+          "label": "They hardly know me",
+          "tip": "Then don’t ask for the job. Do one useful thing for them first, and ask in a month.",
+          "first": [
+            "know",
+            "proof"
+          ]
+        },
+        {
+          "id": "boss",
+          "label": "My boss won’t like it",
+          "tip": "Tell your boss before you go. “I’m asking Karen for advice” is a normal sentence.",
+          "first": [
+            "boss",
+            "why"
+          ]
+        }
+      ]
+    },
+    "replies": [
+      {
+        "id": "busy",
+        "they": "I’m really busy this month.",
+        "you": "Of course. Fifteen minutes on {the 8th}? I’ll bring one question.",
+        "slip": "Oh, no problem, forget it!",
+        "why": "They said this month. You heard never. Offer them a day."
+      },
+      {
+        "id": "what",
+        "they": "What do you need from me?",
+        "you": "Two sentences about {the Tampa launch}, when they talk about {the director job}. I can write you the facts.",
+        "slip": "Just any advice, really.",
+        "why": "Now they have to do the thinking. Tell them the one thing."
+      },
+      {
+        "id": "why",
+        "they": "Why me?",
+        "you": "Because you’re in that room, and you’ve seen me work when {it went wrong}.",
+        "slip": "Because you’re so successful!",
+        "why": "It’s nice, and it could be anybody. Tell them what they saw you do."
+      },
+      {
+        "id": "know",
+        "they": "I don’t know your work that well.",
+        "you": "That’s fair. Can I show you {one page}? And if you like it, we talk again.",
+        "slip": "Oh, well, I’ve done a lot of things here.",
+        "why": "Don’t pour it all out. One page, one result, and let them come back to you."
+      },
+      {
+        "id": "proof",
+        "they": "Do you think you’re ready?",
+        "you": "For {most} of it, yes. I’ve done {the budget and the team}. {The board part} would be new, and I’d want help there.",
+        "slip": "I think so. I hope so.",
+        "why": "If you’re only hoping, they can’t say it for you. Tell them what’s ready and what’s new."
+      },
+      {
+        "id": "boss",
+        "they": "What does your boss say about it?",
+        "you": "I told {Dana} I was coming to see you. She thinks it’s a good idea.",
+        "slip": "I’d rather you didn’t tell her.",
+        "why": "Now they’re holding a secret. Tell your boss first, then this is easy."
+      },
+      {
+        "id": "yes",
+        "they": "Sure, I’ll put in a word.",
+        "you": "Thank you. I’ll send you three lines tonight, and I’ll tell you how it goes.",
+        "slip": "Thanks so much!",
+        "why": "A warm word with no facts gets forgotten by Friday. Hand them the three lines."
+      }
+    ],
+    "bring": [
+      "One result they saw, or one page",
+      "The exact thing you’d like them to say or do",
+      "Something you could do for them"
+    ],
+    "avoid": [
+      "Your whole career, from the beginning",
+      "“Would you be my mentor?”",
+      "Going quiet once you’ve got it"
+    ],
+    "leave": "One small yes, and the day you tell them how it went.",
+    "book": "Could I get fifteen minutes with you in the next two weeks? I have one question, and it’s a short one.",
+    "lesson": "2.2",
+    "home": {
+      "IN": 1,
+      "CN": 1,
+      "DE": 2,
+      "JP": 2,
+      "KR": 2,
+      "US": 2
+    },
+    "well": {
+      "q": "How did it end?",
+      "opts": [
+        {
+          "id": "yes",
+          "label": "They said yes",
+          "next": "Send the three lines tonight. Then tell them what happened, good or bad."
+        },
+        {
+          "id": "try",
+          "label": "They gave me something to try",
+          "next": "Do it well and early. This is the interview."
+        },
+        {
+          "id": "met",
+          "label": "They introduced me",
+          "next": "Write to the new person today, and thank the first one after you’ve met."
+        }
+      ]
+    },
+    "mixed": {
+      "q": "What happened?",
+      "opts": [
+        {
+          "id": "no",
+          "label": "They said no",
+          "next": "Ask what they’d need to see first. Then come back when you’ve done it."
+        },
+        {
+          "id": "soft",
+          "label": "They were nice and vague",
+          "next": "Ask for something smaller next time. One introduction, or one hour on one problem."
+        },
+        {
+          "id": "froze",
+          "label": "I didn’t ask",
+          "next": "You had coffee, and they know you now. Write tomorrow: “One thing I meant to ask you.”"
+        }
+      ]
+    }
+  },
+  {
     "id": "notready",
     "name": "“Not this cycle”",
     "short": "Your promotion talk",
@@ -4836,6 +5767,191 @@
           "id": "pressure",
           "label": "They got angry about it",
           "next": "Write down what was said and when. If your pay, your hours or your health is part of this, talk to HR."
+        }
+      ]
+    }
+  },
+  {
+    "id": "laidoff",
+    "name": "Laid off",
+    "short": "The day they tell you",
+    "group": "When it gets hard",
+    "photo": "scene-W2",
+    "face": "face-f1",
+    "start": {
+      "q": "Where are you now?",
+      "opts": [
+        {
+          "id": "now",
+          "label": "They’re telling me right now",
+          "say": "I need a minute with that. Can you go through it slowly? What’s my last day, and what happens with my pay and my health plan?"
+        },
+        {
+          "id": "paper",
+          "label": "They want me to sign",
+          "say": "I’d like to read this at home, and have somebody look at it with me. By what day do you need it back?"
+        },
+        {
+          "id": "after",
+          "label": "It already happened",
+          "say": "I was let go on {Tuesday}, with {forty} others. I ran {returns for the west}. I’m looking for {the same work, somewhere bigger}."
+        },
+        {
+          "id": "telling",
+          "label": "I have to tell people",
+          "say": "Some news: my job at {Northfield} ended this week. I’m okay. If you hear of anybody who needs {a returns person}, think of me."
+        }
+      ]
+    },
+    "worry": {
+      "q": "What worries you?",
+      "opts": [
+        {
+          "id": "money",
+          "label": "The money",
+          "tip": "Tonight, write down what’s coming in and until when. Tomorrow, ask your state about unemployment pay. It’s what it’s for.",
+          "first": [
+            "sign",
+            "questions"
+          ]
+        },
+        {
+          "id": "fault",
+          "label": "I must have done something",
+          "tip": "They cut a line on a list. Your name was on that line. It isn’t a grade.",
+          "first": [
+            "why",
+            "reason"
+          ]
+        },
+        {
+          "id": "tell",
+          "label": "What do I tell everybody?",
+          "tip": "Two sentences. What happened, and what you’re looking for. Say it before you’ve polished it.",
+          "first": [
+            "family",
+            "next"
+          ]
+        },
+        {
+          "id": "clock",
+          "label": "Other things hang on this job",
+          "tip": "Then make two calls tomorrow. HR, for every date in writing. And an attorney who knows your kind of case.",
+          "first": [
+            "sign",
+            "day"
+          ]
+        }
+      ]
+    },
+    "replies": [
+      {
+        "id": "sign",
+        "they": "If you could just sign this today.",
+        "you": "I’d like to take it home first. How many days do I have?",
+        "slip": "Okay. Where do I sign?",
+        "why": "There’s often a clock on it, and it’s rarely today. What you sign may give something up. Let an attorney read it."
+      },
+      {
+        "id": "why",
+        "they": "It’s nothing personal.",
+        "you": "I understand. Will you put in writing that it was a layoff?",
+        "slip": "How can it not be personal?",
+        "why": "You’re right, it is, for you. In that room, get the thing you can use later."
+      },
+      {
+        "id": "questions",
+        "they": "Do you have any questions?",
+        "you": "Yes. My last day, my last pay, my unused days off, and my health plan. Can I get all four in writing?",
+        "slip": "No. I don’t know. No.",
+        "why": "Nobody can think in that chair. Have four words on paper: day, pay, days off, health."
+      },
+      {
+        "id": "day",
+        "they": "Your access ends at noon.",
+        "you": "Okay. Can I get my own {photos and contacts} first, and say goodbye to my team?",
+        "slip": "(You copy everything to a drive.)",
+        "why": "Take only what’s yours. The company’s files can cost you what they’re offering you."
+      },
+      {
+        "id": "family",
+        "they": "(Someone at home asks how your day was.)",
+        "you": "I lost my job today. I’m okay, and I’m a bit in shock. Can we just have dinner?",
+        "slip": "Fine. Busy.",
+        "why": "You’d carry it alone, for weeks maybe. They’ll find out, and they’d rather have been there."
+      },
+      {
+        "id": "next",
+        "they": "So, what happened at your last job?",
+        "you": "They cut {forty} of us in {March}. Before that I took {returns from nine days to two}. That’s what I’d like to do here.",
+        "slip": "Well, it’s a bit complicated…",
+        "why": "It isn’t. One sentence about the layoff, two about your work. Then stop."
+      },
+      {
+        "id": "reason",
+        "they": "Were you the only one?",
+        "you": "No, it was {the whole west team}. My old boss is happy to talk to you. Would you like her number?",
+        "slip": "I’d rather not talk about it.",
+        "why": "Fair enough, and they’ll guess. Give them one fact, and somebody to call."
+      }
+    ],
+    "bring": [
+      "Four words on paper: day, pay, days off, health",
+      "The phone numbers of ten people you like",
+      "A place to be at nine tomorrow"
+    ],
+    "avoid": [
+      "Your signature, today",
+      "Your opinion of the company, online",
+      "The company’s files"
+    ],
+    "leave": "Every date in writing, and the day the papers are due.",
+    "lesson": "2.8",
+    "home": {
+      "IN": 3,
+      "CN": 3,
+      "DE": 0,
+      "JP": 2,
+      "KR": 0,
+      "US": 2
+    },
+    "well": {
+      "q": "How did it end?",
+      "opts": [
+        {
+          "id": "time",
+          "label": "I have the papers, and some time",
+          "next": "Have an attorney read them before the day they’re due. Then ask for one thing. More weeks, or your days off paid."
+        },
+        {
+          "id": "told",
+          "label": "I told people",
+          "next": "Good. Write to five more tomorrow. Most jobs come from somebody who knew somebody."
+        },
+        {
+          "id": "calm",
+          "label": "I stayed calm",
+          "next": "You did it. Now go home early for once, and sleep."
+        }
+      ]
+    },
+    "mixed": {
+      "q": "What happened?",
+      "opts": [
+        {
+          "id": "signed",
+          "label": "I signed it there",
+          "next": "Call an attorney tomorrow, and ask if you can still change your mind. For some papers you can, for a few days."
+        },
+        {
+          "id": "broke",
+          "label": "I fell apart",
+          "next": "Anybody would. Nobody will hold it against you. If it stays dark for a while, tell your doctor. That’s a normal call too."
+        },
+        {
+          "id": "unfair",
+          "label": "I think it was about who I am",
+          "next": "Write down what makes you think so, with dates. Talk to an attorney before you sign anything."
         }
       ]
     }
