@@ -64,3 +64,27 @@ test("The styling guide: a day dresses the model, a clash is explained and mende
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
   expect(bad).toEqual([]);
 });
+
+test("Pick your style: a ready-made look goes onto the model, and two prints are talked about", async ({ page }) => {
+  const bad: string[] = [];
+  page.on("response", (r) => r.status() >= 400 && bad.push(r.url()));
+  await page.goto("/dress/guide/women");
+  const styles = page.getByRole("region", { name: "Pick your style" }), room = page.getByRole("region", { name: "Fitting room" });
+  await styles.getByRole("button", { name: "Print", exact: true }).click();
+  await styles.getByRole("button", { name: /^Try on:.*silk scarf/ }).click();
+  await expect(room.locator("[data-look]")).toHaveAttribute("data-look", /women-low-wide-trousers-loafers.*women-x-scarf/);
+  await expect(room.getByRole("heading", { name: /It works/ })).toBeVisible();
+  const tab = async (name: string) => { const t = room.getByRole("tab", { name }); if (await t.isVisible()) await t.click(); };
+  await tab("Shoes");
+  await room.getByRole("button", { name: "Leopard flats" }).click();
+  await expect(room.getByRole("heading", { name: "Two prints, one outfit." })).toBeVisible();
+  await room.getByRole("button", { name: "Take the silk scarf off" }).click();
+  await expect(room.locator("[data-look]")).not.toHaveAttribute("data-look", /scarf/);
+  await expect(room.getByRole("heading", { name: /It works/ })).toBeVisible();
+  await tab("Finish");
+  await room.getByRole("button", { name: "Burgundy handbag" }).click();
+  await expect(room.locator("[data-look]")).toHaveAttribute("data-look", /women-x-bag/);
+  for (const name of ["In color", "Soft", "Bold", "Classic"]) { await styles.getByRole("button", { name, exact: true }).click(); await expect(styles.getByRole("button", { name: /^Try on:/ })).toHaveCount(3); }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+  expect(bad).toEqual([]);
+});

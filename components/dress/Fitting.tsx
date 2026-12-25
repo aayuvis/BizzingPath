@@ -1,22 +1,23 @@
 "use client";
-/** Somebody wearing it. Two photographs on one canvas (tools/art/fitting.py): the lower half, and the upper half over it. */
+/** Somebody wearing it. Two photographs on one canvas (tools/art/fitting.py): the lower half, and the upper half over it.
+ *  A finishing touch (scarf, necklace, bag) is a third, on top. */
 import { useEffect, useState } from "react";
 import { asset } from "@/lib/base";
 import { DRESS } from "@/lib/dress/data";
-import type { Outfit, Who } from "@/lib/dress/guide";
+import type { Extra, Outfit, Who } from "@/lib/dress/guide";
 
-export const halves = (who: Who, o: Outfit): [low: string, up: string] => [
+export const halves = (who: Who, o: Outfit, extra?: Extra): string[] => [
   asset(`/dress/fit/${who}-low-${o.top?.whole ? "legs" : o.bottom!.id}-${o.shoes!.id}.webp`),
   asset(`/dress/fit/${who}-up-${o.layer?.id ?? "none"}-${o.top!.id}.webp`),
+  ...(extra ? [asset(`/dress/fit/${who}-x-${extra.id}.webp`)] : []),
 ];
 const HALF = "absolute inset-0 h-full w-full object-contain";
 
 /** Small and still: a day of the week. */
-export function Dressed({ who, on, alt }: { who: Who; on: Outfit; alt: string }) {
-  const [low, up] = halves(who, on);
+export function Dressed({ who, on, extra, alt }: { who: Who; on: Outfit; extra?: Extra; alt: string }) {
   return (
     <span role="img" aria-label={alt} className="relative block aspect-[507/1376] h-full">
-      {[low, up].map((src) => (
+      {halves(who, on, extra).map((src) => (
         // eslint-disable-next-line @next/next/no-img-element
         <img key={src} src={src} alt="" loading="lazy" className={HALF} />
       ))}
@@ -25,8 +26,8 @@ export function Dressed({ who, on, alt }: { who: Who; on: Outfit; alt: string })
 }
 
 /** The model on the floor of the room. New clothes come down over the old ones once their pictures are here. */
-export function Model({ who, on, room, alt }: { who: Who; on: Outfit; room: string; alt: string }) {
-  const next = halves(who, on).join("|");
+export function Model({ who, on, extra, room, alt }: { who: Who; on: Outfit; extra?: Extra; room: string; alt: string }) {
+  const next = halves(who, on, extra).join("|");
   const [look, setLook] = useState<{ now: string; was?: string }>({ now: next });
   useEffect(() => {
     if (next === look.now) return;

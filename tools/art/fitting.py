@@ -20,7 +20,9 @@ BASE = {
  'women': f"Make a new full-length studio photograph of the person in the attached photograph, same face, hair and build. She stands straight, square to the camera, feet a little apart, arms hanging a little away from the body so that both hands are clear of the thighs, relaxed and quietly confident, a hint of a smile. She wears a plain fitted white crew-neck T-shirt tucked in, {GREEN} straight trousers and {GREEN} plain flat shoes. Plain seamless light-grey background, soft even light. The whole body from hair to shoes in frame, filling the height, a little space above and below." + NO,
 }
 HOW = {'sweater': 'worn over it, the shirt collar out, no shirt tail showing', 'overshirt': 'worn open over it', 'navy-blazer': 'worn over it, one button closed', 'suit-jacket': 'worn over it, one button closed',
-       'cardigan': 'worn open over it', 'camel-blazer': 'worn open over it', 'black-blazer': 'worn open over it'}
+       'cardigan': 'worn open over it', 'camel-blazer': 'worn open over it', 'black-blazer': 'worn open over it', 'cobalt-blazer': 'worn open over it', 'tweed-jacket': 'worn open over it', 'suede-jacket': 'worn open over it',
+       'check-coat': 'worn over it, one button closed', 'quarter-zip': 'worn over it, the shirt collar out, the zip a little open, no shirt tail showing'}
+EXTRA = {'scarf': 'the silk scarf of photograph 2, folded and knotted softly around the neck, its ends short, on top of the T-shirt', 'necklace': 'the bold, thick gold chain necklace of photograph 2, its links as wide as a finger, around the neck, lying on the T-shirt just below the collarbone', 'bag': 'the bag of photograph 2, held by its handles in the hand on the LEFT side of the picture, hanging straight down beside the leg'}
 
 
 def job(key):
@@ -34,11 +36,12 @@ def job(key):
         if b == 'legs': return STILL + f"Take away the green trousers and shoes. The legs are in sheer natural stockings from well above the knee down to the feet, and on the feet the {NAME[w][sh]} of photograph 2. The skirt is plain, straight and {GREEN}, and its hem is a hand's width above the knee." + NO, [wear(sh)]
         belt = f" with a plain {'black' if sh == 'oxfords' else 'brown'} leather belt" if w == 'men' else ''
         return STILL + f"In place of the green trousers: the {NAME[w][b]} of photograph 2{belt}, full length, waistband visible. In place of the green shoes: the {NAME[w][sh]} of photograph 3, seen from the front on the feet. The white T-shirt stays, tucked in." + NO, [wear(b), wear(sh)]
+    if kind == 'x': return STILL + f"Add one thing and change nothing else: {EXTRA[rest[0]]}. The green trousers, green shoes and white T-shirt stay." + NO, [wear(rest[0])]
     l, t = ids((['none'] + of(w, 'layer'), of(w, 'top')))
     top = f"the {NAME[w][t]} of photograph 2"
     tail = f" The {GREEN} trousers and shoes stay exactly as they are, evenly green, no shadow colour change."
-    if t == 'dress': top, tail = top + ", worn as a dress to the knee, long sleeves", f" Below the hem of the dress the legs and shoes stay {GREEN}, as tight green stockings."
-    tuck = '' if t in ('polo', 'tee', 'striped-knit', 'dress') else ', tucked in, collar open'
+    if t.endswith('dress'): top, tail = top + ", worn as a dress to the knee, long sleeves", f" Below the hem of the dress the legs and shoes stay {GREEN}, as tight green stockings."
+    tuck = '' if t in ('polo', 'tee', 'striped-knit', 'dress', 'wrap-dress') else ', tucked in' if t in ('turtleneck', 'silk-stand') else ', tucked in, collar open'
     return STILL + f"In place of the white T-shirt: {top}{tuck}." + (f" And the {NAME[w][l]} of photograph 3, {HOW.get(l, 'worn over it')}." if l != 'none' else ' No jacket.') + tail + NO, [wear(t)] + ([wear(l)] if l != 'none' else [])
 
 
@@ -62,12 +65,12 @@ def draw(key):
 
 def every(w):
     ups = [f'{w}-up-{l}-{t}' for l in ['none'] + of(w, 'layer') for t in of(w, 'top')]
-    return [f'{w}-base'] + ups + [f'{w}-low-{b}-{s}' for b in of(w, 'bottom') + (['legs'] if w == 'women' else []) for s in of(w, 'shoes')]
+    return [f'{w}-base'] + ups + [f'{w}-low-{b}-{s}' for b in of(w, 'bottom') + (['legs'] if w == 'women' else []) for s in of(w, 'shoes')] + [f"{w}-x-{x['id']}" for x in G[w]['extras']]
 
 
 if __name__ == '__main__' and sys.argv[1] == 'draw':
     os.makedirs(RAW, exist_ok=True)
-    keys = sys.argv[2].split(',') if len(sys.argv) > 2 else [k for w in ('men', 'women') for k in every(w) if not os.path.exists(f'{RAW}/{k}.png')]
+    keys = sys.argv[2].split(',') if len(sys.argv) > 2 else [k for w in ('men', 'women') for k in every(w) if not os.path.exists(f'{ROOT}/public/dress/fit/{k}.webp') and not os.path.exists(f'{RAW}/{k}.png')]
     with cf.ThreadPoolExecutor(10) as ex:
         for wave in ([k for k in keys if k.endswith('-base')], [k for k in keys if not k.endswith('-base')]):
             for line in ex.map(draw, wave): print(line, flush=True)
@@ -104,7 +107,13 @@ def cut(models, keys):
         im, moved = register(im, base[w], kind == 'low'); a = person(im); H, W = a.shape
         hsv = cv2.cvtColor(im, cv2.COLOR_BGR2HSV); b, g, r = [im[..., i].astype(np.float32) for i in range(3)]
         over = g - np.maximum(r, b); green = np.clip((over - 26) / 38, 0, 1) * (hsv[..., 1] > 110)
-        if kind == 'up':
+        if kind == 'x':
+            # only what is new against the base photograph: the thing itself, and the hand that holds it
+            ref = cv2.GaussianBlur(base[w], (0, 0), 1.2).astype(np.float32); d = np.abs(cv2.GaussianBlur(im, (0, 0), 1.2).astype(np.float32) - ref).max(2)
+            m = (d > 26).astype(np.uint8); m = cv2.morphologyEx(cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((3, 3))), cv2.MORPH_CLOSE, np.ones((9, 9)))
+            m[:int(H * .17)] = 0; n, lab, st, _ = cv2.connectedComponentsWithStats(m); big = 1 + int(np.argmax(st[1:, 4])); m = (lab == big).astype(np.uint8)
+            a = cv2.GaussianBlur(cv2.erode(m, np.ones((3, 3))).astype(np.float32), (0, 0), .8) * (1 - green)
+        elif kind == 'up':
             dress = key.endswith('dress'); z = 9 if dress else 5; green = cv2.GaussianBlur(cv2.dilate(green.astype(np.float32), np.ones((z, z))), (0, 0), .9)
             a = a * (1 - green); by = (cv2.dilate(green, np.ones((41, 41))) > .1) & (not dress); im[..., 1] = np.where(by, np.minimum(g, (r + b) / 2 + 4), g).clip(0, 255).astype(np.uint8)  # no green light on the cloth beside it
             n, lab, st, _ = cv2.connectedComponentsWithStats((a > .4).astype(np.uint8))
@@ -130,4 +139,4 @@ def cut(models, keys):
 
 
 if __name__ == '__main__' and sys.argv[1] == 'cut':
-    cut(sys.argv[2], sys.argv[3].split(',') if len(sys.argv) > 3 else [k for w in ('men', 'women') for k in every(w) if '-base' not in k])
+    cut(sys.argv[2], sys.argv[3].split(',') if len(sys.argv) > 3 else [k for w in ('men', 'women') for k in every(w) if '-base' not in k and not os.path.exists(f'{ROOT}/public/dress/fit/{k}.webp')])
