@@ -8,12 +8,12 @@ import { LENSES } from "@/lib/content/schemas";
 const uniq = (x: string[]) => expect(new Set(x).size).toBe(x.length);
 
 describe("Coach: the moments", () => {
-  it("twenty of them, each with its own picture and no name used twice", () => {
+  it("twenty-six of them, each with its own picture and no name used twice", () => {
     uniq(MOMENTS.map((m) => m.id));
     uniq(MOMENTS.map((m) => m.photo));
     uniq(MOMENTS.map((m) => m.name));
     uniq(MOMENTS.map((m) => m.short));
-    expect(GROUPS).toHaveLength(5);
+    expect(GROUPS).toHaveLength(6);
     for (const m of MOMENTS) {
       for (const f of [m.photo, m.face]) expect(existsSync(`public/art/${f}.webp`), f).toBe(true);
       for (const l of [m.start.opts, m.worry.opts, m.replies, m.well.opts, m.mixed.opts]) uniq(l.map((x) => x.id));

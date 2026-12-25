@@ -25,7 +25,7 @@ export const Moments = z.array(z.strictObject({
   /** The lesson to rehearse with, and the row of its comparison that matters here, per home country. */
   lesson: t, home: z.strictObject({ IN: z.number(), CN: z.number(), DE: z.number(), JP: z.number(), KR: z.number(), US: z.number() } satisfies Record<Lens, z.ZodNumber>),
   well: After, mixed: After,
-})).length(20);
+})).length(26);
 export const MOMENTS = Moments.parse(raw);
 export type Moment = (typeof MOMENTS)[number];
 /** The rooms they happen in, in the order of the data. */

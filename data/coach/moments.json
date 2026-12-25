@@ -2044,7 +2044,7 @@
         {
           "id": "froze",
           "label": "I froze",
-          "next": "Write to them today: “I’ve thought about your question. Short answer: yes, because...”"
+          "next": "Write to them today: “I’ve thought about your question. Short answer: yes, because…”"
         }
       ]
     }
@@ -2957,6 +2957,192 @@
     }
   },
   {
+    "id": "yesdate",
+    "name": "They said yes, and missed the date",
+    "short": "Your talk about the date",
+    "group": "Your team and peers",
+    "photo": "scene-1.11",
+    "face": "face-f4",
+    "start": {
+      "q": "Who said yes?",
+      "opts": [
+        {
+          "id": "abroad",
+          "label": "A team in another country",
+          "say": "I want to be sure I asked clearly. What could stop this from being done by {Thursday}? Tell me the worst one first."
+        },
+        {
+          "id": "direct",
+          "label": "Somebody on my team",
+          "say": "You said {Tuesday}, and it’s {Thursday}. I’m not angry. I want to know when you first saw it slipping."
+        },
+        {
+          "id": "always",
+          "label": "They always say yes",
+          "say": "If I say {Friday}, what has to be true for that to work? If it’s not real, I’d rather have {Wednesday} and believe it."
+        },
+        {
+          "id": "vendor",
+          "label": "A supplier",
+          "say": "We have {the 12th} in writing. What’s done today, what isn’t, and what day would you bet your own money on?"
+        }
+      ]
+    },
+    "worry": {
+      "q": "What worries you?",
+      "opts": [
+        {
+          "id": "face",
+          "label": "I’ll embarrass them",
+          "tip": "Then ask alone, not in the group. And ask about the work: “What’s in the way?”",
+          "first": [
+            "try",
+            "yes"
+          ]
+        },
+        {
+          "id": "truth",
+          "label": "They won’t tell me the truth",
+          "tip": "“Can you do it?” always gets a yes. Ask what could stop it, and thank the first person who tells you.",
+          "first": [
+            "yes",
+            "fine"
+          ]
+        },
+        {
+          "id": "micro",
+          "label": "I’ll be the boss who checks everything",
+          "tip": "One look, early. Ask to see the first ten percent on day two, and then leave them alone.",
+          "first": [
+            "check",
+            "try"
+          ]
+        },
+        {
+          "id": "me",
+          "label": "Maybe I wasn’t clear",
+          "tip": "It’s worth asking. “What did you hear me say?” No blame, and you’ll be surprised.",
+          "first": [
+            "understood",
+            "sorry"
+          ]
+        }
+      ]
+    },
+    "replies": [
+      {
+        "id": "yes",
+        "they": "Yes, yes. No problem.",
+        "you": "Great. What’s the first thing you’ll do, and when could I see it?",
+        "slip": "Perfect, thank you!",
+        "why": "“No problem” can mean yes, or “I heard you,” or “please don’t ask me more.” Ask for the first step."
+      },
+      {
+        "id": "try",
+        "they": "We’ll try our best.",
+        "you": "Thank you. What would get in the way?",
+        "slip": "Good. I’m counting on you.",
+        "why": "“Try” was the warning, and it was a polite one. Ask what’s behind it."
+      },
+      {
+        "id": "fine",
+        "they": "It’s almost done.",
+        "you": "Good. Can you show me what you have now? It doesn’t have to be pretty.",
+        "slip": "Okay, great. Talk to you Friday.",
+        "why": "Almost is a big country. Ask to see it."
+      },
+      {
+        "id": "sorry",
+        "they": "I’m very sorry. It’s my fault.",
+        "you": "It’s okay. I’m glad I know. What do we do now, and what day is real?",
+        "slip": "You should have told me!",
+        "why": "True, and next time they’ll hide it longer. Make it easy to tell you."
+      },
+      {
+        "id": "understood",
+        "they": "(They all say they understood.)",
+        "you": "My turn to check if I was clear. {Ravi}, how would you say it back?",
+        "slip": "Any questions? No? Great.",
+        "why": "Nobody has ever raised a hand to that. Ask one person to say it back."
+      },
+      {
+        "id": "early",
+        "they": "I think we may miss the date.",
+        "you": "Thank you for telling me on {Monday} and not on {Friday}. What do you need?",
+        "slip": "Again?",
+        "why": "They did exactly what you wanted. Thank them, out loud, every time."
+      },
+      {
+        "id": "check",
+        "they": "Don’t you trust us?",
+        "you": "I do. I’d like to see it early, so I can fix my part if I asked for the wrong thing.",
+        "slip": "I did, until last month.",
+        "why": "It might be fair, and it’ll cost you six months. Make the early look about you both."
+      }
+    ],
+    "bring": [
+      "What done means, in one sentence",
+      "A small first piece, and the day you’ll see it",
+      "A thank-you ready for whoever tells you early"
+    ],
+    "avoid": [
+      "Asking in front of everybody",
+      "“Is that clear?”",
+      "Doing it yourself on Sunday"
+    ],
+    "leave": "The first piece, a day, and who tells you if it slips.",
+    "book": "Can I get ten minutes with just you? I want to get the date right.",
+    "lesson": "1.11",
+    "home": {
+      "IN": 3,
+      "CN": 2,
+      "DE": 2,
+      "JP": 3,
+      "KR": 2,
+      "US": 3
+    },
+    "well": {
+      "q": "How did it end?",
+      "opts": [
+        {
+          "id": "real",
+          "label": "We have a real date",
+          "next": "Look at the first piece on day two. If it’s good, say so and stay away."
+        },
+        {
+          "id": "told",
+          "label": "They told me what’s wrong",
+          "next": "Thank them in front of the others. It’s how the next one learns it’s safe."
+        },
+        {
+          "id": "mine",
+          "label": "It was me, I wasn’t clear",
+          "next": "Say so. Then write down what done looks like, and use it every time."
+        }
+      ]
+    },
+    "mixed": {
+      "q": "What happened?",
+      "opts": [
+        {
+          "id": "yes",
+          "label": "I got another yes",
+          "next": "Ask for something small by tomorrow. A small thing done tells you more than a big yes."
+        },
+        {
+          "id": "quiet",
+          "label": "They went quiet",
+          "next": "Try one person, alone, on a call, and start with something that isn’t work."
+        },
+        {
+          "id": "again",
+          "label": "It slipped again",
+          "next": "Cut the next piece in half, and look twice as early. If it still slips, it’s a talk about the job."
+        }
+      ]
+    }
+  },
+  {
     "id": "dinner",
     "name": "Client dinner",
     "short": "Your client dinner",
@@ -3721,6 +3907,935 @@
           "id": "alone",
           "label": "I ate alone",
           "next": "Tomorrow, ask one person before eleven: “Are you getting lunch? Mind if I join?”"
+        }
+      ]
+    }
+  },
+  {
+    "id": "notready",
+    "name": "“Not this cycle”",
+    "short": "Your promotion talk",
+    "group": "When it gets hard",
+    "photo": "scene-2.8",
+    "face": "face-m4",
+    "start": {
+      "q": "What did they tell you?",
+      "opts": [
+        {
+          "id": "no",
+          "label": "No promotion this time",
+          "say": "Thank you for telling me yourself. What was missing from my case? And what would make it a yes in {March}?"
+        },
+        {
+          "id": "soft",
+          "label": "“You’re not ready”",
+          "say": "I’d like to be. What would you see me doing if I were? One thing I could start {this month}."
+        },
+        {
+          "id": "nothing",
+          "label": "Nothing. I saw the list",
+          "say": "I saw the list, and I’m not on it. I’d like to know why, so I can do something about it. Do you have {twenty minutes}?"
+        },
+        {
+          "id": "again",
+          "label": "The same thing as last time",
+          "say": "You told me {“more visibility”} in {the spring}, and I {ran the Tampa launch}. What’s still missing?"
+        }
+      ]
+    },
+    "worry": {
+      "q": "What worries you?",
+      "opts": [
+        {
+          "id": "angry",
+          "label": "I’m too angry to talk",
+          "tip": "Then not today. “I’m disappointed. Can we talk on Thursday?” is a perfectly good answer.",
+          "first": [
+            "patience",
+            "budget"
+          ]
+        },
+        {
+          "id": "vague",
+          "label": "They’ll stay vague",
+          "tip": "Don’t ask why. Ask what they’d see. You can work on something you can see.",
+          "first": [
+            "presence",
+            "patience"
+          ]
+        },
+        {
+          "id": "never",
+          "label": "It’ll never happen here",
+          "tip": "Ask one question: “Will you put my name up next time?” The pause before the answer tells you a lot.",
+          "first": [
+            "vote",
+            "timing"
+          ]
+        },
+        {
+          "id": "face",
+          "label": "Everybody will know",
+          "tip": "They mostly look at their own name on that list. Go to lunch like it’s Tuesday.",
+          "first": [
+            "happy",
+            "patience"
+          ]
+        }
+      ]
+    },
+    "replies": [
+      {
+        "id": "presence",
+        "they": "You need more presence.",
+        "you": "What would you see me do in {the Monday meeting} if I had it?",
+        "slip": "Okay. I’ll work on my presence.",
+        "why": "On what, exactly? Ask for something you could film."
+      },
+      {
+        "id": "budget",
+        "they": "There were only two spots.",
+        "you": "I understand. What did those two cases have that mine didn’t?",
+        "slip": "So it wasn’t about me. Good.",
+        "why": "It may be true, and it’s also a soft pillow. Ask what the others had."
+      },
+      {
+        "id": "patience",
+        "they": "You have to be patient.",
+        "you": "I can be. Patient until when, and what should I have done by then?",
+        "slip": "I’ve been patient for three years!",
+        "why": "You have, and now they’re talking about your voice, not your work. Ask for the day."
+      },
+      {
+        "id": "happy",
+        "they": "I’m very happy with your work.",
+        "you": "Thank you. If you had to argue for me in that room, what would you be missing?",
+        "slip": "Then why didn’t I get it?",
+        "why": "A good question, and it puts them in a corner. Ask what they’d need to argue for you."
+      },
+      {
+        "id": "vote",
+        "they": "It’s not only my decision.",
+        "you": "Who else decides? And who in that room doesn’t know my work yet?",
+        "slip": "Oh. Then I guess there’s nothing to do.",
+        "why": "There’s a lot to do. Now you know it’s a room, not a person."
+      },
+      {
+        "id": "timing",
+        "they": "Let’s look at it again next year.",
+        "you": "Can we look at it in {ninety days}? I’d rather fix it early than hear it late.",
+        "slip": "Okay. Next year, then.",
+        "why": "A year is how things get forgotten. Ask for ninety days."
+      },
+      {
+        "id": "write",
+        "they": "(They tell you what’s missing.)",
+        "you": "Can I send you that in {three lines} tonight, so we both remember it the same way?",
+        "slip": "(You nod, and hope you’ll remember.)",
+        "why": "In March you’ll each remember a different talk. Write it down tonight."
+      }
+    ],
+    "bring": [
+      "Three things you did, with a number in each",
+      "The job above yours, as it’s written down",
+      "One question: “What would make it a yes?”"
+    ],
+    "avoid": [
+      "The name of the person who got it",
+      "“After everything I’ve done”",
+      "A decision about quitting, today"
+    ],
+    "leave": "What was missing, in one line, and the day you look at it again.",
+    "book": "Can I get twenty minutes this week? I’d like to understand the decision, and what would change it.",
+    "lesson": "2.7",
+    "home": {
+      "IN": 3,
+      "CN": 2,
+      "DE": 2,
+      "JP": 2,
+      "KR": 3,
+      "US": 3
+    },
+    "well": {
+      "q": "How did it end?",
+      "opts": [
+        {
+          "id": "clear",
+          "label": "I know what’s missing",
+          "next": "Send it back to them tonight in three lines. Then start with the one people can see."
+        },
+        {
+          "id": "date",
+          "label": "We have a day",
+          "next": "Put it on both calendars, and send one line of progress a month until then."
+        },
+        {
+          "id": "backed",
+          "label": "They’ll back me",
+          "next": "Make it easy for them. Give them two sentences they can say in that room."
+        }
+      ]
+    },
+    "mixed": {
+      "q": "What happened?",
+      "opts": [
+        {
+          "id": "vague",
+          "label": "Still vague",
+          "next": "Ask somebody who got it last year what changed for them. They usually tell you."
+        },
+        {
+          "id": "upset",
+          "label": "It got emotional",
+          "next": "One line tomorrow: “I care about this one. Can we talk again on Thursday?”"
+        },
+        {
+          "id": "no",
+          "label": "It sounded like never",
+          "next": "Keep doing good work, and quietly look around. It’s nice to know what you’re worth."
+        }
+      ]
+    }
+  },
+  {
+    "id": "warning",
+    "name": "The first warning",
+    "short": "Your warning talk",
+    "group": "When it gets hard",
+    "photo": "scene-4.4",
+    "face": "face-f2",
+    "start": {
+      "q": "Where are you now?",
+      "opts": [
+        {
+          "id": "invite",
+          "label": "There’s a meeting, and HR’s on it",
+          "say": "I want to come prepared. Can you tell me what it’s about, and who’ll be there?"
+        },
+        {
+          "id": "told",
+          "label": "They told me I have to improve",
+          "say": "I hear you, and I’m taking it seriously. Which {two things} matter most, and what would good look like by {the end of January}?"
+        },
+        {
+          "id": "paper",
+          "label": "They gave me a paper",
+          "say": "Thank you. I’d like to read this properly tonight. Can I come back to you {tomorrow at ten} with my questions?"
+        },
+        {
+          "id": "feel",
+          "label": "Nobody said it. I just feel it",
+          "say": "I’d like to ask you straight. Are you worried about my work? If you are, I’d rather hear it now."
+        }
+      ]
+    },
+    "worry": {
+      "q": "What worries you?",
+      "opts": [
+        {
+          "id": "job",
+          "label": "I’ll lose my job",
+          "tip": "You might, and you might not. Do both things: work the plan, and quietly freshen up your resume.",
+          "first": [
+            "over",
+            "chance"
+          ]
+        },
+        {
+          "id": "panic",
+          "label": "I’ll panic in the room",
+          "tip": "Bring paper. Write down every word they say. It slows them down, and it slows you down.",
+          "first": [
+            "sign",
+            "say"
+          ]
+        },
+        {
+          "id": "unfair",
+          "label": "It isn’t true",
+          "tip": "Don’t argue it in that room. Ask for examples, write them down, and answer in writing tomorrow.",
+          "first": [
+            "examples",
+            "agree"
+          ]
+        },
+        {
+          "id": "alone",
+          "label": "I can’t tell anybody",
+          "tip": "Tell one person tonight. Not for advice. So you’re not the only one who knows.",
+          "first": [
+            "over",
+            "chance"
+          ]
+        }
+      ]
+    },
+    "replies": [
+      {
+        "id": "examples",
+        "they": "You’ve missed several deadlines.",
+        "you": "I want to fix that. Which ones are you thinking of?",
+        "slip": "That’s not true, I only missed one.",
+        "why": "Maybe so. In that room it sounds like a fight. Get the list first."
+      },
+      {
+        "id": "sign",
+        "they": "Can you sign here?",
+        "you": "I’d like to read it at home first. Can I bring it back {tomorrow}?",
+        "slip": "Sure. (You sign.)",
+        "why": "You signed something you hadn’t read. A day is a normal thing to ask for."
+      },
+      {
+        "id": "agree",
+        "they": "Do you agree with this?",
+        "you": "I’ve heard it, and I’d like to answer in writing. You’ll have it by {Friday}.",
+        "slip": "Yes. I’m so sorry about everything.",
+        "why": "You just agreed to all of it, the unfair parts too. Heard is not the same as agreed."
+      },
+      {
+        "id": "say",
+        "they": "Do you have anything to say?",
+        "you": "Two questions. How will we measure this? And when do we look at it together?",
+        "slip": "No.",
+        "why": "It’s hard to talk right then. Bring two questions on paper, and read them out."
+      },
+      {
+        "id": "chance",
+        "they": "We want you to succeed.",
+        "you": "Thank you. What support would I get, and who do I go to if I’m stuck?",
+        "slip": "Do you really?",
+        "why": "You may be right to wonder. Take them at their word, and ask for the help."
+      },
+      {
+        "id": "over",
+        "they": "Honestly, I’m not sure this is working.",
+        "you": "Thank you for being honest. Is there a way to turn it around, or are we past that?",
+        "slip": "Please, I really need this job.",
+        "why": "They know that already. Ask the real question, so you can plan."
+      },
+      {
+        "id": "weekly",
+        "they": "We’ll check in at the end.",
+        "you": "Could we do {fifteen minutes} every {Friday}? I don’t want any surprises, for you or for me.",
+        "slip": "Okay.",
+        "why": "The end is too late to hear it’s not enough. Ask for every week."
+      }
+    ],
+    "bring": [
+      "Paper and a pen, and write down who said what",
+      "Two questions: how is it measured, and when do we meet",
+      "The name of one person you’ll call tonight"
+    ],
+    "avoid": [
+      "A long defense",
+      "Anything you’d type while you’re angry",
+      "Your signature on something you haven’t read"
+    ],
+    "leave": "What good looks like, how it’s measured, and the day you meet next.",
+    "lesson": "2.8",
+    "home": {
+      "IN": 2,
+      "CN": 1,
+      "DE": 2,
+      "JP": 1,
+      "KR": 1,
+      "US": 2
+    },
+    "well": {
+      "q": "How did it end?",
+      "opts": [
+        {
+          "id": "plan",
+          "label": "There’s a real plan",
+          "next": "Send them one line every Friday: what you said, what you did, the number. Keep a copy."
+        },
+        {
+          "id": "breathe",
+          "label": "It was smaller than I thought",
+          "next": "Good. Fix the one thing fast, and let them see it."
+        },
+        {
+          "id": "help",
+          "label": "They offered help",
+          "next": "Take it this week. It shows you mean it."
+        }
+      ]
+    },
+    "mixed": {
+      "q": "What happened?",
+      "opts": [
+        {
+          "id": "bad",
+          "label": "It sounds like it’s over",
+          "next": "Ask HR for everything in writing. If you’re not sure of your rights, talk to an attorney before you sign anything."
+        },
+        {
+          "id": "unfair",
+          "label": "It’s not about my work",
+          "next": "Write down what was said, when, and who heard it. Take it to HR in writing. If that feels unsafe, see an attorney first."
+        },
+        {
+          "id": "froze",
+          "label": "I just nodded",
+          "next": "That’s fine. Write to them today: “Here’s what I heard. Here are my two questions.”"
+        }
+      ]
+    }
+  },
+  {
+    "id": "secondhand",
+    "name": "Somebody up there isn’t happy",
+    "short": "Your talk about what you heard",
+    "group": "When it gets hard",
+    "photo": "scene-U2",
+    "face": "face-f1",
+    "start": {
+      "q": "How did you hear it?",
+      "opts": [
+        {
+          "id": "boss",
+          "label": "My boss told me",
+          "say": "Thank you for telling me. What did {Richard} see, or hear, that worried them? I’d like the exact thing if you have it."
+        },
+        {
+          "id": "hall",
+          "label": "Somebody told me in the hallway",
+          "say": "I heard {Richard} may have a concern about {the launch}. I don’t know if it’s true. Do you?"
+        },
+        {
+          "id": "cold",
+          "label": "They’ve gone cold on me",
+          "say": "I may be reading this wrong. Did something about {the last review} not work for you?"
+        },
+        {
+          "id": "review",
+          "label": "It was in my review",
+          "say": "This says {“leadership has concerns.”} I’d like to fix it. Whose concern is it, and about what?"
+        }
+      ]
+    },
+    "worry": {
+      "q": "What worries you?",
+      "opts": [
+        {
+          "id": "true",
+          "label": "It might be true",
+          "tip": "Then it’s good that you know. Most people hear it when it’s too late to do anything.",
+          "first": [
+            "dont",
+            "ask"
+          ]
+        },
+        {
+          "id": "politics",
+          "label": "It’s politics",
+          "tip": "Maybe. The answer is the same: ten minutes with the person, about the work.",
+          "first": [
+            "protect",
+            "dont"
+          ]
+        },
+        {
+          "id": "skip",
+          "label": "I can’t just go to my boss’s boss",
+          "tip": "Not behind your boss’s back. Ask first: “Would it help if I showed Richard myself?”",
+          "first": [
+            "protect",
+            "offer"
+          ]
+        },
+        {
+          "id": "wrong",
+          "label": "They have it wrong",
+          "tip": "Don’t send a long email to correct it. Show them the right thing once, in person.",
+          "first": [
+            "heard",
+            "ask"
+          ]
+        }
+      ]
+    },
+    "replies": [
+      {
+        "id": "dont",
+        "they": "I don’t know the details.",
+        "you": "Could you ask for one example? I can’t fix a feeling.",
+        "slip": "Well, they should have told me themselves.",
+        "why": "They should have. They didn’t. Get one example, and you have something to work with."
+      },
+      {
+        "id": "protect",
+        "they": "Don’t worry, I defended you.",
+        "you": "Thank you, really. What did you have to defend me from?",
+        "slip": "Oh, thank you so much!",
+        "why": "That was kind, and you still don’t know what it was. Ask."
+      },
+      {
+        "id": "offer",
+        "they": "Just stay away from it for a while.",
+        "you": "I will, if you think that’s best. Could I give a {five minute} update on {the launch} next week, so they see where it is?",
+        "slip": "Okay. I’ll keep my head down.",
+        "why": "Then the last thing they saw is the bad one. Give them something newer."
+      },
+      {
+        "id": "heard",
+        "they": "Who told you that?",
+        "you": "I’d rather not say. If it isn’t true, I’m happy. If it is, I’d like to help fix it.",
+        "slip": "It was Priya.",
+        "why": "Priya won’t tell you anything ever again. Leave the name out."
+      },
+      {
+        "id": "ask",
+        "they": "(You’re in front of the person.)",
+        "you": "I’d like your honest view of {the launch}. What would you have wanted to see from me?",
+        "slip": "I heard you’re unhappy with me.",
+        "why": "Now they have to defend it, or deny it. Ask about the work, and it comes out on its own."
+      },
+      {
+        "id": "fine",
+        "they": "No, no, it’s all fine.",
+        "you": "Glad to hear it. If you could change one thing about how I {run the calls}, what would it be?",
+        "slip": "Okay, great!",
+        "why": "Maybe it’s fine. Maybe they’re being nice. One more question costs nothing."
+      },
+      {
+        "id": "real",
+        "they": "Since you ask, yes. The launch was a mess.",
+        "you": "It was. Here’s what’s different now: {one owner, one list, every Monday}. Can I show you in {two weeks}?",
+        "slip": "It wasn’t only my fault.",
+        "why": "Probably not. They don’t need the list of names. They need to see it won’t happen again."
+      }
+    ],
+    "bring": [
+      "What you think it’s about, in one line",
+      "What’s different now, with a day or a number",
+      "One question about the work, not about you"
+    ],
+    "avoid": [
+      "The name of whoever told you",
+      "A three-page email with your side of it",
+      "Asking four colleagues what they’ve heard"
+    ],
+    "leave": "One example, or ten minutes with the person.",
+    "book": "Got ten minutes? I heard something about {the launch}, and I’d rather ask you than guess.",
+    "lesson": "1.8",
+    "home": {
+      "IN": 2,
+      "CN": 2,
+      "DE": 2,
+      "JP": 2,
+      "KR": 3,
+      "US": 0
+    },
+    "well": {
+      "q": "How did it end?",
+      "opts": [
+        {
+          "id": "example",
+          "label": "I know what it was",
+          "next": "Fix it, and make sure they see it once. Then don’t bring it up again."
+        },
+        {
+          "id": "met",
+          "label": "I talked to them",
+          "next": "Two lines today: “Thank you. You’ll see the change on the 15th.” Then be there on the 15th."
+        },
+        {
+          "id": "nothing",
+          "label": "It was nothing",
+          "next": "Good. Keep the habit, and ask them for one honest thing every few months."
+        }
+      ]
+    },
+    "mixed": {
+      "q": "What happened?",
+      "opts": [
+        {
+          "id": "vague",
+          "label": "Nobody will tell me",
+          "next": "Ask your boss for ten minutes with that person. “I’d like to hear it myself” is a fair ask."
+        },
+        {
+          "id": "true",
+          "label": "It’s worse than I thought",
+          "next": "Pick the biggest one, and ask your boss what they’d do in your place this month."
+        },
+        {
+          "id": "said",
+          "label": "I said too much",
+          "next": "It happens. One line tomorrow: “I got ahead of myself. The work is what I care about.”"
+        }
+      ]
+    }
+  },
+  {
+    "id": "remark",
+    "name": "A comment about where you’re from",
+    "short": "What you’ll say",
+    "group": "When it gets hard",
+    "photo": "scene-H2",
+    "face": "face-m1",
+    "start": {
+      "q": "What was it about?",
+      "opts": [
+        {
+          "id": "talk",
+          "label": "How I speak",
+          "say": "I’d like people to hear the idea. If you miss a word, stop me and I’ll say it again. Please don’t stop listening."
+        },
+        {
+          "id": "from",
+          "label": "Where I’m from",
+          "say": "When you said {“your people”} in {the meeting}, it bothered me. I don’t think you meant it badly. Please don’t say it again."
+        },
+        {
+          "id": "joke",
+          "label": "A joke",
+          "say": "I know it was a joke. It’s not one I like. Let’s leave it out next time."
+        },
+        {
+          "id": "work",
+          "label": "It changed my work",
+          "say": "I was taken off {the client calls} after a comment about how I speak. I’d like to understand why, and I’d like it in writing."
+        }
+      ]
+    },
+    "worry": {
+      "q": "What worries you?",
+      "opts": [
+        {
+          "id": "sensitive",
+          "label": "They’ll say I’m too sensitive",
+          "tip": "You don’t need them to agree. You need them to stop. Say it once, calmly, and go back to work.",
+          "first": [
+            "sensitive",
+            "joke"
+          ]
+        },
+        {
+          "id": "sure",
+          "label": "I’m not sure it was meant badly",
+          "tip": "Then ask. “What did you mean by that?” A kind person explains. The other kind hears it too.",
+          "first": [
+            "good",
+            "really"
+          ]
+        },
+        {
+          "id": "later",
+          "label": "I didn’t say anything then",
+          "tip": "You can say it tomorrow, or next week. There’s no clock on this one.",
+          "first": [
+            "when",
+            "sorry"
+          ]
+        },
+        {
+          "id": "bigger",
+          "label": "It happens all the time",
+          "tip": "Then it’s more than a comment. Write down the days and the words, and take it to HR.",
+          "first": [
+            "sensitive",
+            "when"
+          ]
+        }
+      ]
+    },
+    "replies": [
+      {
+        "id": "really",
+        "they": "No, where are you really from?",
+        "you": "{Irvine}. Before that, {Pune}. Why do you ask?",
+        "slip": "Um, well, originally I’m not from here…",
+        "why": "Nothing bad about it. You just don’t owe the long version. Say the short one, and ask back."
+      },
+      {
+        "id": "good",
+        "they": "Your English is so good!",
+        "you": "Thanks. So is yours.",
+        "slip": "Oh, no, it’s really not that good.",
+        "why": "They were probably being nice. No need to put yourself down for it. A smile does it."
+      },
+      {
+        "id": "joke",
+        "they": "Relax, it was just a joke.",
+        "you": "I know. I still don’t like it. So, {Thursday} for the draft?",
+        "slip": "(You laugh along.)",
+        "why": "Everybody does it. Then it comes back in March. One line, and move on."
+      },
+      {
+        "id": "sensitive",
+        "they": "You’re being too sensitive.",
+        "you": "Maybe. I’m still asking you not to say it.",
+        "slip": "I’m not! You’re the one who…",
+        "why": "Now you’re arguing about you. Repeat the ask, and stop there."
+      },
+      {
+        "id": "understand",
+        "they": "Sorry, I can’t understand you.",
+        "you": "No problem, I’ll slow down. {The date moves to June}. Which part did you miss?",
+        "slip": "Sorry, sorry. My English is bad.",
+        "why": "It isn’t. One sentence didn’t get through. Say that one again."
+      },
+      {
+        "id": "sorry",
+        "they": "Oh no. I’m so sorry, I didn’t realize.",
+        "you": "Thank you. We’re good.",
+        "slip": "No, no, it’s fine, it was nothing!",
+        "why": "It wasn’t nothing, or you wouldn’t be here. Let the sorry stand."
+      },
+      {
+        "id": "when",
+        "they": "(It happens in front of everybody.)",
+        "you": "Hang on. What did you mean by that?",
+        "slip": "(You look at your phone.)",
+        "why": "It’s what most of us do. If you’d like to say one thing, ask a question. Then the room hears the answer."
+      }
+    ],
+    "bring": [
+      "What was said, the day, and who was there",
+      "One sentence, and what you want instead",
+      "Somebody you trust, for afterwards"
+    ],
+    "avoid": [
+      "Explaining a whole country",
+      "A long message at night",
+      "Guessing what’s in their head"
+    ],
+    "leave": "They know it bothered you, and what you’d like instead.",
+    "book": "Got two minutes? Something from {yesterday’s meeting} is still on my mind.",
+    "lesson": "2.8",
+    "home": {
+      "IN": 3,
+      "CN": 2,
+      "DE": 1,
+      "JP": 2,
+      "KR": 3,
+      "US": 0
+    },
+    "well": {
+      "q": "How did it end?",
+      "opts": [
+        {
+          "id": "sorry",
+          "label": "They said sorry",
+          "next": "Take it, and let it be over. Say good morning tomorrow like always."
+        },
+        {
+          "id": "talked",
+          "label": "We had a real talk",
+          "next": "Those are rare. Coffee next week, about something else."
+        },
+        {
+          "id": "stop",
+          "label": "They’ll stop",
+          "next": "Good. If it ever comes back, you’ve already said it once. Next time it goes to HR."
+        }
+      ]
+    },
+    "mixed": {
+      "q": "What happened?",
+      "opts": [
+        {
+          "id": "laughed",
+          "label": "They laughed it off",
+          "next": "Write down what was said and when. If it happens again, take both to HR, in writing."
+        },
+        {
+          "id": "worse",
+          "label": "It got worse after",
+          "next": "Tell HR now, in writing, with the dates. If your job or your pay changed because of it, talk to an attorney too."
+        },
+        {
+          "id": "quiet",
+          "label": "I didn’t say it",
+          "next": "You don’t have to. Tell one person you trust, and decide next week. Both are fine."
+        }
+      ]
+    }
+  },
+  {
+    "id": "latenight",
+    "name": "Messages at 11 p.m.",
+    "short": "Your talk about hours",
+    "group": "When it gets hard",
+    "photo": "scene-1.12",
+    "face": "face-m3",
+    "start": {
+      "q": "What keeps happening?",
+      "opts": [
+        {
+          "id": "night",
+          "label": "They write at night",
+          "say": "I saw your note this morning. I’m offline after {seven}, and I answer first thing. If something’s on fire, call me."
+        },
+        {
+          "id": "weekend",
+          "label": "They want my weekend",
+          "say": "I can’t do {this weekend}. I can start {Monday at eight}, or give you {an hour tonight}. Which helps more?"
+        },
+        {
+          "id": "leave",
+          "label": "They won’t give me my days off",
+          "say": "I’d like to take {the week of the 12th}. {Ana} covers the calls, and the report goes out before I leave. Okay with you?"
+        },
+        {
+          "id": "calls",
+          "label": "Late calls with another country",
+          "say": "I’ve done the {ten p.m.} call {six weeks in a row}. Can we take turns, starting {next month}?"
+        }
+      ]
+    },
+    "worry": {
+      "q": "What worries you?",
+      "opts": [
+        {
+          "id": "care",
+          "label": "They’ll think I don’t care",
+          "tip": "Tell them when they’ll have it, every time. People who know when they’ll get it stop asking at night.",
+          "first": [
+            "everybody",
+            "commit"
+          ]
+        },
+        {
+          "id": "habit",
+          "label": "I always answered before",
+          "tip": "Then change it out loud. “I’m trying something new” is easier to hear than sudden silence.",
+          "first": [
+            "before",
+            "quick"
+          ]
+        },
+        {
+          "id": "boss",
+          "label": "My boss does it too",
+          "tip": "Many send it at night so they don’t forget it. Ask! “Do you need this tonight, or is tomorrow fine?”",
+          "first": [
+            "quick",
+            "everybody"
+          ]
+        },
+        {
+          "id": "rules",
+          "label": "I don’t know the rules",
+          "tip": "Look in the handbook, or ask HR how time off works. If you’re paid by the hour, ask how evenings are paid.",
+          "first": [
+            "busy",
+            "commit"
+          ]
+        }
+      ]
+    },
+    "replies": [
+      {
+        "id": "quick",
+        "they": "(“Quick question,” at 11 p.m.)",
+        "you": "Got it. You’ll have it by {nine} tomorrow.",
+        "slip": "(You open the laptop.)",
+        "why": "It teaches them you’re open at eleven. Unless it’s burning, answer in the morning."
+      },
+      {
+        "id": "everybody",
+        "they": "Everybody here works like this.",
+        "you": "I’ll always be there when it’s burning. What do you need by {tomorrow at nine}?",
+        "slip": "Okay, I guess I have to.",
+        "why": "Maybe everybody’s waiting for somebody to stop. Ask what they really need, and by when."
+      },
+      {
+        "id": "before",
+        "they": "You used to answer right away.",
+        "you": "I did, and I got slower during the day. You’ll get better work from me this way.",
+        "slip": "Sorry, I’ll keep an eye on it.",
+        "why": "And you’re back where you started. Tell them what they get out of it."
+      },
+      {
+        "id": "commit",
+        "they": "I need people who are committed.",
+        "you": "I am. {The Denver launch} was on time, and so is this one. When do you need the next piece?",
+        "slip": "I worked until midnight all last week!",
+        "why": "That’s a list of hours. They’ll only ask for more. Talk about what got done."
+      },
+      {
+        "id": "busy",
+        "they": "It’s a bad time for vacation.",
+        "you": "When’s a better one? I’ll book it today, and write down who covers what.",
+        "slip": "Oh, okay. Forget it.",
+        "why": "There’s never a good time. Leave with a date in your hand."
+      },
+      {
+        "id": "fire",
+        "they": "This one can’t wait.",
+        "you": "Okay, I’m on it. {An hour} now, and the rest at {eight}.",
+        "slip": "I told you, I don’t work at night.",
+        "why": "Sometimes it really is burning. Show up for those, and the other nights are easier to keep."
+      },
+      {
+        "id": "fair",
+        "they": "The team in Asia does it every night.",
+        "you": "They shouldn’t have to either. Let’s switch it every {month}.",
+        "slip": "Well, that’s their job.",
+        "why": "It’s somebody’s dinner over there, too. Take a turn, and ask for one."
+      }
+    ],
+    "bring": [
+      "When you’re reachable, in one line",
+      "Who covers for you, by name",
+      "What you finished this month"
+    ],
+    "avoid": [
+      "A speech about balance",
+      "Answering at midnight “just this once”",
+      "Going silent without telling them first"
+    ],
+    "leave": "When you’re off, and how to reach you if it’s burning.",
+    "book": "Can I get ten minutes this week? I want to sort out how we handle evenings.",
+    "lesson": "0.3",
+    "home": {
+      "IN": 0,
+      "CN": 1,
+      "DE": 3,
+      "JP": 3,
+      "KR": 2,
+      "US": 2
+    },
+    "well": {
+      "q": "How did it end?",
+      "opts": [
+        {
+          "id": "agreed",
+          "label": "They agreed",
+          "next": "Keep to it yourself. The first late answer from you ends the deal."
+        },
+        {
+          "id": "date",
+          "label": "I got my days off",
+          "next": "Send the cover note today, two lines. Then really go."
+        },
+        {
+          "id": "turns",
+          "label": "We’ll take turns",
+          "next": "Take the first late one yourself. Nobody will complain after that."
+        }
+      ]
+    },
+    "mixed": {
+      "q": "What happened?",
+      "opts": [
+        {
+          "id": "no",
+          "label": "They said no",
+          "next": "Ask what they’d say yes to. If it’s about time off you’ve earned, HR can tell you how it works."
+        },
+        {
+          "id": "slips",
+          "label": "It started again",
+          "next": "Don’t have the talk again. Answer at eight, every day, kindly. They’ll learn."
+        },
+        {
+          "id": "pressure",
+          "label": "They got angry about it",
+          "next": "Write down what was said and when. If your pay, your hours or your health is part of this, talk to HR."
         }
       ]
     }

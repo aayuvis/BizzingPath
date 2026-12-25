@@ -65,11 +65,11 @@ test("The raise, as a chat: you pick, they push back, the coach answers, and the
   expect(bad).toEqual([]);
 });
 
-test("The five rooms open on all twenty talks", async ({ page }) => {
+test("The six rooms open on every talk", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("bp_skip", "1"));
   await page.goto("/coach");
   const found: string[] = [];
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < 6; i++) {
     await page.getByRole("group", { name: "Pick one" }).getByRole("button").nth(i).click();
     await noSideways(page);
     found.push(...(await page.getByRole("main").locator("li a").evaluateAll((a) => a.map((x) => x.getAttribute("href")!.split("/")[3]))));
