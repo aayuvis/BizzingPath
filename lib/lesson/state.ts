@@ -27,6 +27,7 @@
 import { useSyncExternalStore } from "react";
 import { EMPTY, type AccentLog } from "../accent/plan";
 import { EMPTY_FEED, type FeedLog } from "../feed";
+import type { Entry } from "../coach/moments";
 import { EMPTY_CHECK, type CheckLog } from "../check";
 
 const EVT = "bp-store";
@@ -130,6 +131,8 @@ export const markWatched = (id: string) => {
   if (!used[id]) write("bp_used", { ...used, [id]: { at: Date.now() } });
 };
 export const markToon = (id: string) => { const all = read<Record<string, number>>("bp_toons", {}); if (!all[id]) write("bp_toons", { ...all, [id]: Date.now() }); };
+/** Coach, "Coming up" (lib/coach/moments.ts): taps and days only. */
+export const saveMoments = (f: (l: Entry[]) => Entry[]) => write("bp_moments", f(read<Entry[]>("bp_moments", [])));
 /** The full check (lib/check.ts). */
 export const saveCheck = (f: (l: CheckLog) => CheckLog) => write("bp_check", f(read<CheckLog>("bp_check", EMPTY_CHECK)));
 /** Did the line of a film get used at work? Asked two days on, once more after a "not yet", then never again. */
