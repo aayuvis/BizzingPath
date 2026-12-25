@@ -7,7 +7,7 @@ test("every kind of tool works, and nothing typed leaves the page", async ({ pag
   const sent: string[] = [];
   page.on("request", (r) => void ((new URL(r.url()).hostname !== "localhost" || r.postData() || typed.test(decodeURIComponent(r.url()))) && sent.push(r.url())));
   await page.addInitScript(() => localStorage.setItem("bp_skip", "1"));
-  await page.goto("/practice");
+  await page.goto("/coach/ready");
   await page.getByRole("link", { name: /^Tools/ }).click();
   await page.getByRole("link", { name: /^The Decoder/ }).click();
   await page.getByLabel("Search").fill("circle back");

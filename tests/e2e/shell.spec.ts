@@ -1,7 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 import index from "../../content/index.json" with { type: "json" };
 
-const TABS = ["Today", "Path", "Swipe", "Watch", "Practice", "Me"];
+const TABS = ["Today", "Path", "Watch", "Speak", "Coach", "Me"];
 
 /** Fails on any request that leaves this origin (fonts are self-hosted). */
 function noThirdParty(page: Page) {
@@ -35,12 +35,6 @@ test("the tabs, in order, each opening its screen", async ({ page }) => {
     wide ? ["Uprooters Club", ...TABS] : TABS,
   );
   for (const t of TABS) {
-    if (t === "Swipe") { // the whole screen, without the bar
-      await nav.getByRole("link", { name: t, exact: true }).click();
-      await expect(page.getByTestId("feed")).toBeVisible();
-      await page.goBack();
-      continue;
-    }
     await nav.getByRole("link", { name: t, exact: true }).click();
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await expect(nav.getByRole("link", { name: t, exact: true })).toHaveAttribute("aria-current", "page");

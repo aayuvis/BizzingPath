@@ -5,7 +5,7 @@ import { Photo } from "@/components/shell/Hero";
 
 export const metadata = { title: "Americanize your English" };
 
-const SPEAK = [["/accent", "Accent"], ["/reference", "Sayings"], ["/reference?tab=talk", "Small talk"], ["/reference?tab=sports", "Sports"], ["/reference?tab=pop", "Pop culture"], ["/reference?tab=avoid", "Don’t ask"]] as const;
+const SPEAK = [["/accent", "Accent"], ["/reference?tab=better", "Say it better"], ["/reference?tab=fast", "Fast talk"], ["/reference", "Sayings"], ["/reference?tab=talk", "Small talk"], ["/reference?tab=sports", "Sports"], ["/reference?tab=pop", "Pop culture"], ["/reference?tab=avoid", "Don’t ask"]] as const;
 
 export default function AccentScreen() {
   return (

@@ -393,7 +393,7 @@ function Flip({ card, kept, onMark, onNext }: P<"flip">) {
           <div className="no-bar my-auto min-h-0 overflow-y-auto px-6 py-4">
             <p className="tag !text-night">{card.front}</p>
             <p className={`mt-3 border-t-2 border-night pt-4 font-display font-bold !leading-[0.98] ${card.big.length > 50 ? "text-[2.4rem]" : "text-[3.2rem]"}`}>{card.big}</p>
-            <div className="mt-5 flex items-start gap-3 text-[1.2rem] font-medium leading-snug">{card.hear && <button type="button" onClick={() => void speak(card.hear!, 1, "face-f3")} aria-label={`Hear: ${card.hear}`} className="grid size-11 shrink-0 place-items-center rounded-full bg-night text-ink"><Volume2 size={19} aria-hidden /></button>}<p>{card.body}</p></div>
+            <div className="mt-5 flex items-start gap-3 text-[1.2rem] font-medium leading-snug">{card.hear && <button type="button" onClick={() => void speak(card.hear!, 1, card.by ? "face-m2" : "face-f3")} aria-label={`Hear: ${card.hear}`} className="grid size-11 shrink-0 place-items-center rounded-full bg-night text-ink"><Volume2 size={19} aria-hidden /></button>}<p>{card.body}</p></div>
           </div>
           <div className="grid shrink-0 grid-cols-2 pb-3">
             <button type="button" data-key="1" onClick={() => say(0)} className="min-h-[96px] bg-night/10 font-display text-[1.5rem] font-bold uppercase">New to me</button>

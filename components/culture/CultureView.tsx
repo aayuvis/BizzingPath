@@ -3,16 +3,18 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Check, Search, Volume2, X } from "lucide-react";
+import { Better, FastTalk } from "./SpeakPanels";
 import { SwipeDoor } from "@/components/feed/SwipeDoor";
 import { subChip, subRow } from "@/components/shell/SubNav";
 import { buttonClass } from "@/components/ui/Button";
 import { asset } from "@/lib/base";
 import { choices, CULTURE, mix, THEM, USE, YOU, type Saying, type Use } from "@/lib/culture";
+import { SPEAK } from "@/lib/speak";
 import { speak, stopSpeaking } from "@/lib/speech/device";
 import type { Voice } from "@/lib/speech/clips";
 import { dayNumber } from "@/lib/today";
 
-const TABS = [["sayings", "Sayings"], ["talk", "Small talk"], ["sports", "Sports"], ["pop", "Pop culture"], ["avoid", "Don’t ask"]] as const;
+const TABS = [["better", "Say it better"], ["fast", "Fast talk"], ["sayings", "Sayings"], ["talk", "Small talk"], ["sports", "Sports"], ["pop", "Pop culture"], ["avoid", "Don’t ask"]] as const;
 type Tab = (typeof TABS)[number][0];
 const chip = (on: boolean) => `min-h-11 rounded-control px-3.5 text-[0.92rem] font-semibold ${on ? "bg-accent text-accent-ink" : "bg-surface-muted hover:bg-line"}`;
 const STAMP: Record<Use, string> = { say: "bg-accent text-accent-ink", know: "bg-ink text-bg", skip: "bg-[#E5484D] text-white" };
@@ -40,14 +42,17 @@ export function CultureView() {
         <input type="search" value={find} onChange={(e) => setFind(e.target.value)} placeholder="Heard something? Look it up" aria-label="Look something up" className="min-w-0 flex-1 bg-transparent text-[1.05rem] !outline-none placeholder:text-ink-muted" />
       </label>
       {find.trim().length > 1 ? <Found q={find} /> : <>
-      <SwipeDoor href="/reference-cards" line="Guess it, flip it, push it." photos={["/art/culture-movies.webp", "/art/culture-football.webp", "/art/culture-days.webp"]} className="mb-5" />
-      {tab === "sayings" ? <Sayings /> : tab === "talk" ? <Talk /> : tab === "sports" ? <Sports /> : tab === "pop" ? <Pop /> : <Avoid />}
+      {tab !== "better" && tab !== "fast" && <SwipeDoor href="/reference-cards" line="Guess it, flip it, push it." photos={["/art/culture-movies.webp", "/art/culture-football.webp", "/art/culture-days.webp"]} className="mb-5" />}
+      {tab === "better" ? <Better /> : tab === "fast" ? <FastTalk /> : tab === "sayings" ? <Sayings /> : tab === "talk" ? <Talk /> : tab === "sports" ? <Sports /> : tab === "pop" ? <Pop /> : <Avoid />}
       </>}
     </>
   );
 }
 
 const INDEX: { t: string; m: string; at: string }[] = [
+  ...SPEAK.swaps.map((x) => ({ t: x.home, m: `Here you’d say: “${x.here}” ${x.why}`, at: "Say it better" })),
+  ...SPEAK.fast.map((x) => ({ t: x.say, m: x.means, at: "Fast talk" })),
+  ...SPEAK.numbers.map((x) => ({ t: x.write, m: `${x.say}. ${x.why}`, at: "Numbers and dates" })),
   ...CULTURE.sayings.map((s) => ({ t: s.say, m: s.means, at: USE[s.use] })),
   ...CULTURE.pop.flatMap((g) => g.items.map((x) => ({ t: x.ref, m: `${x.short}. ${x.means}`, at: g.name }))),
   ...CULTURE.sports.flatMap((p) => [{ t: p.name, m: p.big, at: "Sports" }, ...[...p.words, ...p.names].map(([t, m]) => ({ t, m, at: p.name }))]),

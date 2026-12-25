@@ -9,7 +9,7 @@ export function SwipeDoor({ href, line, photos, className = "" }: { href: string
       <span className="min-w-0 flex-1">
         <span className="block font-display text-[2.9rem] font-bold uppercase !leading-[0.88] lg:text-[4rem]">Swipe</span>
         <span className="mt-2 block font-semibold leading-snug">{line}</span>
-        <span className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-control bg-night px-5 font-bold text-ink">12 cards<ArrowUp size={18} aria-hidden /></span>
+        <span className="mt-4 inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-control bg-night px-5 font-bold text-ink">12 cards<ArrowUp size={18} aria-hidden /></span>
       </span>
       <span aria-hidden className="relative h-[170px] w-[118px] shrink-0 lg:h-[200px] lg:w-[260px]">
         {photos.map((k, i) => (

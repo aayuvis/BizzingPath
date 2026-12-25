@@ -6,6 +6,7 @@
  * when it was missed (three days later).
  */
 import type { LessonPack } from "./content/schemas";
+import { SPEAK, wrongFor } from "./speak";
 import { BANK, type Word } from "./accent/data";
 import { choices, CULTURE, mix, USE } from "./culture";
 import { beatsOf, cap, comebackOf, type Comeback } from "./daily";
@@ -25,7 +26,7 @@ interface Base { id: string }
 export type Card =
   | (Base & { kind: "pair"; packId: string; topic: string; text: string; lands: boolean; better: string; note: string | null })
   | (Base & { kind: "quiz" | "ask" | "saying"; tag: string; q: string; photo?: string; hint?: string; full?: string; options: Option[]; ans: number; why?: string; packId?: string; topic?: string })
-  | (Base & { kind: "flip"; tag: string; front: string; photo: string; big: string; body: string; hear?: string })
+  | (Base & { kind: "flip"; tag: string; front: string; photo: string; big: string; body: string; hear?: string; by?: "they" })
   | (Base & { kind: "push"; tag: string; say: string; right: boolean; labels?: [string, string]; photo?: string; head?: string; big: string; body: string; hear: string })
   | (Base & { kind: "word"; word: Word })
   | (Base & { kind: "ear"; pair: [string, string]; said: 0 | 1 })
@@ -39,7 +40,7 @@ export type Card =
   | (Base & { kind: "note"; title: string; quote: string; tryThis: string; route: string[]; noteId: string });
 
 /** What a slot can ask for. A slot draws from one pool; some pools mix kinds. */
-export type Pool = "pair" | "quiz" | "word" | "ear" | "echo" | "act" | "ask" | "saying" | "clip" | "film" | "us" | "tale" | "line" | "office" | "ref" | "sport" | "chat" | "flip" | "push" | "finish" | "avoid";
+export type Pool = "pair" | "quiz" | "word" | "ear" | "echo" | "act" | "ask" | "saying" | "clip" | "film" | "us" | "tale" | "line" | "office" | "ref" | "sport" | "chat" | "flip" | "push" | "finish" | "avoid" | "better" | "fast";
 export type Pools = Record<Pool, Card[]>;
 
 const FIRST: Pool[] = ["clip", "ask", "pair", "word", "us", "quiz", "ear", "echo", "tale", "saying", "act", "line"];
@@ -48,9 +49,9 @@ const LATER: Pool[] = ["film", "pair", "word", "quiz", "us", "ear", "echo", "say
 export const REF: Pool[] = ["ref", "avoid", "office", "sport", "flip", "push", "finish", "chat", "avoid", "ref", "sport", "flip"];
 /** The rounds of the other tabs: the same screen and twelve cards, about one thing. */
 export const DECKS = {
-  speak: { key: "bp_speak", out: "/accent", plan: ["word", "office", "ear", "chat", "word", "push", "ear", "flip", "word", "finish", "ear", "chat"] },
+  speak: { key: "bp_speak", out: "/accent", plan: ["better", "word", "fast", "office", "ear", "better", "chat", "word", "fast", "push", "better", "flip"] },
   watch: { key: "bp_clips", out: "/watch", plan: ["clip", "ask", "clip", "ask", "clip", "ask", "clip", "ask", "clip", "ask", "clip", "ask"] },
-  coach: { key: "bp_replies", out: "/coach", plan: ["act", "pair", "echo", "act", "pair", "act", "echo", "pair", "act", "pair", "echo", "act"] },
+  coach: { key: "bp_replies", out: "/coach", plan: ["act", "pair", "echo", "quiz", "act", "pair", "line", "quiz", "pair", "echo", "act", "quiz"] },
 } as const satisfies Record<string, { key: string; out: string; plan: readonly Pool[] }>;
 export type DeckId = keyof typeof DECKS;
 export const DOING: Pool[] = ["flip", "push", "pair", "word", "ask", "quiz", "ear", "echo", "act", "saying"];
@@ -110,7 +111,7 @@ export function poolsOf(path: LessonPack[], films: FeedFilm[]): Pools {
     return { id: `saying:${r.id}`, kind: "saying", tag: `You hear this in: ${r.name}`, q: r.hear.line, options: turn([r, ...wrong], by).map((x) => ({ text: x.hear.means })), ans: (3 - by) % 3 };
   });
   // what not to ask at work stays in its own deck when it names a subject the daily cards leave alone
-  const { office, ref, sport, chat, flip, push, finish, avoid } = Object.fromEntries(Object.entries(refPools()).map(([k, v]) => [k, v.filter((c) => !OFF.test(JSON.stringify(c)))])) as Pools;
+  const { office, ref, sport, chat, flip, push, finish, avoid, better, fast } = Object.fromEntries(Object.entries(refPools()).map(([k, v]) => [k, v.filter((c) => !OFF.test(JSON.stringify(c)))])) as Pools;
   // Someone who grew up here doesn't need the pronunciation cards: two more kinds of office talk instead
   const grewUpHere = path[0]?.lens === "US";
   return {
@@ -121,8 +122,8 @@ export function poolsOf(path: LessonPack[], films: FeedFilm[]): Pools {
     echo: mixed(said.filter((x) => x.i % 2 === 0).map((x): Card => ({ id: `echo:${x.packId}:${x.i}`, kind: "echo", packId: x.packId, text: x.text }))),
     line: mixed(said.filter((x) => x.i % 2 === 1).map((x): Card => ({ id: `line:${x.packId}:${x.i}`, kind: "line", packId: x.packId, text: x.text }))),
     act: mixed([...talk, ...region]),
-    office, ref, sport, chat, flip, push, finish, avoid,
-    saying: mixed([...saying, ...office, ...ref, ...sport, ...chat, ...flip, ...push, ...finish, ...avoid]),
+    office, ref, sport, chat, flip, push, finish, avoid, better, fast,
+    saying: mixed([...saying, ...office, ...ref, ...sport, ...chat, ...flip, ...push, ...finish, ...avoid, ...(grewUpHere ? [] : [...better, ...fast])]),
     clip: films.filter((f) => f.clip && f.ask).map((film): Card => ({ id: `clip:${film.id}`, kind: "clip", film })),
     ask: films.filter((f) => f.clip && f.ask).map((f): Card => ({ id: `ask:${f.id}`, kind: "ask", tag: f.title, q: f.ask!.q, options: f.ask!.opts.map(([text, note]) => ({ text, note })), ans: f.ask!.ans })),
     film: mixed(films.filter((f) => !f.clip).map((film): Card => ({ id: `film:${film.id}`, kind: "film", film }))),
@@ -181,8 +182,19 @@ export function refPools(): Pools {
   const avoid = nosy.map((x): Card => hash(`avoid:${x.id}`) % 3 || x.id.startsWith("are-you-pregnant")
     ? { id: `avoid:${x.id}`, kind: "push", tag: x.group, photo: hash(x.id) % 4 ? room(x.id) : "avoid", labels: ["Leave it", "Go ahead"], say: `“${x.say}”`, right: false, head: "Leave it.", big: x.instead, body: `At home: ${x.home} Here: ${x.here}`, hear: x.instead }
     : { id: `avoid:${x.id}`, kind: "push", tag: x.group, photo: hash(x.id) % 4 ? room(x.id) : "avoid", labels: ["Leave it", "Go ahead"], say: `“${x.instead}”`, right: true, head: "Go ahead.", big: x.instead, body: `Better than “${x.say}” Here’s how that one is read: ${x.here}`, hear: x.instead });
-  const none = { pair: [], quiz: [], word: [], ear: [], echo: [], act: [], ask: [], saying: [], clip: [], film: [], us: [], tale: [], line: [] };
-  return { ...none, office: mixed(office), chat: mixed(chat), ref: mixed(ref), sport: mixed(sport), finish: mixed(finish), flip: mixed(flip), push: mixed(push), avoid: mixed(avoid) };
+  const none = { pair: [], quiz: [], word: [], ear: [], echo: [], act: [], ask: [], saying: [], clip: [], film: [], us: [], tale: [], line: [], better: [], fast: [] };
+  // the way it's translated against the way it's said, in two places so no thumb learns one
+  const better = [
+    ...SPEAK.swaps.map((x): Card => {
+      const by = hash(`better:${x.id}`) % 2;
+      return { id: `better:${x.id}`, kind: "ask", tag: x.group, photo: room(x.id), q: "Which one sounds like here?", options: turn([{ text: `“${x.here}”`, note: x.why }, { text: `“${x.home}”` }], by), ans: by ? 1 : 0 };
+    }),
+    ...SPEAK.numbers.map((x) => ask(`number:${x.id}`, { tag: "Numbers", photo: room(x.id), q: x.write, hint: "What do you say?" }, x.say, x.wrong, x.why)),
+  ];
+  const fast = SPEAK.fast.map((x): Card => x.wrong
+    ? ask(`fast:${x.id}`, { tag: x.group, photo: room(x.id), q: `“${x.say}”`, hint: "What do they mean?" }, x.means, wrongFor(x), x.tip ?? `“${x.say}”`)
+    : { id: `fast:${x.id}`, kind: "flip", tag: "Fast talk", front: `“${x.say}”`, photo: room(x.id), big: x.means, body: "Hear it at full speed.", hear: x.say, by: "they" });
+  return { ...none, better: mixed(better), fast: mixed(fast), office: mixed(office), chat: mixed(chat), ref: mixed(ref), sport: mixed(sport), finish: mixed(finish), flip: mixed(flip), push: mixed(push), avoid: mixed(avoid) };
 }
 export const indexOf = (pools: Pools) => new Map(Object.values(pools).flat().map((c) => [c.id, c]));
 

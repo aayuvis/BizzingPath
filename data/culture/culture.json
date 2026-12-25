@@ -1400,6 +1400,465 @@
    ],
    "swap": "What should we stop doing?",
    "why": "People hear: more work, no help."
+  },
+  {
+   "id": "give-it-a-shot",
+   "say": "Give it a shot",
+   "means": "Try it",
+   "line": "I haven’t done this before, but I’ll give it a shot.",
+   "use": "say",
+   "wrong": [
+    "Take a photo of it",
+    "Stop doing it"
+   ]
+  },
+  {
+   "id": "iron-out-the-details",
+   "say": "Iron out the details",
+   "means": "Fix the small things that are left",
+   "line": "We agree on the price. Let’s iron out the details.",
+   "use": "say",
+   "wrong": [
+    "Press your shirt",
+    "Hide the problems"
+   ]
+  },
+  {
+   "id": "on-the-back-burner",
+   "say": "On the back burner",
+   "means": "Waiting, not important right now",
+   "line": "Let’s put the redesign on the back burner until March.",
+   "use": "say",
+   "wrong": [
+    "Almost ready",
+    "Too hot to discuss"
+   ]
+  },
+  {
+   "id": "get-up-to-speed",
+   "say": "Get up to speed",
+   "means": "Learn what everybody else already knows",
+   "line": "Give me a day to get up to speed.",
+   "use": "say",
+   "wrong": [
+    "Drive faster",
+    "Finish early"
+   ]
+  },
+  {
+   "id": "a-no-brainer",
+   "say": "A no-brainer",
+   "means": "An easy decision",
+   "line": "Same price, better warranty. It’s a no-brainer.",
+   "use": "say",
+   "wrong": [
+    "A bad idea",
+    "A job for a machine"
+   ]
+  },
+  {
+   "id": "in-a-nutshell",
+   "say": "In a nutshell",
+   "means": "In a few words",
+   "line": "In a nutshell, we’re late but under budget.",
+   "use": "say",
+   "wrong": [
+    "In secret",
+    "In a small room"
+   ]
+  },
+  {
+   "id": "the-big-picture",
+   "say": "The big picture",
+   "means": "What it’s all for, not the details",
+   "line": "Let’s step back and look at the big picture.",
+   "use": "say",
+   "wrong": [
+    "The first slide",
+    "A large screen"
+   ]
+  },
+  {
+   "id": "take-a-rain-check",
+   "say": "Take a rain check",
+   "means": "Say no today, yes another day",
+   "line": "I can’t tonight. Can I take a rain check?",
+   "use": "say",
+   "wrong": [
+    "Look at the weather",
+    "Pay later"
+   ]
+  },
+  {
+   "id": "keep-an-eye-on-it",
+   "say": "Keep an eye on it",
+   "means": "Watch it",
+   "line": "Costs are up a little. I’m keeping an eye on it.",
+   "use": "say",
+   "wrong": [
+    "Hide it",
+    "Ask for a second opinion"
+   ]
+  },
+  {
+   "id": "up-in-the-air",
+   "say": "Up in the air",
+   "means": "Not decided yet",
+   "line": "The budget is still up in the air.",
+   "use": "say",
+   "wrong": [
+    "Growing fast",
+    "Already approved"
+   ]
+  },
+  {
+   "id": "right-off-the-bat",
+   "say": "Right off the bat",
+   "means": "From the first moment",
+   "line": "Right off the bat, two people said yes.",
+   "use": "say",
+   "wrong": [
+    "By accident",
+    "At the very end"
+   ]
+  },
+  {
+   "id": "make-or-break",
+   "say": "Make or break",
+   "means": "It decides everything",
+   "line": "November is make or break for us.",
+   "use": "say",
+   "wrong": [
+    "A short pause",
+    "Repair or replace"
+   ]
+  },
+  {
+   "id": "down-to-the-wire",
+   "say": "Down to the wire",
+   "means": "Decided at the last possible minute",
+   "line": "It went down to the wire, but we signed.",
+   "use": "say",
+   "wrong": [
+    "Under the table",
+    "Connected by cable"
+   ]
+  },
+  {
+   "id": "draw-the-line",
+   "say": "Draw the line",
+   "means": "Decide what you won’t accept",
+   "line": "I’m flexible on price. I draw the line at quality.",
+   "use": "say",
+   "wrong": [
+    "Make a chart",
+    "Wait your turn"
+   ]
+  },
+  {
+   "id": "get-your-foot-in-the-door",
+   "say": "Get your foot in the door",
+   "means": "Get the first small chance",
+   "line": "It’s a small order, but it gets our foot in the door.",
+   "use": "say",
+   "wrong": [
+    "Arrive too early",
+    "Hurt yourself"
+   ]
+  },
+  {
+   "id": "spread-too-thin",
+   "say": "Spread too thin",
+   "means": "Doing too many things at once",
+   "line": "We’re spread too thin. Let’s drop one.",
+   "use": "say",
+   "wrong": [
+    "Not paid enough",
+    "On a diet"
+   ]
+  },
+  {
+   "id": "go-with-your-gut",
+   "say": "Go with your gut",
+   "means": "Trust your feeling",
+   "line": "The numbers are close. Go with your gut.",
+   "use": "say",
+   "wrong": [
+    "Eat first",
+    "Ask the team"
+   ]
+  },
+  {
+   "id": "stick-to-your-guns",
+   "say": "Stick to your guns",
+   "means": "Don’t change your mind under pressure",
+   "line": "They’ll ask for a discount. Stick to your guns.",
+   "use": "say",
+   "wrong": [
+    "Start a fight",
+    "Keep it secret"
+   ]
+  },
+  {
+   "id": "sink-or-swim",
+   "say": "Sink or swim",
+   "means": "Nobody will help you, manage on your own",
+   "line": "My first month was sink or swim.",
+   "use": "know",
+   "wrong": [
+    "Work by the water",
+    "Choose your team"
+   ]
+  },
+  {
+   "id": "the-writings-on-the-wall",
+   "say": "The writing’s on the wall",
+   "means": "You can see the bad news coming",
+   "line": "Two stores closed. The writing’s on the wall.",
+   "use": "know",
+   "wrong": [
+    "The rules are clear",
+    "Somebody left a note"
+   ]
+  },
+  {
+   "id": "a-wild-goose-chase",
+   "say": "A wild goose chase",
+   "means": "A long search for nothing",
+   "line": "I spent the morning on a wild goose chase for that file.",
+   "use": "know",
+   "wrong": [
+    "A fun day out",
+    "A race to win"
+   ]
+  },
+  {
+   "id": "cherry-picking",
+   "say": "Cherry-picking",
+   "means": "Showing only the numbers that help you",
+   "line": "He’s cherry-picking. Look at the whole year.",
+   "use": "know",
+   "wrong": [
+    "Choosing the best people",
+    "Summer work"
+   ]
+  },
+  {
+   "id": "smoke-and-mirrors",
+   "say": "Smoke and mirrors",
+   "means": "It looks good, there’s nothing behind it",
+   "line": "The demo was smoke and mirrors.",
+   "use": "know",
+   "wrong": [
+    "A dirty office",
+    "A safety problem"
+   ]
+  },
+  {
+   "id": "rubber-stamp-it",
+   "say": "Rubber-stamp it",
+   "means": "Approve without really looking",
+   "line": "The committee will rubber-stamp it.",
+   "use": "know",
+   "wrong": [
+    "Send it by mail",
+    "Say no to it"
+   ]
+  },
+  {
+   "id": "a-seat-at-the-table",
+   "say": "A seat at the table",
+   "means": "A real say in the decision",
+   "line": "Design wants a seat at the table.",
+   "use": "know",
+   "wrong": [
+    "A lunch invitation",
+    "A better desk"
+   ]
+  },
+  {
+   "id": "nip-it-in-the-bud",
+   "say": "Nip it in the bud",
+   "means": "Stop a problem while it’s small",
+   "line": "He’s been late twice. Nip it in the bud.",
+   "use": "know",
+   "wrong": [
+    "Send flowers",
+    "Wait and see"
+   ]
+  },
+  {
+   "id": "get-cold-feet",
+   "say": "Get cold feet",
+   "means": "Get scared just before doing it",
+   "line": "The buyer got cold feet on Friday.",
+   "use": "know",
+   "wrong": [
+    "Catch a cold",
+    "Arrive late"
+   ]
+  },
+  {
+   "id": "jump-on-the-bandwagon",
+   "say": "Jump on the bandwagon",
+   "means": "Do it because everybody’s doing it",
+   "line": "Everybody’s jumping on the AI bandwagon.",
+   "use": "know",
+   "wrong": [
+    "Leave early",
+    "Join a band"
+   ]
+  },
+  {
+   "id": "pass-the-buck",
+   "say": "Pass the buck",
+   "means": "Give your problem to somebody else",
+   "line": "Don’t pass the buck. It’s ours.",
+   "use": "know",
+   "wrong": [
+    "Share the profit",
+    "Pay the bill"
+   ]
+  },
+  {
+   "id": "rock-the-boat",
+   "say": "Rock the boat",
+   "means": "Make trouble when things are calm",
+   "line": "He won’t rock the boat before his bonus.",
+   "use": "know",
+   "wrong": [
+    "Travel for work",
+    "Lead the team"
+   ]
+  },
+  {
+   "id": "walk-on-eggshells",
+   "say": "Walk on eggshells",
+   "means": "Be very careful not to upset someone",
+   "line": "Everybody walks on eggshells around him.",
+   "use": "know",
+   "wrong": [
+    "Move fast",
+    "Cook for the team"
+   ]
+  },
+  {
+   "id": "the-tip-of-the-iceberg",
+   "say": "The tip of the iceberg",
+   "means": "The small part you can see of a big problem",
+   "line": "Those three complaints are the tip of the iceberg.",
+   "use": "know",
+   "wrong": [
+    "The coldest room",
+    "The best part"
+   ]
+  },
+  {
+   "id": "back-to-the-drawing-board",
+   "say": "Back to the drawing board",
+   "means": "It failed, start again",
+   "line": "They said no. Back to the drawing board.",
+   "use": "know",
+   "wrong": [
+    "Time for a design review",
+    "Art class"
+   ]
+  },
+  {
+   "id": "a-loose-cannon",
+   "say": "A loose cannon",
+   "means": "Someone who may say or do anything",
+   "line": "Great engineer. Bit of a loose cannon with clients.",
+   "use": "know",
+   "wrong": [
+    "A very strong player",
+    "An old machine"
+   ]
+  },
+  {
+   "id": "spill-the-beans",
+   "say": "Spill the beans",
+   "means": "Tell the secret",
+   "line": "Who spilled the beans about the merger?",
+   "use": "know",
+   "wrong": [
+    "Make a mess at lunch",
+    "Share the credit"
+   ]
+  },
+  {
+   "id": "on-the-chopping-block",
+   "say": "On the chopping block",
+   "means": "About to be cut",
+   "line": "Travel is on the chopping block again.",
+   "use": "know",
+   "wrong": [
+    "Freshly made",
+    "Up for a prize"
+   ]
+  },
+  {
+   "id": "herding-cats",
+   "say": "Herding cats",
+   "means": "Managing people who all go their own way",
+   "line": "Getting six VPs on one call is like herding cats.",
+   "use": "know",
+   "wrong": [
+    "Easy work",
+    "Working with animals"
+   ]
+  },
+  {
+   "id": "off-the-reservation",
+   "say": "Off the reservation",
+   "means": "Acting alone, outside the plan",
+   "line": "",
+   "use": "skip",
+   "wrong": [
+    "On holiday",
+    "Without a booking"
+   ],
+   "swap": "He went ahead without telling us.",
+   "why": "It comes from forcing Native Americans to stay on reserved land. Leave it."
+  },
+  {
+   "id": "circle-the-wagons",
+   "say": "Circle the wagons",
+   "means": "Everybody get together and defend",
+   "line": "",
+   "use": "skip",
+   "wrong": [
+    "Park the cars",
+    "Repeat the meeting"
+   ],
+   "swap": "Let’s get together and agree on one answer.",
+   "why": "It comes from settlers fighting Native Americans. The plain version is better anyway."
+  },
+  {
+   "id": "give-110-percent",
+   "say": "Give 110 percent",
+   "means": "Work harder than possible",
+   "line": "",
+   "use": "skip",
+   "wrong": [
+    "Offer a discount",
+    "Do the math again"
+   ],
+   "swap": "I’m all in on this one.",
+   "why": "A hundred is all there is. Someone in finance is already smiling."
+  },
+  {
+   "id": "lets-take-it-to-the-next-level",
+   "say": "Let’s take it to the next level",
+   "means": "Make it better, nobody says how",
+   "line": "",
+   "use": "skip",
+   "wrong": [
+    "Go upstairs",
+    "Tell the boss"
+   ],
+   "swap": "Let’s get returns down to four percent.",
+   "why": "Which level? Say the number."
   }
  ],
  "talk": [
@@ -1702,6 +2161,216 @@
    "ask": "Are you traveling?",
    "flop": "We don’t celebrate.",
    "why": "Mostly they’re asking about your days off. If it isn’t your holiday, tell them what is."
+  },
+  {
+   "id": "somebody-lost-a-parent",
+   "where": "Somebody lost a parent",
+   "they": "My dad passed away last week.",
+   "you": "I’m so sorry. I’ll take the Monday call.",
+   "ask": "What else can I take off your plate?",
+   "flop": "How old was he? Was he sick?",
+   "why": "Questions make them explain. An offer lets them rest.",
+   "group": "When it’s awkward"
+  },
+  {
+   "id": "a-colleague-was-let-go",
+   "where": "A colleague was let go",
+   "they": "So… today’s my last day.",
+   "you": "I’m so sorry. I really liked working with you.",
+   "ask": "Can I pass your name to a few people?",
+   "flop": "What happened?",
+   "why": "They’ve told that story ten times today. Give them something else.",
+   "group": "When it’s awkward"
+  },
+  {
+   "id": "they-didnt-catch-what-you-said",
+   "where": "They didn’t catch what you said",
+   "they": "Sorry, what was that?",
+   "you": "Sure. The delivery is Thursday.",
+   "ask": "Did that come through?",
+   "flop": "THE DELIVERY IS THURSDAY.",
+   "why": "Shorter and slower. Louder doesn’t help.",
+   "group": "When it’s awkward"
+  },
+  {
+   "id": "everybody-laughed-you-didnt-get-it",
+   "where": "Everybody laughed. You didn’t get it.",
+   "they": "…and that’s why we call him Tuesday!",
+   "you": "Okay, you have to tell me that one.",
+   "ask": "Where does it come from?",
+   "flop": "Ha ha ha.",
+   "why": "They can tell. Asking gets you the story, and a friend.",
+   "group": "When it’s awkward"
+  },
+  {
+   "id": "a-long-story-and-you-have-a-call",
+   "where": "A long story, and you have a call",
+   "they": "…so then the contractor calls me back…",
+   "you": "I want to hear how this ends. I have a call at two.",
+   "ask": "Can you finish it at lunch?",
+   "flop": "Okay, bye.",
+   "why": "You leave, and the story stays open. That’s a compliment.",
+   "group": "When it’s awkward"
+  },
+  {
+   "id": "they-say-your-name-in-a-new-way",
+   "where": "They say your name in a new way",
+   "they": "Thanks, uh… My?",
+   "you": "It’s Mei, like the month of May.",
+   "ask": "And it’s Kathryn, right?",
+   "flop": "It’s fine, whatever you like.",
+   "why": "Fix it once, with a smile. Let it go and it stays for years.",
+   "group": "When it’s awkward"
+  },
+  {
+   "id": "politics-before-nine",
+   "where": "Politics, before nine",
+   "they": "Can you believe what they did in Washington?",
+   "you": "I stay out of that one before coffee.",
+   "ask": "Did you catch the game?",
+   "flop": "Well, let me tell you what I think.",
+   "why": "You don’t owe anybody an opinion on that at work.",
+   "group": "When it’s awkward"
+  },
+  {
+   "id": "friday-on-the-way-in",
+   "where": "Friday, on the way in",
+   "they": "Happy Friday!",
+   "you": "Happy Friday! I’m making dumplings with the kids tomorrow.",
+   "ask": "What are you up to?",
+   "flop": "Yes, it is Friday.",
+   "why": "It’s not about the day. It’s a door.",
+   "group": "At work"
+  },
+  {
+   "id": "a-dog-walks-into-the-video",
+   "where": "A dog walks into the video",
+   "they": "Sorry, that’s Biscuit.",
+   "you": "Hi, Biscuit! He looks like he runs the place.",
+   "ask": "How long have you had him?",
+   "flop": "Can we start?",
+   "why": "Thirty seconds on the dog buys you a warm hour.",
+   "group": "On a call"
+  },
+  {
+   "id": "their-kid-walks-in",
+   "where": "Their kid walks in",
+   "they": "Oh no, sorry, she’s home sick today.",
+   "you": "No problem at all. Hi there!",
+   "ask": "Do you need a minute?",
+   "flop": "Should we end the call?",
+   "why": "Everybody has been there. Be the one who makes it easy.",
+   "group": "On a call"
+  },
+  {
+   "id": "first-minute-new-people",
+   "where": "First minute, new people",
+   "they": "So where are you calling from?",
+   "you": "Irvine, California. It’s seventy degrees, sorry.",
+   "ask": "What’s it like where you are?",
+   "flop": "From home.",
+   "why": "Place, weather, back to them. Works every time.",
+   "group": "On a call"
+  },
+  {
+   "id": "you-walk-into-their-office",
+   "where": "You walk into their office",
+   "they": "Did you find us okay?",
+   "you": "Easy. Great neighborhood.",
+   "ask": "How long have you been in this building?",
+   "flop": "Yes.",
+   "why": "They’re not asking about the road. They’re saying welcome.",
+   "group": "With clients"
+  },
+  {
+   "id": "they-offer-you-a-drink",
+   "where": "They offer you a drink",
+   "they": "Can I get you anything? Water? Coffee?",
+   "you": "Water would be great, thanks.",
+   "ask": "Have you always been on this floor?",
+   "flop": "No, no, I am fine.",
+   "why": "At home you say no three times. Here they ask once.",
+   "group": "With clients"
+  },
+  {
+   "id": "the-menus-are-open",
+   "where": "The menus are open",
+   "they": "What are you having?",
+   "you": "I’m thinking about the salmon.",
+   "ask": "What’s good here?",
+   "flop": "The same as you.",
+   "why": "Pick something. The middle of the menu is always safe.",
+   "group": "With clients"
+  },
+  {
+   "id": "the-check-comes",
+   "where": "The check comes",
+   "they": "Let me get this one.",
+   "you": "Thank you, that’s really kind. The next one’s on me.",
+   "ask": "Are you in town again this spring?",
+   "flop": "No! No! I pay!",
+   "why": "Fighting over the check is love at home. Here, one offer and a thank you.",
+   "group": "With clients"
+  },
+  {
+   "id": "a-conference-two-minutes-before-it-start",
+   "where": "A conference, two minutes before it starts",
+   "they": "Is this seat taken?",
+   "you": "It’s all yours. I’m Priya, with the Austin team.",
+   "ask": "What are you hoping to hear today?",
+   "flop": "No.",
+   "why": "“No” is correct. It’s also the end.",
+   "group": "Meeting people"
+  },
+  {
+   "id": "a-party-a-new-face",
+   "where": "A party, a new face",
+   "they": "So how do you two know each other?",
+   "you": "We sat next to each other on my first day.",
+   "ask": "How about you?",
+   "flop": "From work.",
+   "why": "Give them the small picture and they’ll give you theirs.",
+   "group": "Meeting people"
+  },
+  {
+   "id": "over-the-fence",
+   "where": "Over the fence",
+   "they": "Your garden looks amazing!",
+   "you": "Thank you! The tomatoes are winning this year.",
+   "ask": "Do you grow anything?",
+   "flop": "No, no, it is very small.",
+   "why": "Take the compliment. Then hand them one tomato.",
+   "group": "Around home"
+  },
+  {
+   "id": "big-news-next-door",
+   "where": "Big news next door",
+   "they": "We got a puppy!",
+   "you": "No way! Do you have a picture?",
+   "ask": "Are you sleeping at all?",
+   "flop": "Dogs are a lot of work.",
+   "why": "They know. Today it’s puppy day.",
+   "group": "Around home"
+  },
+  {
+   "id": "october-31-the-bell-rings",
+   "where": "October 31, the bell rings",
+   "they": "Trick or treat!",
+   "you": "Wow, who do we have here? Take two!",
+   "ask": "Did you make that costume?",
+   "flop": "What do you want?",
+   "why": "Porch light on means come knock. No candy? Turn it off.",
+   "group": "Around home"
+  },
+  {
+   "id": "super-bowl-week",
+   "where": "Super Bowl week",
+   "they": "We’re having people over for the game. Come by!",
+   "you": "We’d love to. What can we bring?",
+   "ask": "What time should we be there?",
+   "flop": "I don’t watch football.",
+   "why": "Half the room isn’t watching. They’re there for the chips.",
+   "group": "Around home"
   }
  ],
  "safe": [

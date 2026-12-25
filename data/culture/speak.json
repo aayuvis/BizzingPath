@@ -1,0 +1,1069 @@
+{
+ "_about": "Speak: what a sentence translated from home becomes here, fast American speech, and numbers. Draft by the app's writer; the owner reads it.",
+ "swaps": [
+  {
+   "id": "please-do-the-needful",
+   "group": "Email",
+   "home": "Please do the needful.",
+   "here": "Can you take care of this by Friday?",
+   "why": "Nobody here knows what the needful is. Say the thing and the day."
+  },
+  {
+   "id": "kindly-revert-at-the-earliest",
+   "group": "Email",
+   "home": "Kindly revert at the earliest.",
+   "here": "Can you let me know by Thursday?",
+   "why": "“Revert” here means go back to how it was. And “earliest” is not a day."
+  },
+  {
+   "id": "respected-mr-miller",
+   "group": "Email",
+   "home": "Respected Mr. Miller,",
+   "here": "Hi Dan,",
+   "why": "First names, almost everywhere. Usually the CEO too."
+  },
+  {
+   "id": "i-hope-this-email-finds-you-well",
+   "group": "Email",
+   "home": "I hope this email finds you well.",
+   "here": "Hi Sarah, quick question.",
+   "why": "It’s polite, and every eye jumps over it. Start with why you’re writing."
+  },
+  {
+   "id": "please-find-attached-herewith-the-file",
+   "group": "Email",
+   "home": "Please find attached herewith the file.",
+   "here": "The file’s attached.",
+   "why": "Nobody talks like that anymore. Short sounds sure."
+  },
+  {
+   "id": "i-am-writing-this-email-to-inform-you-th",
+   "group": "Email",
+   "home": "I am writing this email to inform you that the launch is postponed.",
+   "here": "The launch moved to June third.",
+   "why": "They know you’re writing. Open with the news."
+  },
+  {
+   "id": "sorry-for-the-disturbance",
+   "group": "Email",
+   "home": "Sorry for the disturbance.",
+   "here": "Got a minute for a quick question?",
+   "why": "You’re not a disturbance. You work here."
+  },
+  {
+   "id": "as-i-already-told-you-in-my-last-email",
+   "group": "Email",
+   "home": "As I already told you in my last email",
+   "here": "Following up on this one.",
+   "why": "“Already told you” sounds like a finger pointed at them."
+  },
+  {
+   "id": "noted",
+   "group": "Email",
+   "home": "Noted.",
+   "here": "Got it, thanks.",
+   "why": "One cold word can sound like you’re annoyed."
+  },
+  {
+   "id": "waiting-for-your-positive-response",
+   "group": "Email",
+   "home": "Waiting for your positive response.",
+   "here": "Does Tuesday work for you?",
+   "why": "Ask something they can answer in one word."
+  },
+  {
+   "id": "thanking-you-in-anticipation",
+   "group": "Email",
+   "home": "Thanking you in anticipation.",
+   "here": "Thanks, this really helps.",
+   "why": "Thank them for the thing, not before the thing."
+  },
+  {
+   "id": "sorry-for-the-late-reply-i-was-very-busy",
+   "group": "Email",
+   "home": "Sorry for the late reply, I was very busy, my son was sick and",
+   "here": "Thanks for your patience. Here’s the file.",
+   "why": "One line, then what they were waiting for."
+  },
+  {
+   "id": "i-have-a-doubt",
+   "group": "In a meeting",
+   "home": "I have a doubt.",
+   "here": "I have a question.",
+   "why": "“Doubt” here means you don’t believe them."
+  },
+  {
+   "id": "can-we-prepone-the-meeting",
+   "group": "In a meeting",
+   "home": "Can we prepone the meeting?",
+   "here": "Can we move it up an hour?",
+   "why": "“Prepone” makes perfect sense. Nobody here knows it."
+  },
+  {
+   "id": "you-are-wrong",
+   "group": "In a meeting",
+   "home": "You are wrong.",
+   "here": "I see it differently. Can I show you why?",
+   "why": "Same point. Now they can listen without defending."
+  },
+  {
+   "id": "it-is-not-possible",
+   "group": "In a meeting",
+   "home": "It is not possible.",
+   "here": "We can’t do Friday. We can do Tuesday.",
+   "why": "A flat no ends the talk. Give them the yes you do have."
+  },
+  {
+   "id": "maybe-it-is-a-little-difficult",
+   "group": "In a meeting",
+   "home": "Maybe it is a little difficult.",
+   "here": "I don’t think we can do that. Here’s what we can do.",
+   "why": "At home that’s a clear no. Here they hear yes, with a bit of work."
+  },
+  {
+   "id": "we-will-study-it",
+   "group": "In a meeting",
+   "home": "We will study it.",
+   "here": "Probably not this year. I’ll confirm by Friday.",
+   "why": "They’ll tell their boss you liked it."
+  },
+  {
+   "id": "i-will-try-my-best",
+   "group": "In a meeting",
+   "home": "I will try my best.",
+   "here": "You’ll have it Tuesday.",
+   "why": "“Try” is what people here say when they won’t. Give the day."
+  },
+  {
+   "id": "maybe-i-am-wrong-but",
+   "group": "In a meeting",
+   "home": "Maybe I am wrong, but",
+   "here": "Here’s how I see it.",
+   "why": "You told them not to listen before you began."
+  },
+  {
+   "id": "repeat-again",
+   "group": "In a meeting",
+   "home": "Repeat again.",
+   "here": "Sorry, could you say that one more time?",
+   "why": "Without the “could you,” it sounds like an order."
+  },
+  {
+   "id": "are-you-understanding",
+   "group": "In a meeting",
+   "home": "Are you understanding?",
+   "here": "Does that make sense?",
+   "why": "The first one tests them. The second one checks you."
+  },
+  {
+   "id": "explain-me-the-plan",
+   "group": "In a meeting",
+   "home": "Explain me the plan.",
+   "here": "Can you walk me through the plan?",
+   "why": "“Walk me through it” is the American way to say explain, slowly, all of it."
+  },
+  {
+   "id": "let-us-discuss-about-the-budget",
+   "group": "In a meeting",
+   "home": "Let us discuss about the budget.",
+   "here": "Let’s talk about the budget.",
+   "why": "Discuss the budget, or talk about it. Not both."
+  },
+  {
+   "id": "as-you-all-know-sales-are-down",
+   "group": "In a meeting",
+   "home": "As you all know, sales are down.",
+   "here": "Sales are down nine percent. Here’s why.",
+   "why": "If they all know, why say it? Give the number."
+  },
+  {
+   "id": "give-me-the-report",
+   "group": "Asking for something",
+   "home": "Give me the report.",
+   "here": "Can you send me the report by noon?",
+   "why": "To your ear it’s short. To theirs it’s cold. A question and a time fixes it."
+  },
+  {
+   "id": "you-must-finish-it-today",
+   "group": "Asking for something",
+   "home": "You must finish it today.",
+   "here": "I need this by end of day. Can you make that work?",
+   "why": "“Must” is for laws and parents."
+  },
+  {
+   "id": "you-should-use-the-other-file",
+   "group": "Asking for something",
+   "home": "You should use the other file.",
+   "here": "You might want to use the other file.",
+   "why": "Soft words, clear message. Here “you might want to” means do it."
+  },
+  {
+   "id": "did-you-do-it-or-not",
+   "group": "Asking for something",
+   "home": "Did you do it or not?",
+   "here": "How’s the report coming?",
+   "why": "Same question, no trial."
+  },
+  {
+   "id": "why-did-you-do-this",
+   "group": "Asking for something",
+   "home": "Why did you do this?",
+   "here": "Walk me through how you got here.",
+   "why": "“Why did you” sounds like they’re in trouble. This one gets you the real story."
+  },
+  {
+   "id": "if-it-is-possible-maybe-you-could-possib",
+   "group": "Asking for something",
+   "home": "If it is possible, maybe you could possibly look at it?",
+   "here": "Could you look at this today?",
+   "why": "Ask once, softly, and stop."
+  },
+  {
+   "id": "i-want-leave-on-friday",
+   "group": "Asking for something",
+   "home": "I want leave on Friday.",
+   "here": "I’d like to take Friday off. Does that work?",
+   "why": "“I’d like” does all the work of please."
+  },
+  {
+   "id": "this-is-not-my-job",
+   "group": "Asking for something",
+   "home": "This is not my job.",
+   "here": "That’s usually Priya’s. Want me to connect you?",
+   "why": "You still said no. Now you also helped."
+  },
+  {
+   "id": "can-i-have-your-five-minutes",
+   "group": "Asking for something",
+   "home": "Can I have your five minutes?",
+   "here": "Do you have five minutes?",
+   "why": "And then really take five."
+  },
+  {
+   "id": "please-approve-it-fast-it-is-very-urgent",
+   "group": "Asking for something",
+   "home": "Please approve it fast, it is very urgent.",
+   "here": "I need a yes by three, or we lose the truck.",
+   "why": "Everybody’s thing is urgent. Say what breaks."
+  },
+  {
+   "id": "yes-tell-me",
+   "group": "On the phone",
+   "home": "Yes, tell me.",
+   "here": "Hi, this is Ravi.",
+   "why": "When you pick up, say who you are. “Tell me” sounds like you want it over."
+  },
+  {
+   "id": "who-is-this",
+   "group": "On the phone",
+   "home": "Who is this?",
+   "here": "May I ask who’s calling?",
+   "why": "The short one sounds like you caught a thief."
+  },
+  {
+   "id": "what",
+   "group": "On the phone",
+   "home": "What?",
+   "here": "Sorry, you cut out. What was that last part?",
+   "why": "Now they repeat one part, not the whole thing."
+  },
+  {
+   "id": "i-am-not-hearing-you",
+   "group": "On the phone",
+   "home": "I am not hearing you.",
+   "here": "I can’t hear you. I think you’re on mute.",
+   "why": "You will say this one three times a week."
+  },
+  {
+   "id": "my-voice-is-coming",
+   "group": "On the phone",
+   "home": "My voice is coming?",
+   "here": "Can you hear me okay?",
+   "why": "The classic first line of every call."
+  },
+  {
+   "id": "what-is-your-good-name",
+   "group": "On the phone",
+   "home": "What is your good name?",
+   "here": "Sorry, I didn’t catch your name.",
+   "why": "All names are good here. This one also works when you just forgot it."
+  },
+  {
+   "id": "please-be-on-the-line",
+   "group": "On the phone",
+   "home": "Please be on the line.",
+   "here": "Hang on one second.",
+   "why": "Then come back in one second."
+  },
+  {
+   "id": "okay-i-will-keep-the-phone-now",
+   "group": "On the phone",
+   "home": "Okay, I will keep the phone now.",
+   "here": "Great, talk to you soon. Bye!",
+   "why": "Here you hang up. Nobody keeps it."
+  },
+  {
+   "id": "i-passed-out-of-college-in-2012",
+   "group": "Same word, other meaning",
+   "home": "I passed out of college in 2012.",
+   "here": "I graduated in 2012.",
+   "why": "“Passed out” here means you fell unconscious."
+  },
+  {
+   "id": "i-am-out-of-station",
+   "group": "Same word, other meaning",
+   "home": "I am out of station.",
+   "here": "I’m out of town.",
+   "why": "There’s no station. There’s a town."
+  },
+  {
+   "id": "you-will-get-it-until-friday",
+   "group": "Same word, other meaning",
+   "home": "You will get it until Friday.",
+   "here": "You’ll have it by Friday.",
+   "why": "“Until” means it keeps coming till then. “By” is the deadline."
+  },
+  {
+   "id": "we-will-eventually-join-for-dinner",
+   "group": "Same word, other meaning",
+   "home": "We will eventually join for dinner.",
+   "here": "We might join you for dinner.",
+   "why": "“Eventually” means yes, only late. They’ll keep your chairs."
+  },
+  {
+   "id": "the-actual-price-is-90-dollars",
+   "group": "Same word, other meaning",
+   "home": "The actual price is 90 dollars.",
+   "here": "The current price is 90 dollars.",
+   "why": "“Actual” sounds like the other price was a trick."
+  },
+  {
+   "id": "we-got-a-claim-from-the-customer",
+   "group": "Same word, other meaning",
+   "home": "We got a claim from the customer.",
+   "here": "We got a complaint from the customer.",
+   "why": "A claim is about money and lawyers. Don’t scare the room."
+  },
+  {
+   "id": "my-boss-scolded-me",
+   "group": "Same word, other meaning",
+   "home": "My boss scolded me.",
+   "here": "My boss wasn’t happy with me.",
+   "why": "Scolding is for children here."
+  },
+  {
+   "id": "i-go-to-the-health-after-work",
+   "group": "Same word, other meaning",
+   "home": "I go to the health after work.",
+   "here": "I go to the gym after work.",
+   "why": "“The health” isn’t a place here. Lucky us, the gym is."
+  },
+  {
+   "id": "please-open-the-light",
+   "group": "Same word, other meaning",
+   "home": "Please open the light.",
+   "here": "Can you turn on the light?",
+   "why": "You open a door. You turn on a light."
+  },
+  {
+   "id": "can-you-borrow-me-a-pen",
+   "group": "Same word, other meaning",
+   "home": "Can you borrow me a pen?",
+   "here": "Can I borrow a pen?",
+   "why": "You borrow. They lend. Or skip it all: “Got a pen?”"
+  },
+  {
+   "id": "i-shifted-to-a-new-apartment",
+   "group": "Same word, other meaning",
+   "home": "I shifted to a new apartment.",
+   "here": "I moved to a new apartment.",
+   "why": "You shift gears. You move house."
+  },
+  {
+   "id": "he-is-my-batchmate",
+   "group": "Same word, other meaning",
+   "home": "He is my batchmate.",
+   "here": "We were in the same class.",
+   "why": "Or “we graduated together.”"
+  },
+  {
+   "id": "he-is-my-senior-from-university",
+   "group": "Same word, other meaning",
+   "home": "He is my senior from university.",
+   "here": "We went to the same school. He was two years ahead.",
+   "why": "“Senior” here sounds like old, or his last year of school."
+  },
+  {
+   "id": "i-am-boring-in-long-meetings",
+   "group": "Same word, other meaning",
+   "home": "I am boring in long meetings.",
+   "here": "I get bored in long meetings.",
+   "why": "One letter pair, big difference. The meeting is boring. You’re bored."
+  },
+  {
+   "id": "he-is-my-cousin-brother",
+   "group": "Same word, other meaning",
+   "home": "He is my cousin-brother.",
+   "here": "He’s my cousin.",
+   "why": "You know he’s like a brother. Tell them that story."
+  },
+  {
+   "id": "do-you-have-a-rubber",
+   "group": "Same word, other meaning",
+   "home": "Do you have a rubber?",
+   "here": "Do you have an eraser?",
+   "why": "Trust me on this one. Here it’s slang for a condom."
+  },
+  {
+   "id": "did-you-eat",
+   "group": "Out and about",
+   "home": "Did you eat?",
+   "here": "Hey, how’s it going?",
+   "why": "At home it’s love. Here they think you’re asking them to lunch."
+  },
+  {
+   "id": "i-am-fine-thank-you-and-you",
+   "group": "Out and about",
+   "home": "I am fine, thank you, and you?",
+   "here": "Good, you?",
+   "why": "Two words. Keep walking."
+  },
+  {
+   "id": "where-are-you-going",
+   "group": "Out and about",
+   "home": "Where are you going?",
+   "here": "Morning!",
+   "why": "Back home it’s hello. Here it sounds like you’re checking on them."
+  },
+  {
+   "id": "give-me-one-coffee",
+   "group": "Out and about",
+   "home": "Give me one coffee.",
+   "here": "Can I get a small coffee, please?",
+   "why": "“Can I get” opens every counter in this country."
+  },
+  {
+   "id": "bill-please",
+   "group": "Out and about",
+   "home": "Bill, please.",
+   "here": "Could we get the check?",
+   "why": "A check pays you. The check is what you pay. I know."
+  },
+  {
+   "id": "where-is-the-toilet",
+   "group": "Out and about",
+   "home": "Where is the toilet?",
+   "here": "Where’s the restroom?",
+   "why": "A toilet is the thing itself."
+  },
+  {
+   "id": "no-no-i-am-not-good-at-it",
+   "group": "Out and about",
+   "home": "No, no, I am not good at it.",
+   "here": "Thank you! I worked hard on it.",
+   "why": "You think you’re being humble. They think they were mistaken."
+  },
+  {
+   "id": "it-was-my-duty",
+   "group": "Out and about",
+   "home": "It was my duty.",
+   "here": "Happy to help.",
+   "why": "Duty sounds like you had no choice."
+  },
+  {
+   "id": "you-look-tired",
+   "group": "Out and about",
+   "home": "You look tired.",
+   "here": "Good to see you!",
+   "why": "At home it means you care. Here it means they look bad."
+  },
+  {
+   "id": "come-to-my-home-anytime",
+   "group": "Out and about",
+   "home": "Come to my home anytime.",
+   "here": "Come for dinner on Saturday?",
+   "why": "“Anytime” is heard as being nice. A day is an invitation."
+  },
+  {
+   "id": "okay-i-am-leaving-now",
+   "group": "Out and about",
+   "home": "Okay, I am leaving now.",
+   "here": "Alright, I’ll let you go. Great talking to you!",
+   "why": "You leave by setting them free. Strange, and it works every time."
+  }
+ ],
+ "fast": [
+  {
+   "id": "whaddaya-think",
+   "group": "Words that melt",
+   "say": "Whaddaya think?",
+   "means": "What do you think?"
+  },
+  {
+   "id": "im-gonna-send-it-today",
+   "group": "Words that melt",
+   "say": "I’m gonna send it today.",
+   "means": "I am going to send it today."
+  },
+  {
+   "id": "do-you-wanna-join-us",
+   "group": "Words that melt",
+   "say": "Do you wanna join us?",
+   "means": "Do you want to join us?"
+  },
+  {
+   "id": "i-gotta-run",
+   "group": "Words that melt",
+   "say": "I gotta run.",
+   "means": "I have to go now."
+  },
+  {
+   "id": "lemme-check",
+   "group": "Words that melt",
+   "say": "Lemme check.",
+   "means": "Let me check."
+  },
+  {
+   "id": "gimme-a-sec",
+   "group": "Words that melt",
+   "say": "Gimme a sec.",
+   "means": "Give me a second."
+  },
+  {
+   "id": "i-dunno-yet",
+   "group": "Words that melt",
+   "say": "I dunno yet.",
+   "means": "I don’t know yet."
+  },
+  {
+   "id": "didja-get-my-email",
+   "group": "Words that melt",
+   "say": "Didja get my email?",
+   "means": "Did you get my email?"
+  },
+  {
+   "id": "whatcha-working-on",
+   "group": "Words that melt",
+   "say": "Whatcha working on?",
+   "means": "What are you working on?"
+  },
+  {
+   "id": "hows-it-goin",
+   "group": "Words that melt",
+   "say": "How’s it goin’?",
+   "means": "How is it going?"
+  },
+  {
+   "id": "im-kinda-busy-right-now",
+   "group": "Words that melt",
+   "say": "I’m kinda busy right now.",
+   "means": "I am kind of busy right now."
+  },
+  {
+   "id": "its-sorta-done",
+   "group": "Words that melt",
+   "say": "It’s sorta done.",
+   "means": "It is sort of done. So, not done."
+  },
+  {
+   "id": "i-shoulda-called-you",
+   "group": "Words that melt",
+   "say": "I shoulda called you.",
+   "means": "I should have called you."
+  },
+  {
+   "id": "we-coulda-won-that-one",
+   "group": "Words that melt",
+   "say": "We coulda won that one.",
+   "means": "We could have won that one."
+  },
+  {
+   "id": "woulda-been-nice-to-know",
+   "group": "Words that melt",
+   "say": "Woulda been nice to know.",
+   "means": "It would have been nice to know."
+  },
+  {
+   "id": "tell-em-were-coming",
+   "group": "Words that melt",
+   "say": "Tell ’em we’re coming.",
+   "means": "Tell them we are coming."
+  },
+  {
+   "id": "couldja-send-it-again",
+   "group": "Words that melt",
+   "say": "Couldja send it again?",
+   "means": "Could you send it again?"
+  },
+  {
+   "id": "were-outta-time",
+   "group": "Words that melt",
+   "say": "We’re outta time.",
+   "means": "We are out of time."
+  },
+  {
+   "id": "im-good",
+   "group": "Short answers",
+   "say": "I’m good.",
+   "means": "No, thank you.",
+   "wrong": [
+    "Yes, please.",
+    "I feel healthy."
+   ]
+  },
+  {
+   "id": "you-bet",
+   "group": "Short answers",
+   "say": "You bet.",
+   "means": "Yes, of course.",
+   "wrong": [
+    "I don’t believe you.",
+    "Let’s bet on it."
+   ]
+  },
+  {
+   "id": "works-for-me",
+   "group": "Short answers",
+   "say": "Works for me.",
+   "means": "I agree to that.",
+   "wrong": [
+    "He’s on my team.",
+    "I’m working on it."
+   ]
+  },
+  {
+   "id": "my-bad",
+   "group": "Short answers",
+   "say": "My bad.",
+   "means": "That was my mistake.",
+   "wrong": [
+    "I feel sick.",
+    "It’s a bad idea."
+   ]
+  },
+  {
+   "id": "will-do",
+   "group": "Short answers",
+   "say": "Will do.",
+   "means": "Yes, I’ll do it.",
+   "wrong": [
+    "Who will do it?",
+    "Maybe later."
+   ]
+  },
+  {
+   "id": "gotcha",
+   "group": "Short answers",
+   "say": "Gotcha.",
+   "means": "I understand.",
+   "wrong": [
+    "I caught a mistake.",
+    "I need it."
+   ]
+  },
+  {
+   "id": "not-so-much",
+   "group": "Short answers",
+   "say": "Not so much.",
+   "means": "No.",
+   "wrong": [
+    "A little cheaper.",
+    "Almost."
+   ]
+  },
+  {
+   "id": "im-down",
+   "group": "Short answers",
+   "say": "I’m down.",
+   "means": "I’d like to join.",
+   "wrong": [
+    "I’m sad.",
+    "I’m sick."
+   ]
+  },
+  {
+   "id": "got-a-sec",
+   "group": "Short answers",
+   "say": "Got a sec?",
+   "means": "Do you have a moment?",
+   "wrong": [
+    "Do you have a watch?",
+    "Is it second place?"
+   ]
+  },
+  {
+   "id": "whats-up",
+   "group": "Short answers",
+   "say": "What’s up?",
+   "means": "Hi. Or: what do you need?",
+   "wrong": [
+    "What’s above you?",
+    "What went wrong?"
+   ]
+  },
+  {
+   "id": "let-me-sleep-on-it",
+   "group": "Short answers",
+   "say": "Let me sleep on it.",
+   "means": "I’ll decide tomorrow.",
+   "wrong": [
+    "I’m too tired to work.",
+    "It’s already decided."
+   ]
+  },
+  {
+   "id": "im-beat",
+   "group": "Short answers",
+   "say": "I’m beat.",
+   "means": "I’m very tired.",
+   "wrong": [
+    "I lost.",
+    "I’m the best."
+   ]
+  },
+  {
+   "id": "you-all-set",
+   "group": "Short answers",
+   "say": "You all set?",
+   "means": "Do you have everything you need?",
+   "wrong": [
+    "Is the table ready?",
+    "Are you all here?"
+   ]
+  },
+  {
+   "id": "we-should-grab-lunch-sometime",
+   "group": "They say this, they mean that",
+   "say": "We should grab lunch sometime.",
+   "means": "They like you. There’s no plan yet.",
+   "wrong": [
+    "Lunch is today.",
+    "They want you to pay."
+   ],
+   "tip": "Want it to happen? Name a day: “How’s Thursday?”"
+  },
+  {
+   "id": "thats-interesting",
+   "group": "They say this, they mean that",
+   "say": "That’s interesting.",
+   "means": "They may not agree.",
+   "wrong": [
+    "They love it.",
+    "They want a copy."
+   ],
+   "tip": "Listen for what comes after. Nothing after it? Not a yes."
+  },
+  {
+   "id": "let-me-get-back-to-you",
+   "group": "They say this, they mean that",
+   "say": "Let me get back to you.",
+   "means": "Not now, and maybe not at all.",
+   "wrong": [
+    "You’ll hear in an hour.",
+    "They want you to go back."
+   ],
+   "tip": "Say “Sounds good. Is Thursday okay to check in?”"
+  },
+  {
+   "id": "you-might-want-to-look-at-this-again",
+   "group": "They say this, they mean that",
+   "say": "You might want to look at this again.",
+   "means": "Please fix it.",
+   "wrong": [
+    "Look if you have time.",
+    "It’s perfect."
+   ],
+   "tip": "It’s an order in soft shoes."
+  },
+  {
+   "id": "im-not-sure-thats-the-best-approach",
+   "group": "They say this, they mean that",
+   "say": "I’m not sure that’s the best approach.",
+   "means": "I disagree.",
+   "wrong": [
+    "I need more time.",
+    "I don’t understand it."
+   ],
+   "tip": "For many bosses, this is as loud as it gets."
+  },
+  {
+   "id": "just-a-thought",
+   "group": "They say this, they mean that",
+   "say": "Just a thought.",
+   "means": "I’d like you to think about this seriously.",
+   "wrong": [
+    "Forget I said it.",
+    "I’m only joking."
+   ],
+   "tip": "If your boss has “just a thought,” write it down."
+  },
+  {
+   "id": "when-you-get-a-chance",
+   "group": "They say this, they mean that",
+   "say": "When you get a chance.",
+   "means": "This week, please.",
+   "wrong": [
+    "Any day this year.",
+    "Only if you want to."
+   ],
+   "tip": "From your boss, it goes on today’s list."
+  },
+  {
+   "id": "no-rush-but-do-you-have-the-numbers",
+   "group": "They say this, they mean that",
+   "say": "No rush, but do you have the numbers?",
+   "means": "I’m waiting for them.",
+   "wrong": [
+    "Take a month.",
+    "I don’t need them."
+   ],
+   "tip": "The word to hear is “but.”"
+  },
+  {
+   "id": "well-see",
+   "group": "They say this, they mean that",
+   "say": "We’ll see.",
+   "means": "Probably not.",
+   "wrong": [
+    "Yes, for sure.",
+    "Let’s look at it now."
+   ],
+   "tip": "Every child in America knows this one."
+  },
+  {
+   "id": "lets-see-how-it-goes",
+   "group": "They say this, they mean that",
+   "say": "Let’s see how it goes.",
+   "means": "I’m not sold yet.",
+   "wrong": [
+    "It’s going great.",
+    "Let’s go and look."
+   ],
+   "tip": "You have time to show them. Use it."
+  },
+  {
+   "id": "i-hear-you-but-were-staying-with-friday",
+   "group": "They say this, they mean that",
+   "say": "I hear you, but we’re staying with Friday.",
+   "means": "I understand, and the answer is no.",
+   "wrong": [
+    "I agree with you.",
+    "Your sound is on."
+   ],
+   "tip": "They did listen. They also decided."
+  },
+  {
+   "id": "do-you-have-five-minutes",
+   "group": "They say this, they mean that",
+   "say": "Do you have five minutes?",
+   "means": "This could take twenty.",
+   "wrong": [
+    "Do you own a watch?",
+    "It’s bad news, always."
+   ],
+   "tip": "Usually it’s nothing. Ask “Sure, what about?”"
+  }
+ ],
+ "numbers": [
+  {
+   "id": "1-5m",
+   "write": "$1.5M",
+   "say": "One and a half million",
+   "wrong": [
+    "One comma five million",
+    "One million fifty"
+   ],
+   "why": "Or “one point five.” The dot is a point here, never a comma."
+  },
+  {
+   "id": "1-500",
+   "write": "1,500",
+   "say": "Fifteen hundred",
+   "wrong": [
+    "One point five",
+    "One and five hundred"
+   ],
+   "why": "Up to ninety-nine hundred, people count in hundreds. The comma means thousands."
+  },
+  {
+   "id": "3-4-26",
+   "write": "3/4/26",
+   "say": "March fourth",
+   "wrong": [
+    "April third",
+    "The fourth of 2003"
+   ],
+   "why": "Month first. When it matters, write “Mar 4” and nobody misses a flight."
+  },
+  {
+   "id": "10-lakh",
+   "write": "10 lakh",
+   "say": "One million",
+   "wrong": [
+    "Ten thousand",
+    "A hundred million"
+   ],
+   "why": "Say million here. Nobody in the room knows lakh."
+  },
+  {
+   "id": "1-crore",
+   "write": "1 crore",
+   "say": "Ten million",
+   "wrong": [
+    "One million",
+    "A hundred million"
+   ],
+   "why": "Same story. Do the zeros before the meeting, not in it."
+  },
+  {
+   "id": "18-30",
+   "write": "18:30",
+   "say": "Six thirty",
+   "wrong": [
+    "Eighteen thirty",
+    "Thirty to six"
+   ],
+   "why": "The 24-hour clock is for the army and the hospital."
+  },
+  {
+   "id": "12-00-in-the-day",
+   "write": "12:00 in the day",
+   "say": "Noon",
+   "wrong": [
+    "Midnight",
+    "Twelve a.m."
+   ],
+   "why": "And 12 a.m. is midnight. Write “noon” and be safe."
+  },
+  {
+   "id": "9-45",
+   "write": "9:45",
+   "say": "Quarter to ten",
+   "wrong": [
+    "Quarter ten",
+    "Forty-five to nine"
+   ],
+   "why": "Or simply “nine forty-five.”"
+  },
+  {
+   "id": "from-4-to-6",
+   "write": "From 4% to 6%",
+   "say": "Up two points",
+   "wrong": [
+    "Up two percent",
+    "Up six points"
+   ],
+   "why": "Four to six is two points, and fifty percent. Mix them up and finance will tell you."
+  },
+  {
+   "id": "0-5",
+   "write": "0.5%",
+   "say": "Half a percent",
+   "wrong": [
+    "Five percent",
+    "Point five points"
+   ],
+   "why": "Say “half a percent.” It’s harder to mishear."
+  },
+  {
+   "id": "19-99",
+   "write": "$19.99",
+   "say": "Nineteen ninety-nine",
+   "wrong": [
+    "Nineteen dollars and ninety-nine",
+    "Ninety-nine nineteen"
+   ],
+   "why": "No “dollars” needed. And the tax comes on top."
+  },
+  {
+   "id": "20",
+   "write": "$20",
+   "say": "Twenty bucks",
+   "wrong": [
+    "Twenty quid",
+    "Twenty grand"
+   ],
+   "why": "“Bucks” is fine almost anywhere. “Grand” is a thousand."
+  },
+  {
+   "id": "40k",
+   "write": "$40K",
+   "say": "Forty grand",
+   "wrong": [
+    "Forty hundred",
+    "Four grand"
+   ],
+   "why": "Or “forty K.” Keep it out of the contract."
+  },
+  {
+   "id": "room-305",
+   "write": "Room 305",
+   "say": "Three oh five",
+   "wrong": [
+    "Three hundred and five",
+    "Thirty five"
+   ],
+   "why": "Zero is “oh” in rooms, phones and addresses."
+  },
+  {
+   "id": "714-555-0123",
+   "write": "714-555-0123",
+   "say": "Seven one four, five five five, oh one two three",
+   "wrong": [
+    "Seventy-one, forty-five",
+    "Seven hundred fourteen million"
+   ],
+   "why": "Three, three, four, with a small stop between. One digit at a time."
+  },
+  {
+   "id": "95-f",
+   "write": "95°F",
+   "say": "Hot, about 35 in Celsius",
+   "wrong": [
+    "Close to boiling",
+    "A nice spring day"
+   ],
+   "why": "70 is lovely, 32 is freezing, 100 is a fever or Phoenix."
+  },
+  {
+   "id": "510",
+   "write": "5′10″",
+   "say": "Five ten",
+   "wrong": [
+    "Five meters ten",
+    "Fifty-one zero"
+   ],
+   "why": "Feet, then inches. About 178 centimeters."
+  },
+  {
+   "id": "6-a-m-pt",
+   "write": "6 a.m. PT",
+   "say": "Nine in the morning in New York",
+   "wrong": [
+    "Three in the morning in New York",
+    "Six everywhere"
+   ],
+   "why": "New York is three hours ahead of California. Always say whose time."
+  },
+  {
+   "id": "eod",
+   "write": "EOD",
+   "say": "Before they stop work today",
+   "wrong": [
+    "Any day this week",
+    "In exactly 24 hours"
+   ],
+   "why": "End of day. If they’re in New York, that’s your 2 p.m. in California."
+  },
+  {
+   "id": "next-friday",
+   "write": "“Next Friday”",
+   "say": "Ask: “Friday the 14th?”",
+   "wrong": [
+    "Always tomorrow",
+    "Always this week"
+   ],
+   "why": "Americans don’t agree on this one either. Say the date."
+  }
+ ]
+}

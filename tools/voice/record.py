@@ -46,9 +46,15 @@ def post(model, body):
 SAME = {'may': 'mei', 'mira': 'meera', 'sua': 'sooah', 'sooa': 'sooah'}
 
 
+# Fast speech, written the way the transcriber writes it.
+MELT = {'whaddaya': 'what do you', 'gonna': 'going to', 'wanna': 'want to', 'gimme': 'give me', 'lemme': 'let me', 'dunno': 'dont know', 'didja': 'did you',
+        'whatcha': 'what you', 'whatre': 'what', 'couldja': 'could you', 'outta': 'out of', 'gotta': 'got to', 'kinda': 'kind of', 'sorta': 'sort of'}
+
+
 def words(s):
     """Letters only, no spaces: numbers are left out (18 / eighteen) and "end-to-end" equals "end to end"."""
     ws = re.sub(r"[^a-z0-9 ]", ' ', re.sub(r"[’']", '', s.lower())).split()
+    ws = ' '.join(MELT.get(w, w) for w in ws).split()
     ws = [SAME.get(w, w) for w in ws]
     return ''.join(w for w in ws if not re.search(r'\d', w) and w not in NUM)
 

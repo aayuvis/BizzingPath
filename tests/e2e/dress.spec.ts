@@ -1,8 +1,9 @@
 import { expect, test } from "@playwright/test";
 import dress from "../../data/dress/dress.json" with { type: "json" };
 
-test("Dress Sharp: found from Practice, the dial changes the clothes", async ({ page }) => {
-  await page.goto("/dress");
+test("Dress Sharp: found in Coach, the dial changes the clothes", async ({ page }) => {
+  await page.goto("/coach/ready");
+  await page.getByRole("link", { name: "Dress sharp" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Dress sharp" })).toBeVisible();
   const o = dress.occasions[2];
   await page.getByRole("button", { name: o.name, exact: true }).click();
