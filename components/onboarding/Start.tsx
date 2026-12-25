@@ -66,7 +66,7 @@ export function Start() {
         {Array.from({ length: STEPS }, (_, i) => <span key={i} className={`h-1.5 flex-1 rounded-full ${i <= step ? "bg-accent" : "bg-surface-muted"}`} />)}
       </div>
       <div key={step} className="flex flex-1 flex-col">
-        {step === 0 && <List title="Which country’s work culture do you know best?" options={LENSES.map((l) => ({ id: l, label: LENS_LABEL[l] }))} value={d.lens} onPick={(lens) => { setFailed(false); go({ lens, time: undefined, issues: [], scenarios: {}, picks: {} }); }} />}
+        {step === 0 && <List lead="A friend for people who uproot and replant themselves." title="Which country’s work culture do you know best?" options={LENSES.map((l) => ({ id: l, label: LENS_LABEL[l] }))} value={d.lens} onPick={(lens) => { setFailed(false); go({ lens, time: undefined, issues: [], scenarios: {}, picks: {} }); }} />}
         {step === 1 && <List title="How long have you worked in the US?" options={d.lens === "US" ? TIMES.filter((t) => t.id !== "none") : TIMES} value={d.time} onPick={(time) => go({ time, goal: undefined })} />}
         {step === 2 && <List title="Your role today" options={ROLES} value={d.role} onPick={(role) => go({ role, scenarios: {}, picks: {} })} />}
         {step === 3 && (
@@ -132,10 +132,16 @@ function Situation({ n, scene, picked, onPick, onNext }: { n: number; scene: Sce
   );
 }
 
-function List<T extends string>({ title, options, value, onPick }: { title: string; options: readonly { id: T; label: string }[]; value?: T; onPick: (id: T) => void }) {
+/** `lead` is the first thing a new person reads: it takes the big type, and the question steps down. */
+function List<T extends string>({ lead, title, options, value, onPick }: { lead?: string; title: string; options: readonly { id: T; label: string }[]; value?: T; onPick: (id: T) => void }) {
   return (
     <>
-      <h1 className="mb-6 text-[2.4rem] lg:text-[3rem]">{title}</h1>
+      {lead ? (
+        <>
+          <h1 className="mb-7 text-[2.6rem] !leading-[1] text-accent lg:text-[3.6rem]">{lead}</h1>
+          <h2 className="mb-4 !font-sans text-[1.15rem] !font-semibold !normal-case !leading-[1.3] !tracking-normal lg:text-[1.3rem]">{title}</h2>
+        </>
+      ) : <h1 className="mb-6 text-[2.4rem] lg:text-[3rem]">{title}</h1>}
       <Options options={options} value={value} onPick={onPick} />
     </>
   );
