@@ -1,1 +1,0 @@
-self.__SSG_MANIFEST=new Set(["\u002Fdress\u002Fguide\u002F[who]","\u002Fjourneys\u002F[id]","\u002Flesson\u002F[packId]","\u002Fsession\u002F[moment]","\u002Ftools\u002F[id]"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()
