@@ -10,6 +10,8 @@ const Piece = z.object({ id: z.string(), slot: z.enum(SLOTS), name: z.string(), 
 /** The finishing touch: worn over any outfit. */
 const Extra = z.object({ id: z.string(), name: z.string(), print: z.boolean().optional() });
 const Side = z.object({
+  /** Whole looks, photographed (tools/art/lookbook.py). for: where to wear it. start: the one piece to begin with. */
+  lookbook: z.array(z.object({ id: z.string(), name: z.string(), for: z.string(), why: z.string(), start: z.string() })),
   pieces: z.array(Piece).min(16),
   extras: z.array(Extra),
   /** Ready-made looks. bg: the wall behind them. */

@@ -6,6 +6,7 @@
   {"at": 4, "name": "Formal", "for": ["board"]}
  ],
  "men": {
+  "lookbook": [],
   "pieces": [
    {"id": "sweater", "slot": "layer", "name": "Fine gray sweater", "min": 1, "max": 2},
    {"id": "overshirt", "slot": "layer", "name": "Olive overshirt", "min": 1, "max": 1},
@@ -63,6 +64,20 @@
   ]
  },
  "women": {
+  "lookbook": [
+   {"id": "red-suit", "name": "The red suit", "for": "Client visit, or the day you present", "why": "One color from shoulder to ankle. With black underneath, nothing competes with it.", "start": "the jacket, over the black trousers you own"},
+   {"id": "sheath-cape", "name": "The cape dress", "for": "Board meeting", "why": "The cape does the work of a jacket. One gold cuff is enough.", "start": "a plain dress in one strong color"},
+   {"id": "ivory-suit", "name": "Head-to-toe ivory", "for": "The day you meet the CEO", "why": "Three shades of cream, one belt at the waist. Quiet, and nobody misses it.", "start": "cream trousers and a cream blouse"},
+   {"id": "plum-pencil", "name": "The bow blouse", "for": "Conference, or a panel", "why": "Silk on top, wool below. The bow means you can leave the necklace at home.", "start": "the blouse. It works with every dark bottom"},
+   {"id": "trench-dress", "name": "The coat dress", "for": "Client visit in winter", "why": "Two rows of gold buttons and one clean line. Take the coat off and there is no second outfit to plan.", "start": "tall leather boots, under a dress you own"},
+   {"id": "teal-velvet", "name": "The velvet jacket", "for": "Team dinner", "why": "Velvet catches the light. Everything else is black, so the earrings can be big.", "start": "the earrings, with a black jacket"},
+   {"id": "leopard-midi", "name": "The print skirt", "for": "Creative office, or Friday", "why": "One loud piece, and the rest of the outfit keeps still. The wide belt pulls it together.", "start": "the skirt, with a black sweater"},
+   {"id": "vest-suit", "name": "The waistcoat", "for": "First day, or an interview", "why": "As sharp as a suit, and cooler in both senses. The white shirt keeps it formal.", "start": "a waistcoat over your white shirt"},
+   {"id": "cobalt-dress", "name": "The cobalt dress", "for": "On stage, or on camera", "why": "A strong shoulder and a strong color read from the last row. The pleats move when you do.", "start": "a cobalt dress with long sleeves"},
+   {"id": "silk-stand", "name": "The jade jacket", "for": "Board meeting, or a client visit", "why": "A stand collar cut like a blazer. In an American office it's read as elegant, and people will ask where it's from.", "start": "the jacket, over plain black"},
+   {"id": "sari-blazer", "name": "The sari, at the gala", "for": "Awards evening", "why": "Tailored on top, silk below, one narrow gold border. At an American black-tie evening, a sari is read as formal wear.", "start": "a tailored blouse for a sari you own"},
+   {"id": "denim-friday", "name": "Friday, sharpened", "for": "Casual Friday", "why": "A textured jacket and red heels, and the jeans look planned.", "start": "red shoes, with dark jeans"}
+  ],
   "pieces": [
    {"id": "cardigan", "slot": "layer", "name": "Fine gray cardigan", "min": 1, "max": 2},
    {"id": "camel-blazer", "slot": "layer", "name": "Camel blazer", "min": 2, "max": 3},

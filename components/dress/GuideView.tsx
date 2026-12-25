@@ -2,7 +2,7 @@
 /** The styling guide: build an outfit, pick a style, five days from a few pieces, how it fits, colors, and the small things. */
 import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Scissors, Shuffle, Undo2 } from "lucide-react";
+import { ArrowLeft, ChevronLeft, ChevronRight, Scissors, Shuffle, Undo2 } from "lucide-react";
 import { Dressed, Model } from "@/components/dress/Fitting";
 import { asset } from "@/lib/base";
 import { DRESS } from "@/lib/dress/data";
@@ -67,6 +67,7 @@ export function GuideView({ who }: { who: Who }) {
         </nav>
       </div>
 
+      {g.lookbook.length > 0 && <><Lookbook who={who} /><h2 className={H2}>Build your own</h2></>}
       <section ref={builder} aria-label="Fitting room" className="scroll-mt-4">
         <div role="group" aria-label="Dress me for" className="no-bar -mx-5 mb-3 flex gap-2 overflow-x-auto scroll-px-5 px-5 lg:mx-0 lg:gap-1.5 lg:px-0 lg:[&>button]:px-3">
           {DRESS.occasions.map((o) => <button key={o.id} type="button" aria-pressed={goal === o.id} onClick={() => dress(o.id)} className={chip(goal === o.id)}>{o.name}</button>)}
@@ -191,6 +192,36 @@ export function GuideView({ who }: { who: Who }) {
       </ul>
       <p className="mt-10 text-[0.85rem] text-ink-muted">Pictures are made with AI. Wear from either side: the pieces do not check. Dress codes differ by company. When in doubt, ask.</p>
     </>
+  );
+}
+
+/** Whole looks, one woman each: where to wear it, why it works, and the one piece to start with. */
+function Lookbook({ who }: { who: Who }) {
+  const row = useRef<HTMLUListElement>(null);
+  const go = (d: number) => row.current?.scrollBy({ left: d * row.current.clientWidth * 0.9, behavior: "smooth" });
+  return (
+    <section aria-label="The lookbook">
+      <div className="mb-3 flex items-end justify-between gap-4">
+        <h2 className="text-[1.9rem]">The lookbook</h2>
+        <div className="hidden gap-2 lg:flex">
+          <button type="button" onClick={() => go(-1)} aria-label="Earlier looks" className="grid size-12 place-items-center rounded-control bg-surface-muted hover:bg-line"><ChevronLeft size={22} aria-hidden /></button>
+          <button type="button" onClick={() => go(1)} aria-label="More looks" className="grid size-12 place-items-center rounded-control bg-surface-muted hover:bg-line"><ChevronRight size={22} aria-hidden /></button>
+        </div>
+      </div>
+      <ul ref={row} tabIndex={0} aria-label="Looks" className="no-bar -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 lg:mx-0 lg:gap-4 lg:scroll-px-0 lg:px-0">
+        {GUIDE[who].lookbook.map((l, i) => (
+          <li key={l.id} className="flex w-[72vw] max-w-[300px] shrink-0 snap-start flex-col overflow-hidden rounded-[26px] bg-surface lg:w-[calc((100%-3rem)/4)] lg:max-w-none">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={asset(`/dress/look/${l.id}.webp`)} alt={l.name} width={768} height={1376} loading={i < 2 ? "eager" : "lazy"} className="aspect-[768/1376] w-full object-cover" />
+            <div className="flex flex-1 flex-col gap-3 p-5">
+              <div><h3 className="text-[2rem] !leading-[0.95]">{l.name}</h3><p className="mt-1.5 font-bold text-accent">{l.for}</p></div>
+              <p className="flex-1">{l.why}</p>
+              <p className="text-[0.95rem] text-ink-muted"><b className="text-ink">Start with</b> {l.start}.</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 

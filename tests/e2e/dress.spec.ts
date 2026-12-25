@@ -88,3 +88,17 @@ test("Pick your style: a ready-made look goes onto the model, and two prints are
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
   expect(bad).toEqual([]);
 });
+
+test("The lookbook: twelve photographed looks for women, each says where to wear it", async ({ page }) => {
+  await page.goto("/dress/guide/women");
+  const looks = page.getByRole("region", { name: "The lookbook" }).getByRole("listitem");
+  await expect(looks).toHaveCount(12);
+  for (const li of await looks.all()) {
+    await li.scrollIntoViewIfNeeded();
+    await expect.poll(() => li.locator("img").evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(500);
+    await expect(li.getByText("Start with")).toBeVisible();
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+  await page.goto("/dress/guide/men");
+  await expect(page.getByRole("region", { name: "The lookbook" })).toHaveCount(0);
+});

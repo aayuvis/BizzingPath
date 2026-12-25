@@ -9,6 +9,7 @@ describe.each(["men", "women"] as const)("The styling guide: %s", (who) => {
     expect(g.pieces.filter((p) => !existsSync(`public/dress/wear/${who}-${p.id}.webp`))).toEqual([]);
     expect(g.extras.filter((x) => !existsSync(`public/dress/wear/${who}-${x.id}.webp`) || !existsSync(`public/dress/fit/${who}-x-${x.id}.webp`))).toEqual([]);
     expect(existsSync(`public/dress/fit-${who}.webp`)).toBe(true);
+    expect(g.lookbook.filter((l) => !existsSync(`public/dress/look/${l.id}.webp`))).toEqual([]);
     for (const s of SLOTS) expect(g.pieces.filter((p) => p.slot === s).length).toBeGreaterThanOrEqual(4);
   });
   it("has the model in every upper and lower half", () => {
