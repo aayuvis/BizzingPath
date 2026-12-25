@@ -136,6 +136,13 @@ export const FOUNDERS: Founder[] = [
         tryThis: "Name one thing your team will keep doing by hand this year, and say why.",
         href: { to: "/tools/two-minutes", label: "The two-minute check" },
       },
+      {
+        id: "everyone-can-use-help",
+        title: "Everyone can use help, at every level",
+        quote: ["It’s really important to consistently look for help, even at manager, director, VP, president level.", "Everyone can use help, especially in different parts of their career."],
+        tryThis: "Who helps you now? If the only name is your boss, that help leaves when one of you does. Ask one more person this week.",
+        item: "2.2",
+      },
     ],
   },
 ];
