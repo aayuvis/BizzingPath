@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { NOTES } from "../../lib/founders";
+import { FOUNDERS, NOTES } from "../../lib/founders";
 import { journeyById } from "../../lib/journeys";
 import { toolById } from "../../lib/tools";
 
@@ -16,6 +16,6 @@ describe("founders' notes", () => {
     }
   });
   it("never names an employer, a colleague's job or an HR matter: this is public", () => {
-    expect(JSON.stringify(NOTES)).not.toMatch(/bosch|bromic|thermador|call cent|\bCEO\b|brand director|\bHR\b|escalat|my wife|vishnoi/i);
+    expect(JSON.stringify(FOUNDERS)).not.toMatch(/bosch|bromic|thermador|call cent|\bCEO\b|brand director|\bHR\b|escalat|my wife|vishnoi/i);
   });
 });

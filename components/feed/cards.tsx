@@ -463,7 +463,7 @@ function Story({ card, kept, onMark, onNext }: P<"story">) {
 function Note({ card, onMark, onNext }: P<"note">) {
   return (
     <div className={`flex h-full flex-col bg-ink px-6 pb-6 text-night ${top}`}>
-      <p className="tag !text-night">Founder’s note · {card.route.join(" → ")}</p>
+      <p className="tag !text-night">Founder’s note · {card.by}</p>
       <div className="no-bar my-auto min-h-0 overflow-y-auto py-4">
         <h2 className="text-[1.6rem]">{card.title}</h2>
         <blockquote className={`mt-4 font-display font-bold leading-[1.02] ${card.quote.length > 180 ? "text-[1.8rem]" : "text-[2.4rem]"}`}>“{card.quote}”</blockquote>

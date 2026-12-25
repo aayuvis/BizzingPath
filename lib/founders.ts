@@ -14,15 +14,23 @@ export interface FounderNote {
 }
 export interface Founder {
   id: string;
-  /** The journey, as places. No surname, no employer. */
-  route: string[];
+  /** First name only. No surname, no employer. */
+  name: string;
+  role: string;
+  schools: string[];
+  /** Countries lived and worked in, as the founder listed them. */
+  places: string[];
+  /** Empty until the founder has told a story and read it back. */
   notes: FounderNote[];
 }
 
 export const FOUNDERS: Founder[] = [
   {
     id: "aayush",
-    route: ["India", "Germany", "California"],
+    name: "Aayush",
+    role: "President",
+    schools: ["IIT", "IIM"],
+    places: ["India", "Australia", "Germany", "US", "Singapore"],
     notes: [
       {
         id: "feed-your-learning-soul",
@@ -145,6 +153,14 @@ export const FOUNDERS: Founder[] = [
       },
     ],
   },
+  {
+    id: "amrita",
+    name: "Amrita",
+    role: "Vice President",
+    schools: ["IIT"],
+    places: ["India", "Germany", "US"],
+    notes: [],
+  },
 ];
 
-export const NOTES = FOUNDERS.flatMap((f) => f.notes.map((n) => ({ ...n, route: f.route })));
+export const NOTES = FOUNDERS.flatMap((f) => f.notes.map((n) => ({ ...n, by: f.name })));
