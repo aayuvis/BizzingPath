@@ -70,6 +70,8 @@ All content is ingested from day one. Feature flags decide what is live. The rea
 | **R3 — American door + Teams** (phase 10) | American door for all 5 partner countries; team licenses with admin dashboard (aggregate data only) | B2B pilot with one employer |
 
 > **Owner, 21 Dec 2026:** Levels 3 and 4 are open now. The lawyer condition stands: a Level 3–4 lesson flagged `legal_review` (21 of 120) stays closed until its sign-off is recorded in `lib/content/signoff.ts`.
+>
+> **Owner, 26 Dec 2026 — this replaces the lawyer condition:** those lessons are open, with a footnote (“General information, not legal advice…”) on every lesson flagged `legal_review`. Their legal facts were compared with official guidance: `docs/reference/legal-check.md`.
 
 Feature flags (env or DB table `feature_flags`): `lens.{IN,CN,DE,JP,KR}`, `level.{0..4}`, `door.american`, `tool.{toolId}`, `voice`, `paywall`, `teams`.
 

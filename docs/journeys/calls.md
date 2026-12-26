@@ -2,7 +2,7 @@
 
 A journey for anyone who hires, lets go, restructures or signs. It is about what to say and do. What the law asks for is left to HR and an attorney, on purpose. Opt-in, like every journey.
 
-DRAFT for the owner’s review, written 26 December 2026 at his request, so that four tools whose own lessons wait for the lawyer have a lesson that is open. The stories are composites. The words are not his.
+DRAFT for the owner’s review, written 26 December 2026 at his request. The stories are composites. The words are not his.
 
 ## Lesson H7: Hire on what they did
 

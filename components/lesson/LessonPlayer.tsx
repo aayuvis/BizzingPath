@@ -36,6 +36,7 @@ import { usePath } from "@/lib/usePath";
 import { useAdded, useDone, useJourneyPacks } from "@/components/journey/useJourneys";
 import { Piles } from "@/components/tools/Piles";
 import { ToolLinks } from "@/components/tools/ToolLinks";
+import { LEGAL_NOTE, needsNote } from "@/lib/content/signoff";
 import { pilesAt } from "@/lib/tools";
 import { isJourney, journeyOf, journeyPackId, nextIn } from "@/lib/journeys";
 import { AxisGain } from "@/components/presence/PresenceMap";
@@ -255,6 +256,7 @@ export function StepView({
             {isJourney(pack.itemId) ? journeyOf(pack.itemId)?.title : meta ? `${meta.itemNoun} ${pack.itemId} · ${meta.levelLabel}` : "Where we are"}
           </p>
           <h1 className="rise mb-5 text-[3.4rem] !leading-[0.9] lg:text-[4.6rem]">{pack.title}</h1>
+          {needsNote(pack) && <p className="-mt-1 mb-5 text-[0.85rem] leading-snug text-ink-muted">{LEGAL_NOTE}</p>}
           {pack.hook.quote && (
             <blockquote className="rise border-l-4 border-accent pl-4 text-[1.2rem] leading-relaxed [animation-delay:200ms]">
               <Inline text={pack.hook.quote} />

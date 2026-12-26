@@ -31,7 +31,7 @@ test("a first visit finds the start by tap, and the plan answers what was picked
   await page.waitForURL(/\/lesson\/CN-/);
   expect((await page.getByRole("heading", { level: 1 }).innerText()).toLowerCase()).toBe(first.toLowerCase());
   const pr = await store(page, "bp_profile");
-  expect(pr.order).toHaveLength(52);
+  expect(pr.order).toHaveLength(56);
   expect(pr.order.indexOf("2.7")).toBeLessThan(8);
   expect(Object.values(pr.reasons)).toContain("“I was passed over”");
   // Only the taps are kept: nothing about visas, age, religion, health or family (§9).
@@ -107,7 +107,7 @@ test("someone who grew up here: the United States lessons, and nothing that assu
     await page.locator("main ul li button").first().click();
     await tap("Continue");
   }
-  await expect(page.getByText("53 lessons on your path")).toBeVisible();
+  await expect(page.getByText("56 lessons on your path")).toBeVisible();
   await expect(page.getByText(/is being written/)).toHaveCount(0);
   const starts = page.getByRole("group", { name: "Where your lessons start" }).getByRole("button");
   await expect(starts).toHaveText(["Level 0", "Level 1", "Level 2", "Level 3", "Level 4"]);
@@ -116,9 +116,8 @@ test("someone who grew up here: the United States lessons, and nothing that assu
   await page.waitForURL(/\/today/);
   await expect(page.getByRole("heading", { name: "Your six skills" })).toBeVisible();
   await page.goto("/path");
-  await expect(page.getByText("0 of 10 done")).toHaveCount(3);
-  await expect(page.getByText("0 of 12 done")).toBeVisible();
-  await expect(page.getByText("0 of 11 done")).toBeVisible();
+  await expect(page.getByText("0 of 10 done")).toHaveCount(2);
+  await expect(page.getByText("0 of 12 done")).toHaveCount(3);
   await expect(page.getByText(/0 of 0/)).toHaveCount(0);
   await expect(page.getByText("Coming soon", { exact: true }).first()).toBeVisible();
   await page.goto("/daily");

@@ -1,13 +1,9 @@
 /**
- * BUILD.md §2: Levels 3–4 open, but a lesson there flagged `legal_review` waits for the
- * employment lawyer. When they sign one off, record it here (who and when), for example
- *   "IN-L3-3.10": "J. Smith, 12 Jan 2027",
- * and it appears on the path, in the Daily and in drive mode. Then record its audio
- * (tools/voice). A held lesson is not in the published site at all.
+ * Lessons that touch employment, visa or pay law carry a footnote. They no longer wait for a lawyer (the owner,
+ * 26 Dec 2026): each legal fact in them was compared with official guidance that day (docs/reference/legal-check.md),
+ * and every one sends the reader to HR or an attorney for their own case. Still kept out of the daily cards.
  */
 import type { LessonPack } from "./schemas";
 
-export const SIGNED_OFF: Record<string, string> = {};
-
-export const heldForLawyer = (p: Pick<LessonPack, "id" | "level" | "flags">) =>
-  (p.level === "L3" || p.level === "L4") && p.flags.some((f) => f.kind === "legal_review") && !SIGNED_OFF[p.id];
+export const LEGAL_NOTE = "General information, not legal advice. Laws differ by state and they change. For your own case, ask HR or an attorney.";
+export const needsNote = (p: Pick<LessonPack, "flags">) => p.flags.some((f) => f.kind === "legal_review");

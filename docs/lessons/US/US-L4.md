@@ -2,7 +2,7 @@
 
 United States edition of the 12 Laws of Leading at the Top: one lesson pack per law, written for vice presidents, C-level executives and presidents whose first work culture is American.
 
-DRAFT for the owner’s review, written 26 December 2026 at his request. The stories are composites. The words are not his. 4.9 and 4.12 wait for the employment lawyer, as in every edition.
+DRAFT for the owner’s review, written 26 December 2026 at his request. The stories are composites. The words are not his.
 
 ## Lesson 4.1: Own the stage
 

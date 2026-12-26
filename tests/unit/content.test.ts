@@ -227,15 +227,13 @@ describe("the United States", () => {
 });
 
 describe("Levels 3 and 4 (§2, R2)", () => {
-  it("nothing waiting for the lawyer is on a path; everything else is", async () => {
+  it("every lesson is on its path, and the ones that touch the law carry the footnote", async () => {
     const { loadPath } = await import("../../lib/content/load");
-    const { SIGNED_OFF } = await import("../../lib/content/signoff");
-    for (const lens of ["IN", "CN", "DE", "JP", "KR"] as const) {
+    const { needsNote } = await import("../../lib/content/signoff");
+    for (const lens of LENSES) {
       const path = loadPath(lens);
-      const top = path.filter((p) => p.level === "L3" || p.level === "L4");
-      expect(top.filter((p) => p.flags.some((f) => f.kind === "legal_review") && !SIGNED_OFF[p.id]).map((p) => p.id)).toEqual([]);
-      expect(top.length).toBeGreaterThanOrEqual(17);
-      if (!Object.keys(SIGNED_OFF).length) expect(path.some((p) => ["3.10", "4.9", "4.12"].includes(p.itemId))).toBe(false);
+      expect(path).toHaveLength(56);
+      for (const p of path) if (["2.5", "2.8", "2.9", "3.10", "4.9", "4.12"].includes(p.itemId)) expect(needsNote(p), p.id).toBe(true);
     }
   });
 });

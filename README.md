@@ -11,7 +11,7 @@ family.
 
 ## Status
 
-Phases 1 and 2 of BUILD.md §13 (content, the full lesson player), plus onboarding, the personal curriculum, the Presence Map, the Daily and recorded narration. Levels 0–4 are open; 21 Level 3–4 lessons wait for a lawyer (`lib/content/signoff.ts`). See `content/_report.md` for the state of the content.
+Phases 1 and 2 of BUILD.md §13 (content, the full lesson player), plus onboarding, the personal curriculum, the Presence Map, the Daily and recorded narration. Levels 0–4 are open; lessons that touch the law carry a footnote (`lib/content/signoff.ts`). See `content/_report.md` for the state of the content.
 
 ## Run it
 
