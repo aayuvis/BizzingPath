@@ -1,4 +1,4 @@
-:HL["/_next/static/chunks/0kg5efeuj87a1.css","style"]
+:HL["/_next/static/chunks/42ppn0g4iwbm0.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"ufbfucUeFh5MPzuv5NdoJ","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"S5A30HtbyBbQuIX-VhSDR","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
