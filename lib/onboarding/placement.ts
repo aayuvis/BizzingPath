@@ -70,8 +70,8 @@ export function buildPlan(a: Answers, items: string[], level: StartLevel = place
     reasons[id] = why;
   };
   const weak = Object.keys(a.scenarios).filter((k) => !a.scenarios[k]).sort();
-  if (pl.first && level === pl.level) push(pl.first, weak.includes(pl.first) ? "From your scenario answer" : "The ground rule everything else sits on");
-  weak.forEach((id) => push(id, "From your scenario answer"));
+  if (pl.first && level === pl.level) push(pl.first, weak.includes(pl.first) ? "From how you answered the situations" : "The ground rule everything else sits on");
+  weak.forEach((id) => push(id, "From how you answered the situations"));
   const picked = a.issues.map((i) => ISSUES.find((x) => x.id === i)!).filter(Boolean);
   const leads = a.role !== "ic";
   const list = (x: { items: readonly string[]; lead: readonly string[] }) => (leads ? x.lead.flatMap((l, k) => [l, x.items[k]]).concat(x.items.slice(x.lead.length)) : x.items);

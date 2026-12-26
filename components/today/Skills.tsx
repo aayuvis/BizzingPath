@@ -6,7 +6,7 @@ import { buttonClass } from "@/components/ui/Button";
 import { useKey } from "@/lib/lesson/state";
 import { AXES } from "@/lib/onboarding/config";
 import { useProfile } from "@/lib/profile";
-import { lately, NEED, NO_LOOP, type Answers, type Loop } from "@/lib/skills";
+import { gain, lately, NEED, NO_LOOP, type Answers, type Loop } from "@/lib/skills";
 import { useRating } from "@/lib/useRating";
 
 export function SkillsCard({ items, day }: { items: string[]; day: number }) {
@@ -23,7 +23,7 @@ export function SkillsCard({ items, day }: { items: string[]; day: number }) {
       <ul className="space-y-3.5">
         {AXES.map((a) => {
           const n = had[a.id].length, left = NEED - n, sure = left <= 0 || now.measuredAt !== null;
-          const v = now.now[a.id], up = v - was.now[a.id];
+          const v = now.now[a.id], up = gain(now, was, a.id);
           const show = known || sure;
           return (
             <li key={a.id} className="grid grid-cols-[6.4rem_1fr_4.6rem] items-center gap-3">

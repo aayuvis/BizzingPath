@@ -1,6 +1,7 @@
 /**
  * "Swipe": a feed that ends. Rounds of twelve, at most four a day (owner, 22 Dec 2026).
- * Each round: something to watch first, then eight things to do, two to read, one line to use today.
+ * Each round: something to watch first, then mostly work moments (lib/moves.ts) for the day's lesson, the
+ * person's level and their lowest skills, and one line to use today (the owner, 26 Dec 2026: "married to the level or the need").
  * Pure: it SELECTS from the lessons, the films, the accent bank, the notes and the US pages,
  * and never writes a line of its own. A card comes back only when its kind has run out, or
  * when it was missed (three days later).
@@ -13,6 +14,7 @@ import { axisOf, lessonItem } from "./skills";
 import { AXES } from "./onboarding/config";
 import { beatsOf, cap, comebackOf, poolFor, type Comeback } from "./daily";
 import { NOTES } from "./founders";
+import { WORK_MOVES } from "./moves";
 import { BASICS, REGIONS } from "./usa";
 import { INDUSTRIES, MOMENTS, MORE_CITIES, YEAR } from "./usa-work";
 
@@ -42,12 +44,12 @@ export type Card =
   | (Base & { kind: "note"; title: string; quote: string; tryThis: string; by: string; noteId: string });
 
 /** What a slot can ask for. A slot draws from one pool; some pools mix kinds. */
-export type Pool = "pair" | "quiz" | "word" | "ear" | "echo" | "act" | "ask" | "saying" | "clip" | "film" | "us" | "tale" | "line" | "office" | "ref" | "sport" | "chat" | "flip" | "push" | "finish" | "avoid" | "better" | "fast";
+export type Pool = "move" | "pair" | "quiz" | "word" | "ear" | "echo" | "act" | "ask" | "saying" | "clip" | "film" | "us" | "tale" | "line" | "office" | "ref" | "sport" | "chat" | "flip" | "push" | "finish" | "avoid" | "better" | "fast";
 export type Pools = Record<Pool, Card[]>;
 
-/** The day's first round carries four lesson questions: they are what the six skill numbers are made of (lib/skills.ts). */
-const FIRST: Pool[] = ["clip", "ask", "pair", "word", "us", "quiz", "pair", "echo", "tale", "quiz", "act", "line"];
-const LATER: Pool[] = ["film", "pair", "word", "quiz", "us", "ear", "echo", "saying", "tale", "pair", "act", "line"];
+/** The first round carries seven or more lesson questions: they are what the six skill numbers are made of (lib/skills.ts). */
+const FIRST: Pool[] = ["clip", "ask", "move", "pair", "move", "word", "move", "quiz", "move", "act", "move", "line"];
+const LATER: Pool[] = ["film", "move", "pair", "move", "word", "move", "quiz", "us", "move", "act", "tale", "line"];
 /** "Get the reference" on its own: the same screen, only these cards, as many rounds as they like. */
 export const REF: Pool[] = ["ref", "avoid", "office", "sport", "flip", "push", "finish", "chat", "avoid", "ref", "sport", "flip"];
 /** The rounds of the other tabs: the same screen and twelve cards, about one thing. */
@@ -105,6 +107,13 @@ export function poolsOf(path: LessonPack[], films: FeedFilm[]): Pools {
     const by = hash(q.id) % q.options.length;
     return [{ id: `quiz:${q.id}`, kind: "quiz", tag: p.title, q: q.question, options: turn(q.options, by).map((text) => ({ text: cap(text) })), ans: (q.answerIndex - by + q.options.length) % q.options.length, why: q.why ?? undefined, packId: p.id, topic: p.title }];
   }));
+  const move = path.flatMap((p) => WORK_MOVES.filter((m) => m.item === p.itemId).map((m): Card => {
+    const id = `move:${m.id}`, photo = `scene-${m.item}`;
+    if (m.kind === "say") return { id, kind: "push", tag: p.title, photo, say: m.q, right: m.ok, big: m.better, body: m.why, hear: m.better };
+    const { options, ans } = mix(id, m.right, m.wrong);
+    const link = p.privateScreens ? {} : { packId: p.id, topic: p.title };
+    return { id, kind: "quiz", tag: p.title, photo, q: m.q, ...(m.kind === "mean" ? { hint: "What do they mean?" } : {}), options: options.map((text) => ({ text })), ans, why: m.why, ...link };
+  }));
   const said = packs.flatMap((p) => p.phrases.map((x, i) => ({ packId: p.id, i, text: x.text }))).filter((x) => !OFF.test(x.text) && !/eye-yoosh/.test(x.text) && whole(x.text) && x.text.length >= 14 && x.text.length <= 110 && !/[_[…]|\.\.\./.test(x.text));
   const talk = packs.flatMap((p): Card[] => { const c = comebackOf(p); return c ? [{ id: `talk:${p.id}`, kind: "talk", c }] : []; });
   const region = MOMENTS.flatMap((m) => m.lines.map(([r, line]): Card => ({ id: `region:${m.id}:${r}`, kind: "region", ask: m.ask, line, region: r, choices: m.lines.map(([x]) => x), keep: m.keep })));
@@ -118,6 +127,7 @@ export function poolsOf(path: LessonPack[], films: FeedFilm[]): Pools {
   // Someone who grew up here doesn't need the pronunciation cards: two more kinds of office talk instead
   const grewUpHere = path[0]?.lens === "US";
   return {
+    move: mixed(move),
     pair: mixed(pair as Card[]),
     quiz: mixed(quiz),
     word: grewUpHere ? mixed([...office, ...push]) : wordCards(),
@@ -196,7 +206,7 @@ export function refPools(): Pools {
   const avoid = nosy.map((x): Card => hash(`avoid:${x.id}`) % 3 || x.id.startsWith("are-you-pregnant")
     ? { id: `avoid:${x.id}`, kind: "push", tag: x.group, photo: hash(x.id) % 4 ? room(x.id) : "avoid", labels: ["Leave it", "Go ahead"], say: `“${x.say}”`, right: false, head: "Leave it.", big: x.instead, body: `At home: ${x.home} Here: ${x.here}`, hear: x.instead }
     : { id: `avoid:${x.id}`, kind: "push", tag: x.group, photo: hash(x.id) % 4 ? room(x.id) : "avoid", labels: ["Leave it", "Go ahead"], say: `“${x.instead}”`, right: true, head: "Go ahead.", big: x.instead, body: `Better than “${x.say}” Here’s how that one is read: ${x.here}`, hear: x.instead });
-  const none = { pair: [], quiz: [], word: [], ear: [], echo: [], act: [], ask: [], saying: [], clip: [], film: [], us: [], tale: [], line: [], better: [], fast: [] };
+  const none = { move: [], pair: [], quiz: [], word: [], ear: [], echo: [], act: [], ask: [], saying: [], clip: [], film: [], us: [], tale: [], line: [], better: [], fast: [] };
   // the way it's translated against the way it's said, in two places so no thumb learns one
   const better = [
     ...SPEAK.swaps.map((x): Card => {

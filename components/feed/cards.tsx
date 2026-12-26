@@ -117,7 +117,7 @@ function Choice({ card, kept, onMark, onNext }: P<"quiz" | "ask" | "saying">) {
       </div>
       {kept !== undefined && (
         <Flood right={kept === 1} big={kept === 1 ? "That’s it." : "Not quite."} onNext={onNext}>
-          <Said label={card.kind === "saying" || card.hint ? card.q : card.photo && card.photo !== "talk" ? "The answer" : "Works best"} text={card.full ?? best.text}>{card.full ?? best.text}</Said>
+          <Said label={card.kind === "saying" || card.hint ? card.q : card.photo && card.photo !== "talk" && card.kind !== "quiz" ? "The answer" : "Works best"} text={card.full ?? best.text}>{card.full ?? best.text}</Said>
           {(best.note ?? card.why) && <p className="text-[1.1rem] font-medium">{best.note ?? card.why}</p>}
           {card.packId && <Link href={`/lesson/${card.packId}`} className="inline-flex min-h-11 items-center font-bold underline underline-offset-4">Lesson: {card.topic}</Link>}
         </Flood>

@@ -33,7 +33,7 @@ test("Today opens the cards on a video; a round of twelve plays through, keeps i
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/today");
-  await page.getByRole("link", { name: /Swipe.*Start/ }).click();
+  await page.getByRole("link", { name: /Swipe.*12 cards/ }).click();
   await page.waitForURL(/\/daily/);
   const kinds: (string | null)[] = [];
   for (let n = 1; n <= 5; n++) kinds.push(await play(page, n));
@@ -62,7 +62,8 @@ test("a line can be pushed; a nudge is not a choice; the wrong one is kept to co
   await page.goto("/daily");
   await play(page, 1);
   await play(page, 2);
-  await expect(now(page)).toHaveAttribute("aria-label", "Card 3 of 12");
+  await play(page, 3);
+  await expect(now(page)).toHaveAttribute("aria-label", "Card 4 of 12");
   const card = now(page).locator('[data-card="pair"]');
   await page.waitForTimeout(400); // the scroll comes to rest
   const b = (await card.boundingBox())!;
@@ -72,24 +73,24 @@ test("a line can be pushed; a nudge is not a choice; the wrong one is kept to co
   await expect(now(page).getByRole("status")).toHaveCount(0);
   await push(150);
   await expect(now(page).getByRole("status")).toBeVisible();
-  const l = await log(page), d = Object.values(l.days)[0], id = d.rounds[0][2];
+  const l = await log(page), d = Object.values(l.days)[0], id = d.rounds[0][3];
   expect([0, 1]).toContain(d.marks[id]);
   expect(id in l.missed).toBe(d.marks[id] === 0);
 });
 
 test("the keyboard plays it: arrows push, move on and go back; Escape leaves", async ({ page }) => {
   await page.goto("/daily");
-  for (let n = 1; n < 3; n++) {
+  for (let n = 1; n < 4; n++) {
     await expect(now(page)).toHaveAttribute("aria-label", `Card ${n} of 12`);
     await page.waitForTimeout(400);
     await page.keyboard.press("ArrowDown");
   }
-  await expect(now(page)).toHaveAttribute("aria-label", "Card 3 of 12");
+  await expect(now(page)).toHaveAttribute("aria-label", "Card 4 of 12");
   await page.keyboard.press("ArrowRight");
   await expect(now(page).getByRole("status")).toBeVisible();
   await page.waitForTimeout(400);
   await page.keyboard.press("ArrowUp");
-  await expect(now(page)).toHaveAttribute("aria-label", "Card 2 of 12");
+  await expect(now(page)).toHaveAttribute("aria-label", "Card 3 of 12");
   await page.keyboard.press("Escape");
   await page.waitForURL(/\/today/);
 });

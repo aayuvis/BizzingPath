@@ -11,7 +11,7 @@ import { buttonClass } from "@/components/ui/Button";
 import { DECKS, mark, reach, ROUND, ROUNDS, type Card, type DeckId, type FeedDay, type FeedFilm, type Mark } from "@/lib/feed";
 import { saveAnswer, saveFeed, saveLoop, type FeedKey } from "@/lib/lesson/state";
 import { useActiveTime } from "@/lib/lesson/useActive";
-import { takeMove } from "@/lib/skills";
+import { gain, takeMove } from "@/lib/skills";
 import { AXES } from "@/lib/onboarding/config";
 import { useRating } from "@/lib/useRating";
 import { plain, stopSpeaking, warm } from "@/lib/speech/device";
@@ -52,7 +52,7 @@ export function DeckFeed({ id, films }: { id: DeckId; films: FeedFilm[] }) {
 export function Feed({ films }: { films: FeedFilm[] }) {
   const s = usePath();
   const [day] = useState(() => dayNumber()); // midnight must not swap the cards mid-round
-  const { cards, today, done, more } = useFeed(s.ready ? s.path : null, films, day);
+  const { cards, today, done, more } = useFeed(s.ready ? s.path : null, films, day, s.ready ? s.path.find((p) => p.id === s.at.packId)?.itemId : undefined);
   useActiveTime(true);
   useEffect(warm, []);
   if (!cards || !today)
@@ -134,7 +134,7 @@ const lessonOf = (c: Card) => (c.kind === "talk" ? { id: c.c.packId, title: c.c.
 function Moved({ day }: { day: number }) {
   const s = usePath(), items = s.ready ? s.path.map((p) => p.itemId) : undefined;
   const now = useRating(items), was = useRating(items, undefined, day);
-  const by = now && was ? AXES.map((a) => ({ label: a.label, to: now.now[a.id], by: now.now[a.id] - was.now[a.id] })).filter((x) => x.by) : [];
+  const by = now && was ? AXES.map((a) => ({ label: a.label, to: now.now[a.id], by: gain(now, was, a.id) })).filter((x) => x.by) : [];
   if (!by.length) return null;
   return <ul aria-label="What moved today" className="mt-5 flex flex-wrap gap-2">{by.map((x) => <li key={x.label} className={`rounded-control px-3.5 py-2 font-bold ${x.by > 0 ? "bg-accent text-accent-ink" : "bg-surface-muted"}`}>{x.label} {x.by > 0 ? "+" : "−"}{Math.abs(x.by)}</li>)}</ul>;
 }

@@ -1,0 +1,3194 @@
+[
+ {
+  "id": "0.1:1",
+  "item": "0.1",
+  "kind": "do",
+  "q": "You stayed until 10 all week. Your manager asks how the project is going.",
+  "right": "“It’s ready for Friday. One risk: the data.”",
+  "why": "They pay for the result. The hours are your own business.",
+  "wrong": [
+   "“I’ve been here until 10 every night, so it’s nearly there.”",
+   "“I’m trying my very best on it.”"
+  ]
+ },
+ {
+  "id": "0.1:2",
+  "item": "0.1",
+  "kind": "do",
+  "q": "Your part is finished on Tuesday. The team is waiting on somebody else.",
+  "right": "Tell the team it’s done and offer one hour.",
+  "why": "Finished and silent looks the same as not finished.",
+  "wrong": [
+   "Look busy until the others catch up.",
+   "Start something new, and mention it when somebody asks you."
+  ]
+ },
+ {
+  "id": "0.1:3",
+  "item": "0.1",
+  "kind": "do",
+  "q": "You did what the ticket said. The customer still has the problem.",
+  "right": "Say so, and suggest what would fix it.",
+  "why": "The ticket was never the job. The customer was.",
+  "wrong": [
+   "Close the ticket. It was done as written.",
+   "Wait for somebody to open a new ticket."
+  ]
+ },
+ {
+  "id": "0.1:4",
+  "item": "0.1",
+  "kind": "mean",
+  "q": "“Great effort on this.”",
+  "right": "The effort was fine. Look again at the result.",
+  "why": "Ask: “What would have made the result better?”",
+  "wrong": [
+   "It’s the highest praise that you can get in this country.",
+   "They want you to work more hours."
+  ]
+ },
+ {
+  "id": "0.1:5",
+  "item": "0.1",
+  "kind": "say",
+  "q": "“I worked all weekend on this.”",
+  "ok": false,
+  "better": "“It’s done, and it cuts the wait from six days to two.”",
+  "why": "The first one asks for sympathy. The second gets you the next project."
+ },
+ {
+  "id": "0.2:1",
+  "item": "0.2",
+  "kind": "do",
+  "q": "The meeting ends with “Let’s get this moving.” Nobody has a name on it.",
+  "right": "“I’ll take the draft. Who has the numbers?”",
+  "why": "Work without a name on it goes home with nobody.",
+  "wrong": [
+   "Assume that the most senior person has it.",
+   "Wait for the notes to say who does it."
+  ]
+ },
+ {
+  "id": "0.2:2",
+  "item": "0.2",
+  "kind": "do",
+  "q": "Your name is on a task. A colleague’s piece is late, and so is yours.",
+  "right": "Chase the piece, and tell people the new date.",
+  "why": "Your name means the whole thing, not only your part.",
+  "wrong": [
+   "Explain that yours is late because theirs is late as well.",
+   "Finish your part and keep a record."
+  ]
+ },
+ {
+  "id": "0.2:3",
+  "item": "0.2",
+  "kind": "do",
+  "q": "Two of you think that you own the same project.",
+  "right": "Talk today and agree on one name.",
+  "why": "Two owners is a polite way of saying none.",
+  "wrong": [
+   "Both work on it, and the better one wins.",
+   "Say nothing. It will sort itself out."
+  ]
+ },
+ {
+  "id": "0.2:4",
+  "item": "0.2",
+  "kind": "mean",
+  "q": "“Who’s driving this?”",
+  "right": "Nobody seems to own it. Give me one name.",
+  "why": "If it’s you, say “I am,” and give the next date.",
+  "wrong": [
+   "They want to know who’s going by car.",
+   "They’re angry about how it’s going."
+  ]
+ },
+ {
+  "id": "0.2:5",
+  "item": "0.2",
+  "kind": "say",
+  "q": "“Someone should probably look into that.”",
+  "ok": false,
+  "better": "“I own this one. You’ll have an answer by Thursday.”",
+  "why": "One name, one date. People stop worrying."
+ },
+ {
+  "id": "0.3:1",
+  "item": "0.3",
+  "kind": "do",
+  "q": "Your manager asks for Friday. You know that it needs until Tuesday.",
+  "right": "“Friday won’t work. Tuesday will. Is that OK?”",
+  "why": "A late date on Monday is planning. On Friday it’s a surprise.",
+  "wrong": [
+   "“Yes, I’ll try. It’s a bit tight, but let’s see how it goes.”",
+   "“That will be a little difficult.”"
+  ]
+ },
+ {
+  "id": "0.3:2",
+  "item": "0.3",
+  "kind": "do",
+  "q": "You’re asked “Does that make sense?” It doesn’t.",
+  "right": "“Not yet. Can you give me an example?”",
+  "why": "Asking costs ten seconds. Guessing costs a week.",
+  "wrong": [
+   "“Yes.” Then work it out alone.",
+   "“Yes, thank you, very clear.” Then ask a colleague later."
+  ]
+ },
+ {
+  "id": "0.3:3",
+  "item": "0.3",
+  "kind": "do",
+  "q": "You can do the task, but only if another one waits.",
+  "right": "“Yes, if the report moves to next week.”",
+  "why": "A yes with its price is worth more than a plain yes.",
+  "wrong": [
+   "“Yes, no problem.” Then work late.",
+   "“I’m very busy at the moment.”"
+  ]
+ },
+ {
+  "id": "0.3:4",
+  "item": "0.3",
+  "kind": "mean",
+  "q": "“Is that a yes?”",
+  "right": "I heard a maybe, and I need to plan.",
+  "why": "Say yes with a date, or say no with a reason.",
+  "wrong": [
+   "They think that you’re being rude.",
+   "They’re happy and want to celebrate."
+  ]
+ },
+ {
+  "id": "0.3:5",
+  "item": "0.3",
+  "kind": "say",
+  "q": "“I will try my best.”",
+  "ok": false,
+  "better": "“You’ll have it by three on Thursday.”",
+  "why": "“I’ll try” is heard as a no from somebody too polite to say it."
+ },
+ {
+  "id": "0.4:1",
+  "item": "0.4",
+  "kind": "do",
+  "q": "A colleague’s slide has the wrong total. The meeting starts in ten minutes.",
+  "right": "Tell them now, in private: “Check the total on six.”",
+  "why": "Ten minutes early is help. In the room it’s a show.",
+  "wrong": [
+   "Point it out when the slide comes up.",
+   "Say nothing, and hope that nobody in the room can add."
+  ]
+ },
+ {
+  "id": "0.4:2",
+  "item": "0.4",
+  "kind": "do",
+  "q": "The design is good. One part won’t work.",
+  "right": "“The layout is strong. The login needs another look.”",
+  "why": "Say what works and what doesn’t. Both are true.",
+  "wrong": [
+   "“This won’t work.”",
+   "“It’s perfect. Maybe just one very small thing, if you like.”"
+  ]
+ },
+ {
+  "id": "0.4:3",
+  "item": "0.4",
+  "kind": "do",
+  "q": "Someone asks what you honestly think of their plan. You see a hole in it.",
+  "right": "Name the hole, and say how you’d fill it.",
+  "why": "They asked. A problem with a fix is a gift.",
+  "wrong": [
+   "“It’s interesting.”",
+   "Tell them that they should start again."
+  ]
+ },
+ {
+  "id": "0.4:4",
+  "item": "0.4",
+  "kind": "mean",
+  "q": "“That’s an interesting idea.”",
+  "right": "Probably not. They’re being polite about it.",
+  "why": "Ask: “What would make it work for you?”",
+  "wrong": [
+   "They love it, and they want to start on it right away.",
+   "They want a longer explanation now."
+  ]
+ },
+ {
+  "id": "0.4:5",
+  "item": "0.4",
+  "kind": "say",
+  "q": "“You’re wrong.”",
+  "ok": false,
+  "better": "“I read it differently. Here’s the number I’m looking at.”",
+  "why": "Same disagreement. The second one keeps a colleague."
+ },
+ {
+  "id": "0.5:1",
+  "item": "0.5",
+  "kind": "do",
+  "q": "The VP says “Call me Dave.” What do you call him tomorrow?",
+  "right": "Dave.",
+  "why": "He meant it. The title makes the room stiff.",
+  "wrong": [
+   "Sir, until you know him better.",
+   "Nothing. You avoid using a name."
+  ]
+ },
+ {
+  "id": "0.5:2",
+  "item": "0.5",
+  "kind": "do",
+  "q": "Dave jokes with you at lunch. At two he asks for the report.",
+  "right": "Send it on time, as you would for any boss.",
+  "why": "The first name is casual. The deadline isn’t.",
+  "wrong": [
+   "Send it later. You’re friends now.",
+   "Joke that he’s ruining your lunch."
+  ]
+ },
+ {
+  "id": "0.5:3",
+  "item": "0.5",
+  "kind": "do",
+  "q": "You want to raise something with your boss’s boss.",
+  "right": "Tell your boss first, then go.",
+  "why": "The door is open. Your boss still likes to know who’s walking through it.",
+  "wrong": [
+   "Walk in. Everybody’s equal here.",
+   "Never do it. That’s not allowed."
+  ]
+ },
+ {
+  "id": "0.5:4",
+  "item": "0.5",
+  "kind": "mean",
+  "q": "“My door is always open.”",
+  "right": "You may come. Bring something short and clear.",
+  "why": "Book fifteen minutes, and come with one question.",
+  "wrong": [
+   "Walk in whenever you like, for as long as you like.",
+   "It’s only an expression. Never go."
+  ]
+ },
+ {
+  "id": "0.5:5",
+  "item": "0.5",
+  "kind": "say",
+  "q": "“Respected Madam, may I disturb you for some minutes?”",
+  "ok": false,
+  "better": "“Hi Maria, do you have two minutes?”",
+  "why": "First name, small ask. It works with anybody in the building."
+ },
+ {
+  "id": "0.6:1",
+  "item": "0.6",
+  "kind": "do",
+  "q": "You’re in your third meeting with this group and haven’t said a word.",
+  "right": "Say one short thing in the first ten minutes.",
+  "why": "The longer you wait, the bigger the sentence has to be.",
+  "wrong": [
+   "Wait until you have something that’s really worth hearing.",
+   "Write to the host afterwards instead."
+  ]
+ },
+ {
+  "id": "0.6:2",
+  "item": "0.6",
+  "kind": "do",
+  "q": "You have a point, but someone always starts talking first.",
+  "right": "“Can I add one thing here?” Then go on.",
+  "why": "The gap doesn’t come. You make a small one.",
+  "wrong": [
+   "Wait for a silence.",
+   "Wait for a silence, and raise it in the next meeting if there’s none."
+  ]
+ },
+ {
+  "id": "0.6:3",
+  "item": "0.6",
+  "kind": "do",
+  "q": "Your question feels too simple to ask.",
+  "right": "Ask it. Half the room has the same one.",
+  "why": "Simple questions make you look awake.",
+  "wrong": [
+   "Search for the answer during the meeting.",
+   "Ask your neighbor in a whisper."
+  ]
+ },
+ {
+  "id": "0.6:4",
+  "item": "0.6",
+  "kind": "mean",
+  "q": "“You’re very quiet today.”",
+  "right": "We’d like to know what you think.",
+  "why": "Say one sentence. “I agree with Ana, and I’d worry about cost” is plenty.",
+  "wrong": [
+   "They like that you listen so well.",
+   "They think that you’re ill."
+  ]
+ },
+ {
+  "id": "0.6:5",
+  "item": "0.6",
+  "kind": "say",
+  "q": "“Can I add one thing here?”",
+  "ok": true,
+  "better": "“Can I add one thing here?”",
+  "why": "Six words, and the floor is yours."
+ },
+ {
+  "id": "0.7:1",
+  "item": "0.7",
+  "kind": "do",
+  "q": "First day. Nobody told you what people wear.",
+  "right": "Ask the recruiter, or look at the team’s photos.",
+  "why": "One question today, and nobody notices your clothes tomorrow.",
+  "wrong": [
+   "Wear a full suit. Nobody was ever sent home for a suit.",
+   "Wear what you wore at the last job."
+  ]
+ },
+ {
+  "id": "0.7:2",
+  "item": "0.7",
+  "kind": "do",
+  "q": "The invitation says “business casual.”",
+  "right": "Dark trousers or a skirt, a good shirt, clean shoes.",
+  "why": "Casual describes the tie. It never describes the iron.",
+  "wrong": [
+   "Jeans and sneakers. It says casual, and people mean what they say.",
+   "A suit and tie. It says business."
+  ]
+ },
+ {
+  "id": "0.7:3",
+  "item": "0.7",
+  "kind": "do",
+  "q": "You’re on video with a client, and your background is a full laundry rack.",
+  "right": "Move the chair, or blur the background.",
+  "why": "They remember the laundry longer than the numbers.",
+  "wrong": [
+   "Explain the laundry at the start.",
+   "Turn the camera off for the call."
+  ]
+ },
+ {
+  "id": "0.7:4",
+  "item": "0.7",
+  "kind": "mean",
+  "q": "“We’re pretty relaxed here.”",
+  "right": "Relaxed has rules. Look at what the managers wear.",
+  "why": "Dress like the person one level above you for a month.",
+  "wrong": [
+   "Wear anything you like.",
+   "They don’t care how work looks."
+  ]
+ },
+ {
+  "id": "0.7:5",
+  "item": "0.7",
+  "kind": "say",
+  "q": "“Is there any problem with my clothes?”",
+  "ok": false,
+  "better": "“What do people usually wear for this?”",
+  "why": "A normal question here. People ask it all the time."
+ },
+ {
+  "id": "0.8:1",
+  "item": "0.8",
+  "kind": "do",
+  "q": "You’re in the elevator with a director. Twelve floors.",
+  "right": "“Hi, I’m Lena from finance. How’s your week going?”",
+  "why": "Small talk is a hello with some extra seconds in it.",
+  "wrong": [
+   "Look at your phone.",
+   "“I’m glad I caught you. I have a problem with payroll.”"
+  ]
+ },
+ {
+  "id": "0.8:2",
+  "item": "0.8",
+  "kind": "do",
+  "q": "A colleague says their weekend was “good, thanks. Yours?”",
+  "right": "One small true thing, then back to work.",
+  "why": "It’s a ball. You throw it back.",
+  "wrong": [
+   "“Fine.”",
+   "The whole weekend, from Friday evening on."
+  ]
+ },
+ {
+  "id": "0.8:3",
+  "item": "0.8",
+  "kind": "do",
+  "q": "At lunch somebody starts on the election.",
+  "right": "Smile, and ask about something else.",
+  "why": "Nobody has ever changed a vote over a salad.",
+  "wrong": [
+   "Share your view. They started it.",
+   "Ask everybody who they voted for."
+  ]
+ },
+ {
+  "id": "0.8:4",
+  "item": "0.8",
+  "kind": "mean",
+  "q": "“How are you?” in the corridor",
+  "right": "Hello.",
+  "why": "“Good, you?” Keep walking.",
+  "wrong": [
+   "They want to know about your health.",
+   "They want to start a conversation."
+  ]
+ },
+ {
+  "id": "0.8:5",
+  "item": "0.8",
+  "kind": "say",
+  "q": "“Any plans for the weekend?”",
+  "ok": true,
+  "better": "“Any plans for the weekend?”",
+  "why": "Safe from Wednesday on, with anybody."
+ },
+ {
+  "id": "0.9:1",
+  "item": "0.9",
+  "kind": "do",
+  "q": "You need an approval by Thursday. What does the subject line say?",
+  "right": "“Approval needed by Thu: Dallas quote”",
+  "why": "A busy person decides from the subject line.",
+  "wrong": [
+   "“Quick question about the thing we discussed on Monday”",
+   "“Dallas”"
+  ]
+ },
+ {
+  "id": "0.9:2",
+  "item": "0.9",
+  "kind": "do",
+  "q": "You wrote five paragraphs. The question is in the last one.",
+  "right": "Move the question to the first line.",
+  "why": "They read the top and the bottom, and often only the top.",
+  "wrong": [
+   "Make the question bold.",
+   "Send it. They’ll read to the end."
+  ]
+ },
+ {
+  "id": "0.9:3",
+  "item": "0.9",
+  "kind": "do",
+  "q": "No answer in three days.",
+  "right": "Reply to your own email: “Any thoughts on this?”",
+  "why": "They’re busy, not angry. One line brings it back up.",
+  "wrong": [
+   "Take the silence as a no.",
+   "Write again, and copy their boss so that it gets attention."
+  ]
+ },
+ {
+  "id": "0.9:4",
+  "item": "0.9",
+  "kind": "mean",
+  "q": "“Can you give me the short version?”",
+  "right": "That was too long. What do you need from me?",
+  "why": "One sentence: what you need, and by when.",
+  "wrong": [
+   "They liked it and want a summary to keep.",
+   "They didn’t receive all of it."
+  ]
+ },
+ {
+  "id": "0.9:5",
+  "item": "0.9",
+  "kind": "say",
+  "q": "“Kindly do the needful.”",
+  "ok": false,
+  "better": "“Could you approve this by Thursday?”",
+  "why": "Nobody knows what the needful is, including the person who wrote it."
+ },
+ {
+  "id": "0.10:1",
+  "item": "0.10",
+  "kind": "do",
+  "q": "You want a week off in July.",
+  "right": "Ask your manager early, then put it in the system.",
+  "why": "People plan around a date that they know.",
+  "wrong": [
+   "Tell the team the week before, when your flights are booked.",
+   "Don’t ask. It looks lazy."
+  ]
+ },
+ {
+  "id": "0.10:2",
+  "item": "0.10",
+  "kind": "do",
+  "q": "Your first American payslip has five lines you don’t understand.",
+  "right": "Ask HR to go through it with you.",
+  "why": "It’s their job, and they get this question every week.",
+  "wrong": [
+   "Wait and see if it changes.",
+   "Ask a colleague what they earn."
+  ]
+ },
+ {
+  "id": "0.10:3",
+  "item": "0.10",
+  "kind": "do",
+  "q": "You wake up ill on a workday.",
+  "right": "Send a short message early: “I’m sick today and offline.”",
+  "why": "Two lines. Nobody needs the details.",
+  "wrong": [
+   "Come in, so they see that you’re serious.",
+   "Describe all of it, with the temperature, so that they believe you."
+  ]
+ },
+ {
+  "id": "0.10:4",
+  "item": "0.10",
+  "kind": "mean",
+  "q": "“That’s an HR question.”",
+  "right": "I can’t answer that one. Go to them.",
+  "why": "Write to HR today. Two lines are enough.",
+  "wrong": [
+   "You’re in trouble.",
+   "I don’t want to talk to you."
+  ]
+ },
+ {
+  "id": "0.10:5",
+  "item": "0.10",
+  "kind": "say",
+  "q": "“Nobody told me about this.”",
+  "ok": false,
+  "better": "“Who’s the right person to ask about this?”",
+  "why": "Works for payroll, printers and nearly everything between them."
+ },
+ {
+  "id": "1.1:1",
+  "item": "1.1",
+  "kind": "do",
+  "q": "“Will we make the date?” You think so, with one risk.",
+  "right": "“Yes. One risk: the supplier. I’ll know Wednesday.”",
+  "why": "Answer, then reason. They can stop listening after the first word.",
+  "wrong": [
+   "“So, last Monday we started with the supplier…”",
+   "“It depends on many factors.”"
+  ]
+ },
+ {
+  "id": "1.1:2",
+  "item": "1.1",
+  "kind": "do",
+  "q": "A director asks for your recommendation. You have two good options.",
+  "right": "“Option A. It’s slower but costs half.”",
+  "why": "They asked for your pick, not for the menu.",
+  "wrong": [
+   "“Both have advantages. I’d be happy to go through them.”",
+   "“What would you prefer?”"
+  ]
+ },
+ {
+  "id": "1.1:3",
+  "item": "1.1",
+  "kind": "do",
+  "q": "You’re asked for a number that you don’t know.",
+  "right": "“I don’t know. I’ll have it by four.”",
+  "why": "A clean “I don’t know” with a time is a full answer.",
+  "wrong": [
+   "Give a number that sounds about right.",
+   "Explain how the number is calculated."
+  ]
+ },
+ {
+  "id": "1.1:4",
+  "item": "1.1",
+  "kind": "mean",
+  "q": "“What’s the bottom line?”",
+  "right": "Give me the end of the story first.",
+  "why": "Say the conclusion in one sentence, then stop.",
+  "wrong": [
+   "What’s the lowest price?",
+   "How low can this project go before somebody stops it?"
+  ]
+ },
+ {
+  "id": "1.1:5",
+  "item": "1.1",
+  "kind": "say",
+  "q": "“Let me give you some background first.”",
+  "ok": false,
+  "better": "“We should go with Dallas. Want the reasons?”",
+  "why": "Offer the background. Half the time they don’t need it."
+ },
+ {
+  "id": "1.2:1",
+  "item": "1.2",
+  "kind": "do",
+  "q": "Your 1:1 is in an hour and your manager has no agenda.",
+  "right": "Send three points: a win, a problem, an ask.",
+  "why": "It’s your half hour. The empty page belongs to you.",
+  "wrong": [
+   "Wait and see what they want to talk about.",
+   "Cancel. There’s nothing to report."
+  ]
+ },
+ {
+  "id": "1.2:2",
+  "item": "1.2",
+  "kind": "do",
+  "q": "Your manager has moved your 1:1 three times.",
+  "right": "“Could we do fifteen minutes on Thursday?”",
+  "why": "A shorter one that happens beats a long one that doesn’t.",
+  "wrong": [
+   "Stop asking. They’re busy.",
+   "Tell a colleague that you’re being ignored."
+  ]
+ },
+ {
+  "id": "1.2:3",
+  "item": "1.2",
+  "kind": "do",
+  "q": "You spent the whole 1:1 on status.",
+  "right": "Send the status ahead next time, and talk about the hard part.",
+  "why": "Status can be read. Your manager’s judgment can’t.",
+  "wrong": [
+   "Ask for a longer 1:1.",
+   "Do it again. They need to know everything that you’re working on."
+  ]
+ },
+ {
+  "id": "1.2:4",
+  "item": "1.2",
+  "kind": "mean",
+  "q": "“Anything else on your mind?”",
+  "right": "This is the moment. Say the real thing.",
+  "why": "Keep one real topic ready for this exact question.",
+  "wrong": [
+   "They want to finish the meeting.",
+   "They think that you’re hiding something."
+  ]
+ },
+ {
+  "id": "1.2:5",
+  "item": "1.2",
+  "kind": "say",
+  "q": "“I have nothing special today.”",
+  "ok": false,
+  "better": "“I’d like your advice on one thing.”",
+  "why": "People like giving advice. And they remember who asked."
+ },
+ {
+  "id": "1.3:1",
+  "item": "1.3",
+  "kind": "do",
+  "q": "A deadline will slip by two days. It’s still a week away.",
+  "right": "Tell your manager today, with a new date.",
+  "why": "Bad news is cheap early and expensive on Friday.",
+  "wrong": [
+   "Work harder and hope to catch up.",
+   "Tell them on the day, with a good reason."
+  ]
+ },
+ {
+  "id": "1.3:2",
+  "item": "1.3",
+  "kind": "do",
+  "q": "You made an error in a client file. Nobody has seen it.",
+  "right": "Tell your manager, with the fix already started.",
+  "why": "Found by you, it’s a mistake. Found by the client, it’s a story about you.",
+  "wrong": [
+   "Correct it, keep quiet, and check twice as well next time.",
+   "Wait to see if anyone notices."
+  ]
+ },
+ {
+  "id": "1.3:3",
+  "item": "1.3",
+  "kind": "do",
+  "q": "A small problem might grow. You’re not sure yet.",
+  "right": "“Heads up, this might become a problem. I’m watching it.”",
+  "why": "A heads-up costs nothing if it all ends well.",
+  "wrong": [
+   "Wait until you’re certain.",
+   "Raise it as an emergency."
+  ]
+ },
+ {
+  "id": "1.3:4",
+  "item": "1.3",
+  "kind": "mean",
+  "q": "“I wish I’d known that sooner.”",
+  "right": "I’m more upset about the silence than the problem.",
+  "why": "Say when you’ll tell them next time, and then do it.",
+  "wrong": [
+   "They’re sorry that their own calendar was so full last week.",
+   "They wanted to help with the work."
+  ]
+ },
+ {
+  "id": "1.3:5",
+  "item": "1.3",
+  "kind": "say",
+  "q": "“There was a small issue, but don’t worry about it.”",
+  "ok": false,
+  "better": "“You’re going to hear this anyway, so hear it from me.”",
+  "why": "Your boss can forgive nearly everything except learning it from their boss."
+ },
+ {
+  "id": "1.4:1",
+  "item": "1.4",
+  "kind": "do",
+  "q": "Your boss’s plan has a gap, and six people are in the room.",
+  "right": "“Can I test one part of that?”",
+  "why": "You question the part, and the boss keeps the plan.",
+  "wrong": [
+   "“I don’t think this will work.”",
+   "Say nothing, and tell a colleague later."
+  ]
+ },
+ {
+  "id": "1.4:2",
+  "item": "1.4",
+  "kind": "do",
+  "q": "You disagreed. The team decided the other way.",
+  "right": "“I see it differently, and I’m in.” Then help.",
+  "why": "You were heard. Now you’re useful.",
+  "wrong": [
+   "“OK.” Then bring it up again each week until they see it.",
+   "Do it slowly, so that they learn."
+  ]
+ },
+ {
+  "id": "1.4:3",
+  "item": "1.4",
+  "kind": "do",
+  "q": "A colleague attacks your idea in a meeting.",
+  "right": "“What would you need to see to like it?”",
+  "why": "It turns a critic into someone with a job to do.",
+  "wrong": [
+   "Defend every point, one by one, until they run out of them.",
+   "Take the idea back."
+  ]
+ },
+ {
+  "id": "1.4:4",
+  "item": "1.4",
+  "kind": "mean",
+  "q": "“Let me play devil’s advocate.”",
+  "right": "I’m going to argue against you, on purpose.",
+  "why": "Enjoy it. Answer the argument, not the person.",
+  "wrong": [
+   "They don’t like you.",
+   "They’ve decided against it."
+  ]
+ },
+ {
+  "id": "1.4:5",
+  "item": "1.4",
+  "kind": "say",
+  "q": "“With all due respect…”",
+  "ok": false,
+  "better": "“I see that differently. Can I say why?”",
+  "why": "Everybody knows that no respect is coming after the first one."
+ },
+ {
+  "id": "1.5:1",
+  "item": "1.5",
+  "kind": "do",
+  "q": "A one-hour meeting. When do you speak first?",
+  "right": "In the first ten minutes, one short point.",
+  "why": "After that you’re a person with a voice, not a guest.",
+  "wrong": [
+   "At the end, when you’ve heard everybody.",
+   "Only when somebody asks you."
+  ]
+ },
+ {
+  "id": "1.5:2",
+  "item": "1.5",
+  "kind": "do",
+  "q": "Somebody says the point that you were about to make.",
+  "right": "“I agree, and I’d add the cost.”",
+  "why": "Building on it counts. You don’t need to be first.",
+  "wrong": [
+   "Stay quiet. It has been said.",
+   "Say the same thing again, in your words."
+  ]
+ },
+ {
+  "id": "1.5:3",
+  "item": "1.5",
+  "kind": "do",
+  "q": "The host asks “Any questions?” Silence.",
+  "right": "Ask the one you wrote down before you came.",
+  "why": "Bring one question to each meeting, like an umbrella.",
+  "wrong": [
+   "Stay silent like the others, and write to the host at night.",
+   "Say “No, very clear.”"
+  ]
+ },
+ {
+  "id": "1.5:4",
+  "item": "1.5",
+  "kind": "mean",
+  "q": "“Let’s hear from someone we haven’t heard from.”",
+  "right": "That’s you. They’d like you to speak.",
+  "why": "Have one sentence ready, any sentence with a reason.",
+  "wrong": [
+   "They’re testing who was paying attention.",
+   "They want the most senior person to speak."
+  ]
+ },
+ {
+  "id": "1.5:5",
+  "item": "1.5",
+  "kind": "say",
+  "q": "“Two quick points on that.”",
+  "ok": true,
+  "better": "“Two quick points on that.”",
+  "why": "People wait for the second one. You’ve bought a full minute."
+ },
+ {
+  "id": "1.6:1",
+  "item": "1.6",
+  "kind": "do",
+  "q": "The boss praises you for work that Priya did half of.",
+  "right": "“Thank you. Priya built the model behind it.”",
+  "why": "It costs four seconds, and Priya will never forget it.",
+  "wrong": [
+   "“Thank you.” Tell Priya later.",
+   "“It was nothing, really. Anybody could have done it.”"
+  ]
+ },
+ {
+  "id": "1.6:2",
+  "item": "1.6",
+  "kind": "do",
+  "q": "Your idea comes out of a colleague’s mouth, and the room likes it.",
+  "right": "“Glad that it’s catching on. Here’s the next step.”",
+  "why": "You get your idea back, and nobody was attacked.",
+  "wrong": [
+   "“That was my idea. I said exactly that about ten minutes ago.”",
+   "Say nothing and remember it."
+  ]
+ },
+ {
+  "id": "1.6:3",
+  "item": "1.6",
+  "kind": "do",
+  "q": "You want to thank someone who helped you a lot.",
+  "right": "Say what they did, and copy their manager.",
+  "why": "“Great job” disappears. A detail gets repeated at review time.",
+  "wrong": [
+   "“Thanks for everything!”",
+   "Buy them a coffee and leave it there."
+  ]
+ },
+ {
+  "id": "1.6:4",
+  "item": "1.6",
+  "kind": "mean",
+  "q": "“The team did a great job.”",
+  "right": "Good. But I still don’t know who did what.",
+  "why": "Next time, name people and what they did.",
+  "wrong": [
+   "Everyone on the team can expect something nice in December.",
+   "They’re unhappy with one person."
+  ]
+ },
+ {
+  "id": "1.6:5",
+  "item": "1.6",
+  "kind": "say",
+  "q": "“It was nothing, really.”",
+  "ok": false,
+  "better": "“Thank you. I’m proud of how it came out.”",
+  "why": "If you say that it was nothing, people will believe you."
+ },
+ {
+  "id": "1.7:1",
+  "item": "1.7",
+  "kind": "do",
+  "q": "A colleague’s report is late again.",
+  "right": "“The report came two days late. What happened?”",
+  "why": "A fact and a question. There’s nothing in it to fight.",
+  "wrong": [
+   "“You’re always late.”",
+   "“No worries at all! These things happen to everybody.”"
+  ]
+ },
+ {
+  "id": "1.7:2",
+  "item": "1.7",
+  "kind": "do",
+  "q": "You must tell a designer that the client hated it.",
+  "right": "“The client said no to the colors. The layout stays.”",
+  "why": "Say exactly what failed, so the rest can live.",
+  "wrong": [
+   "“They hated it. Sorry.”",
+   "“They liked a lot of it. They only had some small thoughts.”"
+  ]
+ },
+ {
+  "id": "1.7:3",
+  "item": "1.7",
+  "kind": "do",
+  "q": "You softened your feedback so much that nothing changed.",
+  "right": "Say it again, in one plain sentence.",
+  "why": "Kind and clear is possible. Kind and foggy isn’t kind.",
+  "wrong": [
+   "Wait for the next mistake.",
+   "Ask someone else to tell them."
+  ]
+ },
+ {
+  "id": "1.7:4",
+  "item": "1.7",
+  "kind": "mean",
+  "q": "“I just want to make sure we’re aligned.”",
+  "right": "I think that you’re going the wrong way.",
+  "why": "Ask: “What would you change?”",
+  "wrong": [
+   "They fully agree with you, and they want you to know it.",
+   "They want to move the meeting."
+  ]
+ },
+ {
+  "id": "1.7:5",
+  "item": "1.7",
+  "kind": "say",
+  "q": "“It’s great! Really great. Maybe look at it once more.”",
+  "ok": false,
+  "better": "“This part isn’t there yet. Here’s what I’d change.”",
+  "why": "Hard on the work, easy on the person."
+ },
+ {
+  "id": "1.8:1",
+  "item": "1.8",
+  "kind": "do",
+  "q": "Your boss says “You might want to look at slide four.”",
+  "right": "Change slide four today.",
+  "why": "That was an instruction wearing a cardigan.",
+  "wrong": [
+   "Look at slide four and leave it.",
+   "Ask if they really mean it."
+  ]
+ },
+ {
+  "id": "1.8:2",
+  "item": "1.8",
+  "kind": "do",
+  "q": "Your review says “could be more visible.” What do you ask?",
+  "right": "“What would you see me doing?”",
+  "why": "Now you have a task and not a mood.",
+  "wrong": [
+   "“Why? I work very hard, and everybody knows what I do.”",
+   "Nothing. It says could."
+  ]
+ },
+ {
+  "id": "1.8:3",
+  "item": "1.8",
+  "kind": "do",
+  "q": "You get nine compliments and one “maybe consider.”",
+  "right": "Work on the maybe.",
+  "why": "The message was number ten. The nine were wrapping paper.",
+  "wrong": [
+   "Enjoy the nine.",
+   "Ask them to explain the compliments."
+  ]
+ },
+ {
+  "id": "1.8:4",
+  "item": "1.8",
+  "kind": "mean",
+  "q": "“Maybe consider a shorter version.”",
+  "right": "Make it shorter.",
+  "why": "Cut it in half, and send it back the same day.",
+  "wrong": [
+   "It’s optional. Keep your version.",
+   "They didn’t have time to read it."
+  ]
+ },
+ {
+  "id": "1.8:5",
+  "item": "1.8",
+  "kind": "say",
+  "q": "“What’s the one thing you’d change?”",
+  "ok": true,
+  "better": "“What’s the one thing you’d change?”",
+  "why": "One thing. They’ll tell you, because one is easy."
+ },
+ {
+  "id": "1.9:1",
+  "item": "1.9",
+  "kind": "do",
+  "q": "Your update is a full page. Your boss reads on a phone, walking.",
+  "right": "Three bullets: done, next, need from you.",
+  "why": "Write for a thumb.",
+  "wrong": [
+   "Attach the page as a document.",
+   "Send the page with a note that it’s important."
+  ]
+ },
+ {
+  "id": "1.9:2",
+  "item": "1.9",
+  "kind": "do",
+  "q": "Your message ends with “Please advise.”",
+  "right": "End with the choice: “A or B? I’d go with A.”",
+  "why": "Make it possible to answer with one letter.",
+  "wrong": [
+   "Add “Thanks in advance for your kind and prompt reply.”",
+   "Send it again tomorrow."
+  ]
+ },
+ {
+  "id": "1.9:3",
+  "item": "1.9",
+  "kind": "do",
+  "q": "A chat thread with twelve people is going nowhere.",
+  "right": "“Can we take five minutes on a call?”",
+  "why": "If it needs a tenth reply, it needs a voice.",
+  "wrong": [
+   "Write a longer message that explains it all.",
+   "Mute the thread."
+  ]
+ },
+ {
+  "id": "1.9:4",
+  "item": "1.9",
+  "kind": "mean",
+  "q": "“TL;DR?”",
+  "right": "Too long. What’s the point in one line?",
+  "why": "Give the one line. Next time put it at the top.",
+  "wrong": [
+   "They liked it, and would like to have the full document.",
+   "They’re making a joke about you."
+  ]
+ },
+ {
+  "id": "1.9:5",
+  "item": "1.9",
+  "kind": "say",
+  "q": "“Need from you: a yes or a no by noon.”",
+  "ok": true,
+  "better": "“Need from you: a yes or a no by noon.”",
+  "why": "Clear enough to answer from a parking lot."
+ },
+ {
+  "id": "1.10:1",
+  "item": "1.10",
+  "kind": "do",
+  "q": "You’re inviting eight people. What goes in the invitation?",
+  "right": "What we’ll decide, and what to read before.",
+  "why": "If there’s nothing to decide, send an email.",
+  "wrong": [
+   "“Project sync”",
+   "A nice title, and a list of everybody who’s been invited."
+  ]
+ },
+ {
+  "id": "1.10:2",
+  "item": "1.10",
+  "kind": "do",
+  "q": "One person has been talking for eleven minutes.",
+  "right": "“Thanks, Tom. Ana, how do you see it?”",
+  "why": "A name does it politely. A sigh doesn’t.",
+  "wrong": [
+   "Let him finish. He’s senior, and it would be rude to stop him.",
+   "Look at your watch."
+  ]
+ },
+ {
+  "id": "1.10:3",
+  "item": "1.10",
+  "kind": "do",
+  "q": "Five minutes left, two topics to go.",
+  "right": "Pick one, and move the other.",
+  "why": "People forgive a short agenda. They don’t forgive ten extra minutes.",
+  "wrong": [
+   "Go over by a few minutes. Nobody will mind that.",
+   "Talk faster through both."
+  ]
+ },
+ {
+  "id": "1.10:4",
+  "item": "1.10",
+  "kind": "mean",
+  "q": "“Can we take this offline?”",
+  "right": "Not here, not now, not in front of everyone.",
+  "why": "Set up a short call with the two who care.",
+  "wrong": [
+   "Turn off the video.",
+   "The topic is closed, and you shouldn’t bring it up again."
+  ]
+ },
+ {
+  "id": "1.10:5",
+  "item": "1.10",
+  "kind": "say",
+  "q": "“Great discussion, everyone. Let’s talk again next week.”",
+  "ok": false,
+  "better": "“Before we go: who does what, by when?”",
+  "why": "The most useful line in any meeting, and it takes thirty seconds."
+ },
+ {
+  "id": "1.11:1",
+  "item": "1.11",
+  "kind": "do",
+  "q": "Your only shared hour with the other office is 9 at night, for you.",
+  "right": "“Can we take turns? Late for me one week, for you the next.”",
+  "why": "Tired people make bad colleagues, and nobody knew you were tired.",
+  "wrong": [
+   "Say nothing. They chose the time, so there must be a good reason for it.",
+   "Join, and leave the camera off."
+  ]
+ },
+ {
+  "id": "1.11:2",
+  "item": "1.11",
+  "kind": "do",
+  "q": "You finish your day. The other office is just waking up.",
+  "right": "Leave a note: done, stuck, next.",
+  "why": "A good note is worth eight hours. That’s the length of their day.",
+  "wrong": [
+   "Tell them at the next call.",
+   "Stay online for the first two hours."
+  ]
+ },
+ {
+  "id": "1.11:3",
+  "item": "1.11",
+  "kind": "do",
+  "q": "Someone writes “Let’s meet Friday at 10.”",
+  "right": "“10 my time or yours?”",
+  "why": "Three words save two people an hour.",
+  "wrong": [
+   "Assume that it’s your 10.",
+   "Join at both."
+  ]
+ },
+ {
+  "id": "1.11:4",
+  "item": "1.11",
+  "kind": "mean",
+  "q": "“Whenever you get a chance.”",
+  "right": "Not urgent, but don’t forget it.",
+  "why": "Say when: “You’ll have it tomorrow.”",
+  "wrong": [
+   "Drop everything and do it now.",
+   "They don’t need it."
+  ]
+ },
+ {
+  "id": "1.11:5",
+  "item": "1.11",
+  "kind": "say",
+  "q": "“I’m available anytime.”",
+  "ok": false,
+  "better": "“I’m online until six. After that, call if it’s on fire.”",
+  "why": "Say anytime, and people will use all of it."
+ },
+ {
+  "id": "1.12:1",
+  "item": "1.12",
+  "kind": "do",
+  "q": "AI wrote your summary in ten seconds. It reads well.",
+  "right": "Check the numbers and names before you send it.",
+  "why": "It’s confident every time, also when it’s wrong.",
+  "wrong": [
+   "Send it. It reads better than yours would have anyway.",
+   "Add a note that AI may be to blame."
+  ]
+ },
+ {
+  "id": "1.12:2",
+  "item": "1.12",
+  "kind": "do",
+  "q": "Your boss asks “Did you write this yourself?” AI made the draft.",
+  "right": "“AI did the draft. I checked it and changed the ending.”",
+  "why": "Nobody minds the tool. They mind finding out.",
+  "wrong": [
+   "“Yes, of course.” Then hope that nobody asks about it again.",
+   "“Is there a problem with it?”"
+  ]
+ },
+ {
+  "id": "1.12:3",
+  "item": "1.12",
+  "kind": "do",
+  "q": "You want help with a client contract. The tool is a free one online.",
+  "right": "Ask which tools the company allows first.",
+  "why": "What you paste may not stay with you.",
+  "wrong": [
+   "Paste it, but take out the client’s name.",
+   "Paste it. Everybody does."
+  ]
+ },
+ {
+  "id": "1.12:4",
+  "item": "1.12",
+  "kind": "mean",
+  "q": "“This sounds a bit generic.”",
+  "right": "It sounds like a machine wrote it.",
+  "why": "Add one thing that only you know, then send it again.",
+  "wrong": [
+   "It’s suitable for every reader, which is good.",
+   "It’s too short."
+  ]
+ },
+ {
+  "id": "1.12:5",
+  "item": "1.12",
+  "kind": "say",
+  "q": "“AI gave me the first draft. The judgment is mine.”",
+  "ok": true,
+  "better": "“AI gave me the first draft. The judgment is mine.”",
+  "why": "That’s the split people want to hear."
+ },
+ {
+  "id": "2.1:1",
+  "item": "2.1",
+  "kind": "do",
+  "q": "You do good work. The director doesn’t know your name.",
+  "right": "Offer to show the results at the next review.",
+  "why": "Good work doesn’t walk upstairs by itself.",
+  "wrong": [
+   "Keep going. Good work gets noticed.",
+   "Ask your manager to mention you sometime."
+  ]
+ },
+ {
+  "id": "2.1:2",
+  "item": "2.1",
+  "kind": "do",
+  "q": "The team meets in the office on Wednesdays. You work better at home.",
+  "right": "Go on Wednesdays.",
+  "why": "Half of the meeting happens at the coffee machine.",
+  "wrong": [
+   "Stay home and send a good update.",
+   "Go once a month, to be seen."
+  ]
+ },
+ {
+  "id": "2.1:3",
+  "item": "2.1",
+  "kind": "do",
+  "q": "You finished something that other teams could use.",
+  "right": "Write three lines about it in the shared channel.",
+  "why": "It’s not showing off if somebody can use it.",
+  "wrong": [
+   "Wait until someone asks for it.",
+   "Tell your manager in the 1:1, and leave the rest to them."
+  ]
+ },
+ {
+  "id": "2.1:4",
+  "item": "2.1",
+  "kind": "mean",
+  "q": "“I didn’t know that you worked on that.”",
+  "right": "You’re doing work that nobody can see.",
+  "why": "Tell them in one sentence what you did and what changed.",
+  "wrong": [
+   "They think that you did it badly.",
+   "They’re upset that you didn’t ask."
+  ]
+ },
+ {
+  "id": "2.1:5",
+  "item": "2.1",
+  "kind": "say",
+  "q": "“I don’t want to show off, but we did something nice.”",
+  "ok": false,
+  "better": "“Here’s what we learned last month, in case it helps your team.”",
+  "why": "You look generous and visible in one line."
+ },
+ {
+  "id": "2.2:1",
+  "item": "2.2",
+  "kind": "do",
+  "q": "Who’s a sponsor?",
+  "right": "The one who says your name when you’re not in the room.",
+  "why": "A mentor talks to you. A sponsor talks about you.",
+  "wrong": [
+   "The one who meets you every month and gives you good advice.",
+   "The one who approves your budget."
+  ]
+ },
+ {
+  "id": "2.2:2",
+  "item": "2.2",
+  "kind": "do",
+  "q": "A senior leader liked your presentation. What now?",
+  "right": "Ask for fifteen minutes and one piece of advice.",
+  "why": "Start small. Nobody sponsors a stranger.",
+  "wrong": [
+   "“Thank you! Would you be my sponsor? I’m looking for one.”",
+   "Thank them and hope that they remember."
+  ]
+ },
+ {
+  "id": "2.2:3",
+  "item": "2.2",
+  "kind": "do",
+  "q": "Someone senior opened a door for you, and it went well.",
+  "right": "Tell them how it went, and thank them.",
+  "why": "They put their name on you. Show them it was a good bet.",
+  "wrong": [
+   "Ask for the next door.",
+   "Say nothing. They must be busy."
+  ]
+ },
+ {
+  "id": "2.2:4",
+  "item": "2.2",
+  "kind": "mean",
+  "q": "“Let me see what I can do.”",
+  "right": "I may speak for you. Give me something to say.",
+  "why": "Send two lines that they can forward.",
+  "wrong": [
+   "It’s a polite no, and you should look for somebody else.",
+   "It’s done. You can relax."
+  ]
+ },
+ {
+  "id": "2.2:5",
+  "item": "2.2",
+  "kind": "say",
+  "q": "“I’d like to run a bigger project next year. Who should know that?”",
+  "ok": true,
+  "better": "“I’d like to run a bigger project next year. Who should know that?”",
+  "why": "Now they have a goal to repeat, and maybe a name."
+ },
+ {
+  "id": "2.3:1",
+  "item": "2.3",
+  "kind": "do",
+  "q": "“So, tell me about yourself.”",
+  "right": "Now, before, next. Under a minute.",
+  "why": "They asked for the trailer, not the film.",
+  "wrong": [
+   "Start with your school and go in order.",
+   "“It’s all in my résumé.”"
+  ]
+ },
+ {
+  "id": "2.3:2",
+  "item": "2.3",
+  "kind": "do",
+  "q": "Your best project was at a company that nobody here knows.",
+  "right": "“The largest builder in Pune, 4,000 people.”",
+  "why": "One line of size, and the name doesn’t matter.",
+  "wrong": [
+   "Skip it. They won’t know it.",
+   "Explain the company’s history first, so that they understand."
+  ]
+ },
+ {
+  "id": "2.3:3",
+  "item": "2.3",
+  "kind": "do",
+  "q": "An interviewer asks about a failure.",
+  "right": "A real one, what you changed, and what happened next.",
+  "why": "The failure is short. What you changed is the story.",
+  "wrong": [
+   "“I work too hard.”",
+   "One where it was really the other team, but you fixed it for them."
+  ]
+ },
+ {
+  "id": "2.3:4",
+  "item": "2.3",
+  "kind": "mean",
+  "q": "“Walk me through your background.”",
+  "right": "Give me two minutes, and make it lead to this job.",
+  "why": "End on why you’re here, in this room.",
+  "wrong": [
+   "Tell me everything since school, and please leave nothing out.",
+   "Tell me about your family."
+  ]
+ },
+ {
+  "id": "2.3:5",
+  "item": "2.3",
+  "kind": "say",
+  "q": "“I’m just an analyst.”",
+  "ok": false,
+  "better": "“I’m the analyst who found the two million.”",
+  "why": "“Just” is a small word that makes you smaller."
+ },
+ {
+  "id": "2.4:1",
+  "item": "2.4",
+  "kind": "do",
+  "q": "A client writes that you saved their launch.",
+  "right": "Save it in a folder today, with the date.",
+  "why": "In December nobody remembers March, including you.",
+  "wrong": [
+   "Enjoy it, thank them warmly, and move on to the next thing.",
+   "Forward it to the whole company."
+  ]
+ },
+ {
+  "id": "2.4:2",
+  "item": "2.4",
+  "kind": "do",
+  "q": "Your review is in two weeks.",
+  "right": "Send your manager five results with numbers.",
+  "why": "They write forty reviews. Help them write yours.",
+  "wrong": [
+   "Trust that they remember your year.",
+   "List everything that you worked on, so nothing gets lost."
+  ]
+ },
+ {
+  "id": "2.4:3",
+  "item": "2.4",
+  "kind": "do",
+  "q": "You want to write down a result, but you have no number.",
+  "right": "“Cut the wait from days to hours.”",
+  "why": "Before and after is a number in disguise.",
+  "wrong": [
+   "“Improved the process.”",
+   "Leave it out. No number, no result."
+  ]
+ },
+ {
+  "id": "2.4:4",
+  "item": "2.4",
+  "kind": "mean",
+  "q": "“Remind me what you worked on this year?”",
+  "right": "I don’t remember, and I’m writing your review.",
+  "why": "Send the list within the hour. You have it ready.",
+  "wrong": [
+   "They’re testing whether you’re honest about your weak spots.",
+   "Your year didn’t count."
+  ]
+ },
+ {
+  "id": "2.4:5",
+  "item": "2.4",
+  "kind": "say",
+  "q": "“Here are my five for the year, with the numbers.”",
+  "ok": true,
+  "better": "“Here are my five for the year, with the numbers.”",
+  "why": "You’ve just written your own review."
+ },
+ {
+  "id": "2.5:1",
+  "item": "2.5",
+  "kind": "do",
+  "q": "An offer comes in by phone. It’s lower than you hoped.",
+  "right": "“Thank you. Can I come back to you by Thursday?”",
+  "why": "No number is ever too shy to wait two days.",
+  "wrong": [
+   "“Yes, thank you!” They might take it back if you wait too long.",
+   "“That’s too low.”"
+  ]
+ },
+ {
+  "id": "2.5:2",
+  "item": "2.5",
+  "kind": "do",
+  "q": "You want more money. What’s the best reason?",
+  "right": "What you delivered, and what the job pays elsewhere.",
+  "why": "Your rent is true, but it’s not their problem.",
+  "wrong": [
+   "Your rent went up.",
+   "A colleague who started after you earns more than you do."
+  ]
+ },
+ {
+  "id": "2.5:3",
+  "item": "2.5",
+  "kind": "do",
+  "q": "You’ve said your number. Now there’s silence.",
+  "right": "Stay quiet and let them speak.",
+  "why": "The next person who talks usually pays for it.",
+  "wrong": [
+   "Explain once more why you need exactly that number.",
+   "“But I’m flexible!”"
+  ]
+ },
+ {
+  "id": "2.5:4",
+  "item": "2.5",
+  "kind": "mean",
+  "q": "“That’s the top of our range.”",
+  "right": "There’s little left in salary. Ask about the rest.",
+  "why": "“What can you do on the signing bonus or the start date?”",
+  "wrong": [
+   "The conversation is over, and it’s time to say yes or no.",
+   "They’re offended by your question."
+  ]
+ },
+ {
+  "id": "2.5:5",
+  "item": "2.5",
+  "kind": "say",
+  "q": "“Whatever you think is fair.”",
+  "ok": false,
+  "better": "“Based on the role, I’m looking for 140.”",
+  "why": "You asked them to bid against you. They’ll win."
+ },
+ {
+  "id": "2.6:1",
+  "item": "2.6",
+  "kind": "do",
+  "q": "You’re at an event and know nobody.",
+  "right": "Find somebody alone: “Is this your first one?”",
+  "why": "They’re more relieved than you are.",
+  "wrong": [
+   "Stand near the food until it ends.",
+   "Walk around and give your card to as many people as you can."
+  ]
+ },
+ {
+  "id": "2.6:2",
+  "item": "2.6",
+  "kind": "do",
+  "q": "You met someone useful. It’s the next morning.",
+  "right": "One line about what you talked about, no ask.",
+  "why": "The ask can wait. The hello can’t.",
+  "wrong": [
+   "Ask if they know of a job. They said to stay in touch.",
+   "Connect, with no message."
+  ]
+ },
+ {
+  "id": "2.6:3",
+  "item": "2.6",
+  "kind": "do",
+  "q": "You haven’t spoken to an old colleague for three years.",
+  "right": "“Saw this and thought of you. How are you?”",
+  "why": "Nobody minds. They’ve been meaning to write as well.",
+  "wrong": [
+   "Leave it. After three years it would only look like a favor.",
+   "Apologize for the three years."
+  ]
+ },
+ {
+  "id": "2.6:4",
+  "item": "2.6",
+  "kind": "mean",
+  "q": "“We should grab coffee sometime.”",
+  "right": "Friendly. It’s real only if one of you names a day.",
+  "why": "“I’d like that. Is Tuesday any good?”",
+  "wrong": [
+   "They’ll be waiting for you tomorrow.",
+   "They want something from you."
+  ]
+ },
+ {
+  "id": "2.6:5",
+  "item": "2.6",
+  "kind": "say",
+  "q": "“Do you know if your company is hiring?”",
+  "ok": false,
+  "better": "“Who else should I talk to?”",
+  "why": "One coffee turns into three. That’s how a network happens."
+ },
+ {
+  "id": "2.7:1",
+  "item": "2.7",
+  "kind": "do",
+  "q": "Your manager says “Keep doing what you’re doing.” You want a promotion.",
+  "right": "“What’s missing for the next level?”",
+  "why": "Keep doing it, and you’ll keep having it.",
+  "wrong": [
+   "Keep doing it. They’ll tell you when the time has come.",
+   "“I deserve to be promoted.”"
+  ]
+ },
+ {
+  "id": "2.7:2",
+  "item": "2.7",
+  "kind": "do",
+  "q": "You were passed over. You hear it on a Friday.",
+  "right": "Take the weekend, then ask what decided it.",
+  "why": "Angry gets you sympathy. Curious gets you the next one.",
+  "wrong": [
+   "Ask why the other person got it.",
+   "Update your résumé that night, and write to three recruiters."
+  ]
+ },
+ {
+  "id": "2.7:3",
+  "item": "2.7",
+  "kind": "do",
+  "q": "Who decides on your promotion?",
+  "right": "A few people in a room. Your manager speaks for you.",
+  "why": "So the others need to know you as well.",
+  "wrong": [
+   "Your manager, alone. That’s why the 1:1 is so important.",
+   "HR, by the number of years."
+  ]
+ },
+ {
+  "id": "2.7:4",
+  "item": "2.7",
+  "kind": "mean",
+  "q": "“You’re on the right track.”",
+  "right": "Not this time.",
+  "why": "“What would I need to show by June?”",
+  "wrong": [
+   "The promotion is coming next month.",
+   "You’re on the wrong team."
+  ]
+ },
+ {
+  "id": "2.7:5",
+  "item": "2.7",
+  "kind": "say",
+  "q": "“I’ve been here for three years now.”",
+  "ok": false,
+  "better": "“I’d like to be ready for the next level by spring. What’s missing?”",
+  "why": "A goal, a date and a question. That’s hard to dodge."
+ },
+ {
+  "id": "2.8:1",
+  "item": "2.8",
+  "kind": "do",
+  "q": "Your project was cancelled. You put six months into it.",
+  "right": "Write down what you learned and ask what’s next.",
+  "why": "People remember how you were in the week after.",
+  "wrong": [
+   "Tell everybody that cancelling it was a mistake. It was.",
+   "Go quiet for a while."
+  ]
+ },
+ {
+  "id": "2.8:2",
+  "item": "2.8",
+  "kind": "do",
+  "q": "You were asked to improve in one area, in writing.",
+  "right": "Take it seriously, and agree on what good looks like.",
+  "why": "Get it in one sentence, with a date. Then you can meet it.",
+  "wrong": [
+   "Explain in writing why it isn’t fair, point by point, tonight.",
+   "Wait. These things blow over."
+  ]
+ },
+ {
+  "id": "2.8:3",
+  "item": "2.8",
+  "kind": "do",
+  "q": "Your mistake cost the client a day.",
+  "right": "“It was my mistake. It’s fixed, and here’s how it won’t happen again.”",
+  "why": "Own, fix, prevent. Then stop talking about it.",
+  "wrong": [
+   "“It was a system issue.”",
+   "Apologize in each email for a week."
+  ]
+ },
+ {
+  "id": "2.8:4",
+  "item": "2.8",
+  "kind": "mean",
+  "q": "“Let’s use this as a learning opportunity.”",
+  "right": "It went badly. I’m watching what you do now.",
+  "why": "Bring them one change by Monday.",
+  "wrong": [
+   "It’s forgotten, and nobody’s going to mention it again.",
+   "There’s going to be a training."
+  ]
+ },
+ {
+  "id": "2.8:5",
+  "item": "2.8",
+  "kind": "say",
+  "q": "“Here’s what I’d do differently.”",
+  "ok": true,
+  "better": "“Here’s what I’d do differently.”",
+  "why": "You’re already past it, and now so are they."
+ },
+ {
+  "id": "2.9:1",
+  "item": "2.9",
+  "kind": "do",
+  "q": "You’re leaving. Who hears it first?",
+  "right": "Your manager, in person or on a call.",
+  "why": "They’ll tell this story for years. Give them a good one.",
+  "wrong": [
+   "Your closest colleague, over a coffee, in confidence.",
+   "Everybody, by email."
+  ]
+ },
+ {
+  "id": "2.9:2",
+  "item": "2.9",
+  "kind": "do",
+  "q": "The exit interview asks what was bad.",
+  "right": "One useful thing, said kindly.",
+  "why": "The industry is small, and the notes are kept.",
+  "wrong": [
+   "Everything. You’re leaving anyway.",
+   "“Nothing, it was all perfect.”"
+  ]
+ },
+ {
+  "id": "2.9:3",
+  "item": "2.9",
+  "kind": "do",
+  "q": "A recruiter calls. You’re happy where you are.",
+  "right": "Take the call, and learn what the market pays.",
+  "why": "It’s fifteen minutes of free research.",
+  "wrong": [
+   "Say no at once. Talking to them would be disloyal to your boss.",
+   "Tell your boss about it."
+  ]
+ },
+ {
+  "id": "2.9:4",
+  "item": "2.9",
+  "kind": "mean",
+  "q": "“We’d love to stay in touch.”",
+  "right": "You didn’t get it, but they liked you.",
+  "why": "Write to them in three months. People do get that second call.",
+  "wrong": [
+   "The offer is on its way.",
+   "They want to be your friend."
+  ]
+ },
+ {
+  "id": "2.9:5",
+  "item": "2.9",
+  "kind": "say",
+  "q": "“I’m thinking about maybe leaving at some point.”",
+  "ok": false,
+  "better": "“I’ve learned a lot here. I’ve decided to take a new role.”",
+  "why": "Decided, not thinking about it. Now nobody has to guess."
+ },
+ {
+  "id": "2.10:1",
+  "item": "2.10",
+  "kind": "do",
+  "q": "Your profile says “Hardworking professional seeking opportunities.”",
+  "right": "Say what you do, and for whom.",
+  "why": "Nobody has ever searched for “hardworking.”",
+  "wrong": [
+   "Add “passionate.”",
+   "Add more job titles."
+  ]
+ },
+ {
+  "id": "2.10:2",
+  "item": "2.10",
+  "kind": "do",
+  "q": "You want to post, but everybody’s an expert already.",
+  "right": "Write about one thing that went differently than planned.",
+  "why": "Small and true beats big and borrowed.",
+  "wrong": [
+   "Share an article with “Interesting!”",
+   "Wait until you’ve been doing it for ten years and are an expert."
+  ]
+ },
+ {
+  "id": "2.10:3",
+  "item": "2.10",
+  "kind": "do",
+  "q": "What do you want people to say about you when you leave the room?",
+  "right": "One thing, the same one each time.",
+  "why": "If it’s five things, they’ll remember none.",
+  "wrong": [
+   "That you’re good at everything.",
+   "Nothing. Work speaks for itself."
+  ]
+ },
+ {
+  "id": "2.10:4",
+  "item": "2.10",
+  "kind": "mean",
+  "q": "“You’re the numbers person, right?”",
+  "right": "That’s what you’re known for so far.",
+  "why": "If you like it, feed it. If not, volunteer for something else.",
+  "wrong": [
+   "They forgot your name on purpose.",
+   "They want help with a spreadsheet."
+  ]
+ },
+ {
+  "id": "2.10:5",
+  "item": "2.10",
+  "kind": "say",
+  "q": "“I’m passionate about excellence.”",
+  "ok": false,
+  "better": "“People come to me when a launch is stuck.”",
+  "why": "One line, and they know when to call you."
+ },
+ {
+  "id": "3.1:1",
+  "item": "3.1",
+  "kind": "do",
+  "q": "You explained the plan. On Monday three people do three different things.",
+  "right": "Say it in one sentence, and ask each to say it back.",
+  "why": "If three people heard three plans, you gave three.",
+  "wrong": [
+   "Send the slides again, with the important parts in yellow.",
+   "Ask them to read more carefully."
+  ]
+ },
+ {
+  "id": "3.1:2",
+  "item": "3.1",
+  "kind": "do",
+  "q": "Your team asks “What’s most important?” You have nine priorities.",
+  "right": "Name one. Say what can wait.",
+  "why": "Nine priorities is a list. One is a decision.",
+  "wrong": [
+   "“All of them, honestly.”",
+   "Rank them from one to nine."
+  ]
+ },
+ {
+  "id": "3.1:3",
+  "item": "3.1",
+  "kind": "do",
+  "q": "You want a report “soon.”",
+  "right": "“By Wednesday noon, two pages, for the board.”",
+  "why": "Soon is Wednesday to you and next month to them.",
+  "wrong": [
+   "“As soon as you can.”",
+   "“When you have time, no stress.”"
+  ]
+ },
+ {
+  "id": "3.1:4",
+  "item": "3.1",
+  "kind": "mean",
+  "q": "“Just to make sure I understand…”",
+  "right": "Your instruction wasn’t clear.",
+  "why": "Thank them, and say it again in fewer words.",
+  "wrong": [
+   "They weren’t listening while you talked.",
+   "They disagree with you."
+  ]
+ },
+ {
+  "id": "3.1:5",
+  "item": "3.1",
+  "kind": "say",
+  "q": "“Everything on this list is a top priority.”",
+  "ok": false,
+  "better": "“If you do only one thing this week, do this.”",
+  "why": "People will thank you for the other eight."
+ },
+ {
+  "id": "3.2:1",
+  "item": "3.2",
+  "kind": "do",
+  "q": "You announced the new goal once, in January. It’s March.",
+  "right": "Say it again, in the same words.",
+  "why": "The day you’re tired of it is the day they first hear it.",
+  "wrong": [
+   "They heard it. Move on.",
+   "Say it in new words, so it stays fresh."
+  ]
+ },
+ {
+  "id": "3.2:2",
+  "item": "3.2",
+  "kind": "do",
+  "q": "You have ten messages for the town hall.",
+  "right": "Pick three. Say each three times.",
+  "why": "They’ll remember three at most. Choose them yourself.",
+  "wrong": [
+   "Speak faster.",
+   "Put all ten on one slide, in a smaller font."
+  ]
+ },
+ {
+  "id": "3.2:3",
+  "item": "3.2",
+  "kind": "do",
+  "q": "How do you find out if the message got through?",
+  "right": "Ask someone two levels down what the goal is.",
+  "why": "If they shrug, it isn’t their fault.",
+  "wrong": [
+   "Ask your direct reports if it was clear.",
+   "Check how many opened the email."
+  ]
+ },
+ {
+  "id": "3.2:4",
+  "item": "3.2",
+  "kind": "mean",
+  "q": "“Yes, you’ve said that before.”",
+  "right": "Good. It’s starting to stay with them.",
+  "why": "Say it again anyway.",
+  "wrong": [
+   "Stop. You’re boring them.",
+   "They think that you’re getting a little forgetful."
+  ]
+ },
+ {
+  "id": "3.2:5",
+  "item": "3.2",
+  "kind": "say",
+  "q": "“I’ll say this again, because it matters.”",
+  "ok": true,
+  "better": "“I’ll say this again, because it matters.”",
+  "why": "You’ve told them which part to write down."
+ },
+ {
+  "id": "3.3:1",
+  "item": "3.3",
+  "kind": "do",
+  "q": "You have most of the facts. The rest takes three weeks.",
+  "right": "Decide now, and say what would change your mind.",
+  "why": "Three weeks also has a price. It isn’t on the slide.",
+  "wrong": [
+   "Wait for the last facts. A careful decision takes its time.",
+   "Ask for another opinion."
+  ]
+ },
+ {
+  "id": "3.3:2",
+  "item": "3.3",
+  "kind": "do",
+  "q": "A decision can be undone in a day. The team wants one more meeting.",
+  "right": "“Let’s try it, and look again on Friday.”",
+  "why": "Doors that open both ways don’t need a committee.",
+  "wrong": [
+   "Hold the meeting. It’s safer when everybody has agreed.",
+   "Ask your boss to decide."
+  ]
+ },
+ {
+  "id": "3.3:3",
+  "item": "3.3",
+  "kind": "do",
+  "q": "You decided, and new facts say that you were wrong.",
+  "right": "“I’ve changed my mind. Here’s why.”",
+  "why": "Changing your mind with a reason is strength. Hiding it isn’t.",
+  "wrong": [
+   "Stay with it, to look consistent.",
+   "Change it quietly."
+  ]
+ },
+ {
+  "id": "3.3:4",
+  "item": "3.3",
+  "kind": "mean",
+  "q": "“Do we have enough to decide?”",
+  "right": "I think we do. Let’s go.",
+  "why": "Say what you’d choose. Then ask who can’t live with it.",
+  "wrong": [
+   "They want more data.",
+   "They don’t trust the data."
+  ]
+ },
+ {
+  "id": "3.3:5",
+  "item": "3.3",
+  "kind": "say",
+  "q": "“I’m at seventy percent, and that’s enough for me.”",
+  "ok": true,
+  "better": "“I’m at seventy percent, and that’s enough for me.”",
+  "why": "Now the team can stop collecting and start doing."
+ },
+ {
+  "id": "3.4:1",
+  "item": "3.4",
+  "kind": "do",
+  "q": "You need five people to say yes on Thursday.",
+  "right": "Talk to each one before Thursday.",
+  "why": "The meeting is where the yes is announced, not where it’s made.",
+  "wrong": [
+   "Prepare a very strong slide.",
+   "Send the slides the night before."
+  ]
+ },
+ {
+  "id": "3.4:2",
+  "item": "3.4",
+  "kind": "do",
+  "q": "One of them doesn’t like it. You find out on Tuesday.",
+  "right": "“What would you need to change your mind?”",
+  "why": "On Tuesday it’s a talk. On Thursday it’s a scene.",
+  "wrong": [
+   "Hope that the other four will be louder than this one.",
+   "Take them off the invitation."
+  ]
+ },
+ {
+  "id": "3.4:3",
+  "item": "3.4",
+  "kind": "do",
+  "q": "Your proposal surprised the CFO in the room.",
+  "right": "Next time, give finance ten minutes first.",
+  "why": "A surprised CFO has one safe answer.",
+  "wrong": [
+   "Bring more data next time.",
+   "Ask the CEO for support."
+  ]
+ },
+ {
+  "id": "3.4:4",
+  "item": "3.4",
+  "kind": "mean",
+  "q": "“This is the first I’m hearing of it.”",
+  "right": "You should have talked to me before.",
+  "why": "“You’re right. Can I have ten minutes this afternoon?”",
+  "wrong": [
+   "They’re excited to learn something new.",
+   "They forgot your email."
+  ]
+ },
+ {
+  "id": "3.4:5",
+  "item": "3.4",
+  "kind": "say",
+  "q": "“You’ll all see it on Thursday. I think you’ll like it.”",
+  "ok": false,
+  "better": "“I’d like your view before I show this to the group.”",
+  "why": "People support what they helped to shape."
+ },
+ {
+  "id": "3.5:1",
+  "item": "3.5",
+  "kind": "do",
+  "q": "Your boss wants something by Friday that your team can’t do.",
+  "right": "“Friday gets you half. Tuesday gets you all of it.”",
+  "why": "You protected the team and still sounded like a yes.",
+  "wrong": [
+   "Say yes, push the team hard, and buy them pizza on Friday.",
+   "“My team can’t do that.”"
+  ]
+ },
+ {
+  "id": "3.5:2",
+  "item": "3.5",
+  "kind": "do",
+  "q": "Your team missed a target. Your boss asks why.",
+  "right": "“That’s mine. Here’s the plan.”",
+  "why": "Up there it’s your name. Down here you can talk about who.",
+  "wrong": [
+   "“The data team was slow, and I told them so twice.”",
+   "“We had bad luck.”"
+  ]
+ },
+ {
+  "id": "3.5:3",
+  "item": "3.5",
+  "kind": "do",
+  "q": "Two angry emails from above arrive on a Monday.",
+  "right": "Tell the team what to change, without the anger.",
+  "why": "You’re the roof. The rain stops with you.",
+  "wrong": [
+   "Forward them, so that the team feels how serious it is.",
+   "Say nothing about them."
+  ]
+ },
+ {
+  "id": "3.5:4",
+  "item": "3.5",
+  "kind": "mean",
+  "q": "“Is your team OK with this?”",
+  "right": "I’ve heard that they aren’t.",
+  "why": "Give the honest answer, then what you’re doing about it.",
+  "wrong": [
+   "They’re being friendly.",
+   "They want to meet your team."
+  ]
+ },
+ {
+  "id": "3.5:5",
+  "item": "3.5",
+  "kind": "say",
+  "q": "“If it goes well, it was them. If it doesn’t, it’s me.”",
+  "ok": true,
+  "better": "“If it goes well, it was them. If it doesn’t, it’s me.”",
+  "why": "Mean it, and people will work for you anywhere."
+ },
+ {
+  "id": "3.6:1",
+  "item": "3.6",
+  "kind": "do",
+  "q": "You need a favor from a team that you’ve never helped.",
+  "right": "Help them with something first, this week.",
+  "why": "You can’t take money out of an account that’s empty.",
+  "wrong": [
+   "Ask their boss to put it at the top of their list.",
+   "Say that it’s for the CEO."
+  ]
+ },
+ {
+  "id": "3.6:2",
+  "item": "3.6",
+  "kind": "do",
+  "q": "A colleague asks for help on your busiest day.",
+  "right": "“Not today. Thursday at ten?”",
+  "why": "A real time later beats a stressed yes now.",
+  "wrong": [
+   "“I’m too busy.”",
+   "Say yes, and do it badly."
+  ]
+ },
+ {
+  "id": "3.6:3",
+  "item": "3.6",
+  "kind": "do",
+  "q": "You helped someone, and they never paid you back.",
+  "right": "Leave it. Help the next one.",
+  "why": "People who keep score end up playing alone.",
+  "wrong": [
+   "Remind them of it.",
+   "Stop helping people."
+  ]
+ },
+ {
+  "id": "3.6:4",
+  "item": "3.6",
+  "kind": "mean",
+  "q": "“I owe you one.”",
+  "right": "Thank you. I’ll remember it.",
+  "why": "“Any time.” Leave it at that.",
+  "wrong": [
+   "They’ll pay you.",
+   "They feel bad about asking."
+  ]
+ },
+ {
+  "id": "3.6:5",
+  "item": "3.6",
+  "kind": "say",
+  "q": "“I know you’re busy, but I need something from you.”",
+  "ok": false,
+  "better": "“What are you working on that I could help with?”",
+  "why": "Ask it before you need anything. That’s the whole trick."
+ },
+ {
+  "id": "3.7:1",
+  "item": "3.7",
+  "kind": "do",
+  "q": "Two people on the call haven’t spoken. One of them knows the answer.",
+  "right": "“Kenji, you ran this last year. What did you see?”",
+  "why": "A name, and an easy way in. Now they can speak.",
+  "wrong": [
+   "“Any other thoughts from anybody? No? OK, let’s move on.”",
+   "Write to them afterwards."
+  ]
+ },
+ {
+  "id": "3.7:2",
+  "item": "3.7",
+  "kind": "do",
+  "q": "Half of the room starts talking in another language.",
+  "right": "“Can we switch to English, so that I don’t miss it?”",
+  "why": "You said it about yourself, so nobody was told off.",
+  "wrong": [
+   "Wait until they finish, and guess what it was about from their faces.",
+   "Leave the room."
+  ]
+ },
+ {
+  "id": "3.7:3",
+  "item": "3.7",
+  "kind": "do",
+  "q": "You said “Let’s punt on this.” Two people wrote down “do it.”",
+  "right": "“Sorry, I mean: let’s leave it for next month.”",
+  "why": "Football isn’t a language. Plain English is.",
+  "wrong": [
+   "Correct them after the meeting.",
+   "Explain the rules of football."
+  ]
+ },
+ {
+  "id": "3.7:4",
+  "item": "3.7",
+  "kind": "mean",
+  "q": "“I may have missed something, but…”",
+  "right": "I see a problem, and I’m being polite about it.",
+  "why": "Stop, and let them finish. It’s often the best point of the day.",
+  "wrong": [
+   "They weren’t listening, and they’d like you to repeat it.",
+   "They want you to repeat all of it."
+  ]
+ },
+ {
+  "id": "3.7:5",
+  "item": "3.7",
+  "kind": "say",
+  "q": "“Take a minute and write down your answer. Then we’ll go around.”",
+  "ok": true,
+  "better": "“Take a minute and write down your answer. Then we’ll go around.”",
+  "why": "The quiet ones have an answer now, and the loud ones have a pen."
+ },
+ {
+  "id": "3.8:1",
+  "item": "3.8",
+  "kind": "do",
+  "q": "You’re the only one who can run the monthly close.",
+  "right": "Teach somebody, and let them run the next one.",
+  "why": "If you can’t be replaced, you can’t be promoted.",
+  "wrong": [
+   "Keep it. As long as only you can do it, your job is safe.",
+   "Write a manual that nobody reads."
+  ]
+ },
+ {
+  "id": "3.8:2",
+  "item": "3.8",
+  "kind": "do",
+  "q": "Your best person wants to move to another team.",
+  "right": "Help them go, and stay close.",
+  "why": "Good people come to the boss whom good people leave well.",
+  "wrong": [
+   "Tell them it’s a bad moment.",
+   "Offer them more work."
+  ]
+ },
+ {
+  "id": "3.8:3",
+  "item": "3.8",
+  "kind": "do",
+  "q": "Someone on your team does it 80 percent as well as you.",
+  "right": "Let them do it.",
+  "why": "The other twenty come with practice. Yours did too.",
+  "wrong": [
+   "Do it yourself. It’s faster.",
+   "Check each step."
+  ]
+ },
+ {
+  "id": "3.8:4",
+  "item": "3.8",
+  "kind": "mean",
+  "q": "“Who’s your backup?”",
+  "right": "What happens to us if you leave?",
+  "why": "Have a name. If you don’t, start this week.",
+  "wrong": [
+   "They’re planning to replace you.",
+   "They want to know your holidays."
+  ]
+ },
+ {
+  "id": "3.8:5",
+  "item": "3.8",
+  "kind": "say",
+  "q": "“You run it this time. I’ll sit in the back.”",
+  "ok": true,
+  "better": "“You run it this time. I’ll sit in the back.”",
+  "why": "And then sit in the back. That’s the hard part."
+ },
+ {
+  "id": "3.9:1",
+  "item": "3.9",
+  "kind": "do",
+  "q": "One of your people leaves at four every day. The work is excellent.",
+  "right": "Say how good the work is.",
+  "why": "You wanted the work. You have it.",
+  "wrong": [
+   "Ask them to stay until six.",
+   "Mention it at the review."
+  ]
+ },
+ {
+  "id": "3.9:2",
+  "item": "3.9",
+  "kind": "do",
+  "q": "You write emails at midnight. Your team answers at midnight.",
+  "right": "Schedule them for eight in the morning.",
+  "why": "Your hobby has become their job.",
+  "wrong": [
+   "Tell them that they don’t have to answer.",
+   "Thank them for the fast replies."
+  ]
+ },
+ {
+  "id": "3.9:3",
+  "item": "3.9",
+  "kind": "do",
+  "q": "You can’t see if people are working. They’re at home.",
+  "right": "Agree on what will be done by Friday.",
+  "why": "You don’t need to see them. You need to see it.",
+  "wrong": [
+   "Ask them to stay online, with the camera on, until five.",
+   "Check who’s online."
+  ]
+ },
+ {
+  "id": "3.9:4",
+  "item": "3.9",
+  "kind": "mean",
+  "q": "“I’m heads-down this afternoon.”",
+  "right": "I’m working. Please don’t interrupt.",
+  "why": "Leave them alone. That’s the outcome being made.",
+  "wrong": [
+   "They’re tired after lunch and need a quiet hour.",
+   "They’re sad about something."
+  ]
+ },
+ {
+  "id": "3.9:5",
+  "item": "3.9",
+  "kind": "say",
+  "q": "“I was online until eleven last night.”",
+  "ok": false,
+  "better": "“It’s done. I’m offline tomorrow afternoon.”",
+  "why": "Your team hears the first one as a target."
+ },
+ {
+  "id": "3.10:1",
+  "item": "3.10",
+  "kind": "do",
+  "q": "Someone on your team is struggling. Everybody has noticed.",
+  "right": "Talk to them this week, with two examples.",
+  "why": "Your silence isn’t kind. Everyone can see it, except the one person.",
+  "wrong": [
+   "Wait for the yearly review. That’s what the review is for.",
+   "Give the work to someone else."
+  ]
+ },
+ {
+  "id": "3.10:2",
+  "item": "3.10",
+  "kind": "do",
+  "q": "You have a hard message for someone on Friday at five.",
+  "right": "Do it on Tuesday morning, in private.",
+  "why": "Nobody should carry it alone for a weekend.",
+  "wrong": [
+   "Friday. They have time to recover.",
+   "Send it by email."
+  ]
+ },
+ {
+  "id": "3.10:3",
+  "item": "3.10",
+  "kind": "do",
+  "q": "You’re planning a very serious talk about someone’s job.",
+  "right": "Call HR first.",
+  "why": "There are rules, and they know them. You don’t have to guess.",
+  "wrong": [
+   "Talk to the team first.",
+   "Do it alone, to keep it quiet."
+  ]
+ },
+ {
+  "id": "3.10:4",
+  "item": "3.10",
+  "kind": "mean",
+  "q": "“Where do I stand?”",
+  "right": "I’m worried. Please tell me the truth.",
+  "why": "Say it in one clear sentence. Then stay in the room.",
+  "wrong": [
+   "They want a raise, and this is how they start.",
+   "They’re asking about seating."
+  ]
+ },
+ {
+  "id": "3.10:5",
+  "item": "3.10",
+  "kind": "say",
+  "q": "“I’m sure it’s nothing, but some people have said some things.”",
+  "ok": false,
+  "better": "“This is hard to say, so I’ll say it plainly.”",
+  "why": "They’ll thank you later. Not that day, but later."
+ },
+ {
+  "id": "3.11:1",
+  "item": "3.11",
+  "kind": "do",
+  "q": "Headquarters sends a new rule. Your team thinks that it’s silly.",
+  "right": "Find out the reason, and tell them both.",
+  "why": "You translate in two directions. That’s the job.",
+  "wrong": [
+   "“I think that it’s silly too, but we have to do it.”",
+   "“Orders are orders.”"
+  ]
+ },
+ {
+  "id": "3.11:2",
+  "item": "3.11",
+  "kind": "do",
+  "q": "Headquarters thinks that your market is slow. You know why.",
+  "right": "Send one page: what’s different here, with numbers.",
+  "why": "They can’t see your street from there.",
+  "wrong": [
+   "Complain to your colleagues.",
+   "Promise to go faster, and ask your team for more hours."
+  ]
+ },
+ {
+  "id": "3.11:3",
+  "item": "3.11",
+  "kind": "do",
+  "q": "Your boss abroad says “We’ll consider it.”",
+  "right": "Ask what they’d need, and by when.",
+  "why": "In some offices that’s a yes. In many it’s a goodbye.",
+  "wrong": [
+   "Tell your team that it’s approved.",
+   "Wait for the answer."
+  ]
+ },
+ {
+  "id": "3.11:4",
+  "item": "3.11",
+  "kind": "mean",
+  "q": "“That’s how we do it globally.”",
+  "right": "I don’t want an exception for you.",
+  "why": "Ask for a small trial in one place, with an end date.",
+  "wrong": [
+   "It’s been decided. You’re not allowed to discuss it.",
+   "All countries love it."
+  ]
+ },
+ {
+  "id": "3.11:5",
+  "item": "3.11",
+  "kind": "say",
+  "q": "“Here’s what they mean, and here’s what they need from us.”",
+  "ok": true,
+  "better": "“Here’s what they mean, and here’s what they need from us.”",
+  "why": "One sentence for each side of the ocean."
+ },
+ {
+  "id": "3.12:1",
+  "item": "3.12",
+  "kind": "do",
+  "q": "A story about your last team’s failure is going around. You were there.",
+  "right": "Tell your part of it the way it happened.",
+  "why": "Two versions always meet, usually in an elevator.",
+  "wrong": [
+   "Tell the version that suits the room.",
+   "Say that you weren’t involved."
+  ]
+ },
+ {
+  "id": "3.12:2",
+  "item": "3.12",
+  "kind": "do",
+  "q": "You’re warm with clients and short with the assistant.",
+  "right": "The assistant will tell people who you are.",
+  "why": "And people will believe the assistant.",
+  "wrong": [
+   "Clients come first. It’s normal.",
+   "Nobody notices that."
+  ]
+ },
+ {
+  "id": "3.12:3",
+  "item": "3.12",
+  "kind": "do",
+  "q": "In the office you’re relaxed. In front of the CEO you turn into a brochure.",
+  "right": "Talk to the CEO the way you talk to your team.",
+  "why": "They’ve met the brochure. They’d like to meet you.",
+  "wrong": [
+   "Prepare better sentences, and practice them in the elevator.",
+   "Say as little as possible."
+  ]
+ },
+ {
+  "id": "3.12:4",
+  "item": "3.12",
+  "kind": "mean",
+  "q": "“What you see is what you get with her.”",
+  "right": "I trust her.",
+  "why": "Give people one version of you. It’s also less work.",
+  "wrong": [
+   "She’s simple.",
+   "She dresses plainly."
+  ]
+ },
+ {
+  "id": "3.12:5",
+  "item": "3.12",
+  "kind": "say",
+  "q": "“I said the same thing to them that I’m saying to you.”",
+  "ok": true,
+  "better": "“I said the same thing to them that I’m saying to you.”",
+  "why": "If it’s true, it’s the strongest sentence that a leader has."
+ },
+ {
+  "id": "4.1:1",
+  "item": "4.1",
+  "kind": "do",
+  "q": "You walk on stage. Two hundred people. What’s your first sentence?",
+  "right": "The one thing that you want them to remember.",
+  "why": "They decide in ten seconds whether to pick up the phone.",
+  "wrong": [
+   "“Can everybody hear me?”",
+   "“Thank you for the kind introduction. I’m honored…”"
+  ]
+ },
+ {
+  "id": "4.1:2",
+  "item": "4.1",
+  "kind": "do",
+  "q": "You lose your place in the middle of the talk.",
+  "right": "Pause, breathe, say the last point again.",
+  "why": "To you it’s a minute. To them it’s emphasis.",
+  "wrong": [
+   "Apologize, and look for it in your notes.",
+   "Speak faster until it comes back."
+  ]
+ },
+ {
+  "id": "4.1:3",
+  "item": "4.1",
+  "kind": "do",
+  "q": "A hard question comes from the third row. You don’t know the answer.",
+  "right": "“I don’t know. I’ll find out, and I’ll tell you.”",
+  "why": "The room trusts the rest of your answers more after that one.",
+  "wrong": [
+   "Answer a question that you do know.",
+   "“That’s a great question.” Then talk for a while."
+  ]
+ },
+ {
+  "id": "4.1:4",
+  "item": "4.1",
+  "kind": "mean",
+  "q": "“Can you give us some more color?”",
+  "right": "That was dry. Tell us a story or an example.",
+  "why": "One person, one day, one detail. Then back to the point.",
+  "wrong": [
+   "Your slides are too plain. Use more pictures next time.",
+   "Repeat it more slowly."
+  ]
+ },
+ {
+  "id": "4.1:5",
+  "item": "4.1",
+  "kind": "say",
+  "q": "“I know we’re short on time, so I’ll rush through this.”",
+  "ok": false,
+  "better": "“One slide. It’s the only one that matters.”",
+  "why": "Rushing tells them that none of it was needed."
+ },
+ {
+  "id": "4.2:1",
+  "item": "4.2",
+  "kind": "do",
+  "q": "“Why did margin drop?”",
+  "right": "“Two points. Freight is one and a half of them.”",
+  "why": "The size, then the driver. Now they know that you run it.",
+  "wrong": [
+   "“Several factors came together.”",
+   "“That’s a good question. I’ll have finance send you the file.”"
+  ]
+ },
+ {
+  "id": "4.2:2",
+  "item": "4.2",
+  "kind": "do",
+  "q": "You have an hour before the board call. What do you learn by heart?",
+  "right": "Five numbers, and what moves each one.",
+  "why": "Nobody asks for the twentieth number twice.",
+  "wrong": [
+   "All forty slides.",
+   "Your opening speech."
+  ]
+ },
+ {
+  "id": "4.2:3",
+  "item": "4.2",
+  "kind": "do",
+  "q": "Someone in the room says that your number is wrong.",
+  "right": "“Mine is through November. Which one is yours?”",
+  "why": "Nine times out of ten you’re both right, about different months.",
+  "wrong": [
+   "“No, it isn’t.”",
+   "“You may be right. Let’s use yours, and I’ll check it later.”"
+  ]
+ },
+ {
+  "id": "4.2:4",
+  "item": "4.2",
+  "kind": "mean",
+  "q": "“What’s driving that?”",
+  "right": "Don’t tell me the result. Tell me the cause.",
+  "why": "Name the one thing that explains most of it.",
+  "wrong": [
+   "Who’s responsible for it, and have you talked to them?",
+   "What software are you using?"
+  ]
+ },
+ {
+  "id": "4.2:5",
+  "item": "4.2",
+  "kind": "say",
+  "q": "“We’re cautiously optimistic about the outlook.”",
+  "ok": false,
+  "better": "“If price holds and freight comes back, we’re at twelve percent.”",
+  "why": "Two drivers, one answer. That’s the whole job."
+ },
+ {
+  "id": "4.3:1",
+  "item": "4.3",
+  "kind": "do",
+  "q": "The quarter will miss. The board meets in nine days.",
+  "right": "Call the chair today.",
+  "why": "Nine days is a conversation. Nine minutes is an ambush.",
+  "wrong": [
+   "Put it on slide fourteen.",
+   "Wait. It could still turn."
+  ]
+ },
+ {
+  "id": "4.3:2",
+  "item": "4.3",
+  "kind": "do",
+  "q": "You have good news and bad news for the CEO.",
+  "right": "Bad first, then what you’re doing, then the good.",
+  "why": "Good news that comes first sounds like a sedative.",
+  "wrong": [
+   "Good first, to set the mood. Then the bad, very quickly.",
+   "Only the good. They’ll find the other one."
+  ]
+ },
+ {
+  "id": "4.3:3",
+  "item": "4.3",
+  "kind": "do",
+  "q": "Your team brings you bad news. You’re tired.",
+  "right": "“Thank you for telling me early. What do you need?”",
+  "why": "Shout once, and you’ll never hear it early again.",
+  "wrong": [
+   "“How could this happen? I said this in September already.”",
+   "“Fix it, and come back.”"
+  ]
+ },
+ {
+  "id": "4.3:4",
+  "item": "4.3",
+  "kind": "mean",
+  "q": "“Is there anything I should be worried about?”",
+  "right": "I’ve heard something. Will you tell me?",
+  "why": "Tell them. The question is the second chance.",
+  "wrong": [
+   "They’re anxious by nature, and need to hear that all’s well.",
+   "They want to hear that all’s well."
+  ]
+ },
+ {
+  "id": "4.3:5",
+  "item": "4.3",
+  "kind": "say",
+  "q": "“You won’t like this, and you need to hear it from me.”",
+  "ok": true,
+  "better": "“You won’t like this, and you need to hear it from me.”",
+  "why": "You’ve earned the next ten minutes."
+ },
+ {
+  "id": "4.4:1",
+  "item": "4.4",
+  "kind": "do",
+  "q": "The board votes on Thursday. When do you win it?",
+  "right": "In five short calls before Thursday.",
+  "why": "If you’re persuading in the room, you’re late.",
+  "wrong": [
+   "In the first five minutes of the meeting.",
+   "In the appendix."
+  ]
+ },
+ {
+  "id": "4.4:2",
+  "item": "4.4",
+  "kind": "do",
+  "q": "One director always asks about cash.",
+  "right": "Call them on Monday with the cash answer.",
+  "why": "On Thursday they’ll explain it to the others for you.",
+  "wrong": [
+   "Prepare a slide on cash, and show it only if they ask.",
+   "Hope that it doesn’t come up."
+  ]
+ },
+ {
+  "id": "4.4:3",
+  "item": "4.4",
+  "kind": "do",
+  "q": "A director is against it, and tells you before the meeting.",
+  "right": "Thank them, and put their worry on page one.",
+  "why": "A worry that you raise is a risk managed. One they raise is a risk missed.",
+  "wrong": [
+   "Try to change their mind in the meeting.",
+   "Tell the chair that they’re difficult."
+  ]
+ },
+ {
+  "id": "4.4:4",
+  "item": "4.4",
+  "kind": "mean",
+  "q": "“I’d like to understand the downside.”",
+  "right": "I’m not voting yes until you say what can go wrong.",
+  "why": "Say the worst case, its size, and when you’d stop.",
+  "wrong": [
+   "They’re pessimistic.",
+   "They want to cancel it."
+  ]
+ },
+ {
+  "id": "4.4:5",
+  "item": "4.4",
+  "kind": "say",
+  "q": "“What would you want to see before you could support this?”",
+  "ok": true,
+  "better": "“What would you want to see before you could support this?”",
+  "why": "They’ve just written your last slide."
+ },
+ {
+  "id": "4.5:1",
+  "item": "4.5",
+  "kind": "do",
+  "q": "You have another offer, and you’re in a negotiation with your boss.",
+  "right": "Mention it only if you’d really go.",
+  "why": "An ace works once. A bluff works until somebody calls.",
+  "wrong": [
+   "Say it early, to get their attention.",
+   "Say that you have three."
+  ]
+ },
+ {
+  "id": "4.5:2",
+  "item": "4.5",
+  "kind": "do",
+  "q": "They ask “Is that your final number?” It isn’t.",
+  "right": "“It’s where I am today. What did you have in mind?”",
+  "why": "Not a lie, and the ball’s on their side.",
+  "wrong": [
+   "“Yes, final.”",
+   "“No, I can go lower. What would make it easier for you?”"
+  ]
+ },
+ {
+  "id": "4.5:3",
+  "item": "4.5",
+  "kind": "do",
+  "q": "You know something that would embarrass the other side.",
+  "right": "Keep it, and tell them in private if they need to know.",
+  "why": "You’ll meet them again. People remember who was decent.",
+  "wrong": [
+   "Use it at the moment when they’re weak. That’s what it’s for.",
+   "Tell your team, for fun."
+  ]
+ },
+ {
+  "id": "4.5:4",
+  "item": "4.5",
+  "kind": "mean",
+  "q": "“Let’s table that for now.”",
+  "right": "We’re putting it away. In London it means the opposite.",
+  "why": "Ask when it comes back, and who brings it.",
+  "wrong": [
+   "Let’s decide it right now.",
+   "Let’s make a spreadsheet."
+  ]
+ },
+ {
+  "id": "4.5:5",
+  "item": "4.5",
+  "kind": "say",
+  "q": "“I have a few options. I’d like this one to work.”",
+  "ok": true,
+  "better": "“I have a few options. I’d like this one to work.”",
+  "why": "True, calm, and they’ll wonder about the few."
+ },
+ {
+  "id": "4.6:1",
+  "item": "4.6",
+  "kind": "do",
+  "q": "You need a no from yourself and a friend for next year.",
+  "right": "“No on the price. Yes on finding another way.”",
+  "why": "Hard on the number, easy on the person.",
+  "wrong": [
+   "“I’ll see what I can do.”",
+   "“That’s impossible, and I think that you know it as well.”"
+  ]
+ },
+ {
+  "id": "4.6:2",
+  "item": "4.6",
+  "kind": "do",
+  "q": "A supplier missed the date for the third time.",
+  "right": "“I need the 14th, in writing. What’s in your way?”",
+  "why": "A firm date and a real question. Both of them matter.",
+  "wrong": [
+   "“This is the third time, and it’s completely unacceptable!”",
+   "“No problem. When you can.”"
+  ]
+ },
+ {
+  "id": "4.6:3",
+  "item": "4.6",
+  "kind": "do",
+  "q": "You pushed too hard in a meeting. You can feel it.",
+  "right": "Go and see them today. “That came out too sharp.”",
+  "why": "The point can stay. The tone needs an apology.",
+  "wrong": [
+   "Let it go. They’re adults, and tomorrow it’s forgotten.",
+   "Send flowers to the whole team."
+  ]
+ },
+ {
+  "id": "4.6:4",
+  "item": "4.6",
+  "kind": "mean",
+  "q": "“You drive a hard bargain.”",
+  "right": "You won, and I still like you.",
+  "why": "Thank them, and leave something on the table.",
+  "wrong": [
+   "You were rude.",
+   "They want to start again."
+  ]
+ },
+ {
+  "id": "4.6:5",
+  "item": "4.6",
+  "kind": "say",
+  "q": "“Take it or leave it.”",
+  "ok": false,
+  "better": "“I can’t move on that. I can move on timing.”",
+  "why": "A closed door with an open window next to it."
+ },
+ {
+  "id": "4.7:1",
+  "item": "4.7",
+  "kind": "do",
+  "q": "What does Dana in the mail room have to do with your career?",
+  "right": "She knows how the place works, and she talks to everyone.",
+  "why": "Titles change offices. Respect gets around.",
+  "wrong": [
+   "Nothing much. But she can make your packages go out faster.",
+   "She can speed up your packages."
+  ]
+ },
+ {
+  "id": "4.7:2",
+  "item": "4.7",
+  "kind": "do",
+  "q": "You’re late, and the receptionist says good morning.",
+  "right": "Stop, use their name, say it back.",
+  "why": "Four seconds. They’ll remember, and so will you.",
+  "wrong": [
+   "Nod, smile and keep moving. They can see that you’re late.",
+   "“Can’t talk, sorry!”"
+  ]
+ },
+ {
+  "id": "4.7:3",
+  "item": "4.7",
+  "kind": "do",
+  "q": "The person who helped you ten years ago has just lost their job.",
+  "right": "Call them today.",
+  "why": "Everybody writes when you’re promoted. This is the other list.",
+  "wrong": [
+   "Wait until they’ve found something.",
+   "Like their post."
+  ]
+ },
+ {
+  "id": "4.7:4",
+  "item": "4.7",
+  "kind": "mean",
+  "q": "“She remembers everybody’s name.”",
+  "right": "People would follow her anywhere.",
+  "why": "Learn one name today. Use it tomorrow.",
+  "wrong": [
+   "She has a good memory.",
+   "She wants something from them."
+  ]
+ },
+ {
+  "id": "4.7:5",
+  "item": "4.7",
+  "kind": "say",
+  "q": "“You helped me in 2019, and I never forgot it.”",
+  "ok": true,
+  "better": "“You helped me in 2019, and I never forgot it.”",
+  "why": "One line, and no request after it."
+ },
+ {
+  "id": "4.8:1",
+  "item": "4.8",
+  "kind": "do",
+  "q": "You need people from four teams that don’t report to you.",
+  "right": "Show each what’s in it for them.",
+  "why": "Nobody wakes up excited about your targets.",
+  "wrong": [
+   "Ask the CEO to send an email.",
+   "Wait until they’re less busy."
+  ]
+ },
+ {
+  "id": "4.8:2",
+  "item": "4.8",
+  "kind": "do",
+  "q": "Your new strategy is ninety slides.",
+  "right": "Write it in one line that a new hire can repeat.",
+  "why": "If they can’t repeat it, they can’t follow it.",
+  "wrong": [
+   "Cut it to sixty, and put a summary on the first page.",
+   "Record a video of the ninety."
+  ]
+ },
+ {
+  "id": "4.8:3",
+  "item": "4.8",
+  "kind": "do",
+  "q": "People nod at your change and then do nothing.",
+  "right": "Do the first visible piece yourself.",
+  "why": "They’re watching your calendar, not your slides.",
+  "wrong": [
+   "Send a reminder.",
+   "Announce it again, louder, with a new logo this time."
+  ]
+ },
+ {
+  "id": "4.8:4",
+  "item": "4.8",
+  "kind": "mean",
+  "q": "“People are waiting to see if this is real.”",
+  "right": "They’ve seen three of these come and go.",
+  "why": "Stop one old thing this week, where everyone can see.",
+  "wrong": [
+   "They’re excited, and would like to know more details.",
+   "They want more details."
+  ]
+ },
+ {
+  "id": "4.8:5",
+  "item": "4.8",
+  "kind": "say",
+  "q": "“Here’s what I’m going to stop doing.”",
+  "ok": true,
+  "better": "“Here’s what I’m going to stop doing.”",
+  "why": "A leader who gives something up is easy to believe."
+ },
+ {
+  "id": "4.9:1",
+  "item": "4.9",
+  "kind": "do",
+  "q": "Two product lines, money for one.",
+  "right": "Choose one, and say the reason out loud.",
+  "why": "Half the money for each is a slow no to both.",
+  "wrong": [
+   "Give each of them half, and see which of the two does better.",
+   "Wait another quarter."
+  ]
+ },
+ {
+  "id": "4.9:2",
+  "item": "4.9",
+  "kind": "do",
+  "q": "You’ve made a hard choice. Who hears it first?",
+  "right": "The people it touches, from you.",
+  "why": "If they read it in the news, you’ve lost everybody else as well.",
+  "wrong": [
+   "The press.",
+   "Your own team, so they’re ready for the questions."
+  ]
+ },
+ {
+  "id": "4.9:3",
+  "item": "4.9",
+  "kind": "do",
+  "q": "A choice will hurt people. Your draft says “optimizing our footprint.”",
+  "right": "“We’re closing the office. I know what that means for you.”",
+  "why": "People can take the truth. They can’t take the fog.",
+  "wrong": [
+   "“Rightsizing for growth.”",
+   "“We’re on an exciting journey, and some of us will be leaving it.”"
+  ]
+ },
+ {
+  "id": "4.9:4",
+  "item": "4.9",
+  "kind": "mean",
+  "q": "“We need to make some hard choices.”",
+  "right": "Something is going to be cut.",
+  "why": "Ask what stays. It’s the better question.",
+  "wrong": [
+   "They’re asking you to choose.",
+   "Everybody will get a vote."
+  ]
+ },
+ {
+  "id": "4.9:5",
+  "item": "4.9",
+  "kind": "say",
+  "q": "“Mistakes were made, and decisions were taken.”",
+  "ok": false,
+  "better": "“I decided this, and I’ll answer for it.”",
+  "why": "No passive voice, no committee. People can work with that."
+ },
+ {
+  "id": "4.10:1",
+  "item": "4.10",
+  "kind": "do",
+  "q": "Your team wants a better hotel for the offsite. There’s also a customer lab to fund.",
+  "right": "Simple hotel, full lab.",
+  "why": "Nobody has ever bought from you because of your minibar.",
+  "wrong": [
+   "Better hotel. Morale matters.",
+   "Cut both in half."
+  ]
+ },
+ {
+  "id": "4.10:2",
+  "item": "4.10",
+  "kind": "do",
+  "q": "A project has eaten a million and is going nowhere.",
+  "right": "“If we hadn’t started, would we start today?”",
+  "why": "The million is gone either way. The next one isn’t.",
+  "wrong": [
+   "Give it one more quarter. We’re so close.",
+   "Stop talking about it."
+  ]
+ },
+ {
+  "id": "4.10:3",
+  "item": "4.10",
+  "kind": "do",
+  "q": "You’re asked to cut ten percent.",
+  "right": "Find the one thing to stop, and protect the rest.",
+  "why": "Ten percent off everything makes everything ten percent worse.",
+  "wrong": [
+   "Cut ten percent from every team, so that it’s fair to everybody.",
+   "Say that it can’t be done."
+  ]
+ },
+ {
+  "id": "4.10:4",
+  "item": "4.10",
+  "kind": "mean",
+  "q": "“How do you think about return on that?”",
+  "right": "I don’t think that it’s worth the money.",
+  "why": "Say when it pays back, and what you’d stop to fund it.",
+  "wrong": [
+   "They’d like to hear about your view of money in general.",
+   "They want to send it back."
+  ]
+ },
+ {
+  "id": "4.10:5",
+  "item": "4.10",
+  "kind": "say",
+  "q": "“I’d spend this as if it were mine.”",
+  "ok": true,
+  "better": "“I’d spend this as if it were mine.”",
+  "why": "Say it, and then actually do it. People check."
+ },
+ {
+  "id": "4.11:1",
+  "item": "4.11",
+  "kind": "do",
+  "q": "Your biggest rival cuts its price. Your team wants to follow today.",
+  "right": "Ask what they’ll do after you follow.",
+  "why": "The first move is easy. You’re paid for the third.",
+  "wrong": [
+   "Follow today. Whoever’s slow loses the customers.",
+   "Ignore it."
+  ]
+ },
+ {
+  "id": "4.11:2",
+  "item": "4.11",
+  "kind": "do",
+  "q": "Everything is going well. What do you do on Friday afternoon?",
+  "right": "Ask what could kill us in two years.",
+  "why": "It’s much cheaper to think about it now.",
+  "wrong": [
+   "Celebrate with the team, and send everybody home early.",
+   "Raise the targets."
+  ]
+ },
+ {
+  "id": "4.11:3",
+  "item": "4.11",
+  "kind": "do",
+  "q": "You’re about to announce something. What do you check?",
+  "right": "What each of five people will do the next morning.",
+  "why": "If you can’t say it, you aren’t ready to press send.",
+  "wrong": [
+   "The spelling.",
+   "The time."
+  ]
+ },
+ {
+  "id": "4.11:4",
+  "item": "4.11",
+  "kind": "mean",
+  "q": "“And then what?”",
+  "right": "You’ve thought one step. I’m asking for three.",
+  "why": "Take a breath, and answer it twice.",
+  "wrong": [
+   "They’re a little bored, and would like you to finish.",
+   "They didn’t hear you."
+  ]
+ },
+ {
+  "id": "4.11:5",
+  "item": "4.11",
+  "kind": "say",
+  "q": "“If they do that, we do this. If they don’t, we’ve lost nothing.”",
+  "ok": true,
+  "better": "“If they do that, we do this. If they don’t, we’ve lost nothing.”",
+  "why": "You’ve just played three moves out loud."
+ },
+ {
+  "id": "4.12:1",
+  "item": "4.12",
+  "kind": "do",
+  "q": "You’ll leave this role one day. What’s the best sign that you did it well?",
+  "right": "It gets better after you’re gone.",
+  "why": "If it falls apart without you, that isn’t a compliment.",
+  "wrong": [
+   "They can’t manage without you.",
+   "Your picture is in the lobby."
+  ]
+ },
+ {
+  "id": "4.12:2",
+  "item": "4.12",
+  "kind": "do",
+  "q": "A junior asks you for advice, five minutes before your call.",
+  "right": "Give them the five minutes.",
+  "why": "You’ll forget it by dinner. They’ll be telling it in twenty years.",
+  "wrong": [
+   "“Ask my assistant for a slot.”",
+   "Send them a book title."
+  ]
+ },
+ {
+  "id": "4.12:3",
+  "item": "4.12",
+  "kind": "do",
+  "q": "Your successor is ready before you are.",
+  "right": "Say so, and start handing over.",
+  "why": "How you leave is the last thing that you teach.",
+  "wrong": [
+   "Find something that they still have to learn.",
+   "Stay one more year, to be safe."
+  ]
+ },
+ {
+  "id": "4.12:4",
+  "item": "4.12",
+  "kind": "mean",
+  "q": "“What do you want to be remembered for?”",
+  "right": "What matters to you, underneath the title?",
+  "why": "Answer in one sentence. If you can’t, that’s this week’s homework.",
+  "wrong": [
+   "They’re planning your farewell and need something for the speech.",
+   "They want a list of awards."
+  ]
+ },
+ {
+  "id": "4.12:5",
+  "item": "4.12",
+  "kind": "say",
+  "q": "“It’s your turn now. Call me if you want, not because you must.”",
+  "ok": true,
+  "better": "“It’s your turn now. Call me if you want, not because you must.”",
+  "why": "Then let the phone be quiet. It means that it worked."
+ }
+]
