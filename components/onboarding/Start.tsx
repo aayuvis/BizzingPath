@@ -138,7 +138,7 @@ function List<T extends string>({ lead, title, options, value, onPick }: { lead?
     <>
       {lead ? (
         <>
-          <h1 className="mb-7 text-[2.6rem] !leading-[1] text-accent lg:text-[3.6rem]">{lead}</h1>
+          <h1 className="mb-6 text-[2.3rem] !leading-[1] text-accent lg:text-[3.2rem]">{lead}</h1>
           <h2 className="mb-4 !font-sans text-[1.15rem] !font-semibold !normal-case !leading-[1.3] !tracking-normal lg:text-[1.3rem]">{title}</h2>
         </>
       ) : <h1 className="mb-6 text-[2.4rem] lg:text-[3rem]">{title}</h1>}

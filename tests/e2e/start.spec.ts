@@ -9,7 +9,7 @@ test("a first visit finds the start by tap, and the plan answers what was picked
   await page.goto("/");
   await page.waitForURL(/\/start/);
   await expect(page.getByRole("heading", { level: 1, name: "A friend for professionals who uproot and replant themselves." })).toBeInViewport();
-  await expect(page.getByRole("button", { name: "China" })).toBeInViewport();
+  await expect(page.getByRole("button", { name: "United States" })).toBeInViewport();
   for (const t of ["China", "2 to 10 years", "Individual contributor"]) await page.getByRole("button", { name: t }).click();
   for (const t of ["I was passed over", "My emails land wrong", "Small talk is hard work"]) await page.getByRole("button", { name: t }).click();
   await expect(page.getByRole("button", { name: "I’m told to speak up more" })).toBeDisabled(); // three is the most
