@@ -46,19 +46,6 @@ test("a Crossed Wires film stops, asks, says how each line is read, and goes on"
   await expect.poll(() => audio("a.currentTime")).toBeGreaterThan(s.s + 0.5);
 });
 
-test("two days after a film, Watch asks if its line was used, and counts it", async ({ page }) => {
-  const film = films.find((f) => f.id === "ill-try")!;
-  await page.addInitScript(() => localStorage.getItem("bp_used") ?? localStorage.setItem("bp_used", JSON.stringify({ "ill-try": { at: Date.now() - 2.1 * 86_400_000 }, "head-wobble": { at: Date.now() - 3_600_000 } })));
-  await page.goto("/watch");
-  await expect(page.getByRole("heading", { name: "Did you use it?" })).toBeVisible();
-  await expect(page.getByRole("region", { name: "Did you use it?" }).getByText(film.line)).toBeVisible();
-  await page.getByRole("button", { name: "Used it" }).click();
-  await expect(page.getByText("Your first line, used for real.")).toBeVisible();
-  await page.reload();
-  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Did you use it?" })).toHaveCount(0);
-});
-
 test("a film's end card shares its clip", async ({ page }) => {
   await page.addInitScript(() => Object.assign(navigator, { canShare: () => true, share: (d: { files: File[]; text: string }) => { (window as unknown as { sent: unknown }).sent = [d.files[0].name, d.files[0].size, d.text]; return Promise.resolve(); } }));
   await page.goto("/watch/?film=ill-try");

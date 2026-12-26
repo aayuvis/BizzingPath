@@ -103,7 +103,7 @@ test("a challenge logged Done moves the map; time in the app does not", async ({
     localStorage.setItem("bp_profile", JSON.stringify({ v: 1, answers: { time: "2plus", role: "ic", issues: [], goal: "land", scenarios: {} }, startLevel: 1, leaders: false, reasons: {}, createdAt: now,
       start: { clarity: 50, voice: 50, ownership: 50, tone: 50, visibility: 50, career: 50 }, order: ["0.3", "0.1"] }));
     localStorage.setItem("bp_lessons", JSON.stringify({ "IN-L0-0.3": { step: 0, steps: 1, answers: {}, done: true, completedAt: now, quizRight: 3, quizTotal: 3 } }));
-    localStorage.setItem("bp_challenges", JSON.stringify({ "IN-L0-0.3": { committedAt: now } }));
+    localStorage.setItem("bp_challenges", JSON.stringify({ "IN-L0-0.3": { committedAt: now - 864e5 } }));
   });
   await page.reload();
   const map = page.getByRole("img", { name: /Presence map/ });
@@ -111,9 +111,13 @@ test("a challenge logged Done moves the map; time in the app does not", async ({
   await page.evaluate(() => localStorage.setItem("bp_activity", JSON.stringify({ [Math.floor(Date.now() / 864e5)]: 99999 })));
   await page.reload();
   await expect(map).toHaveAccessibleName(/Clarity: started at 50, now 55/);
-  await page.goto("/path");
-  await page.getByRole("button", { name: "Done", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Done", exact: true })).toBeHidden();
+  await page.goto("/daily");
+  await expect(page.locator("section[data-now]")).toBeVisible();
+  await page.evaluate(() => { const l = JSON.parse(localStorage.bp_feed); for (const d of Object.values(l.days) as { at: number }[]) d.at = 12; localStorage.bp_feed = JSON.stringify(l); });
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Did you do it?" })).toBeVisible();
+  await page.getByRole("button", { name: "Did it" }).click();
+  await expect(page.getByRole("heading", { name: "How were the cards?" })).toBeVisible();
   await page.goto("/me");
   await expect(map).toHaveAccessibleName(/Clarity: started at 50, now 58/);
 });

@@ -1,0 +1,42 @@
+{
+  "id": "US-L4-4.10-rp",
+  "packId": "US-L4-4.10",
+  "lens": "US",
+  "level": "L4",
+  "itemId": "4.10",
+  "scene": "your budget review. You want four hundred thousand for a second line. The CFO has heard every trick.",
+  "goal": "say the ask, the return and the way out in under a minute. Offer one thing you’ve stopped.",
+  "persona": "friendly, patient, cuts everything by a fifth on principle.",
+  "twist": "“Everyone’s asking for more this year. Give me fifteen percent back.”",
+  "pass": "doesn’t squeal, doesn’t cave. Shows what fifteen percent would really stop.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "The ask",
+      "good": "Amount, return and way out in one minute",
+      "bands": null
+    },
+    {
+      "area": "The honesty",
+      "good": "Says how sure, and which line is a guess",
+      "bands": null
+    },
+    {
+      "area": "The offer",
+      "good": "One thing already stopped",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I can give you six today. After that we’re closing something. Here’s what I’d close.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

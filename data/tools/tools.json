@@ -779,7 +779,8 @@
     "line": "One result. Three ways to know.",
     "group": "Write",
     "items": [
-      "3.9"
+      "3.9",
+      "3.1"
     ],
     "fields": [
       {
@@ -1377,7 +1378,8 @@
     "line": "Same questions, same marks, everybody alone first.",
     "group": "Lead",
     "items": [
-      "3.8"
+      "3.8",
+      "H7"
     ],
     "steps": [
       {
@@ -1417,7 +1419,8 @@
     "line": "One message. Three facts. One person in the story.",
     "group": "Lead",
     "items": [
-      "4.1"
+      "4.1",
+      "4.8"
     ],
     "fields": [
       {
@@ -1625,7 +1628,8 @@
     "line": "Whatever can hit you from outside the building.",
     "group": "Lead",
     "items": [
-      "4.11"
+      "4.11",
+      "4.3"
     ],
     "fields": [
       {
@@ -1665,7 +1669,8 @@
     "line": "Before you warn someone, or let them go.",
     "group": "Lead",
     "items": [
-      "3.10"
+      "3.10",
+      "H8"
     ],
     "steps": [
       {
@@ -1707,7 +1712,8 @@
     "line": "The hard call, early, and with care.",
     "group": "Lead",
     "items": [
-      "4.9"
+      "4.9",
+      "H9"
     ],
     "steps": [
       {
@@ -1748,7 +1754,8 @@
     "line": "What to look at before you sign for a big job.",
     "group": "Career",
     "items": [
-      "4.12"
+      "4.12",
+      "H10"
     ],
     "steps": [
       {

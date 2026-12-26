@@ -542,7 +542,7 @@ function Assignment({ pack }: { pack: LessonPack }) {
       </div>
       {c ? (
         <p className="pop mt-5 flex items-center gap-2 font-semibold text-accent" role="status">
-          <Check size={18} aria-hidden /> Committed. It’s on Path until you log it.
+          <Check size={18} aria-hidden /> Committed. You’ll be asked about it after your cards.
         </p>
       ) : (
         <button type="button" onClick={() => commitChallenge(pack.id, Date.now())} className={buttonClass("secondary", "mt-5 w-full ring-2 ring-accent")}>

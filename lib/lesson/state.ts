@@ -31,6 +31,7 @@ import { EMPTY, type AccentLog } from "../accent/plan";
 import { EMPTY_FEED, type FeedLog } from "../feed";
 import type { Entry } from "../coach/moments";
 import { answer, NO_LOOP, type Answers, type Loop } from "../skills";
+import { dayNumber } from "../today";
 import { EMPTY_CHECK, type CheckLog } from "../check";
 
 const EVT = "bp-store";
@@ -138,16 +139,9 @@ export const markToon = (id: string) => { const all = read<Record<string, number
 export const saveMoments = (f: (l: Entry[]) => Entry[]) => write("bp_moments", f(read<Entry[]>("bp_moments", [])));
 /** The full check (lib/check.ts). */
 export const saveCheck = (f: (l: CheckLog) => CheckLog) => write("bp_check", f(read<CheckLog>("bp_check", EMPTY_CHECK)));
-/** Did the line of a film get used at work? Asked two days on, once more after a "not yet", then never again. */
+/** Films seen, and when. `said`: an earlier version asked whether the line was used; those answers still count. */
 export interface Used { at: number; said?: "used" | "not-yet" | "no"; asked?: number }
 export type UsedLog = Record<string, Used>;
-export const ASK_AFTER_MS = 2 * 86_400_000;
-export const dueLine = (log: UsedLog, now: number): string | null =>
-  Object.entries(log).filter(([, u]) => u.said !== "used" && u.said !== "no" && (u.asked ?? 0) < 2 && now - u.at >= ASK_AFTER_MS).sort((a, b) => b[1].at - a[1].at)[0]?.[0] ?? null;
-export function lineUsed(id: string, said: NonNullable<Used["said"]>, now: number) {
-  const all = read<UsedLog>("bp_used", {});
-  if (all[id]) write("bp_used", { ...all, [id]: { at: now, said, asked: (all[id].asked ?? 0) + 1 } });
-}
 export const markHeard = (ids: string[]) => write("bp_heard", [...new Set([...read<string[]>("bp_heard", []), ...ids])]);
 
 export const skipStart = () => write("bp_skip", 1);
@@ -201,6 +195,12 @@ export interface Challenge {
 }
 export const commitChallenge = (packId: string, now: number) =>
   write("bp_challenges", { ...read<Record<string, Challenge>>("bp_challenges", {}), [packId]: { committedAt: now } });
+/** The lesson challenge to ask about today, if any: committed on another day, this month, and not asked in the last three days. One question a day. */
+export function challengeToAsk(all: Record<string, Challenge>, day: number): string | null {
+  const due = Object.entries(all).filter(([, c]) => { const n = dayNumber(c.committedAt); return c.outcome !== "done" && n < day && day - n <= 30 && (!c.outcomeAt || day - dayNumber(c.outcomeAt) >= 3); });
+  return due.sort((a, b) => a[1].committedAt - b[1].committedAt)[0]?.[0] ?? null;
+}
+export const askedToday = (all: Record<string, Challenge>, day: number) => Object.values(all).some((c) => c.outcomeAt && dayNumber(c.outcomeAt) === day);
 export function challengeOutcome(packId: string, outcome: Challenge["outcome"], now: number) {
   const all = read<Record<string, Challenge>>("bp_challenges", {});
   if (all[packId]) write("bp_challenges", { ...all, [packId]: { ...all[packId], outcome, outcomeAt: now } });

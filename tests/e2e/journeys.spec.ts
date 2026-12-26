@@ -15,12 +15,16 @@ test("a journey is found on Path, goes on Today by a tap, and leads from one les
   // finish the first: the last step, then on to the second
   await page.evaluate(() => {
     localStorage.setItem("bp_lessons", JSON.stringify({ "US-L2-M1": { step: 0, steps: 5, order: 3, answers: {}, revealed: 1, done: true, completedAt: 1, quizRight: 3, quizTotal: 3 } }));
-    localStorage.setItem("bp_challenges", JSON.stringify({ "US-L2-M1": { committedAt: 1 } }));
+    localStorage.setItem("bp_challenges", JSON.stringify({ "US-L2-M1": { committedAt: Date.now() - 2 * 864e5 } }));
   });
   await page.reload();
   await expect(page.getByRole("heading", { name: "Your name, your accent, your way" })).toBeVisible();
-  await page.goto("/path");
-  await expect(page.getByText("Challenge", { exact: true })).toBeVisible(); // what the lesson left is with the lessons
+  // what the lesson left is asked about after the cards
+  await page.goto("/daily");
+  await expect(page.locator("section[data-now]")).toBeVisible();
+  await page.evaluate(() => { const d = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60_000) / 864e5); const l = JSON.parse(localStorage.bp_feed); l.days[d].at = 12; localStorage.bp_feed = JSON.stringify(l); });
+  await page.goto("/daily");
+  await expect(page.getByRole("heading", { name: "Did you do it?" })).toBeVisible();
   await page.goto("/journeys/moved");
   await page.getByRole("link", { name: "Go on" }).click();
   await page.waitForURL(/US-L2-M2/);

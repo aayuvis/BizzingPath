@@ -1,0 +1,42 @@
+{
+  "id": "US-L4-4.3-rp",
+  "packId": "US-L4-4.3",
+  "lens": "US",
+  "level": "L4",
+  "itemId": "4.3",
+  "scene": "a call with your CEO, Tuesday morning. You’ll miss the quarter by two million. He doesn’t know.",
+  "goal": "say it in the first sentence, then the cause, the fix and the next date.",
+  "persona": "calm, quick, hates being the last to know.",
+  "twist": "“When did you find out?”",
+  "pass": "the honest day. No warm-up, no weather, no supplier story.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "First sentence",
+      "good": "“Miss” and the number are in it",
+      "bands": null
+    },
+    {
+      "area": "Order",
+      "good": "Size, cause, fix, date, under a minute",
+      "bands": null
+    },
+    {
+      "area": "Ownership",
+      "good": "“I”, once, and then on",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Thursday. I should have called you Thursday.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

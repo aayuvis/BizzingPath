@@ -1,19 +1,23 @@
 "use client";
-/** The full check's door on Me, and its quiet reminder on Today once it is due. */
+/** The full check's door on Me, from day 21, and its quiet reminder on Today once it is due. */
 import Link from "next/link";
 import { useState } from "react";
 import { buttonClass } from "@/components/ui/Button";
 import { ASKS, isDue, nextDue, remind } from "@/lib/check";
-import { saveCheck } from "@/lib/lesson/state";
+import { daysPlayed, EMPTY_FEED, type FeedLog } from "@/lib/feed";
+import { saveCheck, useKey } from "@/lib/lesson/state";
+import { GOAL } from "@/lib/skills";
 import { useCheck } from "@/lib/profile";
 import { dayOf } from "./Skills";
 
 export function CheckCard() {
   const log = useCheck();
   const [now] = useState(() => Date.now());
+  const days = daysPlayed(useKey<FeedLog>("bp_feed", EMPTY_FEED));
   if (!log) return null;
   const n = Object.keys(log.draft ?? {}).length;
   const taken = log.checks.length > 0;
+  if (!n && !taken && days < GOAL) return null;
   const due = isDue(log, now);
   return (
     <section className="rounded-card bg-surface p-5" aria-labelledby="check">

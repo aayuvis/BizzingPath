@@ -1,0 +1,42 @@
+{
+  "id": "US-L4-4.12-rp",
+  "packId": "US-L4-4.12",
+  "lens": "US",
+  "level": "L4",
+  "itemId": "4.12",
+  "scene": "the offer for a president’s job. You’re on the phone with the chairman, who wants a yes today.",
+  "goal": "sound thrilled, ask two hard questions, and get a week.",
+  "persona": "warm, rushed, surprised that you’re asking.",
+  "twist": "“You sound like you’re already planning to leave.”",
+  "pass": "stays warm. Asks anyway. Doesn’t sign today.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Warm",
+      "good": "He knows you want it",
+      "bands": null
+    },
+    {
+      "area": "The questions",
+      "good": "What if you’re sold? What if you change your mind?",
+      "bands": null
+    },
+    {
+      "area": "The week",
+      "good": "Asked for, and got",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I’m planning to stay. That’s why I’d like to understand it now.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

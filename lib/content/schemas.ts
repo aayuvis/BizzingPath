@@ -27,7 +27,7 @@ export const EXPECTED_PER_LEVEL: Record<LevelKey, number> = {
   AD: 8,
 };
 /** Levels written so far. The United States (the owner, 24 Dec 2026) starts with the ground rules; add a level here when its file is in docs/. */
-export const writtenFor = (lens: Lens): readonly LevelKey[] => (lens === "US" ? ["L0", "L1", "L2", "L3"] : LEVELS);
+export const writtenFor = (lens: Lens): readonly LevelKey[] => (lens === "US" ? ["L0", "L1", "L2", "L3", "L4"] : LEVELS);
 export const expected = (lens: Lens, level: LevelKey) => (writtenFor(lens).includes(level) ? EXPECTED_PER_LEVEL[level] : 0);
 export const EXPECTED_TOTAL = LENSES.reduce((n, l) => n + LEVELS.reduce((m, k) => m + expected(l, k), 0), 0);
 

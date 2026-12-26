@@ -150,10 +150,10 @@ test("admin: the India v1 pack shows its mapping, gaps and the 4-option quiz", a
   await noSideScroll(page);
 });
 
-test("admin: every one of the 364 packs renders", async ({ request }) => {
+test("admin: every one of the 376 packs renders", async ({ request }) => {
   test.skip(test.info().project.name === "phone", "once is enough");
   test.setTimeout(120_000);
-  expect(index).toHaveLength(364);
+  expect(index).toHaveLength(376);
   for (const p of index) {
     const res = await request.get(`/admin/content/${p.id}`);
     expect(res.status(), p.id).toBe(200);

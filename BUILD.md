@@ -196,7 +196,7 @@ Write Zod schemas for `FrameworkItem`, `LessonPack`, `Roleplay`, `WordEntry`, an
 
 ### 5.6 Validation report (`content/_report.md`)
 For every run, print and save:
-- Count of packs per lens × level, against expected: L0 = 10, L1 = 12, L2 = 10, L3 = 12, L4 = 12, AD = 8 (64 per lens, 320 total, plus 44 for the United States = 364). Fail the build if any count is off.
+- Count of packs per lens × level, against expected: L0 = 10, L1 = 12, L2 = 10, L3 = 12, L4 = 12, AD = 8 (64 per lens, 320 total, plus 56 for the United States = 376). Fail the build if any count is off.
 - Packs with schema errors (fail the build).
 - Packs with warnings (don't fail): unusual card labels, missing section, `unparsed[]` not empty, fewer than usual phrases or drills.
 - **Known content flags to carry into `flags[]`** (from Aayush's last content sweep — surface them in an admin view, don't edit the text):

@@ -147,7 +147,8 @@ function End({ deck, cards, today, day, done, onMore }: { deck: Deck; cards: Car
   const lesson = missed.map(lessonOf).find((x) => x);
   const swipe = deck.key === "bp_feed", full = swipe && today.rounds.length >= ROUNDS;
   const ask = useCheckin(day, swipe && today.rounds.length === 1);
-  if (ask) return <Checkin key={ask} ask={ask} day={day} />;
+  if (ask === "wait") return null;
+  if (ask) return <Checkin key={ask.kind} ask={ask} day={day} />;
   return (
     <div className="flex h-full flex-col justify-end px-6 pb-6 pt-20">
       <div className="my-auto">

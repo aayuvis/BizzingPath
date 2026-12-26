@@ -1,0 +1,323 @@
+{
+  "id": "US-L4-4.7",
+  "lens": "US",
+  "level": "L4",
+  "itemId": "4.7",
+  "title": "Keep your nine gems",
+  "meta": {
+    "extra": {},
+    "level": "4 Executive",
+    "item": "4.7 Keep your nine gems",
+    "itemLabel": "Law",
+    "time": "10 minutes + role-play",
+    "lens": "United States",
+    "unlocks": "Ask a senior executive to advise you role-play; Nine-gems map",
+    "score": "A clear, small ask; people who disagree with you on the list; something given back"
+  },
+  "hook": {
+    "quote": "You have three thousand contacts, a holiday card list and a golf group. The offer of your life comes in on a Tuesday night. You scroll through your phone for someone who’ll tell you the truth. You keep scrolling.",
+    "prompt": "Who tells you when you’re wrong?",
+    "buttons": [
+      "My spouse",
+      "One friend",
+      "My team, sort of",
+      "Nobody lately"
+    ]
+  },
+  "cards": [
+    {
+      "id": "US-L4-4.7-c1",
+      "n": 1,
+      "label": "Card 1: You know everyone, and nobody knows you.",
+      "title": "You know everyone, and nobody knows you.",
+      "body": [
+        "We’re good at hello. How’s the family, let’s grab lunch, we should totally catch up. Twenty years of it makes a big network and an empty bench."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L4-4.7-c2",
+      "n": 2,
+      "label": "Card 2: The higher you go, the nicer they get.",
+      "title": "The higher you go, the nicer they get.",
+      "body": [
+        "Your jokes improve every time you’re promoted. People stop finishing the sentence that begins with “Are you sure…” You have to go and get the truth now. It no longer comes to you."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L4-4.7-c3",
+      "n": 3,
+      "label": "Card 3: Nine seats.",
+      "title": "Nine seats.",
+      "body": [
+        "A mentor, a sponsor, a numbers person, an insider, someone who disagrees with you, a lawyer of your own, a people person, someone from another business, and someone who knew you before. Fill in the Nine-gems map. Count the empty chairs."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L4-4.7-c4",
+      "n": 4,
+      "label": "Card 4: Look for people who aren’t you.",
+      "title": "Look for people who aren’t you.",
+      "body": [
+        "Put your list on the table. Same school, same sport, same age, same haircut? That’s one gem, nine times. The person who sees what you can’t has had a different life."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L4-4.7-c5",
+      "n": 5,
+      "label": "Card 5: Ask for something small.",
+      "title": "Ask for something small.",
+      "body": [
+        "“Will you be my mentor?” is a marriage proposal. “Could I have twenty minutes about one decision?” is a coffee. Then tell them what you did with it. That’s what brings the second coffee."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L4-4.7-c6",
+      "n": 6,
+      "label": "Card 6: Bring something.",
+      "title": "Bring something.",
+      "body": [
+        "An introduction, an article, a hand for their daughter who’s job hunting. If the only time they see your name is when you need something, they’ll learn to miss your call."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "told",
+    "columns": [
+      "What you’re told",
+      "What works"
+    ],
+    "rows": [
+      [
+        "Network, network, network",
+        "Nine people who tell you the truth"
+      ],
+      [
+        "Find a mentor",
+        "Ask for twenty minutes on one thing"
+      ],
+      [
+        "Surround yourself with people who get you",
+        "Get one who doesn’t"
+      ],
+      [
+        "Call when you need something",
+        "Call when you don’t"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "Could I have twenty minutes about one decision?",
+      "note": null
+    },
+    {
+      "text": "What am I not seeing?",
+      "note": null
+    },
+    {
+      "text": "You’d tell me if this was a bad idea, right? Tell me.",
+      "note": null
+    },
+    {
+      "text": "I did what you said. Here’s what happened.",
+      "note": null
+    },
+    {
+      "text": "Who else should I ask?",
+      "note": null
+    },
+    {
+      "text": "I read this and thought of you.",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "“Would you be my mentor?”",
+      "after": "“Could I have twenty minutes about one offer?”",
+      "note": null
+    },
+    {
+      "before": "“We should totally grab lunch!”",
+      "after": "“Are you free on Thursday at noon?”",
+      "note": null
+    },
+    {
+      "before": "Asks four friends who’ll all say yes.",
+      "after": "Asks the one who’ll say no.",
+      "note": null
+    },
+    {
+      "before": "Gets the advice and disappears.",
+      "after": "“I took the job. You were right about the boss.”",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Todd and three thousand contacts",
+    "body": [
+      "Todd knew everyone in Dallas. At his fiftieth birthday there was a line for parking. In the spring he was offered a big job at a company he’d admired since college, and he asked around. Everyone said, “Go for it!” He’d asked people who always said that. The only one who paused was Lien, who ran a company half the size of his and whom he’d once met on a delayed flight. “Who’s leaving, and why?” she asked. He didn’t know. He found out. Three finance chiefs in four years. Todd didn’t take the job. A year later it was in the papers. He called Lien. “How did you know?” he asked. “I didn’t,” she said. “I just wasn’t happy for you yet.” He moved her to the top of his list. There were eight names on it. He took off four."
+    ],
+    "lesson": "everyone will be happy for you. You need one person who waits.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "US-L4-4.7-q1",
+      "kind": "mcq",
+      "question": "You need advice on a big decision. Whom do you call?",
+      "options": [
+        "The friend who’s always believed in you",
+        "Someone who might say no"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "US-L4-4.7-q2",
+      "kind": "mcq",
+      "question": "How do you ask a busy, senior person?",
+      "options": [
+        "Twenty minutes, one decision",
+        "“Would you be willing to be my mentor?”",
+        "“I’d love to pick your brain sometime.”"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "US-L4-4.7-q3",
+      "kind": "mcq",
+      "question": "Your nine all went to the same kind of school as you. What does that mean?",
+      "options": [
+        "They understand you, so their advice will fit",
+        "You’re asking the same person nine times"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "US-L4-4.7-q4",
+      "kind": "mcq",
+      "question": "She gave you good advice. What’s next?",
+      "options": [
+        "Tell her what you did with it",
+        "A thank-you note, and leave her in peace"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "US-L4-4.7-q5",
+      "kind": "mcq",
+      "question": "When do you call your people?",
+      "options": [
+        "Before a big decision",
+        "After a big mistake",
+        "Also when you need nothing"
+      ],
+      "answerIndex": 2,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "US-L4-4.7-rp",
+    "packId": "US-L4-4.7",
+    "lens": "US",
+    "level": "L4",
+    "itemId": "4.7",
+    "scene": "a coffee with a senior executive you met once. You have twenty minutes.",
+    "goal": "ask about one decision, get the part you don’t want to hear, and leave the door open.",
+    "persona": "kind, direct, looks at her watch only once.",
+    "twist": "“Everybody’s told you to do it, haven’t they?”",
+    "pass": "asks one real question. Doesn’t sell her on the decision.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "The ask",
+        "good": "One decision, twenty minutes",
+        "bands": null
+      },
+      {
+        "area": "The question",
+        "good": "“What am I not seeing?”",
+        "bands": null
+      },
+      {
+        "area": "Listening",
+        "good": "Doesn’t defend the offer",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“Everyone. That’s why I’m here.”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Fill three seats on your map. Leave the empty ones empty.",
+    "Ask one person, “What am I not seeing?”",
+    "Send something useful to someone you don’t need right now."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Pick the empty seat that matters most. Ask one person for twenty minutes."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "Who told you that you were wrong this month?",
+    "scale": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "scaleFromContent": false,
+    "proof": "a name, and what you did about it.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/US/US-L4.md",
+    "headingLine": 727,
+    "heading": "Lesson 4.7: Keep your nine gems",
+    "v1Number": null
+  },
+  "flags": []
+}

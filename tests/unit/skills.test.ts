@@ -6,6 +6,7 @@ import { LENSES } from "../../lib/content/schemas";
 import { poolFor } from "../../lib/daily";
 import { deal, EMPTY_FEED, indexOf, poolsAt, poolsOf } from "../../lib/feed";
 import { feedFilms } from "../../lib/films";
+import { askedToday, challengeToAsk } from "../../lib/lesson/state";
 import { ALL_ITEMS, AXES } from "../../lib/onboarding/config";
 import { recordsBefore, type Records, type Shape } from "../../lib/presence";
 import { AGAIN_AFTER, answer, axisOf, heightOf, lately, lessonItem, moved, moveToAsk, NEED, NO_LOOP, sayMove, steer, takeMove, wins, type Answers } from "../../lib/skills";
@@ -82,6 +83,15 @@ describe("two taps", () => {
     expect(heightOf(4, { 5: 1, 6: -1 }, 7)).toBe(3);
     expect(heightOf(0, { 5: -1, 6: null }, 7)).toBe(0);
   });
+});
+
+it("a lesson's challenge: asked from the next day, again after three, never once done", () => {
+  const at = (d: number) => d * 86_400_000 + 43_200_000;
+  expect(challengeToAsk({ a: { committedAt: at(10) } }, 10)).toBeNull();
+  expect(challengeToAsk({ a: { committedAt: at(10) } }, 11)).toBe("a");
+  const no = { a: { committedAt: at(10), outcome: "not-yet" as const, outcomeAt: at(11) } };
+  expect([askedToday(no, 11), challengeToAsk(no, 13), challengeToAsk(no, 14)]).toEqual([true, null, "a"]);
+  expect(challengeToAsk({ a: { ...no.a, outcome: "done" } }, 20)).toBeNull();
 });
 
 it("the reminder is a plain calendar file", () => {

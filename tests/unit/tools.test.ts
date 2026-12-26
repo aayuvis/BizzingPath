@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 import DATA from "../../data/tools/tools.json";
-import { loadFramework, loadJourneyPacks } from "../../lib/content/load";
+import { loadFramework, loadJourneyPacks, loadPath } from "../../lib/content/load";
+import { LENSES } from "../../lib/content/schemas";
 import { KEYS } from "../../lib/lesson/state";
-import { assemble, compOf, findWords, hourLine, pilesAt, pileVerdict, Tool, toolById, TOOLS, toolsFor, wordCount } from "../../lib/tools";
+import { assemble, compOf, findWords, hourLine, pilesAt, pileVerdict, SHOWN, Tool, toolById, TOOLS, toolsFor, wordCount } from "../../lib/tools";
 
 const checks = toolById("rewrite")!.checks!;
 const found = (t: string) => findWords(t, checks).map((h) => h.check.find);
@@ -15,6 +16,16 @@ describe("the tools", () => {
     for (const t of TOOLS) for (const i of t.items) expect(items.has(i), `${t.id}: ${i}`).toBe(true);
     const missing = loadFramework().items.filter((i) => i.tool && !i.id.startsWith("A") && !toolsFor(i.id).length).map((i) => `${i.id} ${i.tool}`);
     expect(missing).toEqual([]);
+  });
+  it("the page shows ten; every other one is inside an open lesson, for every country", () => {
+    expect(SHOWN).toHaveLength(10);
+    expect(SHOWN.every(Boolean)).toBe(true);
+    const journeys = loadJourneyPacks().map((p) => p.itemId);
+    for (const lens of LENSES) {
+      const open = [...loadPath(lens).map((p) => p.itemId), ...journeys];
+      const lost = TOOLS.filter((t) => !SHOWN.includes(t) && !open.some((i) => toolsFor(i).slice(0, 3).includes(t))).map((t) => t.id);
+      expect(lost, lens).toEqual([]);
+    }
   });
   it("the ones for hard days keep nothing and send you to someone who can help", () => {
     const hard = TOOLS.filter((t) => t.group === "Hard days");

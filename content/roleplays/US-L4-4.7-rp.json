@@ -1,0 +1,42 @@
+{
+  "id": "US-L4-4.7-rp",
+  "packId": "US-L4-4.7",
+  "lens": "US",
+  "level": "L4",
+  "itemId": "4.7",
+  "scene": "a coffee with a senior executive you met once. You have twenty minutes.",
+  "goal": "ask about one decision, get the part you don’t want to hear, and leave the door open.",
+  "persona": "kind, direct, looks at her watch only once.",
+  "twist": "“Everybody’s told you to do it, haven’t they?”",
+  "pass": "asks one real question. Doesn’t sell her on the decision.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "The ask",
+      "good": "One decision, twenty minutes",
+      "bands": null
+    },
+    {
+      "area": "The question",
+      "good": "“What am I not seeing?”",
+      "bands": null
+    },
+    {
+      "area": "Listening",
+      "good": "Doesn’t defend the offer",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Everyone. That’s why I’m here.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

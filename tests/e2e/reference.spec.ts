@@ -5,7 +5,7 @@ test("Get the reference: found in Speak; guess a saying, answer the small talk, 
   const bad: string[] = [];
   page.on("response", (r) => r.status() >= 400 && bad.push(r.url()));
   await page.goto("/accent");
-  await page.getByRole("navigation", { name: "Speak" }).getByRole("link", { name: "Sayings" }).click();
+  await page.getByRole("navigation", { name: "Speak" }).getByRole("link", { name: "Culture" }).click();
   const game = page.getByRole("region", { name: "What did they mean?" });
   const first = await game.getByRole("heading").textContent();
   await game.getByRole("button").first().click();
@@ -40,8 +40,7 @@ test("the reference cards: a round of twelve by keyboard and thumb, the place is
   await page.addInitScript(() => localStorage.setItem("bp_skip", "1"));
   const bad: string[] = [];
   page.on("response", (r) => r.status() >= 400 && bad.push(r.url()));
-  await page.goto("/reference");
-  await page.getByRole("link", { name: /Swipe.*12 cards/ }).click();
+  await page.goto("/reference-cards");
   const card = page.locator("section[data-now]"), at = page.getByRole("progressbar", { name: "Cards" });
   for (let i = 0; i < 12; i++) {
     await expect(at).toHaveAttribute("aria-valuenow", String(i + 1));

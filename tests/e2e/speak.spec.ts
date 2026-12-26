@@ -33,7 +33,15 @@ test("Coach: rehearsals folded by room, one opens its lesson; the old address st
   await expect(page).toHaveURL(/\/lesson\/.*at=practice/);
 });
 
-for (const [tab, deck] of [["/accent", "speak"], ["/watch", "watch"], ["/coach/rehearsals", "coach"]] as const)
+test("Watch and Coach have no cards of their own: Today and Speak do", async ({ page }) => {
+  for (const tab of ["/watch", "/coach/rehearsals", "/reference"]) {
+    await page.goto(tab);
+    await expect(page.locator("main")).toBeVisible();
+    await expect(page.getByRole("link", { name: /12 cards/ })).toHaveCount(0);
+  }
+});
+
+for (const [tab, deck] of [["/accent", "speak"]] as const)
   test(`Swipe inside ${tab}: its own twelve, and the way back`, async ({ page }) => {
     await page.goto(tab);
     await page.getByRole("link", { name: /Swipe.*12 cards/ }).click();

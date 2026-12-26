@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Check, Search, Volume2, X } from "lucide-react";
 import { Better, FastTalk } from "./SpeakPanels";
-import { SwipeDoor } from "@/components/feed/SwipeDoor";
 import { subChip, subRow } from "@/components/shell/SubNav";
 import { buttonClass } from "@/components/ui/Button";
 import { asset } from "@/lib/base";
@@ -14,7 +13,10 @@ import { speak, stopSpeaking } from "@/lib/speech/device";
 import type { Voice } from "@/lib/speech/clips";
 import { dayNumber } from "@/lib/today";
 
-const TABS = [["better", "Say it better"], ["fast", "Fast talk"], ["sayings", "Sayings"], ["talk", "Small talk"], ["sports", "Sports"], ["pop", "Pop culture"], ["avoid", "Don’t ask"]] as const;
+/** Three doors in Speak. Inside two of them, what there is to choose from. */
+const BETTER = [["better", "How it’s said here"], ["fast", "Fast talk"]] as const;
+const CULTURE_TABS = [["sayings", "Sayings"], ["talk", "Small talk"], ["sports", "Sports"], ["pop", "Pop culture"], ["avoid", "Don’t ask"]] as const;
+const TABS = [...BETTER, ...CULTURE_TABS];
 type Tab = (typeof TABS)[number][0];
 const chip = (on: boolean) => `min-h-11 rounded-control px-3.5 text-[0.92rem] font-semibold ${on ? "bg-accent text-accent-ink" : "bg-surface-muted hover:bg-line"}`;
 const STAMP: Record<Use, string> = { say: "bg-accent text-accent-ink", know: "bg-ink text-bg", skip: "bg-[#E5484D] text-white" };
@@ -31,18 +33,24 @@ export function CultureView() {
     return stopSpeaking;
   }, []);
   const [find, setFind] = useState("");
+  const go = (k: Tab) => { stopSpeaking(); setFind(""); setTab(k); };
   return (
     <>
-      <div className={subRow} role="group" aria-label="Speak">
+      <nav aria-label="Speak" className={subRow}>
         <Link href="/accent" className={subChip(false)}>Accent</Link>
-        {TABS.map(([k, name]) => <button key={k} type="button" aria-pressed={tab === k} onClick={() => { stopSpeaking(); setFind(""); setTab(k); }} className={subChip(tab === k)}>{name}</button>)}
+        {([["better", "Say it better", BETTER], ["sayings", "Culture", CULTURE_TABS]] as const).map(([k, name, list]) => {
+          const on = list.some(([x]) => x === tab);
+          return <button key={k} type="button" aria-pressed={on} onClick={() => go(k)} className={subChip(on)}>{name}</button>;
+        })}
+      </nav>
+      <div role="group" aria-label="Which part" className="no-bar -mx-5 mb-4 flex gap-5 overflow-x-auto border-b border-line px-5 lg:mx-0 lg:px-0">
+        {(BETTER.some(([x]) => x === tab) ? BETTER : CULTURE_TABS).map(([k, name]) => <button key={k} type="button" aria-pressed={tab === k} onClick={() => go(k)} className={`-mb-px min-h-11 shrink-0 border-b-[3px] font-semibold ${tab === k ? "border-accent" : "border-transparent text-ink-muted hover:text-ink"}`}>{name}</button>)}
       </div>
       <label className="mb-3 flex min-h-14 items-center gap-3 rounded-card bg-surface px-4 focus-within:outline-2 focus-within:outline-accent">
         <Search size={20} aria-hidden className="shrink-0 text-accent" />
         <input type="search" value={find} onChange={(e) => setFind(e.target.value)} placeholder="Heard something? Look it up" aria-label="Look something up" className="min-w-0 flex-1 bg-transparent text-[1.05rem] !outline-none placeholder:text-ink-muted" />
       </label>
       {find.trim().length > 1 ? <Found q={find} /> : <>
-      {tab !== "better" && tab !== "fast" && <SwipeDoor href="/reference-cards" line="Guess it, flip it, push it." photos={["/art/culture-movies.webp", "/art/culture-football.webp", "/art/culture-days.webp"]} className="mb-5" />}
       {tab === "better" ? <Better /> : tab === "fast" ? <FastTalk /> : tab === "sayings" ? <Sayings /> : tab === "talk" ? <Talk /> : tab === "sports" ? <Sports /> : tab === "pop" ? <Pop /> : <Avoid />}
       </>}
     </>

@@ -98,6 +98,10 @@ SCENES = {
     'H2': 'A Chinese American woman at her desk in Seattle rain light with a cup of tea gone cold, looking across the office at a glowing meeting room where others are sitting.',
     'H3': 'Two men, a slim Latino man and a big bearded white man, jogging slowly side by side by a grey lake in pouring rain, nobody else there, both laughing.',
     'H4': 'At a sunny backyard barbecue a Colombian woman of about thirty-eight speaks with energy, her husband beside her with his lips pressed shut and proud eyes.',
+    'H7': "Two interviewers, a white American man and a Japanese woman, side by side at a plain table, each writing on their own sheet of paper without looking at the other's, an empty chair in front of them, soft window light.",
+    'H8': "A Black American woman manager and a white American man in his thirties sitting at the same side of a small table in a quiet private room, serious and kind, her hand resting on one sheet of paper, late afternoon light.",
+    'H9': "A man in rolled-up shirtsleeves standing by an office coffee counter holding a mug, six colleagues of different ages standing close around him asking questions, honest faces, morning light.",
+    'H10': "An Iranian American woman at a kitchen table at night reading the last page of a thick letter with a pen in her hand, a cup of tea, one warm lamp.",
     'H5': "A serious tall German man with glasses standing at a colleague's desk pointing at his own expressionless face, the young woman looking up, starting to laugh.",
     'H6': 'Night outside a party venue in winter, an older woman helping a younger woman into her coat, their breath visible, street lamp, quiet solidarity.',
 }

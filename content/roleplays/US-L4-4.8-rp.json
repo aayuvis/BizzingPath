@@ -1,0 +1,42 @@
+{
+  "id": "US-L4-4.8-rp",
+  "packId": "US-L4-4.8",
+  "lens": "US",
+  "level": "L4",
+  "itemId": "4.8",
+  "scene": "lunch with eight people from the night shift. Your title made everyone put on a clean shirt.",
+  "goal": "get one honest answer, make one small promise, and don’t fix anything on the spot.",
+  "persona": "polite, careful, waiting for the speech.",
+  "twist": "“With respect, the last one asked us that too.”",
+  "pass": "no speech. Real questions, one promise, one date.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "The question",
+      "good": "One that can’t be answered with “fine”",
+      "bands": null
+    },
+    {
+      "area": "Listening",
+      "good": "Writes it down, doesn’t explain",
+      "bands": null
+    },
+    {
+      "area": "The promise",
+      "good": "One, small, with a day",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“What happened to what you told him? Let’s start there.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

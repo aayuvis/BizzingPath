@@ -1,0 +1,42 @@
+{
+  "id": "US-L4-4.9-rp",
+  "packId": "US-L4-4.9",
+  "lens": "US",
+  "level": "L4",
+  "itemId": "4.9",
+  "scene": "a private talk, agreed with HR, who is in the room. Her role ends in March.",
+  "goal": "say it in two sentences, give the reason, and say what happens next.",
+  "persona": "twenty years here. Quiet, then not quiet.",
+  "twist": "“Did you even fight for us?”",
+  "pass": "small words. No hiding behind the company, no talk about his own feelings.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Plain",
+      "good": "Said in the first two sentences",
+      "bands": null
+    },
+    {
+      "area": "Why",
+      "good": "One honest reason",
+      "bands": null
+    },
+    {
+      "area": "Next",
+      "good": "What she gets, who helps, and by when",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I did what I could, and it wasn’t enough. I’m sorry. Here’s who will help you from today.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

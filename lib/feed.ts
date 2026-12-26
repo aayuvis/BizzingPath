@@ -52,7 +52,7 @@ const LATER: Pool[] = ["film", "pair", "word", "quiz", "us", "ear", "echo", "say
 export const REF: Pool[] = ["ref", "avoid", "office", "sport", "flip", "push", "finish", "chat", "avoid", "ref", "sport", "flip"];
 /** The rounds of the other tabs: the same screen and twelve cards, about one thing. */
 export const DECKS = {
-  speak: { key: "bp_speak", out: "/accent", plan: ["better", "word", "fast", "office", "ear", "better", "chat", "word", "fast", "push", "better", "flip"] },
+  speak: { key: "bp_speak", out: "/accent", plan: ["better", "word", "fast", "office", "ear", "avoid", "chat", "word", "sport", "push", "better", "ref"] },
   watch: { key: "bp_clips", out: "/watch", plan: ["clip", "ask", "clip", "ask", "clip", "ask", "clip", "ask", "clip", "ask", "clip", "ask"] },
   coach: { key: "bp_replies", out: "/coach/rehearsals", plan: ["act", "pair", "echo", "quiz", "act", "pair", "line", "quiz", "pair", "echo", "act", "quiz"] },
 } as const satisfies Record<string, { key: string; out: string; plan: readonly Pool[] }>;

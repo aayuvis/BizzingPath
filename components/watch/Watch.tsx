@@ -1,7 +1,5 @@
 "use client";
 /** The films' home: one big film to play now, then a row for each chapter. */
-import { UsedIt } from "./UsedIt";
-import { SwipeDoor } from "@/components/feed/SwipeDoor";
 import { useEffect, useRef, useState } from "react";
 import { Check, Play } from "lucide-react";
 import type { ToonInfo } from "@/lib/feed";
@@ -44,7 +42,6 @@ export function Watch({ films, toons = [], load, src, poster, seen = [], onSeen,
       <nav aria-label="Topics" className="no-bar sticky top-0 z-10 flex gap-2 overflow-x-auto bg-bg/95 px-5 py-3 lg:px-14">
         {[...(toons.length ? [TOONS] : []), ...chapters].map((c) => <button key={c} type="button" onClick={() => document.getElementById(slug(c))?.scrollIntoView({ behavior: "smooth" })} className="min-h-11 shrink-0 rounded-control bg-surface-muted px-4 text-[0.95rem] font-semibold">{c}</button>)}
       </nav>
-      {onToon && <div className="flex flex-col gap-3 px-5 pt-3 lg:px-14"><UsedIt films={films} /><SwipeDoor href="/swipe/watch" line="Short clips. One question each." photos={["/art/photo-l3-sm.webp", "/art/photo-l1-sm.webp", "/art/photo-today-sm.webp"]} /></div>}
       {toons.length > 0 && <Toons key={toon} toons={toons} first={toon} seen={seenToons} onSeen={onToon} lesson={lesson} />}
       {chapters.map((c) => (
         <section key={c} id={slug(c)} aria-label={c} className="scroll-mt-14 pt-7">

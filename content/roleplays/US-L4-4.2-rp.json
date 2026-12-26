@@ -1,0 +1,42 @@
+{
+  "id": "US-L4-4.2-rp",
+  "packId": "US-L4-4.2",
+  "lens": "US",
+  "level": "L4",
+  "itemId": "4.2",
+  "scene": "your quarterly review. You’re four points below plan. The CFO has read everything.",
+  "goal": "say the headline and two drivers, then offer the number you don’t like.",
+  "persona": "fast, fair, allergic to adjectives.",
+  "twist": "“You told me the same thing in March.”",
+  "pass": "no weather, no pipeline speech. Owns March, then says what’s different.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Headline",
+      "good": "The number and two reasons in one breath",
+      "bands": null
+    },
+    {
+      "area": "Level",
+      "good": "Answers what was asked, at the depth it was asked",
+      "bands": null
+    },
+    {
+      "area": "The weak one",
+      "good": "Offered before it’s found",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I did, and I was wrong about price. This time it’s in the contracts.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

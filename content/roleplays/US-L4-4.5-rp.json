@@ -1,0 +1,42 @@
+{
+  "id": "US-L4-4.5-rp",
+  "packId": "US-L4-4.5",
+  "lens": "US",
+  "level": "L4",
+  "itemId": "4.5",
+  "scene": "a partner wants your product for the whole region. They’ve asked for your price.",
+  "goal": "say the number with a reason, hold the silence, and trade once.",
+  "persona": "charming, prepared, in no hurry at all.",
+  "twist": "“Your competitor’s at one point nine.”",
+  "pass": "doesn’t drop. Gives nothing without an “if”.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "The number",
+      "good": "Said once, with a reason",
+      "bands": null
+    },
+    {
+      "area": "The quiet",
+      "good": "At least five seconds, no rescue",
+      "bands": null
+    },
+    {
+      "area": "The trade",
+      "good": "One “if”, with something real on both sides",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“They may be. Ask them what the training costs.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

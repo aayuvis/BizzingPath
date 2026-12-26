@@ -39,6 +39,8 @@ export type Tool = z.infer<typeof Tool>;
 
 export const TOOLS = DATA as Tool[];
 export const GROUPS = Tool.shape.group.options;
+/** The ones worth having without a lesson: what the Tools page shows. Each of the others is inside the lessons in its `items` (the owner, 26 Dec 2026). */
+export const SHOWN = ["decoder", "feedback", "rewrite", "one-on-one", "brag", "comp", "negotiate", "first-warning", "incident", "ten-days"].map((id) => TOOLS.find((t) => t.id === id)!);
 export const toolById = (id: string) => TOOLS.find((t) => t.id === id);
 
 /** The tools for a lesson: the one made for it first. */

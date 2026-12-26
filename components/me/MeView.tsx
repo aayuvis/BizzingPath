@@ -7,11 +7,10 @@ import { CheckCard } from "@/components/check/CheckCard";
 import { PresencePanel } from "@/components/presence/PresenceMap";
 import { Card } from "@/components/shell/Page";
 import { NoteCard } from "@/components/founders/NotesView";
-import { buttonClass, Stat } from "@/components/ui/Button";
+import { buttonClass } from "@/components/ui/Button";
 import { eraseAll, togglePhrase, useKey, type SavedPhrase } from "@/lib/lesson/state";
-import { useEvidence, useProfile } from "@/lib/profile";
+import { useProfile } from "@/lib/profile";
 import { NO_LOOP, wins, type Loop } from "@/lib/skills";
-import { dayNumber } from "@/lib/today";
 import { plain, speak } from "@/lib/speech/device";
 import { usePath } from "@/lib/usePath";
 import { LensPicker } from "./LensPicker";
@@ -29,17 +28,6 @@ function Used() {
   );
 }
 
-function Stats({ items }: { items: string[] }) {
-  const ev = useEvidence(), act = useKey<Record<string, number>>("bp_activity", {}) ?? {}, day = dayNumber();
-  return (
-    <div className="grid grid-cols-3 gap-3">
-      <Stat value={items.filter((i) => ev[i]?.learned).length} unit={`/${items.length}`} label="Lessons" />
-      <Stat value={items.filter((i) => ev[i]?.applied).length} label="Applied" />
-      <Stat value={Math.round(Array.from({ length: 7 }, (_, i) => act[day - i] ?? 0).reduce((a, b) => a + b, 0) / 60)} unit="min" label="7 days" />
-    </div>
-  );
-}
-
 export function MeView() {
   const s = usePath();
   const profile = useProfile();
@@ -49,7 +37,6 @@ export function MeView() {
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:items-start">
       <div className="flex min-w-0 flex-col gap-4">
         <PresencePanel items={s.ready ? s.path.map((p) => p.itemId) : []} />
-        <Stats items={s.ready ? s.path.map((p) => p.itemId) : []} />
         <CheckCard />
         {profile && <Link href="/start" className={buttonClass("secondary", "w-full")}>Redo my start</Link>}
       </div>

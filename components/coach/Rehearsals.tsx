@@ -2,7 +2,6 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { Inline } from "@/components/content/Inline";
-import { SwipeDoor } from "@/components/feed/SwipeDoor";
 import { ButtonLink } from "@/components/ui/Button";
 import { ROOMS } from "@/lib/rehearsals";
 import { usePath } from "@/lib/usePath";
@@ -15,13 +14,12 @@ export function Rehearsals({ photo }: { photo: React.ReactNode }) {
   const rooms = ROOMS.map((r) => ({ name: r.name, list: all.filter((p) => r.items.includes(p.itemId)) })).filter((r) => r.list.length);
   return (
     <>
-      <div className="mb-8 grid gap-3 lg:grid-cols-2">
+      <div className="mb-8">
         <section className="relative isolate flex min-h-[280px] flex-col justify-end overflow-hidden rounded-[26px] bg-surface p-5 lg:p-7">
           {photo}
           <h2 className="mb-4 text-[2.3rem] lg:text-[2.8rem]">Run tonight’s rehearsal</h2>
           <ButtonLink href="/session/evening" className="w-full sm:w-auto sm:self-start">Start</ButtonLink>
         </section>
-        <SwipeDoor href="/swipe/coach" line="They say this. What do you say?" photos={["/art/face-m2.webp", "/art/face-f3.webp", "/art/face-m4.webp"]} />
       </div>
       <h2 className="mb-3 text-[1.7rem]">Pick a room</h2>
       <div className="grid items-start gap-2 lg:grid-cols-2">

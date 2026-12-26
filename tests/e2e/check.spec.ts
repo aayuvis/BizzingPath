@@ -13,7 +13,8 @@ const seed = (page: Page, data: Record<string, unknown>) => page.addInitScript((
 const taps = (n: (i: number) => number) => Object.fromEntries(ASKS.map((x, i) => [x.key, n(i)]));
 
 test("the full check: optional, stops half way and carries on, then shows every skill and puts lessons on the path", async ({ page }) => {
-  await seed(page, { bp_profile: PROFILE });
+  await page.goto("/me"); // nobody is asked for it before day 21
+  await seed(page, { bp_profile: PROFILE, bp_feed: { seen: [], missed: {}, days: Object.fromEntries(Array.from({ length: 21 }, (_, i) => [20000 + i, { rounds: [[]], marks: {}, at: 12 }])) } });
   await page.goto("/me");
   await expect(page.getByText("You don’t have to.")).toBeVisible();
   await page.getByRole("link", { name: "Take the full check" }).click();

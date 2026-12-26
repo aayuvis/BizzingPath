@@ -30,7 +30,7 @@ import {
 
 import { JOURNEYS, JOURNEY_LESSONS } from "../lib/journeys";
 
-const JOURNEY_DOCS = ["moved", "grew", "life", "ai"];
+const JOURNEY_DOCS = ["moved", "grew", "life", "ai", "calls"];
 const ROOT = join(__dirname, "..");
 const DOCS = join(ROOT, "docs");
 const OUT = join(ROOT, "content");

@@ -3432,5 +3432,117 @@
     "title": "Be the same person in every room",
     "flags": [],
     "warnings": 0
+  },
+  {
+    "id": "US-L4-4.1",
+    "lens": "US",
+    "level": "L4",
+    "itemId": "4.1",
+    "title": "Own the stage",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "US-L4-4.2",
+    "lens": "US",
+    "level": "L4",
+    "itemId": "4.2",
+    "title": "Know your numbers at driver level",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "US-L4-4.3",
+    "lens": "US",
+    "level": "L4",
+    "itemId": "4.3",
+    "title": "Bring the bad news first",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "US-L4-4.4",
+    "lens": "US",
+    "level": "L4",
+    "itemId": "4.4",
+    "title": "Win the board before the meeting",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "US-L4-4.5",
+    "lens": "US",
+    "level": "L4",
+    "itemId": "4.5",
+    "title": "Hold aces up your sleeve",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "US-L4-4.6",
+    "lens": "US",
+    "level": "L4",
+    "itemId": "4.6",
+    "title": "Push hard, stay warm",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "US-L4-4.7",
+    "lens": "US",
+    "level": "L4",
+    "itemId": "4.7",
+    "title": "Keep your nine gems",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "US-L4-4.8",
+    "lens": "US",
+    "level": "L4",
+    "itemId": "4.8",
+    "title": "Make the company follow you",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "US-L4-4.9",
+    "lens": "US",
+    "level": "L4",
+    "itemId": "4.9",
+    "title": "Make tough choices fast",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "US-L4-4.10",
+    "lens": "US",
+    "level": "L4",
+    "itemId": "4.10",
+    "title": "Spend like a miser, invest like an owner",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "US-L4-4.11",
+    "lens": "US",
+    "level": "L4",
+    "itemId": "4.11",
+    "title": "Play three moves ahead",
+    "flags": [],
+    "warnings": 0
+  },
+  {
+    "id": "US-L4-4.12",
+    "lens": "US",
+    "level": "L4",
+    "itemId": "4.12",
+    "title": "Make a mark",
+    "flags": [
+      "legal_review"
+    ],
+    "warnings": 0
   }
 ]

@@ -1,0 +1,42 @@
+{
+  "id": "US-L4-4.1-rp",
+  "packId": "US-L4-4.1",
+  "lens": "US",
+  "level": "L4",
+  "itemId": "4.1",
+  "scene": "an all-hands meeting with two hundred people, half of them on a screen. You have three minutes, then questions.",
+  "goal": "one person, one number, one ask. Then answer an angry question.",
+  "persona": "a room that likes you and has stopped expecting to learn anything.",
+  "twist": "“You said that last year. Then you cut twelve people.”",
+  "pass": "doesn’t defend last year with a speech. Says what is known, what isn’t and the date.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "The three",
+      "good": "One story, one number, one ask, in three minutes",
+      "bands": null
+    },
+    {
+      "area": "Plain",
+      "good": "No slogans, no sports",
+      "bands": null
+    },
+    {
+      "area": "The question",
+      "good": "Said back fairly, answered in two sentences",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“I did, and it hurt people. Here’s what I know today. On the 15th you’ll know the rest.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

@@ -107,16 +107,16 @@ test("someone who grew up here: the United States lessons, and nothing that assu
     await page.locator("main ul li button").first().click();
     await tap("Continue");
   }
-  await expect(page.getByText("43 lessons on your path")).toBeVisible();
-  await expect(page.getByText(/Open now: .* and the .* level\. The Executive level is being written/)).toBeVisible();
+  await expect(page.getByText("53 lessons on your path")).toBeVisible();
+  await expect(page.getByText(/is being written/)).toHaveCount(0);
   const starts = page.getByRole("group", { name: "Where your lessons start" }).getByRole("button");
-  await expect(starts).toHaveText(["Level 0", "Level 1", "Level 2", "Level 3"]);
+  await expect(starts).toHaveText(["Level 0", "Level 1", "Level 2", "Level 3", "Level 4"]);
   await expect(starts.nth(3)).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("link", { name: "See my day first" }).click();
   await page.waitForURL(/\/today/);
   await expect(page.getByRole("heading", { name: "Your six skills" })).toBeVisible();
   await page.goto("/path");
-  await expect(page.getByText("0 of 10 done")).toHaveCount(2);
+  await expect(page.getByText("0 of 10 done")).toHaveCount(3);
   await expect(page.getByText("0 of 12 done")).toBeVisible();
   await expect(page.getByText("0 of 11 done")).toBeVisible();
   await expect(page.getByText(/0 of 0/)).toHaveCount(0);

@@ -1,0 +1,328 @@
+{
+  "id": "US-L4-4.12",
+  "lens": "US",
+  "level": "L4",
+  "itemId": "4.12",
+  "title": "Make a mark",
+  "meta": {
+    "extra": {},
+    "level": "4 Executive",
+    "item": "4.12 Make a mark",
+    "itemLabel": "Law",
+    "time": "12 minutes + role-play",
+    "lens": "United States",
+    "unlocks": "Negotiate your own executive package role-play; Package checklist",
+    "score": "A successor named and trained; credit given away; your own package read by your own attorney before you sign"
+  },
+  "hook": {
+    "quote": "At your goodbye party they’ll say you hit your numbers. Then somebody will tell a story about you, and you won’t get to pick which one. Two years later nobody remembers the numbers. They’re still telling the story.",
+    "prompt": "If you left tomorrow, who’d do your job?",
+    "buttons": [
+      "A name comes to mind",
+      "Two names, neither ready",
+      "They’d have to hire",
+      "I’d rather not think about it"
+    ]
+  },
+  "cards": [
+    {
+      "id": "US-L4-4.12-c1",
+      "n": 1,
+      "label": "Card 1: You’re remembered by who you raised.",
+      "title": "You’re remembered by who you raised.",
+      "body": [
+        "Not the logo, not the reorganization. Somewhere there’s a person who’ll say, “She gave me my first shot.” How many of those do you have?"
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L4-4.12-c2",
+      "n": 2,
+      "label": "Card 2: Name the next one.",
+      "title": "Name the next one.",
+      "body": [
+        "If nobody can do your job, you’re not important. You’re stuck. Pick two people. Give each of them a piece of it now, while you’re there to catch it when it wobbles."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L4-4.12-c3",
+      "n": 3,
+      "label": "Card 3: They watch who gets promoted.",
+      "title": "They watch who gets promoted.",
+      "body": [
+        "You can put anything you like on the wall. Then you promote the guy who delivers and makes people cry, and everybody updates the wall in their heads."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L4-4.12-c4",
+      "n": 4,
+      "label": "Card 4: Look at who’s ready but doesn’t look like you.",
+      "title": "Look at who’s ready but doesn’t look like you.",
+      "body": [
+        "You see yourself in a young guy with your old haircut, and you call it potential. Write down what people did, then look at the names again. Someone’s been doing the job for two years, and nobody noticed."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L4-4.12-c5",
+      "n": 5,
+      "label": "Card 5: Your own deal: read it on a good day.",
+      "title": "Your own deal: read it on a good day.",
+      "body": [
+        "When you’re offered the big job, everybody’s in love. That’s when to ask what happens if they change their minds, or if the company is sold. Go through the Package checklist. It’s a business question, and serious people ask it."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    },
+    {
+      "id": "US-L4-4.12-c6",
+      "n": 6,
+      "label": "Card 6: Get your own attorney.",
+      "title": "Get your own attorney.",
+      "body": [
+        "Not the company’s. An hour with an employment attorney, and with a tax adviser for the stock. It’s the cheapest hour of the deal. This lesson is not legal or tax advice."
+      ],
+      "bullets": [],
+      "whatToDo": null,
+      "table": null
+    }
+  ],
+  "compare": {
+    "kind": "told",
+    "columns": [
+      "What you’re told",
+      "What works"
+    ],
+    "rows": [
+      [
+        "Be irreplaceable",
+        "Train two people to replace you"
+      ],
+      [
+        "Promote the top performer",
+        "Promote someone others would follow"
+      ],
+      [
+        "Trust your eye for talent",
+        "Write down what they did"
+      ],
+      [
+        "Don’t spoil the moment with questions",
+        "Ask while they still love you"
+      ]
+    ]
+  },
+  "phrasesHeading": "Phrase bank",
+  "phrases": [
+    {
+      "text": "If I left tomorrow, it’d be Andrea. Let’s get her ready.",
+      "note": null
+    },
+    {
+      "text": "That was her idea. She should present it.",
+      "note": null
+    },
+    {
+      "text": "I’m thrilled. I’d like a week, and my attorney will read it.",
+      "note": null
+    },
+    {
+      "text": "What happens if the company’s sold?",
+      "note": null
+    },
+    {
+      "text": "What did the bonus really pay, the last two years?",
+      "note": null
+    },
+    {
+      "text": "Who have we missed?",
+      "note": null
+    }
+  ],
+  "beforeAfter": [
+    {
+      "before": "“Nobody else can run this account.”",
+      "after": "“Andrea’s running it from Monday. I’m in the back row.”",
+      "note": null
+    },
+    {
+      "before": "“He reminds me of me at that age.”",
+      "after": "“Here’s what she’s done in the last two years.”",
+      "note": null
+    },
+    {
+      "before": "Signs in the lobby, because it’s a great offer.",
+      "after": "“I’m thrilled. Give me a week.”",
+      "note": null
+    },
+    {
+      "before": "“I built this.”",
+      "after": "“They built it. I got them the money.”",
+      "note": null
+    }
+  ],
+  "story": {
+    "title": "Jim and the woman in the back row",
+    "body": [
+      "Jim had been president for nine years in Hartford, and he couldn’t retire, because nobody else could do the job. He said so often, with a sigh, and he enjoyed it. One Friday the chairman asked him to name three people who could take over. Jim named one, and he’d left in March. On Monday Jim looked around his own meeting. In the back row there was a woman named Andrea, who’d been writing the answers down for four years and passing them to men in the front row. He’d thanked the men. “Andrea,” he said, “what do you think?” It took a while for everyone to turn around. He gave her the hardest account and sat in the back row himself, which nearly killed him. She did two things differently. One of them was better. When he left, eighteen months later, there was a cake and a speech about the numbers. Andrea said only one sentence. “He moved,” she said. Jim’s wife says he’s still not over it."
+    ],
+    "lesson": "your numbers go in a drawer. Your people go on.",
+    "founderNote": null,
+    "composite": true,
+    "videoUrl": null
+  },
+  "quiz": [
+    {
+      "id": "US-L4-4.12-q1",
+      "kind": "mcq",
+      "question": "Nobody else can do your job. What does that say?",
+      "options": [
+        "You haven’t trained anyone",
+        "You’re very hard to replace, and they know it"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "US-L4-4.12-q2",
+      "kind": "mcq",
+      "question": "Your best seller makes people cry. Do you promote him?",
+      "options": [
+        "Yes, the numbers speak for themselves",
+        "No, and you tell him why",
+        "Yes, with a coach"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "US-L4-4.12-q3",
+      "kind": "mcq",
+      "question": "You say a young man “reminds you of yourself”. What do you do next?",
+      "options": [
+        "Give him a chance, because someone once did that for you",
+        "Write down what each of them has done, then look again"
+      ],
+      "answerIndex": 1,
+      "why": null
+    },
+    {
+      "id": "US-L4-4.12-q4",
+      "kind": "mcq",
+      "question": "You’re offered the big job, and the letter’s in front of you. What now?",
+      "options": [
+        "“I’m thrilled. I’d like a week.”",
+        "Sign, so that they don’t change their minds",
+        "Ask the company’s lawyer to explain it"
+      ],
+      "answerIndex": 0,
+      "why": null
+    },
+    {
+      "id": "US-L4-4.12-q5",
+      "kind": "mcq",
+      "question": "When do you ask what happens if it goes wrong?",
+      "options": [
+        "Once you’ve started, when they know you better",
+        "Before you sign"
+      ],
+      "answerIndex": 1,
+      "why": null
+    }
+  ],
+  "roleplay": {
+    "id": "US-L4-4.12-rp",
+    "packId": "US-L4-4.12",
+    "lens": "US",
+    "level": "L4",
+    "itemId": "4.12",
+    "scene": "the offer for a president’s job. You’re on the phone with the chairman, who wants a yes today.",
+    "goal": "sound thrilled, ask two hard questions, and get a week.",
+    "persona": "warm, rushed, surprised that you’re asking.",
+    "twist": "“You sound like you’re already planning to leave.”",
+    "pass": "stays warm. Asks anyway. Doesn’t sign today.",
+    "openingLine": null,
+    "branches": [],
+    "feedbackTemplates": null,
+    "rubric": [
+      {
+        "area": "Warm",
+        "good": "He knows you want it",
+        "bands": null
+      },
+      {
+        "area": "The questions",
+        "good": "What if you’re sold? What if you change your mind?",
+        "bands": null
+      },
+      {
+        "area": "The week",
+        "good": "Asked for, and got",
+        "bands": null
+      },
+      {
+        "area": "Twist",
+        "good": "“I’m planning to stay. That’s why I’d like to understand it now.”",
+        "bands": null
+      }
+    ],
+    "rubricColumns": [
+      "Score area",
+      "What good looks like"
+    ],
+    "extra": {}
+  },
+  "drill": null,
+  "dailyDrillsHeading": "Daily drills",
+  "dailyDrills": [
+    "Write the two names who could do your job. Next to each: what’s missing?",
+    "Give one person the credit, in the room, for something they did.",
+    "Hand over one thing that only you do."
+  ],
+  "assignment": {
+    "heading": "This week’s assignment",
+    "text": [
+      "Give one of your two names a real piece of your job, this week, and sit in the back row."
+    ]
+  },
+  "checkpoint": {
+    "kind": "self-rating",
+    "question": "Would they be fine without you?",
+    "scale": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "scaleFromContent": false,
+    "proof": "you were away for a week, and nobody called.",
+    "note": null
+  },
+  "privateScreens": false,
+  "gaps": [],
+  "unparsed": [],
+  "source": {
+    "file": "docs/lessons/US/US-L4.md",
+    "headingLine": 1327,
+    "heading": "Lesson 4.12: Make a mark",
+    "v1Number": null
+  },
+  "flags": [
+    {
+      "kind": "legal_review",
+      "reason": "item 4.12 (whole item under review)"
+    }
+  ]
+}

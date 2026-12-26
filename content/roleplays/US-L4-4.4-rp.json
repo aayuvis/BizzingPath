@@ -1,0 +1,42 @@
+{
+  "id": "US-L4-4.4-rp",
+  "packId": "US-L4-4.4",
+  "lens": "US",
+  "level": "L4",
+  "itemId": "4.4",
+  "scene": "a call with a director, five days before the vote. He turned down your last idea.",
+  "goal": "tell him the ask, find out what would make him say no, and write it down.",
+  "persona": "seventy, dry, has seen three of your kind come and go.",
+  "twist": "“Your predecessor asked for the same thing.”",
+  "pass": "doesn’t sell. Asks, listens and comes back with an answer.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "The ask",
+      "good": "One sentence, with the number",
+      "bands": null
+    },
+    {
+      "area": "The question",
+      "good": "“What would make you say no?” and then quiet",
+      "bands": null
+    },
+    {
+      "area": "Listening",
+      "good": "Says his worry back so that he agrees with it",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“He did. What did you wish he’d told you?”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

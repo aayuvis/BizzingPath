@@ -1,0 +1,42 @@
+{
+  "id": "US-L4-4.6-rp",
+  "packId": "US-L4-4.6",
+  "lens": "US",
+  "level": "L4",
+  "itemId": "4.6",
+  "scene": "a leadership meeting. A peer blocks your plan for one shared price list. Everybody’s watching.",
+  "goal": "hold your sentence three times, answer one real worry, and agree on the next step.",
+  "persona": "popular, polite, has outlasted four plans like yours.",
+  "twist": "“I just don’t think you understand my customers.”",
+  "pass": "no heat, no hallway. Same sentence, same voice.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "The sentence",
+      "good": "Three times, same words",
+      "bands": null
+    },
+    {
+      "area": "The warmth",
+      "good": "Her worry said back, and taken seriously",
+      "bands": null
+    },
+    {
+      "area": "The trade",
+      "good": "Moves on how, not on what",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“Maybe not. Tell me about the top twenty. And we still need one list by June.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}

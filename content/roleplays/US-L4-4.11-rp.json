@@ -1,0 +1,42 @@
+{
+  "id": "US-L4-4.11-rp",
+  "packId": "US-L4-4.11",
+  "lens": "US",
+  "level": "L4",
+  "itemId": "4.11",
+  "scene": "a strategy review with your CEO. She’s bored of slides about your own company.",
+  "goal": "say what’s changed outside, two ways the year could go, and one move.",
+  "persona": "sharp, impatient, reads three newspapers.",
+  "twist": "“What are you hoping I won’t ask about?”",
+  "pass": "talks about the world, not the org chart. One move, and why now.",
+  "openingLine": null,
+  "branches": [],
+  "feedbackTemplates": null,
+  "rubric": [
+    {
+      "area": "Outside",
+      "good": "Three real things, with names",
+      "bands": null
+    },
+    {
+      "area": "Two futures",
+      "good": "Both believable",
+      "bands": null
+    },
+    {
+      "area": "One move",
+      "good": "Helps either way, starts this month",
+      "bands": null
+    },
+    {
+      "area": "Twist",
+      "good": "“The two-day door. We saw it late. Here’s what we’re doing.”",
+      "bands": null
+    }
+  ],
+  "rubricColumns": [
+    "Score area",
+    "What good looks like"
+  ],
+  "extra": {}
+}
