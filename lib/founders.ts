@@ -8,6 +8,8 @@ export interface FounderNote {
   id: string;
   title: string;
   quote: string[];
+  /** Which paragraph stands on a card by itself. The first, unless said. */
+  lead?: number;
   tryThis: string;
   item?: string;
   href?: { to: string; label: string };
@@ -37,6 +39,7 @@ export const FOUNDERS: Founder[] = [
     notes: [
       {
         id: "who-its-for",
+        lead: 2,
         title: "Who is Uprooters Club for?",
         quote: ["Uprooters Club is for anyone who has uprooted their life and replanted it elsewhere.", "It could be from one geography to the other. It could be from an international location to the US. It could be from one level of your work to another, or from one industry to the other. It’s all about taking bold risks, but finding yourself in an uncomfortable situation.", "I’ve uprooted myself almost every other year, be it geographically, be it in terms of levels, be it industry, and replanted. And I could have used a friend.", "That’s what Uprooters Club is. It’s a friend for people who love to uproot and replant themselves."],
         tryThis: "What did you uproot last: a country, a level, an industry? Think of the talk it’s about to bring you, and practice that one first.",
@@ -44,6 +47,7 @@ export const FOUNDERS: Founder[] = [
       },
       {
         id: "feed-your-learning-soul",
+        lead: 2,
         title: "Feed your learning soul",
         quote: ["In today’s information-packed, busy and uncertain world, we as professionals often forget to feed our learning soul.", "Working the mind is the same as working the body. Daily habits show small improvements in a short time. Stacked over a month, three months and a year, they give significant gains.", "Micro information that gives you a kick, but compounds through repetition. Five minutes a day, over 200 days."],
         tryThis: "Pick one five-minute slot you already have: the coffee, the train, the parking lot. Use the same one tomorrow.",
@@ -58,6 +62,7 @@ export const FOUNDERS: Founder[] = [
       },
       {
         id: "outcome-first",
+        lead: 1,
         title: "Germans want the process. Americans want the outcome.",
         quote: ["The Germans want you to take them through the entire process first. They want to build trust before they come to the outcome.", "Americans want you to come to the point. They want the outcome first."],
         tryThis: "In your next update, say the last line of your story first. Then stop.",
@@ -174,4 +179,4 @@ export const FOUNDERS: Founder[] = [
   },
 ];
 
-export const NOTES = FOUNDERS.flatMap((f) => f.notes.map((n) => ({ ...n, by: f.name })));
+export const NOTES = FOUNDERS.flatMap((f) => f.notes.map((n) => ({ ...n, by: f.name, role: f.role, photo: f.photo, short: n.quote[n.lead ?? 0] })));

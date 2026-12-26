@@ -460,16 +460,31 @@ function Story({ card, kept, onMark, onNext }: P<"story">) {
   );
 }
 
+/** A founder's own words, with their face. The whole note is one tap away. */
 function Note({ card, onMark, onNext }: P<"note">) {
+  const done = () => onMark(2);
   return (
-    <div className={`flex h-full flex-col bg-ink px-6 pb-6 text-night ${top}`}>
-      <p className="tag !text-night">Founder’s note · {card.by}</p>
-      <div className="no-bar my-auto min-h-0 overflow-y-auto py-4">
-        <h2 className="text-[1.6rem]">{card.title}</h2>
-        <blockquote className={`mt-4 font-display font-bold leading-[1.02] ${card.quote.length > 180 ? "text-[1.8rem]" : "text-[2.4rem]"}`}>“{card.quote}”</blockquote>
-        <p className="mt-6 border-t-2 border-night pt-4 text-[1.1rem] font-semibold leading-snug">{card.tryThis}</p>
+    <div className="flex h-full flex-col justify-end px-6 pb-6">
+      {card.art && (
+        <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[56%]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={asset(card.art.replace(".webp", "-lg.webp"))} alt="" className="h-full w-full object-cover object-[50%_30%]" />
+          <span className="absolute inset-0 bg-gradient-to-t from-bg to-transparent to-50%" />
+        </div>
+      )}
+      <div className="no-bar min-h-0 overflow-y-auto">
+        <p className="font-display text-[1.5rem] font-bold uppercase leading-none text-accent">{card.by}</p>
+        <p className="mt-1 text-[0.95rem] text-ink-muted">{card.role} and founder</p>
+        <blockquote className={`mt-4 font-display font-bold leading-[1.06] ${card.quote.length > 150 ? "text-[1.6rem]" : card.quote.length > 90 ? "text-[1.9rem]" : "text-[2.3rem]"}`}>“{card.quote}”</blockquote>
+        <p className="mt-4 text-[1.05rem] leading-snug"><b className="text-accent">Try this. </b>{card.tryThis}</p>
       </div>
-      <Next onNext={() => { onMark(2); onNext(); }} dark />
+      <div className="mt-4 flex flex-col gap-3">
+        {card.to && <Link href={card.to.to} onClick={done} className="flex min-h-14 items-center justify-center rounded-card bg-surface px-4 py-2 text-center font-semibold leading-tight">{card.to.label}</Link>}
+        <div className="grid grid-cols-2 gap-3">
+          <Link href={`/notes#${card.noteId}`} onClick={done} className="grid min-h-16 place-items-center rounded-card bg-surface-muted px-2 text-center font-semibold leading-tight">The whole story</Link>
+          <Next onNext={() => { done(); onNext(); }} />
+        </div>
+      </div>
     </div>
   );
 }

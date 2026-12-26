@@ -95,6 +95,10 @@ export function steer(log: Answers, now: Shape, height: number, want: Want = {})
       if (c && lessonItem(c.id) === want.lesson) today++;
       return took(c);
     }
+    if (slot === "founder") { // the story behind today's lesson, or one that belongs to no lesson, before one whose lesson is still to come
+      const item = (c: Card) => ("noteId" in c ? c.item : undefined);
+      return free.find((c) => item(c) && item(c) === want.lesson) ?? free.find((c) => !item(c)) ?? free[0];
+    }
     if (slot === "act") return took(least(free, (x) => { const item = lessonItem(x.id); return item ? need(item) : 95; }));
     if (slot !== "pair" && slot !== "quiz") return free[0];
     return took(least(free, (x) => { const item = lessonItem(x.id), ax = axisOf(item); return ax ? had[ax] * 10 + far(item!) : 1e6; }));

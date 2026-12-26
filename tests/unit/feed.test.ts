@@ -94,7 +94,7 @@ describe("Swipe", () => {
   it("the pools are deep enough", () => {
     const sizes = people.map(({ who, path }) => { const p = poolsOf(path, films); return `${who}: ${indexOf(p).size} = ${Object.entries(p).map(([k, v]) => `${k} ${v.length}`).join(" ")} do ${DOING.reduce((n, k) => n + p[k].length, 0)}`; });
     if (process.env.SHOW) console.log(sizes.join("\n"));
-    for (const { who, path } of people) for (const [k, v] of Object.entries(poolsOf(path, films))) expect(v.length, `${who} ${k}`).toBeGreaterThanOrEqual(who.startsWith("US") ? 20 : 24);
+    for (const { who, path } of people) for (const [k, v] of Object.entries(poolsOf(path, films))) if (k !== "founder") expect(v.length, `${who} ${k}`).toBeGreaterThanOrEqual(who.startsWith("US") ? 20 : 24);
   });
 
   it("a card says who is in the room, not that the partner is a program", () => {

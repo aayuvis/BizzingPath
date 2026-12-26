@@ -44,6 +44,13 @@ async function play(page: Page, p: LessonPack, until: (screen: string) => boolea
   throw new Error("the lesson never finished");
 }
 
+test("a lesson a founder lived ends with their words, and leads to the whole note", async ({ page }) => {
+  await page.goto("/lesson/IN-L1-1.1");
+  await play(page, pack("IN-L1-1.1"));
+  await page.getByRole("link", { name: /Aayush lived this one/ }).click();
+  await page.waitForURL(/\/notes\/?#outcome-first/);
+});
+
 for (const id of ["IN-L0-0.3", "JP-L1-1.4"])
   test(`${id} plays end to end and everything it promises is kept`, async ({ page }) => {
     const p = pack(id);

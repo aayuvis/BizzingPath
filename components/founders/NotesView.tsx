@@ -82,8 +82,25 @@ export function NoteCard() {
   return (
     <Link href={`/notes#${n.id}`} className="block rounded-card bg-surface p-5 hover:bg-surface-muted lg:p-7">
       <span className="tag mb-3 block text-accent">Founder’s note</span>
-      <span className="block text-[1.15rem] font-semibold leading-snug">{n.quote[0]}</span>
+      <span className="block text-[1.15rem] font-semibold leading-snug">{n.short}</span>
       <span className="mt-3 flex items-center justify-between gap-3 text-[0.9rem] text-ink-muted">{n.by}<ArrowRight size={18} aria-hidden /></span>
+    </Link>
+  );
+}
+
+/** At the end of a lesson a founder has a story about: somebody lived this. */
+export function LivedIt({ item }: { item: string }) {
+  const n = NOTES.find((x) => x.item === item);
+  if (!n) return null;
+  return (
+    <Link href={`/notes#${n.id}`} className="mb-8 flex items-center gap-4 rounded-card bg-surface p-4 hover:bg-surface-muted lg:gap-6 lg:p-5">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {n.photo && <img src={asset(n.photo)} alt="" className="size-20 shrink-0 self-start rounded-card object-cover lg:size-28" />}
+      <span className="min-w-0">
+        <span className="tag mb-2 block text-accent">{n.by} lived this one</span>
+        <span className="block text-[1.05rem] font-semibold leading-snug">“{n.short}”</span>
+        <span className="mt-2 flex items-center gap-2 text-[0.95rem] text-ink-muted">The whole story<ArrowRight size={16} aria-hidden /></span>
+      </span>
     </Link>
   );
 }

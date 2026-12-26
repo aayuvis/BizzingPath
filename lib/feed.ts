@@ -41,14 +41,16 @@ export type Card =
   | (Base & { kind: "city"; name: string; region: string; x: number; y: number; line: string })
   | (Base & { kind: "fact"; tag: string; title: string; body: string; doThis: string; tab: string })
   | (Base & { kind: "story"; packId: string; title: string; beats: string[]; lesson: string; real?: true })
-  | (Base & { kind: "note"; title: string; quote: string; tryThis: string; by: string; noteId: string });
+  | (Base & { kind: "note"; title: string; quote: string; tryThis: string; by: string; role: string; art?: string; noteId: string; item?: string; to?: { to: string; label: string } });
 
 /** What a slot can ask for. A slot draws from one pool; some pools mix kinds. */
-export type Pool = "move" | "pair" | "quiz" | "word" | "ear" | "echo" | "act" | "ask" | "saying" | "clip" | "film" | "us" | "tale" | "line" | "office" | "ref" | "sport" | "chat" | "flip" | "push" | "finish" | "avoid" | "better" | "fast";
+export type Pool = "founder" | "move" | "pair" | "quiz" | "word" | "ear" | "echo" | "act" | "ask" | "saying" | "clip" | "film" | "us" | "tale" | "line" | "office" | "ref" | "sport" | "chat" | "flip" | "push" | "finish" | "avoid" | "better" | "fast";
 export type Pools = Record<Pool, Card[]>;
 
+/** One founder’s story a day, told once each: when a person has had them all, that place goes to a word. */
+const INSTEAD: Partial<Record<Pool, Pool>> = { founder: "word" };
 /** The first round carries seven or more lesson questions: they are what the six skill numbers are made of (lib/skills.ts). */
-const FIRST: Pool[] = ["clip", "ask", "move", "pair", "move", "word", "move", "quiz", "move", "act", "move", "line"];
+const FIRST: Pool[] = ["clip", "ask", "move", "pair", "move", "founder", "move", "quiz", "move", "act", "move", "line"];
 const LATER: Pool[] = ["film", "move", "pair", "move", "word", "move", "quiz", "us", "move", "act", "tale", "line"];
 /** "Get the reference" on its own: the same screen, only these cards, as many rounds as they like. */
 export const REF: Pool[] = ["ref", "avoid", "office", "sport", "flip", "push", "finish", "chat", "avoid", "ref", "sport", "flip"];
@@ -127,6 +129,10 @@ export function poolsOf(path: LessonPack[], films: FeedFilm[]): Pools {
   // Someone who grew up here doesn't need the pronunciation cards: two more kinds of office talk instead
   const grewUpHere = path[0]?.lens === "US";
   return {
+    founder: NOTES.filter((n) => !(grewUpHere && n.href?.to === "/accent")).map((n): Card => {
+      const p = path.find((x) => x.itemId === n.item && !x.privateScreens);
+      return { id: `note:${n.id}`, kind: "note", title: n.title, quote: n.short, tryThis: n.tryThis, by: n.by, role: n.role, art: n.photo, noteId: n.id, item: n.item, to: p ? { to: `/lesson/${p.id}`, label: `Lesson: ${p.title}` } : n.href?.to === "/daily" ? undefined : n.href };
+    }),
     move: mixed(move),
     pair: mixed(pair as Card[]),
     quiz: mixed(quiz),
@@ -147,10 +153,7 @@ export function poolsOf(path: LessonPack[], films: FeedFilm[]): Pools {
       ...CULTURE.sports.map((p): Card => ({ id: `fact:sport-${p.id}`, kind: "fact", tag: `${p.name}: ${p.when}`, title: p.name, body: p.big, doThis: `Ask: “${p.ask}”`, tab: "sports" })),
       ...INDUSTRIES.map((n): Card => ({ id: `fact:${n.name}`, kind: "fact", tag: n.where, title: n.name, body: n.counts, doThis: n.watch, tab: "industries" })),
     ]),
-    tale: mixed([
-      ...packs.filter((p) => !OFF.test(p.story.body.join(" "))).map((p): Card => ({ id: `story:${p.id}`, kind: "story", packId: p.id, title: p.story.title, beats: beatsOf(p.story.body), lesson: cap(p.story.lesson ?? ""), ...(p.story.composite ? {} : { real: true as const }) })),
-      ...NOTES.map((n): Card => ({ id: `note:${n.id}`, kind: "note", title: n.title, quote: n.quote[0], tryThis: n.tryThis, by: n.by, noteId: n.id })),
-    ]),
+    tale: mixed(packs.filter((p) => !OFF.test(p.story.body.join(" "))).map((p): Card => ({ id: `story:${p.id}`, kind: "story", packId: p.id, title: p.story.title, beats: beatsOf(p.story.body), lesson: cap(p.story.lesson ?? ""), ...(p.story.composite ? {} : { real: true as const }) }))),
   };
 }
 
@@ -159,6 +162,7 @@ const ENOUGH = 10;
 export function poolsAt(path: LessonPack[], height: number, films: FeedFilm[]): Pools {
   const mine = poolsOf(poolFor(path, height), films), all = poolsOf(path, films);
   const ax = (c: Card) => axisOf(lessonItem(c.id));
+  mine.founder = all.founder; // a story belongs to no level, and its lesson may be on another one
   const thin = AXES.map((a) => a.id).filter((a) => [...mine.pair, ...mine.quiz].filter((c) => ax(c) === a).length < ENOUGH);
   if (!thin.length) return mine;
   const add = (k: "pair" | "quiz") => [...mine[k], ...all[k].filter((c) => thin.includes(ax(c)!) && !mine[k].some((m) => m.id === c.id))];
@@ -206,7 +210,7 @@ export function refPools(): Pools {
   const avoid = nosy.map((x): Card => hash(`avoid:${x.id}`) % 3 || x.id.startsWith("are-you-pregnant")
     ? { id: `avoid:${x.id}`, kind: "push", tag: x.group, photo: hash(x.id) % 4 ? room(x.id) : "avoid", labels: ["Leave it", "Go ahead"], say: `“${x.say}”`, right: false, head: "Leave it.", big: x.instead, body: `At home: ${x.home} Here: ${x.here}`, hear: x.instead }
     : { id: `avoid:${x.id}`, kind: "push", tag: x.group, photo: hash(x.id) % 4 ? room(x.id) : "avoid", labels: ["Leave it", "Go ahead"], say: `“${x.instead}”`, right: true, head: "Go ahead.", big: x.instead, body: `Better than “${x.say}” Here’s how that one is read: ${x.here}`, hear: x.instead });
-  const none = { move: [], pair: [], quiz: [], word: [], ear: [], echo: [], act: [], ask: [], saying: [], clip: [], film: [], us: [], tale: [], line: [], better: [], fast: [] };
+  const none = { founder: [], move: [], pair: [], quiz: [], word: [], ear: [], echo: [], act: [], ask: [], saying: [], clip: [], film: [], us: [], tale: [], line: [], better: [], fast: [] };
   // the way it's translated against the way it's said, in two places so no thumb learns one
   const better = [
     ...SPEAK.swaps.map((x): Card => {
@@ -237,7 +241,8 @@ export function deal(log: FeedLog, day: number, pools: Pools, plan?: readonly Po
   const round: string[] = [];
   const back = Object.entries(log.missed).filter(([, d]) => day - d >= BACK_AFTER).map(([id]) => id);
   const about = (id: string) => id.slice(id.indexOf(":") + 1); // the same saying, asked another way, waits for another round
-  for (const slot of plan ?? (today.rounds.length ? LATER : FIRST)) {
+  for (const s of plan ?? (today.rounds.length ? LATER : FIRST)) {
+    const slot = INSTEAD[s] && !pools[s].some((c) => !seen.has(c.id)) ? INSTEAD[s] : s;
     const pool = pools[slot];
     const free = (c: Card) => !used.has(c.id) && !(plan && slot !== "ask" && round.some((id) => about(id) === about(c.id)));
     // the question after a clip is that clip's own

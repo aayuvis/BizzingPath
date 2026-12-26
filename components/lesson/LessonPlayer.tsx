@@ -33,6 +33,7 @@ import {
 import { useActiveTime } from "@/lib/lesson/useActive";
 import { positionOf, savePosition } from "@/lib/store";
 import { usePath } from "@/lib/usePath";
+import { LivedIt } from "@/components/founders/NotesView";
 import { useAdded, useDone, useJourneyPacks } from "@/components/journey/useJourneys";
 import { Piles } from "@/components/tools/Piles";
 import { ToolLinks } from "@/components/tools/ToolLinks";
@@ -639,6 +640,7 @@ function Finish({ pack, p, onAgain }: { pack: LessonPack; p: LessonProgress; onA
             </div>
           ) : <AxisGain itemId={pack.itemId} />}
         </div>
+        <LivedIt item={pack.itemId} />
         <div className="flex flex-col gap-2.5">
           {nxt ? (
             <Link href={`/lesson/${nxt.id}`} className={buttonClass("primary", "w-full text-center")}>

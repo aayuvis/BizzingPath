@@ -36,8 +36,8 @@ function useDeck(key: FeedKey, pools: Pools | null, day: number, plan?: readonly
   const today = log?.days[day];
   const round = today?.rounds[today.rounds.length - 1];
   // A new country or level: the cards dealt before are not in this person's set any more.
-  // Nor is a round nobody began, dealt before there were cards for the day's lesson.
-  const old = !plan && !!round && !!pools?.move.length && today!.at === 0 && !Object.keys(today!.marks).length && !round.some((id) => id.startsWith("move:"));
+  // Nor is a round nobody began, dealt before there were cards for the day's lesson, or a founder's story still to tell.
+  const old = !plan && !!round && !!pools?.move.length && today!.at === 0 && !Object.keys(today!.marks).length && (!round.some((id) => id.startsWith("move:")) || (today!.rounds.length === 1 && !round.some((id) => id.startsWith("note:")) && pools.founder.some((c) => !log!.seen.includes(c.id))));
   const stale = !!round && !!index && (old || round.some((id) => !index.has(id)));
   useEffect(() => {
     if (!log || !pools) return;
