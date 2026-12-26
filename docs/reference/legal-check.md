@@ -14,5 +14,5 @@ Not a legal opinion. Each legal statement was compared with search excerpts of o
 ## Not confirmed
 
 - KR 4.9: “Where there’s a union, changes may need bargaining.” The search returned nothing on layoffs.
-- KR 3.9 is loosely worded: “Expecting unpaid overtime or weekend presence from non-exempt staff is illegal.” Unpaid work is the illegal part; paid weekend work can be required.
+- KR 3.9 was corrected on 26 December 2026 with the owner’s OK: “unpaid overtime or weekend presence” is now “unpaid overtime or unpaid weekend work”. Paid weekend work can be required.
 - What executive contracts usually hold (severance, change of control, non-compete). Practice, not law; the lessons send the reader to their own attorney.

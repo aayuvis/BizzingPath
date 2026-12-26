@@ -951,7 +951,7 @@ Prompt: *How do you feel when a report asks for leave in a busy week?* Buttons: 
 
 **Card 1: Setting outcome goals.** Measure what gets delivered, not hours present. Use OKRs: one objective, two or three measurable key results. “Objective: launch Line 5 safely. KR1: 95% first-pass yield by week 6. KR2: zero recordable injuries.”
 
-**Card 2: Overtime is law, not culture.** Expecting unpaid overtime or weekend presence from non-exempt staff is illegal under the FLSA, not only a culture clash. “If we need Saturday, it’s voluntary and paid at overtime.” Check exempt status with HR.
+**Card 2: Overtime is law, not culture.** Expecting unpaid overtime or unpaid weekend work from non-exempt staff is illegal under the FLSA, not only a culture clash. “If we need Saturday, it’s voluntary and paid at overtime.” Check exempt status with HR.
 
 **Card 3: Respecting time off.** Approved leave is real. Don’t call or message people on vacation unless there’s a true emergency you agreed in advance. Family emergencies come first, and that’s normal here. Some leave may be protected by law (for example family or medical leave); ask HR.
 

@@ -22,14 +22,15 @@ const Move = z.discriminatedUnion("kind", [
 ]);
 
 describe("work moments", () => {
-  it("five for every lesson, each once", () => {
+  it("ten for every lesson, each once", () => {
     for (const m of WORK_MOVES) Move.parse(m);
     expect(new Set(WORK_MOVES.map((m) => m.q)).size).toBe(WORK_MOVES.length);
-    for (const i of ALL_ITEMS) expect(WORK_MOVES.filter((m) => m.item === i), i).toHaveLength(5);
+    for (const i of ALL_ITEMS) expect(WORK_MOVES.filter((m) => m.item === i), i).toHaveLength(10);
   });
   it("nothing gives the answer away: not its length, not one side of the screen", () => {
     const c = WORK_MOVES.filter((m) => m.kind !== "say");
     expect(c.filter((m) => m.right.length > Math.max(...m.wrong.map((w) => w.length))).length / c.length).toBeLessThan(0.45);
+    expect(c.filter((m) => m.right.length < Math.min(...m.wrong.map((w) => w.length))).length / c.length).toBeLessThan(0.45);
     const say = WORK_MOVES.filter((m) => m.kind === "say"), ok = say.filter((m) => m.ok).length / say.length;
     expect(ok).toBeGreaterThan(0.35);
     expect(ok).toBeLessThan(0.65);

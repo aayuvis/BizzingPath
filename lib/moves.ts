@@ -1,5 +1,5 @@
 /**
- * Work moments, five for every lesson (data/feed/moves.json): what you'd do, what someone means, what to say.
+ * Work moments, ten for every lesson (data/feed/moves.json): what you'd do, what someone means, what to say.
  * They make Swipe about the person: today's lesson first, then their level and their lowest skills (lib/skills.ts).
  */
 import data from "../data/feed/moves.json";
