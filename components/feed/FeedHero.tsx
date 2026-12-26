@@ -1,10 +1,11 @@
 "use client";
 import Link from "next/link";
-import { ArrowUp } from "lucide-react";
+import { ArrowUp, CalendarPlus } from "lucide-react";
 import { asset } from "@/lib/base";
 import type { LessonPack } from "@/lib/content/schemas";
-import { cardsDone, ROUND, ROUNDS, type Card, type FeedFilm, type FeedLog } from "@/lib/feed";
-import { useKey } from "@/lib/lesson/state";
+import { daysPlayed, EMPTY_FEED, ROUND, ROUNDS, type Card, type FeedFilm, type FeedLog } from "@/lib/feed";
+import { saveLoop, useKey } from "@/lib/lesson/state";
+import { GOAL, NO_LOOP, type Loop } from "@/lib/skills";
 import { buttonClass } from "@/components/ui/Button";
 import { Edge } from "./Edge";
 import { useFeed } from "./useFeed";
@@ -23,8 +24,9 @@ export function FeedHero({ path, day, films }: { path: LessonPack[]; day: number
           <h1 className="text-[2.4rem]">{full ? "That’s all for today" : "Done. Want more?"}</h1>
           <p className="stat text-[3.4rem] text-accent" aria-label={`${done} cards today`}>{done}</p>
         </div>
-        <FeedWeek day={day} />
-        {!full && <Link href="/daily" onClick={more} className={buttonClass("secondary", "mt-5 w-full")}>12 more</Link>}
+        <DaysIn />
+        {!full && <Link href="/daily" onClick={more} className={buttonClass("secondary", "mt-6 w-full")}>12 more</Link>}
+        <Remind />
       </section>
     );
   const film = cards.slice(today.at).concat(cards).find((c) => c.kind === "clip" || c.kind === "film") as (Card & { film: FeedFilm }) | undefined;
@@ -39,7 +41,7 @@ export function FeedHero({ path, day, films }: { path: LessonPack[]; day: number
         <span className="flex items-end justify-between gap-4">
           <span>
             <h1 className="text-[4.4rem] !leading-[0.85]">Swipe</h1>
-            <span className="mt-2 block font-semibold">{today.at ? `Card ${today.at + 1} of ${ROUND}` : "Videos, words, quick questions. 12 cards, 4 minutes."}</span>
+            <span className="mt-2 block font-semibold">{today.at ? `Card ${today.at + 1} of ${ROUND}` : "12 cards, 4 minutes."}</span>
           </span>
         </span>
         <span className={buttonClass("primary", "mt-5 w-full")}>{today.at ? "Carry on" : "Start"}<ArrowUp size={20} aria-hidden className="ml-2" /></span>
@@ -48,20 +50,21 @@ export function FeedHero({ path, day, films }: { path: LessonPack[]; day: number
   );
 }
 
-/** Seven days, each as tall as the cards played. An empty day is just empty. */
-export function FeedWeek({ day }: { day: number }) {
-  const log = useKey<FeedLog>("bp_feed", { seen: [], missed: {}, days: {} });
+/** The days they came, up to twenty-one. Not days in a row: a day away leaves no gap to look at. */
+export function DaysIn() {
+  const n = daysPlayed(useKey<FeedLog>("bp_feed", EMPTY_FEED));
+  if (n > GOAL) return <p className="text-[1.1rem] font-semibold">Day {n}.</p>;
   return (
-    <ol className="flex items-end gap-2" aria-label="Your last seven days">
-      {Array.from({ length: 7 }, (_, i) => day - 6 + i).map((d) => {
-        const n = cardsDone(log?.days[d]);
-        return (
-          <li key={d} className="flex-1 text-center" aria-label={n ? `${n} cards` : "Not played"}>
-            <div className="flex h-12 items-end overflow-hidden rounded-[6px] bg-surface-muted"><span className="w-full bg-accent" style={{ height: `${(n / (ROUND * ROUNDS)) * 100}%` }} /></div>
-            <span aria-hidden className={`mt-1 block text-[0.68rem] font-bold ${d === day ? "text-accent" : "text-ink-muted"}`}>{"SMTWTFS"[(((d + 4) % 7) + 7) % 7]}</span>
-          </li>
-        );
-      })}
-    </ol>
+    <div>
+      <p className="mb-2 font-semibold">Day {n} of {GOAL}</p>
+      <div aria-hidden className="flex gap-1">{Array.from({ length: GOAL }, (_, i) => <span key={i} className={`h-3 flex-1 rounded-[3px] ${i < n ? "bg-accent" : "bg-surface-muted"}`} />)}</div>
+    </div>
   );
+}
+
+/** Offered in the first days only, and gone once tapped. A plain calendar file: nothing is sent, nobody signs up. */
+function Remind() {
+  const loop = useKey<Loop>("bp_loop", NO_LOOP), n = daysPlayed(useKey<FeedLog>("bp_feed", EMPTY_FEED));
+  if (!loop || loop.cal || n > 3) return null;
+  return <a href={asset("/remind.ics")} onClick={() => saveLoop((l) => ({ ...l, cal: 1 }))} className="mt-4 flex min-h-12 items-center gap-3 font-semibold hover:underline underline-offset-4"><CalendarPlus size={20} aria-hidden className="text-accent" />Put it in my calendar, 8 every morning</a>;
 }

@@ -76,7 +76,7 @@ export function NotesView() {
   );
 }
 
-/** One note a day, on Today. */
+/** One note a day, on Me. */
 export function NoteCard() {
   const n = NOTES[dayNumber() % NOTES.length];
   return (

@@ -39,7 +39,7 @@ test("a first visit finds the start by tap, and the plan answers what was picked
   // The next visit opens on Today, with the map.
   await page.goto("/");
   await page.waitForURL(/\/today/);
-  await expect(page.getByRole("img", { name: /Presence map/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Your six skills" })).toBeVisible();
   expect(errors).toEqual([]);
 });
 
@@ -79,8 +79,9 @@ test("a director new to the US is Level 3, also when an earlier version saved th
   const order = await page.evaluate(async () => (await (await fetch("/data/path-IN.json")).json()).map((p: { itemId: string }) => p.itemId));
   await page.evaluate((order) => localStorage.setItem("bp_profile", JSON.stringify({ v: 1, answers: { time: "lt6m", role: "director", issues: [], goal: "land", scenarios: {} }, startLevel: 0, leaders: false, reasons: {}, order, createdAt: 1,
     start: { clarity: 50, voice: 50, ownership: 50, tone: 50, visibility: 50, career: 50 } })), order);
-  await page.goto("/today");
+  await page.goto("/me");
   await expect(page.getByRole("list", { name: "Your level: 3, Director" })).toBeVisible();
+  await page.goto("/today");
   // Levels 3–4 are open: their plan is rebuilt, once, and Today offers a leader's lesson.
   await expect.poll(async () => (await store(page, "bp_profile")).v).toBe(3);
   expect((await store(page, "bp_profile")).startLevel).toBe(3);
@@ -113,8 +114,7 @@ test("someone who grew up here: the United States lessons, and nothing that assu
   await expect(starts.nth(3)).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("link", { name: "See my day first" }).click();
   await page.waitForURL(/\/today/);
-  await expect(page.getByRole("heading", { name: "Got a minute?" })).toBeVisible();
-  await expect(page.getByText("Americanize your English")).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Your six skills" })).toBeVisible();
   await page.goto("/path");
   await expect(page.getByText("0 of 10 done")).toHaveCount(2);
   await expect(page.getByText("0 of 12 done")).toBeVisible();

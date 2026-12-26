@@ -1,9 +1,9 @@
 import { test, expect } from "@playwright/test";
 import { FOUNDERS } from "../../lib/founders";
 
-test("a founder's note on Today opens that note, and it leads to a lesson", async ({ page }) => {
+test("a founder's note on Me opens that note, and it leads to a lesson", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("bp_skip", "1"));
-  await page.goto("/today");
+  await page.goto("/me");
   const card = page.getByRole("link", { name: /Founder’s note/ });
   const id = (await card.getAttribute("href"))!.split("#")[1];
   await card.click();

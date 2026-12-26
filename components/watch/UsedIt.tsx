@@ -2,7 +2,8 @@
 /** Two days after a film: did its line get used at work? Three taps to choose from, and a count. Never a streak. */
 import { useState } from "react";
 import { dueLine, lineUsed, useKey, type Used, type UsedLog } from "@/lib/lesson/state";
-import type { FilmCard } from "./WatchCard";
+
+interface FilmCard { id: string; line: string }
 
 const SAID: [NonNullable<Used["said"]>, string][] = [["used", "Used it"], ["not-yet", "Not yet"], ["no", "Not for me"]];
 

@@ -4,7 +4,7 @@ test("the map and the chips open a region; the basics open; nothing leaves the s
   const away: string[] = [];
   page.on("request", (r) => void (/^https?:/.test(r.url()) && new URL(r.url()).hostname !== "localhost" && new URL(r.url()).hostname !== "127.0.0.1" && away.push(r.url())));
   await page.addInitScript(() => localStorage.setItem("bp_skip", "1"));
-  await page.goto("/today");
+  await page.goto("/coach/ready");
   await page.getByRole("link", { name: /Understand\s*the US/ }).click();
   await page.waitForURL(/\/usa/);
   // Texas fills the middle of its own shape

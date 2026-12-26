@@ -9,7 +9,9 @@ import type { LessonPack } from "./content/schemas";
 import { SPEAK, wrongFor } from "./speak";
 import { BANK, type Word } from "./accent/data";
 import { choices, CULTURE, mix, USE } from "./culture";
-import { beatsOf, cap, comebackOf, type Comeback } from "./daily";
+import { axisOf, lessonItem } from "./skills";
+import { AXES } from "./onboarding/config";
+import { beatsOf, cap, comebackOf, poolFor, type Comeback } from "./daily";
 import { NOTES } from "./founders";
 import { BASICS, REGIONS } from "./usa";
 import { INDUSTRIES, MOMENTS, MORE_CITIES, YEAR } from "./usa-work";
@@ -43,7 +45,8 @@ export type Card =
 export type Pool = "pair" | "quiz" | "word" | "ear" | "echo" | "act" | "ask" | "saying" | "clip" | "film" | "us" | "tale" | "line" | "office" | "ref" | "sport" | "chat" | "flip" | "push" | "finish" | "avoid" | "better" | "fast";
 export type Pools = Record<Pool, Card[]>;
 
-const FIRST: Pool[] = ["clip", "ask", "pair", "word", "us", "quiz", "ear", "echo", "tale", "saying", "act", "line"];
+/** The day's first round carries four lesson questions: they are what the six skill numbers are made of (lib/skills.ts). */
+const FIRST: Pool[] = ["clip", "ask", "pair", "word", "us", "quiz", "pair", "echo", "tale", "quiz", "act", "line"];
 const LATER: Pool[] = ["film", "pair", "word", "quiz", "us", "ear", "echo", "saying", "tale", "pair", "act", "line"];
 /** "Get the reference" on its own: the same screen, only these cards, as many rounds as they like. */
 export const REF: Pool[] = ["ref", "avoid", "office", "sport", "flip", "push", "finish", "chat", "avoid", "ref", "sport", "flip"];
@@ -141,6 +144,17 @@ export function poolsOf(path: LessonPack[], films: FeedFilm[]): Pools {
   };
 }
 
+const ENOUGH = 10;
+/** The cards at someone's height. A skill with few questions there borrows from the other levels, or it could never be measured. */
+export function poolsAt(path: LessonPack[], height: number, films: FeedFilm[]): Pools {
+  const mine = poolsOf(poolFor(path, height), films), all = poolsOf(path, films);
+  const ax = (c: Card) => axisOf(lessonItem(c.id));
+  const thin = AXES.map((a) => a.id).filter((a) => [...mine.pair, ...mine.quiz].filter((c) => ax(c) === a).length < ENOUGH);
+  if (!thin.length) return mine;
+  const add = (k: "pair" | "quiz") => [...mine[k], ...all[k].filter((c) => thin.includes(ax(c)!) && !mine[k].some((m) => m.id === c.id))];
+  return { ...mine, pair: add("pair"), quiz: add("quiz") };
+}
+
 const ROOMS = ["0.3", "0.4", "0.6", "0.8", "1.1", "1.4", "1.5", "1.6", "2.1", "2.2", "2.6", "3.1", "3.2", "3.4", "3.6", "3.7", "4.6"];
 /** The cards of "Get the reference". They stand on their own, so nothing about the person is needed. */
 export function refPools(): Pools {
@@ -205,7 +219,7 @@ export interface FeedLog { seen: string[]; missed: Record<string, number>; days:
 export const EMPTY_FEED: FeedLog = { seen: [], missed: {}, days: {} };
 
 /** Deal the next round of the day. Nothing changes when four have been dealt. With a `plan`, every round follows it and there is no last one. */
-export function deal(log: FeedLog, day: number, pools: Pools, plan?: readonly Pool[]): FeedLog {
+export function deal(log: FeedLog, day: number, pools: Pools, plan?: readonly Pool[], pick: (slot: Pool, free: Card[]) => Card | undefined = (_, free) => free[0]): FeedLog {
   const today = log.days[day] ?? { rounds: [], marks: {}, at: 0 };
   if (!plan && today.rounds.length >= ROUNDS) return log;
   let seen = new Set(log.seen);
@@ -219,10 +233,10 @@ export function deal(log: FeedLog, day: number, pools: Pools, plan?: readonly Po
     // the question after a clip is that clip's own
     const own = slot === "ask" ? pool.find((c) => c.id === `ask:${round[round.length - 1]?.split(":")[1]}`) : undefined;
     const again = pool.find((c) => back.includes(c.id) && free(c));
-    let c = own ?? again ?? pool.find((x) => !seen.has(x.id) && free(x));
+    let c = own ?? again ?? pick(slot, pool.filter((x) => !seen.has(x.id) && free(x)));
     if (!c) { // this kind has run out: start it again
       seen = new Set([...seen].filter((id) => !pool.some((x) => x.id === id)));
-      c = pool.find(free) ?? pool[0];
+      c = pick(slot, pool.filter(free)) ?? pool[0];
     }
     round.push(c.id);
     used.add(c.id);
@@ -246,4 +260,6 @@ export function reach(log: FeedLog, day: number, at: number): FeedLog {
   const d = log.days[day];
   return !d || at <= d.at ? log : { ...log, days: { ...log.days, [day]: { ...d, at: Math.min(at, ROUND) } } };
 }
+/** Days with a round finished. A count of days they came, never of days in a row. */
+export const daysPlayed = (log: FeedLog | null) => Object.values(log?.days ?? {}).filter((d) => cardsDone(d) >= ROUND).length;
 export const cardsDone = (d?: FeedDay) => (d?.rounds.length ? (d.rounds.length - 1) * ROUND + d.at : 0);

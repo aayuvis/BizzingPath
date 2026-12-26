@@ -43,7 +43,14 @@ test("Today opens the cards on a video; a round of twelve plays through, keeps i
   await page.getByRole("link", { name: /Carry on/ }).click();
   for (let n = 6; n <= 12; n++) kinds.push(await play(page, n));
   expect(kinds.slice(0, 2)).toEqual(["clip", "ask"]);
+  // one tap about the cards; what was answered is kept as skills, the line taken as the day's move
+  await page.getByRole("button", { name: "Too easy" }).click();
   await expect(page.getByRole("heading", { name: "Done. Go use one." })).toBeVisible();
+  await expect(page.getByText("Tomorrow’s questions go up a level.")).toBeVisible();
+  await expect(page.getByText("Day 1 of 21")).toBeVisible();
+  const kept = await page.evaluate(() => [JSON.parse(localStorage.bp_answers), JSON.parse(localStorage.bp_loop)]);
+  expect(Object.keys(kept[0]).length).toBeGreaterThanOrEqual(4);
+  expect(kept[1].moves).toHaveLength(1);
   await expect.poll(async () => (await day(page)).at).toBe(12);
   await page.getByRole("button", { name: "12 more" }).click();
   await expect(now(page)).toHaveAttribute("aria-label", "Card 1 of 12");
@@ -106,6 +113,33 @@ test("forty-eight cards and the day is over", async ({ page }) => {
   await expect(page.getByRole("button", { name: "12 more" })).toHaveCount(0);
   await page.goto("/today");
   await expect(page.getByRole("heading", { name: "That’s all for today" })).toBeVisible();
+});
+
+test("the next day: did you use it, kept on Me when they did; a week of answers makes the numbers theirs", async ({ page }) => {
+  const d = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60_000) / 864e5);
+  const items = { clarity: "0.3", voice: "0.6", ownership: "0.1", tone: "0.4" };
+  await page.addInitScript(([d, items]) => {
+    if (localStorage.bp_loop) return;
+    localStorage.bp_loop = JSON.stringify({ moves: [{ day: d - 1, id: "line:IN-L0-0.3:1", text: "I’ll have it by Friday." }], feel: {} });
+    localStorage.bp_answers = JSON.stringify(Object.fromEntries(Object.values(items).flatMap((i, k) => [1, 2, 3, 4].map((n) => [`quiz:IN-L0-${i}-q${n}`, [d - n, k === 1 ? 0 : 1]]))));
+  }, [d, items] as const);
+  await page.goto("/today");
+  const row = (n: string) => page.getByRole("listitem").filter({ hasText: n });
+  await expect(row("Clarity")).toContainText(/This week \+8.*58/);
+  await expect(row("Voice")).toContainText(/This week −8.*42/);
+  await expect(row("Career")).toContainText("4 more answers to go");
+  await page.goto("/daily");
+  await expect(now(page)).toBeVisible();
+  await page.evaluate(() => { const l = JSON.parse(localStorage.bp_feed); for (const x of Object.values(l.days) as { at: number }[]) x.at = 12; localStorage.bp_feed = JSON.stringify(l); });
+  await page.reload();
+  await expect(page.getByText("I’ll have it by Friday.")).toBeVisible();
+  await page.getByRole("button", { name: "Did it" }).click();
+  await page.getByRole("button", { name: "Skip" }).click();
+  await expect(page.getByRole("heading", { name: "Done. Go use one." })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Done. Go use one." })).toBeVisible(); // asked once
+  await page.goto("/me");
+  await expect(page.getByRole("heading", { name: "Used at work 1" })).toBeVisible();
 });
 
 test("Listen plays the recording, from this site only", async ({ page }) => {

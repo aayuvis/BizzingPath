@@ -9,14 +9,18 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { buttonClass } from "@/components/ui/Button";
 import { DECKS, mark, reach, ROUND, ROUNDS, type Card, type DeckId, type FeedDay, type FeedFilm, type Mark } from "@/lib/feed";
-import { saveFeed, type FeedKey } from "@/lib/lesson/state";
+import { saveAnswer, saveFeed, saveLoop, type FeedKey } from "@/lib/lesson/state";
 import { useActiveTime } from "@/lib/lesson/useActive";
-import { stopSpeaking, warm } from "@/lib/speech/device";
+import { takeMove } from "@/lib/skills";
+import { AXES } from "@/lib/onboarding/config";
+import { useRating } from "@/lib/useRating";
+import { plain, stopSpeaking, warm } from "@/lib/speech/device";
 import { dayNumber } from "@/lib/today";
 import { usePath } from "@/lib/usePath";
 import { CardView } from "./cards";
 import { Edge } from "./Edge";
-import { FeedWeek } from "./FeedHero";
+import { Checkin, Tomorrow, useCheckin } from "./Checkin";
+import { DaysIn } from "./FeedHero";
 import { useDeckCards, useFeed, useRefCards } from "./useFeed";
 
 /** What differs between the rounds of the day and those inside a tab. */
@@ -108,7 +112,11 @@ function Round({ deck, cards, today, day, done, onMore }: { deck: Deck; cards: C
         <div ref={box} tabIndex={-1} onScroll={onScroll} data-testid="feed" className="no-bar h-full snap-y rounded-[19px] snap-mandatory overflow-y-auto overscroll-contain !outline-none">
           {cards.map((c, i) => (
             <section key={c.id} data-now={i === now || undefined} data-kind={c.kind} aria-label={`Card ${i + 1} of ${ROUND}`} inert={i !== now} onPointerDownCapture={spot} className="feed-card relative isolate h-full snap-start snap-always overflow-hidden bg-bg">
-              {Math.abs(i - now) <= 1 && <CardView card={c} live={i === now} kept={today.marks[c.id]} onMark={(m: Mark) => saveFeed((l) => mark(l, day, c.id, m), deck.key)} onNext={() => go(1)} />}
+              {Math.abs(i - now) <= 1 && <CardView card={c} live={i === now} kept={today.marks[c.id]} onMark={(m: Mark) => {
+                saveFeed((l) => mark(l, day, c.id, m), deck.key);
+                if (m !== 2) saveAnswer(day, c.id, m);
+                if (c.kind === "line" && deck.key === "bp_feed" && today.rounds.length === 1) saveLoop((l) => takeMove(l, { day, id: c.id, text: plain(c.text) }));
+              }} onNext={() => go(1)} />}
             </section>
           ))}
           <section data-now={now === ROUND || undefined} data-kind="end" aria-label="The end" inert={now !== ROUND} className="feed-card relative h-full snap-start snap-always bg-bg">
@@ -122,6 +130,15 @@ function Round({ deck, cards, today, day, done, onMore }: { deck: Deck; cards: C
 
 const lessonOf = (c: Card) => (c.kind === "talk" ? { id: c.c.packId, title: c.c.topic } : (c.kind === "pair" || c.kind === "quiz") && c.packId ? { id: c.packId, title: c.topic! } : null);
 
+/** The skills today's answers moved. Down is shown as plainly as up. */
+function Moved({ day }: { day: number }) {
+  const s = usePath(), items = s.ready ? s.path.map((p) => p.itemId) : undefined;
+  const now = useRating(items), was = useRating(items, undefined, day);
+  const by = now && was ? AXES.map((a) => ({ label: a.label, to: now.now[a.id], by: now.now[a.id] - was.now[a.id] })).filter((x) => x.by) : [];
+  if (!by.length) return null;
+  return <ul aria-label="What moved today" className="mt-5 flex flex-wrap gap-2">{by.map((x) => <li key={x.label} className={`rounded-control px-3.5 py-2 font-bold ${x.by > 0 ? "bg-accent text-accent-ink" : "bg-surface-muted"}`}>{x.label} {x.by > 0 ? "+" : "−"}{Math.abs(x.by)}</li>)}</ul>;
+}
+
 /** It ends. Twelve more only if they ask, four rounds at most. */
 function End({ deck, cards, today, day, done, onMore }: { deck: Deck; cards: Card[]; today: FeedDay; day: number; done: number; onMore: () => void }) {
   const right = cards.filter((c) => today.marks[c.id] === 1).length;
@@ -129,13 +146,15 @@ function End({ deck, cards, today, day, done, onMore }: { deck: Deck; cards: Car
   const missed = cards.filter((c) => today.marks[c.id] === 0);
   const lesson = missed.map(lessonOf).find((x) => x);
   const swipe = deck.key === "bp_feed", full = swipe && today.rounds.length >= ROUNDS;
+  const ask = useCheckin(day, swipe && today.rounds.length === 1);
+  if (ask) return <Checkin key={ask} ask={ask} day={day} />;
   return (
     <div className="flex h-full flex-col justify-end px-6 pb-6 pt-20">
       <div className="my-auto">
         <p className="stat text-[9.5rem] !leading-[0.78] text-accent">{full ? ROUND * ROUNDS : done}</p>
         <h2 className="mt-4 text-[2.7rem]">{full ? "That’s the day. Go use one." : swipe || deck.key === "bp_replies" ? "Done. Go use one." : deck.key === "bp_clips" ? "That’s a good dozen." : "Now you’ll catch it."}</h2>
         {asked > 0 && <p className="mt-3 text-[1.1rem]">{right} of {asked} read right.{missed.length > 0 && ` ${missed.length === 1 ? "The other one comes" : "The others come"} back in three days.`}</p>}
-        {swipe && <div className="mt-7"><FeedWeek day={day} /></div>}
+        {swipe && <><Moved day={day} /><Tomorrow day={day} /><div className="mt-7"><DaysIn /></div></>}
       </div>
       {lesson && <Link href={`/lesson/${lesson.id}`} className="mb-3 flex min-h-14 items-center justify-between gap-3 rounded-card bg-surface px-5 py-3 font-semibold"><span><span className="tag block">This one caught you</span>{lesson.title}</span><span aria-hidden className="text-accent">→</span></Link>}
       <Link href={deck.out} data-next className={buttonClass("primary", "min-h-16 w-full")}>That’s enough</Link>

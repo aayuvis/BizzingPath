@@ -437,7 +437,7 @@ export function StepView({
     case "drills":
       return (
         <article>
-          <p className="tag mb-3 text-accent">Added to Today · next {DRILL_DAYS} days</p>
+          <p className="tag mb-3 text-accent">Added to Path · next {DRILL_DAYS} days</p>
           <H1>{pack.dailyDrillsHeading || "Daily drills"}</H1>
           <ol className="space-y-2.5">
             {pack.dailyDrills.map((d, i) => (
@@ -542,7 +542,7 @@ function Assignment({ pack }: { pack: LessonPack }) {
       </div>
       {c ? (
         <p className="pop mt-5 flex items-center gap-2 font-semibold text-accent" role="status">
-          <Check size={18} aria-hidden /> Committed. It’s on Today until you log it.
+          <Check size={18} aria-hidden /> Committed. It’s on Path until you log it.
         </p>
       ) : (
         <button type="button" onClick={() => commitChallenge(pack.id, Date.now())} className={buttonClass("secondary", "mt-5 w-full ring-2 ring-accent")}>

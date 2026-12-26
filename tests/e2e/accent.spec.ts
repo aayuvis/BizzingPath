@@ -14,8 +14,7 @@ test("five words: hear, say, compare, judge; nothing leaves the device and the m
     const real = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
     navigator.mediaDevices.getUserMedia = async (c) => { const s = await real(c); w.tracks.push(...s.getTracks()); return s; };
   });
-  await page.goto("/today");
-  await page.getByRole("link", { name: /Americanize your English/ }).click();
+  await page.goto("/accent");
   await page.getByRole("button", { name: /Say five words/ }).click();
   for (let i = 0; i < 5; i++) {
     await page.getByRole("button", { name: "Hear it" }).click();

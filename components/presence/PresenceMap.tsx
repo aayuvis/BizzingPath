@@ -86,7 +86,7 @@ export function LevelLadder({ start, now, role, items }: { start: number; now: n
   );
 }
 
-/** Start vs now, on Today and Me. */
+/** Start vs now, on Me. */
 export function PresencePanel({ items, className = "" }: { items: string[]; className?: string }) {
   const profile = useProfile();
   const ev = useEvidence();
@@ -119,6 +119,7 @@ export function PresencePanel({ items, className = "" }: { items: string[]; clas
         <span className="inline-flex items-center gap-2"><span aria-hidden className="w-5 border-t-2 border-dashed border-ink" /> {measured ? "First check" : "Start (estimate)"}</span>
         <span className="inline-flex items-center gap-2"><span aria-hidden className="h-2.5 w-5 rounded-sm border-2 border-accent bg-accent/25" /> Now</span>
       </p>
+      <p className="mb-6 text-center text-[0.86rem] text-ink-muted">Your answers and lessons move this. It shows what you’d do, not how your boss sees you.</p>
       {profile && <LevelLadder start={rung} now={Math.max(rung, levelNow(profile.startLevel, ev, items))} role={profile.answers.role} items={items} />}
     </section>
   );
@@ -144,11 +145,12 @@ export function AxisGain({ itemId }: { itemId: string }) {
       </div>
     );
   const n = now && before ? now.now[ax.id] - before.now[ax.id] : 0;
+  const gain = s !== undefined && n > 0;
   const all = ax.items.filter((i) => open.includes(i));
   return (
     <div className="rounded-card bg-surface p-5">
-      <p className="stat text-[3rem] text-accent">{s === undefined ? all.filter((i) => ev[i]?.learned).length : `+${n}`}
-        {s === undefined && <span className="text-[1.4rem] text-ink-muted">/{all.length}</span>}
+      <p className="stat text-[3rem] text-accent">{!gain ? all.filter((i) => ev[i]?.learned).length : `+${n}`}
+        {!gain && <span className="text-[1.4rem] text-ink-muted">/{all.length}</span>}
       </p>
       <p className="tag mt-1">{ax.label}</p>
     </div>

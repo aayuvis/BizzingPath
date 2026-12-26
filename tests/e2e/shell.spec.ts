@@ -66,10 +66,14 @@ test("the Path shows what is next, then every level; held lessons are named but 
   await noSideScroll(page);
 });
 
-test("Today offers one primary action and a session for every moment", async ({ page }) => {
+test("Today is three things; a session for every moment is on Path", async ({ page }) => {
   const third = noThirdParty(page);
   await page.goto("/today");
   await expect(page.getByRole("link", { name: /Start · \d+ min/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Your six skills" })).toBeVisible();
+  await expect(page.locator("main section")).toHaveCount(3);
+  await noSideScroll(page);
+  await page.goto("/path");
   for (const m of ["Two minutes", "Coffee break", "Drive", "Evening rehearsal"])
     await expect(page.getByRole("link", { name: new RegExp(m) })).toBeVisible();
   await noSideScroll(page);

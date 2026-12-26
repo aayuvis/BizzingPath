@@ -53,6 +53,15 @@ export interface Records {
 }
 const itemOf = (packId: string) => packId.split("-")[2];
 
+/** The same records as they stood at a moment, so a screen can say what has moved since. */
+export function recordsBefore(r: Records, t: number): Records {
+  const keep = <T,>(o: Record<string, T>, at: (x: T) => number | undefined) => Object.fromEntries(Object.entries(o).filter(([, x]) => (at(x) ?? 0) < t));
+  return {
+    lessons: keep(r.lessons, (l) => l.completedAt), challenges: keep(r.challenges, (c) => c.outcomeAt), checks: keep(r.checks, (c) => c.askedAt),
+    watched: r.watched.filter((id) => (r.used[id]?.at ?? 0) < t), used: keep(r.used, (u) => u.at), toons: keep(r.toons, (x) => x),
+  };
+}
+
 /** Evidence per framework item, whatever lens it was learned in; only what happened after `since`. */
 export function evidenceSince(r: Records, since: number): Record<string, Evidence> {
   const ev: Record<string, Evidence> = {};

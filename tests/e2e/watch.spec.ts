@@ -7,9 +7,7 @@ test.beforeEach(async ({ context }) => {
 });
 
 test("a film plays, skips, ends on its law, and the next one is offered after it", async ({ page }) => {
-  await page.goto("/today");
-  await page.getByRole("link", { name: /Goes with your lesson/ }).click(); // opens that film
-  await expect(page).toHaveURL(/\/watch\/?\?film=/);
+  await page.goto(`/watch/?film=${films[0].id}`); // a link opens that film
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.goto("/watch");
   await expect(page.locator("main li")).toHaveCount(films.length + toons.length);
@@ -48,16 +46,16 @@ test("a Crossed Wires film stops, asks, says how each line is read, and goes on"
   await expect.poll(() => audio("a.currentTime")).toBeGreaterThan(s.s + 0.5);
 });
 
-test("two days after a film, Today asks if its line was used, and counts it", async ({ page }) => {
+test("two days after a film, Watch asks if its line was used, and counts it", async ({ page }) => {
   const film = films.find((f) => f.id === "ill-try")!;
   await page.addInitScript(() => localStorage.getItem("bp_used") ?? localStorage.setItem("bp_used", JSON.stringify({ "ill-try": { at: Date.now() - 2.1 * 86_400_000 }, "head-wobble": { at: Date.now() - 3_600_000 } })));
-  await page.goto("/today");
+  await page.goto("/watch");
   await expect(page.getByRole("heading", { name: "Did you use it?" })).toBeVisible();
-  await expect(page.getByText(film.line)).toBeVisible();
+  await expect(page.getByRole("region", { name: "Did you use it?" }).getByText(film.line)).toBeVisible();
   await page.getByRole("button", { name: "Used it" }).click();
   await expect(page.getByText("Your first line, used for real.")).toBeVisible();
   await page.reload();
-  await expect(page.getByRole("heading", { name: "Got a minute?" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Did you use it?" })).toHaveCount(0);
 });
 

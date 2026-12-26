@@ -3,12 +3,15 @@ import Link from "next/link";
 import { ChevronDown, Lock } from "lucide-react";
 import { MasteryRing, type MasteryState } from "@/components/MasteryRing";
 import { JourneyCards } from "@/components/journey/JourneyCards";
+import { AtWork } from "./AtWork";
+import { Minutes } from "./Minutes";
 import { ButtonLink } from "@/components/ui/Button";
 import type { Framework } from "@/lib/content/schemas";
 import { levelAccent, pillar as pillarColor } from "@/lib/design/tokens";
 import type { Evidence } from "@/lib/presence";
 import { useEvidence, useProfile } from "@/lib/profile";
 import { videoCount } from "@/lib/watch";
+import { dayNumber } from "@/lib/today";
 import { usePath } from "@/lib/usePath";
 
 type Level = Framework["levels"][number] & { live: boolean; photo: string | null };
@@ -22,6 +25,7 @@ export function PathView({ levels, items }: { levels: Level[]; items: Item[] }) 
   const profile = useProfile();
   if (!s.ready) return s.error ? <p className="text-ink-muted">Couldn’t load your path ({s.error}). Check your connection and reload.</p> : <div className="min-h-[80dvh]" aria-busy="true" />;
   const { path, at } = s;
+  const day = dayNumber();
   const i = path.findIndex((p) => p.id === at.packId);
   const upcoming = [...path.slice(i), ...path.slice(0, i)].filter((p) => !ev[p.itemId]?.learned).slice(0, 5);
 
@@ -44,6 +48,8 @@ export function PathView({ levels, items }: { levels: Level[]; items: Item[] }) 
           </ol>
         </section>
       )}
+      <AtWork byId={Object.fromEntries(path.map((p) => [p.id, p]))} day={day} />
+      <Minutes path={path} at={at} day={day} />
       <JourneyCards />
       <section aria-labelledby="levels" className="flex flex-col gap-3">
         <h2 id="levels" className="text-[1.7rem]">Every level</h2>

@@ -19,7 +19,8 @@ test("a journey is found on Path, goes on Today by a tap, and leads from one les
   });
   await page.reload();
   await expect(page.getByRole("heading", { name: "Your name, your accent, your way" })).toBeVisible();
-  await expect(page.getByText("Challenge", { exact: true })).toBeVisible(); // what the lesson left is here too
+  await page.goto("/path");
+  await expect(page.getByText("Challenge", { exact: true })).toBeVisible(); // what the lesson left is with the lessons
   await page.goto("/journeys/moved");
   await page.getByRole("link", { name: "Go on" }).click();
   await page.waitForURL(/US-L2-M2/);

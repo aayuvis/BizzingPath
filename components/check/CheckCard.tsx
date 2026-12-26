@@ -19,7 +19,7 @@ export function CheckCard() {
     <section className="rounded-card bg-surface p-5" aria-labelledby="check">
       <h2 id="check" className="mb-2 text-[1.7rem]">{taken ? "Your skills" : "The full check"}</h2>
       <p className="mb-5 text-ink-muted">
-        {n ? `You’re ${n} of ${ASKS.length} in.` : due ? "It’s time to see what has changed." : taken ? `Next check: ${dayOf(nextDue(log)!)}.` : "Your map is a guess from a few taps. Seven minutes makes it real: 26 skills, one by one. You don’t have to."}
+        {n ? `You’re ${n} of ${ASKS.length} in.` : due ? "It’s time to see what has changed." : taken ? `Next check: ${dayOf(nextDue(log)!)}.` : "26 skills, one by one, in seven minutes. You don’t have to."}
       </p>
       <div className="grid gap-2">
         {(n > 0 || due || !taken) && <Link href="/check" className={buttonClass("primary", "w-full")}>{n ? "Carry on" : taken ? "Take it again" : "Take the full check"}</Link>}

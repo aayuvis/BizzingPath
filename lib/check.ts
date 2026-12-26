@@ -10,6 +10,7 @@
  */
 import data from "../data/check/check.json";
 import { AXES, type AxisId } from "./onboarding/config";
+import { lately, moved, type Answers } from "./skills";
 import { axisShare, evidenceSince, nowShape, type Evidence, type Records, type Shape } from "./presence";
 
 export interface Sub { axis: AxisId; id: string; label: string; items: string[]; do: { q: string }; back: { q: string; rev?: boolean } }
@@ -79,11 +80,12 @@ export interface Rating { start: Shape; now: Shape; subs: SubRating[] | null; me
 const FLAT = Object.fromEntries(AXES.map((a) => [a.id, 50])) as Shape;
 
 /** The one rating. Without a check: the estimate from the start, moved by everything done. */
-export function rate({ estimate, log, records, open, top }: { estimate: Shape | null; log: CheckLog; records: Records; open: string[]; top: number }): Rating {
+export function rate({ estimate, log, records, open, top, answers = {}, before }: { estimate: Shape | null; log: CheckLog; records: Records; open: string[]; top: number; /** the lesson cards answered, and the day to stop at */ answers?: Answers; before?: number }): Rating {
+  const cards = lately(answers, before);
   const est = estimate ?? FLAT;
   const estNow = nowShape(est, evidenceSince(records, 0), open, top);
   const last = log.checks.at(-1);
-  if (!last) return { start: est, now: estNow, subs: null, measuredAt: null };
+  if (!last) return { start: est, now: withCards(estNow, cards), subs: null, measuredAt: null };
   const all = log.checks.map((c) => ({ said: saidOf(c.a), ev: evidenceSince(records, c.at) }));
   // "It hasn't come up" this time keeps the last answer there was, so a gap never looks like a move.
   const subs = SUBS.map((sub): SubRating => {
@@ -100,9 +102,10 @@ export function rate({ estimate, log, records, open, top }: { estimate: Shape | 
     start[ax.id] = axis(ax.id, "first", est[ax.id]);
     now[ax.id] = axis(ax.id, "now", estNow[ax.id]);
   }
-  return { start, now, subs, measuredAt: last.at };
+  return { start, now: withCards(now, cards), subs, measuredAt: last.at };
 }
 
+const withCards = (s: Shape, cards: ReturnType<typeof lately>) => Object.fromEntries(AXES.map((a) => [a.id, Math.round(moved(s[a.id], cards[a.id]))])) as Shape;
 export const overall = (s: Shape) => Math.round(AXES.reduce((n, a) => n + s[a.id], 0) / AXES.length);
 const scored = (subs: SubRating[]) => subs.filter((s) => s.now !== null);
 export const strongest = (subs: SubRating[], n = 3) => scored(subs).sort((a, b) => b.now! - a.now!).slice(0, n);

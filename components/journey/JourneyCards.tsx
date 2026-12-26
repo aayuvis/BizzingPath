@@ -31,19 +31,24 @@ export function JourneyCards() {
   );
 }
 
-/** On Today: the next lesson of the journey someone added. Nothing at all if they added none. */
-export function JourneyNext() {
+/** The next lesson of the journey someone added, if they added one. */
+export function useNextInJourney() {
   const added = useAdded() ?? [];
   const done = useDone();
   const packs = useJourneyPacks(added.length > 0);
-  const rows = added.flatMap((id) => {
+  return added.flatMap((id) => {
     const j = journeyById(id);
     const item = j && nextIn(j, done);
     const pack = item ? packs.find((p) => p.itemId === item) : undefined;
     return j && pack ? [{ j, pack }] : [];
-  });
-  return rows.map(({ j, pack }) => (
-    <section key={j.id} className="relative isolate flex min-h-[380px] flex-col justify-end overflow-hidden rounded-card bg-surface p-5">
+  })[0];
+}
+export function JourneyNext() {
+  const next = useNextInJourney();
+  if (!next) return null;
+  const { j, pack } = next;
+  return (
+    <section className="relative isolate flex min-h-[380px] flex-col justify-end overflow-hidden rounded-card bg-surface p-5">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={asset(`/art/scene-${pack.itemId}.webp`)} alt="" loading="lazy" className="absolute inset-x-0 top-0 -z-10 h-[88%] w-full object-cover object-[50%_10%]" />
       <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-bg via-bg/65 via-50% to-transparent" />
@@ -51,5 +56,5 @@ export function JourneyNext() {
       <h2 className="text-[2rem] !leading-[0.95]">{pack.title}</h2>
       <Link href={`/lesson/${pack.id}`} className={buttonClass("secondary", "mt-4 w-full")}>Start</Link>
     </section>
-  ));
+  );
 }

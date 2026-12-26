@@ -8,6 +8,8 @@
  *   bp_hooks       the hook answer        bp_activity    active seconds per day
  *   bp_profile     profiles (onboarding taps, start shape, plan)
  *   bp_skip        "find my start" was skipped
+ *   bp_answers     right or missed, per lesson card: what the six skill numbers are made of
+ *   bp_loop        the line they took each day, whether it was used, and how hard the cards felt (taps)
  *   bp_heard       lessons played in drive mode
  *   bp_feed        Your 4 minutes: card ids dealt, right or missed (bp_daily: the game it replaced)
  *   bp_ref, bp_speak, bp_clips, bp_replies   the same, for the rounds inside Speak, Watch and Coach
@@ -28,10 +30,11 @@ import { useSyncExternalStore } from "react";
 import { EMPTY, type AccentLog } from "../accent/plan";
 import { EMPTY_FEED, type FeedLog } from "../feed";
 import type { Entry } from "../coach/moments";
+import { answer, NO_LOOP, type Answers, type Loop } from "../skills";
 import { EMPTY_CHECK, type CheckLog } from "../check";
 
 const EVT = "bp-store";
-export const KEYS = ["bp_lens", "bp_at", "bp_lessons", "bp_phrases", "bp_challenges", "bp_checkpoints", "bp_drills", "bp_hooks", "bp_activity", "bp_profile", "bp_skip", "bp_heard", "bp_daily", "bp_feed", "bp_ref", "bp_speak", "bp_clips", "bp_replies", "bp_moments", "bp_watched", "bp_used", "bp_toons", "bp_check", "bp_accent", "bp_coach", "bp_dress", "bp_journeys"] as const;
+export const KEYS = ["bp_lens", "bp_at", "bp_lessons", "bp_phrases", "bp_challenges", "bp_checkpoints", "bp_drills", "bp_hooks", "bp_activity", "bp_profile", "bp_skip", "bp_heard", "bp_daily", "bp_feed", "bp_ref", "bp_speak", "bp_clips", "bp_replies", "bp_answers", "bp_loop", "bp_moments", "bp_watched", "bp_used", "bp_toons", "bp_check", "bp_accent", "bp_coach", "bp_dress", "bp_journeys"] as const;
 
 const raw = (k: string) => {
   try {
@@ -156,6 +159,13 @@ export const saveFeed = (f: (l: FeedLog) => FeedLog, key: FeedKey = "bp_feed") =
   const was = read<FeedLog>(key, EMPTY_FEED), now = f(was);
   if (now !== was) write(key, now);
 };
+
+/** A lesson card answered, wherever it was dealt. */
+export const saveAnswer = (day: number, id: string, right: 0 | 1) => {
+  const was = read<Answers>("bp_answers", {}), now = answer(was, day, id, right);
+  if (now !== was) write("bp_answers", now);
+};
+export const saveLoop = (f: (l: Loop) => Loop) => write("bp_loop", f(read<Loop>("bp_loop", NO_LOOP)));
 
 // ── hook answers ─────────────────────────────────────────────
 export const getHook = (packId: string): string | null => read<Record<string, string>>("bp_hooks", {})[packId] ?? null;

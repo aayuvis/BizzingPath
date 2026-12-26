@@ -97,7 +97,7 @@ test("a wrong answer is explained, never scolded, and cannot be changed", async 
 });
 
 test("a challenge logged Done moves the map; time in the app does not", async ({ page }) => {
-  await page.goto("/today");
+  await page.goto("/me");
   await page.evaluate(() => {
     const now = Date.now();
     localStorage.setItem("bp_profile", JSON.stringify({ v: 1, answers: { time: "2plus", role: "ic", issues: [], goal: "land", scenarios: {} }, startLevel: 1, leaders: false, reasons: {}, createdAt: now,
@@ -111,9 +111,11 @@ test("a challenge logged Done moves the map; time in the app does not", async ({
   await page.evaluate(() => localStorage.setItem("bp_activity", JSON.stringify({ [Math.floor(Date.now() / 864e5)]: 99999 })));
   await page.reload();
   await expect(map).toHaveAccessibleName(/Clarity: started at 50, now 55/);
+  await page.goto("/path");
   await page.getByRole("button", { name: "Done", exact: true }).click();
-  await expect(map).toHaveAccessibleName(/Clarity: started at 50, now 58/);
   await expect(page.getByRole("button", { name: "Done", exact: true })).toBeHidden();
+  await page.goto("/me");
+  await expect(map).toHaveAccessibleName(/Clarity: started at 50, now 58/);
 });
 
 test("a rehearsal: they speak, you answer, you tick what you covered", async ({ page }) => {
