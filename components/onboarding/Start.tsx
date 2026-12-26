@@ -66,7 +66,7 @@ export function Start() {
         {Array.from({ length: STEPS }, (_, i) => <span key={i} className={`h-1.5 flex-1 rounded-full ${i <= step ? "bg-accent" : "bg-surface-muted"}`} />)}
       </div>
       <div key={step} className="flex flex-1 flex-col">
-        {step === 0 && <List lead="A friend for people who uproot and replant themselves." title="Which country’s work culture do you know best?" options={LENSES.map((l) => ({ id: l, label: LENS_LABEL[l] }))} value={d.lens} onPick={(lens) => { setFailed(false); go({ lens, time: undefined, issues: [], scenarios: {}, picks: {} }); }} />}
+        {step === 0 && <List lead="A friend for professionals who uproot and replant themselves." title="Which country’s work culture do you know best?" options={LENSES.map((l) => ({ id: l, label: LENS_LABEL[l] }))} value={d.lens} onPick={(lens) => { setFailed(false); go({ lens, time: undefined, issues: [], scenarios: {}, picks: {} }); }} />}
         {step === 1 && <List title="How long have you worked in the US?" options={d.lens === "US" ? TIMES.filter((t) => t.id !== "none") : TIMES} value={d.time} onPick={(time) => go({ time, goal: undefined })} />}
         {step === 2 && <List title="Your role today" options={ROLES} value={d.role} onPick={(role) => go({ role, scenarios: {}, picks: {} })} />}
         {step === 3 && (
