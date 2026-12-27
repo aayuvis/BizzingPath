@@ -1,0 +1,212 @@
+import { test, expect, type Page } from "@playwright/test";
+import { handle } from "../../server/members/handler";
+import { CODE, ENV, Fake, sign } from "../members/fake";
+
+/** Only for a build with members on: npm run e2e:members. The real server code answers, over stand-ins for Supabase and Stripe. */
+const MEMBERS = process.env.NEXT_PUBLIC_MEMBERS_URL ?? "";
+test.skip(!MEMBERS, "members are off in this build");
+const DAY = 86400_000;
+const date = (t: number) => new Date(t).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+type World = { f: Fake; sent: { path: string; body: string }[]; down: boolean; hook: boolean };
+
+async function world(page: Page, seed: Record<string, unknown> = {}): Promise<World> {
+  const w: World = { f: new Fake(), sent: [], down: false, hook: true };
+  await page.route(`${MEMBERS}/**`, async (r) => {
+    const q = r.request();
+    if (w.down) return r.abort();
+    w.sent.push({ path: new URL(q.url()).pathname, body: q.postData() ?? "" });
+    const h = await q.allHeaders();
+    const res = await handle(new Request(q.url(), { method: q.method(), body: q.postData(), headers: { origin: h.origin ?? "http://localhost:3100", ...(h.authorization ? { authorization: h.authorization } : {}) } }), ENV, w.f.fetch);
+    return r.fulfill({ status: res.status, headers: Object.fromEntries(res.headers), body: await res.text() });
+  });
+  // Stripe's own pages: pay, or press back.
+  await page.route("https://pay.test/**", async (r) => {
+    const u = new URL(r.request().url()), s = w.f.things.sessions.find((x) => x.id === u.searchParams.get("s"));
+    if (u.searchParams.has("paid")) {
+      const sub = w.f.pay(s!.id), raw = JSON.stringify({ type: "checkout.session.completed", data: { object: { customer: sub.customer } } });
+      if (w.hook) await handle(new Request("https://w.test/stripe", { method: "POST", body: raw, headers: { "stripe-signature": sign(raw) } }), ENV, w.f.fetch);
+      return r.fulfill({ status: 302, headers: { location: String(s!.success_url) } });
+    }
+    return r.fulfill({ contentType: "text/html", body: s ? `<a href="${u}&paid=1">Pay</a> <a href="${s.cancel_url}">Back</a>` : `<h1>Portal ${u.searchParams.get("portal")}</h1>` });
+  });
+  await page.addInitScript((o) => { if (!sessionStorage.getItem("seeded")) { sessionStorage.setItem("seeded", "1"); localStorage.setItem("bp_skip", "1"); for (const [k, v] of Object.entries(o)) localStorage.setItem(k, JSON.stringify(v)); } }, seed);
+  return w;
+}
+async function signIn(page: Page, email = "ana@example.com") {
+  await page.getByLabel("Email").fill(email);
+  await page.getByRole("button", { name: "Email me a code" }).click();
+  await page.getByLabel("Your code").fill(CODE);
+}
+async function join(page: Page) {
+  await page.goto("/join/");
+  await signIn(page);
+  await page.getByRole("checkbox").check();
+  await page.getByRole("button", { name: "Start my 7 days free" }).click();
+  await page.getByRole("link", { name: "Pay" }).click();
+  await expect(page.getByRole("heading", { name: "You’re in" })).toBeVisible();
+}
+const lock = (page: Page) => page.getByRole("main").getByRole("link", { name: /Start 7 days free|Choose a plan|Join again/ });
+const tidy = async (page: Page) => expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+const done = (step = 9) => ({ step, steps: 10, answers: {}, order: 3, completedAt: Date.now() });
+
+test("free without a login: the videos, the opening questions, the check, the lists and the plain pages", async ({ page }) => {
+  const w = await world(page);
+  for (const p of ["/watch/", "/start/", "/check/", "/today/", "/path/", "/me/", "/notes/", "/terms/", "/privacy/"]) {
+    await page.goto(p);
+    await expect(page.locator("main").first()).toBeVisible();
+    await expect(page.locator("[aria-busy=true]")).toHaveCount(0);
+    await expect(lock(page), p).toHaveCount(0);
+    await tidy(page);
+  }
+  expect(w.sent).toEqual([]);
+});
+
+test("everything else is locked, and the way back is one tap", async ({ page }) => {
+  await world(page);
+  for (const p of ["/coach/", "/accent/", "/swipe/speak/", "/daily/", "/tools/", "/dress/", "/usa/", "/practice/", "/reference/", "/journeys/calls/", "/session/coffee/", "/reference-cards/"]) {
+    expect((await page.goto(p))!.status(), p).toBe(200);
+    await expect(lock(page), p).toBeVisible();
+    await tidy(page);
+  }
+  await page.goto("/coach/");
+  await expect(page.getByRole("navigation", { name: "Main" }).locator("visible=true")).toHaveCount(1);
+  await page.getByRole("link", { name: "Watch the free videos" }).click();
+  await expect(page).toHaveURL(/\/watch/);
+});
+
+test("the first lesson is free, whichever it is; the second asks", async ({ page }) => {
+  await world(page);
+  await page.goto("/lesson/IN-L1-1.3/");
+  await expect(page.getByRole("progressbar", { name: "Lesson progress" })).toBeVisible();
+  await page.goto("/lesson/IN-L0-0.3/"); // only looked at the other one: this can still be it
+  await expect(page.getByRole("progressbar", { name: "Lesson progress" })).toBeVisible();
+  await page.evaluate((l) => localStorage.setItem("bp_lessons", JSON.stringify(l)), { "IN-L1-1.3": { ...done(), step: 0, completedAt: undefined }, "IN-L0-0.3": done() });
+  await page.goto("/lesson/IN-L0-0.3/");
+  await expect(lock(page)).toHaveCount(0);
+  await page.goto("/lesson/IN-L1-1.3/");
+  await expect(page.getByRole("heading", { name: "Your first lesson was free" })).toBeVisible();
+});
+
+test("sign in, choose, agree, pay, and carry on where you were; progress is kept and never sent", async ({ page }) => {
+  const lessons = { "IN-L0-0.3": done(), "IN-L1-1.3": done() };
+  const w = await world(page, { bp_lessons: lessons, bp_answers: { secret: 1 } });
+  await page.goto("/coach/");
+  await lock(page).click();
+  await expect(page.getByText("Then $99 a year or $14.99 a month.", { exact: false })).toBeVisible();
+  await tidy(page);
+  await page.getByLabel("Email").fill("nope");
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("alert").filter({ hasText: "doesn’t look right" })).toBeVisible();
+  await page.getByLabel("Email").fill("Ana@Example.com");
+  await page.keyboard.press("Enter");
+  await expect(page.getByLabel("Your code")).toBeFocused();
+  await page.keyboard.type("000000");
+  await expect(page.getByRole("alert").filter({ hasText: "didn’t work" })).toBeVisible();
+  await page.getByLabel("Your code").fill(CODE);
+  const first = date(Date.now() + 7 * DAY), start = page.getByRole("button", { name: "Start my 7 days free" }), box = page.getByRole("checkbox");
+  await expect(page.getByText(`Your first payment is on ${first}.`, { exact: false })).toBeVisible();
+  await expect(box).not.toBeChecked();
+  await expect(start).toBeDisabled();
+  await box.check();
+  await page.getByRole("radio", { name: /Monthly/ }).check({ force: true });
+  await expect(box).not.toBeChecked(); // a yes to one price is not a yes to another
+  await expect(page.getByText(`will charge my card $14.99 a month, starting on ${first}`, { exact: false })).toBeVisible();
+  await box.check();
+  await tidy(page);
+  await start.click();
+  await page.getByRole("link", { name: "Back" }).click();
+  await expect(page.getByText("Nothing was charged.", { exact: false })).toBeVisible();
+  await page.getByRole("checkbox").check();
+  await page.getByRole("button", { name: "Start my 7 days free" }).click();
+  await page.getByRole("link", { name: "Pay" }).click();
+  await expect(page.getByText(`Free until ${first}.`, { exact: false })).toBeVisible();
+  await page.getByRole("button", { name: "Go on" }).click();
+  await expect(page).toHaveURL(/\/coach/);
+  await expect(lock(page)).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Coach", exact: true })).toBeVisible();
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem("bp_lessons")!))).toEqual(lessons);
+  expect(JSON.stringify(w.sent)).not.toMatch(/secret|bp_|IN-L/);
+  for (const s of w.sent) for (const k of Object.keys(JSON.parse(s.body || "{}"))) expect(["email", "code", "plan", "cents", "trial", "consent", "fresh", "refresh"]).toContain(k);
+});
+
+test("Stripe's message is late: the page asks by itself", async ({ page }) => {
+  const w = await world(page);
+  w.hook = false;
+  await join(page);
+});
+
+test("FIRST100 shows what you'll pay; a tester pays nothing and gives no card; a wrong code says so", async ({ page }) => {
+  const w = await world(page);
+  await page.goto("/join/");
+  await signIn(page);
+  const code = page.getByLabel("Have a code?");
+  await code.fill("NOPE"); await page.keyboard.press("Enter");
+  await expect(page.getByRole("alert").filter({ hasText: "isn’t one we can use" })).toBeVisible();
+  await code.fill("first100"); await page.getByRole("button", { name: "Use it" }).click();
+  await expect(page.getByText("$69.30 for the first year, then $99 a year", { exact: false })).toBeVisible();
+  await tidy(page);
+  await code.fill("green-door-77"); await page.getByRole("button", { name: "Use it" }).click();
+  await expect(page.getByRole("checkbox")).toHaveCount(0);
+  await page.getByRole("button", { name: "Start my 3 months" }).click();
+  await expect(page.getByRole("heading", { name: "You’re in" })).toBeVisible();
+  expect(w.f.things.sessions).toEqual([]);
+  await page.goto("/me/");
+  await expect(page.getByText("No card. It stops by itself.", { exact: false })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Cancel membership" })).toHaveCount(0);
+});
+
+test("on Me: cancel goes to Stripe, sign out locks, delete stops the payment", async ({ page }) => {
+  const w = await world(page);
+  await join(page);
+  await page.goto("/me/");
+  await expect(page.getByText("Your first payment is that day.", { exact: false })).toBeVisible();
+  await tidy(page);
+  await page.getByRole("button", { name: "Cancel membership" }).click();
+  await expect(page.getByRole("heading", { name: "Portal cancel" })).toBeVisible();
+  w.f.subs[0].cancel_at_period_end = true;
+  await page.goto("/me/?member=1");
+  await expect(page.getByText("Cancelled. Open until", { exact: false })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Cancel membership" })).toHaveCount(0);
+  await page.getByRole("button", { name: "Delete my account" }).click();
+  await page.getByRole("button", { name: "Delete it" }).click();
+  await expect(page.getByText("Your account is deleted.", { exact: false })).toBeVisible();
+  expect([w.f.subs[0].status, w.f.users.size]).toEqual(["canceled", 0]);
+  await page.goto("/coach/");
+  await expect(lock(page)).toBeVisible();
+});
+
+test("offline: a member stays in, for a week past the date and no longer; someone who cancelled, only to the date", async ({ page }) => {
+  const w = await world(page);
+  await join(page);
+  w.down = true;
+  const past = (days: number, renews = true) => page.evaluate(([d, r, day]) => {
+    const s = JSON.parse(localStorage.getItem("uc_member")!), t = Date.now() - d * day;
+    s.at = t - day; s.member.until = new Date(t).toISOString(); s.member.renews = r ? s.member.until : null;
+    localStorage.setItem("uc_member", JSON.stringify(s));
+  }, [days, renews ? 1 : 0, DAY]);
+  const see = async (locked: boolean) => { await page.goto("/coach/"); await expect(page.locator("[aria-busy=true]")).toHaveCount(0); await expect(lock(page)).toHaveCount(locked ? 1 : 0); };
+  await see(false);
+  await past(6); await see(false);
+  await past(8); await see(true);
+  await past(1, false); await see(true);
+  w.down = false; // back online: the server says it is still open
+  await page.goto("/coach/");
+  await expect(page.getByRole("heading", { name: "Coach", exact: true })).toBeVisible();
+});
+
+test("an ended membership locks at the next look, and a server that is down says so plainly", async ({ page }) => {
+  const w = await world(page);
+  await join(page);
+  w.f.subs[0].status = "canceled";
+  Object.assign([...w.f.rows.values()][0], { status: "ended", access_until: null, renews_at: null });
+  await page.evaluate(() => { const s = JSON.parse(localStorage.getItem("uc_member")!); s.at -= 7 * 3600_000; localStorage.setItem("uc_member", JSON.stringify(s)); });
+  await page.goto("/coach/");
+  await expect(page.getByRole("heading", { name: "Your membership has ended" })).toBeVisible();
+  await page.goto("/join/");
+  await expect(page.getByRole("heading", { name: "Choose your plan" })).toBeVisible(); // the free week is used
+  await expect(page.getByRole("button", { name: "Join", exact: true })).toBeDisabled();
+  await page.getByRole("checkbox").check();
+  w.f.broken = "api.stripe.com";
+  await page.getByRole("button", { name: "Join", exact: true }).click();
+  await expect(page.getByRole("alert").filter({ hasText: "Nothing was charged" })).toBeVisible();
+});

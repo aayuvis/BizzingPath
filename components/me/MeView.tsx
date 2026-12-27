@@ -6,10 +6,12 @@ import { Inline } from "@/components/content/Inline";
 import { CheckCard } from "@/components/check/CheckCard";
 import { PresencePanel } from "@/components/presence/PresenceMap";
 import { Card } from "@/components/shell/Page";
+import { MemberCard } from "@/components/members/MemberCard";
 import { NoteCard } from "@/components/founders/NotesView";
 import { buttonClass } from "@/components/ui/Button";
 import { eraseAll, togglePhrase, useKey, type SavedPhrase } from "@/lib/lesson/state";
 import { useProfile } from "@/lib/profile";
+import { MEMBERS_ON } from "@/lib/members/plans";
 import { NO_LOOP, wins, type Loop } from "@/lib/skills";
 import { plain, speak } from "@/lib/speech/device";
 import { usePath } from "@/lib/usePath";
@@ -66,10 +68,11 @@ export function MeView() {
           <p className="mb-4 text-[0.92rem] text-ink-muted">A private link that opens your place there. Anyone with the link can see your progress.</p>
           <MoveLink />
         </Card>
+        <MemberCard />
         <NoteCard />
         <Card>
           <h2 className="mb-1 text-[1.7rem]">Your data</h2>
-          <p className="mb-4 text-[0.92rem] text-ink-muted">Kept on this device only. Nothing is sent anywhere.</p>
+          <p className="mb-4 text-[0.92rem] text-ink-muted">{MEMBERS_ON ? "Your lessons and answers are kept on this device only. Erasing them doesn’t touch your membership." : "Kept on this device only. Nothing is sent anywhere."}</p>
           {sure ? (
             <div className="grid grid-cols-2 gap-2">
               <button type="button" onClick={() => { eraseAll(); location.reload(); }} className={buttonClass("secondary", "!text-danger")}>Erase it all</button>

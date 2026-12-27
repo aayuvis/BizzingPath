@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Barlow_Condensed, Inter_Tight } from "next/font/google";
 import "./globals.css";
+import { Gate } from "@/components/members/Gate";
 import { UpdateBanner } from "@/components/shell/UpdateBanner";
 
 // next/font self-hosts the files at build time: no request to a font CDN at run time.
@@ -26,7 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${sans.variable} ${display.variable} h-full antialiased`}>
       <body className="min-h-full bg-bg text-ink">
-        {children}
+        <Gate>{children}</Gate>
         <UpdateBanner />
       </body>
     </html>

@@ -1,0 +1,17 @@
+name = "uprooters-members"
+main = "worker.ts"
+compatibility_date = "2026-12-01"
+workers_dev = true
+# the secrets typed into Cloudflare's dashboard stay when this is deployed again
+keep_vars = true
+# emails must never reach a log
+observability = { enabled = false }
+
+# Secrets, set in the dashboard, never here:
+# SUPABASE_URL, SUPABASE_SERVICE_KEY, STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, TESTER_CODE
+[vars]
+# Resend's free plan sends 100 emails a day. Raise this when you move to a paid one.
+CODES_PER_DAY = "90"
+# What a plan costs, in cents (US dollars). A change here is the whole change: Stripe and the screens follow. Members keep the price they joined at.
+MONTHLY_CENTS = "1499"
+YEARLY_CENTS = "9900"

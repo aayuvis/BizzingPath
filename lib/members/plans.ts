@@ -1,0 +1,44 @@
+/** Membership, as the app's screens and server/members both read it. Prices are not here: the server's settings hold them and the screens ask. */
+export const PLANS = {
+  yearly: { interval: "year", label: "Yearly", per: "year" },
+  monthly: { interval: "month", label: "Monthly", per: "month" },
+} as const;
+export type Plan = keyof typeof PLANS;
+export const isPlan = (x: unknown): x is Plan => x === "yearly" || x === "monthly";
+
+/** In cents, from the server. */
+export type Prices = Record<Plan, number>;
+
+export const TRIAL_DAYS = 7;
+/** The first hundred: 30% off every payment in the first 12 months. */
+export const FIRST = { code: "FIRST100", percent: 30, months: 12, max: 100 } as const;
+export const TESTER = { months: 3, max: 25 } as const;
+/** Changes whenever the words beside the tick box change: it is saved with each yes. */
+export const CONSENT = "2026-12-27";
+
+export const SELLER = "Bizzing LLC";
+export const SUPPORT = "hello@uprootersclub.com";
+
+export const money = (cents: number) => `$${(cents / 100).toFixed(cents % 100 ? 2 : 0)}`;
+/** As Stripe rounds it: the discount is rounded to a cent, then taken off. */
+export const less = (cents: number, percent: number) => cents - Math.round((cents * percent) / 100);
+
+/** What the Worker says about a member. No name, no progress, no answers. */
+export interface Member {
+  email: string;
+  plan: Plan | "tester" | null;
+  status: "none" | "trialing" | "active" | "past_due" | "ended" | "tester";
+  /** Open now. */
+  open: boolean;
+  /** Open until (ISO), with the days of grace already in it. */
+  until: string | null;
+  /** The next payment, or the end of a trial (ISO). */
+  renews: string | null;
+  /** Set when they have cancelled: it stops on this day. */
+  ends: string | null;
+  /** Can still have the free week. */
+  trial: boolean;
+}
+
+/** Set at build time. Unset, the app has no login, no lock and no price. */
+export const MEMBERS_ON = !!process.env.NEXT_PUBLIC_MEMBERS_URL;
