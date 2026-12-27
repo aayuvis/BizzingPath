@@ -474,7 +474,7 @@ function Note({ card, onMark, onNext }: P<"note">) {
       )}
       <div className="no-bar min-h-0 overflow-y-auto">
         <p className="font-display text-[1.5rem] font-bold uppercase leading-none text-accent">{card.by}</p>
-        <p className="mt-1 text-[0.95rem] text-ink-muted">{card.role} and founder</p>
+        <p className="mt-1 text-[0.95rem] text-ink">{card.role} and founder</p>
         <blockquote className={`mt-4 font-display font-bold leading-[1.06] ${card.quote.length > 150 ? "text-[1.6rem]" : card.quote.length > 90 ? "text-[1.9rem]" : "text-[2.3rem]"}`}>“{card.quote}”</blockquote>
         <p className="mt-4 text-[1.05rem] leading-snug"><b className="text-accent">Try this. </b>{card.tryThis}</p>
       </div>

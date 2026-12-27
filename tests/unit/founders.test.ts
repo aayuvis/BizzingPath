@@ -44,7 +44,8 @@ describe("founders' notes", () => {
       expect(first.kind === "note" && first.to?.to).toMatch(new RegExp(`/lesson/${lens}-.*-${lesson.replace(".", "\\.")}$`));
     }
   });
-  it("a founder with a story has a picture large enough for a card", () => {
-    for (const f of FOUNDERS) if (f.notes.length) expect(existsSync(`public${f.photo!.replace(".webp", "-lg.webp")}`), f.name).toBe(true);
+  it("every story has a picture, small and card-sized", () => {
+    for (const n of NOTES) for (const f of [n.photo!, n.photo!.replace(".webp", "-lg.webp")]) expect(existsSync(`public${f}`), `${n.id} ${f}`).toBe(true);
+    expect(new Set(NOTES.map((n) => n.photo)).size).toBeGreaterThanOrEqual(4);
   });
 });
