@@ -54,7 +54,13 @@ export function NotesView() {
             <p className="text-[1rem] text-ink-muted">{f.places.join(", ")}</p>
           </div>
         </div>
-        {!f.notes.length && <p className="mt-6 rounded-card bg-surface p-5 text-[1.1rem] lg:p-7">{f.name}’s notes are coming.</p>}
+        {!f.notes.length && (
+          <div className="mt-6 max-w-xl overflow-hidden rounded-card bg-surface">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            {f.waiting && <img src={asset(f.waiting.replace(".webp", "-lg.webp"))} alt="" className="aspect-[4/3] w-full object-cover object-top" />}
+            <p className="p-5 text-[1.1rem] lg:p-7">{f.name}’s notes are coming.</p>
+          </div>
+        )}
         <ul className="mt-6 grid gap-4 lg:grid-cols-2">
           {f.notes.map((n) => {
             const l = lesson(n.item);

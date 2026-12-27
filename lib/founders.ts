@@ -26,6 +26,8 @@ export interface Founder {
   places: string[];
   /** A square picture, "/art/founder-aayush-sea.webp". The first letter stands in until there is one. */
   photo?: string;
+  /** Shown beside "notes are coming" while there are none. */
+  waiting?: string;
   /** Empty until the founder has told a story and read it back. */
   notes: FounderNote[];
 }
@@ -187,7 +189,8 @@ export const FOUNDERS: Founder[] = [
   {
     id: "amrita",
     name: "Amrita",
-    photo: "/art/founder-amrita.webp",
+    photo: "/art/founder-amrita-terrace.webp",
+    waiting: "/art/founder-amrita-street.webp",
     role: "Vice President",
     schools: ["IIT"],
     places: ["India", "Germany", "US"],

@@ -44,6 +44,9 @@ describe("founders' notes", () => {
       expect(first.kind === "note" && first.to?.to).toMatch(new RegExp(`/lesson/${lens}-.*-${lesson.replace(".", "\\.")}$`));
     }
   });
+  it("every founder's own pictures exist, small and large", () => {
+    for (const f of FOUNDERS) for (const p of [f.photo, f.waiting]) if (p) for (const x of [p, p.replace(".webp", "-lg.webp")]) expect(existsSync(`public${x}`), x).toBe(true);
+  });
   it("every story has a picture, small and card-sized", () => {
     for (const n of NOTES) for (const f of [n.photo!, n.photo!.replace(".webp", "-lg.webp")]) expect(existsSync(`public${f}`), `${n.id} ${f}`).toBe(true);
     expect(new Set(NOTES.map((n) => n.photo)).size).toBeGreaterThanOrEqual(4);
