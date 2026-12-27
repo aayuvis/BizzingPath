@@ -26,7 +26,7 @@ Do it all in Stripe's **test mode** first (step 7), then once more with the live
 3. **Stripe.** Account in the name of Bizzing LLC, paid out to Mercury. *Developers → API keys*: copy the secret key. Don't make any products: the Worker makes the product, both prices, the `FIRST100` code and the cancel page itself.
 4. **Cloudflare.** *Workers & Pages → Create → Import a repository* → this repo and its working branch.
    - Name `uprooters-members`, root directory `server/members`, build command empty, deploy command `npx wrangler deploy`.
-   - Turn off builds for other branches.
+   - The first build uses `main`, which has no `server/members`, and stops at "root directory not found". Set *Settings → Build → Branch control* to the working branch and turn preview builds off. The next push to that branch builds it.
    - *Settings → Variables and Secrets*, each as type **Secret**:
 
    | Name | What |
