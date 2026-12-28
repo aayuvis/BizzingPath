@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useState } from "react";
 import { CheckDue } from "@/components/check/CheckCard";
 import { NextMoment } from "@/components/coach/NextMoment";
+import { StyleCard } from "@/components/style/StyleCard";
+import { finished, NO_STYLE, type StyleLog } from "@/lib/style-log";
 import { InterviewNext } from "@/components/interview/InterviewNext";
 import { presses, type Interview } from "@/lib/interview";
 import { UpNext } from "@/components/library/UpNext";
@@ -24,7 +26,7 @@ import { compose } from "@/lib/sessions/compose";
 import type { Position } from "@/lib/sessions/compose";
 
 export function Pressing({ day, days }: { day: number; days: number }) {
-  const moments = useKey<Entry[]>("bp_moments", NO_ENTRIES), log = useCheck();
+  const moments = useKey<Entry[]>("bp_moments", NO_ENTRIES), log = useCheck(), style = useKey<StyleLog>("bp_style", NO_STYLE);
   const [now] = useState(() => Date.now());
   const interview = useKey<Interview | null>("bp_interview", null);
   if (!moments || !log) return null;
@@ -32,6 +34,7 @@ export function Pressing({ day, days }: { day: number; days: number }) {
   const talk = open(moments)[0];
   if (talk && talk.due !== null && (isOver(talk, day) || talk.due - day < 7)) return <NextMoment />;
   if (remind(log, now)) return <CheckDue />;
+  if (days === 7 && style && !finished(style)) return <StyleCard />; // offered once, a week in
   if (days === GOAL)
     return (
       <section className="rounded-card bg-surface p-5 lg:p-7">

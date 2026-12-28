@@ -8,6 +8,14 @@ which of the two was said. A sentence: transcribed back. The best of several tak
 """
 import base64, concurrent.futures as cf, difflib, json, os, random, re, subprocess, sys
 import record as r
+try:
+    import cmudict
+    CMU = cmudict.dict()
+except ImportError:
+    CMU = {}
+
+# The day about the T that goes missing: written the way it is said, or the voice puts the T back.
+SPOKEN = {'twenty': 'twenny', 'internet': 'innernet', 'center': 'senner', 'plenty': 'plenny', 'wanted': 'wonnid', 'winter': 'winner', 'printer': 'prinner', 'county': 'cowny'}
 
 VOICE = os.environ.get('COACH_VOICE', 'Vindemiatrix')
 votes = cf.ThreadPoolExecutor(64)
@@ -26,6 +34,12 @@ def hear(wav):
     return d['candidates'][0]['content']['parts'][0].get('text', '')
 
 
+def alike(a, b):
+    """The same word to the ear: two and to, right and write."""
+    a, b = ''.join(r.words(a)), ''.join(r.words(b))
+    return a == b or bool({tuple(x) for x in CMU.get(a, [])} & {tuple(x) for x in CMU.get(b, [])})
+
+
 def grade(c, wav):
     """0 to 1."""
     if c['kind'] == 'sentence':
@@ -34,7 +48,7 @@ def grade(c, wav):
         return sum(votes.map(lambda _: ask(wav, 'Judging only by sound, which word is said in this clip?', [c['text'], c['other']]) == c['text'], range(6))) / 6
     beats = [b.lower() for b in c['say']]
     if len(beats) == 1:
-        return 1 if r.words(hear(wav)) == r.words(c['text']) else 0
+        return 1 if alike(hear(wav), c['text']) else 0
     opts = ['-'.join(b.upper() if i == k else b for i, b in enumerate(beats)) for k in range(len(beats))]
     return sum(votes.map(lambda _: ask(wav, f'The word "{c["text"]}" is said in this clip. Judging only by sound, which syllable (in capitals) is the strongest?', opts) == opts[c['stress']], range(6))) / 6
 
@@ -44,7 +58,7 @@ def one(c):
     best = (-1, b'')
     for turn in range(7):
         try:
-            wav = r.riff(r.samples(r.speak(c['text'], VOICE))) if c['kind'] == 'sentence' else r.last_word(r.speak(f"The word is... {c['text']}.", VOICE))
+            wav = r.riff(r.samples(r.speak(c['text'], VOICE))) if c['kind'] == 'sentence' else r.last_word(r.speak(f"The word is... {SPOKEN.get(c['text'], c['text'])}.", VOICE))
             secs = len(wav) / 48000
             if c['kind'] != 'sentence' and not .25 < secs < 2.2:
                 continue

@@ -39,4 +39,4 @@ export function said(log: AccentLog, word: string, day: number): AccentLog {
   if (w?.day === day) return log;
   return { ...log, words: { ...log.words, [word]: { n: (w?.n ?? 0) + 1, day } } };
 }
-export const heardWell = (log: AccentLog, sound: SoundKey, score: number): AccentLog => ({ ...log, ear: { ...log.ear, [sound]: Math.max(score, log.ear[sound] ?? 0) } });
+export const heardWell = (log: AccentLog, sound: string, score: number): AccentLog => ({ ...log, ear: { ...log.ear, [sound]: Math.max(score, log.ear[sound] ?? 0) } });

@@ -1,0 +1,271 @@
+# word | beats, the strong one in capitals | a line to say it in. "+word" is already in accent.json. Built into data/accent/days.json by tools/voice/days.py
+[r1]
+red|RED|The red folder, please.
+right|RIGHT|That sounds right to me.
+read|REED|Did you read the report?
+road|ROHD|The road is closed.
+room|ROOM|Is this room free?
+run|RUN|I have to run.
+ready|RED-ee|Are you ready?
+rest|REST|I’ll send the rest today.
+[r2]
+car|KAR|My car is outside.
+four|FOR|I have four questions.
+more|MOR|I need more time.
+hour|OW-er|Give me an hour.
+year|YEER|It was a good year.
+door|DOR|The door is open.
+here|HEER|I’m over here.
+your|YOR|Is this your seat?
+[r3]
++work
+first|FURST|You go first.
+girl|GURL|The girl waved at us.
+learn|LURN|I learn fast.
+early|UR-lee|I came in early.
+person|PUR-sun|She’s the right person.
+birthday|BURTH-day|Happy birthday!
+nurse|NURS|My sister is a nurse.
+[r4]
+try|TRY|Let me try.
+drive|DRYV|I can drive.
+great|GRAYT|That’s great news.
+price|PRYS|What’s the price?
+street|STREET|It’s across the street.
+friend|FREND|This is my friend.
+bring|BRING|I’ll bring lunch.
+from|FRUM|Where are you from?
+[t1]
+time|TYM|What time is it?
+ten|TEN|Give me ten minutes.
+two|TOO|I have two kids.
+team|TEEM|Meet the team.
+talk|TAWK|Can we talk?
+tell|TEL|Tell me more.
+take|TAYK|Take your time.
+today|tuh-DAY|I’ll do it today.
+[t2]
++water
++meeting
+better|BED-er|That’s much better.
+city|SID-ee|I love this city.
+later|LAY-der|See you later.
+little|LID-ul|Just a little.
+letter|LED-er|I got your letter.
+waiting|WAY-ding|I’m waiting outside.
+[t3]
+what|WUT|What do you think?
+not|NAHT|I’m not sure.
+get|GET|Did you get my note?
+that|THAT|What was that?
+can’t|KANT|I can’t make it.
+about|uh-BOWT|What about Monday?
+start|START|Let’s start.
+great|GRAYT|That’s great news.
+[t4]
+twenty|TWUN-ee|I have twenty minutes.
+internet|IN-er-net|The internet is down.
+center|SEN-er|It’s in the center.
+plenty|PLEN-ee|We have plenty of time.
+wanted|WAH-nid|I wanted to ask you.
+winter|WIN-er|The winter is long here.
+printer|PRIN-er|The printer is stuck.
+county|KOW-nee|We live in the next county.
+[d1]
+worked|WURKT|It worked.
+moved|MOOVD|We moved in May.
+needed|NEE-did|I needed that.
+called|KAWLD|I called you twice.
+finished|FIN-isht|I finished it.
+started|STAR-did|We started late.
+checked|CHEKT|I checked it twice.
++asked
+[th1]
++think
++three
+thing|THING|One more thing.
+Thursday|THURZ-day|Is Thursday okay?
+both|BOHTH|We need both.
+health|HELTH|Health comes first.
+north|NORTH|Go north from here.
+nothing|NUTH-ing|Nothing changed.
+[th2]
+this|THIS|I like this one.
+they|THAY|They said yes.
+there|THAIR|I’ll be there.
+other|UTH-er|The other one, please.
+mother|MUTH-er|My mother is visiting.
+together|tuh-GETH-er|Let’s do it together.
+brother|BRUTH-er|My brother lives in Texas.
+another|uh-NUTH-er|Can I have another?
+[v1]
++very
+video|VID-ee-oh|Turn your video on.
+voice|VOYS|I know that voice.
+have|HAV|I have an idea.
+five|FYV|Give me five minutes.
+seven|SEV-un|See you at seven.
+never|NEV-er|I’ve never been there.
+visit|VIZ-it|Come visit us.
+[w1]
++we
+why|WY|Why not?
+week|WEEK|See you next week.
+one|WUN|I’ll take one.
+want|WAHNT|What do you want?
+away|uh-WAY|I’ll be away on Friday.
+would|WOOD|Would you like some?
+woman|WOOM-un|Who’s that woman?
+[l1]
+like|LYK|I like it.
+late|LAYT|Sorry I’m late.
+listen|LIS-un|Listen to this.
+lunch|LUNCH|Let’s get lunch.
+leave|LEEV|I have to leave.
+local|LOH-kul|Try the local food.
+last|LAST|I saw her last week.
+alone|uh-LOHN|You’re not alone.
+[l2]
+people|PEE-pul|People liked it.
+call|KAWL|I’ll call you.
+well|WEL|That went well.
+school|SKOOL|School starts at eight.
+email|EE-mayl|I’ll send you an email.
+able|AY-bul|Will you be able to come?
+small|SMAWL|A small coffee, please.
+detail|DEE-tayl|One detail is missing.
+[f1]
+coffee|KAW-fee|Want a coffee?
+phone|FOHN|Where’s my phone?
+office|AW-fis|I’m at the office.
+after|AF-ter|Call me after lunch.
+enough|ih-NUF|That’s enough.
+before|bih-FOR|Let’s talk before noon.
+different|DIF-runt|This one is different.
+follow|FAH-loh|I’ll follow up.
+[p1]
+pay|PAY|I’ll pay for this.
+paper|PAY-per|We’re out of paper.
+book|BOOK|Can I book a room?
+busy|BIZ-ee|I’m busy until three.
+public|PUB-lik|It’s a public holiday.
+park|PARK|You can park here.
+buy|BY|I’ll buy the coffee.
+pick|PIK|Pick a day.
+[z1]
+is|IZ|This is Ravi.
+busy|BIZ-ee|I’m busy until three.
+because|bih-KUZ|I called because it’s late.
+easy|EE-zee|That was easy.
+please|PLEEZ|One coffee, please.
+these|THEEZ|Are these yours?
+zero|ZEER-oh|We’re at zero.
+reason|REE-zun|There’s a reason.
+[sh1]
+she|SHEE|She said yes.
+sure|SHOOR|Are you sure?
+shop|SHAHP|The shop is closed.
+much|MUCH|Thanks so much.
+change|CHAYNJ|Can I change it?
+job|JAHB|I got the job!
+just|JUST|I just got here.
+January|JAN-yoo-air-ee|We start in January.
+[ih1]
+big|BIG|It’s a big deal.
+six|SIKS|Dinner is at six.
+fix|FIKS|I can fix that.
+did|DID|Did you see it?
+each|EECH|Ten dollars each.
+keep|KEEP|Keep the change.
+finish|FIN-ish|Did you finish it?
+evening|EEV-ning|Have a good evening.
+[ae1]
+map|MAP|Check the map.
+happy|HAP-ee|I’m happy to help.
+class|KLAS|My class starts at nine.
+chance|CHANS|Give me a chance.
+laptop|LAP-tahp|My laptop is dead.
+answer|AN-ser|What’s the answer?
+half|HAF|I’ll take half.
+glad|GLAD|I’m glad you came.
+[uh1]
+cup|KUP|A cup of tea, please.
+money|MUN-ee|It’s not about the money.
+Monday|MUN-day|See you on Monday.
+up|UP|What’s up?
+trouble|TRUB-ul|No trouble at all.
+much|MUCH|Thanks so much.
+country|KUN-tree|It’s a big country.
+done|DUN|I’m done.
+[ah1]
+stop|STAHP|Let’s stop here.
+box|BAHKS|It’s in the box.
+problem|PRAH-blum|No problem.
+option|AHP-shun|That’s one option.
+doctor|DAHK-ter|I have a doctor’s appointment.
+job|JAHB|I got the job!
+possible|PAH-suh-bul|Is that possible?
+lot|LAHT|Thanks a lot.
+[oh1]
+go|GOH|Let’s go.
+home|HOHM|I’m going home.
+know|NOH|I don’t know.
+don’t|DOHNT|Don’t worry.
+most|MOHST|Most of it is done.
+hope|HOHP|I hope so.
+open|OH-pun|Are you open on Sunday?
+over|OH-ver|Come over tonight.
+[end1]
+bad|BAD|Not bad.
+job|JAHB|I got the job!
+big|BIG|It’s a big deal.
+food|FOOD|The food is great.
+side|SYD|It’s on the other side.
+love|LUV|I love it.
+always|AWL-wayz|You’re always early.
+bag|BAG|Is this your bag?
+[end2]
+next|NEKST|Who’s next?
+text|TEKST|Text me.
+fact|FAKT|That’s a fact.
+desk|DESK|It’s on your desk.
+help|HELP|Can you help me?
+left|LEFT|Turn left.
+friends|FRENDZ|We’re old friends.
+worked|WURKT|It worked.
+[extra1]
+stop|STAHP|Let’s stop here.
+smile|SMYL|Smile!
+speak|SPEEK|Can I speak to Dan?
+stress|STRES|That’s a lot of stress.
+spring|SPRING|I moved here in spring.
+screen|SKREEN|Can you see my screen?
+sport|SPORT|What sport do you play?
+school|SKOOL|School starts at eight.
+[beat1]
+report|rih-PORT|The report is ready.
+event|ih-VENT|The event is on Friday.
+design|dih-ZYN|I like the design.
+mistake|mih-STAYK|My mistake.
+hotel|hoh-TEL|Which hotel?
+moment|MOH-munt|One moment, please.
+number|NUM-ber|What’s your number?
+begin|bih-GIN|Let’s begin.
+[schwa1]
+again|uh-GEN|Say that again?
+tomorrow|tuh-MAH-roh|See you tomorrow.
+company|KUM-puh-nee|It’s a small company.
+second|SEK-und|Hang on a second.
+about|uh-BOWT|What about Monday?
+support|suh-PORT|Thanks for your support.
+banana|buh-NAN-uh|A coffee and a banana.
+system|SIS-tum|The system is slow.
+[tion1]
+information|in-fer-MAY-shun|Thanks for the information.
+education|ej-uh-KAY-shun|Education matters to us.
+situation|sich-oo-AY-shun|It’s a tricky situation.
+position|puh-ZISH-un|I applied for the position.
+ability|uh-BIL-uh-tee|She has real ability.
+university|yoo-nuh-VUR-suh-tee|Which university?
+electricity|ih-lek-TRIS-uh-tee|The electricity is out.
+technical|TEK-nih-kul|It’s a technical question.

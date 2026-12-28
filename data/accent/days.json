@@ -1,0 +1,1294 @@
+[
+ {
+  "id": "r1",
+  "set": "R",
+  "title": "R at the start",
+  "how": "Pull the tongue back and touch nothing. Round your lips a little before you start.",
+  "trick": "Say uh first, then slide in: uh-red, uh-red, red.",
+  "look": [
+   {
+    "word": "right",
+    "hold": "R"
+   }
+  ],
+  "watch": [
+   "R"
+  ],
+  "pairs": [
+   [
+    "light",
+    "right"
+   ],
+   [
+    "long",
+    "wrong"
+   ],
+   [
+    "lock",
+    "rock"
+   ],
+   [
+    "lead",
+    "read"
+   ],
+   [
+    "load",
+    "road"
+   ],
+   [
+    "list",
+    "wrist"
+   ]
+  ],
+  "home": {
+   "IN": "Your R taps the roof of the mouth once, like र.",
+   "CN": "Your R has a light buzz in it, close to zh.",
+   "DE": "Your R lives at the back, in the throat. This one never goes there.",
+   "JP": "Your R is one quick tap, halfway to an L.",
+   "KR": "Your ㄹ taps the roof, or turns into an L."
+  }
+ },
+ {
+  "id": "r2",
+  "set": "R",
+  "title": "R at the end",
+  "how": "Say it, every time. The tongue pulls back and holds while the sound fades.",
+  "trick": "Growl: errr. Now drop it into car.",
+  "look": [
+   {
+    "word": "car",
+    "hold": "R"
+   }
+  ],
+  "watch": [
+   "R",
+   "ER"
+  ],
+  "pairs": [
+   [
+    "heart",
+    "hot"
+   ],
+   [
+    "card",
+    "cod"
+   ],
+   [
+    "part",
+    "pot"
+   ],
+   [
+    "court",
+    "coat"
+   ]
+  ],
+  "home": {
+   "IN": "Many of us learned the British way: the R at the end goes quiet. Here it comes back.",
+   "CN": "Beijing has it already: the er in 二. Farther south it often disappears.",
+   "DE": "Your R at the end melts into ah: Mutter, besser. Here it stays an R.",
+   "JP": "Car becomes kah, with a long ah. The R is missing.",
+   "KR": "카 stops at the vowel. The R is missing."
+  },
+  "last": true
+ },
+ {
+  "id": "r3",
+  "set": "R",
+  "title": "The er in work",
+  "how": "There is no vowel in work. It’s W, a long er, and K.",
+  "trick": "Hold it for two seconds: wuuuurk. If your mouth moves, start again.",
+  "look": [
+   {
+    "word": "work",
+    "hold": "ER"
+   }
+  ],
+  "watch": [
+   "ER"
+  ],
+  "pairs": [
+   [
+    "hurt",
+    "hut"
+   ],
+   [
+    "shirt",
+    "shut"
+   ],
+   [
+    "turn",
+    "ton"
+   ]
+  ],
+  "home": {
+   "IN": "The vowel and the R come out one after the other, with a tap. Here they’re one sound.",
+   "CN": "Close to 二, with your lips pushed out a little.",
+   "DE": "Close to the ö in möchte. Relax the lips and pull the tongue back.",
+   "JP": "First becomes fah-sto, with a long ah. Pull the tongue back instead.",
+   "KR": "어 takes its place. Same spot, but pull the tongue back."
+  }
+ },
+ {
+  "id": "r4",
+  "set": "R",
+  "title": "R after another letter",
+  "how": "TR sounds like chr. DR sounds like jr. Try is close to chry.",
+  "trick": "Get your lips round before you say the T.",
+  "look": [
+   {
+    "word": "try",
+    "hold": "R"
+   }
+  ],
+  "watch": [
+   "R"
+  ],
+  "pairs": [
+   [
+    "play",
+    "pray"
+   ],
+   [
+    "glass",
+    "grass"
+   ],
+   [
+    "fly",
+    "fry"
+   ]
+  ],
+  "home": {
+   "IN": "You say a clean T, then a tapped R. Here the two melt together.",
+   "CN": "Watch that the R doesn’t turn into a W, or vanish: from, not fom.",
+   "DE": "You say a crisp T, then a throat R. Here both happen up front.",
+   "JP": "A small vowel slips in: to-rai. Go straight from one to the other.",
+   "KR": "A small vowel slips in: teu-rai. Go straight from one to the other."
+  }
+ },
+ {
+  "id": "t1",
+  "set": "T and D",
+  "title": "T at the start",
+  "how": "Tip of the tongue on the bump behind your top teeth. Then let go with a puff of air.",
+  "trick": "Hold a tissue in front of your mouth. It should jump on time, and stay still on dime.",
+  "look": [
+   {
+    "word": "time",
+    "hold": "T"
+   }
+  ],
+  "watch": [
+   "T"
+  ],
+  "pairs": [
+   [
+    "time",
+    "dime"
+   ],
+   [
+    "ten",
+    "den"
+   ],
+   [
+    "two",
+    "do"
+   ],
+   [
+    "town",
+    "down"
+   ],
+   [
+    "tie",
+    "die"
+   ]
+  ],
+  "home": {
+   "IN": "Your T curls back, as in ट, or sits on the teeth, as in त. No puff in either one.",
+   "CN": "You have this one: the t in 他, puff and all.",
+   "DE": "You have this one. Same place, same puff.",
+   "JP": "Two becomes tsu and team becomes chee-mu. Keep it a plain T, with more air.",
+   "KR": "Use ㅌ, never ㄷ or ㄸ. The puff is what they listen for."
+  }
+ },
+ {
+  "id": "t2",
+  "set": "T and D",
+  "title": "The quick T",
+  "how": "Between two vowels, an American T is a fast, light D. Water is wah-der.",
+  "trick": "Say ladder. Now say latter. Same sound.",
+  "look": [
+   {
+    "word": "water",
+    "hold": "DX"
+   }
+  ],
+  "watch": [
+   "DX"
+  ],
+  "pairs": [],
+  "home": {
+   "IN": "You say a full, hard T: wah-Ter. The tap you use for R at home is the sound they make here.",
+   "CN": "There’s nothing like it at home. Think of a D so quick it barely happens.",
+   "DE": "You say a crisp T, like the British. Here that sounds formal, or cross.",
+   "JP": "You already own this sound: it’s the R in ありがとう. Put it in water.",
+   "KR": "You already own this sound: it’s the ㄹ in 나라. Put it in water."
+  }
+ },
+ {
+  "id": "t3",
+  "set": "T and D",
+  "title": "The T you stop",
+  "how": "At the end of a word, the tongue goes up for the T and stays there. No puff.",
+  "trick": "Say what and freeze. Tongue still up? That’s it.",
+  "look": [
+   {
+    "word": "what",
+    "hold": "T"
+   }
+  ],
+  "watch": [
+   "T"
+  ],
+  "pairs": [
+   [
+    "can",
+    "can’t"
+   ],
+   [
+    "see",
+    "seat"
+   ],
+   [
+    "my",
+    "might"
+   ],
+   [
+    "no",
+    "note"
+   ],
+   [
+    "stay",
+    "state"
+   ]
+  ],
+  "home": {
+   "IN": "You finish it with a hard, clear T. Cut the air off instead.",
+   "CN": "The T often drops, so right sounds like rye. Stop the air short, don’t skip it.",
+   "DE": "You finish it with a sharp T and a puff. Swallow the puff.",
+   "JP": "A vowel follows it: what-to. Close the door on it.",
+   "KR": "You do this at home: 맛 ends the same way."
+  },
+  "last": true
+ },
+ {
+  "id": "t4",
+  "set": "T and D",
+  "title": "The T that goes missing",
+  "how": "After an N, many Americans drop the T: twenny, innernet. Saying it is fine too. Hearing it is the point.",
+  "trick": "Listen for the N. If the T isn’t there, it was never coming.",
+  "look": [
+   {
+    "word": "twenty",
+    "hold": "N"
+   }
+  ],
+  "watch": [
+   "N"
+  ],
+  "pairs": [],
+  "home": {
+   "IN": "You say every letter, so twenny can sound like a new word. It’s only twenty.",
+   "CN": "You learned it with the T, and that works. Just know both.",
+   "DE": "You say every letter. Here the T is the first thing to go.",
+   "JP": "Internet has five clear beats at home. Here it has three.",
+   "KR": "인터넷 keeps its T. Here it often doesn’t."
+  }
+ },
+ {
+  "id": "d1",
+  "set": "T and D",
+  "title": "The -ed at the end",
+  "how": "Worked ends in T. Moved ends in D. Only needed and wanted get another beat.",
+  "trick": "Count beats on your fingers. Worked: one. Finished: two. Needed: two.",
+  "look": [
+   {
+    "word": "worked",
+    "hold": "T"
+   }
+  ],
+  "watch": [
+   "T",
+   "D"
+  ],
+  "pairs": [
+   [
+    "planned",
+    "plan"
+   ],
+   [
+    "worked",
+    "work"
+   ],
+   [
+    "called",
+    "call"
+   ],
+   [
+    "moved",
+    "move"
+   ],
+   [
+    "needed",
+    "need"
+   ],
+   [
+    "checked",
+    "check"
+   ]
+  ],
+  "home": {
+   "IN": "It’s easy to say it as it’s spelled: work-ed, two beats. It’s one.",
+   "CN": "Yesterday does this job at home, so the ending slips away. Here they listen for it.",
+   "DE": "A D at the end turns hard: called becomes callt. Keep your voice on.",
+   "JP": "A vowel sneaks in after it: work-to. End on the T.",
+   "KR": "A vowel sneaks in after it: work-teu. End on the T."
+  },
+  "last": true
+ },
+ {
+  "id": "th1",
+  "set": "TH",
+  "title": "TH, just air",
+  "how": "Tip of the tongue between your teeth. Blow.",
+  "trick": "If you can’t see your tongue in a mirror, it isn’t a TH.",
+  "look": [
+   {
+    "word": "think",
+    "hold": "TH"
+   }
+  ],
+  "watch": [
+   "TH"
+  ],
+  "pairs": [
+   [
+    "think",
+    "sink"
+   ],
+   [
+    "thank",
+    "tank"
+   ],
+   [
+    "three",
+    "tree"
+   ],
+   [
+    "thought",
+    "taught"
+   ],
+   [
+    "math",
+    "mass"
+   ],
+   [
+    "thin",
+    "tin"
+   ]
+  ],
+  "home": {
+   "IN": "थ is a T with a puff. This one has no stop in it: the air just keeps going.",
+   "CN": "S usually takes its place: sink for think.",
+   "DE": "S usually takes its place: sink for think.",
+   "JP": "S usually takes its place: san-kyu.",
+   "KR": "S or ㄸ usually takes its place: ttaeng-kyu."
+  }
+ },
+ {
+  "id": "th2",
+  "set": "TH",
+  "title": "TH with your voice",
+  "how": "Same place as think, but hum. It tickles the tip of your tongue.",
+  "trick": "Put a hand on your throat. Think: nothing. This: it buzzes.",
+  "look": [
+   {
+    "word": "this",
+    "hold": "DH"
+   }
+  ],
+  "watch": [
+   "DH"
+  ],
+  "pairs": [
+   [
+    "then",
+    "den"
+   ],
+   [
+    "they",
+    "day"
+   ],
+   [
+    "there",
+    "dare"
+   ],
+   [
+    "those",
+    "doze"
+   ]
+  ],
+  "home": {
+   "IN": "द is close, but it stops the air. Here the tongue stays soft and the air goes on.",
+   "CN": "D or Z usually takes its place: dis, zis.",
+   "DE": "Z or D usually takes its place: zis. It’s the most famous one you have.",
+   "JP": "Z usually takes its place: zis.",
+   "KR": "D usually takes its place: dis."
+  }
+ },
+ {
+  "id": "v1",
+  "set": "V and W",
+  "title": "V",
+  "how": "Top teeth on the lower lip, and buzz.",
+  "trick": "Put a finger on your lip. It should tickle for as long as you hold it.",
+  "look": [
+   {
+    "word": "voice",
+    "hold": "V"
+   }
+  ],
+  "watch": [
+   "V"
+  ],
+  "pairs": [
+   [
+    "vest",
+    "best"
+   ],
+   [
+    "vote",
+    "boat"
+   ],
+   [
+    "van",
+    "ban"
+   ],
+   [
+    "vet",
+    "wet"
+   ],
+   [
+    "vine",
+    "wine"
+   ]
+  ],
+  "home": {
+   "IN": "व sits halfway between V and W. Here you have to pick: teeth on the lip for V.",
+   "CN": "Mandarin has no V, so W or F steps in. Teeth on the lip, voice on.",
+   "DE": "You have it, spelled W: the start of Wasser. In English the letter V makes it.",
+   "JP": "B takes its place: bideo. Never let the lips touch each other.",
+   "KR": "ㅂ takes its place: bideo. Never let the lips touch each other."
+  }
+ },
+ {
+  "id": "w1",
+  "set": "V and W",
+  "title": "W",
+  "how": "Lips round, as if to kiss. The teeth touch nothing.",
+  "trick": "Say oo, then open: oo-eek, week.",
+  "look": [
+   {
+    "word": "week",
+    "hold": "W"
+   }
+  ],
+  "watch": [
+   "W"
+  ],
+  "pairs": [
+   [
+    "vest",
+    "west"
+   ],
+   [
+    "vine",
+    "wine"
+   ],
+   [
+    "verse",
+    "worse"
+   ],
+   [
+    "vent",
+    "went"
+   ],
+   [
+    "veil",
+    "whale"
+   ]
+  ],
+  "home": {
+   "IN": "व again. This time the lips go round, and the teeth stay away.",
+   "CN": "You have this one: the start of 我.",
+   "DE": "The letter W makes you say V: ve vant. Round the lips, teeth away.",
+   "JP": "Fine in want. In would and woman it goes missing: start with a kiss.",
+   "KR": "Fine in want. In would and woman it goes missing: start with a kiss."
+  }
+ },
+ {
+  "id": "l1",
+  "set": "L",
+  "title": "L at the start",
+  "how": "Tip of the tongue behind your top teeth. Press, and hum.",
+  "trick": "Hold it for two seconds. If you can hold it there, it’s an L.",
+  "look": [
+   {
+    "word": "light",
+    "hold": "L"
+   }
+  ],
+  "watch": [
+   "L"
+  ],
+  "pairs": [
+   [
+    "light",
+    "right"
+   ],
+   [
+    "long",
+    "wrong"
+   ],
+   [
+    "list",
+    "wrist"
+   ],
+   [
+    "lock",
+    "rock"
+   ],
+   [
+    "alive",
+    "arrive"
+   ],
+   [
+    "collect",
+    "correct"
+   ]
+  ],
+  "home": {
+   "IN": "You have this one. Keep it.",
+   "CN": "You have this one: the start of 来.",
+   "DE": "You have this one: the start of Licht.",
+   "JP": "L and R are one sound at home. For L, touch and stay. For R, never touch.",
+   "KR": "Say ㄹㄹ, as in 빨래. One quick tap turns it into an R."
+  }
+ },
+ {
+  "id": "l2",
+  "set": "L",
+  "title": "L at the end",
+  "how": "The back of the tongue goes up and the L turns dark: fee-ul, pee-pul.",
+  "trick": "Say uh just before it: fee-uhl.",
+  "look": [
+   {
+    "word": "call",
+    "hold": "L"
+   }
+  ],
+  "watch": [
+   "L"
+  ],
+  "pairs": [
+   [
+    "feel",
+    "fee"
+   ],
+   [
+    "goal",
+    "go"
+   ],
+   [
+    "mile",
+    "my"
+   ],
+   [
+    "tool",
+    "two"
+   ]
+  ],
+  "home": {
+   "IN": "Your L stays light, up at the teeth. Here it’s deeper, almost swallowed.",
+   "CN": "It often turns into oh: peopo. Finish with the tip up.",
+   "DE": "Your L stays light, as in Ball. Here it’s deeper, almost swallowed.",
+   "JP": "A vowel follows it: ko-ru. End with the tongue up.",
+   "KR": "You have most of it. Let the back of the tongue rise too."
+  },
+  "last": true
+ },
+ {
+  "id": "f1",
+  "set": "F, P and B",
+  "title": "F",
+  "how": "Top teeth on the lower lip, and blow.",
+  "trick": "If you can hold the sound, it’s F. If it pops, it’s P.",
+  "look": [
+   {
+    "word": "phone",
+    "hold": "F"
+   }
+  ],
+  "watch": [
+   "F"
+  ],
+  "pairs": [
+   [
+    "fast",
+    "past"
+   ],
+   [
+    "file",
+    "pile"
+   ],
+   [
+    "coffee",
+    "copy"
+   ],
+   [
+    "fair",
+    "pair"
+   ]
+  ],
+  "home": {
+   "IN": "फ often starts with closed lips: phone comes out close to pone. Teeth on the lip.",
+   "CN": "You have this one: the start of 飞. Enjoy the words.",
+   "DE": "You have this one. Enjoy the words.",
+   "JP": "ふ is blown between two lips. Bring the teeth down to the lip.",
+   "KR": "ㅍ takes its place: pone. Teeth on the lip, and keep blowing."
+  }
+ },
+ {
+  "id": "p1",
+  "set": "F, P and B",
+  "title": "P and B",
+  "how": "Both lips shut. P lets go with a puff. B lets go with your voice.",
+  "trick": "The tissue again: it jumps on pay, and stays still on bay.",
+  "look": [
+   {
+    "word": "pay",
+    "hold": "P"
+   },
+   {
+    "word": "book",
+    "hold": "B"
+   }
+  ],
+  "watch": [
+   "P",
+   "B"
+  ],
+  "pairs": [
+   [
+    "pay",
+    "bay"
+   ],
+   [
+    "pack",
+    "back"
+   ],
+   [
+    "pie",
+    "buy"
+   ],
+   [
+    "park",
+    "bark"
+   ],
+   [
+    "pill",
+    "bill"
+   ]
+  ],
+  "home": {
+   "IN": "At home there are two: प and फ. At the start of an English word, take the one with the puff.",
+   "CN": "P is easy. For B, turn your voice on. At home it’s just a P with no puff.",
+   "DE": "Fine at the start. At the end, B turns into P: job becomes jop.",
+   "JP": "You have both. Give the P more air.",
+   "KR": "Use ㅍ for P. For B, hum before the lips open."
+  }
+ },
+ {
+  "id": "z1",
+  "set": "Z, SH and J",
+  "title": "The Z hiding in S",
+  "how": "Is, was, because, these: the letter is S, the sound is Z. Make an S and switch your voice on.",
+  "trick": "Hand on your throat. Say is. If it doesn’t buzz, it’s ice.",
+  "look": [
+   {
+    "word": "easy",
+    "hold": "Z"
+   }
+  ],
+  "watch": [
+   "Z"
+  ],
+  "pairs": [
+   [
+    "prize",
+    "price"
+   ],
+   [
+    "eyes",
+    "ice"
+   ],
+   [
+    "lose",
+    "loose"
+   ],
+   [
+    "peas",
+    "peace"
+   ],
+   [
+    "buzz",
+    "bus"
+   ]
+  ],
+  "home": {
+   "IN": "Zero can come out as jero. Teeth together, and buzz like a bee.",
+   "CN": "Your z, as in 字, starts with a stop. This one never stops.",
+   "DE": "Your letter Z says ts. This one is the S in Sonne. At the end it goes quiet: keep it buzzing.",
+   "JP": "ず often starts with a small d. Skip it, and go straight to the buzz.",
+   "KR": "ㅈ takes its place: jero. Teeth together, and buzz like a bee."
+  }
+ },
+ {
+  "id": "sh1",
+  "set": "Z, SH and J",
+  "title": "SH, CH and J",
+  "how": "Push the lips out. SH flows. CH starts blocked. J is CH with your voice on.",
+  "trick": "Tell a baby to sleep: shhh. That’s the shape for all three.",
+  "look": [
+   {
+    "word": "ship",
+    "hold": "SH"
+   },
+   {
+    "word": "chip",
+    "hold": "CH"
+   }
+  ],
+  "watch": [
+   "SH",
+   "CH",
+   "JH"
+  ],
+  "pairs": [
+   [
+    "ship",
+    "chip"
+   ],
+   [
+    "share",
+    "chair"
+   ],
+   [
+    "cheap",
+    "jeep"
+   ],
+   [
+    "choke",
+    "joke"
+   ],
+   [
+    "see",
+    "she"
+   ]
+  ],
+  "home": {
+   "IN": "You have them. In some places back home, S and SH trade places: check see and she.",
+   "CN": "x, q and j are said with a smile. Here the lips push out.",
+   "DE": "The letter J says Y at home: job isn’t yob. Start it blocked.",
+   "JP": "し covers both see and she. See has a smile. She has round lips.",
+   "KR": "시 covers both see and she. See has a smile. She has round lips."
+  }
+ },
+ {
+  "id": "ih1",
+  "set": "Vowels",
+  "title": "Ship and sheep",
+  "how": "Ship is short and lazy. Sheep is longer, and you smile.",
+  "trick": "Smile for sheep. Drop the smile for ship.",
+  "look": [
+   {
+    "word": "ship",
+    "hold": "IH"
+   },
+   {
+    "word": "sheep",
+    "hold": "IY"
+   }
+  ],
+  "watch": [
+   "IH",
+   "IY"
+  ],
+  "pairs": [
+   [
+    "ship",
+    "sheep"
+   ],
+   [
+    "chip",
+    "cheap"
+   ],
+   [
+    "fill",
+    "feel"
+   ],
+   [
+    "sit",
+    "seat"
+   ],
+   [
+    "list",
+    "least"
+   ],
+   [
+    "slip",
+    "sleep"
+   ]
+  ],
+  "home": {
+   "IN": "You have both: इ and ई. Make the short one lazier.",
+   "CN": "One i does both jobs at home. Make two.",
+   "DE": "You have both: bitten and bieten.",
+   "JP": "At home only the length changes. Here the shape changes too.",
+   "KR": "이 does both jobs at home. Make two."
+  }
+ },
+ {
+  "id": "ae1",
+  "set": "Vowels",
+  "title": "The A in cat",
+  "how": "Drop the jaw and spread the lips. It’s wide, flat and a little ugly.",
+  "trick": "Say eh, then open your mouth until it feels silly.",
+  "look": [
+   {
+    "word": "bad",
+    "hold": "AE"
+   }
+  ],
+  "watch": [
+   "AE"
+  ],
+  "pairs": [
+   [
+    "bad",
+    "bed"
+   ],
+   [
+    "man",
+    "men"
+   ],
+   [
+    "sad",
+    "said"
+   ],
+   [
+    "pan",
+    "pen"
+   ],
+   [
+    "bag",
+    "beg"
+   ],
+   [
+    "had",
+    "head"
+   ]
+  ],
+  "home": {
+   "IN": "School gave you the British A: clahss, ahsk, lahst. Here it’s the A in cat.",
+   "CN": "It comes out close to eh. Drop the jaw farther.",
+   "DE": "Your ä sits higher, so bad becomes bed. Drop the jaw farther.",
+   "JP": "あ takes its place: mappu. Spread the lips.",
+   "KR": "ㅐ and ㅔ sound the same to most people now. Here bad and bed are two words."
+  }
+ },
+ {
+  "id": "uh1",
+  "set": "Vowels",
+  "title": "The U in cup",
+  "how": "Jaw drops a little. Everything else is loose. It’s the laziest sound in English.",
+  "trick": "Somebody pokes you in the stomach: uh. That’s it.",
+  "look": [
+   {
+    "word": "cup",
+    "hold": "AH"
+   }
+  ],
+  "watch": [
+   "AH"
+  ],
+  "pairs": [
+   [
+    "cup",
+    "cop"
+   ],
+   [
+    "nut",
+    "not"
+   ],
+   [
+    "luck",
+    "lock"
+   ],
+   [
+    "hut",
+    "hot"
+   ],
+   [
+    "duck",
+    "dock"
+   ]
+  ],
+  "home": {
+   "IN": "You have this one: अ.",
+   "CN": "It’s between 额 and 啊. Short, and loose.",
+   "DE": "Close to the short a in Kamm. A little higher, and looser.",
+   "JP": "あ is too open for it. Barely move your mouth.",
+   "KR": "어 is close. Relax the lips."
+  }
+ },
+ {
+  "id": "ah1",
+  "set": "Vowels",
+  "title": "The O in hot",
+  "how": "The letter is O, the sound is ah. Open wide, and leave the lips alone.",
+  "trick": "The doctor says open: ah. Now add an H and a T.",
+  "look": [
+   {
+    "word": "hot",
+    "hold": "AA"
+   }
+  ],
+  "watch": [
+   "AA"
+  ],
+  "pairs": [
+   [
+    "hot",
+    "hat"
+   ],
+   [
+    "pot",
+    "pat"
+   ],
+   [
+    "cop",
+    "cap"
+   ],
+   [
+    "lock",
+    "lack"
+   ],
+   [
+    "top",
+    "tap"
+   ]
+  ],
+  "home": {
+   "IN": "School gave you the British O, with round lips: hawt. Here the lips do nothing.",
+   "CN": "The letter pulls you toward 哦. Think 啊.",
+   "DE": "Your short o is round: kommt. Here the lips do nothing.",
+   "JP": "お takes its place: hotto. Think あ.",
+   "KR": "오 or 어 takes its place. Think 아."
+  }
+ },
+ {
+  "id": "oh1",
+  "set": "Vowels",
+  "title": "The O in go",
+  "how": "It moves. Start round, then make the circle smaller: go-oo.",
+  "trick": "Watch your lips in a mirror. If they stand still, it isn’t done.",
+  "look": [
+   {
+    "word": "home",
+    "hold": "OW"
+   }
+  ],
+  "watch": [
+   "OW"
+  ],
+  "pairs": [
+   [
+    "coat",
+    "cot"
+   ],
+   [
+    "note",
+    "not"
+   ],
+   [
+    "hope",
+    "hop"
+   ],
+   [
+    "road",
+    "rod"
+   ],
+   [
+    "soak",
+    "sock"
+   ]
+  ],
+  "home": {
+   "IN": "ओ stands still. This one travels.",
+   "CN": "You have this one: 欧.",
+   "DE": "Your o in Boot stands still. This one travels.",
+   "JP": "お stands still, even when it’s long. This one travels.",
+   "KR": "오 stands still. This one travels."
+  }
+ },
+ {
+  "id": "end1",
+  "set": "Endings",
+  "title": "Finish the word",
+  "how": "Before B, D, G, V and Z the vowel runs longer, and your voice stays on to the end.",
+  "trick": "Hold the vowel in bad twice as long as in bat.",
+  "look": [
+   {
+    "word": "bad",
+    "hold": "D"
+   },
+   {
+    "word": "bat",
+    "hold": "T"
+   }
+  ],
+  "watch": [
+   "D",
+   "B",
+   "G",
+   "V",
+   "Z"
+  ],
+  "pairs": [
+   [
+    "bad",
+    "bat"
+   ],
+   [
+    "need",
+    "neat"
+   ],
+   [
+    "bag",
+    "back"
+   ],
+   [
+    "code",
+    "coat"
+   ],
+   [
+    "leave",
+    "leaf"
+   ],
+   [
+    "prize",
+    "price"
+   ]
+  ],
+  "home": {
+   "IN": "You have these. Just don’t add a small uh after them.",
+   "CN": "At home words end in a vowel or an N, so the last sound falls off. It carries half the meaning here.",
+   "DE": "Endings turn hard: Hund ends in T. Here bad and bat are two words.",
+   "JP": "A vowel follows: baddo. Stop on the D.",
+   "KR": "The voice turns off: bad becomes bat. Make the vowel longer, and keep it on."
+  },
+  "last": true
+ },
+ {
+  "id": "end2",
+  "set": "Endings",
+  "title": "Two at the end",
+  "how": "Next, desk, help: say both sounds, and no vowel between them.",
+  "trick": "Say the word backward from the end: st, xt, next.",
+  "look": [
+   {
+    "word": "desk",
+    "hold": "K"
+   }
+  ],
+  "watch": [
+   "T",
+   "K",
+   "P",
+   "Z"
+  ],
+  "pairs": [
+   [
+    "planned",
+    "plan"
+   ],
+   [
+    "past",
+    "pass"
+   ]
+  ],
+  "home": {
+   "IN": "Fine for most of us. In a hurry, the last one drops: nex, fac.",
+   "CN": "The second one usually drops: nek, hel. Take it slowly once.",
+   "DE": "You do harder ones every day: selbst, Herbst.",
+   "JP": "A vowel slips in: de-su-ku. Three beats should be one.",
+   "KR": "A vowel slips in: de-seu-keu. Three beats should be one."
+  },
+  "last": true
+ },
+ {
+  "id": "extra1",
+  "set": "Endings",
+  "title": "Two at the start",
+  "how": "Stop, speak, screen: start on the S and go straight to the next sound.",
+  "trick": "Hold the S: sssss-top. No eh before it, no uh after it.",
+  "look": [
+   {
+    "word": "stop",
+    "hold": "T"
+   }
+  ],
+  "watch": [
+   "P",
+   "T",
+   "K",
+   "M"
+  ],
+  "pairs": [
+   [
+    "sport",
+    "support"
+   ],
+   [
+    "blow",
+    "below"
+   ],
+   [
+    "plight",
+    "polite"
+   ],
+   [
+    "train",
+    "terrain"
+   ],
+   [
+    "claps",
+    "collapse"
+   ]
+  ],
+  "home": {
+   "IN": "In parts of the north it gets a small ih first: is-kool. In other places it splits: sa-kool.",
+   "CN": "A small vowel can slip in: si-top. Go straight through.",
+   "DE": "ST and SP turn into sht and shp: shtop, shport. Keep the plain S.",
+   "JP": "A vowel slips in: su-top-pu. One beat, not four.",
+   "KR": "A vowel slips in: seu-top. One beat."
+  }
+ },
+ {
+  "id": "beat1",
+  "set": "Beats",
+  "title": "The strong beat",
+  "how": "One beat is longer, louder and higher. The others get out of the way.",
+  "trick": "Tap the table on the strong beat only.",
+  "look": [
+   {
+    "word": "desert",
+    "hold": "EH"
+   },
+   {
+    "word": "dessert",
+    "hold": "ER"
+   }
+  ],
+  "watch": [],
+  "pairs": [
+   [
+    "thirteen",
+    "thirty"
+   ],
+   [
+    "fourteen",
+    "forty"
+   ],
+   [
+    "fifteen",
+    "fifty"
+   ],
+   [
+    "sixteen",
+    "sixty"
+   ],
+   [
+    "dessert",
+    "desert"
+   ],
+   [
+    "personnel",
+    "personal"
+   ]
+  ],
+  "home": {
+   "IN": "At home every beat gets its turn. Here one takes over. Push another one, and they lose the word.",
+   "CN": "At home each beat has its own tone. Here one beat gets all of it.",
+   "DE": "You do this at home. It’s just on a different beat: ho-TEL is the same, MO-ment is not.",
+   "JP": "At home every beat is the same length. Stretch one, and shrink the rest.",
+   "KR": "At home every beat is the same length. Stretch one, and shrink the rest."
+  }
+ },
+ {
+  "id": "schwa1",
+  "set": "Beats",
+  "title": "The weak beat",
+  "how": "Every beat that isn’t strong shrinks to uh: tuh-MAH-roh, kum-puh-nee.",
+  "trick": "Say only the strong beat out loud, and mumble the others.",
+  "look": [
+   {
+    "word": "banana",
+    "hold": "AX"
+   }
+  ],
+  "watch": [
+   "AX"
+  ],
+  "pairs": [],
+  "home": {
+   "IN": "You give every vowel its full sound. Here most of them turn into uh.",
+   "CN": "Like 吗 at the end of a question: short, light, no tone.",
+   "DE": "You have it: the last e in bitte. Here it’s everywhere.",
+   "JP": "Every vowel is clear at home. Here you may swallow them.",
+   "KR": "Every vowel is clear at home. 으 is the closest: short and lazy."
+  }
+ },
+ {
+  "id": "tion1",
+  "set": "Beats",
+  "title": "Long words",
+  "how": "In -tion, -ity and -ical, the strong beat always comes right before the ending.",
+  "trick": "Find the ending, step back one, and push there.",
+  "look": [
+   {
+    "word": "position",
+    "hold": "IH"
+   }
+  ],
+  "watch": [],
+  "pairs": [],
+  "home": {
+   "IN": "The start of the word often gets the push: IN-formation. Move it: in-fer-MAY-shun.",
+   "CN": "Four clear beats becomes one big one and three small ones.",
+   "DE": "Your -tion takes the push at the very end: Informa-TION. Here it’s one step earlier.",
+   "JP": "Information is six even beats at home. Here one is big: MAY.",
+   "KR": "인포메이션 is even all the way. Here one beat is big: MAY."
+  }
+ }
+]

@@ -5,6 +5,7 @@ import { Star, Volume2 } from "lucide-react";
 import { Inline } from "@/components/content/Inline";
 import { CheckCard } from "@/components/check/CheckCard";
 import { PresencePanel } from "@/components/presence/PresenceMap";
+import { StyleCard } from "@/components/style/StyleCard";
 import { Card } from "@/components/shell/Page";
 import { MemberCard } from "@/components/members/MemberCard";
 import { NoteCard } from "@/components/founders/NotesView";
@@ -42,6 +43,7 @@ export function MeView() {
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:items-start">
       <div className="flex min-w-0 flex-col gap-4">
         <PresencePanel items={s.ready ? s.path.map((p) => p.itemId) : []} />
+        <StyleCard />
         <CheckCard />
         {profile && <Link href="/start" className={buttonClass("secondary", "w-full")}>Redo my start</Link>}
       </div>

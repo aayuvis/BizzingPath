@@ -34,7 +34,7 @@ test("five words: hear, say, compare, judge; nothing leaves the device and the m
 
 test("the ear drill scores what was picked, and shows the answer", async ({ page }) => {
   await page.goto("/accent");
-  await page.getByRole("button", { name: /V and W/ }).click();
+  await page.getByRole("button", { name: / · .*V and W/ }).click();
   await page.getByRole("button", { name: "Can you hear it?" }).click();
   for (let i = 0; i < 8; i++) {
     await expect(page.getByText(`${i + 1}/8`)).toBeVisible();

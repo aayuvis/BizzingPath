@@ -45,7 +45,7 @@ test("the hard-days tools forget what was typed", async ({ page }) => {
   await page.goto("/tools/incident");
   await expect(page.getByText(/Nothing you type here is saved/)).toBeVisible();
   await page.getByLabel("When and where").fill("Thursday, break room");
-  await expect(page.getByRole("button", { name: "Copy" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Copy", exact: true })).toBeVisible();
   expect(await page.evaluate((k) => localStorage.getItem(k), kept)).toBeNull();
   await page.reload();
   await expect(page.getByLabel("When and where")).toHaveValue("");

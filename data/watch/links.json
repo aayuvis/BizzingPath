@@ -144,5 +144,11 @@
  "toon-cleanno": ["0.3", "0.4"],
  "toon-cancel": ["1.10"],
  "toon-skip": ["2.1", "2.2"],
- "toon-decides": ["0.2", "3.3"]
+ "toon-decides": ["0.2", "3.3"],
+ "toon-clarity": ["1.1", "3.1"],
+ "toon-voice": ["1.5", "0.6"],
+ "toon-ownership": ["1.2", "0.3"],
+ "toon-tone": ["0.4", "1.7"],
+ "toon-visibility": ["2.1", "1.6"],
+ "toon-career": ["2.7", "4.1"]
 }

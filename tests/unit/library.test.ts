@@ -14,12 +14,12 @@ describe("the Library", () => {
     expect(LISTED).toEqual(titles());
     for (const i of ALL_ITEMS) expect(LISTED[i], i).toBeTruthy();
   });
-  it("every program is 4 to 12 real sessions, each once, with its own picture", () => {
-    expect(PROGRAMS).toHaveLength(9);
+  it("every program is 4 to 12 real sessions (30 short days for the two daily ones), each once, with its own picture", () => {
+    expect(PROGRAMS).toHaveLength(12);
     expect(new Set(PROGRAMS.map((p) => p.cover)).size).toBe(PROGRAMS.length);
     for (const p of PROGRAMS) {
       expect(p.sessions.length, p.id).toBeGreaterThanOrEqual(4);
-      expect(p.sessions.length, p.id).toBeLessThanOrEqual(12);
+      expect(p.sessions.length, p.id).toBeLessThanOrEqual(["pronounce", "fromhere"].includes(p.id) ? 30 : 12);
       expect(new Set(p.sessions).size, p.id).toBe(p.sessions.length);
       expect(existsSync(`public/art/scene-${p.cover}.webp`), p.id).toBe(true);
       for (const r of p.sessions) expect(sessionOf(r, "US"), `${p.id}: ${r}`).not.toBeNull();

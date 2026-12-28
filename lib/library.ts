@@ -1,10 +1,11 @@
-/** The Library: programs of four to twelve sessions, made of the lessons, videos and steps the app already has. Pure. */
+/** The Library: programs of four to twelve sessions (the daily ones have thirty short days), made of the lessons, videos and steps the app already has. Pure. */
 import RAW from "@/data/library/programs.json";
 import TITLES from "@/data/library/titles.json";
 import type { Lens } from "./content/schemas";
 import { isJourney, journeyPackId, JOURNEYS } from "./journeys";
 import { AXES, type AxisId } from "./onboarding/config";
 import type { Plan } from "./plan";
+import type { CourseLog } from "./course-log";
 import { LINKED } from "./watch";
 
 export interface Program { id: string; title: string; line: string; /** the lesson whose picture it wears */ cover: string; /** who it is for, on the app's own ladder (or "Any level") */ level: string; sessions: string[] }
@@ -46,11 +47,12 @@ export function sessionOf(ref: string, lens: Lens): Session | null {
 }
 
 /** What has been done, from what the device already keeps. A lesson counts whichever country it was read for. */
-export interface Did { lessons: Record<string, { completedAt?: number }>; watched: string[]; toons: Record<string, number>; jobs: string[]; interview: string[] }
+export interface Did { lessons: Record<string, { completedAt?: number }>; watched: string[]; toons: Record<string, number>; jobs: string[]; interview: string[]; course?: CourseLog; style?: string[] }
 export function doneIn(r: Did): (ref: string) => boolean {
   const all = new Set([
     ...Object.entries(r.lessons).filter(([, l]) => l.completedAt).map(([id]) => id.split("-")[2]),
-    ...[...r.watched, ...Object.keys(r.toons)].map((x) => `v:${x}`), ...r.jobs.map((x) => `jobs:${x}`), ...r.interview.map((x) => `interview:${x}`),
+    ...[...r.watched, ...Object.keys(r.toons)].map((x) => `v:${x}`), ...r.jobs.map((x) => `jobs:${x}`), ...r.interview.map((x) => `interview:${x}`), ...(r.style ?? []).map((x) => `style:${x}`),
+    ...Object.entries(r.course ?? {}).flatMap(([room, days]) => Object.keys(days).map((x) => `${room}:${x}`)),
   ]);
   return (ref) => all.has(ref);
 }

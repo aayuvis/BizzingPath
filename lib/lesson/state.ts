@@ -21,6 +21,8 @@
  *   bp_used        films seen: when, and whether the line was used at work (a tap)
  *   bp_toons       the short funny ones seen to the end, and when
  *   bp_check       the full check: taps on a scale, per check, and one half done
+ *   bp_course      the two daily courses: which days are done, and when
+ *   bp_style       "Your work style": which side was tapped, by question id
  *   bp_accent      accent coach: words said well, ear-drill bests (never a recording)
  *   bp_coach       rehearsal coach: the pilot code, if turned on (never a recording, transcript or score)
  *   bp_dress       Dress Sharp: the best "Read the room" score
@@ -33,6 +35,8 @@
  */
 import { useMemo, useSyncExternalStore } from "react";
 import { EMPTY, type AccentLog } from "../accent/plan";
+import { NO_STYLE, type StyleLog } from "../style-log";
+import { finishDay, NO_COURSE, type CourseId, type CourseLog } from "../course-log";
 import { EMPTY_FEED, type FeedLog } from "../feed";
 import type { Entry } from "../coach/moments";
 import type { HuntLog } from "@/lib/jobs";
@@ -43,7 +47,7 @@ import { dayNumber } from "../today";
 import { EMPTY_CHECK, type CheckLog } from "../check";
 
 const EVT = "bp-store";
-export const KEYS = ["bp_lens", "bp_at", "bp_lessons", "bp_phrases", "bp_challenges", "bp_checkpoints", "bp_drills", "bp_hooks", "bp_activity", "bp_profile", "bp_skip", "bp_heard", "bp_daily", "bp_feed", "bp_ref", "bp_speak", "bp_clips", "bp_replies", "bp_answers", "bp_loop", "bp_moments", "bp_watched", "bp_used", "bp_toons", "bp_check", "bp_accent", "bp_coach", "bp_dress", "bp_journeys", "bp_interview", "bp_reps", "bp_jobs", "bp_plan", "bp_ring"] as const;
+export const KEYS = ["bp_lens", "bp_at", "bp_lessons", "bp_phrases", "bp_challenges", "bp_checkpoints", "bp_drills", "bp_hooks", "bp_activity", "bp_profile", "bp_skip", "bp_heard", "bp_daily", "bp_feed", "bp_ref", "bp_speak", "bp_clips", "bp_replies", "bp_answers", "bp_loop", "bp_moments", "bp_watched", "bp_used", "bp_toons", "bp_check", "bp_accent", "bp_coach", "bp_dress", "bp_journeys", "bp_interview", "bp_reps", "bp_jobs", "bp_plan", "bp_ring", "bp_course", "bp_style"] as const;
 
 const raw = (k: string) => {
   try {
@@ -136,6 +140,10 @@ export const itemOf = (packId: string) => packId.split("-")[2];
 export const saveCoach = (code: string) => write("bp_coach", code);
 /** Accent coach. */
 export const saveAccent = (f: (l: AccentLog) => AccentLog) => write("bp_accent", f(read<AccentLog>("bp_accent", EMPTY)));
+/** The daily courses (lib/course.ts): a finished day also closes today's ring. */
+export const saveDay = (c: CourseId, id: string, today: number) => { ringToday(); write("bp_course", finishDay(read<CourseLog>("bp_course", NO_COURSE), c, id, today)); };
+/** Your work style (lib/style.ts): taps only. Whoever they read is never kept. */
+export const saveStyle = (f: (l: StyleLog) => StyleLog) => write("bp_style", f(read<StyleLog>("bp_style", NO_STYLE)));
 /** Dress Sharp: only the best score is kept. */
 export const saveDress = (score: number) => write("bp_dress", Math.max(score, read<number>("bp_dress", 0)));
 export const markWatched = (id: string) => {

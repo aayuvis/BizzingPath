@@ -147,7 +147,13 @@
   "forecast": "noir",
   "margin": "bossa",
   "counter": "pulse",
-  "recruiter": "lofi"
+  "recruiter": "lofi",
+  "clarity": "piano",
+  "voice": "pulse",
+  "ownership": "lofi",
+  "tone": "hands",
+  "visibility": "folk",
+  "career": "funk"
  },
  "lower": {
   "nine-gems": 3

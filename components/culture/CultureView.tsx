@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Check, Search, Volume2, X } from "lucide-react";
 import { Better, FastTalk } from "./SpeakPanels";
+import { SPEAK as SPEAK_NAV } from "@/components/course/nav";
 import { subChip, subRow } from "@/components/shell/SubNav";
 import { buttonClass } from "@/components/ui/Button";
 import { asset } from "@/lib/base";
@@ -37,7 +38,7 @@ export function CultureView() {
   return (
     <>
       <nav aria-label="Speak" className={subRow}>
-        <Link href="/accent" className={subChip(false)}>Accent</Link>
+        {SPEAK_NAV.slice(0, 2).map(([href, name]) => <Link key={href} href={href} className={subChip(false)}>{name}</Link>)}
         {([["better", "Say it better", BETTER], ["sayings", "Culture", CULTURE_TABS]] as const).map(([k, name, list]) => {
           const on = list.some(([x]) => x === tab);
           return <button key={k} type="button" aria-pressed={on} onClick={() => go(k)} className={subChip(on)}>{name}</button>;

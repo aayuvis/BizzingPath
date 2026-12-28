@@ -1,0 +1,255 @@
+{
+ "_about": "Your work style: four things, five questions each. Our own questions, written for this app. A mirror, not a test: it never touches the score, and it is never for hiring. a is the left side, b the right.",
+ "scales": [
+  {
+   "id": "say",
+   "name": "How you say it",
+   "asks": [
+    {
+     "id": "say1",
+     "ask": "A colleague’s slide has a mistake. The meeting is in an hour.",
+     "a": "I ask if they’ve had another look at slide six.",
+     "b": "I tell them slide six is off."
+    },
+    {
+     "id": "say2",
+     "ask": "Your boss has an idea. You don’t like it.",
+     "a": "I ask a few questions and let them get there.",
+     "b": "I say I see it differently."
+    },
+    {
+     "id": "say3",
+     "ask": "You can’t make the deadline.",
+     "a": "I say it’s going to be tight.",
+     "b": "I say it’ll be Thursday, not Tuesday."
+    },
+    {
+     "id": "say4",
+     "ask": "Somebody asks how their talk went. It was too long.",
+     "a": "I tell them what worked.",
+     "b": "I tell them it was ten minutes too long."
+    },
+    {
+     "id": "say5",
+     "ask": "A friend at work asks, “Do you like my plan?” You don’t.",
+     "a": "I say it’s interesting.",
+     "b": "I say no, and why."
+    }
+   ],
+   "a": {
+    "name": "Between the lines",
+    "you": "You say it softly, and you expect people to hear the rest.",
+    "gift": "People feel safe telling you things. You catch what nobody says out loud.",
+    "here": "A hint often isn’t heard here. “It might be tight” is taken as “it’s on time.”",
+    "pressure": "You go quiet. They think you agree.",
+    "do": "Once a day, say the point first and the soft part after.",
+    "me": "I put things softly. If I say “it might be tight”, it will be late. Ask me straight and I’ll tell you straight.",
+    "them": "Listen for the “maybe”. Then ask, “What worries you about it?”"
+   },
+   "b": {
+    "name": "Straight",
+    "you": "You say what you mean, in the first sentence.",
+    "gift": "Nobody has to guess. You save everybody a week.",
+    "here": "Straight is fine here when something kind comes with it. Without it, they hear angry.",
+    "pressure": "You get shorter. They think it’s about them.",
+    "do": "Say what works first. Then say the hard part, just as plainly.",
+    "me": "I say things straight. It’s about the work, never about you. Please do the same with me.",
+    "them": "Say the point first, and don’t wrap the bad news. A short answer isn’t a cross one."
+   }
+  },
+  {
+   "id": "decide",
+   "name": "How you decide",
+   "asks": [
+    {
+     "id": "dec1",
+     "ask": "Two options. Both are fine.",
+     "a": "I want one more number first.",
+     "b": "I pick one and move."
+    },
+    {
+     "id": "dec2",
+     "ask": "You have most of the facts. Not all.",
+     "a": "I wait for the rest.",
+     "b": "That’s enough for me."
+    },
+    {
+     "id": "dec3",
+     "ask": "You decided. Now there’s a new fact.",
+     "a": "This is why I take my time.",
+     "b": "Fine. I change it and keep going."
+    },
+    {
+     "id": "dec4",
+     "ask": "The room goes quiet. They want an answer.",
+     "a": "I say I’ll come back tomorrow.",
+     "b": "I give one now."
+    },
+    {
+     "id": "dec5",
+     "ask": "You’re picking new software.",
+     "a": "I try all five.",
+     "b": "I take the first one that does the job."
+    }
+   ],
+   "a": {
+    "name": "When it’s solid",
+    "you": "You want it solid before you say yes.",
+    "gift": "When you decide, it stays decided.",
+    "here": "Waiting can look like not knowing here. Give them a date for the answer, and it looks like care.",
+    "pressure": "You ask for one more number. Then one more.",
+    "do": "Say, “I’m 70 percent sure, and this is the way I lean.”",
+    "me": "I like to check before I decide. Send me the numbers a day early and you’ll have my answer the same day.",
+    "them": "Send it a day early, with the numbers. Don’t ask for a yes in the meeting."
+   },
+   "b": {
+    "name": "Fast",
+    "you": "You’d rather decide now and fix it later.",
+    "gift": "Things move when you’re in the room.",
+    "here": "People like fast here. They also like to be asked. Decide alone, and they find out in an email.",
+    "pressure": "You decide before they’ve finished the sentence.",
+    "do": "Before you decide, ask one person, “What am I missing?”",
+    "me": "I decide fast, and I change my mind fast when there’s a new fact. If I’m too quick for you, say “wait”.",
+    "them": "Bring one recommendation, not four options. Be ready for a yes."
+   }
+  },
+  {
+   "id": "first",
+   "name": "What comes first",
+   "asks": [
+    {
+     "id": "first1",
+     "ask": "The first minute of a call.",
+     "a": "I ask how everybody is.",
+     "b": "I open the agenda."
+    },
+    {
+     "id": "first2",
+     "ask": "A new person joins your team.",
+     "a": "Lunch first. Then the work.",
+     "b": "The work first. Then lunch."
+    },
+    {
+     "id": "first3",
+     "ask": "It’s late, and one person on it is struggling.",
+     "a": "I call the person first.",
+     "b": "I fix the plan first."
+    },
+    {
+     "id": "first4",
+     "ask": "Good meeting. What made it good?",
+     "a": "Everybody spoke.",
+     "b": "We decided."
+    },
+    {
+     "id": "first5",
+     "ask": "You trust somebody when…",
+     "a": "you know them.",
+     "b": "they deliver."
+    }
+   ],
+   "a": {
+    "name": "The people",
+    "you": "You start with the person. The work goes better after that.",
+    "gift": "People pick up when you call.",
+    "here": "A minute or two of small talk is plenty here. Then they want the agenda.",
+    "pressure": "You look after everybody, and the hard decision waits.",
+    "do": "Open with one human line. Then say, “Okay, three things.”",
+    "me": "I like to know the people I work with. Two minutes of hello, and the rest goes twice as fast.",
+    "them": "Ask about something they told you last time. Then start."
+   },
+   "b": {
+    "name": "The work",
+    "you": "You start with the work. You get to know people by doing it with them.",
+    "gift": "Your meetings end on time, with a decision.",
+    "here": "Straight to the agenda can feel cold here. They decide if they like you in the first minute.",
+    "pressure": "You stop saying hello.",
+    "do": "Ask one question before the agenda. Remember the answer.",
+    "me": "I go straight to the work. It doesn’t mean I’m unhappy. Ask me about anything after the agenda.",
+    "them": "Start with the agenda. Save the story for the end."
+   }
+  },
+  {
+   "id": "plan",
+   "name": "How you work",
+   "asks": [
+    {
+     "id": "plan1",
+     "ask": "Monday morning.",
+     "a": "I see what the day brings.",
+     "b": "I know my three things."
+    },
+    {
+     "id": "plan2",
+     "ask": "Your twelve o’clock becomes two o’clock.",
+     "a": "Fine. I do something else.",
+     "b": "There goes my day."
+    },
+    {
+     "id": "plan3",
+     "ask": "A trip with three meetings.",
+     "a": "Flights and a hotel. The rest works itself out.",
+     "b": "Everything is in one document."
+    },
+    {
+     "id": "plan4",
+     "ask": "It’s due Friday.",
+     "a": "I’m at my best on Thursday night.",
+     "b": "It’s done on Wednesday."
+    },
+    {
+     "id": "plan5",
+     "ask": "Halfway through, somebody has a new idea.",
+     "a": "Let’s try it.",
+     "b": "Let’s finish this one first."
+    }
+   ],
+   "a": {
+    "name": "Open",
+    "you": "You keep it open, and you move when things move.",
+    "gift": "When the plan falls apart, you’re the calm one.",
+    "here": "A calendar invite is a promise here. Move it twice and they notice.",
+    "pressure": "You drop the small things. Somebody was waiting for one of them.",
+    "do": "Pick one thing a day that doesn’t move, and tell them when they’ll have it.",
+    "me": "I’m good when things change. If a date really can’t move, tell me so.",
+    "them": "Put the one date that matters in writing. Remind them the day before."
+   },
+   "b": {
+    "name": "Planned",
+    "you": "You know your three things before the day starts.",
+    "gift": "When you say Wednesday, it’s Wednesday.",
+    "here": "Plans change in the hallway here. Fight every change, and they stop telling you.",
+    "pressure": "You hold on to the plan after everybody else has left it.",
+    "do": "Leave one empty hour a day. Give it to whatever comes up.",
+    "me": "I plan ahead. If something changes, tell me early, even if you’re not sure yet.",
+    "them": "Tell them about a change early, even a maybe. Never in the meeting itself."
+   }
+  }
+ ],
+ "read": [
+  {
+   "scale": "say",
+   "ask": "They don’t like an idea of yours. You find out…",
+   "a": "from their face, or from somebody else.",
+   "b": "in the first sentence."
+  },
+  {
+   "scale": "decide",
+   "ask": "You ask them for a decision.",
+   "a": "“Let me look at it.”",
+   "b": "“Yes. Go.”"
+  },
+  {
+   "scale": "first",
+   "ask": "Their calls start…",
+   "a": "with the weekend.",
+   "b": "with the agenda."
+  },
+  {
+   "scale": "plan",
+   "ask": "Your Thursday meeting with them…",
+   "a": "gets moved, an hour before.",
+   "b": "starts at nine, every week."
+  }
+ ]
+}

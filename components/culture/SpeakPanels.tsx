@@ -25,7 +25,7 @@ const Groups = ({ names, at, pick }: { names: string[]; at: string; pick: (g: st
     {names.map((g) => <button key={g} type="button" aria-pressed={g === at} onClick={() => { stopSpeaking(); pick(g); }} className={chip(g === at)}>{g}</button>)}
   </div>
 );
-const Hear = ({ text, voice }: { text: string; voice: "me" | "they" }) => <button type="button" onClick={() => void speak(text, 1, VOICE[voice])} aria-label={`Hear: ${text}`} className="grid size-11 shrink-0 place-items-center rounded-full bg-surface-muted hover:bg-line"><Volume2 size={19} aria-hidden /></button>;
+export const Hear = ({ text, voice }: { text: string; voice: "me" | "they" }) => <button type="button" onClick={() => void speak(text, 1, VOICE[voice])} aria-label={`Hear: ${text}`} className="grid size-11 shrink-0 place-items-center rounded-full bg-surface-muted hover:bg-line"><Volume2 size={19} aria-hidden /></button>;
 const Row = ({ head, sub, children }: { head: string; sub?: string; children: React.ReactNode }) => (
   <li>
     <details className="group rounded-card bg-surface p-4">
@@ -38,7 +38,7 @@ const Row = ({ head, sub, children }: { head: string; sub?: string; children: Re
   </li>
 );
 /** Three guesses, then the answer. Used for numbers and for fast talk. */
-function Guess({ id, right, wrong, why, onNext, onPick }: { id: string; right: string; wrong: readonly string[]; why?: string; onNext: () => void; onPick?: () => void }) {
+export function Guess({ id, right, wrong, why, next = "Next one", onNext, onPick, children }: { id: string; right: string; wrong: readonly string[]; why?: string; next?: string; onNext: () => void; onPick?: () => void; /** after the answer */ children?: React.ReactNode }) {
   const [picked, setPicked] = useState<number | null>(null);
   const c = mix(id, right, wrong);
   return (
@@ -50,14 +50,15 @@ function Guess({ id, right, wrong, why, onNext, onPick }: { id: string; right: s
           <p className={`font-display text-[1.7rem] font-bold uppercase leading-none ${picked === c.ans ? "text-accent" : ""}`}>{picked === c.ans ? "You got it" : "Not that one"}</p>
           <p className="mt-3 text-[1.5rem] font-semibold leading-tight">{right}</p>
           {why && <p className="mt-3 leading-snug text-ink-muted">{why}</p>}
-          <button type="button" onClick={onNext} className={buttonClass("primary", "mt-6 w-full")}>Next one</button>
+          {children}
+          <button type="button" onClick={onNext} className={buttonClass("primary", "mt-6 w-full")}>{next}</button>
         </div>
       )}
     </div>
   );
 }
-const shell = "overflow-hidden rounded-[26px] bg-surface lg:grid lg:grid-cols-2";
-const side = "relative isolate flex min-h-[260px] flex-col justify-end p-5 lg:min-h-[440px] lg:p-7";
+export const shell = "overflow-hidden rounded-[26px] bg-surface lg:grid lg:grid-cols-2";
+export const side = "relative isolate flex min-h-[260px] flex-col justify-end p-5 lg:min-h-[440px] lg:p-7";
 /** Each day opens on another one. */
 const first = (n: number) => dayNumber() % n;
 

@@ -1,15 +1,17 @@
 "use client";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Check, Ear } from "lucide-react";
-import { BANK, type Sound, type Word } from "@/lib/accent/data";
+import { BANK, DAYS, type Day, type Sound, type Word } from "@/lib/accent/data";
 import { EMPTY, heardWell, known, said, setFor, type AccentLog } from "@/lib/accent/plan";
 import { saveAccent, useKey } from "@/lib/lesson/state";
 import { LENS_LABEL } from "@/lib/content/labels";
 import { LENSES } from "@/lib/content/schemas";
 import { useLens } from "@/lib/store";
 import { dayNumber } from "@/lib/today";
-import { buttonClass, Stat } from "@/components/ui/Button";
-import { SwipeDoor } from "@/components/feed/SwipeDoor";
+import { Stat } from "@/components/ui/Button";
+import { AccentDay } from "@/components/course/AccentDay";
+import { CourseDays, CourseHero } from "@/components/course/CourseHero";
+import { NO_COURSE, type CourseLog } from "@/lib/course-log";
 import { Beats } from "./Beats";
 import { EarDrill } from "./EarDrill";
 import { WordRun } from "./WordRun";
@@ -21,8 +23,11 @@ export function AccentView({ photo }: { photo: React.ReactNode }) {
   const [run, setRun] = useState<Word[] | null>(null);
   const [drill, setDrill] = useState<Sound | null>(null);
   const [group, setGroup] = useState(BANK.words[0].group);
-  const close = useCallback(() => { setRun(null); setDrill(null); }, []);
-  if (!mine || !log) return <div className="min-h-[80dvh]" aria-busy="true" />;
+  const course = useKey<CourseLog>("bp_course", NO_COURSE), [lesson, setLesson] = useState<Day | null>(null);
+  const close = useCallback(() => { setRun(null); setDrill(null); setLesson(null); }, []);
+  const open = useCallback((id: string | null) => setLesson(DAYS.find((d) => d.id === id) ?? null), []);
+  useEffect(() => { const id = new URLSearchParams(location.search).get("step"); queueMicrotask(() => open(id)); }, [open]); // a program opens its own day
+  if (!mine || !log || !course) return <div className="min-h-[80dvh]" aria-busy="true" />;
   const lens = other ?? mine;
   const day = dayNumber();
   const groups = [...new Set(BANK.words.map((w) => w.group))];
@@ -30,23 +35,24 @@ export function AccentView({ photo }: { photo: React.ReactNode }) {
   const today = setFor(lens, log, day);
   return (
     <>
-      <section className="relative isolate flex min-h-[470px] lg:min-h-[400px] flex-col justify-end overflow-hidden rounded-card bg-surface p-5 lg:p-7">
-        {photo}
-        <h2 className="text-[2.9rem] !leading-[0.92] lg:text-[4rem]">Americanize your English</h2>
-        <p className="mt-4 flex flex-wrap items-center gap-1.5">{today.map((w) => <span key={w.word} className="rounded-full bg-night/60 px-3 py-1 text-[0.9rem] font-semibold">{w.word}</span>)}</p>
-        <button type="button" onClick={() => setRun(today)} className={buttonClass("primary", "mt-5 min-h-14 w-full sm:w-auto sm:self-start")}>Say five words · 3 min</button>
-      </section>
-
-      <SwipeDoor href="/swipe/speak" line="Words, sounds, sayings, small talk." photos={["/art/culture-days.webp", "/art/culture-talk.webp", "/art/culture-sayings.webp"]} className="mt-3" />
-
-      <div className="mt-6 grid grid-cols-2 gap-3">
-        <Stat value={BANK.words.filter((w) => known(log, w.word)).length} unit={`/${BANK.words.length}`} label="Words known" />
-        <Stat value={sounds.filter((s) => s.pairs.length && (log.ear[s.key] ?? 0) >= 7).length} unit={`/${sounds.filter((s) => s.pairs.length).length}`} label="Sounds you hear" />
-      </div>
+      <CourseHero id="accent" done={course.accent ?? {}} today={day} photo={photo} open={open} />
 
       <h2 className="mb-3 mt-9 text-[1.7rem]">I learned English in</h2>
       <div role="group" aria-label="I learned English in" className="no-bar -mx-5 flex gap-2 overflow-x-auto px-5">
         {LENSES.map((l) => <button key={l} type="button" aria-pressed={l === lens} onClick={() => setLens(l)} className={`min-h-11 shrink-0 rounded-full px-4 font-bold ${l === lens ? "bg-ink text-bg" : "bg-surface-muted"}`}>{LENS_LABEL[l]}</button>)}
+      </div>
+
+      <CourseDays id="accent" done={course.accent ?? {}} open={open} />
+
+      <h2 className="mb-3 mt-9 text-[1.7rem]">Five work words</h2>
+      <button type="button" onClick={() => setRun(today)} className="w-full rounded-card bg-surface p-5 text-left hover:bg-surface-muted">
+        <span className="flex flex-wrap items-center gap-1.5">{today.map((w) => <span key={w.word} className="rounded-full bg-surface-muted px-3 py-1 text-[0.95rem] font-semibold">{w.word}</span>)}</span>
+        <span className="mt-4 block font-bold text-accent">Say five words · 3 min</span>
+      </button>
+
+      <div className="mt-6 grid grid-cols-2 gap-3">
+        <Stat value={BANK.words.filter((w) => known(log, w.word)).length} unit={`/${BANK.words.length}`} label="Words known" />
+        <Stat value={sounds.filter((s) => s.pairs.length && (log.ear[s.key] ?? 0) >= 7).length} unit={`/${sounds.filter((s) => s.pairs.length).length}`} label="Sounds you hear" />
       </div>
 
       <h2 className="mb-3 mt-9 text-[1.7rem]">Train your ear</h2>
@@ -79,6 +85,7 @@ export function AccentView({ photo }: { photo: React.ReactNode }) {
         ))}
       </ul>
       {run && <WordRun words={run} lens={lens} onSaid={(w) => saveAccent((l) => said(l, w, day))} onClose={close} />}
+      {lesson && <AccentDay key={lesson.id} day={lesson} lens={lens} log={log} today={day} onClose={close} />}
       {drill && <EarDrill sound={drill} onDone={(n) => saveAccent((l) => heardWell(l, drill.key, n))} onClose={close} />}
     </>
   );

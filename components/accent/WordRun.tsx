@@ -12,7 +12,7 @@ import { MouthStage, useMouth } from "./MouthPlayer";
 import { SayIt } from "./SayIt";
 
 /** Word by word: hear it, see where yours may differ, say it, compare. */
-export function WordRun({ words, lens, onSaid, onClose }: { words: Word[]; lens: Lens; onSaid: (word: string) => void; onClose: () => void }) {
+export function WordRun({ words, lens, onSaid, onNext, onClose }: { words: Word[]; lens: Lens; onSaid: (word: string) => void; /** a course goes on from here */ onNext?: () => void; onClose: () => void }) {
   const [at, setAt] = useState(0);
   const [good, setGood] = useState<string[]>([]);
   const w = words[at];
@@ -31,6 +31,7 @@ export function WordRun({ words, lens, onSaid, onClose }: { words: Word[]; lens:
       onSaid(w.word);
       setGood([...good, w.word]);
     }
+    if (onNext && at === words.length - 1) return onNext();
     if (words.length === 1) return onClose();
     setAt(at + 1);
   };
@@ -57,16 +58,14 @@ export function WordRun({ words, lens, onSaid, onClose }: { words: Word[]; lens:
 function Card({ w, lens, onNext }: { w: Word; lens: Lens; onNext: (ok: boolean) => void }) {
   const [tried, setTried] = useState(false);
   const h = w.heard[lens];
-  const mouth = useMouth(w.word, watchIn(w.phones, w.stress, h.as ? BANK.watch[h.sound] : [], !!h.as && h.sound === "end"));
+  const mouth = useMouth(w.word, watchIn(w.phones, w.stress, w.watch ?? (h.as ? BANK.watch[h.sound] : []), !!w.last || (!!h.as && h.sound === "end")));
   return (
     <div className="rise flex flex-1 flex-col">
       <h1 className="mb-4 break-words text-[2.5rem]">{w.word}</h1>
-      <Beats say={w.say} stress={w.stress} />
+      {w.say.length > 1 && <Beats say={w.say} stress={w.stress} />}
       {h.as && <p className="mt-3 text-[1rem] text-ink-muted">Often heard from {LENS_LABEL[lens]}: <strong className="whitespace-nowrap text-ink">{h.as}</strong></p>}
       <MouthStage mouth={mouth} phones={w.phones} onStop={stopSpeaking} />
-      <div className="mt-3 rounded-card bg-surface p-5">
-        <p className="text-[1.15rem] font-semibold leading-snug">{w.fix}</p>
-      </div>
+      {w.fix && <p className="mt-3 rounded-card bg-surface p-5 text-[1.15rem] font-semibold leading-snug">{w.fix}</p>}
       <button type="button" onClick={() => void speak(w.sentence, 1, COACH)} className="mt-3 flex min-h-14 items-center gap-3 rounded-card bg-surface p-4 text-left">
         <Volume2 size={20} aria-hidden className="shrink-0 text-accent" /><span className="text-[1.05rem]">{w.sentence}</span>
       </button>

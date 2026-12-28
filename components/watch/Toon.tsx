@@ -11,16 +11,16 @@ import { Share } from "./Share";
 export interface LessonLink { href: string; title: string }
 export type LessonOf = (video: string) => LessonLink | undefined;
 
-/** What the section is called. Never "cartoons" on screen. */
-export const TOONS = "Well, That Was Awkward";
+/** What the sections are called. Never "cartoons" on screen. */
+export const TOONS = "Well, That Was Awkward", SKILL_FILMS = "The Six Skills";
 
-export function Toons({ toons, first, seen = {}, onSeen, lesson, save }: { save?: (v: { id: string; title: string }) => ReactNode; toons: ToonInfo[]; /** the one a shared link opens */ first?: string; seen?: Record<string, number>; onSeen?: (id: string) => void; lesson?: LessonOf }) {
+export function Toons({ title = TOONS, toons, first, seen = {}, onSeen, lesson, save }: { title?: string; save?: (v: { id: string; title: string }) => ReactNode; toons: ToonInfo[]; /** the one a shared link opens */ first?: string; seen?: Record<string, number>; onSeen?: (id: string) => void; lesson?: LessonOf }) {
   const [open, setOpen] = useState(() => toons.findIndex((t) => t.id === first));
   const cards = useRef<(HTMLButtonElement | null)[]>([]);
   const close = () => { const card = cards.current[open]; setOpen(-1); requestAnimationFrame(() => card?.focus()); }; // once the page behind is live again
   return (
-    <section id="well-that-was-awkward" aria-label={TOONS} className="scroll-mt-14 pt-7">
-      <h2 className="mb-3 px-5 font-display text-[1.9rem] font-bold uppercase leading-none lg:px-14 lg:text-[2.4rem]">{TOONS}</h2>
+    <section id={title.toLowerCase().replace(/[^a-z]+/g, "-")} aria-label={title} className="scroll-mt-14 pt-7">
+      <h2 className="mb-3 px-5 font-display text-[1.9rem] font-bold uppercase leading-none lg:px-14 lg:text-[2.4rem]">{title}</h2>
       <ul className="no-bar flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 lg:scroll-px-14 lg:gap-5 lg:px-14">
         {toons.map((t, i) => (
           <li key={t.id} className="w-[62vw] max-w-[290px] shrink-0 snap-start">

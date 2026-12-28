@@ -1,11 +1,10 @@
 import { AccentView } from "@/components/accent/AccentView";
+import { SPEAK } from "@/components/course/nav";
 import { Page } from "@/components/shell/Page";
 import { SubNav } from "@/components/shell/SubNav";
 import { Photo } from "@/components/shell/Hero";
 
-export const metadata = { title: "Americanize your English" };
-
-const SPEAK = [["/accent", "Accent"], ["/reference?tab=better", "Say it better"], ["/reference", "Culture"]] as const;
+export const metadata = { title: "Pronounce better" };
 
 export default function AccentScreen() {
   return (

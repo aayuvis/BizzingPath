@@ -35,3 +35,17 @@ test("the score, a skill, what raises it, and it goes up by what it said", async
   await expect(page.getByRole("region", { name: "You missed this" }).getByText("What works here")).toBeVisible();
   await fits(page);
 });
+
+test("each skill has its own minute: it plays on the skill's page and in Videos", async ({ page }) => {
+  await page.addInitScript((p) => { localStorage.bp_profile = JSON.stringify(p); localStorage.bp_lens = "US"; }, PROFILE);
+  await page.goto("/me/skills/tone");
+  await page.getByRole("button", { name: /Tone in a minute/ }).click();
+  const film = page.getByRole("dialog", { name: "Tone" });
+  await expect(film.locator("video")).toHaveAttribute("src", /toon-tone\.mp4/);
+  await film.locator("video").dispatchEvent("ended");
+  await film.getByRole("button", { name: "Done" }).click();
+  await expect(page.getByLabel("Watched")).toBeVisible();
+  await fits(page);
+  await page.goto("/watch");
+  await expect(page.getByRole("region", { name: "The Six Skills" }).getByRole("listitem")).toHaveCount(6);
+});

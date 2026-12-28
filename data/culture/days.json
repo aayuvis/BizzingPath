@@ -1,0 +1,482 @@
+[
+ {
+  "id": "hello",
+  "title": "The first hello",
+  "photo": "W3",
+  "steps": [
+   "t:hallway",
+   "f:hows-it-goin",
+   "b:i-am-fine-thank-you-and-you",
+   "f:whats-up",
+   "b:where-are-you-going",
+   "s:heads-up",
+   "b:did-you-eat",
+   "s:keep-me-posted"
+  ],
+  "use": "t:hallway"
+ },
+ {
+  "id": "melt",
+  "title": "Words that melt",
+  "photo": "1.4",
+  "steps": [
+   "f:whaddaya-think",
+   "f:im-gonna-send-it-today",
+   "s:call-it-a-day",
+   "f:do-you-wanna-join-us",
+   "t:lunch",
+   "f:i-gotta-run",
+   "b:okay-i-am-leaving-now",
+   "s:wrap-up"
+  ],
+  "use": "f:i-gotta-run"
+ },
+ {
+  "id": "first-line",
+  "title": "The first line of an email",
+  "photo": "W1",
+  "steps": [
+   "b:respected-mr-miller",
+   "s:cut-to-the-chase",
+   "b:i-hope-this-email-finds-you-well",
+   "f:didja-get-my-email",
+   "b:i-am-writing-this-email-to-inform-you-th",
+   "s:touch-base",
+   "b:please-find-attached-herewith-the-file",
+   "n:3-4-26"
+  ],
+  "use": "b:i-hope-this-email-finds-you-well"
+ },
+ {
+  "id": "last-line",
+  "title": "The last line of an email",
+  "photo": "1.7",
+  "steps": [
+   "b:please-do-the-needful",
+   "f:couldja-send-it-again",
+   "b:kindly-revert-at-the-earliest",
+   "s:in-the-loop",
+   "b:waiting-for-your-positive-response",
+   "f:when-you-get-a-chance",
+   "b:thanking-you-in-anticipation",
+   "n:eod"
+  ],
+  "use": "b:kindly-revert-at-the-earliest"
+ },
+ {
+  "id": "monday",
+  "title": "Monday morning",
+  "photo": "H4",
+  "steps": [
+   "t:weekend",
+   "f:woulda-been-nice-to-know",
+   "t:show",
+   "s:long-story-short",
+   "b:i-am-boring-in-long-meetings",
+   "s:a-game-changer",
+   "t:vacation",
+   "s:in-a-nutshell"
+  ],
+  "use": "t:weekend"
+ },
+ {
+  "id": "short",
+  "title": "Short answers",
+  "photo": "0.8",
+  "steps": [
+   "f:im-good",
+   "f:you-bet",
+   "t:they-offer-you-a-drink",
+   "f:works-for-me",
+   "b:noted",
+   "f:will-do",
+   "s:fair-enough",
+   "f:gotcha"
+  ],
+  "use": "f:works-for-me"
+ },
+ {
+  "id": "ask",
+  "title": "Asking without ordering",
+  "photo": "3.6",
+  "steps": [
+   "b:give-me-the-report",
+   "f:got-a-sec",
+   "b:you-must-finish-it-today",
+   "s:hard-stop",
+   "b:did-you-do-it-or-not",
+   "f:no-rush-but-do-you-have-the-numbers",
+   "b:please-approve-it-fast-it-is-very-urgent",
+   "s:a-big-ask"
+  ],
+  "use": "b:give-me-the-report"
+ },
+ {
+  "id": "numbers",
+  "title": "Numbers out loud",
+  "photo": "4.11",
+  "steps": [
+   "n:1-5m",
+   "s:ballpark-figure",
+   "n:1-500",
+   "n:from-4-to-6",
+   "s:the-bottom-line",
+   "n:0-5",
+   "n:40k",
+   "n:next-friday"
+  ],
+  "use": "s:ballpark-figure"
+ },
+ {
+  "id": "start",
+  "title": "The first five minutes of a meeting",
+  "photo": "W8",
+  "steps": [
+   "t:first-minute-new-people",
+   "t:mute",
+   "b:as-you-all-know-sales-are-down",
+   "s:on-the-same-page",
+   "b:can-we-prepone-the-meeting",
+   "s:let-s-table-this",
+   "b:let-us-discuss-about-the-budget",
+   "f:were-outta-time"
+  ],
+  "use": "s:on-the-same-page"
+ },
+ {
+  "id": "again",
+  "title": "You didn’t catch it",
+  "photo": "1.11",
+  "steps": [
+   "b:repeat-again",
+   "t:they-didnt-catch-what-you-said",
+   "b:what",
+   "s:in-the-weeds",
+   "b:are-you-understanding",
+   "f:lemme-check",
+   "b:i-am-not-hearing-you",
+   "s:get-up-to-speed"
+  ],
+  "use": "b:repeat-again"
+ },
+ {
+  "id": "disagree",
+  "title": "Say no to the idea",
+  "photo": "3.4",
+  "steps": [
+   "b:you-are-wrong",
+   "s:push-back",
+   "b:it-is-not-possible",
+   "f:im-not-sure-thats-the-best-approach",
+   "b:maybe-it-is-a-little-difficult",
+   "f:thats-interesting",
+   "s:play-devil-s-advocate",
+   "s:with-all-due-respect"
+  ],
+  "use": "b:you-are-wrong"
+ },
+ {
+  "id": "soft-no",
+  "title": "A no that sounds like yes",
+  "photo": "0.7",
+  "steps": [
+   "f:well-see",
+   "f:let-me-get-back-to-you",
+   "s:on-the-fence",
+   "f:not-so-much",
+   "b:we-will-study-it",
+   "f:lets-see-how-it-goes",
+   "s:on-the-back-burner",
+   "f:let-me-sleep-on-it"
+  ],
+  "use": "b:we-will-study-it"
+ },
+ {
+  "id": "phone",
+  "title": "On the phone",
+  "photo": "1.10",
+  "steps": [
+   "b:yes-tell-me",
+   "b:who-is-this",
+   "f:gimme-a-sec",
+   "b:my-voice-is-coming",
+   "s:play-it-by-ear",
+   "b:please-be-on-the-line",
+   "n:714-555-0123",
+   "b:okay-i-will-keep-the-phone-now"
+  ],
+  "use": "b:yes-tell-me"
+ },
+ {
+  "id": "names",
+  "title": "Names",
+  "photo": "2.6",
+  "steps": [
+   "t:name",
+   "b:what-is-your-good-name",
+   "t:forgot",
+   "s:read-the-room",
+   "t:they-say-your-name-in-a-new-way",
+   "f:i-dunno-yet",
+   "s:off-the-top-of-my-head",
+   "t:a-party-a-new-face"
+  ],
+  "use": "t:name"
+ },
+ {
+  "id": "baseball",
+  "title": "Baseball, at work",
+  "photo": "0.5",
+  "steps": [
+   "s:curveball",
+   "s:out-of-left-field",
+   "t:game",
+   "s:step-up-to-the-plate",
+   "f:we-coulda-won-that-one",
+   "s:two-strikes-against-it",
+   "s:right-off-the-bat",
+   "s:go-to-bat-for-someone"
+  ],
+  "use": "s:curveball"
+ },
+ {
+  "id": "football",
+  "title": "Football, and the rest",
+  "photo": "1.3",
+  "steps": [
+   "s:drop-the-ball",
+   "s:punt",
+   "t:super-bowl-week",
+   "s:hail-mary",
+   "f:im-down",
+   "s:monday-morning-quarterback",
+   "s:slam-dunk",
+   "s:move-the-goalposts"
+  ],
+  "use": "s:drop-the-ball"
+ },
+ {
+  "id": "late",
+  "title": "Late, and saying so",
+  "photo": "1.2",
+  "steps": [
+   "b:sorry-for-the-late-reply-i-was-very-busy",
+   "f:my-bad",
+   "s:that-s-on-me",
+   "f:i-shoulda-called-you",
+   "b:my-boss-scolded-me",
+   "f:its-sorta-done",
+   "s:down-to-the-wire",
+   "s:spread-too-thin"
+  ],
+  "use": "s:that-s-on-me"
+ },
+ {
+  "id": "meaning",
+  "title": "Same word, other meaning",
+  "photo": "W7",
+  "steps": [
+   "b:you-will-get-it-until-friday",
+   "b:we-will-eventually-join-for-dinner",
+   "s:up-in-the-air",
+   "b:the-actual-price-is-90-dollars",
+   "b:we-got-a-claim-from-the-customer",
+   "s:make-or-break",
+   "b:i-have-a-doubt",
+   "b:can-you-borrow-me-a-pen"
+  ],
+  "use": "b:you-will-get-it-until-friday"
+ },
+ {
+  "id": "money",
+  "title": "Talking about money",
+  "photo": "2.5",
+  "steps": [
+   "s:a-tough-sell",
+   "n:19-99",
+   "s:lowball",
+   "s:skin-in-the-game",
+   "n:20",
+   "s:nickel-and-dime",
+   "n:1-crore",
+   "s:leave-money-on-the-table"
+  ],
+  "use": "s:a-tough-sell"
+ },
+ {
+  "id": "counter",
+  "title": "At the counter",
+  "photo": "H1",
+  "steps": [
+   "b:give-me-one-coffee",
+   "t:checkout",
+   "b:bill-please",
+   "f:you-all-set",
+   "b:where-is-the-toilet",
+   "t:the-check-comes",
+   "n:9-45",
+   "s:take-a-rain-check"
+  ],
+  "use": "b:give-me-one-coffee"
+ },
+ {
+  "id": "praise",
+  "title": "Taking a compliment",
+  "photo": "2.1",
+  "steps": [
+   "b:no-no-i-am-not-good-at-it",
+   "t:compliment",
+   "s:go-the-extra-mile",
+   "b:it-was-my-duty",
+   "f:im-beat",
+   "t:birthday",
+   "b:you-look-tired",
+   "s:under-the-weather"
+  ],
+  "use": "b:no-no-i-am-not-good-at-it"
+ },
+ {
+  "id": "boss",
+  "title": "What the boss means",
+  "photo": "2.2",
+  "steps": [
+   "f:you-might-want-to-look-at-this-again",
+   "s:bandwidth",
+   "f:just-a-thought",
+   "b:why-did-you-do-this",
+   "s:move-the-needle",
+   "s:low-hanging-fruit",
+   "s:deep-dive",
+   "s:pain-point"
+  ],
+  "use": "s:bandwidth"
+ },
+ {
+  "id": "neighbors",
+  "title": "The new neighbors",
+  "photo": "H2",
+  "steps": [
+   "t:neighbor",
+   "t:bbq",
+   "f:tell-em-were-coming",
+   "t:over-the-fence",
+   "b:come-to-my-home-anytime",
+   "f:we-should-grab-lunch-sometime",
+   "s:keep-an-eye-on-it",
+   "s:bless-your-heart"
+  ],
+  "use": "b:come-to-my-home-anytime"
+ },
+ {
+  "id": "school",
+  "title": "The school gate",
+  "photo": "H3",
+  "steps": [
+   "t:school",
+   "t:sideline",
+   "b:he-is-my-cousin-brother",
+   "b:do-you-have-a-rubber",
+   "t:october-31-the-bell-rings",
+   "n:6-a-m-pt",
+   "b:i-passed-out-of-college-in-2012",
+   "s:learn-the-ropes"
+  ],
+  "use": "t:school"
+ },
+ {
+  "id": "decide",
+  "title": "Making up your mind",
+  "photo": "3.2",
+  "steps": [
+   "s:a-no-brainer",
+   "s:bite-the-bullet",
+   "f:i-hear-you-but-were-staying-with-friday",
+   "s:go-with-your-gut",
+   "b:if-it-is-possible-maybe-you-could-possib",
+   "s:pick-your-battles",
+   "s:that-ship-has-sailed",
+   "s:the-jury-s-still-out"
+  ],
+  "use": "s:pick-your-battles"
+ },
+ {
+  "id": "leaving",
+  "title": "Somebody is leaving",
+  "photo": "H6",
+  "steps": [
+   "s:we-let-him-go",
+   "t:a-colleague-was-let-go",
+   "s:golden-handcuffs",
+   "b:this-is-not-my-job",
+   "s:quiet-quitting",
+   "b:i-want-leave-on-friday",
+   "s:the-writings-on-the-wall",
+   "s:on-the-chopping-block"
+  ],
+  "use": "b:i-want-leave-on-friday"
+ },
+ {
+  "id": "ideas",
+  "title": "A new idea",
+  "photo": "W2",
+  "steps": [
+   "s:get-the-ball-rolling",
+   "f:whatcha-working-on",
+   "s:think-outside-the-box",
+   "b:explain-me-the-plan",
+   "s:give-it-a-shot",
+   "s:back-to-the-drawing-board",
+   "s:back-to-square-one",
+   "s:the-big-picture"
+  ],
+  "use": "s:give-it-a-shot"
+ },
+ {
+  "id": "network",
+  "title": "Two minutes with a stranger",
+  "photo": "2.9",
+  "steps": [
+   "t:conference",
+   "t:whatdo",
+   "b:he-is-my-senior-from-university",
+   "t:from",
+   "f:do-you-have-five-minutes",
+   "s:get-your-foot-in-the-door",
+   "t:exit",
+   "s:on-my-radar"
+  ],
+  "use": "t:exit"
+ },
+ {
+  "id": "dinner",
+  "title": "Dinner with a client",
+  "photo": "4.1",
+  "steps": [
+   "t:you-walk-into-their-office",
+   "t:dinner",
+   "t:the-menus-are-open",
+   "t:diet",
+   "s:a-win-win",
+   "t:clientkids",
+   "b:i-shifted-to-a-new-apartment",
+   "s:the-elephant-in-the-room"
+  ],
+  "use": "t:the-menus-are-open"
+ },
+ {
+  "id": "friday",
+  "title": "Friday, on the way out",
+  "photo": "H7",
+  "steps": [
+   "t:friday-on-the-way-in",
+   "t:friday",
+   "f:im-kinda-busy-right-now",
+   "s:the-ball-s-in-your-court",
+   "s:hit-the-ground-running",
+   "t:badday",
+   "s:iron-out-the-details",
+   "s:draw-the-line"
+  ],
+  "use": "t:friday"
+ }
+]

@@ -7,15 +7,15 @@ import { partAt } from "@/lib/accent/mouth";
 import { speak, stopSpeaking, warm } from "@/lib/speech/device";
 import { MouthCard } from "./MouthPlayer";
 
-const ROUNDS = 8;
-const deal = (s: Sound) => {
-  const p = [...s.pairs, ...s.pairs].slice(0, ROUNDS).map((x) => ({ pair: x, said: Math.random() < 0.5 ? 0 : 1, r: Math.random() }));
+type Lesson = Pick<Sound, "title" | "how" | "trick" | "pairs" | "demo">;
+const deal = (s: Lesson, n: number) => {
+  const p = [...s.pairs, ...s.pairs].slice(0, n).map((x) => ({ pair: x, said: Math.random() < 0.5 ? 0 : 1, r: Math.random() }));
   return p.sort((a, b) => a.r - b.r);
 };
 
 /** Two words, one is said: which? You cannot say a difference you cannot hear. */
-export function EarDrill({ sound, onDone, onClose }: { sound: Sound; onDone: (score: number) => void; onClose: () => void }) {
-  const [rounds, setRounds] = useState(() => deal(sound));
+export function EarDrill({ sound, home, rounds: ROUNDS = 8, onDone, onNext, onClose }: { sound: Lesson; /** what this sound is where they learned English */ home?: { at: string; text: string }; rounds?: number; onDone: (score: number) => void; /** a course goes on from here */ onNext?: () => void; onClose: () => void }) {
+  const [rounds, setRounds] = useState(() => deal(sound, ROUNDS));
   const [at, setAt] = useState(-1);
   const [pick, setPick] = useState<number | null>(null);
   const [score, setScore] = useState(0);
@@ -52,11 +52,12 @@ export function EarDrill({ sound, onDone, onClose }: { sound: Sound; onDone: (sc
           <div className="flex flex-1 flex-col">
             <h1 className="text-[2.6rem]">{sound.title}</h1>
             <div className={`mt-4 grid items-start gap-3 ${sound.demo.length > 1 ? "grid-cols-2" : ""}`}>{sound.demo.map((d) => <MouthCard key={d.word} word={d.word} at={phonesOf(d.word).indexOf(d.hold)} tip slow />)}</div>
-            <p className="mt-3 rounded-card bg-surface p-5 text-[1.1rem] font-semibold leading-snug">{sound.how}</p>
+            {home && <p className="mt-3 rounded-card border border-line p-5 text-[1.05rem] leading-snug"><b className="mb-1 block text-[0.95rem] text-ink-muted">{home.at}</b>{home.text}</p>}
+            <p className="mt-3 rounded-card bg-surface p-5 text-[1.1rem] font-semibold leading-snug">{home && <b className="mb-1 block text-[0.95rem] text-accent">Here</b>}{sound.how}</p>
             <p className="mb-5 mt-3 rounded-card bg-lens-tint p-5 text-[1.05rem]">{sound.trick}</p>
             {sound.pairs.length > 0
               ? <button type="button" onClick={() => go(0)} className={buttonClass("primary", "mt-auto min-h-14 w-full")}>Can you hear it?</button>
-              : <button type="button" onClick={onClose} className={buttonClass("primary", "mt-auto min-h-14 w-full")}>Got it</button>}
+              : <button type="button" onClick={onNext ?? onClose} className={buttonClass("primary", "mt-auto min-h-14 w-full")}>{onNext ? "Now say it" : "Got it"}</button>}
           </div>
         ) : r ? (
           <div key={at} className="rise flex flex-1 flex-col">
@@ -72,9 +73,9 @@ export function EarDrill({ sound, onDone, onClose }: { sound: Sound; onDone: (sc
         ) : (
           <div className="rise flex flex-1 flex-col justify-center">
             <p className="stat text-[7rem] text-accent">{score}<span className="text-[2.4rem] text-ink-muted">/{ROUNDS}</span></p>
-            <h1 className="mb-8 mt-2 text-[2.4rem]">{score >= 7 ? "You can hear it. Now say it." : "Your ear is still learning"}</h1>
-            <button type="button" onClick={onClose} className={buttonClass("primary", "w-full")}>Done</button>
-            <button type="button" onClick={() => { setRounds(deal(sound)); setScore(0); setPick(null); setAt(-1); }} className={buttonClass("ghost", "mt-2 w-full")}>Go again</button>
+            <h1 className="mb-8 mt-2 text-[2.4rem]">{score >= ROUNDS - 1 ? "You can hear it. Now say it." : "Your ear is still learning"}</h1>
+            <button type="button" onClick={onNext ?? onClose} className={buttonClass("primary", "w-full")}>{onNext ? "Now say it" : "Done"}</button>
+            <button type="button" onClick={() => { setRounds(deal(sound, ROUNDS)); setScore(0); setPick(null); setAt(-1); }} className={buttonClass("ghost", "mt-2 w-full")}>Go again</button>
           </div>
         )}
       </div>

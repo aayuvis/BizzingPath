@@ -2,12 +2,14 @@
 /** One skill: where it is, what lifts it and by how much, what they missed, and three things to do at work. */
 import Link from "next/link";
 import { useState } from "react";
-import { ChevronLeft } from "lucide-react";
+import { Check, ChevronLeft, Play } from "lucide-react";
 import { Row } from "@/components/library/bits";
 import { useLibrary } from "@/components/library/useLibrary";
+import { ToonPlayer } from "@/components/watch/Toon";
 import { asset } from "@/lib/base";
+import type { ToonInfo } from "@/lib/feed";
 import { forSkill, sessionOf } from "@/lib/library";
-import { useKey, type Lessons } from "@/lib/lesson/state";
+import { markToon, useKey, type Lessons } from "@/lib/lesson/state";
 import { AXES, type AxisId } from "@/lib/onboarding/config";
 import { useProfile } from "@/lib/profile";
 import { isKnown, missed, SKILLS } from "@/lib/score";
@@ -17,15 +19,15 @@ import { usePath } from "@/lib/usePath";
 import { useLift, useRating } from "@/lib/useRating";
 import { Ring } from "./Ring";
 
-export function SkillView({ id }: { id: AxisId }) {
+export function SkillView({ id, film }: { id: AxisId; film?: ToonInfo }) {
   const s = usePath(), l = useLibrary(), profile = useProfile(), [today] = useState(() => dayNumber());
   const open = s.ready ? s.path.map((p) => p.itemId) : [];
   const now = useRating(open), was = useRating(open, undefined, today - 6), lift = useLift(open);
   const answers = useKey<Answers>("bp_answers", {}), lessons = useKey<Lessons>("bp_lessons", {});
-  const [all, setAll] = useState(false);
+  const [all, setAll] = useState(false), [play, setPlay] = useState(false);
   if (!s.ready || !l || !now || !was || !lift || !answers || !lessons || profile === undefined) return <div className="min-h-[80dvh]" aria-busy="true" />;
   const ax = AXES.find((a) => a.id === id)!, skill = SKILLS[id]!, known = isKnown(profile, now, answers), v = now.now[id], up = gain(now, was, id);
-  const refs = forSkill(id, profile?.order ?? open, open, l.done);
+  const refs = forSkill(id, profile?.order ?? open, open, l.done).filter((r) => r !== `v:${film?.id}`);
   // The three that lift it most, in the order of their plan when they tie; at least one lesson and one video when there are any.
   const worth = refs.filter((r) => !l.done(r)).map((ref) => ({ ref, n: lift(ref, id) })).filter((x) => x.n > 0);
   const lesson = worth.filter((x) => !x.ref.startsWith("v:")), video = worth.filter((x) => x.ref.startsWith("v:"));
@@ -46,6 +48,15 @@ export function SkillView({ id }: { id: AxisId }) {
           {known && up !== 0 && <p className={`mt-1 font-bold ${up > 0 ? "text-accent" : "text-ink-muted"}`}>{up > 0 ? "+" : "−"}{Math.abs(up)} this week</p>}
         </div>
       </section>
+      {film && (
+        <button type="button" onClick={() => setPlay(true)} className="mb-9 flex w-full items-center gap-4 overflow-hidden rounded-card bg-surface pr-5 text-left hover:bg-surface-muted">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={asset(`/watch/img/${film.poster}.webp`)} alt="" className="h-[132px] w-[118px] shrink-0 object-cover object-[50%_62%]" />
+          <span className="min-w-0 flex-1 py-4"><span className="block font-display text-[1.7rem] font-bold uppercase leading-none">{ax.label} in a minute</span><span className="mt-1.5 flex items-center gap-1.5 leading-snug text-ink-muted">{l.done(`v:${film.id}`) && <Check size={17} aria-label="Watched" className="shrink-0 text-accent" />}Three ways to raise it</span></span>
+          <span aria-hidden className="grid size-12 shrink-0 place-items-center rounded-full bg-accent text-accent-ink"><Play size={20} fill="currentColor" /></span>
+        </button>
+      )}
+      {play && <ToonPlayer toon={film!} onClose={() => setPlay(false)} onSeen={() => markToon(film!.id)} back="Done" />}
       <div className="flex flex-col gap-10">
         {raise.length > 0 && (
           <section aria-labelledby="raise">

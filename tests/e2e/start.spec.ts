@@ -123,7 +123,7 @@ test("someone who grew up here: the United States lessons, and nothing that assu
   await page.goto("/daily");
   await expect(page.locator("main")).toContainText(/\w/);
   await page.goto("/accent");
-  await expect(page.getByRole("button", { name: /^Say five words/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Say five words/ })).toBeVisible();
   await page.evaluate(() => localStorage.setItem("bp_lessons", JSON.stringify({ "US-L0-0.9": { step: 0, steps: 1, order: 3, answers: { pair0: 1, pair1: 1, pair2: 1, pair3: 1 }, beats: 99, revealed: 1 } })));
   await page.goto("/lesson/US-L0-0.9");
   const told = page.getByRole("heading", { name: "What you’re told vs what works" });

@@ -7,7 +7,13 @@
     { "id": "no", "level": "Contributor", "title": "Say no and push back", "cover": "1.4", "line": "For everyone who said “I’ll try” and meant no. Say it kindly, say it early, and give them a date.",
       "sessions": ["0.3", "v:ill-try", "v:toon-cleanno", "0.4", "v:yes-that-cost-a-million", "1.4", "v:correcting-a-senior", "1.7", "v:that-is-wrong"] },
     { "id": "promoted", "level": "Career", "title": "Get promoted", "cover": "2.1", "line": "The decision is made in a room you’re not in. So who says your name there, and what do they say?",
-      "sessions": ["v:how-promotions-get-decided", "2.7", "2.1", "v:performance-image-exposure", "2.4", "v:brag-file", "2.2", "v:mentor-sponsor-coach", "v:self-review", "2.5"] }
+      "sessions": ["v:how-promotions-get-decided", "2.7", "2.1", "v:performance-image-exposure", "2.4", "v:brag-file", "2.2", "v:mentor-sponsor-coach", "v:self-review", "2.5"] },
+    { "id": "know", "level": "Contributor", "title": "Know yourself, read others", "cover": "0.8", "line": "How you work, how your boss works, and what to do about the difference.",
+      "sessions": ["style:you", "0.4", "v:that-is-wrong", "v:reading-the-air", "style:them", "1.7", "v:dinner-first", "v:liking-gap", "style:page"] },
+    { "id": "pronounce", "level": "Any level", "title": "Pronounce better", "cover": "1.10", "line": "Five minutes a day, one sound a day. How you say it at home, and how they say it here.",
+      "sessions": ["accent:r1", "accent:r2", "accent:r3", "accent:r4", "accent:t1", "accent:t2", "accent:t3", "accent:t4", "accent:d1", "accent:th1", "accent:th2", "accent:v1", "accent:w1", "accent:l1", "accent:l2", "accent:f1", "accent:p1", "accent:z1", "accent:sh1", "accent:ih1", "accent:ae1", "accent:uh1", "accent:ah1", "accent:oh1", "accent:end1", "accent:end2", "accent:extra1", "accent:beat1", "accent:schwa1", "accent:tion1"] },
+    { "id": "fromhere", "level": "Any level", "title": "Speak like it’s from here", "cover": "0.5", "line": "Five minutes a day. What Americans say at work, what they mean, and what to say back.",
+      "sessions": ["americanisms:hello", "americanisms:melt", "americanisms:first-line", "americanisms:last-line", "americanisms:monday", "americanisms:short", "americanisms:ask", "americanisms:numbers", "americanisms:start", "americanisms:again", "americanisms:disagree", "americanisms:soft-no", "americanisms:phone", "americanisms:names", "americanisms:baseball", "americanisms:football", "americanisms:late", "americanisms:meaning", "americanisms:money", "americanisms:counter", "americanisms:praise", "americanisms:boss", "americanisms:neighbors", "americanisms:school", "americanisms:decide", "americanisms:leaving", "americanisms:ideas", "americanisms:network", "americanisms:dinner", "americanisms:friday"] }
   ],
   "after": [
     { "id": "ai", "level": "Any level" },
@@ -17,8 +23,9 @@
     { "id": "grew", "level": "Career" }
   ],
   "shelves": [
+    { "title": "Five minutes a day", "programs": ["pronounce", "fromhere"] },
     { "title": "Get the job, get ahead", "programs": ["ready", "promoted", "ai"] },
-    { "title": "Hold your own", "programs": ["speak", "no", "calls"] },
+    { "title": "Hold your own", "programs": ["speak", "no", "know", "calls"] },
     { "title": "The rest of your life", "programs": ["life", "moved", "grew"] }
   ]
 }

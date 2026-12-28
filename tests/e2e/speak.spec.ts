@@ -41,7 +41,7 @@ test("Watch and Coach have no cards of their own: Today and Speak do", async ({ 
   }
 });
 
-for (const [tab, deck] of [["/accent", "speak"]] as const)
+for (const [tab, deck] of [["/americanisms", "speak"]] as const)
   test(`Swipe inside ${tab}: its own twelve, and the way back`, async ({ page }) => {
     await page.goto(tab);
     await page.getByRole("link", { name: /Swipe.*12 cards/ }).click();

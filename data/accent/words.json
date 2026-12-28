@@ -1,0 +1,5586 @@
+{
+"plan": {
+"r1": [
+"red",
+"right",
+"read",
+"road",
+"room",
+"run",
+"ready",
+"rest"
+],
+"r2": [
+"car",
+"four",
+"more",
+"hour",
+"year",
+"door",
+"here",
+"your"
+],
+"r3": [
+"work",
+"first",
+"girl",
+"learn",
+"early",
+"person",
+"birthday",
+"nurse"
+],
+"r4": [
+"try",
+"drive",
+"great",
+"price",
+"street",
+"friend",
+"bring",
+"from"
+],
+"t1": [
+"time",
+"ten",
+"two",
+"team",
+"talk",
+"tell",
+"take",
+"today"
+],
+"t2": [
+"water",
+"meeting",
+"better",
+"city",
+"later",
+"little",
+"letter",
+"waiting"
+],
+"t3": [
+"what",
+"not",
+"get",
+"that",
+"can’t",
+"about",
+"start",
+"great"
+],
+"t4": [
+"twenty",
+"internet",
+"center",
+"plenty",
+"wanted",
+"winter",
+"printer",
+"county"
+],
+"d1": [
+"worked",
+"moved",
+"needed",
+"called",
+"finished",
+"started",
+"checked",
+"asked"
+],
+"th1": [
+"think",
+"three",
+"thing",
+"Thursday",
+"both",
+"health",
+"north",
+"nothing"
+],
+"th2": [
+"this",
+"they",
+"there",
+"other",
+"mother",
+"together",
+"brother",
+"another"
+],
+"v1": [
+"very",
+"video",
+"voice",
+"have",
+"five",
+"seven",
+"never",
+"visit"
+],
+"w1": [
+"we",
+"why",
+"week",
+"one",
+"want",
+"away",
+"would",
+"woman"
+],
+"l1": [
+"like",
+"late",
+"listen",
+"lunch",
+"leave",
+"local",
+"last",
+"alone"
+],
+"l2": [
+"people",
+"call",
+"well",
+"school",
+"email",
+"able",
+"small",
+"detail"
+],
+"f1": [
+"coffee",
+"phone",
+"office",
+"after",
+"enough",
+"before",
+"different",
+"follow"
+],
+"p1": [
+"pay",
+"paper",
+"book",
+"busy",
+"public",
+"park",
+"buy",
+"pick"
+],
+"z1": [
+"is",
+"busy",
+"because",
+"easy",
+"please",
+"these",
+"zero",
+"reason"
+],
+"sh1": [
+"she",
+"sure",
+"shop",
+"much",
+"change",
+"job",
+"just",
+"January"
+],
+"ih1": [
+"big",
+"six",
+"fix",
+"did",
+"each",
+"keep",
+"finish",
+"evening"
+],
+"ae1": [
+"map",
+"happy",
+"class",
+"chance",
+"laptop",
+"answer",
+"half",
+"glad"
+],
+"uh1": [
+"cup",
+"money",
+"Monday",
+"up",
+"trouble",
+"much",
+"country",
+"done"
+],
+"ah1": [
+"stop",
+"box",
+"problem",
+"option",
+"doctor",
+"job",
+"possible",
+"lot"
+],
+"oh1": [
+"go",
+"home",
+"know",
+"don’t",
+"most",
+"hope",
+"open",
+"over"
+],
+"end1": [
+"bad",
+"job",
+"big",
+"food",
+"side",
+"love",
+"always",
+"bag"
+],
+"end2": [
+"next",
+"text",
+"fact",
+"desk",
+"help",
+"left",
+"friends",
+"worked"
+],
+"extra1": [
+"stop",
+"smile",
+"speak",
+"stress",
+"spring",
+"screen",
+"sport",
+"school"
+],
+"beat1": [
+"report",
+"event",
+"design",
+"mistake",
+"hotel",
+"moment",
+"number",
+"begin"
+],
+"schwa1": [
+"again",
+"tomorrow",
+"company",
+"second",
+"about",
+"support",
+"banana",
+"system"
+],
+"tion1": [
+"information",
+"education",
+"situation",
+"position",
+"ability",
+"university",
+"electricity",
+"technical"
+]
+},
+"words": [
+{
+"word": "red",
+"say": [
+"RED"
+],
+"stress": 0,
+"group": "R",
+"sentence": "The red folder, please.",
+"phones": [
+[
+"R",
+"EH",
+"D"
+]
+],
+"watch": [
+"R"
+]
+},
+{
+"word": "right",
+"say": [
+"RIGHT"
+],
+"stress": 0,
+"group": "R",
+"sentence": "That sounds right to me.",
+"phones": [
+[
+"R",
+"AY",
+"T"
+]
+],
+"watch": [
+"R"
+]
+},
+{
+"word": "read",
+"say": [
+"REED"
+],
+"stress": 0,
+"group": "R",
+"sentence": "Did you read the report?",
+"phones": [
+[
+"R",
+"IY",
+"D"
+]
+],
+"watch": [
+"R"
+]
+},
+{
+"word": "road",
+"say": [
+"ROHD"
+],
+"stress": 0,
+"group": "R",
+"sentence": "The road is closed.",
+"phones": [
+[
+"R",
+"OW",
+"D"
+]
+],
+"watch": [
+"R"
+]
+},
+{
+"word": "room",
+"say": [
+"ROOM"
+],
+"stress": 0,
+"group": "R",
+"sentence": "Is this room free?",
+"phones": [
+[
+"R",
+"UW",
+"M"
+]
+],
+"watch": [
+"R"
+]
+},
+{
+"word": "run",
+"say": [
+"RUN"
+],
+"stress": 0,
+"group": "R",
+"sentence": "I have to run.",
+"phones": [
+[
+"R",
+"AH",
+"N"
+]
+],
+"watch": [
+"R"
+]
+},
+{
+"word": "ready",
+"say": [
+"RED",
+"ee"
+],
+"stress": 0,
+"group": "R",
+"sentence": "Are you ready?",
+"phones": [
+[
+"R",
+"EH"
+],
+[
+"D",
+"IY"
+]
+],
+"watch": [
+"R"
+]
+},
+{
+"word": "rest",
+"say": [
+"REST"
+],
+"stress": 0,
+"group": "R",
+"sentence": "I’ll send the rest today.",
+"phones": [
+[
+"R",
+"EH",
+"S",
+"T"
+]
+],
+"watch": [
+"R"
+]
+},
+{
+"word": "car",
+"say": [
+"KAR"
+],
+"stress": 0,
+"group": "R",
+"sentence": "My car is outside.",
+"phones": [
+[
+"K",
+"AA",
+"R"
+]
+],
+"watch": [
+"R",
+"ER"
+]
+},
+{
+"word": "four",
+"say": [
+"FOR"
+],
+"stress": 0,
+"group": "R",
+"sentence": "I have four questions.",
+"phones": [
+[
+"F",
+"AO",
+"R"
+]
+],
+"watch": [
+"R",
+"ER"
+]
+},
+{
+"word": "more",
+"say": [
+"MOR"
+],
+"stress": 0,
+"group": "R",
+"sentence": "I need more time.",
+"phones": [
+[
+"M",
+"AO",
+"R"
+]
+],
+"watch": [
+"R",
+"ER"
+]
+},
+{
+"word": "hour",
+"say": [
+"OW",
+"er"
+],
+"stress": 0,
+"group": "R",
+"sentence": "Give me an hour.",
+"phones": [
+[
+"AW"
+],
+[
+"ER"
+]
+],
+"watch": [
+"R",
+"ER"
+]
+},
+{
+"word": "year",
+"say": [
+"YEER"
+],
+"stress": 0,
+"group": "R",
+"sentence": "It was a good year.",
+"phones": [
+[
+"Y",
+"IH",
+"R"
+]
+],
+"watch": [
+"R",
+"ER"
+]
+},
+{
+"word": "door",
+"say": [
+"DOR"
+],
+"stress": 0,
+"group": "R",
+"sentence": "The door is open.",
+"phones": [
+[
+"D",
+"AO",
+"R"
+]
+],
+"watch": [
+"R",
+"ER"
+]
+},
+{
+"word": "here",
+"say": [
+"HEER"
+],
+"stress": 0,
+"group": "R",
+"sentence": "I’m over here.",
+"phones": [
+[
+"HH",
+"IY",
+"R"
+]
+],
+"watch": [
+"R",
+"ER"
+]
+},
+{
+"word": "your",
+"say": [
+"YOR"
+],
+"stress": 0,
+"group": "R",
+"sentence": "Is this your seat?",
+"phones": [
+[
+"Y",
+"AO",
+"R"
+]
+],
+"watch": [
+"R",
+"ER"
+]
+},
+{
+"word": "first",
+"say": [
+"FURST"
+],
+"stress": 0,
+"group": "R",
+"sentence": "You go first.",
+"phones": [
+[
+"F",
+"ER",
+"S",
+"T"
+]
+],
+"watch": [
+"ER"
+]
+},
+{
+"word": "girl",
+"say": [
+"GURL"
+],
+"stress": 0,
+"group": "R",
+"sentence": "The girl waved at us.",
+"phones": [
+[
+"G",
+"ER",
+"L"
+]
+],
+"watch": [
+"ER"
+]
+},
+{
+"word": "learn",
+"say": [
+"LURN"
+],
+"stress": 0,
+"group": "R",
+"sentence": "I learn fast.",
+"phones": [
+[
+"L",
+"ER",
+"N"
+]
+],
+"watch": [
+"ER"
+]
+},
+{
+"word": "early",
+"say": [
+"UR",
+"lee"
+],
+"stress": 0,
+"group": "R",
+"sentence": "I came in early.",
+"phones": [
+[
+"ER"
+],
+[
+"L",
+"IY"
+]
+],
+"watch": [
+"ER"
+]
+},
+{
+"word": "person",
+"say": [
+"PUR",
+"sun"
+],
+"stress": 0,
+"group": "R",
+"sentence": "She’s the right person.",
+"phones": [
+[
+"P",
+"ER"
+],
+[
+"S",
+"AX",
+"N"
+]
+],
+"watch": [
+"ER"
+]
+},
+{
+"word": "birthday",
+"say": [
+"BURTH",
+"day"
+],
+"stress": 0,
+"group": "R",
+"sentence": "Happy birthday!",
+"phones": [
+[
+"B",
+"ER",
+"TH"
+],
+[
+"D",
+"EY"
+]
+],
+"watch": [
+"ER"
+]
+},
+{
+"word": "nurse",
+"say": [
+"NURS"
+],
+"stress": 0,
+"group": "R",
+"sentence": "My sister is a nurse.",
+"phones": [
+[
+"N",
+"ER",
+"S"
+]
+],
+"watch": [
+"ER"
+]
+},
+{
+"word": "try",
+"say": [
+"TRY"
+],
+"stress": 0,
+"group": "R",
+"sentence": "Let me try.",
+"phones": [
+[
+"T",
+"R",
+"AY"
+]
+],
+"watch": [
+"R"
+]
+},
+{
+"word": "drive",
+"say": [
+"DRYV"
+],
+"stress": 0,
+"group": "R",
+"sentence": "I can drive.",
+"phones": [
+[
+"D",
+"R",
+"AY",
+"V"
+]
+],
+"watch": [
+"R"
+]
+},
+{
+"word": "great",
+"say": [
+"GRAYT"
+],
+"stress": 0,
+"group": "R",
+"sentence": "That’s great news.",
+"phones": [
+[
+"G",
+"R",
+"EY",
+"T"
+]
+],
+"watch": [
+"R"
+]
+},
+{
+"word": "price",
+"say": [
+"PRYS"
+],
+"stress": 0,
+"group": "R",
+"sentence": "What’s the price?",
+"phones": [
+[
+"P",
+"R",
+"AY",
+"S"
+]
+],
+"watch": [
+"R"
+]
+},
+{
+"word": "street",
+"say": [
+"STREET"
+],
+"stress": 0,
+"group": "R",
+"sentence": "It’s across the street.",
+"phones": [
+[
+"S",
+"T",
+"R",
+"IY",
+"T"
+]
+],
+"watch": [
+"R"
+]
+},
+{
+"word": "friend",
+"say": [
+"FREND"
+],
+"stress": 0,
+"group": "R",
+"sentence": "This is my friend.",
+"phones": [
+[
+"F",
+"R",
+"EH",
+"N",
+"D"
+]
+],
+"watch": [
+"R"
+]
+},
+{
+"word": "bring",
+"say": [
+"BRING"
+],
+"stress": 0,
+"group": "R",
+"sentence": "I’ll bring lunch.",
+"phones": [
+[
+"B",
+"R",
+"IH",
+"NG"
+]
+],
+"watch": [
+"R"
+]
+},
+{
+"word": "from",
+"say": [
+"FRUM"
+],
+"stress": 0,
+"group": "R",
+"sentence": "Where are you from?",
+"phones": [
+[
+"F",
+"R",
+"AH",
+"M"
+]
+],
+"watch": [
+"R"
+]
+},
+{
+"word": "time",
+"say": [
+"TYM"
+],
+"stress": 0,
+"group": "T and D",
+"sentence": "What time is it?",
+"phones": [
+[
+"T",
+"AY",
+"M"
+]
+],
+"watch": [
+"T"
+]
+},
+{
+"word": "ten",
+"say": [
+"TEN"
+],
+"stress": 0,
+"group": "T and D",
+"sentence": "Give me ten minutes.",
+"phones": [
+[
+"T",
+"EH",
+"N"
+]
+],
+"watch": [
+"T"
+]
+},
+{
+"word": "two",
+"say": [
+"TOO"
+],
+"stress": 0,
+"group": "T and D",
+"sentence": "I have two kids.",
+"phones": [
+[
+"T",
+"UW"
+]
+],
+"watch": [
+"T"
+]
+},
+{
+"word": "team",
+"say": [
+"TEEM"
+],
+"stress": 0,
+"group": "T and D",
+"sentence": "Meet the team.",
+"phones": [
+[
+"T",
+"IY",
+"M"
+]
+],
+"watch": [
+"T"
+]
+},
+{
+"word": "talk",
+"say": [
+"TAWK"
+],
+"stress": 0,
+"group": "T and D",
+"sentence": "Can we talk?",
+"phones": [
+[
+"T",
+"AO",
+"K"
+]
+],
+"watch": [
+"T"
+]
+},
+{
+"word": "tell",
+"say": [
+"TEL"
+],
+"stress": 0,
+"group": "T and D",
+"sentence": "Tell me more.",
+"phones": [
+[
+"T",
+"EH",
+"L"
+]
+],
+"watch": [
+"T"
+]
+},
+{
+"word": "take",
+"say": [
+"TAYK"
+],
+"stress": 0,
+"group": "T and D",
+"sentence": "Take your time.",
+"phones": [
+[
+"T",
+"EY",
+"K"
+]
+],
+"watch": [
+"T"
+]
+},
+{
+"word": "today",
+"say": [
+"tuh",
+"DAY"
+],
+"stress": 1,
+"group": "T and D",
+"sentence": "I’ll do it today.",
+"phones": [
+[
+"T",
+"AX"
+],
+[
+"D",
+"EY"
+]
+],
+"watch": [
+"T"
+]
+},
+{
+"word": "better",
+"say": [
+"BED",
+"er"
+],
+"stress": 0,
+"group": "T and D",
+"sentence": "That’s much better.",
+"phones": [
+[
+"B",
+"EH"
+],
+[
+"DX",
+"ER"
+]
+],
+"watch": [
+"DX"
+]
+},
+{
+"word": "city",
+"say": [
+"SID",
+"ee"
+],
+"stress": 0,
+"group": "T and D",
+"sentence": "I love this city.",
+"phones": [
+[
+"S",
+"IH"
+],
+[
+"DX",
+"IY"
+]
+],
+"watch": [
+"DX"
+]
+},
+{
+"word": "later",
+"say": [
+"LAY",
+"der"
+],
+"stress": 0,
+"group": "T and D",
+"sentence": "See you later.",
+"phones": [
+[
+"L",
+"EY"
+],
+[
+"DX",
+"ER"
+]
+],
+"watch": [
+"DX"
+]
+},
+{
+"word": "little",
+"say": [
+"LID",
+"ul"
+],
+"stress": 0,
+"group": "T and D",
+"sentence": "Just a little.",
+"phones": [
+[
+"L",
+"IH"
+],
+[
+"DX",
+"AX",
+"L"
+]
+],
+"watch": [
+"DX"
+]
+},
+{
+"word": "letter",
+"say": [
+"LED",
+"er"
+],
+"stress": 0,
+"group": "T and D",
+"sentence": "I got your letter.",
+"phones": [
+[
+"L",
+"EH"
+],
+[
+"DX",
+"ER"
+]
+],
+"watch": [
+"DX"
+]
+},
+{
+"word": "waiting",
+"say": [
+"WAY",
+"ding"
+],
+"stress": 0,
+"group": "T and D",
+"sentence": "I’m waiting outside.",
+"phones": [
+[
+"W",
+"EY"
+],
+[
+"DX",
+"IH",
+"NG"
+]
+],
+"watch": [
+"DX"
+]
+},
+{
+"word": "what",
+"say": [
+"WUT"
+],
+"stress": 0,
+"group": "T and D",
+"sentence": "What do you think?",
+"phones": [
+[
+"W",
+"AH",
+"T"
+]
+],
+"watch": [
+"T"
+]
+},
+{
+"word": "not",
+"say": [
+"NAHT"
+],
+"stress": 0,
+"group": "T and D",
+"sentence": "I’m not sure.",
+"phones": [
+[
+"N",
+"AA",
+"T"
+]
+],
+"watch": [
+"T"
+]
+},
+{
+"word": "get",
+"say": [
+"GET"
+],
+"stress": 0,
+"group": "T and D",
+"sentence": "Did you get my note?",
+"phones": [
+[
+"G",
+"EH",
+"T"
+]
+],
+"watch": [
+"T"
+]
+},
+{
+"word": "that",
+"say": [
+"THAT"
+],
+"stress": 0,
+"group": "T and D",
+"sentence": "What was that?",
+"phones": [
+[
+"DH",
+"AE",
+"T"
+]
+],
+"watch": [
+"T"
+]
+},
+{
+"word": "can’t",
+"say": [
+"KANT"
+],
+"stress": 0,
+"group": "T and D",
+"sentence": "I can’t make it.",
+"phones": [
+[
+"K",
+"AE",
+"N",
+"T"
+]
+],
+"watch": [
+"T"
+]
+},
+{
+"word": "about",
+"say": [
+"uh",
+"BOWT"
+],
+"stress": 1,
+"group": "T and D",
+"sentence": "What about Monday?",
+"phones": [
+[
+"AX"
+],
+[
+"B",
+"AW",
+"T"
+]
+],
+"watch": [
+"T"
+]
+},
+{
+"word": "start",
+"say": [
+"START"
+],
+"stress": 0,
+"group": "T and D",
+"sentence": "Let’s start.",
+"phones": [
+[
+"S",
+"T",
+"AA",
+"R",
+"T"
+]
+],
+"watch": [
+"T"
+]
+},
+{
+"word": "twenty",
+"say": [
+"TWUN",
+"ee"
+],
+"stress": 0,
+"group": "T and D",
+"sentence": "I have twenty minutes.",
+"phones": [
+[
+"T",
+"W",
+"AH"
+],
+[
+"N",
+"IY"
+]
+],
+"watch": [
+"N"
+]
+},
+{
+"word": "internet",
+"say": [
+"IN",
+"er",
+"net"
+],
+"stress": 0,
+"group": "T and D",
+"sentence": "The internet is down.",
+"phones": [
+[
+"IH"
+],
+[
+"N",
+"ER"
+],
+[
+"N",
+"EH",
+"T"
+]
+],
+"watch": [
+"N"
+]
+},
+{
+"word": "center",
+"say": [
+"SEN",
+"er"
+],
+"stress": 0,
+"group": "T and D",
+"sentence": "It’s in the center.",
+"phones": [
+[
+"S",
+"EH"
+],
+[
+"N",
+"ER"
+]
+],
+"watch": [
+"N"
+]
+},
+{
+"word": "plenty",
+"say": [
+"PLEN",
+"ee"
+],
+"stress": 0,
+"group": "T and D",
+"sentence": "We have plenty of time.",
+"phones": [
+[
+"P",
+"L",
+"EH"
+],
+[
+"N",
+"IY"
+]
+],
+"watch": [
+"N"
+]
+},
+{
+"word": "wanted",
+"say": [
+"WAH",
+"nid"
+],
+"stress": 0,
+"group": "T and D",
+"sentence": "I wanted to ask you.",
+"phones": [
+[
+"W",
+"AA"
+],
+[
+"N",
+"AX",
+"D"
+]
+],
+"watch": [
+"N"
+]
+},
+{
+"word": "winter",
+"say": [
+"WIN",
+"er"
+],
+"stress": 0,
+"group": "T and D",
+"sentence": "The winter is long here.",
+"phones": [
+[
+"W",
+"IH"
+],
+[
+"N",
+"ER"
+]
+],
+"watch": [
+"N"
+]
+},
+{
+"word": "printer",
+"say": [
+"PRIN",
+"er"
+],
+"stress": 0,
+"group": "T and D",
+"sentence": "The printer is stuck.",
+"phones": [
+[
+"P",
+"R",
+"IH"
+],
+[
+"N",
+"ER"
+]
+],
+"watch": [
+"N"
+]
+},
+{
+"word": "county",
+"say": [
+"KOW",
+"nee"
+],
+"stress": 0,
+"group": "T and D",
+"sentence": "We live in the next county.",
+"phones": [
+[
+"K",
+"AW"
+],
+[
+"N",
+"IY"
+]
+],
+"watch": [
+"N"
+]
+},
+{
+"word": "worked",
+"say": [
+"WURKT"
+],
+"stress": 0,
+"group": "T and D",
+"sentence": "It worked.",
+"phones": [
+[
+"W",
+"ER",
+"K",
+"T"
+]
+],
+"watch": [
+"T",
+"D"
+]
+},
+{
+"word": "moved",
+"say": [
+"MOOVD"
+],
+"stress": 0,
+"group": "T and D",
+"sentence": "We moved in May.",
+"phones": [
+[
+"M",
+"UW",
+"V",
+"D"
+]
+],
+"watch": [
+"T",
+"D"
+]
+},
+{
+"word": "needed",
+"say": [
+"NEE",
+"did"
+],
+"stress": 0,
+"group": "T and D",
+"sentence": "I needed that.",
+"phones": [
+[
+"N",
+"IY"
+],
+[
+"D",
+"AX",
+"D"
+]
+],
+"watch": [
+"T",
+"D"
+]
+},
+{
+"word": "called",
+"say": [
+"KAWLD"
+],
+"stress": 0,
+"group": "T and D",
+"sentence": "I called you twice.",
+"phones": [
+[
+"K",
+"AO",
+"L",
+"D"
+]
+],
+"watch": [
+"T",
+"D"
+]
+},
+{
+"word": "finished",
+"say": [
+"FIN",
+"isht"
+],
+"stress": 0,
+"group": "T and D",
+"sentence": "I finished it.",
+"phones": [
+[
+"F",
+"IH"
+],
+[
+"N",
+"IH",
+"SH",
+"T"
+]
+],
+"watch": [
+"T",
+"D"
+]
+},
+{
+"word": "started",
+"say": [
+"STAR",
+"did"
+],
+"stress": 0,
+"group": "T and D",
+"sentence": "We started late.",
+"phones": [
+[
+"S",
+"T",
+"AA",
+"R"
+],
+[
+"DX",
+"AX",
+"D"
+]
+],
+"watch": [
+"T",
+"D"
+]
+},
+{
+"word": "checked",
+"say": [
+"CHEKT"
+],
+"stress": 0,
+"group": "T and D",
+"sentence": "I checked it twice.",
+"phones": [
+[
+"CH",
+"EH",
+"K",
+"T"
+]
+],
+"watch": [
+"T",
+"D"
+]
+},
+{
+"word": "thing",
+"say": [
+"THING"
+],
+"stress": 0,
+"group": "TH",
+"sentence": "One more thing.",
+"phones": [
+[
+"TH",
+"IH",
+"NG"
+]
+],
+"watch": [
+"TH"
+]
+},
+{
+"word": "Thursday",
+"say": [
+"THURZ",
+"day"
+],
+"stress": 0,
+"group": "TH",
+"sentence": "Is Thursday okay?",
+"phones": [
+[
+"TH",
+"ER",
+"Z"
+],
+[
+"D",
+"EY"
+]
+],
+"watch": [
+"TH"
+]
+},
+{
+"word": "both",
+"say": [
+"BOHTH"
+],
+"stress": 0,
+"group": "TH",
+"sentence": "We need both.",
+"phones": [
+[
+"B",
+"OW",
+"TH"
+]
+],
+"watch": [
+"TH"
+]
+},
+{
+"word": "health",
+"say": [
+"HELTH"
+],
+"stress": 0,
+"group": "TH",
+"sentence": "Health comes first.",
+"phones": [
+[
+"HH",
+"EH",
+"L",
+"TH"
+]
+],
+"watch": [
+"TH"
+]
+},
+{
+"word": "north",
+"say": [
+"NORTH"
+],
+"stress": 0,
+"group": "TH",
+"sentence": "Go north from here.",
+"phones": [
+[
+"N",
+"AO",
+"R",
+"TH"
+]
+],
+"watch": [
+"TH"
+]
+},
+{
+"word": "nothing",
+"say": [
+"NUTH",
+"ing"
+],
+"stress": 0,
+"group": "TH",
+"sentence": "Nothing changed.",
+"phones": [
+[
+"N",
+"AH"
+],
+[
+"TH",
+"IH",
+"NG"
+]
+],
+"watch": [
+"TH"
+]
+},
+{
+"word": "this",
+"say": [
+"THIS"
+],
+"stress": 0,
+"group": "TH",
+"sentence": "I like this one.",
+"phones": [
+[
+"DH",
+"IH",
+"S"
+]
+],
+"watch": [
+"DH"
+]
+},
+{
+"word": "they",
+"say": [
+"THAY"
+],
+"stress": 0,
+"group": "TH",
+"sentence": "They said yes.",
+"phones": [
+[
+"DH",
+"EY"
+]
+],
+"watch": [
+"DH"
+]
+},
+{
+"word": "there",
+"say": [
+"THAIR"
+],
+"stress": 0,
+"group": "TH",
+"sentence": "I’ll be there.",
+"phones": [
+[
+"DH",
+"EH",
+"R"
+]
+],
+"watch": [
+"DH"
+]
+},
+{
+"word": "other",
+"say": [
+"UTH",
+"er"
+],
+"stress": 0,
+"group": "TH",
+"sentence": "The other one, please.",
+"phones": [
+[
+"AH"
+],
+[
+"DH",
+"ER"
+]
+],
+"watch": [
+"DH"
+]
+},
+{
+"word": "mother",
+"say": [
+"MUTH",
+"er"
+],
+"stress": 0,
+"group": "TH",
+"sentence": "My mother is visiting.",
+"phones": [
+[
+"M",
+"AH"
+],
+[
+"DH",
+"ER"
+]
+],
+"watch": [
+"DH"
+]
+},
+{
+"word": "together",
+"say": [
+"tuh",
+"GETH",
+"er"
+],
+"stress": 1,
+"group": "TH",
+"sentence": "Let’s do it together.",
+"phones": [
+[
+"T",
+"AX"
+],
+[
+"G",
+"EH"
+],
+[
+"DH",
+"ER"
+]
+],
+"watch": [
+"DH"
+]
+},
+{
+"word": "brother",
+"say": [
+"BRUTH",
+"er"
+],
+"stress": 0,
+"group": "TH",
+"sentence": "My brother lives in Texas.",
+"phones": [
+[
+"B",
+"R",
+"AH"
+],
+[
+"DH",
+"ER"
+]
+],
+"watch": [
+"DH"
+]
+},
+{
+"word": "another",
+"say": [
+"uh",
+"NUTH",
+"er"
+],
+"stress": 1,
+"group": "TH",
+"sentence": "Can I have another?",
+"phones": [
+[
+"AX"
+],
+[
+"N",
+"AH"
+],
+[
+"DH",
+"ER"
+]
+],
+"watch": [
+"DH"
+]
+},
+{
+"word": "video",
+"say": [
+"VID",
+"ee",
+"oh"
+],
+"stress": 0,
+"group": "V and W",
+"sentence": "Turn your video on.",
+"phones": [
+[
+"V",
+"IH"
+],
+[
+"D",
+"IY"
+],
+[
+"OW"
+]
+],
+"watch": [
+"V"
+]
+},
+{
+"word": "voice",
+"say": [
+"VOYS"
+],
+"stress": 0,
+"group": "V and W",
+"sentence": "I know that voice.",
+"phones": [
+[
+"V",
+"OY",
+"S"
+]
+],
+"watch": [
+"V"
+]
+},
+{
+"word": "have",
+"say": [
+"HAV"
+],
+"stress": 0,
+"group": "V and W",
+"sentence": "I have an idea.",
+"phones": [
+[
+"HH",
+"AE",
+"V"
+]
+],
+"watch": [
+"V"
+]
+},
+{
+"word": "five",
+"say": [
+"FYV"
+],
+"stress": 0,
+"group": "V and W",
+"sentence": "Give me five minutes.",
+"phones": [
+[
+"F",
+"AY",
+"V"
+]
+],
+"watch": [
+"V"
+]
+},
+{
+"word": "seven",
+"say": [
+"SEV",
+"un"
+],
+"stress": 0,
+"group": "V and W",
+"sentence": "See you at seven.",
+"phones": [
+[
+"S",
+"EH"
+],
+[
+"V",
+"AX",
+"N"
+]
+],
+"watch": [
+"V"
+]
+},
+{
+"word": "never",
+"say": [
+"NEV",
+"er"
+],
+"stress": 0,
+"group": "V and W",
+"sentence": "I’ve never been there.",
+"phones": [
+[
+"N",
+"EH"
+],
+[
+"V",
+"ER"
+]
+],
+"watch": [
+"V"
+]
+},
+{
+"word": "visit",
+"say": [
+"VIZ",
+"it"
+],
+"stress": 0,
+"group": "V and W",
+"sentence": "Come visit us.",
+"phones": [
+[
+"V",
+"IH"
+],
+[
+"Z",
+"AX",
+"T"
+]
+],
+"watch": [
+"V"
+]
+},
+{
+"word": "why",
+"say": [
+"WY"
+],
+"stress": 0,
+"group": "V and W",
+"sentence": "Why not?",
+"phones": [
+[
+"W",
+"AY"
+]
+],
+"watch": [
+"W"
+]
+},
+{
+"word": "week",
+"say": [
+"WEEK"
+],
+"stress": 0,
+"group": "V and W",
+"sentence": "See you next week.",
+"phones": [
+[
+"W",
+"IY",
+"K"
+]
+],
+"watch": [
+"W"
+]
+},
+{
+"word": "one",
+"say": [
+"WUN"
+],
+"stress": 0,
+"group": "V and W",
+"sentence": "I’ll take one.",
+"phones": [
+[
+"W",
+"AH",
+"N"
+]
+],
+"watch": [
+"W"
+]
+},
+{
+"word": "want",
+"say": [
+"WAHNT"
+],
+"stress": 0,
+"group": "V and W",
+"sentence": "What do you want?",
+"phones": [
+[
+"W",
+"AA",
+"N",
+"T"
+]
+],
+"watch": [
+"W"
+]
+},
+{
+"word": "away",
+"say": [
+"uh",
+"WAY"
+],
+"stress": 1,
+"group": "V and W",
+"sentence": "I’ll be away on Friday.",
+"phones": [
+[
+"AX"
+],
+[
+"W",
+"EY"
+]
+],
+"watch": [
+"W"
+]
+},
+{
+"word": "would",
+"say": [
+"WOOD"
+],
+"stress": 0,
+"group": "V and W",
+"sentence": "Would you like some?",
+"phones": [
+[
+"W",
+"UH",
+"D"
+]
+],
+"watch": [
+"W"
+]
+},
+{
+"word": "woman",
+"say": [
+"WOOM",
+"un"
+],
+"stress": 0,
+"group": "V and W",
+"sentence": "Who’s that woman?",
+"phones": [
+[
+"W",
+"UH"
+],
+[
+"M",
+"AX",
+"N"
+]
+],
+"watch": [
+"W"
+]
+},
+{
+"word": "like",
+"say": [
+"LYK"
+],
+"stress": 0,
+"group": "L",
+"sentence": "I like it.",
+"phones": [
+[
+"L",
+"AY",
+"K"
+]
+],
+"watch": [
+"L"
+]
+},
+{
+"word": "late",
+"say": [
+"LAYT"
+],
+"stress": 0,
+"group": "L",
+"sentence": "Sorry I’m late.",
+"phones": [
+[
+"L",
+"EY",
+"T"
+]
+],
+"watch": [
+"L"
+]
+},
+{
+"word": "listen",
+"say": [
+"LIS",
+"un"
+],
+"stress": 0,
+"group": "L",
+"sentence": "Listen to this.",
+"phones": [
+[
+"L",
+"IH"
+],
+[
+"S",
+"AX",
+"N"
+]
+],
+"watch": [
+"L"
+]
+},
+{
+"word": "lunch",
+"say": [
+"LUNCH"
+],
+"stress": 0,
+"group": "L",
+"sentence": "Let’s get lunch.",
+"phones": [
+[
+"L",
+"AH",
+"N",
+"CH"
+]
+],
+"watch": [
+"L"
+]
+},
+{
+"word": "leave",
+"say": [
+"LEEV"
+],
+"stress": 0,
+"group": "L",
+"sentence": "I have to leave.",
+"phones": [
+[
+"L",
+"IY",
+"V"
+]
+],
+"watch": [
+"L"
+]
+},
+{
+"word": "local",
+"say": [
+"LOH",
+"kul"
+],
+"stress": 0,
+"group": "L",
+"sentence": "Try the local food.",
+"phones": [
+[
+"L",
+"OW"
+],
+[
+"K",
+"AX",
+"L"
+]
+],
+"watch": [
+"L"
+]
+},
+{
+"word": "last",
+"say": [
+"LAST"
+],
+"stress": 0,
+"group": "L",
+"sentence": "I saw her last week.",
+"phones": [
+[
+"L",
+"AE",
+"S",
+"T"
+]
+],
+"watch": [
+"L"
+]
+},
+{
+"word": "alone",
+"say": [
+"uh",
+"LOHN"
+],
+"stress": 1,
+"group": "L",
+"sentence": "You’re not alone.",
+"phones": [
+[
+"AX"
+],
+[
+"L",
+"OW",
+"N"
+]
+],
+"watch": [
+"L"
+]
+},
+{
+"word": "people",
+"say": [
+"PEE",
+"pul"
+],
+"stress": 0,
+"group": "L",
+"sentence": "People liked it.",
+"phones": [
+[
+"P",
+"IY"
+],
+[
+"P",
+"AX",
+"L"
+]
+],
+"watch": [
+"L"
+]
+},
+{
+"word": "call",
+"say": [
+"KAWL"
+],
+"stress": 0,
+"group": "L",
+"sentence": "I’ll call you.",
+"phones": [
+[
+"K",
+"AO",
+"L"
+]
+],
+"watch": [
+"L"
+]
+},
+{
+"word": "well",
+"say": [
+"WEL"
+],
+"stress": 0,
+"group": "L",
+"sentence": "That went well.",
+"phones": [
+[
+"W",
+"EH",
+"L"
+]
+],
+"watch": [
+"L"
+]
+},
+{
+"word": "school",
+"say": [
+"SKOOL"
+],
+"stress": 0,
+"group": "L",
+"sentence": "School starts at eight.",
+"phones": [
+[
+"S",
+"K",
+"UW",
+"L"
+]
+],
+"watch": [
+"L"
+]
+},
+{
+"word": "email",
+"say": [
+"EE",
+"mayl"
+],
+"stress": 0,
+"group": "L",
+"sentence": "I’ll send you an email.",
+"phones": [
+[
+"IY"
+],
+[
+"M",
+"EY",
+"L"
+]
+],
+"watch": [
+"L"
+]
+},
+{
+"word": "able",
+"say": [
+"AY",
+"bul"
+],
+"stress": 0,
+"group": "L",
+"sentence": "Will you be able to come?",
+"phones": [
+[
+"EY"
+],
+[
+"B",
+"AX",
+"L"
+]
+],
+"watch": [
+"L"
+]
+},
+{
+"word": "small",
+"say": [
+"SMAWL"
+],
+"stress": 0,
+"group": "L",
+"sentence": "A small coffee, please.",
+"phones": [
+[
+"S",
+"M",
+"AO",
+"L"
+]
+],
+"watch": [
+"L"
+]
+},
+{
+"word": "detail",
+"say": [
+"DEE",
+"tayl"
+],
+"stress": 0,
+"group": "L",
+"sentence": "One detail is missing.",
+"phones": [
+[
+"D",
+"IH"
+],
+[
+"T",
+"EY",
+"L"
+]
+],
+"watch": [
+"L"
+]
+},
+{
+"word": "coffee",
+"say": [
+"KAW",
+"fee"
+],
+"stress": 0,
+"group": "F, P and B",
+"sentence": "Want a coffee?",
+"phones": [
+[
+"K",
+"AA"
+],
+[
+"F",
+"IY"
+]
+],
+"watch": [
+"F"
+]
+},
+{
+"word": "phone",
+"say": [
+"FOHN"
+],
+"stress": 0,
+"group": "F, P and B",
+"sentence": "Where’s my phone?",
+"phones": [
+[
+"F",
+"OW",
+"N"
+]
+],
+"watch": [
+"F"
+]
+},
+{
+"word": "office",
+"say": [
+"AW",
+"fis"
+],
+"stress": 0,
+"group": "F, P and B",
+"sentence": "I’m at the office.",
+"phones": [
+[
+"AO"
+],
+[
+"F",
+"AX",
+"S"
+]
+],
+"watch": [
+"F"
+]
+},
+{
+"word": "after",
+"say": [
+"AF",
+"ter"
+],
+"stress": 0,
+"group": "F, P and B",
+"sentence": "Call me after lunch.",
+"phones": [
+[
+"AE",
+"F"
+],
+[
+"T",
+"ER"
+]
+],
+"watch": [
+"F"
+]
+},
+{
+"word": "enough",
+"say": [
+"ih",
+"NUF"
+],
+"stress": 1,
+"group": "F, P and B",
+"sentence": "That’s enough.",
+"phones": [
+[
+"IH"
+],
+[
+"N",
+"AH",
+"F"
+]
+],
+"watch": [
+"F"
+]
+},
+{
+"word": "before",
+"say": [
+"bih",
+"FOR"
+],
+"stress": 1,
+"group": "F, P and B",
+"sentence": "Let’s talk before noon.",
+"phones": [
+[
+"B",
+"IH"
+],
+[
+"F",
+"AO",
+"R"
+]
+],
+"watch": [
+"F"
+]
+},
+{
+"word": "different",
+"say": [
+"DIF",
+"runt"
+],
+"stress": 0,
+"group": "F, P and B",
+"sentence": "This one is different.",
+"phones": [
+[
+"D",
+"IH"
+],
+[
+"F",
+"R",
+"AX",
+"N",
+"T"
+]
+],
+"watch": [
+"F"
+]
+},
+{
+"word": "follow",
+"say": [
+"FAH",
+"loh"
+],
+"stress": 0,
+"group": "F, P and B",
+"sentence": "I’ll follow up.",
+"phones": [
+[
+"F",
+"AA"
+],
+[
+"L",
+"OW"
+]
+],
+"watch": [
+"F"
+]
+},
+{
+"word": "pay",
+"say": [
+"PAY"
+],
+"stress": 0,
+"group": "F, P and B",
+"sentence": "I’ll pay for this.",
+"phones": [
+[
+"P",
+"EY"
+]
+],
+"watch": [
+"P",
+"B"
+]
+},
+{
+"word": "paper",
+"say": [
+"PAY",
+"per"
+],
+"stress": 0,
+"group": "F, P and B",
+"sentence": "We’re out of paper.",
+"phones": [
+[
+"P",
+"EY"
+],
+[
+"P",
+"ER"
+]
+],
+"watch": [
+"P",
+"B"
+]
+},
+{
+"word": "book",
+"say": [
+"BOOK"
+],
+"stress": 0,
+"group": "F, P and B",
+"sentence": "Can I book a room?",
+"phones": [
+[
+"B",
+"UH",
+"K"
+]
+],
+"watch": [
+"P",
+"B"
+]
+},
+{
+"word": "busy",
+"say": [
+"BIZ",
+"ee"
+],
+"stress": 0,
+"group": "F, P and B",
+"sentence": "I’m busy until three.",
+"phones": [
+[
+"B",
+"IH"
+],
+[
+"Z",
+"IY"
+]
+],
+"watch": [
+"P",
+"B"
+]
+},
+{
+"word": "public",
+"say": [
+"PUB",
+"lik"
+],
+"stress": 0,
+"group": "F, P and B",
+"sentence": "It’s a public holiday.",
+"phones": [
+[
+"P",
+"AH"
+],
+[
+"B",
+"L",
+"IH",
+"K"
+]
+],
+"watch": [
+"P",
+"B"
+]
+},
+{
+"word": "park",
+"say": [
+"PARK"
+],
+"stress": 0,
+"group": "F, P and B",
+"sentence": "You can park here.",
+"phones": [
+[
+"P",
+"AA",
+"R",
+"K"
+]
+],
+"watch": [
+"P",
+"B"
+]
+},
+{
+"word": "buy",
+"say": [
+"BY"
+],
+"stress": 0,
+"group": "F, P and B",
+"sentence": "I’ll buy the coffee.",
+"phones": [
+[
+"B",
+"AY"
+]
+],
+"watch": [
+"P",
+"B"
+]
+},
+{
+"word": "pick",
+"say": [
+"PIK"
+],
+"stress": 0,
+"group": "F, P and B",
+"sentence": "Pick a day.",
+"phones": [
+[
+"P",
+"IH",
+"K"
+]
+],
+"watch": [
+"P",
+"B"
+]
+},
+{
+"word": "is",
+"say": [
+"IZ"
+],
+"stress": 0,
+"group": "Z, SH and J",
+"sentence": "This is Ravi.",
+"phones": [
+[
+"IH",
+"Z"
+]
+],
+"watch": [
+"Z"
+]
+},
+{
+"word": "because",
+"say": [
+"bih",
+"KUZ"
+],
+"stress": 1,
+"group": "Z, SH and J",
+"sentence": "I called because it’s late.",
+"phones": [
+[
+"B",
+"IH"
+],
+[
+"K",
+"AH",
+"Z"
+]
+],
+"watch": [
+"Z"
+]
+},
+{
+"word": "easy",
+"say": [
+"EE",
+"zee"
+],
+"stress": 0,
+"group": "Z, SH and J",
+"sentence": "That was easy.",
+"phones": [
+[
+"IY"
+],
+[
+"Z",
+"IY"
+]
+],
+"watch": [
+"Z"
+]
+},
+{
+"word": "please",
+"say": [
+"PLEEZ"
+],
+"stress": 0,
+"group": "Z, SH and J",
+"sentence": "One coffee, please.",
+"phones": [
+[
+"P",
+"L",
+"IY",
+"Z"
+]
+],
+"watch": [
+"Z"
+]
+},
+{
+"word": "these",
+"say": [
+"THEEZ"
+],
+"stress": 0,
+"group": "Z, SH and J",
+"sentence": "Are these yours?",
+"phones": [
+[
+"DH",
+"IY",
+"Z"
+]
+],
+"watch": [
+"Z"
+]
+},
+{
+"word": "zero",
+"say": [
+"ZEER",
+"oh"
+],
+"stress": 0,
+"group": "Z, SH and J",
+"sentence": "We’re at zero.",
+"phones": [
+[
+"Z",
+"IH"
+],
+[
+"R",
+"OW"
+]
+],
+"watch": [
+"Z"
+]
+},
+{
+"word": "reason",
+"say": [
+"REE",
+"zun"
+],
+"stress": 0,
+"group": "Z, SH and J",
+"sentence": "There’s a reason.",
+"phones": [
+[
+"R",
+"IY"
+],
+[
+"Z",
+"AX",
+"N"
+]
+],
+"watch": [
+"Z"
+]
+},
+{
+"word": "she",
+"say": [
+"SHEE"
+],
+"stress": 0,
+"group": "Z, SH and J",
+"sentence": "She said yes.",
+"phones": [
+[
+"SH",
+"IY"
+]
+],
+"watch": [
+"SH",
+"CH",
+"JH"
+]
+},
+{
+"word": "sure",
+"say": [
+"SHOOR"
+],
+"stress": 0,
+"group": "Z, SH and J",
+"sentence": "Are you sure?",
+"phones": [
+[
+"SH",
+"UH",
+"R"
+]
+],
+"watch": [
+"SH",
+"CH",
+"JH"
+]
+},
+{
+"word": "shop",
+"say": [
+"SHAHP"
+],
+"stress": 0,
+"group": "Z, SH and J",
+"sentence": "The shop is closed.",
+"phones": [
+[
+"SH",
+"AA",
+"P"
+]
+],
+"watch": [
+"SH",
+"CH",
+"JH"
+]
+},
+{
+"word": "much",
+"say": [
+"MUCH"
+],
+"stress": 0,
+"group": "Z, SH and J",
+"sentence": "Thanks so much.",
+"phones": [
+[
+"M",
+"AH",
+"CH"
+]
+],
+"watch": [
+"SH",
+"CH",
+"JH"
+]
+},
+{
+"word": "change",
+"say": [
+"CHAYNJ"
+],
+"stress": 0,
+"group": "Z, SH and J",
+"sentence": "Can I change it?",
+"phones": [
+[
+"CH",
+"EY",
+"N",
+"JH"
+]
+],
+"watch": [
+"SH",
+"CH",
+"JH"
+]
+},
+{
+"word": "job",
+"say": [
+"JAHB"
+],
+"stress": 0,
+"group": "Z, SH and J",
+"sentence": "I got the job!",
+"phones": [
+[
+"JH",
+"AA",
+"B"
+]
+],
+"watch": [
+"SH",
+"CH",
+"JH"
+]
+},
+{
+"word": "just",
+"say": [
+"JUST"
+],
+"stress": 0,
+"group": "Z, SH and J",
+"sentence": "I just got here.",
+"phones": [
+[
+"JH",
+"AH",
+"S",
+"T"
+]
+],
+"watch": [
+"SH",
+"CH",
+"JH"
+]
+},
+{
+"word": "January",
+"say": [
+"JAN",
+"yoo",
+"air",
+"ee"
+],
+"stress": 0,
+"group": "Z, SH and J",
+"sentence": "We start in January.",
+"phones": [
+[
+"JH",
+"AE",
+"N"
+],
+[
+"Y",
+"UW"
+],
+[
+"EH"
+],
+[
+"R",
+"IY"
+]
+],
+"watch": [
+"SH",
+"CH",
+"JH"
+]
+},
+{
+"word": "big",
+"say": [
+"BIG"
+],
+"stress": 0,
+"group": "Vowels",
+"sentence": "It’s a big deal.",
+"phones": [
+[
+"B",
+"IH",
+"G"
+]
+],
+"watch": [
+"IH",
+"IY"
+]
+},
+{
+"word": "six",
+"say": [
+"SIKS"
+],
+"stress": 0,
+"group": "Vowels",
+"sentence": "Dinner is at six.",
+"phones": [
+[
+"S",
+"IH",
+"K",
+"S"
+]
+],
+"watch": [
+"IH",
+"IY"
+]
+},
+{
+"word": "fix",
+"say": [
+"FIKS"
+],
+"stress": 0,
+"group": "Vowels",
+"sentence": "I can fix that.",
+"phones": [
+[
+"F",
+"IH",
+"K",
+"S"
+]
+],
+"watch": [
+"IH",
+"IY"
+]
+},
+{
+"word": "did",
+"say": [
+"DID"
+],
+"stress": 0,
+"group": "Vowels",
+"sentence": "Did you see it?",
+"phones": [
+[
+"D",
+"IH",
+"D"
+]
+],
+"watch": [
+"IH",
+"IY"
+]
+},
+{
+"word": "each",
+"say": [
+"EECH"
+],
+"stress": 0,
+"group": "Vowels",
+"sentence": "Ten dollars each.",
+"phones": [
+[
+"IY",
+"CH"
+]
+],
+"watch": [
+"IH",
+"IY"
+]
+},
+{
+"word": "keep",
+"say": [
+"KEEP"
+],
+"stress": 0,
+"group": "Vowels",
+"sentence": "Keep the change.",
+"phones": [
+[
+"K",
+"IY",
+"P"
+]
+],
+"watch": [
+"IH",
+"IY"
+]
+},
+{
+"word": "finish",
+"say": [
+"FIN",
+"ish"
+],
+"stress": 0,
+"group": "Vowels",
+"sentence": "Did you finish it?",
+"phones": [
+[
+"F",
+"IH"
+],
+[
+"N",
+"IH",
+"SH"
+]
+],
+"watch": [
+"IH",
+"IY"
+]
+},
+{
+"word": "evening",
+"say": [
+"EEV",
+"ning"
+],
+"stress": 0,
+"group": "Vowels",
+"sentence": "Have a good evening.",
+"phones": [
+[
+"IY",
+"V"
+],
+[
+"N",
+"IH",
+"NG"
+]
+],
+"watch": [
+"IH",
+"IY"
+]
+},
+{
+"word": "map",
+"say": [
+"MAP"
+],
+"stress": 0,
+"group": "Vowels",
+"sentence": "Check the map.",
+"phones": [
+[
+"M",
+"AE",
+"P"
+]
+],
+"watch": [
+"AE"
+]
+},
+{
+"word": "happy",
+"say": [
+"HAP",
+"ee"
+],
+"stress": 0,
+"group": "Vowels",
+"sentence": "I’m happy to help.",
+"phones": [
+[
+"HH",
+"AE"
+],
+[
+"P",
+"IY"
+]
+],
+"watch": [
+"AE"
+]
+},
+{
+"word": "class",
+"say": [
+"KLAS"
+],
+"stress": 0,
+"group": "Vowels",
+"sentence": "My class starts at nine.",
+"phones": [
+[
+"K",
+"L",
+"AE",
+"S"
+]
+],
+"watch": [
+"AE"
+]
+},
+{
+"word": "chance",
+"say": [
+"CHANS"
+],
+"stress": 0,
+"group": "Vowels",
+"sentence": "Give me a chance.",
+"phones": [
+[
+"CH",
+"AE",
+"N",
+"S"
+]
+],
+"watch": [
+"AE"
+]
+},
+{
+"word": "laptop",
+"say": [
+"LAP",
+"tahp"
+],
+"stress": 0,
+"group": "Vowels",
+"sentence": "My laptop is dead.",
+"phones": [
+[
+"L",
+"AE",
+"P"
+],
+[
+"T",
+"AA",
+"P"
+]
+],
+"watch": [
+"AE"
+]
+},
+{
+"word": "answer",
+"say": [
+"AN",
+"ser"
+],
+"stress": 0,
+"group": "Vowels",
+"sentence": "What’s the answer?",
+"phones": [
+[
+"AE",
+"N"
+],
+[
+"S",
+"ER"
+]
+],
+"watch": [
+"AE"
+]
+},
+{
+"word": "half",
+"say": [
+"HAF"
+],
+"stress": 0,
+"group": "Vowels",
+"sentence": "I’ll take half.",
+"phones": [
+[
+"HH",
+"AE",
+"F"
+]
+],
+"watch": [
+"AE"
+]
+},
+{
+"word": "glad",
+"say": [
+"GLAD"
+],
+"stress": 0,
+"group": "Vowels",
+"sentence": "I’m glad you came.",
+"phones": [
+[
+"G",
+"L",
+"AE",
+"D"
+]
+],
+"watch": [
+"AE"
+]
+},
+{
+"word": "cup",
+"say": [
+"KUP"
+],
+"stress": 0,
+"group": "Vowels",
+"sentence": "A cup of tea, please.",
+"phones": [
+[
+"K",
+"AH",
+"P"
+]
+],
+"watch": [
+"AH"
+]
+},
+{
+"word": "money",
+"say": [
+"MUN",
+"ee"
+],
+"stress": 0,
+"group": "Vowels",
+"sentence": "It’s not about the money.",
+"phones": [
+[
+"M",
+"AH"
+],
+[
+"N",
+"IY"
+]
+],
+"watch": [
+"AH"
+]
+},
+{
+"word": "Monday",
+"say": [
+"MUN",
+"day"
+],
+"stress": 0,
+"group": "Vowels",
+"sentence": "See you on Monday.",
+"phones": [
+[
+"M",
+"AH",
+"N"
+],
+[
+"D",
+"IY"
+]
+],
+"watch": [
+"AH"
+]
+},
+{
+"word": "up",
+"say": [
+"UP"
+],
+"stress": 0,
+"group": "Vowels",
+"sentence": "What’s up?",
+"phones": [
+[
+"AH",
+"P"
+]
+],
+"watch": [
+"AH"
+]
+},
+{
+"word": "trouble",
+"say": [
+"TRUB",
+"ul"
+],
+"stress": 0,
+"group": "Vowels",
+"sentence": "No trouble at all.",
+"phones": [
+[
+"T",
+"R",
+"AH"
+],
+[
+"B",
+"AX",
+"L"
+]
+],
+"watch": [
+"AH"
+]
+},
+{
+"word": "country",
+"say": [
+"KUN",
+"tree"
+],
+"stress": 0,
+"group": "Vowels",
+"sentence": "It’s a big country.",
+"phones": [
+[
+"K",
+"AH",
+"N"
+],
+[
+"T",
+"R",
+"IY"
+]
+],
+"watch": [
+"AH"
+]
+},
+{
+"word": "done",
+"say": [
+"DUN"
+],
+"stress": 0,
+"group": "Vowels",
+"sentence": "I’m done.",
+"phones": [
+[
+"D",
+"AH",
+"N"
+]
+],
+"watch": [
+"AH"
+]
+},
+{
+"word": "stop",
+"say": [
+"STAHP"
+],
+"stress": 0,
+"group": "Vowels",
+"sentence": "Let’s stop here.",
+"phones": [
+[
+"S",
+"T",
+"AA",
+"P"
+]
+],
+"watch": [
+"AA"
+]
+},
+{
+"word": "box",
+"say": [
+"BAHKS"
+],
+"stress": 0,
+"group": "Vowels",
+"sentence": "It’s in the box.",
+"phones": [
+[
+"B",
+"AA",
+"K",
+"S"
+]
+],
+"watch": [
+"AA"
+]
+},
+{
+"word": "problem",
+"say": [
+"PRAH",
+"blum"
+],
+"stress": 0,
+"group": "Vowels",
+"sentence": "No problem.",
+"phones": [
+[
+"P",
+"R",
+"AA"
+],
+[
+"B",
+"L",
+"AX",
+"M"
+]
+],
+"watch": [
+"AA"
+]
+},
+{
+"word": "option",
+"say": [
+"AHP",
+"shun"
+],
+"stress": 0,
+"group": "Vowels",
+"sentence": "That’s one option.",
+"phones": [
+[
+"AA",
+"P"
+],
+[
+"SH",
+"AX",
+"N"
+]
+],
+"watch": [
+"AA"
+]
+},
+{
+"word": "doctor",
+"say": [
+"DAHK",
+"ter"
+],
+"stress": 0,
+"group": "Vowels",
+"sentence": "I have a doctor’s appointment.",
+"phones": [
+[
+"D",
+"AA",
+"K"
+],
+[
+"T",
+"ER"
+]
+],
+"watch": [
+"AA"
+]
+},
+{
+"word": "possible",
+"say": [
+"PAH",
+"suh",
+"bul"
+],
+"stress": 0,
+"group": "Vowels",
+"sentence": "Is that possible?",
+"phones": [
+[
+"P",
+"AA"
+],
+[
+"S",
+"AX"
+],
+[
+"B",
+"AX",
+"L"
+]
+],
+"watch": [
+"AA"
+]
+},
+{
+"word": "lot",
+"say": [
+"LAHT"
+],
+"stress": 0,
+"group": "Vowels",
+"sentence": "Thanks a lot.",
+"phones": [
+[
+"L",
+"AA",
+"T"
+]
+],
+"watch": [
+"AA"
+]
+},
+{
+"word": "go",
+"say": [
+"GOH"
+],
+"stress": 0,
+"group": "Vowels",
+"sentence": "Let’s go.",
+"phones": [
+[
+"G",
+"OW"
+]
+],
+"watch": [
+"OW"
+]
+},
+{
+"word": "home",
+"say": [
+"HOHM"
+],
+"stress": 0,
+"group": "Vowels",
+"sentence": "I’m going home.",
+"phones": [
+[
+"HH",
+"OW",
+"M"
+]
+],
+"watch": [
+"OW"
+]
+},
+{
+"word": "know",
+"say": [
+"NOH"
+],
+"stress": 0,
+"group": "Vowels",
+"sentence": "I don’t know.",
+"phones": [
+[
+"N",
+"OW"
+]
+],
+"watch": [
+"OW"
+]
+},
+{
+"word": "don’t",
+"say": [
+"DOHNT"
+],
+"stress": 0,
+"group": "Vowels",
+"sentence": "Don’t worry.",
+"phones": [
+[
+"D",
+"OW",
+"N",
+"T"
+]
+],
+"watch": [
+"OW"
+]
+},
+{
+"word": "most",
+"say": [
+"MOHST"
+],
+"stress": 0,
+"group": "Vowels",
+"sentence": "Most of it is done.",
+"phones": [
+[
+"M",
+"OW",
+"S",
+"T"
+]
+],
+"watch": [
+"OW"
+]
+},
+{
+"word": "hope",
+"say": [
+"HOHP"
+],
+"stress": 0,
+"group": "Vowels",
+"sentence": "I hope so.",
+"phones": [
+[
+"HH",
+"OW",
+"P"
+]
+],
+"watch": [
+"OW"
+]
+},
+{
+"word": "open",
+"say": [
+"OH",
+"pun"
+],
+"stress": 0,
+"group": "Vowels",
+"sentence": "Are you open on Sunday?",
+"phones": [
+[
+"OW"
+],
+[
+"P",
+"AX",
+"N"
+]
+],
+"watch": [
+"OW"
+]
+},
+{
+"word": "over",
+"say": [
+"OH",
+"ver"
+],
+"stress": 0,
+"group": "Vowels",
+"sentence": "Come over tonight.",
+"phones": [
+[
+"OW"
+],
+[
+"V",
+"ER"
+]
+],
+"watch": [
+"OW"
+]
+},
+{
+"word": "bad",
+"say": [
+"BAD"
+],
+"stress": 0,
+"group": "Endings",
+"sentence": "Not bad.",
+"phones": [
+[
+"B",
+"AE",
+"D"
+]
+],
+"watch": [
+"D",
+"B",
+"G",
+"V",
+"Z"
+]
+},
+{
+"word": "food",
+"say": [
+"FOOD"
+],
+"stress": 0,
+"group": "Endings",
+"sentence": "The food is great.",
+"phones": [
+[
+"F",
+"UW",
+"D"
+]
+],
+"watch": [
+"D",
+"B",
+"G",
+"V",
+"Z"
+]
+},
+{
+"word": "side",
+"say": [
+"SYD"
+],
+"stress": 0,
+"group": "Endings",
+"sentence": "It’s on the other side.",
+"phones": [
+[
+"S",
+"AY",
+"D"
+]
+],
+"watch": [
+"D",
+"B",
+"G",
+"V",
+"Z"
+]
+},
+{
+"word": "love",
+"say": [
+"LUV"
+],
+"stress": 0,
+"group": "Endings",
+"sentence": "I love it.",
+"phones": [
+[
+"L",
+"AH",
+"V"
+]
+],
+"watch": [
+"D",
+"B",
+"G",
+"V",
+"Z"
+]
+},
+{
+"word": "always",
+"say": [
+"AWL",
+"wayz"
+],
+"stress": 0,
+"group": "Endings",
+"sentence": "You’re always early.",
+"phones": [
+[
+"AO",
+"L"
+],
+[
+"W",
+"EY",
+"Z"
+]
+],
+"watch": [
+"D",
+"B",
+"G",
+"V",
+"Z"
+]
+},
+{
+"word": "bag",
+"say": [
+"BAG"
+],
+"stress": 0,
+"group": "Endings",
+"sentence": "Is this your bag?",
+"phones": [
+[
+"B",
+"AE",
+"G"
+]
+],
+"watch": [
+"D",
+"B",
+"G",
+"V",
+"Z"
+]
+},
+{
+"word": "next",
+"say": [
+"NEKST"
+],
+"stress": 0,
+"group": "Endings",
+"sentence": "Who’s next?",
+"phones": [
+[
+"N",
+"EH",
+"K",
+"S",
+"T"
+]
+],
+"watch": [
+"T",
+"K",
+"P",
+"Z"
+]
+},
+{
+"word": "text",
+"say": [
+"TEKST"
+],
+"stress": 0,
+"group": "Endings",
+"sentence": "Text me.",
+"phones": [
+[
+"T",
+"EH",
+"K",
+"S",
+"T"
+]
+],
+"watch": [
+"T",
+"K",
+"P",
+"Z"
+]
+},
+{
+"word": "fact",
+"say": [
+"FAKT"
+],
+"stress": 0,
+"group": "Endings",
+"sentence": "That’s a fact.",
+"phones": [
+[
+"F",
+"AE",
+"K",
+"T"
+]
+],
+"watch": [
+"T",
+"K",
+"P",
+"Z"
+]
+},
+{
+"word": "desk",
+"say": [
+"DESK"
+],
+"stress": 0,
+"group": "Endings",
+"sentence": "It’s on your desk.",
+"phones": [
+[
+"D",
+"EH",
+"S",
+"K"
+]
+],
+"watch": [
+"T",
+"K",
+"P",
+"Z"
+]
+},
+{
+"word": "help",
+"say": [
+"HELP"
+],
+"stress": 0,
+"group": "Endings",
+"sentence": "Can you help me?",
+"phones": [
+[
+"HH",
+"EH",
+"L",
+"P"
+]
+],
+"watch": [
+"T",
+"K",
+"P",
+"Z"
+]
+},
+{
+"word": "left",
+"say": [
+"LEFT"
+],
+"stress": 0,
+"group": "Endings",
+"sentence": "Turn left.",
+"phones": [
+[
+"L",
+"EH",
+"F",
+"T"
+]
+],
+"watch": [
+"T",
+"K",
+"P",
+"Z"
+]
+},
+{
+"word": "friends",
+"say": [
+"FRENDZ"
+],
+"stress": 0,
+"group": "Endings",
+"sentence": "We’re old friends.",
+"phones": [
+[
+"F",
+"R",
+"EH",
+"N",
+"D",
+"Z"
+]
+],
+"watch": [
+"T",
+"K",
+"P",
+"Z"
+]
+},
+{
+"word": "smile",
+"say": [
+"SMYL"
+],
+"stress": 0,
+"group": "Endings",
+"sentence": "Smile!",
+"phones": [
+[
+"S",
+"M",
+"AY",
+"L"
+]
+],
+"watch": [
+"P",
+"T",
+"K",
+"M"
+]
+},
+{
+"word": "speak",
+"say": [
+"SPEEK"
+],
+"stress": 0,
+"group": "Endings",
+"sentence": "Can I speak to Dan?",
+"phones": [
+[
+"S",
+"P",
+"IY",
+"K"
+]
+],
+"watch": [
+"P",
+"T",
+"K",
+"M"
+]
+},
+{
+"word": "stress",
+"say": [
+"STRES"
+],
+"stress": 0,
+"group": "Endings",
+"sentence": "That’s a lot of stress.",
+"phones": [
+[
+"S",
+"T",
+"R",
+"EH",
+"S"
+]
+],
+"watch": [
+"P",
+"T",
+"K",
+"M"
+]
+},
+{
+"word": "spring",
+"say": [
+"SPRING"
+],
+"stress": 0,
+"group": "Endings",
+"sentence": "I moved here in spring.",
+"phones": [
+[
+"S",
+"P",
+"R",
+"IH",
+"NG"
+]
+],
+"watch": [
+"P",
+"T",
+"K",
+"M"
+]
+},
+{
+"word": "screen",
+"say": [
+"SKREEN"
+],
+"stress": 0,
+"group": "Endings",
+"sentence": "Can you see my screen?",
+"phones": [
+[
+"S",
+"K",
+"R",
+"IY",
+"N"
+]
+],
+"watch": [
+"P",
+"T",
+"K",
+"M"
+]
+},
+{
+"word": "sport",
+"say": [
+"SPORT"
+],
+"stress": 0,
+"group": "Endings",
+"sentence": "What sport do you play?",
+"phones": [
+[
+"S",
+"P",
+"AO",
+"R",
+"T"
+]
+],
+"watch": [
+"P",
+"T",
+"K",
+"M"
+]
+},
+{
+"word": "report",
+"say": [
+"rih",
+"PORT"
+],
+"stress": 1,
+"group": "Beats",
+"sentence": "The report is ready.",
+"phones": [
+[
+"R",
+"IH"
+],
+[
+"P",
+"AO",
+"R",
+"T"
+]
+],
+"watch": []
+},
+{
+"word": "event",
+"say": [
+"ih",
+"VENT"
+],
+"stress": 1,
+"group": "Beats",
+"sentence": "The event is on Friday.",
+"phones": [
+[
+"IH"
+],
+[
+"V",
+"EH",
+"N",
+"T"
+]
+],
+"watch": []
+},
+{
+"word": "design",
+"say": [
+"dih",
+"ZYN"
+],
+"stress": 1,
+"group": "Beats",
+"sentence": "I like the design.",
+"phones": [
+[
+"D",
+"IH"
+],
+[
+"Z",
+"AY",
+"N"
+]
+],
+"watch": []
+},
+{
+"word": "mistake",
+"say": [
+"mih",
+"STAYK"
+],
+"stress": 1,
+"group": "Beats",
+"sentence": "My mistake.",
+"phones": [
+[
+"M",
+"IH"
+],
+[
+"S",
+"T",
+"EY",
+"K"
+]
+],
+"watch": []
+},
+{
+"word": "hotel",
+"say": [
+"hoh",
+"TEL"
+],
+"stress": 1,
+"group": "Beats",
+"sentence": "Which hotel?",
+"phones": [
+[
+"HH",
+"OW"
+],
+[
+"T",
+"EH",
+"L"
+]
+],
+"watch": []
+},
+{
+"word": "moment",
+"say": [
+"MOH",
+"munt"
+],
+"stress": 0,
+"group": "Beats",
+"sentence": "One moment, please.",
+"phones": [
+[
+"M",
+"OW"
+],
+[
+"M",
+"AX",
+"N",
+"T"
+]
+],
+"watch": []
+},
+{
+"word": "number",
+"say": [
+"NUM",
+"ber"
+],
+"stress": 0,
+"group": "Beats",
+"sentence": "What’s your number?",
+"phones": [
+[
+"N",
+"AH",
+"M"
+],
+[
+"B",
+"ER"
+]
+],
+"watch": []
+},
+{
+"word": "begin",
+"say": [
+"bih",
+"GIN"
+],
+"stress": 1,
+"group": "Beats",
+"sentence": "Let’s begin.",
+"phones": [
+[
+"B",
+"IH"
+],
+[
+"G",
+"IH",
+"N"
+]
+],
+"watch": []
+},
+{
+"word": "again",
+"say": [
+"uh",
+"GEN"
+],
+"stress": 1,
+"group": "Beats",
+"sentence": "Say that again?",
+"phones": [
+[
+"AX"
+],
+[
+"G",
+"EH",
+"N"
+]
+],
+"watch": [
+"AX"
+]
+},
+{
+"word": "tomorrow",
+"say": [
+"tuh",
+"MAH",
+"roh"
+],
+"stress": 1,
+"group": "Beats",
+"sentence": "See you tomorrow.",
+"phones": [
+[
+"T",
+"AX"
+],
+[
+"M",
+"AA"
+],
+[
+"R",
+"OW"
+]
+],
+"watch": [
+"AX"
+]
+},
+{
+"word": "company",
+"say": [
+"KUM",
+"puh",
+"nee"
+],
+"stress": 0,
+"group": "Beats",
+"sentence": "It’s a small company.",
+"phones": [
+[
+"K",
+"AH",
+"M"
+],
+[
+"P",
+"AX"
+],
+[
+"N",
+"IY"
+]
+],
+"watch": [
+"AX"
+]
+},
+{
+"word": "second",
+"say": [
+"SEK",
+"und"
+],
+"stress": 0,
+"group": "Beats",
+"sentence": "Hang on a second.",
+"phones": [
+[
+"S",
+"EH"
+],
+[
+"K",
+"AX",
+"N",
+"D"
+]
+],
+"watch": [
+"AX"
+]
+},
+{
+"word": "support",
+"say": [
+"suh",
+"PORT"
+],
+"stress": 1,
+"group": "Beats",
+"sentence": "Thanks for your support.",
+"phones": [
+[
+"S",
+"AX"
+],
+[
+"P",
+"AO",
+"R",
+"T"
+]
+],
+"watch": [
+"AX"
+]
+},
+{
+"word": "banana",
+"say": [
+"buh",
+"NAN",
+"uh"
+],
+"stress": 1,
+"group": "Beats",
+"sentence": "A coffee and a banana.",
+"phones": [
+[
+"B",
+"AX"
+],
+[
+"N",
+"AE"
+],
+[
+"N",
+"AX"
+]
+],
+"watch": [
+"AX"
+]
+},
+{
+"word": "system",
+"say": [
+"SIS",
+"tum"
+],
+"stress": 0,
+"group": "Beats",
+"sentence": "The system is slow.",
+"phones": [
+[
+"S",
+"IH"
+],
+[
+"S",
+"T",
+"AX",
+"M"
+]
+],
+"watch": [
+"AX"
+]
+},
+{
+"word": "information",
+"say": [
+"in",
+"fer",
+"MAY",
+"shun"
+],
+"stress": 2,
+"group": "Beats",
+"sentence": "Thanks for the information.",
+"phones": [
+[
+"IH",
+"N"
+],
+[
+"F",
+"ER"
+],
+[
+"M",
+"EY"
+],
+[
+"SH",
+"AX",
+"N"
+]
+],
+"watch": []
+},
+{
+"word": "education",
+"say": [
+"ej",
+"uh",
+"KAY",
+"shun"
+],
+"stress": 2,
+"group": "Beats",
+"sentence": "Education matters to us.",
+"phones": [
+[
+"EH"
+],
+[
+"JH",
+"AX"
+],
+[
+"K",
+"EY"
+],
+[
+"SH",
+"AX",
+"N"
+]
+],
+"watch": []
+},
+{
+"word": "situation",
+"say": [
+"sich",
+"oo",
+"AY",
+"shun"
+],
+"stress": 2,
+"group": "Beats",
+"sentence": "It’s a tricky situation.",
+"phones": [
+[
+"S",
+"IH"
+],
+[
+"CH",
+"UW"
+],
+[
+"EY"
+],
+[
+"SH",
+"AX",
+"N"
+]
+],
+"watch": []
+},
+{
+"word": "position",
+"say": [
+"puh",
+"ZISH",
+"un"
+],
+"stress": 1,
+"group": "Beats",
+"sentence": "I applied for the position.",
+"phones": [
+[
+"P",
+"AX"
+],
+[
+"Z",
+"IH"
+],
+[
+"SH",
+"AX",
+"N"
+]
+],
+"watch": []
+},
+{
+"word": "ability",
+"say": [
+"uh",
+"BIL",
+"uh",
+"tee"
+],
+"stress": 1,
+"group": "Beats",
+"sentence": "She has real ability.",
+"phones": [
+[
+"AX"
+],
+[
+"B",
+"IH"
+],
+[
+"L",
+"AX"
+],
+[
+"T",
+"IY"
+]
+],
+"watch": []
+},
+{
+"word": "university",
+"say": [
+"yoo",
+"nuh",
+"VUR",
+"suh",
+"tee"
+],
+"stress": 2,
+"group": "Beats",
+"sentence": "Which university?",
+"phones": [
+[
+"Y",
+"UW"
+],
+[
+"N",
+"AX"
+],
+[
+"V",
+"ER"
+],
+[
+"S",
+"AX"
+],
+[
+"T",
+"IY"
+]
+],
+"watch": []
+},
+{
+"word": "electricity",
+"say": [
+"ih",
+"lek",
+"TRIS",
+"uh",
+"tee"
+],
+"stress": 2,
+"group": "Beats",
+"sentence": "The electricity is out.",
+"phones": [
+[
+"IH"
+],
+[
+"L",
+"EH",
+"K"
+],
+[
+"T",
+"R",
+"IH"
+],
+[
+"S",
+"AX"
+],
+[
+"T",
+"IY"
+]
+],
+"watch": []
+},
+{
+"word": "technical",
+"say": [
+"TEK",
+"nih",
+"kul"
+],
+"stress": 0,
+"group": "Beats",
+"sentence": "It’s a technical question.",
+"phones": [
+[
+"T",
+"EH",
+"K"
+],
+[
+"N",
+"IH"
+],
+[
+"K",
+"AX",
+"L"
+]
+],
+"watch": []
+}
+],
+"pairPhones": {
+"lead": [
+"L",
+"IY",
+"D"
+],
+"load": [
+"L",
+"OW",
+"D"
+],
+"wrist": [
+"R",
+"IH",
+"S",
+"T"
+],
+"dime": [
+"D",
+"AY",
+"M"
+],
+"do": [
+"D",
+"UW"
+],
+"town": [
+"T",
+"AW",
+"N"
+],
+"down": [
+"D",
+"AW",
+"N"
+],
+"tie": [
+"T",
+"AY"
+],
+"die": [
+"D",
+"AY"
+],
+"can": [
+"K",
+"AE",
+"N"
+],
+"see": [
+"S",
+"IY"
+],
+"my": [
+"M",
+"AY"
+],
+"might": [
+"M",
+"AY",
+"T"
+],
+"no": [
+"N",
+"OW"
+],
+"note": [
+"N",
+"OW",
+"T"
+],
+"stay": [
+"S",
+"T",
+"EY"
+],
+"state": [
+"S",
+"T",
+"EY",
+"T"
+],
+"move": [
+"M",
+"UW",
+"V"
+],
+"check": [
+"CH",
+"EH",
+"K"
+],
+"day": [
+"D",
+"EY"
+],
+"dare": [
+"D",
+"EH",
+"R"
+],
+"those": [
+"DH",
+"OW",
+"Z"
+],
+"doze": [
+"D",
+"OW",
+"Z"
+],
+"fee": [
+"F",
+"IY"
+],
+"goal": [
+"G",
+"OW",
+"L"
+],
+"mile": [
+"M",
+"AY",
+"L"
+],
+"tool": [
+"T",
+"UW",
+"L"
+],
+"bay": [
+"B",
+"EY"
+],
+"pack": [
+"P",
+"AE",
+"K"
+],
+"pie": [
+"P",
+"AY"
+],
+"bark": [
+"B",
+"AA",
+"R",
+"K"
+],
+"pill": [
+"P",
+"IH",
+"L"
+],
+"bill": [
+"B",
+"IH",
+"L"
+],
+"eyes": [
+"AY",
+"Z"
+],
+"ice": [
+"AY",
+"S"
+],
+"lose": [
+"L",
+"UW",
+"Z"
+],
+"loose": [
+"L",
+"UW",
+"S"
+],
+"peas": [
+"P",
+"IY",
+"Z"
+],
+"peace": [
+"P",
+"IY",
+"S"
+],
+"buzz": [
+"B",
+"AH",
+"Z"
+],
+"bus": [
+"B",
+"AH",
+"S"
+],
+"share": [
+"SH",
+"EH",
+"R"
+],
+"chair": [
+"CH",
+"EH",
+"R"
+],
+"jeep": [
+"JH",
+"IY",
+"P"
+],
+"choke": [
+"CH",
+"OW",
+"K"
+],
+"joke": [
+"JH",
+"OW",
+"K"
+],
+"bed": [
+"B",
+"EH",
+"D"
+],
+"man": [
+"M",
+"AE",
+"N"
+],
+"men": [
+"M",
+"EH",
+"N"
+],
+"sad": [
+"S",
+"AE",
+"D"
+],
+"said": [
+"S",
+"EH",
+"D"
+],
+"pan": [
+"P",
+"AE",
+"N"
+],
+"pen": [
+"P",
+"EH",
+"N"
+],
+"beg": [
+"B",
+"EH",
+"G"
+],
+"had": [
+"HH",
+"AE",
+"D"
+],
+"head": [
+"HH",
+"EH",
+"D"
+],
+"cop": [
+"K",
+"AA",
+"P"
+],
+"nut": [
+"N",
+"AH",
+"T"
+],
+"luck": [
+"L",
+"AH",
+"K"
+],
+"duck": [
+"D",
+"AH",
+"K"
+],
+"dock": [
+"D",
+"AA",
+"K"
+],
+"hat": [
+"HH",
+"AE",
+"T"
+],
+"pat": [
+"P",
+"AE",
+"T"
+],
+"cap": [
+"K",
+"AE",
+"P"
+],
+"lack": [
+"L",
+"AE",
+"K"
+],
+"top": [
+"T",
+"AA",
+"P"
+],
+"tap": [
+"T",
+"AE",
+"P"
+],
+"cot": [
+"K",
+"AA",
+"T"
+],
+"hop": [
+"HH",
+"AA",
+"P"
+],
+"rod": [
+"R",
+"AA",
+"D"
+],
+"soak": [
+"S",
+"OW",
+"K"
+],
+"sock": [
+"S",
+"AA",
+"K"
+]
+}
+}
