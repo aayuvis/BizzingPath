@@ -10,6 +10,9 @@ export interface Shape {
   bite: number;
   nose: number;
   under: number;
+  /** from the front: how high the edges of the tongue are, and its middle (1 = touching) */
+  sides: number;
+  mid: number;
 }
 export interface Frame {
   shape: Shape;
@@ -19,12 +22,13 @@ export interface Frame {
   air: "pop" | "flow" | null;
   touch: [number, number] | null;
 }
-const full = (p: Pose): Shape => ({ jaw: p.jaw, tongue: p.tongue, round: p.round ?? 0, spread: p.spread ?? 0, shut: p.shut ?? 0, bite: p.bite ?? 0, nose: p.nose ?? 0, under: p.under ?? 0 });
+const high = (p: Pose) => Math.max(0.12, Math.min(0.85, (205 - Math.min(...p.tongue.map((t) => t[1]))) / 110));
+const full = (p: Pose): Shape => ({ sides: p.sides ?? high(p), mid: p.mid ?? high(p), jaw: p.jaw, tongue: p.tongue, round: p.round ?? 0, spread: p.spread ?? 0, shut: p.shut ?? 0, bite: p.bite ?? 0, nose: p.nose ?? 0, under: p.under ?? 0 });
 /** At rest: lips together, breathing through the nose. */
 export const REST: Shape = { ...full(MOUTH.M.poses[0]), nose: 1 };
 const mix = (a: Shape, b: Shape, k: number): Shape => {
   const m = (x: number, y: number) => x + (y - x) * k;
-  return { jaw: m(a.jaw, b.jaw), tongue: a.tongue.map((p, i) => [m(p[0], b.tongue[i][0]), m(p[1], b.tongue[i][1])]), round: m(a.round, b.round), spread: m(a.spread, b.spread), shut: m(a.shut, b.shut), bite: m(a.bite, b.bite), nose: m(a.nose, b.nose), under: m(a.under, b.under) };
+  return { jaw: m(a.jaw, b.jaw), tongue: a.tongue.map((p, i) => [m(p[0], b.tongue[i][0]), m(p[1], b.tongue[i][1])]), round: m(a.round, b.round), spread: m(a.spread, b.spread), shut: m(a.shut, b.shut), bite: m(a.bite, b.bite), nose: m(a.nose, b.nose), under: m(a.under, b.under), sides: m(a.sides, b.sides), mid: m(a.mid, b.mid) };
 };
 
 interface Key { from: number; to: number; shape: Shape }

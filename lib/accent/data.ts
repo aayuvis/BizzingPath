@@ -69,6 +69,8 @@ const Pose = z.object({
   bite: z.number().optional(),
   nose: z.number().optional(),
   under: z.number().optional(),
+  sides: z.number().min(0).max(1).optional(),
+  mid: z.number().min(0).max(1).optional(),
   touch: Point.optional(),
   air: z.enum(["pop", "flow"]).optional(),
 });
