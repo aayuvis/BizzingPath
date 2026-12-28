@@ -41,7 +41,7 @@ export function useMouth(word: string, first: number) {
 }
 
 /** The same moment twice, the same size: from the side with the lips, and into the open mouth. */
-function Views({ f, label }: { f: Frame; label: string }) {
+export function Views({ f, label }: { f: Frame; label: string }) {
   const tag = "absolute left-1.5 top-1.5 rounded-full bg-bg/80 px-2 text-[0.8rem] font-bold leading-6";
   return (
     <>

@@ -2,8 +2,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowUp, Bookmark, Check, Play, Volume2, VolumeX } from "lucide-react";
-import { MouthSide } from "@/components/accent/Mouth";
-import { useMouth } from "@/components/accent/MouthPlayer";
+import { useMouth, Views } from "@/components/accent/MouthPlayer";
 import { SayIt } from "@/components/accent/SayIt";
 import { Inline } from "@/components/content/Inline";
 import { BANK, COACH } from "@/lib/accent/data";
@@ -178,9 +177,9 @@ function Word({ card, kept, onMark, onNext }: P<"word">) {
       <p className="mt-3 px-6 text-[1.08rem] font-medium">“{w.sentence}”</p>
       {h.as && !tried && <p className="mt-1.5 px-6 text-ink-muted">Often heard from {LENS_LABEL[lens]}: <strong className="text-ink">{h.as}</strong></p>}
       {!tried && (
-        <div className="relative my-3 flex min-h-0 flex-1 items-center">
-          <MouthSide f={mouth.frame} label={`Side view of the mouth saying ${w.word}`} className="block h-full max-h-[300px] w-full" />
-          <button type="button" data-key=" " onClick={() => void mouth.play(1)} aria-label="Hear it" className="absolute bottom-1 right-6 grid size-16 place-items-center rounded-full bg-accent text-accent-ink"><Volume2 size={26} aria-hidden /></button>
+        <div className="my-3 flex min-h-0 flex-1 flex-col justify-center gap-3 px-6">
+          <div className="grid grid-cols-2 gap-1.5"><Views f={mouth.frame} label={w.word} /></div>
+          <button type="button" data-key=" " onClick={() => void mouth.play(1)} className="mx-auto inline-flex min-h-12 items-center gap-2 rounded-full bg-accent px-7 font-bold text-accent-ink"><Volume2 size={20} aria-hidden />Hear it</button>
         </div>
       )}
       <p className={`px-6 text-[1.08rem] font-semibold leading-snug ${tried ? "my-auto" : "mb-4"}`}>{w.fix}</p>
