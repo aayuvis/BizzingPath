@@ -32,7 +32,7 @@ export async function handle(req: Request, env: Env, go: Fetch = (u, i) => fetch
   const path = new URL(req.url).pathname.replace(/\/+$/, "");
   const db = supabase(env.SUPABASE_URL ?? "", env.SUPABASE_SERVICE_KEY ?? "", go);
   const prices: Prices = { yearly: Number(env.YEARLY_CENTS) || 0, monthly: Number(env.MONTHLY_CENTS) || 0 };
-  const pay = stripe(env.STRIPE_SECRET_KEY ?? "", prices, go);
+  const pay = stripe((env.STRIPE_SECRET_KEY ?? "").trim(), prices, go);
 
   /** Ask Stripe how things stand and write it down. Every message leads here, so order and repeats don't matter. */
   async function sync(row: Row): Promise<Row> {
@@ -48,7 +48,7 @@ export async function handle(req: Request, env: Env, go: Fetch = (u, i) => fetch
   if (path === "/stripe") {
     if (req.method !== "POST") return new Response(null, { status: 405 });
     const raw = await req.text();
-    if (raw.length > 1_000_000 || !(await signed(raw, req.headers.get("stripe-signature"), env.STRIPE_WEBHOOK_SECRET ?? "", now))) return new Response("bad signature", { status: 400 });
+    if (raw.length > 1_000_000 || !(await signed(raw, req.headers.get("stripe-signature"), (env.STRIPE_WEBHOOK_SECRET ?? "").trim(), now))) return new Response("bad signature", { status: 400 });
     try {
       const e = JSON.parse(raw) as { type: string; data: { object: { customer?: string | { id: string } | null } } };
       const cus = EVENTS.includes(e.type) ? idOf(e.data?.object?.customer) : null;
@@ -207,8 +207,9 @@ export async function handle(req: Request, env: Env, go: Fetch = (u, i) => fetch
     return say(200, { ok: true });
   } catch (e) {
     if (e instanceof Say) return say(e.status, { error: e.error });
-    console.error(path, e instanceof StripeError || e instanceof SupabaseError ? e.message : "error");
-    return say(503, { error: "down" });
+    const why = e instanceof StripeError || e instanceof SupabaseError ? e.message : "error"; // which service and its status, nothing about the person
+    console.error(path, why);
+    return say(503, { error: "down", why });
   }
 }
 

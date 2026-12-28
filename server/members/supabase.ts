@@ -13,7 +13,9 @@ export class SupabaseError extends Error {
 const enc = encodeURIComponent;
 
 export function supabase(url: string, key: string, go: Fetch) {
-  const root = url.replace(/\/+$/, "");
+  // forgive a paste with spaces, or with a path after the address
+  key = key.trim();
+  const root = /^https?:\/\/[^/\s]+/.exec(url.trim())?.[0] ?? "";
   /** New keys (sb_secret_…) go in apikey only; the older long ones are also a bearer token. */
   const head = (token?: string): Record<string, string> => ({ apikey: key, "content-type": "application/json", ...(token ? { authorization: `Bearer ${token}` } : key.startsWith("sb_") ? {} : { authorization: `Bearer ${key}` }) });
   async function call(what: string, method: string, path: string, body?: unknown, more: { token?: string; prefer?: string } = {}) {
