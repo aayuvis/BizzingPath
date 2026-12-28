@@ -33,6 +33,7 @@ export function Watch({ films, toons = [], load, src, poster, seen = [], onSeen,
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={src.img(poster[lead.id])} alt="" className="film-pan absolute inset-0 h-full w-full object-cover object-[50%_18%] lg:left-auto lg:right-0 lg:w-3/5 lg:[mask-image:linear-gradient(90deg,transparent,#000_40%)]" />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-bg via-bg/50 to-bg/10" />
+        {top && <div aria-hidden className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-bg/85 to-transparent" />}
         {top && <div className="absolute inset-x-5 top-7 z-10 lg:inset-x-14">{top}</div>}
         <div className="relative max-w-[760px]">
           <h1 className="font-display text-[4.2rem] font-bold uppercase leading-[0.88] lg:text-[8rem]">{lead.title}</h1>

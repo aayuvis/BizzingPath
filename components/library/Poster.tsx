@@ -51,12 +51,17 @@ export function ProgramPoster({ p, done, on }: { p: Program; done: (ref: string)
   );
 }
 
+/** What is under a saved one: put it first on Today, or that it is there. */
+export const DoNext = ({ s, on, next }: { s: Session; on: boolean; next: (ref: string) => void }) => on
+  ? <p className="mt-2 grid min-h-11 place-items-center font-bold text-accent">On Today</p>
+  : <button type="button" onClick={() => next(s.ref)} aria-label={`Do next: ${s.title}`} className="mt-2 min-h-11 w-full rounded-control bg-surface-muted text-[0.95rem] font-bold hover:bg-line">Do next</button>;
+
 /** One lesson or video. `foot`: something under it. */
-export function Poster({ s, done, wide, foot }: { s: Session; done?: boolean; /** 16 by 9, for the drawn ones */ wide?: boolean; foot?: ReactNode }) {
+export function Poster({ s, done, onOpen, foot }: { s: Session; /** opens in place instead */ onOpen?: () => void; done?: boolean; foot?: ReactNode }) {
   return (
-    <li className={`relative shrink-0 snap-start ${wide ? "w-[232px] lg:w-[280px]" : "w-[152px] lg:w-[186px]"}`}>
-      <Link href={s.href} className="group block">
-        <span className={`relative block overflow-hidden rounded-[18px] bg-surface ${wide ? "aspect-video" : "aspect-[4/5]"}`}>
+    <li className={`relative shrink-0 snap-start w-[152px] lg:w-[186px]`}>
+      <Link href={s.href} onClick={onOpen && ((e) => { e.preventDefault(); onOpen(); })} className="group block">
+        <span className={`relative block overflow-hidden rounded-[18px] bg-surface aspect-[4/5]`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={asset(s.img)} alt="" loading="lazy" className={`absolute inset-0 h-full w-full object-cover object-[50%_20%] transition-transform duration-500 group-hover:scale-105 ${done ? "opacity-45" : ""}`} />
           {done ? <span className="absolute bottom-2.5 left-2.5 grid size-8 place-items-center rounded-full bg-accent text-accent-ink"><Check size={18} strokeWidth={3} aria-label="Done" /></span>

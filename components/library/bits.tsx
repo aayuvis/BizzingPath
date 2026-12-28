@@ -21,10 +21,10 @@ export function Save({ s }: { s: Pick<Session, "ref" | "title"> }) {
   );
 }
 
-export function Row({ s, done, now, children }: { s: Session; done?: boolean; now?: boolean; children?: ReactNode }) {
+export function Row({ s, done, now, onOpen, children }: { s: Session; /** opens in place instead */ onOpen?: () => void; done?: boolean; now?: boolean; children?: ReactNode }) {
   return (
     <div className={`flex items-center gap-1 rounded-card pr-2 ${now ? "bg-lens-tint" : "bg-surface"}`}>
-      <Link href={s.href} className="group flex min-w-0 flex-1 items-center gap-4 p-3">
+      <Link href={s.href} onClick={onOpen && ((e) => { e.preventDefault(); onOpen(); })} className="group flex min-w-0 flex-1 items-center gap-4 p-3">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={asset(s.img)} alt="" loading="lazy" className="size-16 shrink-0 rounded-[14px] object-cover object-[50%_20%]" />
         <span className="min-w-0 flex-1">

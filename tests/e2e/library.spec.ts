@@ -33,8 +33,8 @@ test("a program goes on Today by one tap, gives its place to another, and comes 
 
 test("one lesson: found by a word, saved, done next, and it leaves the list when it's finished", async ({ page }) => {
   await page.goto("/library");
-  await page.getByRole("button", { name: "Search" }).click();
-  await page.getByRole("searchbox", { name: "Search the Library" }).fill("negotiate");
+  await page.getByRole("button", { name: "Search courses" }).click();
+  await page.getByRole("searchbox", { name: "Search courses" }).fill("negotiate");
   await expect(page.getByRole("link", { name: /Ask, and negotiate/ })).toBeVisible();
   await fits(page);
   await page.getByRole("button", { name: "Close search" }).click();
@@ -69,20 +69,31 @@ test("Interview ready walks through the job steps, and each one leads to the nex
   await expect(page.getByRole("heading", { level: 1, name: "Build three stories" })).toBeVisible();
 });
 
-test("shelves by skill, the lowest first; a video is saved from its poster", async ({ page }) => {
+test("courses and videos are two libraries: each keeps its own shelves, list and search", async ({ page }) => {
   await page.goto("/library");
-  await page.evaluate(() => { const d = Math.floor(Date.now() / 864e5); localStorage.bp_answers = JSON.stringify(Object.fromEntries([1, 2, 3, 4].map((n) => [`quiz:IN-L1-1.6-q${n}`, [d - 1, 0]]))); localStorage.bp_check = ""; });
-  await page.reload();
-  const shelf = page.getByRole("region", { name: "Visibility" });
-  await shelf.getByRole("button", { name: /Save for later/ }).first().click();
+  const tabs = page.getByRole("navigation", { name: "Library" });
+  await expect(tabs.getByRole("link", { name: "Courses" })).toHaveAttribute("aria-current", "page");
+  await expect(page.locator('main a[href*="film="]')).toHaveCount(0); // no video here
+  await page.getByRole("region", { name: "Visibility" }).getByRole("button", { name: /Save for later/ }).first().click();
   await expect(page.getByRole("region", { name: "Your list" }).getByRole("listitem")).toHaveCount(1);
-  await page.getByRole("link", { name: "See all videos" }).click();
+  await tabs.getByRole("link", { name: "Videos" }).click();
   await page.waitForURL(/\/watch/);
+  await expect(tabs.getByRole("link", { name: "Videos" })).toHaveAttribute("aria-current", "page");
   await expect(page.getByRole("navigation", { name: "Main" }).locator("visible=true").getByRole("link", { name: "Library" })).toHaveAttribute("aria-current", "page");
+  const list = page.getByRole("region", { name: "Your list" });
+  await expect(list).toHaveCount(0); // the lesson stays in Courses
   await page.getByRole("button", { name: "Save for later: The Brag File" }).click();
+  await expect(list.getByRole("listitem")).toHaveCount(1);
   await fits(page);
-  await page.getByRole("main").getByRole("link", { name: "Library" }).click();
-  await expect(page.getByRole("region", { name: "Your list" })).toContainText("The Brag File");
+  await page.getByRole("button", { name: "Search videos" }).click();
+  await page.getByRole("searchbox", { name: "Search videos" }).fill("brag");
+  const found = page.getByRole("region", { name: "Found" }).getByRole("link");
+  await expect(found).toHaveCount(1);
+  await fits(page);
+  await found.click();
+  await expect(page.getByRole("dialog", { name: /Brag File/ })).toBeVisible();
+  await page.goto("/library");
+  await expect(page.getByRole("region", { name: "Your list" })).not.toContainText("The Brag File");
 });
 
 test("it picks one first, and says why; a journey added before is still on", async ({ page }) => {
