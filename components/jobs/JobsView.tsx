@@ -9,6 +9,7 @@ import { AskAI, H1 } from "@/components/interview/InterviewView";
 import { AREAS, HUNT, nextHunt, oneBreath, searches, type HuntId, type HuntLog, type HuntStep } from "@/lib/jobs";
 import { saveHunt, saveReps, saveTool, useKey, type ToolNotes } from "@/lib/lesson/state";
 import { dayNumber } from "@/lib/today";
+import { NextStrip } from "@/components/library/bits";
 import { Groups } from "./Groups";
 
 /** What they're looking for. Here only while the page is open: never saved, never sent anywhere but to the search they tap. */
@@ -17,6 +18,11 @@ export interface Want { job: string; area: string }
 export function JobsView() {
   const done = useKey<HuntLog>("bp_jobs", []);
   const [at, setAt] = useState<HuntId | null>(null), [want, setWant] = useState<Want>({ job: "", area: "" });
+  useEffect(() => { // a program opens its own step
+    const id = new URLSearchParams(location.search).get("step");
+    const s = HUNT.steps.find((x) => x.id === id);
+    if (s) queueMicrotask(() => setAt(s.id));
+  }, []);
   useEffect(() => { window.scrollTo(0, 0); }, [at]);
   if (!done) return <div className="min-h-[80dvh]" aria-busy="true" />;
   const step = HUNT.steps.find((s) => s.id === at);
@@ -34,6 +40,7 @@ export function JobsView() {
     <div className="mx-auto max-w-[680px]">
       <H1>{HUNT.title}</H1>
       <p className="mb-6 text-[1.15rem] text-ink-muted">{HUNT.promise}</p>
+      <NextStrip className="mb-4" room="jobs" open={(id) => setAt(HUNT.steps.find((x) => x.id === id)!.id)} />
       <ol className="space-y-2.5">
         {HUNT.steps.map((s, i) => {
           const ok = done.includes(s.id), now = s.id === next;

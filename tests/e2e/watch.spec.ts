@@ -58,14 +58,14 @@ test("a film's end card shares its clip", async ({ page }) => {
 test("a cartoon opens from its row, hands over to the next, closes with Escape, and has its own link", async ({ page }) => {
   await page.goto("/watch");
   const row = page.getByRole("region", { name: "Well, That Was Awkward" });
-  await row.getByRole("button", { name: toons[0].title }).click();
+  await row.getByRole("button", { name: toons[0].title }).first().click();
   const first = page.getByRole("dialog", { name: toons[0].title });
   await expect(first.locator("video")).toHaveAttribute("src", new RegExp(`/watch/clip/${toons[0].id}\\.mp4$`));
   await first.getByRole("button", { name: toons[1].title }).click();
   await expect(page.getByRole("dialog", { name: toons[1].title })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
-  await expect(row.getByRole("button", { name: toons[1].title })).toBeFocused();
+  await expect(row.getByRole("button", { name: toons[1].title }).first()).toBeFocused();
   for (const t of toons) for (const f of [`clip/${t.id}.mp4`, `img/${t.poster}.webp`]) expect((await page.request.head(`/watch/${f}`)).ok(), f).toBe(true);
   await page.goto(`/watch/?film=${toons[0].id}`); // what a shared cartoon links to
   await expect(page.getByRole("dialog", { name: toons[0].title })).toBeVisible();

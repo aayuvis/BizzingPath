@@ -1,7 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 import index from "../../content/index.json" with { type: "json" };
 
-const TABS = ["Today", "Path", "Watch", "Speak", "Coach", "Me"];
+const TABS = ["Today", "Path", "Library", "Speak", "Coach", "Me"];
 
 /** Fails on any request that leaves this origin (fonts are self-hosted). */
 function noThirdParty(page: Page) {

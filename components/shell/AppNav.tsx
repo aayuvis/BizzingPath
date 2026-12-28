@@ -1,16 +1,16 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Clapperboard, MessagesSquare, Mic, Route, Sunrise, UserRound } from "lucide-react";
+import { LibraryBig, MessagesSquare, Mic, Route, Sunrise, UserRound } from "lucide-react";
 import { NAV } from "./nav";
 import { Brand } from "@/components/brand/Mark";
 
-const ICON = { "/today": Sunrise, "/path": Route, "/watch": Clapperboard, "/accent": Mic, "/coach": MessagesSquare, "/me": UserRound };
+const ICON = { "/today": Sunrise, "/path": Route, "/library": LibraryBig, "/accent": Mic, "/coach": MessagesSquare, "/me": UserRound };
 
 /** Bottom tab bar on phones, left rail on desktop (≥1024px). Same items. */
 export function AppNav() {
   const path = usePathname();
-  const active = (href: string) => path === href || path.startsWith(href + "/") || (href === "/accent" && path.startsWith("/reference")) || (href === "/coach" && /^\/(dress|usa|tools|practice|interview|jobs)/.test(path));
+  const active = (href: string) => path === href || path.startsWith(href + "/") || (href === "/accent" && path.startsWith("/reference")) || (href === "/library" && /^\/(watch|journeys)/.test(path)) || (href === "/coach" && /^\/(dress|usa|tools|practice|interview|jobs)/.test(path));
   return (
     <>
       <nav aria-label="Main" className="hidden lg:flex fixed inset-y-0 left-0 w-[232px] flex-col bg-night px-4 py-6">

@@ -1,16 +1,14 @@
-import { JourneyView } from "@/components/journey/JourneyView";
+import { ProgramView } from "@/components/library/ProgramView";
 import { Page } from "@/components/shell/Page";
-import { loadJourneyPacks } from "@/lib/content/load";
-import { JOURNEYS, journeyById } from "@/lib/journeys";
+import { programById, PROGRAMS } from "@/lib/library";
 
 export const dynamicParams = false;
-export const generateStaticParams = () => JOURNEYS.journeys.map((j) => ({ id: j.id }));
+export const generateStaticParams = () => PROGRAMS.map((p) => ({ id: p.id }));
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
-  return { title: journeyById((await params).id)?.title };
+  return { title: programById((await params).id)?.title };
 }
 
-export default async function JourneyScreen({ params }: { params: Promise<{ id: string }> }) {
-  const j = journeyById((await params).id)!;
-  const titles = Object.fromEntries(loadJourneyPacks().filter((p) => j.lessons.includes(p.itemId)).map((p) => [p.itemId, p.title]));
-  return <Page><JourneyView journey={j} titles={titles} /></Page>;
+/** A program (they were called journeys, and the address stays: it is in people's links). */
+export default async function ProgramScreen({ params }: { params: Promise<{ id: string }> }) {
+  return <Page><ProgramView program={programById((await params).id)!} /></Page>;
 }

@@ -1,6 +1,6 @@
 "use client";
 /** The cartoons: a row of them, and one played on the whole screen. Made by tools/toon. */
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { Check, Play, X } from "lucide-react";
 import { asset } from "@/lib/base";
@@ -14,7 +14,7 @@ export type LessonOf = (video: string) => LessonLink | undefined;
 /** What the section is called. Never "cartoons" on screen. */
 export const TOONS = "Well, That Was Awkward";
 
-export function Toons({ toons, first, seen = {}, onSeen, lesson }: { toons: ToonInfo[]; /** the one a shared link opens */ first?: string; seen?: Record<string, number>; onSeen?: (id: string) => void; lesson?: LessonOf }) {
+export function Toons({ toons, first, seen = {}, onSeen, lesson, save }: { save?: (v: { id: string; title: string }) => ReactNode; toons: ToonInfo[]; /** the one a shared link opens */ first?: string; seen?: Record<string, number>; onSeen?: (id: string) => void; lesson?: LessonOf }) {
   const [open, setOpen] = useState(() => toons.findIndex((t) => t.id === first));
   const cards = useRef<(HTMLButtonElement | null)[]>([]);
   const close = () => { const card = cards.current[open]; setOpen(-1); requestAnimationFrame(() => card?.focus()); }; // once the page behind is live again
@@ -31,8 +31,8 @@ export function Toons({ toons, first, seen = {}, onSeen, lesson }: { toons: Toon
                 <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-night via-night/10 to-transparent" />
                 <span className="absolute inset-x-4 bottom-4 block font-display text-[1.75rem] font-bold uppercase leading-[0.95]">{t.title}</span>
               </span>
-              <span className="tnum mt-2 flex items-center gap-1.5 text-[0.95rem] text-ink-muted">{seen[t.id] && <Check size={16} className="text-accent" aria-label="Seen" />}{Math.round(t.dur / 60)} min</span>
             </button>
+            <span className="tnum mt-1 flex min-h-12 items-center gap-1.5 text-[0.95rem] text-ink-muted">{seen[t.id] && <Check size={16} className="text-accent" aria-label="Seen" />}<span className="flex-1">{Math.round(t.dur / 60)} min</span>{save?.(t)}</span>
           </li>
         ))}
       </ul>

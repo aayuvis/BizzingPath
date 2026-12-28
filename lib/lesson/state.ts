@@ -24,24 +24,26 @@
  *   bp_accent      accent coach: words said well, ear-drill bests (never a recording)
  *   bp_coach       rehearsal coach: the pilot code, if turned on (never a recording, transcript or score)
  *   bp_dress       Dress Sharp: the best "Read the room" score
- *   bp_journeys    the journeys someone added to their plan
+ *   bp_plan        the Library (lib/plan.ts): the program that is on, the one thing first, the list for later
+ *   bp_journeys    before the Library: the journeys someone added. Still read when there is no bp_plan
  *   bp_tools       what someone typed into a tool. Their own notes: on this device only, never in the
  *                  code that moves progress to another one, and never for the "hard days" tools.
  * plus bp_lens and bp_at (lib/store.ts). No other free text is ever stored.
  */
-import { useSyncExternalStore } from "react";
+import { useMemo, useSyncExternalStore } from "react";
 import { EMPTY, type AccentLog } from "../accent/plan";
 import { EMPTY_FEED, type FeedLog } from "../feed";
 import type { Entry } from "../coach/moments";
 import type { HuntLog } from "@/lib/jobs";
 import type { Interview } from "../interview";
+import { drop, fromJourneys, NO_PLAN, type Plan } from "../plan";
 import type { Tap } from "../reps";
 import { answer, NO_LOOP, type Answers, type Loop } from "../skills";
 import { dayNumber } from "../today";
 import { EMPTY_CHECK, type CheckLog } from "../check";
 
 const EVT = "bp-store";
-export const KEYS = ["bp_lens", "bp_at", "bp_lessons", "bp_phrases", "bp_challenges", "bp_checkpoints", "bp_drills", "bp_hooks", "bp_activity", "bp_profile", "bp_skip", "bp_heard", "bp_daily", "bp_feed", "bp_ref", "bp_speak", "bp_clips", "bp_replies", "bp_answers", "bp_loop", "bp_moments", "bp_watched", "bp_used", "bp_toons", "bp_check", "bp_accent", "bp_coach", "bp_dress", "bp_journeys", "bp_interview", "bp_reps", "bp_jobs"] as const;
+export const KEYS = ["bp_lens", "bp_at", "bp_lessons", "bp_phrases", "bp_challenges", "bp_checkpoints", "bp_drills", "bp_hooks", "bp_activity", "bp_profile", "bp_skip", "bp_heard", "bp_daily", "bp_feed", "bp_ref", "bp_speak", "bp_clips", "bp_replies", "bp_answers", "bp_loop", "bp_moments", "bp_watched", "bp_used", "bp_toons", "bp_check", "bp_accent", "bp_coach", "bp_dress", "bp_journeys", "bp_interview", "bp_reps", "bp_jobs", "bp_plan"] as const;
 
 const raw = (k: string) => {
   try {
@@ -117,6 +119,7 @@ export interface LessonProgress {
 export type Lessons = Record<string, LessonProgress>;
 export const getLesson = (id: string): LessonProgress | null => read<Lessons>("bp_lessons", {})[id] ?? null;
 export function setLesson(id: string, p: LessonProgress) {
+  if (p.completedAt && p.completedAt !== getLesson(id)?.completedAt) finished(itemOf(id));
   write("bp_lessons", { ...read<Lessons>("bp_lessons", {}), [id]: p });
 }
 
@@ -136,11 +139,12 @@ export const saveAccent = (f: (l: AccentLog) => AccentLog) => write("bp_accent",
 /** Dress Sharp: only the best score is kept. */
 export const saveDress = (score: number) => write("bp_dress", Math.max(score, read<number>("bp_dress", 0)));
 export const markWatched = (id: string) => {
+  finished(`v:${id}`);
   write("bp_watched", [...new Set([...read<string[]>("bp_watched", []), id])]);
   const used = read<UsedLog>("bp_used", {});
   if (!used[id]) write("bp_used", { ...used, [id]: { at: Date.now() } });
 };
-export const markToon = (id: string) => { const all = read<Record<string, number>>("bp_toons", {}); if (!all[id]) write("bp_toons", { ...all, [id]: Date.now() }); };
+export const markToon = (id: string) => { finished(`v:${id}`); const all = read<Record<string, number>>("bp_toons", {}); if (!all[id]) write("bp_toons", { ...all, [id]: Date.now() }); };
 /** Coach, "Coming up" (lib/coach/moments.ts): taps and days only. */
 export const saveMoments = (f: (l: Entry[]) => Entry[]) => write("bp_moments", f(read<Entry[]>("bp_moments", [])));
 /** The interview plan (lib/interview.ts); null puts it away. */
@@ -256,10 +260,15 @@ export function exportCode(): string {
 }
 
 // ── journeys and tools ───────────────────────────────────────
-export const toggleJourney = (id: string) => {
-  const all = read<string[]>("bp_journeys", []);
-  write("bp_journeys", all.includes(id) ? all.filter((x) => x !== id) : [id, ...all]);
-};
+const plan = (): Plan => read<Plan | null>("bp_plan", null) ?? fromJourneys(read<string[]>("bp_journeys", []));
+export const savePlan = (f: (p: Plan) => Plan) => { const was = plan(), now = f(was); if (now !== was) write("bp_plan", now); };
+/** A single thing done leaves the list by itself. */
+function finished(ref: string) { savePlan((p) => drop(p, ref)); }
+/** Null until the device is read. */
+export function usePlan(): Plan | null {
+  const p = useKey<Plan | false>("bp_plan", false), old = useKey<string[]>("bp_journeys", []);
+  return useMemo(() => (p === null || !old ? null : p || (old.length ? fromJourneys(old) : NO_PLAN)), [p, old]);
+}
 export interface ToolNotes {
   f?: string[];
   log?: { at: number; t: string }[];

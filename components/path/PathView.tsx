@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { ChevronDown, Lock } from "lucide-react";
 import { MasteryRing, type MasteryState } from "@/components/MasteryRing";
-import { JourneyCards } from "@/components/journey/JourneyCards";
+import { NextStrip } from "@/components/library/bits";
 import { AtWork } from "./AtWork";
 import { Minutes } from "./Minutes";
 import { ButtonLink } from "@/components/ui/Button";
@@ -31,6 +31,7 @@ export function PathView({ levels, items }: { levels: Level[]; items: Item[] }) 
 
   return (
     <div className="flex flex-col gap-10">
+      <NextStrip />
       {upcoming.length > 0 && (
         <section aria-labelledby="next">
           <h2 id="next" className="mb-3 text-[1.7rem]">Up next</h2>
@@ -50,7 +51,6 @@ export function PathView({ levels, items }: { levels: Level[]; items: Item[] }) 
       )}
       <AtWork byId={Object.fromEntries(path.map((p) => [p.id, p]))} day={day} />
       <Minutes path={path} at={at} day={day} />
-      <JourneyCards />
       <section aria-labelledby="levels" className="flex flex-col gap-3">
         <h2 id="levels" className="text-[1.7rem]">Every level</h2>
         {levels.map((lv) => {

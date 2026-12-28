@@ -1,14 +1,14 @@
 import { test, expect } from "@playwright/test";
 
-test("a journey is found on Path, goes on Today by a tap, and leads from one lesson to the next", async ({ page }) => {
+test("a journey is found in the Library, goes on Today by a tap, and leads from one lesson to the next", async ({ page }) => {
   const missing: string[] = [];
   page.on("response", (r) => void (r.status() >= 400 && missing.push(r.url())));
   await page.addInitScript(() => localStorage.setItem("bp_skip", "1"));
-  await page.goto("/path");
+  await page.goto("/library");
   await page.getByRole("link", { name: /Women who moved here/ }).click();
   await page.waitForURL(/\/journeys\/moved/);
-  await page.getByRole("button", { name: "Put it on Today" }).click();
-  await expect(page.getByRole("button", { name: "On Today" })).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "Do next" }).click();
+  await expect(page.getByText("It’s on Today now.")).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   await page.goto("/today");
   await expect(page.getByRole("heading", { name: "Same degree, different starting line" })).toBeVisible();
@@ -50,7 +50,7 @@ test("the AI journey opens for anyone, and its lesson leads to its tool", async 
     localStorage.setItem("bp_skip", "1");
     localStorage.setItem("bp_lessons", JSON.stringify({ "US-L2-W1": { step: 99, steps: 100, order: 3, answers: {}, revealed: 99, beats: 99 } }));
   });
-  await page.goto("/path");
+  await page.goto("/library");
   await page.getByRole("link", { name: /Working next to AI/ }).click();
   await page.waitForURL(/\/journeys\/ai/);
   await expect(page.getByRole("link", { name: /Don’t send slop/ })).toBeVisible();

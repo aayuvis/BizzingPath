@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import { ArrowLeft, Check } from "lucide-react";
 import { BOX, CopyButton } from "@/components/tools/bits";
+import { NextStrip } from "@/components/library/bits";
 import { buttonClass } from "@/components/ui/Button";
 import { Bubble, DayPicks, Pick, Picks } from "@/components/coach/bits";
 import { choices, dayName, daysFrom, spoken } from "@/lib/coach/moments";
@@ -24,6 +25,11 @@ export function InterviewView() {
   const [today, setToday] = useState<number | null>(null);
   const [at, setAt] = useState<StepId | null>(null);
   useEffect(() => { warm(); setToday(dayNumber()); return stopSpeaking; }, []); // eslint-disable-line react-hooks/set-state-in-effect
+  useEffect(() => { // a program opens its own step
+    const id = new URLSearchParams(location.search).get("step");
+    const s = PLAN.steps.find((x) => x.id === id);
+    if (s) queueMicrotask(() => setAt(s.id));
+  }, []);
   useEffect(() => { window.scrollTo(0, 0); }, [at]);
   if (today === null) return <div className="min-h-[80dvh]" aria-busy="true" />;
   if (!p) return <Start today={today} was={null} />;
@@ -65,6 +71,7 @@ function Steps({ p, today, open }: { p: Interview; today: number; open: (s: Step
     <div className="mx-auto max-w-[680px]">
       <H1>{p.due === null ? "Your interview" : `Interview ${dayName(p.due, today)}`}</H1>
       <p className="mb-6 text-[1.15rem] text-ink-muted">{next ? PLAN.promise : "You’re ready. Go to bed."}</p>
+      <NextStrip className="mb-4" room="interview" open={(id) => open(PLAN.steps.find((x) => x.id === id)!.id)} />
       <ol className="space-y-2.5">
         {PLAN.steps.map((s, i) => {
           const done = p.done.includes(s.id), now = s.id === next, d = due[s.id];

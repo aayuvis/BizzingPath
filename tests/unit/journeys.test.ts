@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { loadFramework, loadJourneyPacks, loadPath } from "../../lib/content/load";
-import { isJourney, JOURNEY_LESSONS, JOURNEYS, journeyOf, journeyPackId, nextIn } from "../../lib/journeys";
+import { isJourney, JOURNEY_LESSONS, JOURNEYS, journeyPackId } from "../../lib/journeys";
 import { evidenceSince, itemScore, type Records } from "../../lib/presence";
 
 const packs = loadJourneyPacks();
@@ -37,14 +37,6 @@ describe("the journeys", () => {
     expect(longest / qs.length).toBeLessThan(0.5);
     for (const i of [0, 1, 2]) expect(qs.filter((q) => q.answerIndex === i).length / qs.length).toBeGreaterThan(0.15);
   });
-  it("goes on to the next unfinished lesson, round the end, on the road you added", () => {
-    const j = JOURNEYS.journeys[0];
-    expect(nextIn(j, () => false)).toBe(j.lessons[0]);
-    expect(nextIn(j, () => false, j.lessons.at(-1))).toBe(j.lessons[0]);
-    expect(nextIn(j, () => true)).toBeNull();
-    expect(journeyOf("H2", ["grew"])?.id).toBe("grew");
-    expect(journeyOf("H2", [])?.id).toBe("moved");
-  });
   it("moves the skills it builds a little, and never far alone", () => {
     const one = evidenceSince({ ...none, lessons: { "US-L2-M1": { completedAt: 5, quizRight: 3, quizTotal: 3 } } }, 0);
     for (const b of JOURNEYS.builds.M1) expect(itemScore(one[b])).toBeCloseTo(0.1);
@@ -52,9 +44,9 @@ describe("the journeys", () => {
     for (const [id, e] of Object.entries(all)) if (!isJourney(id)) expect(itemScore(e)).toBeLessThanOrEqual(0.2);
     expect(Object.keys(evidenceSince({ ...none, lessons: { "US-L2-M1": { completedAt: 5 } } }, 9))).toEqual([]);
   });
-  it("asks nobody who they are: no question, no key but the one tapped", () => {
-    const src = ["JourneyCards", "JourneyView"].map((f) => readFileSync(`components/journey/${f}.tsx`, "utf8")).join("");
-    expect(src).not.toMatch(/<input|<textarea|gender|visa/i);
+  it("asks nobody who they are: no question, only a search box", () => {
+    const src = ["LibraryView", "ProgramView", "bits"].map((f) => readFileSync(`components/library/${f}.tsx`, "utf8")).join("");
+    expect(src).not.toMatch(/<textarea|gender|visa/i);
   });
   it("says which story is true, and only that one", () => {
     const real = loadJourneyPacks().filter((p) => !p.story.composite);

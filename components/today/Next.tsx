@@ -6,7 +6,9 @@ import { CheckDue } from "@/components/check/CheckCard";
 import { NextMoment } from "@/components/coach/NextMoment";
 import { InterviewNext } from "@/components/interview/InterviewNext";
 import { presses, type Interview } from "@/lib/interview";
-import { JourneyNext, useNextInJourney } from "@/components/journey/JourneyCards";
+import { UpNext } from "@/components/library/UpNext";
+import { useLibrary } from "@/components/library/useLibrary";
+import { upNext } from "@/lib/library";
 import { buttonClass, ButtonLink } from "@/components/ui/Button";
 import { remind } from "@/lib/check";
 import { isOver, NO_ENTRIES, open, type Entry } from "@/lib/coach/moments";
@@ -42,13 +44,14 @@ export function Pressing({ day, days }: { day: number; days: number }) {
 }
 
 export function TheLesson({ path, at, day }: { path: LessonPack[]; at: Position; day: number }) {
-  const lessons = useKey<Lessons>("bp_lessons", {}), ev = useEvidence(), profile = useProfile(), journey = useNextInJourney();
+  const lessons = useKey<Lessons>("bp_lessons", {}), ev = useEvidence(), profile = useProfile(), library = useLibrary();
   const rating = useRating(path.map((p) => p.itemId));
-  if (!lessons || !rating) return <section className={BIG} aria-busy="true" />;
+  if (!lessons || !rating || !library) return <section className={BIG} aria-busy="true" />;
   const cur = path.find((p) => p.id === at.packId)!;
+  const up = upNext(library.plan, library.done);
+  if (up) return <UpNext up={up} lens={library.lens} className={BIG} lesson={cur} />;
   const prog = lessons[cur.id];
   const pct = prog && !prog.done ? Math.round((prog.step / (prog.steps || buildSteps(cur).length)) * 100) : Math.round(((at.cardsDone + at.quizDone) / (cur.cards.length + cur.quiz.length + 1)) * 100);
-  if (journey && pct === 0) return <JourneyNext />;
   const learned = path.filter((p) => ev[p.itemId]?.learned).length, allDone = learned === path.length;
   const skill = AXES.find((a) => a.id === axisOf(cur.itemId)), known = !!profile || rating.measuredAt !== null;
   const why = profile?.reasons[cur.itemId];
