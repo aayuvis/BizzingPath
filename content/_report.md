@@ -24,7 +24,7 @@ None.
 
 Opt-in lessons from docs/journeys: 40. For the lawyer before anything stronger is said: M8 The gap on your résumé; U9 Coming back; U10 Too young, then too old; H1 Speak up when your visa hangs on your job; H2 When speaking up costs you; H6 When it crosses a line; W10 If your job is the one that goes; H7 Hire on what they did; H8 Before you let someone go; H9 Say the hard thing to everyone; H10 Read it before you sign.
 
-## Content gaps (needs Aayush)
+## Content gaps (needs the owner)
 
 The doc has nothing for these. The converter records them on the pack as `gaps[]` and does not fill them in.
 

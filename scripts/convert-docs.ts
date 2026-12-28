@@ -274,7 +274,7 @@ function buildReport(a: {
   L.push("");
   L.push(`Opt-in lessons from docs/journeys: ${a.journeys.length}. For the lawyer before anything stronger is said: ${a.journeys.filter((p) => p.flags.some((f) => f.kind === "legal_review")).map((p) => `${p.itemId} ${p.title}`).join("; ")}.`);
   L.push("");
-  L.push("## Content gaps (needs Aayush)");
+  L.push("## Content gaps (needs the owner)");
   L.push("");
   L.push("The doc has nothing for these. The converter records them on the pack as `gaps[]` and does not fill them in.");
   L.push("");

@@ -955,7 +955,7 @@ Prompt: *When the numbers say cut but the mood says grow, what do you do?* Butto
 
 **Card 2: The India trap: keep hiring while the market turns.** Many Indian business cultures reward growth in headcount and see cuts as failure or loss of face. Some leaders keep hiring into a turning market to avoid that. The comfortable call often becomes the painful one later.
 
-**Card 3: The King’s Playbook restructure story.** With the business growing 15% in a market down 10%, Aayush chose to cut, restructure and pivot toward business development and luxury instead of hiring more. It unlocked another 20% of growth at 20% higher margins. The process was painful. The lesson is to make the hard call early, not the comfortable one.
+**Card 3: The King’s Playbook restructure story.** With the business growing 15% in a market down 10%, one leader chose to cut, restructure and pivot toward business development and luxury instead of hiring more. It unlocked another 20% of growth at 20% higher margins. The process was painful. The lesson is to make the hard call early, not the comfortable one.
 
 **Card 4: Restructuring.** Start from the strategy: what the business must become. Then the structure that serves it. Then the roles. Then the people. Never start from names.
 

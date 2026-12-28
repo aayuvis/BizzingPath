@@ -47,7 +47,7 @@ async function play(page: Page, p: LessonPack, until: (screen: string) => boolea
 test("a lesson a founder lived ends with their words, and leads to the whole note", async ({ page }) => {
   await page.goto("/lesson/IN-L1-1.1");
   await play(page, pack("IN-L1-1.1"));
-  await page.getByRole("link", { name: /Aayush lived this one/ }).click();
+  await page.getByRole("link", { name: /A founder lived this one/ }).click();
   await page.waitForURL(/\/notes\/?#outcome-first/);
 });
 

@@ -69,7 +69,7 @@ test("Today is three things; a session for every moment is on Path", async ({ pa
   const third = noThirdParty(page);
   await page.goto("/today");
   await expect(page.getByRole("link", { name: /Start · \d+ min/ })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Your six skills" })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Your reps" })).toBeVisible();
   await expect(page.locator("main section")).toHaveCount(3);
   await noSideScroll(page);
   await page.goto("/path");

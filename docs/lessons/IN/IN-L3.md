@@ -836,7 +836,7 @@ Prompt: *How often do you praise someone on your team specifically?* Buttons: We
 
 **Card 2: Praise in public.** Specific, frequent and visible. “Shout-out to Mike: his model saved two weeks.” Many American professionals expect praise weekly. Its absence reads as dissatisfaction.
 
-**Card 3: The India trap: withheld approval.** Many Indian leaders grew up under bosses and parents who rarely praised, and believe it keeps people sharp. A founder story from the King’s Playbook: at Kearney, Aayush’s first partner never said “good job” over five projects, yet kept choosing him and took the blame for his mistake in front of a client. The loyalty was real, but it was invisible. American teams need praise they can see.
+**Card 3: The India trap: withheld approval.** Many Indian leaders grew up under bosses and parents who rarely praised, and believe it keeps people sharp. A founder story from the King’s Playbook: at a consulting firm, one founder’s first partner never said “good job” over five projects, yet kept choosing him and took the blame for his mistake in front of a client. The loyalty was real, but it was invisible. American teams need praise they can see.
 
 **Card 4: Coaching.** Ask before you tell. “What do you think went wrong? What would you try next?” Then add your view. Coaching builds judgment; instructions build dependence.
 

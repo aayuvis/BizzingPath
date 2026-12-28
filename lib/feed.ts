@@ -41,7 +41,7 @@ export type Card =
   | (Base & { kind: "city"; name: string; region: string; x: number; y: number; line: string })
   | (Base & { kind: "fact"; tag: string; title: string; body: string; doThis: string; tab: string })
   | (Base & { kind: "story"; packId: string; title: string; beats: string[]; lesson: string; real?: true })
-  | (Base & { kind: "note"; title: string; quote: string; tryThis: string; by: string; role: string; art?: string; noteId: string; item?: string; to?: { to: string; label: string } });
+  | (Base & { kind: "note"; title: string; quote: string; tryThis: string; art?: string; noteId: string; item?: string; to?: { to: string; label: string } });
 
 /** What a slot can ask for. A slot draws from one pool; some pools mix kinds. */
 export type Pool = "founder" | "move" | "pair" | "quiz" | "word" | "ear" | "echo" | "act" | "ask" | "saying" | "clip" | "film" | "us" | "tale" | "line" | "office" | "ref" | "sport" | "chat" | "flip" | "push" | "finish" | "avoid" | "better" | "fast";
@@ -131,7 +131,7 @@ export function poolsOf(path: LessonPack[], films: FeedFilm[]): Pools {
   return {
     founder: NOTES.filter((n) => !(grewUpHere && n.href?.to === "/accent")).map((n): Card => {
       const p = path.find((x) => x.itemId === n.item && !x.privateScreens);
-      return { id: `note:${n.id}`, kind: "note", title: n.title, quote: n.short, tryThis: n.tryThis, by: n.by, role: n.role, art: n.photo, noteId: n.id, item: n.item, to: p ? { to: `/lesson/${p.id}`, label: `Lesson: ${p.title}` } : n.href?.to === "/daily" ? undefined : n.href };
+      return { id: `note:${n.id}`, kind: "note", title: n.title, quote: n.short, tryThis: n.tryThis, art: n.photo, noteId: n.id, item: n.item, to: p ? { to: `/lesson/${p.id}`, label: `Lesson: ${p.title}` } : n.href?.to === "/daily" ? undefined : n.href };
     }),
     move: mixed(move),
     pair: mixed(pair as Card[]),

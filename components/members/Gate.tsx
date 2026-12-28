@@ -39,7 +39,7 @@ function Door({ children }: { children: ReactNode }) {
 }
 
 function Lock({ path, known, ended, done }: { path: string; known: boolean; ended: boolean; done: boolean }) {
-  const tabs = NAV.some((n) => path.startsWith(n.href)) || /^\/(reference|dress|usa|tools|practice|journeys)(\/|$)/.test(path);
+  const tabs = NAV.some((n) => path.startsWith(n.href)) || /^\/(reference|dress|usa|tools|practice|journeys|interview)(\/|$)/.test(path);
   const buy = useCanBuy();
   const to = `/join?to=${encodeURIComponent(path)}`;
   return (

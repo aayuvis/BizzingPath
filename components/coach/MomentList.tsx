@@ -5,12 +5,13 @@ import { asset } from "@/lib/base";
 import { CHAT, current, dayName, GROUPS, isOver, momentOf, MOMENTS, NO_ENTRIES, open, type Entry, type Moment } from "@/lib/coach/moments";
 import { useKey } from "@/lib/lesson/state";
 import { dayNumber } from "@/lib/today";
+import { InterviewDoor } from "@/components/interview/InterviewNext";
 import { After, Bubble, Pick, Picks } from "./bits";
 
 const cap = (s: string) => s.replace(/^./, (c) => c.toUpperCase());
 function Tile({ m, e, today }: { m: Moment; e?: Entry; today: number }) {
   return (
-    <Link href={`/coach/up/${m.id}`} className={`group relative isolate flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-[22px] bg-surface p-4 ${e ? "outline-3 -outline-offset-3 outline-accent" : ""}`}>
+    <Link href={m.id === "interview" && !e ? "/interview" : `/coach/up/${m.id}`} className={`group relative isolate flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-[22px] bg-surface p-4 ${e ? "outline-3 -outline-offset-3 outline-accent" : ""}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={asset(`/art/${m.photo}.webp`)} alt="" className="absolute inset-0 -z-10 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" style={{ objectPosition: m.pos ?? "50% 25%" }} />
       <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-night via-night/45 via-50% to-transparent" />
@@ -32,6 +33,7 @@ export function MomentList() {
   const still = open(all), over = still.find((e) => isOver(e, today)), ahead = still.filter((e) => !isOver(e, today));
   return (
     <div className="space-y-3">
+      <div className="mb-6 max-w-[640px]"><InterviewDoor today={today} /></div>
       {over && <div className="mb-8"><After key={over.id + over.at} m={momentOf(over.id)!} e={over} today={today} /></div>}
       {ahead.length > 0 && <ul aria-label="Your next talks" className={`mb-6 ${grid}`}>{ahead.map((e) => <li key={e.id}><Tile m={momentOf(e.id)!} e={e} today={today} /></li>)}</ul>}
       <div className="max-w-[640px] space-y-3">

@@ -72,7 +72,7 @@ test("The six rooms open on every talk", async ({ page }) => {
   for (let i = 0; i < 6; i++) {
     await page.getByRole("group", { name: "Pick one" }).getByRole("button").nth(i).click();
     await noSideways(page);
-    found.push(...(await page.getByRole("main").locator("li a").evaluateAll((a) => a.map((x) => x.getAttribute("href")!.split("/")[3]))));
+    found.push(...(await page.getByRole("main").locator("li a").evaluateAll((a) => a.map((x) => x.getAttribute("href")!.split("/")[3] || "interview"))));
     await tap(page, "Something else");
   }
   expect(found.sort()).toEqual([...IDS].sort());

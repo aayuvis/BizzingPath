@@ -125,7 +125,7 @@ test("the next day: did you use it, kept on Me when they did; a week of answers 
     localStorage.bp_loop = JSON.stringify({ moves: [{ day: d - 1, id: "line:IN-L0-0.3:1", text: "I’ll have it by Friday." }], feel: {} });
     localStorage.bp_answers = JSON.stringify(Object.fromEntries(Object.values(items).flatMap((i, k) => [1, 2, 3, 4].map((n) => [`quiz:IN-L0-${i}-q${n}`, [d - n, k === 1 ? 0 : 1]]))));
   }, [d, items] as const);
-  await page.goto("/today");
+  await page.goto("/me/reps");
   const row = (n: string) => page.getByRole("listitem").filter({ hasText: n });
   await expect(row("Clarity")).toContainText(/This week \+8.*58/);
   await expect(row("Voice")).toContainText(/This week −8.*42/);

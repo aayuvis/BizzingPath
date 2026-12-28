@@ -34,9 +34,12 @@ export const PUSH = momentOf("interview")!;
 export interface Said { first: number; last: number; n: number }
 export interface Interview {
   due: number | null; done: StepId[]; said: Record<string, Said>;
+  /** the days of the ones that happened, this one included */ past?: number[];
   how?: "well" | "mixed"; hear?: number; nudged?: number; end?: "next" | "offer" | "no";
 }
-export const fresh = (due: number | null, was?: Interview | null): Interview => ({ due, done: was?.done.includes("stories") ? ["stories"] : [], said: was?.said ?? {} });
+export const fresh = (due: number | null, was?: Interview | null): Interview => ({ due, done: was?.done.includes("stories") ? ["stories"] : [], said: was?.said ?? {}, past: was?.past ?? [] });
+/** It happened, so it is a rep, however it went. */
+export const went = (p: Interview, how: "well" | "mixed", today: number): Interview => ({ ...p, how, past: [...(p.past ?? []), p.due ?? today].slice(-40) });
 
 export type Phase = "prep" | "how" | "thanks" | "wait" | "heard" | "end";
 export function phaseOf(p: Interview, today: number): Phase {
@@ -46,11 +49,14 @@ export function phaseOf(p: Interview, today: number): Phase {
   return p.due !== null && today > p.due ? "how" : "prep";
 }
 
-/** Which day each step falls on: one a day when there's time, doubled up when there isn't, and all but the last done the night before. */
-export function daysOf(due: number | null, from: number): (number | null)[] {
-  if (due === null) return STEP_IDS.map(() => null);
-  const n = Math.max(1, due - from);
-  return STEP_IDS.map((id, i) => (id === "day" || due <= from ? Math.max(due, from) : from + (n > 4 ? (i === 3 ? n - 1 : i) : Math.floor((i * n) / 4))));
+/** Is it worth a place on Today: this week, or waiting for an answer. */
+export const presses = (p: Interview, today: number) => { const ph = phaseOf(p, today); return ph === "prep" ? p.due !== null && p.due - today < 7 : ph !== "wait" && ph !== "end"; };
+
+/** The steps still to do, spread over the days still left: a missed evening is not a debt. All but the last are done the night before. */
+export function daysOf(p: Pick<Interview, "due" | "done">, today: number): Partial<Record<StepId, number>> {
+  if (p.due === null) return {};
+  const left = STEP_IDS.filter((s) => s !== "day" && !p.done.includes(s)), n = Math.max(0, p.due - today);
+  return { ...Object.fromEntries(left.map((s, i) => [s, today + Math.floor((i * n) / left.length)])), ...(p.done.includes("day") ? {} : { day: p.due }) };
 }
 export const nextStep = (p: Interview): StepId | undefined => STEP_IDS.find((s) => !p.done.includes(s));
 export const finish = (p: Interview, s: StepId): Interview => (p.done.includes(s) ? p : { ...p, done: [...p.done, s] });

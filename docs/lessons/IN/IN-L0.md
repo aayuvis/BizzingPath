@@ -131,7 +131,7 @@ The next quarter, Jen put him on the launch team for a new product. In his six-m
 
 **Lesson:** In the US, work nobody knows about doesn’t exist yet.
 
-**Founder note (placeholder for Aayush to record, 90 seconds):** “My first months in America, the thing I was doing that nobody told me was wrong.”
+**Founder note (placeholder for a founder to record, 90 seconds):** “My first months in America, the thing I was doing that nobody told me was wrong.”
 
 ### Quiz
 
@@ -271,13 +271,13 @@ In India you show respect with titles, by letting seniors speak first and by not
 
 Your name is yours. You don’t need an American nickname. Make it easy for people:
 
-- Say it once, slowly, with a hint: “It’s Aayush, like eye-yoosh.”
+- Say it once, slowly, with a hint: “It’s Raghav, like RAH-guv.”
 
 - Offer a short version only if you like it: “Venkatesh, or Venky is great.”
 
-- Put a phonetic spelling in your Slack profile and email signature: “Aayush (eye-YOOSH)”.
+- Put a phonetic spelling in your Slack profile and email signature: “Raghav (RAH-guv)”.
 
-- If someone gets it wrong twice, correct them once, kindly: “It’s actually Aayush, rhymes with ‘eye push’.” Then let it go.
+- If someone gets it wrong twice, correct them once, kindly: “It’s actually Raghav: RAH, then guv.” Then let it go.
 
 **Card 4: The name-form problem**
 
@@ -339,7 +339,7 @@ First names don’t mean there’s no hierarchy. Learn these five people in your
 
 - “Hi Sarah, great to meet you.”
 
-- “It’s Aayush, like eye-yoosh.”
+- “It’s Raghav, like RAH-guv.”
 
 - “Venkatesh, but Venky is great.”
 
@@ -367,7 +367,7 @@ First names don’t mean there’s no hierarchy. Learn these five people in your
 
 2.  **Before:** (standing up when the VP enters, saying “Good morning sir”) **After:** Stay seated or stand naturally, smile: “Hi Tom, good to see you.”
 
-3.  **Before:** Letting everyone call you “Ash” when you hate it. **After:** “Actually, I go by Aayush. Eye-yoosh. Thanks!”
+3.  **Before:** Letting everyone call you “Rags” when you hate it. **After:** “Actually, I go by Raghav. RAH-guv. Thanks!”
 
 ### Story: Priya and the VP (composite)
 

@@ -1,21 +1,20 @@
 "use client";
-/** The six skill numbers: where each one is, what moved this week, and the line to use today. */
+/** The six skill numbers: where each one is, and what moved this week. */
 import Link from "next/link";
 import { useState } from "react";
 import { buttonClass } from "@/components/ui/Button";
 import { useKey } from "@/lib/lesson/state";
 import { AXES } from "@/lib/onboarding/config";
 import { useProfile } from "@/lib/profile";
-import { gain, lately, NEED, NO_LOOP, type Answers, type Loop } from "@/lib/skills";
+import { gain, lately, NEED, type Answers } from "@/lib/skills";
 import { useRating } from "@/lib/useRating";
 
 export function SkillsCard({ items, day }: { items: string[]; day: number }) {
   const profile = useProfile();
   const now = useRating(items), [since] = useState(() => day - 6), was = useRating(items, undefined, since);
-  const answers = useKey<Answers>("bp_answers", {}), loop = useKey<Loop>("bp_loop", NO_LOOP);
-  if (!now || !was || !answers || !loop || profile === undefined) return <section className="min-h-[380px] rounded-card bg-surface" aria-busy="true" />;
+  const answers = useKey<Answers>("bp_answers", {});
+  if (!now || !was || !answers || profile === undefined) return <section className="min-h-[380px] rounded-card bg-surface" aria-busy="true" />;
   const had = lately(answers);
-  const line = loop.moves.find((m) => m.day === day);
   const known = !!profile || now.measuredAt !== null;
   return (
     <section aria-labelledby="skills" className="rounded-card bg-surface p-5 lg:p-7">
@@ -39,7 +38,6 @@ export function SkillsCard({ items, day }: { items: string[]; day: number }) {
         })}
       </ul>
       {AXES.some((a) => had[a.id].length < NEED) && now.measuredAt === null && <p className="mt-4 text-[0.92rem] text-ink-muted">{known ? "Gray is a first guess. " : ""}{NEED} answers in the cards make a number yours.</p>}
-      {line && <p className="mt-5 border-t border-line pt-4"><span className="tag mb-1.5 block text-accent">Use this today</span><span className="block text-[1.2rem] font-bold leading-snug">{line.text}</span></p>}
       {!known && <Link href="/start" className={buttonClass("secondary", "mt-5 w-full")}>Find my start</Link>}
     </section>
   );

@@ -54,10 +54,10 @@
         "Your name is yours. You don’t need an American nickname. Make it easy for people:"
       ],
       "bullets": [
-        "Say it once, slowly, with a hint: “It’s Aayush, like eye-yoosh.”",
+        "Say it once, slowly, with a hint: “It’s Raghav, like RAH-guv.”",
         "Offer a short version only if you like it: “Venkatesh, or Venky is great.”",
-        "Put a phonetic spelling in your Slack profile and email signature: “Aayush (eye-YOOSH)”.",
-        "If someone gets it wrong twice, correct them once, kindly: “It’s actually Aayush, rhymes with ‘eye push’.” Then let it go."
+        "Put a phonetic spelling in your Slack profile and email signature: “Raghav (RAH-guv)”.",
+        "If someone gets it wrong twice, correct them once, kindly: “It’s actually Raghav: RAH, then guv.” Then let it go."
       ],
       "whatToDo": null,
       "table": null
@@ -194,7 +194,7 @@
       "note": null
     },
     {
-      "text": "It’s Aayush, like eye-yoosh.",
+      "text": "It’s Raghav, like RAH-guv.",
       "note": null
     },
     {
@@ -250,8 +250,8 @@
       "note": null
     },
     {
-      "before": "Letting everyone call you “Ash” when you hate it.",
-      "after": "“Actually, I go by Aayush. Eye-yoosh. Thanks!”",
+      "before": "Letting everyone call you “Rags” when you hate it.",
+      "after": "“Actually, I go by Raghav. RAH-guv. Thanks!”",
       "note": null
     }
   ],

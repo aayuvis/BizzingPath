@@ -1,0 +1,16 @@
+{
+  "what": "A rep is one hard thing you did at work.",
+  "counts": "It counts even if it went badly.",
+  "zero": "One is enough to start.",
+  "ask": "What did you do?",
+  "kinds": [
+    { "id": "asked", "label": "Asked for something" },
+    { "id": "disagreed", "label": "Disagreed out loud" },
+    { "id": "no", "label": "Said no" },
+    { "id": "said", "label": "Said what I did" },
+    { "id": "feedback", "label": "Gave hard feedback" },
+    { "id": "spoke", "label": "Spoke up in a meeting" },
+    { "id": "follow", "label": "Followed up" },
+    { "id": "met", "label": "Talked to someone new" }
+  ]
+}

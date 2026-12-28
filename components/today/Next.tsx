@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useState } from "react";
 import { CheckDue } from "@/components/check/CheckCard";
 import { NextMoment } from "@/components/coach/NextMoment";
+import { InterviewNext } from "@/components/interview/InterviewNext";
+import { presses, type Interview } from "@/lib/interview";
 import { JourneyNext, useNextInJourney } from "@/components/journey/JourneyCards";
 import { buttonClass, ButtonLink } from "@/components/ui/Button";
 import { remind } from "@/lib/check";
@@ -22,7 +24,9 @@ import type { Position } from "@/lib/sessions/compose";
 export function Pressing({ day, days }: { day: number; days: number }) {
   const moments = useKey<Entry[]>("bp_moments", NO_ENTRIES), log = useCheck();
   const [now] = useState(() => Date.now());
+  const interview = useKey<Interview | null>("bp_interview", null);
   if (!moments || !log) return null;
+  if (interview && presses(interview, day)) return <InterviewNext p={interview} today={day} />;
   const talk = open(moments)[0];
   if (talk && talk.due !== null && (isOver(talk, day) || talk.due - day < 7)) return <NextMoment />;
   if (remind(log, now)) return <CheckDue />;
