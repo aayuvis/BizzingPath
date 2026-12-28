@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Turtle, Volume2 } from "lucide-react";
 import { COACH, MOUTH, TIMING, phonesOf } from "@/lib/accent/data";
-import { frameAt, hold } from "@/lib/accent/mouth";
+import { frameAt, hold, type Frame } from "@/lib/accent/mouth";
 import { heardAt, speak } from "@/lib/speech/device";
 import { MouthFront, MouthSide, TongueFront } from "./Mouth";
 
@@ -40,6 +40,17 @@ export function useMouth(word: string, first: number) {
   return { frame: f, now: ms === null ? at : f.at, playing: ms !== null, play, pick: (i: number) => { turn.current++; setMs(null); setAt(i); } };
 }
 
+/** The same moment twice, the same size: from the side with the lips, and into the open mouth. */
+function Views({ f, label }: { f: Frame; label: string }) {
+  const tag = "absolute left-1.5 top-1.5 rounded-full bg-bg/80 px-2 text-[0.8rem] font-bold leading-6";
+  return (
+    <>
+      <span className="relative block overflow-hidden rounded-[14px]"><MouthSide near f={f} label={`Side view of the mouth for the sound ${label}`} className="block w-full" /><MouthFront f={f} className="absolute right-1.5 top-1.5 h-9" /><span className={tag}>Side</span></span>
+      <span className="relative block overflow-hidden rounded-[14px]"><TongueFront f={f} label={`Front view of the tongue for the sound ${label}`} className="block w-full" /><span className={tag}>Front</span></span>
+    </>
+  );
+}
+
 /** The big one, on a word: side view, mirror view, every sound to tap, and what to do with it. */
 export function MouthStage({ mouth, phones, onStop }: { mouth: ReturnType<typeof useMouth>; phones: string[][]; onStop: () => void }) {
   const { frame, now, playing, play, pick } = mouth;
@@ -48,15 +59,12 @@ export function MouthStage({ mouth, phones, onStop }: { mouth: ReturnType<typeof
   const starts = phones.map((_, i) => phones.slice(0, i).flat().length);
   return (
     <section aria-label="Your mouth" className="mt-4 overflow-hidden rounded-card bg-surface">
-      <div className="flex items-center gap-1 pr-3">
-        <MouthSide f={frame} label={`Side view of the mouth for the sound ${m.label}`} className="block h-[238px] min-w-0 flex-1 lg:h-[272px]" />
-        <div className="flex w-[104px] shrink-0 flex-col gap-2 lg:w-[132px]">
-          {[["Lips", MouthFront] as const, ["Tongue", TongueFront] as const].map(([name, View]) => (
-            <figure key={name} className="relative overflow-hidden rounded-[12px]"><View f={frame} className="block w-full" /><figcaption className="absolute bottom-1 left-1.5 rounded-full bg-bg/75 px-2 text-[0.75rem] font-bold leading-5">{name}</figcaption></figure>
-          ))}
-          <button type="button" onClick={() => void play(1)} className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-surface-muted px-3 font-bold text-accent"><Volume2 size={18} aria-hidden />Hear it</button>
-          <button type="button" onClick={() => void play(0.5)} className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-surface-muted px-3 font-bold text-accent"><Turtle size={18} aria-hidden />Slow</button>
-        </div>
+      <div className="grid grid-cols-2 gap-1 p-1">
+        <Views f={frame} label={m.label} />
+      </div>
+      <div className="grid grid-cols-2 gap-2 px-4 pt-2">
+        <button type="button" onClick={() => void play(1)} className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full bg-surface-muted px-3 font-bold text-accent"><Volume2 size={18} aria-hidden />Hear it</button>
+        <button type="button" onClick={() => void play(0.5)} className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full bg-surface-muted px-3 font-bold text-accent"><Turtle size={18} aria-hidden />Slow</button>
       </div>
       <div className="p-4 pt-3">
         <p className="flex min-h-[4.2rem] items-start gap-3" aria-live="off">
@@ -85,7 +93,7 @@ export function MouthCard({ word, at, tip, slow }: { word: string; at: number; t
   const m = MOUTH[phonesOf(word)[at]];
   return (
     <button type="button" onClick={() => void play(slow ? 0.6 : 1)} aria-label={`See ${word}`} className="flex w-full flex-col overflow-hidden rounded-card bg-surface text-left hover:bg-surface-muted">
-      <span className="relative block w-full"><MouthSide f={frame} label={`Side view of the mouth for the sound ${m.label}`} className="block w-full" /><span className="absolute right-1.5 top-1.5 flex flex-col gap-1.5"><MouthFront f={frame} className="h-10" />{m.poses[0].sides !== undefined && <TongueFront f={frame} className="h-10" />}</span></span>
+      <span className="flex w-full flex-col gap-1 p-1"><Views f={frame} label={m.label} /></span>
       {tip && (
         <span className="block p-3">
           <span className="flex items-baseline justify-between gap-2"><span className={`font-display text-[1.9rem] font-bold leading-none ${now === at ? "text-accent" : ""}`}>{m.label}</span><span className="flex items-center gap-1.5 text-[0.95rem] font-bold text-accent"><Volume2 size={16} aria-hidden />{word}</span></span>

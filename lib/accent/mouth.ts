@@ -10,7 +10,7 @@ export interface Shape {
   bite: number;
   nose: number;
   under: number;
-  /** from the front: how high the edges of the tongue are, and its middle (1 = touching) */
+  /** from the front: how high the edges of the tongue are, and its middle (1 = touching, more = out over the teeth) */
   sides: number;
   mid: number;
 }

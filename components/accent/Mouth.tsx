@@ -33,7 +33,7 @@ function Paint({ id }: { id: string }) {
   );
 }
 
-export function MouthSide({ f, className = "", label }: { f: Frame; className?: string; label: string }) {
+export function MouthSide({ f, className = "", label, near }: { f: Frame; className?: string; label: string; /** closer in, without the eye and brow */ near?: boolean }) {
   const id = useId().replace(/[^a-z0-9]/gi, "");
   const { jaw: j, tongue, round: r, shut, bite, nose, under } = f.shape;
   const out = 15 * r;
@@ -43,18 +43,21 @@ export function MouthSide({ f, className = "", label }: { f: Frame; className?: 
   const open = 180 + j * 0.95;
   const loY = open + (174 - open) * Math.max(shut, bite * 1.02) + (176 + j * 0.3 - open) * r * 0.85 * (1 - shut) - 7 * shut;
   const [t, b, fr, d, k] = tongue as P[];
-  const base: P = [148 + under * 14, 214 + j * 0.75];
-  const tip: P = [t[0] - 5, t[1] + 7];
-  // under the tip, round it, along the top to the throat
-  const top = curve([base, [t[0] + 16 + under * 12, t[1] + 16], tip, t, b, fr, d, k, [303, 214], [306, 300]]);
+  // a real tongue: a thin tip, free underneath and sloping back to the floor; a round body; a root that curves down the throat
+  const lift = Math.max(0, 206 + j * 0.75 - t[1]);
+  const base: P = [Math.max(142 + lift * 0.62, t[0] + 8 + lift * 0.62), 217 + j * 0.75 + lift * 0.05];
+  const tip: P[] = [[t[0] + 5, t[1] + 14], [t[0] - 3, t[1] + 7]];
+  const belly: P = [t[0] + 10 + lift * 0.33, t[1] + 16 + lift * 0.3];
+  const root: P[] = [[Math.max(k[0] + 14, 298), 210], [306, 246], [300, 290]];
+  const top = curve([base, belly, ...tip, t, b, fr, d, k, ...root]);
   // the soft roof: up and shut for speech, down for the nose
-  const v: P[] = [[250, 97], [282 - 2 * nose, 101 + 16 * nose], [318 - 18 * nose, 108 + 34 * nose], [312 - 14 * nose, 128 + 38 * nose]];
-  const soft = `M250 82L250 97${curve(v)}C${318 - 6 * nose} ${120 + 38 * nose} ${330 - 10 * nose} ${104 + 30 * nose} ${300 - 6 * nose} ${88 + 14 * nose}C280 80 262 80 250 82Z`;
+  const v: P[] = [[236, 90], [282 - 2 * nose, 101 + 16 * nose], [318 - 18 * nose, 108 + 34 * nose], [312 - 14 * nose, 128 + 38 * nose]];
+  const soft = `M236 80L236 90${curve(v)}C${318 - 6 * nose} ${120 + 38 * nose} ${330 - 10 * nose} ${104 + 30 * nose} ${300 - 6 * nose} ${88 + 14 * nose}C280 80 258 78 236 80Z`;
   const floor = `C250 ${270 + j * 0.3} 190 ${246 + j * 0.7} 150 ${214 + j}C136 ${206 + j} 122 ${204 + j} 104 ${200 + j}`;
   const airway = `M100 130L122 120L150 97L200 85L250 87L336 96L338 400H308L306 262${floor}Z`;
   const noseway = "M52 106C74 92 84 60 118 40C170 18 262 20 306 44C330 58 338 84 338 122H318L250 84C200 74 150 88 112 106C92 114 66 114 52 106Z";
   return (
-    <svg viewBox="0 -84 404 424" className={className} preserveAspectRatio="xMidYMid meet" role="img" aria-label={label}>
+    <svg viewBox={near ? "8 14 340 300" : "0 -84 404 424"} className={className} preserveAspectRatio="xMidYMid meet" role="img" aria-label={label}>
       <defs>
         <Paint id={id} />
         <linearGradient id={id + "x"} x1="0" x2="1"><stop offset=".72" stopColor="#fff" /><stop offset="1" stopColor="#000" /></linearGradient>
@@ -80,8 +83,10 @@ export function MouthSide({ f, className = "", label }: { f: Frame; className?: 
         <path d={`M106 ${214 + j}C98 ${218 + j} 82 ${216 + j} 78 ${206 + j}C${loX - 26} ${loY + 24} ${loX - 26} ${loY - 2} ${loX - 3} ${loY - 5}C${loX + 12} ${loY - 6} ${loX + 16} ${loY + 6} 103 ${198 + j}Z`} fill={`url(#${id}lip)`} />
         <path d={`M${loX - 15} ${loY + 8}Q${loX - 12} ${loY + 1} ${loX - 3} ${loY}`} fill="none" stroke="#F9D3CA" strokeWidth="3" strokeLinecap="round" />
         {/* tongue */}
-        <path d={`M${base[0]} ${base[1]}${top}L308 330C260 ${290 + j * 0.3} 190 ${262 + j * 0.6} ${base[0]} ${base[1]}Z`} fill={`url(#${id}tongue)`} />
-        <path d={`M${tip[0]} ${tip[1]}${curve([tip, t, b, fr, d, k, [303, 214]])}`} fill="none" stroke="#FFD3CC" strokeWidth="4" strokeLinecap="round" />
+        <path d={`M${base[0]} ${base[1]}${top}C296 312 286 326 270 334C236 ${318 + j * 0.2} 196 ${262 + j * 0.6} ${base[0]} ${base[1]}Z`} fill={`url(#${id}tongue)`} stroke={`url(#${id}tongue)`} strokeWidth="11" strokeLinejoin="round" />
+        <path d={`M${t[0]} ${t[1]}${curve([t, b, fr, d, k, root[0]])}`} fill="none" stroke="#FFD3CC" strokeWidth="4" strokeLinecap="round" opacity=".75" />
+        {/* the little lid at the root */}
+        <path d="M299 296C303 276 310 258 319 247C327 254 323 280 311 302Z" fill={GUM} stroke={GUM} strokeWidth="4" strokeLinejoin="round" />
         {/* the roof, hard then soft, upper teeth and lip */}
         <path d="M100 108C116 104 128 96 142 89C176 74 218 72 252 80V97C216 90 176 98 152 114C142 122 138 132 126 136C112 138 98 128 100 108Z" fill={GUM} />
         <path d={soft} fill={GUM} stroke={GUM} strokeWidth="6" strokeLinejoin="round" />
@@ -134,32 +139,51 @@ export function MouthFront({ f, className = "" }: { f: Frame; className?: string
   );
 }
 
-/** Looking in from the front, as if the lips and front teeth were out of the way: which part of the tongue goes up, and what it touches. */
-export function TongueFront({ f, className = "" }: { f: Frame; className?: string }) {
+/** Looking into an open mouth from the front: the top teeth, the roof behind them, and one tongue. */
+export function TongueFront({ f, className = "", label }: { f: Frame; className?: string; label?: string }) {
   const { sides, mid, under } = f.shape;
-  const sy = 104 - sides * 50, my = 106 - mid * 74;
-  const p: P[] = [[26, 128], [35, sy + 9], [51, sy], [74, (sy + my * 2) / 3 + 2], [100, my], [126, (sy + my * 2) / 3 + 2], [149, sy], [165, sy + 9], [174, 128]];
+  const id = useId().replace(/[^a-z0-9]/gi, "") + "t";
+  const sy = 142 - sides * 72, my = 142 - mid * 94 - under * 4;
+  const w = 34 + 6 * sides, side = Math.max(sy - my, 0) * 0.24; // a raised tip is narrow, a wide tongue is round
+  const p: P[] = [[22, 190], [24, sy + 26], [40, sy], [100 - w, (sy * 0.85 + my * 1.15) / 2 - side], [100, my], [100 + w, (sy * 0.85 + my * 1.15) / 2 - side], [160, sy], [176, sy + 26], [178, 190]];
   const edge = `M${p[0][0]} ${p[0][1]}${curve(p)}`;
   const touch = { fill: "none", stroke: "var(--accent)", strokeWidth: 5, strokeLinecap: "round" as const };
-  const id = useId().replace(/[^a-z0-9]/gi, "") + "t";
   return (
-    <svg viewBox="12 6 176 134" className={className} aria-hidden>
-      <clipPath id={id}><rect x="12" y="6" width="176" height="134" rx="14" /></clipPath>
+    <svg viewBox="0 0 200 176" className={className} {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })}>
+      <defs>
+        <linearGradient id={id + "g"} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#F6AEA9" /><stop offset="1" stopColor="#DC8987" /></linearGradient>
+        <radialGradient id={id + "r"} cx=".5" cy=".95" r=".95"><stop offset=".25" stopColor={IN} /><stop offset=".75" stopColor="#C98682" /><stop offset="1" stopColor={GUM} /></radialGradient>
+        <clipPath id={id}><path d={HOLE} /></clipPath>
+      </defs>
+      <rect width="200" height="176" rx="14" fill="#DDA686" />
+      <path d="M100 2C126 -4 190 28 192 92C194 142 150 172 100 172C50 172 6 142 8 92C10 28 74 -4 100 2Z" fill={LIP} />
       <g clipPath={`url(#${id})`}>
-        <rect x="12" y="6" width="176" height="134" fill={GUM} />
-        <path d="M22 150V72C22 40 58 27 100 27C142 27 178 40 178 72V150Z" fill={IN} />
-        {[0, 1].map((m) => <path key={m} transform={m ? "translate(200 0) scale(-1 1)" : undefined} d="M24 36Q42 26 60 31L61 45Q60 53 52 51Q46 47 42 52Q32 58 26 52Z" fill={TEETH} />)}
-        <path d={`${edge}Z`} fill={TONGUE} />
-        <path d={edge} fill="none" stroke="#FFD3CC" strokeWidth="4" />
+        <rect width="200" height="176" fill={`url(#${id}r)`} />
+        <Teeth teeth={TOP} />
+        {mid > 1 && <Teeth teeth={LOW} />}
+        <path d={`${edge}Z`} fill={`url(#${id}g)`} />
+        <path d={edge} fill="none" stroke="#FFD3CC" strokeWidth="4" strokeLinejoin="round" />
+        {/* the middle line, and for R the tip rolled back: its underside faces you */}
+        <path d={`M100 ${my + 20 + under * 48}V170`} stroke="#CF7E7E" strokeWidth="4" strokeLinecap="round" opacity=".55" />
         {under > 0.05 && (
-          <g opacity={Math.min(1, under * 1.4)}>
-            <path d={`M66 142C66 ${112 - under * 14} 78 ${98 - under * 42} 100 ${98 - under * 42}C122 ${98 - under * 42} 134 ${112 - under * 14} 134 142Z`} fill="#DE807F" stroke="#FFD3CC" strokeWidth="4" />
-            {under > 0.9 && <path d="M100 118V80M89 90L100 78L111 90" {...touch} strokeLinejoin="round" />}
+          <g opacity={under}>
+            <path d={`M66 ${my + 21}Q100 ${my - 3} 134 ${my + 21}Q100 ${my + 9} 66 ${my + 21}Z`} fill="#D98785" stroke="#D98785" strokeWidth="5" strokeLinejoin="round" />
+            {under > 0.9 && <path d={`M100 ${my + 46}V${my + 26}M88 ${my + 37}L100 ${my + 25}L112 ${my + 37}`} {...touch} strokeLinejoin="round" />}
           </g>
         )}
-        {sides > 0.96 && <path d="M34 60Q46 52 60 55M166 60Q154 52 140 55" {...touch} />}
-        {mid > 0.96 && <path d="M82 33Q100 27 118 33" {...touch} />}
+        {mid <= 1 && <Teeth teeth={LOW} />}
+        {sides > 0.96 && <path d="M25 78Q28 68 41 67M175 78Q172 68 159 67" {...touch} />}
+        {mid > 0.96 && <path d={`M82 ${my + 2}Q100 ${my - 4} 118 ${my + 2}`} {...touch} />}
       </g>
     </svg>
   );
+}
+const HOLE = "M100 22C142 18 184 38 184 86C184 132 146 158 100 158C54 158 16 132 16 86C16 38 58 18 100 22Z";
+/** Half a row of teeth, seen head-on: two big front ones, then narrower and darker as they turn away. x from the middle, top, width, height, colour. */
+const row = (w: number[], h: number[], y: (x: number) => number) =>
+  w.map((v, n) => { const x = w.slice(0, n).reduce((a, b) => a + b, 0); return { x, y: +y((x + v / 2) / 78).toFixed(1), w: v, h: h[n], c: ["#FFFCF6", "#FFFAF2", "#FBF3E9", "#EFE2D5", "#DDCBBE", "#C6AEA3"][n] }; });
+const TOP = row([20, 16, 15, 11, 8, 6], [33, 29, 30, 26, 24, 22], (x) => 15 + 25 * Math.abs(x) ** 2.4);
+const LOW = row([12, 12, 13, 11, 9, 7], [24, 24, 25, 23, 21, 19], (x) => 137 - 22 * Math.abs(x) ** 2.2);
+function Teeth({ teeth }: { teeth: typeof TOP }) {
+  return <>{[1, -1].map((side) => <g key={side} transform={side < 0 ? "translate(100 0) scale(-1 1)" : "translate(100 0)"}>{teeth.map((t) => <rect key={t.x} x={t.x + 0.4} y={t.y} width={t.w - 0.8} height={t.h} rx={Math.min(5, t.w * 0.38)} fill={t.c} />)}</g>)}</>;
 }
