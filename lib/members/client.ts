@@ -5,10 +5,9 @@
  */
 import { useSyncExternalStore } from "react";
 import { itemOf, type Lessons } from "../lesson/state";
-import { MEMBERS_ON, type Member, type Plan, type Prices } from "./plans";
+import { MEMBERS_ON, TRIAL_RUN, type Member, type Plan, type Prices } from "./plans";
 
 const URL_ = (process.env.NEXT_PUBLIC_MEMBERS_URL ?? "").replace(/\/+$/, "");
-export { MEMBERS_ON as MEMBERS };
 const KEY = "uc_member", EVT = "uc-member", DAY = 86400_000;
 
 /** `at`: when the server last answered. */
@@ -64,6 +63,16 @@ const subscribe = (cb: () => void) => {
   window.addEventListener("storage", cb);
   return () => { window.removeEventListener(EVT, cb); window.removeEventListener("storage", cb); };
 };
+const TRY = "uc_try";
+const trying = () => { try { return localStorage.getItem(TRY) === "1"; } catch { return false; } };
+/** ?try=1 on /join turns a private try on for this device, ?try=0 turns it off. */
+export function setTry(v: string | null) {
+  if (!TRIAL_RUN || (v !== "1" && v !== "0")) return;
+  try { if (v === "1") localStorage.setItem(TRY, "1"); else localStorage.removeItem(TRY); } catch {}
+  window.dispatchEvent(new Event(EVT));
+}
+/** Is there membership on this device? */
+export const useMembersOn = (): boolean => useSyncExternalStore(subscribe, () => MEMBERS_ON && (!TRIAL_RUN || trying()), () => MEMBERS_ON && !TRIAL_RUN);
 /** undefined until the page is awake; null when signed out. */
 export const useMember = (): Saved | null | undefined => useSyncExternalStore(subscribe, saved, () => undefined);
 

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Card } from "@/components/shell/Page";
 import { ButtonLink, buttonClass } from "@/components/ui/Button";
-import { check, day, go, MEMBERS, openNow, portal, removeAccount, said, signOut, useMember } from "@/lib/members/client";
+import { check, day, go, openNow, portal, removeAccount, said, signOut, useMember, useMembersOn } from "@/lib/members/client";
 import type { Member } from "@/lib/members/plans";
 
 const NAME = { yearly: "Yearly", monthly: "Monthly", tester: "Tester" };
@@ -18,7 +18,7 @@ function how(m: Member, open: boolean): string {
 
 /** Your membership, on Me: the plan, the next payment, cancel, sign out, delete. */
 export function MemberCard() {
-  return MEMBERS ? <Membership /> : null;
+  return useMembersOn() ? <Membership /> : null;
 }
 
 function Membership() {

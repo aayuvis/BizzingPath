@@ -4,7 +4,7 @@ import { CODE, ENV, Fake, sign } from "../members/fake";
 
 /** Only for a build with members on: npm run e2e:members. The real server code answers, over stand-ins for Supabase and Stripe. */
 const MEMBERS = process.env.NEXT_PUBLIC_MEMBERS_URL ?? "";
-test.skip(!MEMBERS, "members are off in this build");
+test.skip(!MEMBERS || process.env.NEXT_PUBLIC_MEMBERS_TRIAL === "1", "members are off or hidden in this build");
 const DAY = 86400_000;
 const date = (t: number) => new Date(t).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
 type World = { f: Fake; sent: { path: string; body: string }[]; down: boolean; hook: boolean };

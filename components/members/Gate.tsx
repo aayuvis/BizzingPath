@@ -6,13 +6,13 @@ import { AppNav } from "@/components/shell/AppNav";
 import { ButtonLink } from "@/components/ui/Button";
 import { NAV } from "@/components/shell/nav";
 import { useKey, type Lessons } from "@/lib/lesson/state";
-import { check, freeItem, isFree, MEMBERS, openNow, useMember } from "@/lib/members/client";
+import { check, freeItem, isFree, openNow, useMember, useMembersOn } from "@/lib/members/client";
 
 const HOURS = 6 * 3600_000;
 
 /** Around every screen. Off without NEXT_PUBLIC_MEMBERS_URL. A screen lib/members/client.ts doesn't name as free is locked. */
 export function Gate({ children }: { children: ReactNode }) {
-  return MEMBERS ? <Door>{children}</Door> : children;
+  return useMembersOn() ? <Door>{children}</Door> : children;
 }
 
 function Door({ children }: { children: ReactNode }) {

@@ -11,7 +11,7 @@ import { NoteCard } from "@/components/founders/NotesView";
 import { buttonClass } from "@/components/ui/Button";
 import { eraseAll, togglePhrase, useKey, type SavedPhrase } from "@/lib/lesson/state";
 import { useProfile } from "@/lib/profile";
-import { MEMBERS_ON } from "@/lib/members/plans";
+import { useMembersOn } from "@/lib/members/client";
 import { NO_LOOP, wins, type Loop } from "@/lib/skills";
 import { plain, speak } from "@/lib/speech/device";
 import { usePath } from "@/lib/usePath";
@@ -32,6 +32,7 @@ function Used() {
 
 export function MeView() {
   const s = usePath();
+  const membersOn = useMembersOn();
   const profile = useProfile();
   const phrases = useKey<SavedPhrase[]>("bp_phrases", []) ?? [];
   const [sure, setSure] = useState(false);
@@ -72,7 +73,7 @@ export function MeView() {
         <NoteCard />
         <Card>
           <h2 className="mb-1 text-[1.7rem]">Your data</h2>
-          <p className="mb-4 text-[0.92rem] text-ink-muted">{MEMBERS_ON ? "Your lessons and answers are kept on this device only. Erasing them doesn’t touch your membership." : "Kept on this device only. Nothing is sent anywhere."}</p>
+          <p className="mb-4 text-[0.92rem] text-ink-muted">{membersOn ? "Your lessons and answers are kept on this device only. Erasing them doesn’t touch your membership." : "Kept on this device only. Nothing is sent anywhere."}</p>
           {sure ? (
             <div className="grid grid-cols-2 gap-2">
               <button type="button" onClick={() => { eraseAll(); location.reload(); }} className={buttonClass("secondary", "!text-danger")}>Erase it all</button>

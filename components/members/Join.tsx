@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "rea
 import { Check } from "lucide-react";
 import { Brand } from "@/components/brand/Mark";
 import { buttonClass } from "@/components/ui/Button";
-import { check, checkout, day, go, MembersError, offer, openNow, plans, said, sendCode, signOut, tester, useMember, verify, type Offer, type Saved } from "@/lib/members/client";
+import { check, checkout, day, go, MembersError, offer, openNow, plans, said, sendCode, setTry, signOut, tester, useMember, useMembersOn, verify, type Offer, type Saved } from "@/lib/members/client";
 import { CONSENT, less, money, PLANS, SELLER, SUPPORT, TRIAL_DAYS, type Plan, type Prices } from "@/lib/members/plans";
 
 const BOX = "w-full rounded-control border border-line bg-surface px-4 py-3 text-[1.05rem] text-ink placeholder:text-ink-muted";
@@ -17,10 +17,11 @@ const safe = (x: string | null) => (x && /^\/[a-z][\w./-]*$/i.test(x) && !x.star
 
 /** Sign in, choose a plan, pay at Stripe, come back. One thing at a time. */
 export function Join() {
-  const s = useMember();
+  const s = useMember(), on = useMembersOn();
   const [q, setQ] = useState<{ to: string; paid: boolean; back: boolean; signIn: boolean } | null>(null);
   useEffect(() => {
     const p = new URLSearchParams(location.search);
+    setTry(p.get("try"));
     let to = safe(p.get("to"));
     try {
       if (to) sessionStorage.setItem(TO, to);
@@ -35,6 +36,7 @@ export function Join() {
         <Link href="/today" aria-label="Uprooters Club, Today"><Brand size={30} /></Link>
       </div>
       {!q || s === undefined ? <div className="min-h-[50dvh]" aria-busy="true" />
+        : !on ? <div><h1 className="mb-4 text-[2.8rem]">Not open yet</h1><p className="mb-8 text-[1.05rem] text-ink-muted">Membership is on its way. Until then, everything is open.</p><Link href="/today" className={buttonClass("primary", "w-full")}>Go to Today</Link></div>
         : !s ? <SignIn signIn={q.signIn} paid={q.paid} />
         : s.member.open && openNow(s, s.at) ? <Ready to={q.to} s={s} />
         : q.paid ? <Paid />

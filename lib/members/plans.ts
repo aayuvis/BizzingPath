@@ -42,3 +42,5 @@ export interface Member {
 
 /** Set at build time. Unset, the app has no login, no lock and no price. */
 export const MEMBERS_ON = !!process.env.NEXT_PUBLIC_MEMBERS_URL;
+/** Built for a private try: members show only on a device that opened /join/?try=1. Everyone else sees the app as it was. */
+export const TRIAL_RUN = MEMBERS_ON && process.env.NEXT_PUBLIC_MEMBERS_TRIAL === "1";

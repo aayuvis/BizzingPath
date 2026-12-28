@@ -39,8 +39,8 @@ Do it all in Stripe's **test mode** first (step 7), then once more with the live
 
 5. **Stripe webhook.** *Developers → Webhooks → Add endpoint*: the Worker's address followed by `/stripe`. Events: `checkout.session.completed`, `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`, `invoice.paid`, `invoice.payment_failed`. Copy its signing secret into step 4.
 6. **Stripe settings.** *Settings → Billing → Subscriptions and emails*: turn on the email before a free trial ends, the email before a renewal, failed-card emails, and receipts. Failed payments: try again for up to 1 week, then **cancel the subscription**. (Card rules and California's renewal law ask for these notices.) *Settings → Business*: name Uprooters Club, support email, links to `/terms/` and `/privacy/`.
-7. **Try it.** Build with `NEXT_PUBLIC_MEMBERS_URL=<the Worker's address>`. With test keys, card `4242 4242 4242 4242`: join, look at Me, cancel, delete, use both codes.
-8. **Go live.** Change to the live `STRIPE_SECRET_KEY`, add the webhook again in live mode with its new secret, then publish the site with `NEXT_PUBLIC_MEMBERS_URL` set.
+7. **Try it.** `deploy.sh` builds with members hidden: they show only on a device that opened `/join/?try=1` (`?try=0` hides them again). With test keys, card `4242 4242 4242 4242`: join, look at Me, cancel, delete, use both codes.
+8. **Go live.** Empty the three member tables and *Authentication → Users* in Supabase first, or people who paid with a pretend card keep their access. Set `NEXT_PUBLIC_MEMBERS_TRIAL` to 0 in `deploy.sh`. Change to the live `STRIPE_SECRET_KEY`, add the webhook again in live mode with its new secret, then publish the site with `NEXT_PUBLIC_MEMBERS_URL` set.
 
 Before step 8: a lawyer reads `lib/members/legal.ts` (points marked CHECK), and an accountant says whether to charge sales tax (nothing is added today).
 
