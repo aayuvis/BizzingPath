@@ -103,7 +103,7 @@ test("a wrong answer is explained, never scolded, and cannot be changed", async 
   await expect(page.locator("main")).not.toContainText(/\bwrong\b/i);
 });
 
-test("a challenge logged Done moves the map; time in the app does not", async ({ page }) => {
+test("a finished lesson moves the map; time in the app does not, and neither does saying so", async ({ page }) => {
   await page.goto("/me");
   await page.evaluate(() => {
     const now = Date.now();
@@ -114,10 +114,10 @@ test("a challenge logged Done moves the map; time in the app does not", async ({
   });
   await page.reload();
   const map = page.getByRole("img", { name: /Presence map/ });
-  await expect(map).toHaveAccessibleName(/Clarity: started at 50, now 55/);
+  await expect(map).toHaveAccessibleName(/Clarity: started at 50, now 60/);
   await page.evaluate(() => localStorage.setItem("bp_activity", JSON.stringify({ [Math.floor(Date.now() / 864e5)]: 99999 })));
   await page.reload();
-  await expect(map).toHaveAccessibleName(/Clarity: started at 50, now 55/);
+  await expect(map).toHaveAccessibleName(/Clarity: started at 50, now 60/);
   await page.goto("/daily");
   await expect(page.locator("section[data-now]")).toBeVisible();
   await page.evaluate(() => { const l = JSON.parse(localStorage.bp_feed); for (const d of Object.values(l.days) as { at: number }[]) d.at = 12; localStorage.bp_feed = JSON.stringify(l); });
@@ -126,7 +126,7 @@ test("a challenge logged Done moves the map; time in the app does not", async ({
   await page.getByRole("button", { name: "Did it" }).click();
   await expect(page.getByRole("heading", { name: "How were the cards?" })).toBeVisible();
   await page.goto("/me");
-  await expect(map).toHaveAccessibleName(/Clarity: started at 50, now 58/);
+  await expect(map).toHaveAccessibleName(/Clarity: started at 50, now 60/);
 });
 
 test("a rehearsal: they speak, you answer, you tick what you covered", async ({ page }) => {

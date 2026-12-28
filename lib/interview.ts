@@ -38,7 +38,7 @@ export interface Interview {
   how?: "well" | "mixed"; hear?: number; nudged?: number; end?: "next" | "offer" | "no";
 }
 export const fresh = (due: number | null, was?: Interview | null): Interview => ({ due, done: was?.done.includes("stories") ? ["stories"] : [], said: was?.said ?? {}, past: was?.past ?? [] });
-/** It happened, so it is a rep, however it went. */
+/** The day it happened, however it went. */
 export const went = (p: Interview, how: "well" | "mixed", today: number): Interview => ({ ...p, how, past: [...(p.past ?? []), p.due ?? today].slice(-40) });
 
 export type Phase = "prep" | "how" | "thanks" | "wait" | "heard" | "end";

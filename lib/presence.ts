@@ -1,8 +1,7 @@
 /**
  * The Presence Map: where you started, where you are now. Pure.
  * Start is an ESTIMATE from onboarding taps, and the screen says so. Now only moves
- * on evidence: a lesson finished, its questions, a challenge logged done, a checkpoint
- * rated higher later, and, a little, its videos seen to the end. Time in the app moves nothing.
+ * on evidence: a lesson finished, its questions, and, a little, its videos seen to the end. Time in the app moves nothing.
  * The full check (lib/check.ts) replaces the estimate and uses the same evidence from that day on.
  */
 import { AXES, ISSUES, type AxisId } from "./onboarding/config";
@@ -37,9 +36,11 @@ export function startShape(a: Answers): Shape {
   return out;
 }
 
-/** Reading gets you half way; the rest is real use. Watching alone never passes a fifth. */
-export const itemScore = (e?: Evidence) =>
-  e ? Math.min(1, (e.learned ? 0.4 + 0.1 * e.quiz + (e.applied ? 0.3 : 0) + (e.proved ? 0.2 : 0) : 0) + Math.min(0.2, 0.1 * (e.seen ?? 0)) + (e.used ? 0.2 : 0)) : 0;
+/**
+ * Finishing a lesson is half; its questions are the other half. Watching alone never passes a fifth.
+ * Only what the app saw for itself: "I did it at work" is a tap nobody can check, so it moves no score (the owner, 28 Dec 2026).
+ */
+export const itemScore = (e?: Evidence) => (e ? Math.min(1, (e.learned ? 0.5 + 0.5 * e.quiz : 0) + Math.min(0.2, 0.1 * (e.seen ?? 0))) : 0);
 
 /** What the device remembers of the work done, with the day of each. */
 export interface Records {

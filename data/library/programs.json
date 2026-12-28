@@ -1,13 +1,24 @@
 {
   "programs": [
-    { "id": "ready", "title": "Interview ready", "cover": "2.5", "line": "From “no interview yet” to the offer. Find the job, tell it well, and don’t say yes too fast.",
+    { "id": "ready", "level": "Career", "title": "Interview ready", "cover": "2.5", "line": "From “no interview yet” to the offer. Find the job, tell it well, and don’t say yes too fast.",
       "sessions": ["jobs:profile", "jobs:search", "jobs:person", "jobs:head", "jobs:apply", "2.3", "interview:stories", "interview:aloud", "interview:push", "2.5"] },
-    { "id": "speak", "title": "Speak up in meetings", "cover": "1.5", "line": "You had the answer. Somebody else said it, eight minutes later. This is about those eight minutes.",
+    { "id": "speak", "level": "Contributor", "title": "Speak up in meetings", "cover": "1.5", "line": "You had the answer. Somebody else said it, eight minutes later. This is about those eight minutes.",
       "sessions": ["0.6", "v:toon-interrupt", "1.1", "v:answer-first", "1.5", "v:boss-in-your-head", "1.4", "v:credit-stolen-politely", "1.10"] },
-    { "id": "no", "title": "Say no and push back", "cover": "1.4", "line": "For everyone who said “I’ll try” and meant no. Say it kindly, say it early, and give them a date.",
+    { "id": "no", "level": "Contributor", "title": "Say no and push back", "cover": "1.4", "line": "For everyone who said “I’ll try” and meant no. Say it kindly, say it early, and give them a date.",
       "sessions": ["0.3", "v:ill-try", "v:toon-cleanno", "0.4", "v:yes-that-cost-a-million", "1.4", "v:correcting-a-senior", "1.7", "v:that-is-wrong"] },
-    { "id": "promoted", "title": "Get promoted", "cover": "2.1", "line": "The decision is made in a room you’re not in. So who says your name there, and what do they say?",
+    { "id": "promoted", "level": "Career", "title": "Get promoted", "cover": "2.1", "line": "The decision is made in a room you’re not in. So who says your name there, and what do they say?",
       "sessions": ["v:how-promotions-get-decided", "2.7", "2.1", "v:performance-image-exposure", "2.4", "v:brag-file", "2.2", "v:mentor-sponsor-coach", "v:self-review", "2.5"] }
   ],
-  "after": ["ai", "calls", "life", "moved", "grew"]
+  "after": [
+    { "id": "ai", "level": "Any level" },
+    { "id": "calls", "level": "Manager" },
+    { "id": "life", "level": "Any level" },
+    { "id": "moved", "level": "Any level" },
+    { "id": "grew", "level": "Career" }
+  ],
+  "shelves": [
+    { "title": "Get the job, get ahead", "programs": ["ready", "promoted", "ai"] },
+    { "title": "Hold your own", "programs": ["speak", "no", "calls"] },
+    { "title": "The rest of your life", "programs": ["life", "moved", "grew"] }
+  ]
 }

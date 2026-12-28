@@ -1,0 +1,8 @@
+{
+  "clarity": { "photo": "1.1", "what": "People get your point the first time.", "moves": ["Start with the answer. The reasons come after.", "End every email with what you need, and by when.", "Before you send it, cut it in half."] },
+  "voice": { "photo": "1.5", "what": "You say it in the room, not in the parking lot after.", "moves": ["Speak in the first ten minutes. It gets harder every minute after that.", "Cut off? Say “let me finish the thought”, and finish it.", "Bring one question to every meeting, and ask it."] },
+  "ownership": { "photo": "1.2", "what": "When you have it, nobody has to check.", "moves": ["Tell them it’s late before they ask.", "Bring the problem with one way to fix it.", "Say “I’ll have it by Friday”. Never “I’ll try”."] },
+  "tone": { "photo": "0.4", "what": "You can be direct, and they still want to work with you.", "moves": ["Say what works first. Then say the hard part plainly.", "Talk about the work, never the person.", "Angry? Write it tonight. Read it tomorrow. Then decide."] },
+  "visibility": { "photo": "2.1", "what": "The people who decide know what you did.", "moves": ["Every Friday, write down one result with a number in it.", "Say “I” for your part and “we” for the team’s.", "Send your boss three lines a week: done, next, stuck."] },
+  "career": { "photo": "2.7", "what": "You ask for the next job. You don’t wait for it.", "moves": ["Ask your boss: “What would I need to show you?”", "Find one person two levels up who knows your work.", "Know your number before anyone asks for it."] }
+}

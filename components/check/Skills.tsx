@@ -95,7 +95,7 @@ export function Skills({ videos }: { videos: VideoCard[] }) {
             <li className="flex justify-between py-2"><span>Next one</span><span className="font-semibold">{isDue(log, now) ? "Ready now" : dayOf(due)}</span></li>
           </ul>
           {isDue(log, now) ? <Link href="/check" className={buttonClass("primary", "w-full")}>Take it again</Link> : canFix(log, now) ? <Link href="/check" className={buttonClass("secondary", "w-full")}>Fix an answer</Link> : null}
-          <p className="mt-4 text-[0.92rem] text-ink-muted">Between checks, finished lessons move your rating, and using them at work moves it more. Videos add a little. Your next check resets it to what really happens.</p>
+          <p className="mt-4 text-[0.92rem] text-ink-muted">Between checks, finished lessons and right answers move your rating. Videos add a little. Your next check resets it to what really happens.</p>
         </Card>
       </div>
       <section aria-label="Every skill" className="flex min-w-0 flex-col gap-3">

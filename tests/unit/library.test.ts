@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { loadPack } from "../../lib/content/load";
 import { LENSES } from "../../lib/content/schemas";
-import { countIn, doneIn, LISTED, nextSession, pickFor, programById, programFor, PROGRAMS, search, sessionOf, upNext } from "../../lib/library";
+import { countIn, doneIn, LISTED, minutesIn, nextSession, pickFor, programById, programFor, PROGRAMS, search, sessionOf, time, upNext } from "../../lib/library";
 import { titles } from "../../lib/library-titles";
 import { ALL_ITEMS } from "../../lib/onboarding/config";
 import { doNext, drop, fromJourneys, NO_PLAN, saveLater, whereIs, type Plan } from "../../lib/plan";
@@ -24,6 +24,17 @@ describe("the Library", () => {
       expect(existsSync(`public/art/scene-${p.cover}.webp`), p.id).toBe(true);
       for (const r of p.sessions) expect(sessionOf(r, "US"), `${p.id}: ${r}`).not.toBeNull();
     }
+  });
+  it("every card says how long and for whom: minutes from its own rows, a level no lower than its highest lesson", () => {
+    const names = ["Landing", "Contributor", "Career", "Manager", "Executive"];
+    for (const p of PROGRAMS) {
+      for (const r of p.sessions) expect(LISTED[r].min, `${p.id}: ${r}`).toBeGreaterThan(0);
+      expect(minutesIn(p)).toBe(p.sessions.reduce((n, r) => n + sessionOf(r, "US")!.min!, 0));
+      expect(["Any level", ...names]).toContain(p.level);
+      const own = p.sessions.filter((r) => /^\d\./.test(r)).map((r) => Number(r[0]));
+      if (own.length) expect(p.level, p.id).toBe(names[Math.max(...own)]);
+    }
+    expect([time(45), time(60), time(140)]).toEqual(["45 min", "1 hr", "2 hr 20 min"]);
   });
   it("everything listed opens, from every country, and has its picture", () => {
     for (const r of Object.keys(LISTED)) for (const lens of LENSES) {

@@ -6,9 +6,9 @@ import { Check } from "lucide-react";
 import { buttonClass } from "@/components/ui/Button";
 import { asset } from "@/lib/base";
 import { savePlan } from "@/lib/lesson/state";
-import { countIn, nextSession, programById, sessionOf, type Program } from "@/lib/library";
+import { countIn, minutesIn, nextSession, programById, sessionOf, time, type Program } from "@/lib/library";
 import { drop, programRef, whereIs } from "@/lib/plan";
-import { Row, Save } from "./bits";
+import { Row } from "./bits";
 import { useLibrary } from "./useLibrary";
 
 export function ProgramView({ program: p }: { program: Program }) {
@@ -21,11 +21,11 @@ export function ProgramView({ program: p }: { program: Program }) {
   const wide = "min-h-14 w-full";
   return (
     <div className="lg:grid lg:grid-cols-[1fr_1.2fr] lg:items-start lg:gap-6">
-      <section className="relative isolate mb-5 flex min-h-[560px] flex-col justify-end overflow-hidden rounded-[26px] bg-surface p-6 lg:sticky lg:top-6 lg:min-h-[600px]">
+      <section className="relative isolate mb-5 flex min-h-[530px] flex-col justify-end overflow-hidden rounded-[26px] bg-surface p-6 lg:sticky lg:top-6 lg:min-h-[600px]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={asset(`/art/scene-${p.cover}.webp`)} alt="" className="absolute inset-x-0 top-0 -z-10 h-[78%] w-full object-cover object-[50%_10%] lg:h-full" />
         <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-bg via-bg/70 via-45% to-transparent" />
-        <p className="tag mb-2 text-accent">{over ? `All ${n} done` : n ? `${n} of ${p.sessions.length} done` : `${p.sessions.length} sessions`}</p>
+        <p className="tag mb-2 text-accent">{over ? `All ${n} done` : n ? `${n} of ${p.sessions.length} done` : `${p.sessions.length} sessions`} · {time(minutesIn(p))} · {p.level}</p>
         <h1 className="text-[2.8rem] !leading-[0.92] lg:text-[3.4rem]">{p.title}</h1>
         <p className="mb-5 mt-3 text-[1.05rem]">{p.line}</p>
         <div className="flex flex-col gap-2.5">
@@ -49,7 +49,7 @@ export function ProgramView({ program: p }: { program: Program }) {
         <p role="status" className="mt-3 font-semibold empty:hidden">{said}</p>
       </section>
       <ol className="space-y-2">
-        {p.sessions.map((r) => { const s = sessionOf(r, l.lens)!; return <li key={r}><Row s={s} done={l.done(r)} now={at === "on" && r === nxt}><Save s={s} /></Row></li>; })}
+        {p.sessions.map((r) => { const s = sessionOf(r, l.lens)!; return <li key={r}><Row s={s} done={l.done(r)} now={at === "on" && r === nxt} /></li>; })}
       </ol>
     </div>
   );

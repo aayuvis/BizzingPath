@@ -44,7 +44,7 @@ describe("the full check", () => {
     const at = (t: number): Records => ({ ...none, lessons: { "IN-L1-1.1": { completedAt: t, quizRight: 3, quizTotal: 3 } } });
     const up = (l: CheckLog, r: Records) => go(l, r).subs!.find((s) => s.sub.id === "answer")!.up;
     expect(up(log({ at: T, a: middle }), at(T - DAY))).toBe(0);
-    expect(up(log({ at: T, a: middle }), at(T + DAY))).toBeCloseTo(12.5); // half of one of its two lessons, of the 50 left
+    expect(up(log({ at: T, a: middle }), at(T + DAY))).toBeCloseTo(25); // one of its two lessons, of the 50 left
     expect(up(log({ at: T, a: middle }, { at: T + 30 * DAY, a: middle }), at(T + DAY))).toBe(0);
     const two = go(log({ at: T, a: middle }, { at: T + 30 * DAY, a: best }));
     expect([overall(two.start), overall(two.now)]).toEqual([50, 100]);
@@ -94,7 +94,7 @@ describe("videos", () => {
     expect(itemScore({ learned: true, quiz: 1, applied: true, proved: true, seen: 9, used: true })).toBe(1);
     expect(evidenceSince({ ...none, watched: ["answer-first"], used: { "answer-first": { at: T } } }, T)["1.1"]).toBeUndefined();
     const at = { ...none, watched: ["answer-first"], used: { "answer-first": { at: T, said: "used" } } };
-    expect(itemScore(evidenceSince(at, 0)["1.1"])).toBeCloseTo(0.3);
+    expect(itemScore(evidenceSince(at, 0)["1.1"])).toBeCloseTo(0.1); // "I used it" is a tap nobody can check
   });
   it("someone who starts at the top of a checkpoint can still prove it", () => {
     const c = (rating: number, first?: number) => evidenceSince({ ...none, checks: { "IN-L1-1.1": { rating, of: 4, askedAt: T, first } } }, 0)["1.1"]?.proved ?? false;

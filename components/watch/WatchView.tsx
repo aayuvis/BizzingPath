@@ -9,8 +9,8 @@ import type { FilmData, FilmInfo } from "./Film";
 import type { LessonOf } from "./Toon";
 import { Watch } from "./Watch";
 import { NextStrip, Save } from "@/components/library/bits";
-import { LIBRARY } from "@/components/library/nav";
-import { SubNav } from "@/components/shell/SubNav";
+import Link from "next/link";
+import { ChevronLeft } from "lucide-react";
 
 /** Depth, people and the world, for films that move (Stage). */
 const map = (k: string) => asset(`/watch/map/${k.includes(".") ? k : `${k}.webp`}`);
@@ -27,5 +27,5 @@ export function WatchView({ films, toons, packs }: { films: FilmInfo[]; toons: T
     const hit = lens && LINKED[video]?.map((i) => packs[lens][i]).find(Boolean);
     return hit ? { href: `/lesson/${hit[0]}`, title: hit[1] } : undefined;
   };
-  return <Watch top={<SubNav label="Library" items={LIBRARY} at="/watch" />} below={<NextStrip className="mx-5 mb-4 max-w-[640px] lg:mx-14" />} save={(v) => <Save s={{ ref: `v:${v.id}`, title: v.title }} />} films={films} toons={toons} load={loadFilm} src={srcOf(films)} poster={Object.fromEntries(films.map((f) => [f.id, f.poster!]))} seen={seen} onSeen={markWatched} seenToons={seenToons} onToon={markToon} lesson={lesson} />;
+  return <Watch top={<Link href="/library" className="inline-flex min-h-11 items-center gap-1 rounded-control bg-bg/70 pl-2 pr-4 font-bold"><ChevronLeft size={19} aria-hidden />Library</Link>} below={<NextStrip className="mx-5 mb-4 max-w-[640px] lg:mx-14" />} save={(v) => <Save s={{ ref: `v:${v.id}`, title: v.title }} />} films={films} toons={toons} load={loadFilm} src={srcOf(films)} poster={Object.fromEntries(films.map((f) => [f.id, f.poster!]))} seen={seen} onSeen={markWatched} seenToons={seenToons} onToon={markToon} lesson={lesson} />;
 }

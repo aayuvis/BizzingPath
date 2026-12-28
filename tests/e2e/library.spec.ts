@@ -6,6 +6,7 @@ test.beforeEach(async ({ context }) => { await context.addInitScript(() => local
 test("a program goes on Today by one tap, gives its place to another, and comes back from the list", async ({ page }) => {
   await page.goto("/library");
   await fits(page);
+  await expect(page.getByRole("link", { name: /Say no and push back/ })).toContainText(/\d+ min.*Contributor/s);
   await page.getByRole("link", { name: /Say no and push back/ }).click();
   await page.waitForURL(/\/journeys\/no/);
   await page.getByRole("button", { name: "Do next" }).click();
@@ -26,17 +27,20 @@ test("a program goes on Today by one tap, gives its place to another, and comes 
   await list.getByRole("button", { name: "Do next: Say no and push back" }).click();
   await expect(page.getByRole("region", { name: "On now" })).toContainText("Say no and push back");
   await expect(list).toContainText("Working next to AI");
-  await list.getByRole("button", { name: /Take off your list/ }).click();
+  await list.getByRole("button", { name: "Save for later: Working next to AI" }).click();
   await expect(list).toHaveCount(0);
 });
 
 test("one lesson: found by a word, saved, done next, and it leaves the list when it's finished", async ({ page }) => {
   await page.goto("/library");
+  await page.getByRole("button", { name: "Search" }).click();
   await page.getByRole("searchbox", { name: "Search the Library" }).fill("negotiate");
-  await page.getByRole("button", { name: "Save for later: Ask, and negotiate" }).click();
-  await expect(page.getByRole("button", { name: "Save for later: Ask, and negotiate" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("link", { name: /Ask, and negotiate/ })).toBeVisible();
   await fits(page);
-  await page.getByRole("searchbox").fill("");
+  await page.getByRole("button", { name: "Close search" }).click();
+  const mark = page.getByRole("region", { name: "Career" }).getByRole("button", { name: "Save for later: Ask, and negotiate" });
+  await mark.click();
+  await expect(mark).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("button", { name: "Do next: Ask, and negotiate" }).click();
   await expect(page.getByText("On Today")).toBeVisible();
   await fits(page);
@@ -65,20 +69,19 @@ test("Interview ready walks through the job steps, and each one leads to the nex
   await expect(page.getByRole("heading", { level: 1, name: "Build three stories" })).toBeVisible();
 });
 
-test("lessons by skill, and videos, one tap away; a video is saved from its row", async ({ page }) => {
+test("shelves by skill, the lowest first; a video is saved from its poster", async ({ page }) => {
   await page.goto("/library");
-  const tabs = page.getByRole("navigation", { name: "Library" });
-  await tabs.getByRole("link", { name: "Lessons" }).click();
-  await page.waitForURL(/\/library\/lessons/);
-  await page.getByRole("button", { name: "Career" }).click();
-  await expect(page.getByRole("link", { name: /Win a sponsor/ })).toBeVisible();
-  await fits(page);
-  await tabs.getByRole("link", { name: "Videos" }).click();
+  await page.evaluate(() => { const d = Math.floor(Date.now() / 864e5); localStorage.bp_answers = JSON.stringify(Object.fromEntries([1, 2, 3, 4].map((n) => [`quiz:IN-L1-1.6-q${n}`, [d - 1, 0]]))); localStorage.bp_check = ""; });
+  await page.reload();
+  const shelf = page.getByRole("region", { name: "Visibility" });
+  await shelf.getByRole("button", { name: /Save for later/ }).first().click();
+  await expect(page.getByRole("region", { name: "Your list" }).getByRole("listitem")).toHaveCount(1);
+  await page.getByRole("link", { name: "See all videos" }).click();
   await page.waitForURL(/\/watch/);
   await expect(page.getByRole("navigation", { name: "Main" }).locator("visible=true").getByRole("link", { name: "Library" })).toHaveAttribute("aria-current", "page");
   await page.getByRole("button", { name: "Save for later: The Brag File" }).click();
   await fits(page);
-  await tabs.getByRole("link", { name: "Programs" }).click();
+  await page.getByRole("main").getByRole("link", { name: "Library" }).click();
   await expect(page.getByRole("region", { name: "Your list" })).toContainText("The Brag File");
 });
 

@@ -6,7 +6,7 @@ const tap = (page: Page, name: string | RegExp) => page.getByRole("button", { na
 const kept = (page: Page, k: string) => page.evaluate((x) => JSON.parse(localStorage.getItem(x) ?? "null"), k);
 const start = (page: Page) => page.addInitScript(() => { localStorage.setItem("bp_skip", "1"); });
 
-test("An interview on Thursday: five steps, then the thank-you, the silence and the rep", async ({ page }) => {
+test("An interview on Thursday: five steps, then the thank-you, and the silence", async ({ page }) => {
   test.setTimeout(60_000);
   const bad: string[] = [];
   page.on("pageerror", (e) => bad.push(e.message));
@@ -71,7 +71,6 @@ test("An interview on Thursday: five steps, then the thank-you, the silence and 
   await tap(page, "They didn’t say");
   await expect(page.getByRole("heading", { name: "Now you wait" })).toBeVisible();
   await page.goto("/today");
-  await expect(page.getByRole("link", { name: /1 of 3 reps this week/ })).toBeVisible(); // it counts, however it went
   await expect(page.getByRole("link", { name: /Waiting to hear/ })).toHaveCount(0);
 
   await page.clock.setSystemTime(new Date("2027-01-15T09:00:00"));
@@ -98,24 +97,4 @@ test("without a microphone the clock still runs", async ({ page }) => {
   await tap(page, "I’m finished");
   await expect(page.getByText("What they were really asking", { exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Hear yourself" })).toHaveCount(0);
-});
-
-test("the big number: two taps make a rep, it can be taken back, and the skills are behind it", async ({ page }) => {
-  await start(page);
-  await page.goto("/today");
-  await expect(page.getByRole("link", { name: /0 of 3 reps this week/ })).toBeVisible();
-  for (const what of ["Said no", "Followed up", "Said what I did"]) {
-    await page.getByRole("button", { name: "I did one" }).click();
-    await tap(page, what);
-  }
-  const big = page.getByRole("link", { name: /3 of 3 reps this week/ });
-  await expect(big).toBeVisible();
-  await expect(big.getByText(/Goal met/)).toBeVisible();
-  await noSideways(page);
-  await big.click();
-  await expect(page.getByRole("heading", { name: "Your six skills" })).toBeVisible();
-  await noSideways(page);
-  await tap(page, /Remove: Said no/);
-  await page.goto("/today");
-  await expect(page.getByRole("link", { name: /2 of 3 reps this week/ })).toBeVisible();
 });

@@ -60,7 +60,7 @@ test("a lesson and a video after the check move the rating; time alone does not"
   await expect(bar).toHaveAccessibleName(/^Answer first: 53 of 100, first check 50$/);
   await page.evaluate(() => localStorage.setItem("bp_lessons", JSON.stringify({ "IN-L1-1.1": { step: 0, steps: 1, answers: {}, done: true, completedAt: Date.now(), quizRight: 3, quizTotal: 3 } })));
   await page.reload();
-  await expect(bar).toHaveAccessibleName(/^Answer first: 65 of 100/);
+  await expect(bar).toHaveAccessibleName(/^Answer first: 75 of 100/);
 });
 
 test("thirty days on, Today asks once, quietly, and the new check sits beside the first", async ({ page }) => {

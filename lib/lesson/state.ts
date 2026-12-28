@@ -16,7 +16,7 @@
  *   bp_moments     Coach: which moment is coming, the taps, the day to ask, how it went (never a word typed)
  *   bp_interview   the interview plan: the day, steps done, seconds spoken, how it went (never a recording or a word typed)
  *   bp_jobs        finding the job (lib/jobs.ts): which steps are done. The job and the area they type are never kept
- *   bp_reps        hard things done at work, tapped by hand: the day and the kind
+ *   bp_reps        not used any more (taps nobody could check); still listed so clearing the device clears it
  *   bp_watched     films seen to the end
  *   bp_used        films seen: when, and whether the line was used at work (a tap)
  *   bp_toons       the short funny ones seen to the end, and when
@@ -24,6 +24,7 @@
  *   bp_accent      accent coach: words said well, ear-drill bests (never a recording)
  *   bp_coach       rehearsal coach: the pilot code, if turned on (never a recording, transcript or score)
  *   bp_dress       Dress Sharp: the best "Read the room" score
+ *   bp_ring        the last day something was finished: half of the ring on Today
  *   bp_plan        the Library (lib/plan.ts): the program that is on, the one thing first, the list for later
  *   bp_journeys    before the Library: the journeys someone added. Still read when there is no bp_plan
  *   bp_tools       what someone typed into a tool. Their own notes: on this device only, never in the
@@ -37,13 +38,12 @@ import type { Entry } from "../coach/moments";
 import type { HuntLog } from "@/lib/jobs";
 import type { Interview } from "../interview";
 import { drop, fromJourneys, NO_PLAN, type Plan } from "../plan";
-import type { Tap } from "../reps";
 import { answer, NO_LOOP, type Answers, type Loop } from "../skills";
 import { dayNumber } from "../today";
 import { EMPTY_CHECK, type CheckLog } from "../check";
 
 const EVT = "bp-store";
-export const KEYS = ["bp_lens", "bp_at", "bp_lessons", "bp_phrases", "bp_challenges", "bp_checkpoints", "bp_drills", "bp_hooks", "bp_activity", "bp_profile", "bp_skip", "bp_heard", "bp_daily", "bp_feed", "bp_ref", "bp_speak", "bp_clips", "bp_replies", "bp_answers", "bp_loop", "bp_moments", "bp_watched", "bp_used", "bp_toons", "bp_check", "bp_accent", "bp_coach", "bp_dress", "bp_journeys", "bp_interview", "bp_reps", "bp_jobs", "bp_plan"] as const;
+export const KEYS = ["bp_lens", "bp_at", "bp_lessons", "bp_phrases", "bp_challenges", "bp_checkpoints", "bp_drills", "bp_hooks", "bp_activity", "bp_profile", "bp_skip", "bp_heard", "bp_daily", "bp_feed", "bp_ref", "bp_speak", "bp_clips", "bp_replies", "bp_answers", "bp_loop", "bp_moments", "bp_watched", "bp_used", "bp_toons", "bp_check", "bp_accent", "bp_coach", "bp_dress", "bp_journeys", "bp_interview", "bp_reps", "bp_jobs", "bp_plan", "bp_ring"] as const;
 
 const raw = (k: string) => {
   try {
@@ -148,10 +148,8 @@ export const markToon = (id: string) => { finished(`v:${id}`); const all = read<
 /** Coach, "Coming up" (lib/coach/moments.ts): taps and days only. */
 export const saveMoments = (f: (l: Entry[]) => Entry[]) => write("bp_moments", f(read<Entry[]>("bp_moments", [])));
 /** The interview plan (lib/interview.ts); null puts it away. */
-export const saveInterview = (f: (p: Interview | null) => Interview | null) => write("bp_interview", f(read<Interview | null>("bp_interview", null)));
-/** Reps tapped by hand (lib/reps.ts). */
-export const saveHunt = (f: (l: HuntLog) => HuntLog) => write("bp_jobs", f(read<HuntLog>("bp_jobs", [])));
-export const saveReps = (f: (l: Tap[]) => Tap[]) => write("bp_reps", f(read<Tap[]>("bp_reps", [])).slice(-400));
+export const saveInterview = (f: (p: Interview | null) => Interview | null) => { const was = read<Interview | null>("bp_interview", null), now = f(was); if ((now?.done.length ?? 0) > (was?.done.length ?? 0)) ringToday(); write("bp_interview", now); };
+export const saveHunt = (f: (l: HuntLog) => HuntLog) => { const was = read<HuntLog>("bp_jobs", []), now = f(was); if (now.length > was.length) ringToday(); write("bp_jobs", now); };
 /** The full check (lib/check.ts). */
 export const saveCheck = (f: (l: CheckLog) => CheckLog) => write("bp_check", f(read<CheckLog>("bp_check", EMPTY_CHECK)));
 /** Films seen, and when. `said`: an earlier version asked whether the line was used; those answers still count. */
@@ -263,7 +261,8 @@ export function exportCode(): string {
 const plan = (): Plan => read<Plan | null>("bp_plan", null) ?? fromJourneys(read<string[]>("bp_journeys", []));
 export const savePlan = (f: (p: Plan) => Plan) => { const was = plan(), now = f(was); if (now !== was) write("bp_plan", now); };
 /** A single thing done leaves the list by itself. */
-function finished(ref: string) { savePlan((p) => drop(p, ref)); }
+function finished(ref: string) { savePlan((p) => drop(p, ref)); ringToday(); }
+const ringToday = () => write("bp_ring", dayNumber());
 /** Null until the device is read. */
 export function usePlan(): Plan | null {
   const p = useKey<Plan | false>("bp_plan", false), old = useKey<string[]>("bp_journeys", []);

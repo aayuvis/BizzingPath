@@ -3,19 +3,34 @@ import RAW from "@/data/library/programs.json";
 import TITLES from "@/data/library/titles.json";
 import type { Lens } from "./content/schemas";
 import { isJourney, journeyPackId, JOURNEYS } from "./journeys";
-import type { AxisId } from "./onboarding/config";
+import { AXES, type AxisId } from "./onboarding/config";
 import type { Plan } from "./plan";
+import { LINKED } from "./watch";
 
-export interface Program { id: string; title: string; line: string; /** the lesson whose picture it wears */ cover: string; sessions: string[] }
+export interface Program { id: string; title: string; line: string; /** the lesson whose picture it wears */ cover: string; /** who it is for, on the app's own ladder (or "Any level") */ level: string; sessions: string[] }
 export const PROGRAMS: Program[] = [
   ...RAW.programs,
-  ...RAW.after.map((id) => { const { lessons, ...j } = JOURNEYS.journeys.find((x) => x.id === id)!; return { ...j, sessions: lessons }; }),
+  ...RAW.after.map(({ id, level }) => { const { lessons, ...j } = JOURNEYS.journeys.find((x) => x.id === id)!; return { ...j, level, sessions: lessons }; }),
 ];
 export const programById = (id: string | null) => PROGRAMS.find((p) => p.id === id);
+
+/** Programs by what someone came for. */
+export const SHELVES = RAW.shelves.map((s) => ({ title: s.title, programs: s.programs.map((id) => programById(id)!) }));
 
 /** What a card needs to say. scripts/emit-paths.ts writes it from the lessons, the films and the steps. */
 export interface Title { t: string; /** its picture, under public/ */ img: string; min?: number; /** where a country's lesson has its own title */ by?: Partial<Record<Lens, string>> }
 export const LISTED = TITLES as Record<string, Title>;
+
+/** The one-minute funny ones. */
+export const SHORTS = Object.keys(LISTED).filter((r) => r.startsWith("v:toon-"));
+/** A skill's shelf: its lessons in the order of their plan, each followed by the first film about it; what is done goes last. */
+export function forSkill(id: AxisId, order: readonly string[], open: readonly string[], done: (ref: string) => boolean): string[] {
+  const items = (AXES.find((a) => a.id === id)!.items as readonly string[]).filter((i) => open.includes(i) && LISTED[i]);
+  const at = (i: string) => { const n = order.indexOf(i); return n < 0 ? 999 : n; };
+  const films = (i: string) => Object.keys(LISTED).filter((r) => r.startsWith("v:") && !SHORTS.includes(r) && LINKED[r.slice(2)]?.[0] === i).slice(0, 1);
+  const all = [...new Set([...items].sort((a, b) => at(a) - at(b)).flatMap((i) => [i, ...films(i)]))];
+  return [...all.filter((r) => !done(r)), ...all.filter(done)];
+}
 
 export type Kind = "program" | "lesson" | "video" | "step";
 export const kindOf = (ref: string): Kind => (ref.startsWith("p:") ? "program" : ref.startsWith("v:") ? "video" : ref.includes(":") ? "step" : "lesson");
@@ -40,6 +55,10 @@ export function doneIn(r: Did): (ref: string) => boolean {
   return (ref) => all.has(ref);
 }
 export const countIn = (p: Program, done: (ref: string) => boolean) => p.sessions.filter(done).length;
+
+/** The whole program, start to end: the sum of what its rows say. */
+export const minutesIn = (p: Program) => p.sessions.reduce((n, r) => n + (LISTED[r]?.min ?? 0), 0);
+export const time = (min: number) => (min < 60 ? `${min} min` : [`${Math.floor(min / 60)} hr`, min % 60 && `${min % 60} min`].filter(Boolean).join(" "));
 
 /** The first session not done yet, starting after `from` and coming round. */
 export function nextSession(p: Program, done: (ref: string) => boolean, from?: string): string | null {

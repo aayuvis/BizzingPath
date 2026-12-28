@@ -8,7 +8,7 @@ import { savePlan, usePlan } from "@/lib/lesson/state";
 import { drop, saveLater, whereIs } from "@/lib/plan";
 import { useLibrary } from "./useLibrary";
 
-const KIND = { program: "Program", lesson: "Lesson", video: "Video", step: "Step" };
+const KIND = { program: "Program", lesson: "Lesson", video: "Video", step: "Guide" };
 export const meta = (s: Session) => [KIND[s.kind], s.min && `${s.min} min`].filter(Boolean).join(" · ");
 
 /** Save for later, on anything single: one tap on, one tap off. */
@@ -21,9 +21,9 @@ export function Save({ s }: { s: Pick<Session, "ref" | "title"> }) {
   );
 }
 
-export function Row({ s, done, now, stack, children }: { /** two buttons: under the title on a phone */ stack?: boolean; s: Session; done?: boolean; now?: boolean; children?: ReactNode }) {
+export function Row({ s, done, now, children }: { s: Session; done?: boolean; now?: boolean; children?: ReactNode }) {
   return (
-    <div className={`flex gap-1 rounded-card ${stack ? "max-sm:flex-col sm:items-center sm:pr-2" : "items-center pr-2"} ${now ? "bg-lens-tint" : "bg-surface"}`}>
+    <div className={`flex items-center gap-1 rounded-card pr-2 ${now ? "bg-lens-tint" : "bg-surface"}`}>
       <Link href={s.href} className="group flex min-w-0 flex-1 items-center gap-4 p-3">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={asset(s.img)} alt="" loading="lazy" className="size-16 shrink-0 rounded-[14px] object-cover object-[50%_20%]" />
@@ -32,7 +32,7 @@ export function Row({ s, done, now, stack, children }: { /** two buttons: under 
           <span className="mt-0.5 flex items-center gap-1.5 text-[0.92rem] text-ink-muted">{done && <Check size={16} className="text-accent" aria-label="Done" />}{meta(s)}</span>
         </span>
       </Link>
-      {stack ? <div className="flex items-center gap-1 max-sm:px-3 max-sm:pb-3">{children}</div> : children}
+      {children}
     </div>
   );
 }

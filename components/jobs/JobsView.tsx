@@ -7,7 +7,7 @@ import { BOX, CopyButton } from "@/components/tools/bits";
 import { buttonClass } from "@/components/ui/Button";
 import { AskAI, H1 } from "@/components/interview/InterviewView";
 import { AREAS, HUNT, nextHunt, oneBreath, searches, type HuntId, type HuntLog, type HuntStep } from "@/lib/jobs";
-import { saveHunt, saveReps, saveTool, useKey, type ToolNotes } from "@/lib/lesson/state";
+import { saveHunt, saveTool, useKey, type ToolNotes } from "@/lib/lesson/state";
 import { dayNumber } from "@/lib/today";
 import { NextStrip } from "@/components/library/bits";
 import { Groups } from "./Groups";
@@ -79,7 +79,6 @@ function Step({ s, want, setWant }: { s: HuntStep; want: Want; setWant: (w: Want
       {s.places && <section className="mt-6"><h2 className="mb-3 text-[1.9rem]">Other places to look</h2><ul className="divide-y divide-line rounded-card bg-surface px-5">{s.places.map((p) => <li key={p.name}><a href={p.url} target="_blank" rel="noreferrer" className="flex min-h-14 items-center gap-3 py-3 hover:text-accent"><span className="min-w-0 flex-1"><span className="block font-semibold">{p.name}</span><span className="block text-ink-muted">{p.for}</span></span><ArrowUpRight size={18} aria-hidden className="shrink-0" /></a></li>)}</ul>{s.placesNote && <p className="mt-3 text-ink-muted">{s.placesNote}</p>}</section>}
       {s.say.length > 0 && <section className="mt-7"><h2 className="mb-3 text-[1.9rem]">Words you can use</h2><div className="space-y-3">{s.say.map((m) => <div key={m.h} className="rounded-card bg-surface p-5"><h3 className="mb-2 font-sans text-[1rem] font-semibold normal-case text-accent">{m.h}</h3><p className="mb-4 whitespace-pre-line">{m.text.split(/(\[[^\]]+\])/).map((x, i) => (i % 2 ? <mark key={i} className="rounded bg-surface-muted px-1 text-ink">{x.slice(1, -1)}</mark> : x))}</p><CopyButton text={m.text} className={buttonClass("secondary", "w-full")} /></div>)}</div></section>}
       {s.ai && <AskAI ai={s.ai} />}
-      {s.id === "room" && <Met />}
       {s.more.map((m) => <Link key={m.to} href={m.to} className="mt-5 flex min-h-12 items-center font-semibold underline underline-offset-4">{m.label}</Link>)}
     </>
   );
@@ -114,10 +113,4 @@ function Breath() {
       <p className="mt-3 text-[0.92rem] text-ink-muted">{out ? "Say it out loud, twice. What you type stays on this device." : "That’s an example. Type your own."}</p>
     </section>
   );
-}
-
-/** Talking to someone new is a rep. */
-function Met() {
-  const [said, setSaid] = useState(false);
-  return <><button type="button" disabled={said} onClick={() => { saveReps((l) => [...l, { day: dayNumber(), k: "met" }]); setSaid(true); }} className={buttonClass("secondary", "mt-6 w-full")}>{said ? "That’s a rep. Counted" : "I talked to someone new"}</button><span role="status" className="sr-only">{said ? "Counted" : ""}</span></>;
 }

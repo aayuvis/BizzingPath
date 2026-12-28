@@ -41,15 +41,12 @@ test("Find the job: every step opens and fits, searches fill in, groups narrow, 
   await open(/Walk into the room/);
   await page.getByLabel("I work with").fill("hospitals"); await page.getByLabel("when they").fill("run late");
   await expect(page.getByText("“I work with hospitals when they run late.”")).toBeVisible();
-  await page.getByRole("button", { name: "I talked to someone new" }).click();
-  await expect(page.getByRole("button", { name: "That’s a rep. Counted" })).toBeVisible();
   await noSideways(page); await done();
   await open(/Apply, then follow up/); await noSideways(page); await done();
 
   const kept = await page.evaluate(() => JSON.stringify(localStorage));
   expect(kept).not.toMatch(/Zebra|Chicago/);
   expect(JSON.parse(JSON.parse(kept).bp_jobs)).toHaveLength(7);
-  expect(JSON.parse(JSON.parse(kept).bp_reps)).toHaveLength(1);
   await page.getByRole("link", { name: "I have an interview" }).click();
   await expect(page.getByRole("heading", { name: "Interview coming up?" })).toBeVisible();
   await expect(page.getByRole("link", { name: /No interview yet/ })).toBeVisible();

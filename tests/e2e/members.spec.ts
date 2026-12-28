@@ -51,7 +51,7 @@ const done = (step = 9) => ({ step, steps: 10, answers: {}, order: 3, completedA
 
 test("free without a login: the videos, the opening questions, the check, the lists and the plain pages", async ({ page }) => {
   const w = await world(page);
-  for (const p of ["/watch/", "/library/", "/library/lessons/", "/start/", "/check/", "/today/", "/path/", "/me/", "/notes/", "/terms/", "/privacy/"]) {
+  for (const p of ["/watch/", "/library/", "/start/", "/check/", "/today/", "/path/", "/me/", "/notes/", "/terms/", "/privacy/"]) {
     await page.goto(p);
     await expect(page.locator("main").first()).toBeVisible();
     await expect(page.locator("[aria-busy=true]")).toHaveCount(0);

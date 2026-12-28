@@ -39,7 +39,7 @@ test("a first visit finds the start by tap, and the plan answers what was picked
   // The next visit opens on Today, with the map.
   await page.goto("/");
   await page.waitForURL(/\/today/);
-  await expect(page.getByRole("region", { name: "Your reps" })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Your score" })).toBeVisible();
   expect(errors).toEqual([]);
 });
 
@@ -114,7 +114,7 @@ test("someone who grew up here: the United States lessons, and nothing that assu
   await expect(starts.nth(3)).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("link", { name: "See my day first" }).click();
   await page.waitForURL(/\/today/);
-  await expect(page.getByRole("region", { name: "Your reps" })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Your score" })).toBeVisible();
   await page.goto("/path");
   await expect(page.getByText("0 of 10 done")).toHaveCount(2);
   await expect(page.getByText("0 of 12 done")).toHaveCount(3);
