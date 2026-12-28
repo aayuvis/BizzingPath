@@ -92,7 +92,8 @@ test("sign in, choose, agree, pay, and carry on where you were; progress is kept
   const w = await world(page, { bp_lessons: lessons, bp_answers: { secret: 1 } });
   await page.goto("/coach/");
   await lock(page).click();
-  await expect(page.getByText("Then $99 a year or $14.99 a month.", { exact: false })).toBeVisible();
+  await expect(page.getByText("Then $39 a year or $4.99 a month.", { exact: false })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Lived, not generated." })).toBeVisible();
   await tidy(page);
   await page.getByLabel("Email").fill("nope");
   await page.keyboard.press("Enter");
@@ -110,7 +111,7 @@ test("sign in, choose, agree, pay, and carry on where you were; progress is kept
   await box.check();
   await page.getByRole("radio", { name: /Monthly/ }).check({ force: true });
   await expect(box).not.toBeChecked(); // a yes to one price is not a yes to another
-  await expect(page.getByText(`will charge my card $14.99 a month, starting on ${first}`, { exact: false })).toBeVisible();
+  await expect(page.getByText(`will charge my card $4.99 a month, starting on ${first}`, { exact: false })).toBeVisible();
   await box.check();
   await tidy(page);
   await start.click();
@@ -135,15 +136,13 @@ test("Stripe's message is late: the page asks by itself", async ({ page }) => {
   await join(page);
 });
 
-test("FIRST100 shows what you'll pay; a tester pays nothing and gives no card; a wrong code says so", async ({ page }) => {
+test("a tester pays nothing and gives no card; a wrong code says so", async ({ page }) => {
   const w = await world(page);
   await page.goto("/join/");
   await signIn(page);
   const code = page.getByLabel("Have a code?");
   await code.fill("NOPE"); await page.keyboard.press("Enter");
   await expect(page.getByRole("alert").filter({ hasText: "isn’t one we can use" })).toBeVisible();
-  await code.fill("first100"); await page.getByRole("button", { name: "Use it" }).click();
-  await expect(page.getByText("$69.30 for the first year, then $99 a year", { exact: false })).toBeVisible();
   await tidy(page);
   await code.fill("green-door-77"); await page.getByRole("button", { name: "Use it" }).click();
   await expect(page.getByRole("checkbox")).toHaveCount(0);

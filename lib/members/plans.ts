@@ -10,18 +10,20 @@ export const isPlan = (x: unknown): x is Plan => x === "yearly" || x === "monthl
 export type Prices = Record<Plan, number>;
 
 export const TRIAL_DAYS = 7;
-/** The first hundred: 30% off every payment in the first 12 months. */
-export const FIRST = { code: "FIRST100", percent: 30, months: 12, max: 100 } as const;
 export const TESTER = { months: 3, max: 25 } as const;
 /** Changes whenever the words beside the tick box change: it is saved with each yes. */
 export const CONSENT = "2026-12-27";
+
+/** Keep it true: the notes in lib/founders.ts are the founders' own words. The lessons are not part of this promise. */
+export const PROMISE = {
+  title: "Lived, not generated.",
+  text: "Every founder’s note happened to a real person. We use AI for the pictures and voices, never for those stories.",
+} as const;
 
 export const SELLER = "Bizzing LLC";
 export const SUPPORT = "hello@uprootersclub.com";
 
 export const money = (cents: number) => `$${(cents / 100).toFixed(cents % 100 ? 2 : 0)}`;
-/** As Stripe rounds it: the discount is rounded to a cent, then taken off. */
-export const less = (cents: number, percent: number) => cents - Math.round((cents * percent) / 100);
 
 /** What the Worker says about a member. No name, no progress, no answers. */
 export interface Member {

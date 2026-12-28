@@ -1,6 +1,6 @@
 # Members: login and payment
 
-Seller: Bizzing LLC. $99 a year or $14.99 a month, 7 days free, card first.
+Seller: Bizzing LLC. $39 a year or $4.99 a month, 7 days free, card first.
 The app talks only to this Worker; the Worker talks to Supabase (sign-in codes, one small table) and Stripe.
 It is off until the site is built with `NEXT_PUBLIC_MEMBERS_URL`.
 
@@ -23,7 +23,7 @@ Do it all in Stripe's **test mode** first (step 7), then once more with the live
    - *Project Settings → API Keys*: copy the project URL and the **secret** key.
 2. **Sending email (needed).** Supabase's own sender only reaches your team. Make a Resend account, add `uprootersclub.com`, put the DNS records it shows at GoDaddy, then in Supabase *Authentication → Emails → SMTP* enter Resend's details, sender `hello@uprootersclub.com`. Then *Authentication → Rate Limits*: raise emails per hour from 30 to 90. `CODES_PER_DAY` in `wrangler.toml` is 90 because Resend's free plan stops at 100 a day.
    - Also make `hello@uprootersclub.com` a real inbox. It is on the terms page.
-3. **Stripe.** Account in the name of Bizzing LLC, paid out to Mercury. *Developers → API keys*: copy the secret key. Don't make any products: the Worker makes the product, both prices, the `FIRST100` code and the cancel page itself.
+3. **Stripe.** Account in the name of Bizzing LLC, paid out to Mercury. *Developers → API keys*: copy the secret key. Don't make any products: the Worker makes the product, both prices and the cancel page itself.
 4. **Cloudflare.** *Workers & Pages → Create → Import a repository* → this repo and its working branch.
    - Name `uprooters-members`, root directory `server/members`, build command empty, deploy command `npx wrangler deploy`.
    - The first build uses `main`, which has no `server/members`, and stops at "root directory not found". Set *Settings → Build → Branch control* to the working branch and turn preview builds off. The next push to that branch builds it.
@@ -39,7 +39,7 @@ Do it all in Stripe's **test mode** first (step 7), then once more with the live
 
 5. **Stripe webhook.** *Developers → Webhooks → Add endpoint*: the Worker's address followed by `/stripe`. Events: `checkout.session.completed`, `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`, `invoice.paid`, `invoice.payment_failed`. Copy its signing secret into step 4.
 6. **Stripe settings.** *Settings → Billing → Subscriptions and emails*: turn on the email before a free trial ends, the email before a renewal, failed-card emails, and receipts. Failed payments: try again for up to 1 week, then **cancel the subscription**. (Card rules and California's renewal law ask for these notices.) *Settings → Business*: name Uprooters Club, support email, links to `/terms/` and `/privacy/`.
-7. **Try it.** `deploy.sh` builds with members hidden: they show only on a device that opened `/join/?try=1` (`?try=0` hides them again). With test keys, card `4242 4242 4242 4242`: join, look at Me, cancel, delete, use both codes.
+7. **Try it.** `deploy.sh` builds with members hidden: they show only on a device that opened `/join/?try=1` (`?try=0` hides them again). With test keys, card `4242 4242 4242 4242`: join, look at Me, cancel, delete, use the tester code.
 8. **Go live.** Empty the three member tables and *Authentication → Users* in Supabase first, or people who paid with a pretend card keep their access. Set `NEXT_PUBLIC_MEMBERS_TRIAL` to 0 in `deploy.sh`. Change to the live `STRIPE_SECRET_KEY`, add the webhook again in live mode with its new secret, then publish the site with `NEXT_PUBLIC_MEMBERS_URL` set.
 
 Before step 8: a lawyer reads `lib/members/legal.ts` (points marked CHECK), and an accountant says whether to charge sales tax (nothing is added today).
@@ -48,7 +48,6 @@ Before step 8: a lawyer reads `lib/members/legal.ts` (points marked CHECK), and 
 
 ## Changing things
 - **Price:** `MONTHLY_CENTS` / `YEARLY_CENTS` in `wrangler.toml`. Screens and Stripe follow. Members keep the price they joined at.
-- **Stop FIRST100:** Stripe → Product catalog → Coupons → First 100 members → deactivate the code.
 - **Refund:** Stripe → the payment → Refund. Refunding doesn't end the membership: cancel it there too.
 
 ## Endpoints (POST, JSON, only from uprootersclub.com and localhost)

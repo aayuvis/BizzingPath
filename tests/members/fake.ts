@@ -3,7 +3,7 @@ import { createHmac } from "node:crypto";
 import type { Fetch, Sub } from "../../server/members/stripe";
 import type { Row } from "../../server/members/supabase";
 
-export const ENV = { SUPABASE_URL: "https://db.test", SUPABASE_SERVICE_KEY: "sb_secret_test", STRIPE_SECRET_KEY: "sk_test_x", STRIPE_WEBHOOK_SECRET: "whsec_test", TESTER_CODE: "GREEN-DOOR-77", CODES_PER_DAY: "90", MONTHLY_CENTS: "1499", YEARLY_CENTS: "9900" };
+export const ENV = { SUPABASE_URL: "https://db.test", SUPABASE_SERVICE_KEY: "sb_secret_test", STRIPE_SECRET_KEY: "sk_test_x", STRIPE_WEBHOOK_SECRET: "whsec_test", TESTER_CODE: "GREEN-DOOR-77", CODES_PER_DAY: "90", MONTHLY_CENTS: "499", YEARLY_CENTS: "3900" };
 export const CODE = "123456";
 const DAY = 86400;
 type Obj = Record<string, unknown> & { id: string };
@@ -27,7 +27,7 @@ export class Fake {
   hits = new Map<string, number>();
   revoked = new Set<string>();
   mails: string[] = [];
-  things = { products: [] as Obj[], prices: [] as Obj[], coupons: [] as Obj[], promos: [] as Obj[], customers: [] as Obj[], sessions: [] as Obj[], portals: [] as Obj[] };
+  things = { products: [] as Obj[], prices: [] as Obj[], customers: [] as Obj[], sessions: [] as Obj[], portals: [] as Obj[] };
   subs: (Sub & { discount?: string })[] = [];
   /** every request, to check what was sent */
   log: { method: string; url: string; body: string; headers: Record<string, string> }[] = [];
@@ -103,9 +103,6 @@ export class Fake {
     if (p === "prices") return method === "POST" ? make(t.prices, "price", { unit_amount: Number(q.unit_amount) }) : some(t.prices.filter((x) => x.lookup_key === q.lookup_keys[0]).slice(-1));
     if (p === "products") return make(t.products, "prod");
     if (p.startsWith("products/")) return one(t.products, p.split("/")[1]);
-    if (p === "coupons") return make(t.coupons, "coupon");
-    if (p.startsWith("coupons/")) return one(t.coupons, p.split("/")[1]);
-    if (p === "promotion_codes") return method === "POST" ? make(t.promos, "promo", { active: true }) : some(t.promos.filter((x) => x.code === q.code));
     if (p === "customers") return method === "POST" ? make(t.customers, "cus") : some(t.customers.filter((x) => x.email === q.email));
     if (p.startsWith("customers/")) return one(t.customers, p.split("/")[1]);
     if (p === "subscriptions") return some(this.subs.filter((s) => s.customer === q.customer));
@@ -119,12 +116,12 @@ export class Fake {
 
   /** The person pays on Stripe's page. */
   pay(session: string) {
-    const s = this.things.sessions.find((x) => x.id === session) as unknown as { status: string; customer: string; line_items: { 0: { price: string } }; subscription_data: { trial_period_days?: string }; discounts?: { 0: { promotion_code: string } } };
+    const s = this.things.sessions.find((x) => x.id === session) as unknown as { status: string; customer: string; line_items: { 0: { price: string } }; subscription_data: { trial_period_days?: string }; };
     const price = this.things.prices.find((x) => x.id === s.line_items[0].price) as unknown as { recurring: { interval: string }; product: string };
     const now = Math.floor(this.now() / 1000), trial = Number(s.subscription_data.trial_period_days ?? 0);
     const end = now + (trial || (price.recurring.interval === "year" ? 365 : 30)) * DAY;
     s.status = "complete";
-    const sub = { id: this.id("sub"), status: trial ? "trialing" : "active", created: now, customer: s.customer, cancel_at: null, cancel_at_period_end: false, trial_end: trial ? end : null, discount: s.discounts?.[0].promotion_code, items: { data: [{ current_period_start: now, current_period_end: end, price }] } };
+    const sub = { id: this.id("sub"), status: trial ? "trialing" : "active", created: now, customer: s.customer, cancel_at: null, cancel_at_period_end: false, trial_end: trial ? end : null, items: { data: [{ current_period_start: now, current_period_end: end, price }] } };
     this.subs.push(sub);
     return sub;
   }

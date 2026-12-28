@@ -160,9 +160,7 @@ export async function handle(req: Request, env: Env, go: Fetch = (u, i) => fetch
       const code = str("code").toUpperCase().slice(0, 60);
       await limit("offer", user.id, 3600, 12);
       if (await isTester(code)) return say(200, { kind: "tester", months: TESTER.months });
-      const p = await pay.promo(code);
-      if (!p) throw new Say(404, "offer");
-      return say(200, { kind: "percent", percent: p.percent, months: p.months });
+      throw new Say(404, "offer");
     }
 
     if (path === "/checkout") {
@@ -184,11 +182,10 @@ export async function handle(req: Request, env: Env, go: Fetch = (u, i) => fetch
       if (had.some(isLive)) { await sync(row); throw new Say(409, "already"); }
       const trial = !had.length;
       if (b.trial !== trial || b.cents !== prices[b.plan]) return say(409, { error: "changed", trial, prices }); // the page promised something else: show the true dates first
-      const promo = code ? await pay.promo(code) : null;
-      if (code && !promo) throw new Say(404, "offer");
+      if (code) throw new Say(404, "offer");
       await pay.closeOpen(cus);
       const consentAt = new Date(now).toISOString();
-      const url = await pay.checkout({ customer: cus, userId: user.id, plan: b.plan, trialDays: trial ? TRIAL_DAYS : 0, promo: promo?.id, ...(IN_APP.includes(origin) ? { origin: SITE, app: true } : { origin }), consentAt, consent: CONSENT, now });
+      const url = await pay.checkout({ customer: cus, userId: user.id, plan: b.plan, trialDays: trial ? TRIAL_DAYS : 0, ...(IN_APP.includes(origin) ? { origin: SITE, app: true } : { origin }), consentAt, consent: CONSENT, now });
       await db.save(user.id, { consent_at: consentAt });
       return say(200, { url });
     }

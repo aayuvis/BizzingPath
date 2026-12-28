@@ -151,7 +151,7 @@ export async function check(fresh = false): Promise<Member> {
   update(member);
   return member;
 }
-export type Offer = { kind: "tester"; months: number } | { kind: "percent"; percent: number; months: number };
+export type Offer = { kind: "tester"; months: number };
 export const offer = (code: string) => mine<Offer>("/offer", { code });
 export const checkout = (o: { plan: Plan; cents: number; trial: boolean; code?: string; consent: string }) => mine<{ url: string }>("/checkout", o);
 export async function tester(code: string) { update((await mine<{ member: Member }>("/checkout", { code })).member); }

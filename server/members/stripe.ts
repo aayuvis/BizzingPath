@@ -1,12 +1,11 @@
 /**
  * The one place that talks to Stripe: plain fetch, one pinned API version.
- * Products, prices, the FIRST100 code and the portal are made here the first time they are needed.
+ * Products, prices and the portal are made here the first time they are needed.
  */
-import { FIRST, isPlan, PLANS, SELLER, type Plan, type Prices } from "../../lib/members/plans";
+import { isPlan, PLANS, SELLER, type Plan, type Prices } from "../../lib/members/plans";
 
 export const API_VERSION = "2026-12-16.endive";
 const PRODUCT = "uprooters_club";
-const COUPON = "uprooters_first100";
 const APP = "uprooters";
 
 export type Fetch = (url: string, init?: RequestInit) => Promise<Response>;
@@ -61,19 +60,6 @@ export function stripe(key: string, prices: Prices, go: Fetch) {
     return made.id;
   }
 
-  /** The id of a Stripe code that can still be used, or null. Only our own coupon counts: the account sells other things too. */
-  async function promo(code: string): Promise<{ id: string; percent: number; months: number } | null> {
-    type Promo = { id: string; code: string; active: boolean; promotion: { coupon: string | { id: string } } };
-    if (code !== FIRST.code) return null;
-    let p: Promo | undefined = (await list<Promo>("promotion_codes", { code }))[0];
-    if (!p) {
-      await getOr(`products/${PRODUCT}`, () => call("POST", "products", { id: PRODUCT, name: "Uprooters Club", metadata: { app: APP } }));
-      await getOr(`coupons/${COUPON}`, () => call("POST", "coupons", { id: COUPON, name: "First 100 members", percent_off: FIRST.percent, duration: "repeating", duration_in_months: FIRST.months, max_redemptions: FIRST.max, applies_to: { products: [PRODUCT] } }));
-      p = await call<Promo>("POST", "promotion_codes", { code, promotion: { type: "coupon", coupon: COUPON }, max_redemptions: FIRST.max }, "promo-first100");
-    }
-    return p.active && idOf(p.promotion.coupon) === COUPON ? { id: p.id, percent: FIRST.percent, months: FIRST.months } : null;
-  }
-
   /** Every subscription to this app, never another product's. */
   async function subs(customer: string): Promise<Sub[]> {
     try {
@@ -103,7 +89,7 @@ export function stripe(key: string, prices: Prices, go: Fetch) {
       if (s.metadata?.app === APP) await call("POST", `checkout/sessions/${s.id}/expire`).catch((e) => { if (!(e instanceof StripeError) || e.status >= 500) throw e; });
   }
 
-  async function checkout(o: { customer: string; userId: string; plan: Plan; trialDays: number; promo?: string; origin: string; app?: boolean; consentAt: string; consent: string; now: number }): Promise<string> {
+  async function checkout(o: { customer: string; userId: string; plan: Plan; trialDays: number; origin: string; app?: boolean; consentAt: string; consent: string; now: number }): Promise<string> {
     const s = await call<{ url: string }>("POST", "checkout/sessions", {
       mode: "subscription",
       customer: o.customer,
@@ -111,7 +97,6 @@ export function stripe(key: string, prices: Prices, go: Fetch) {
       line_items: [{ price: await price(o.plan), quantity: 1 }],
       payment_method_collection: "always",
       subscription_data: { ...(o.trialDays ? { trial_period_days: o.trialDays } : {}), metadata: { app: APP, consent_at: o.consentAt, consent: o.consent } },
-      ...(o.promo ? { discounts: [{ promotion_code: o.promo }] } : {}),
       metadata: { app: APP },
       expires_at: Math.floor(o.now / 1000) + 3600, // the date shown for the first payment stays true
       success_url: `${o.origin}/join/?${o.app ? "app=paid" : "paid=1"}`,
@@ -135,7 +120,7 @@ export function stripe(key: string, prices: Prices, go: Fetch) {
   }
 
   const stop = (id: string) => call("DELETE", `subscriptions/${id}`);
-  return { promo, subs, customer, closeOpen, checkout, portal, stop };
+  return { subs, customer, closeOpen, checkout, portal, stop };
 }
 
 const DAY = 86400_000;

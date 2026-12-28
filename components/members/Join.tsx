@@ -8,7 +8,7 @@ import { buttonClass } from "@/components/ui/Button";
 import { APP } from "@/lib/base";
 import { useCanBuy } from "@/lib/native";
 import { check, checkout, day, go, MembersError, offer, openNow, plans, said, sendCode, setTry, signOut, tester, useMember, useMembersOn, verify, type Offer, type Saved } from "@/lib/members/client";
-import { CONSENT, less, money, PLANS, SELLER, SUPPORT, TRIAL_DAYS, type Plan, type Prices } from "@/lib/members/plans";
+import { CONSENT, money, PLANS, PROMISE, SELLER, SUPPORT, TRIAL_DAYS, type Plan, type Prices } from "@/lib/members/plans";
 
 const BOX = "w-full rounded-control border border-line bg-surface px-4 py-3 text-[1.05rem] text-ink placeholder:text-ink-muted";
 const Oops = ({ children }: { children: ReactNode }) => <p role="alert" className="mt-3 text-danger">{children}</p>;
@@ -113,6 +113,12 @@ function SignIn({ signIn: only, paid }: { signIn: boolean; paid: boolean }) {
       {err && <Oops>{err}</Oops>}
       <button type="submit" disabled={busy || !email.trim()} className={buttonClass("primary", "mt-5 w-full")}>{busy ? "Sending" : "Email me a code"}</button>
       <p className="mt-4 text-[0.92rem] text-ink-muted">Your lessons and answers stay on this device. We only keep your email and your plan.</p>
+      {!signIn && !paid && (
+        <section className="mt-10 border-l-4 border-accent pl-5">
+          <h2 className="text-[1.8rem]">{PROMISE.title}</h2>
+          <p className="mt-2 text-[1.05rem]">{PROMISE.text}</p>
+        </section>
+      )}
     </form>
   );
 }
@@ -131,19 +137,17 @@ function Choose({ s, back }: { s: Saved; back: boolean }) {
   useEffect(() => { if (buy) load(); }, [buy]);
   // The dates below are for a payment made today: keep "today" true if the page is left open overnight.
   useEffect(() => { const t = setInterval(() => setNow(Date.now()), 60_000); return () => clearInterval(t); }, []);
-  const cut = deal?.kind === "percent" ? deal : null;
-  const pays = (p: Plan) => (cut ? less(prices![p], cut.percent) : prices![p]);
   const first = day(trial ? now + TRIAL_DAYS * 86400_000 : now);
 
   const apply = async () => {
     setBusy(true); setCodeErr("");
-    try { const o = await offer(code); if (!buy && o.kind !== "tester") throw new MembersError("offer"); setDeal({ ...o, code: code.trim() }); setYes(false); } catch (e) { setCodeErr(said(e)); setDeal(null); } finally { setBusy(false); }
+    try { setDeal({ ...await offer(code), code: code.trim() }); setYes(false); } catch (e) { setCodeErr(said(e)); setDeal(null); } finally { setBusy(false); }
   };
   const start = async () => {
     setBusy(true); setErr("");
     try {
-      if (deal?.kind === "tester") return await tester(deal.code);
-      go((await checkout({ plan, cents: prices![plan], trial, code: deal?.code, consent: CONSENT })).url);
+      if (deal) return await tester(deal.code);
+      go((await checkout({ plan, cents: prices![plan], trial, consent: CONSENT })).url);
       if (APP) { setAway(true); setBusy(false); }
       return; // stay busy: the page is changing
     } catch (e) {
@@ -162,13 +166,12 @@ function Choose({ s, back }: { s: Saved; back: boolean }) {
         <button type="submit" disabled={busy || !code.trim()} className={buttonClass("secondary")}>Use it</button>
       </div>
       {codeErr && <Oops>{codeErr}</Oops>}
-      {cut && <p role="status" className="mt-3 text-accent">{cut.percent}% off every payment in your first {cut.months} months.</p>}
     </form>
   );
   const who = (
     <p className="mt-8 text-[0.92rem] text-ink-muted">Signed in as <span className="break-all text-ink">{s.member.email}</span>. <button type="button" onClick={signOut} className="min-h-11 underline underline-offset-4">Use another email</button></p>
   );
-  if (deal?.kind === "tester") {
+  if (deal) {
     const end = new Date(now); end.setMonth(end.getMonth() + deal.months);
     return (
       <div>
@@ -192,8 +195,7 @@ function Choose({ s, back }: { s: Saved; back: boolean }) {
     );
   if (away) return <Paid away={() => setAway(false)} />;
   if (!prices) return err ? <div><Oops>{err}</Oops><button type="button" onClick={load} className={buttonClass("secondary", "mt-5 w-full")}>Try again</button>{who}</div> : <div className="min-h-[50dvh]" aria-busy="true" />;
-  const per = PLANS[plan].per, full = money(prices[plan]), one = money(pays(plan));
-  const then = !cut ? `${one} a ${per}` : plan === "yearly" ? `${one} for the first year, then ${full} a year` : `${one} a month for the first ${cut.months} months, then ${full} a month`;
+  const per = PLANS[plan].per, one = money(prices[plan]);
   return (
     <div>
       <h1 className="mb-4 text-[2.8rem]">{trial ? `Your ${TRIAL_DAYS} days free` : "Choose your plan"}</h1>
@@ -204,8 +206,8 @@ function Choose({ s, back }: { s: Saved; back: boolean }) {
           <label key={p} className={`relative cursor-pointer rounded-card border-2 bg-surface p-5 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent ${plan === p ? "border-accent" : "border-line"}`}>
             <input type="radio" name="plan" value={p} checked={plan === p} onChange={() => { setPlan(p); setYes(false); }} className="sr-only" />
             <span className="tag flex items-center justify-between">{PLANS[p].label}{plan === p && <Check size={18} aria-hidden className="text-accent" />}</span>
-            <span className="stat mt-3 block text-[2.4rem]">{money(pays(p))}<span className="ml-1 font-sans text-[1rem] font-normal text-ink-muted">a {PLANS[p].per}</span></span>
-            <span className="mt-2 block text-[0.92rem] text-ink-muted">{cut ? `Then ${money(prices[p])} a ${PLANS[p].per}` : p === "yearly" ? `${money(Math.round(prices.yearly / 12))} a month, paid once a year` : "Paid every month"}</span>
+            <span className="stat mt-3 block text-[2.4rem]">{money(prices[p])}<span className="ml-1 font-sans text-[1rem] font-normal text-ink-muted">a {PLANS[p].per}</span></span>
+            <span className="mt-2 block text-[0.92rem] text-ink-muted">{p === "yearly" ? `${money(Math.round(prices.yearly / 12))} a month, paid once a year` : "Paid every month"}</span>
           </label>
         ))}
       </fieldset>
@@ -222,7 +224,7 @@ function Choose({ s, back }: { s: Saved; back: boolean }) {
       </section>
       <label className="mt-5 flex cursor-pointer items-start gap-3">
         <input type="checkbox" checked={yes} onChange={(e) => setYes(e.target.checked)} className="mt-1 size-6 shrink-0 accent-[var(--accent)]" />
-        <span>I agree that {SELLER} will charge my card {then}, starting {trial ? `on ${first}` : "today"}, and that it renews every {per} until I cancel.</span>
+        <span>I agree that {SELLER} will charge my card {one} a {per}, starting {trial ? `on ${first}` : "today"}, and that it renews every {per} until I cancel.</span>
       </label>
       {err && <Oops>{err}</Oops>}
       <button type="button" disabled={busy || !yes} onClick={start} className={buttonClass("primary", "mt-6 w-full")}>{busy ? "One moment" : trial ? "Start my 7 days free" : "Join"}</button>

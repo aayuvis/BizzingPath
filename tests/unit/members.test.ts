@@ -2,14 +2,14 @@ import { readFileSync } from "node:fs";
 import { beforeEach, describe, expect, it } from "vitest";
 import { handle } from "../../server/members/handler";
 import { best, rowOf, signed, type Sub } from "../../server/members/stripe";
-import { CONSENT, FIRST, less, money, type Member } from "../../lib/members/plans";
+import { CONSENT, type Member } from "../../lib/members/plans";
 import { CODE, ENV, Fake, sign } from "../members/fake";
 
 const DAY = 86400_000, NOW = Date.parse("2027-01-05T12:00:00Z"), HOME = "https://uprootersclub.com";
 let f: Fake, now: number;
 beforeEach(() => { f = new Fake(); now = NOW; f.now = () => now; });
 
-type Out = { member: Member; access: string; refresh: string; url: string; error: string; trial: boolean; ok: boolean; kind: string; percent: number };
+type Out = { member: Member; access: string; refresh: string; url: string; error: string; trial: boolean; ok: boolean; kind: string };
 async function ask(path: string, body: object = {}, o: { token?: string; origin?: string | null; ip?: string; env?: object } = {}) {
   const headers: Record<string, string> = { "cf-connecting-ip": o.ip ?? "1.1.1.1" };
   if (o.origin !== null) headers.origin = o.origin ?? HOME;
@@ -23,7 +23,7 @@ async function join(email = "ana@example.com", ip = "1.1.1.1") {
   expect(r.status).toBe(200);
   return r.access;
 }
-const buy = (token: string, more: object = {}) => ask("/checkout", { plan: "yearly", consent: CONSENT, trial: true, cents: "plan" in more && more.plan === "monthly" ? 1499 : 9900, ...more }, { token });
+const buy = (token: string, more: object = {}) => ask("/checkout", { plan: "yearly", consent: CONSENT, trial: true, cents: "plan" in more && more.plan === "monthly" ? 499 : 3900, ...more }, { token });
 async function hook(type: string, object: object, o: { sig?: string; env?: object } = {}) {
   const raw = JSON.stringify({ type, data: { object } });
   return (await handle(new Request("https://w.test/stripe", { method: "POST", body: raw, headers: { "stripe-signature": o.sig ?? sign(raw, now / 1000) } }), { ...ENV, ...o.env }, f.fetch, now)).status;
@@ -113,7 +113,7 @@ describe("members: paying", () => {
     const t2 = await join("bo@example.com");
     expect((await buy(t2)).status).toBe(200);
     expect((await buy(t2, { plan: "monthly" })).status).toBe(200);
-    expect(f.things.prices.map((p) => [p.lookup_key, p.unit_amount])).toEqual([["uprooters_yearly", 9900], ["uprooters_monthly", 1499]]);
+    expect(f.things.prices.map((p) => [p.lookup_key, p.unit_amount])).toEqual([["uprooters_yearly", 3900], ["uprooters_monthly", 499]]);
     expect(f.things.products).toHaveLength(1);
     expect(f.log.filter((l) => l.url.includes("api.stripe.com")).every((l) => l.headers["stripe-version"])).toBe(true);
   });
@@ -138,12 +138,12 @@ describe("members: paying", () => {
   });
   it("the price shown is the price charged, and a new one in the settings is followed", async () => {
     const token = await join();
-    expect(await ask("/plans")).toMatchObject({ prices: { yearly: 9900, monthly: 1499 } });
-    expect(await buy(token, { cents: 100 })).toMatchObject({ error: "changed", prices: { yearly: 9900 } });
+    expect(await ask("/plans")).toMatchObject({ prices: { yearly: 3900, monthly: 499 } });
+    expect(await buy(token, { cents: 100 })).toMatchObject({ error: "changed", prices: { yearly: 3900 } });
     await buy(token);
     const up = await ask("/checkout", { plan: "yearly", consent: CONSENT, trial: true, cents: 12900 }, { token, env: { YEARLY_CENTS: "12900" } });
     expect(up.status).toBe(200);
-    expect(f.things.prices.map((p) => p.unit_amount)).toEqual([9900, 12900]);
+    expect(f.things.prices.map((p) => p.unit_amount)).toEqual([3900, 12900]);
     expect((await ask("/plans", {}, { env: { YEARLY_CENTS: "" } })).status).toBe(503);
   });
   it("an older payment page is closed when a new one opens", async () => {
@@ -160,24 +160,15 @@ describe("members: paying", () => {
   });
 });
 
-describe("members: the two codes", () => {
-  it("FIRST100: 30% off for 12 months, a hundred times, made once", async () => {
+describe("members: the tester code", () => {
+  it("there is no discount: any other code is refused and Stripe is never asked", async () => {
     const token = await join();
-    expect(await ask("/offer", { code: " first100 " }, { token })).toMatchObject({ kind: "percent", percent: 30, months: 12 });
-    const { sub } = await member({ code: "FIRST100" }, "bo@example.com");
-    expect(sub.discount).toBe(f.things.promos[0].id);
-    expect(f.things.coupons).toHaveLength(1);
-    expect(f.things.coupons[0]).toMatchObject({ percent_off: "30", duration: "repeating", duration_in_months: "12", max_redemptions: "100", applies_to: { products: { 0: "uprooters_club" } } });
-    expect(f.things.promos[0]).toMatchObject({ code: "FIRST100", promotion: { type: "coupon", coupon: f.things.coupons[0].id } });
-    f.things.promos[0].active = false; // all hundred gone
-    expect((await ask("/offer", { code: "FIRST100" }, { token })).error).toBe("offer");
-    expect((await buy(token, { code: "FIRST100" })).error).toBe("offer");
-    expect([less(9900, FIRST.percent), less(1499, FIRST.percent)].map(money)).toEqual(["$69.30", "$10.49"]);
-  });
-  it("a code from another product in the same Stripe account doesn't work here", async () => {
-    f.things.promos.push({ id: "p", code: "HIVE50", active: true, promotion: { coupon: "other" } });
-    const token = await join();
-    expect((await ask("/offer", { code: "HIVE50" }, { token })).error).toBe("offer");
+    for (const code of ["FIRST100", "HIVE50"]) {
+      expect((await ask("/offer", { code }, { token })).error).toBe("offer");
+      expect((await buy(token, { code })).error).toBe("offer");
+    }
+    expect(f.things.sessions).toEqual([]);
+    expect(f.log.some((l) => /coupon|promotion/.test(l.url))).toBe(false);
   });
   it("a tester gets three months, no card, and it simply ends", async () => {
     const token = await join();
