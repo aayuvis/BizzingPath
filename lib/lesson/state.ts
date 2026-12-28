@@ -26,7 +26,7 @@
  *   bp_accent      accent coach: words said well, ear-drill bests (never a recording)
  *   bp_coach       rehearsal coach: the pilot code, if turned on (never a recording, transcript or score)
  *   bp_dress       Dress Sharp: the best "Read the room" score
- *   bp_ring        the last day something was finished: half of the ring on Today
+ *   bp_ring        the last day something was finished: the lesson half of the ring on Today
  *   bp_plan        the Library (lib/plan.ts): the program that is on, the one thing first, the list for later
  *   bp_journeys    before the Library: the journeys someone added. Still read when there is no bp_plan
  *   bp_tools       what someone typed into a tool. Their own notes: on this device only, never in the

@@ -15,7 +15,7 @@ test("a program goes on Today by one tap, gives its place to another, and comes 
   await fits(page);
   await page.goto("/today");
   await expect(page.getByRole("link", { name: "Say no and push back · 1 of 9" })).toBeVisible();
-  await expect(page.locator("main section")).toHaveCount(3); // still three things
+  await expect(page.locator("main section")).toHaveCount(4); // still four things
   await fits(page);
   await page.goto("/journeys/ai");
   await page.getByRole("button", { name: "Do next" }).click();

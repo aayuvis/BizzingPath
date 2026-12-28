@@ -7,7 +7,9 @@ test("the score, a skill, what raises it, and it goes up by what it said", async
   await page.addInitScript((p) => { if (!localStorage.bp_profile) { localStorage.bp_profile = JSON.stringify(p); localStorage.bp_lens = "US"; } }, PROFILE);
   await page.goto("/today");
   const card = page.getByRole("region", { name: "Your score" });
-  await expect(card.getByText("Close today’s ring")).toBeVisible();
+  const ring = page.getByRole("region", { name: "Today’s ring" });
+  await expect(ring).toContainText("0/2");
+  await expect(ring).toContainText("12 cards");
   await expect(card.getByText("to reach 50")).toBeVisible();
   await fits(page);
   await card.getByRole("link", { name: /^Voice 35/ }).click();
@@ -30,6 +32,7 @@ test("the score, a skill, what raises it, and it goes up by what it said", async
   await expect(page.getByText(`+${n} this week`)).toBeVisible();
   await page.goto("/today");
   await expect(page.getByText("Ring closed")).toBeVisible();
+  await expect(ring).toContainText("2/2");
   await page.evaluate((id) => { localStorage.bp_answers = JSON.stringify({ [`quiz:${id}-q1`]: [20000, 0] }); }, id);
   await page.goto("/me/skills/voice");
   await expect(page.getByRole("region", { name: "You missed this" }).getByText("What works here")).toBeVisible();

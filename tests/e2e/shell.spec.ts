@@ -65,12 +65,19 @@ test("the Path shows what is next, then every level; held lessons are named but 
   await expect(page.getByText(/General information, not legal advice/)).toBeVisible();
 });
 
-test("Today is three things; a session for every moment is on Path", async ({ page }) => {
+test("Today is four things; a session for every moment is on Path", async ({ page }) => {
   const third = noThirdParty(page);
   await page.goto("/today");
   await expect(page.getByRole("link", { name: /Start · \d+ min/ })).toBeVisible();
   await expect(page.getByRole("region", { name: "Your score" })).toBeVisible();
-  await expect(page.locator("main section")).toHaveCount(3);
+  await expect(page.locator("main section")).toHaveCount(4);
+  // the lesson can be started without scrolling, and the skills come after the cards on a phone
+  const y = async (l: ReturnType<Page["locator"]>) => (await l.boundingBox())!;
+  if (page.viewportSize()!.width < 500) {
+    const start = await y(page.getByRole("link", { name: /Start · \d+ min/ })), nav = await y(page.getByRole("navigation").last());
+    expect(start.y + start.height).toBeLessThanOrEqual(nav.y);
+    expect((await y(page.getByRole("region", { name: "Your score" }))).y).toBeGreaterThan((await y(page.getByRole("link", { name: /12 cards/ }))).y);
+  }
   await noSideScroll(page);
   await page.goto("/path");
   for (const m of ["Two minutes", "Coffee break", "Drive", "Evening rehearsal"])

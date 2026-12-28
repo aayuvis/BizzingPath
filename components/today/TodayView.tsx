@@ -8,7 +8,7 @@ import { useProfile } from "@/lib/profile";
 import { dayNumber } from "@/lib/today";
 import { usePath } from "@/lib/usePath";
 import { Pressing, TheLesson } from "./Next";
-import { ScoreCard } from "@/components/score/ScoreCard";
+import { ScoreCard, TodayRing } from "@/components/score/ScoreCard";
 
 /** First visit: find the start first. Skipping is remembered. */
 function useStartGate(): boolean {
@@ -22,7 +22,7 @@ function useStartGate(): boolean {
   return profile !== undefined && skip !== null && !go;
 }
 
-/** Three things, and no more: their score, with today's ring round it and the six skills under it; the lesson; the cards that go with it. Anything that can't wait joins them only while it can't. */
+/** Four things, and no more: today's ring; the lesson; the cards that go with it; the score with its six skills. On a phone in that order, so the lesson starts above the fold. Anything that can't wait joins them only while it can't. */
 export function TodayView({ films }: { films: FeedFilm[] }) {
   const open = useStartGate();
   const s = usePath();
@@ -32,7 +32,8 @@ export function TodayView({ films }: { films: FeedFilm[] }) {
   const day = dayNumber();
   return (
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1.4fr_1fr]">
-      <ScoreCard items={s.path.map((p) => p.itemId)} day={day} />
+      <TodayRing day={day} />
+      <div className="min-w-0 max-lg:order-3"><ScoreCard items={s.path.map((p) => p.itemId)} day={day} /></div>
       <div className="min-w-0 max-lg:order-1"><TheLesson path={s.path} at={s.at} day={day} /></div>
       <div className="min-w-0 max-lg:contents lg:flex lg:flex-col lg:gap-4">
         <div className="empty:hidden"><Pressing day={day} days={daysPlayed(feed)} /></div>

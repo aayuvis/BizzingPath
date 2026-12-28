@@ -73,4 +73,4 @@ export function TheLesson({ path, at, day }: { path: LessonPack[]; at: Position;
     </section>
   );
 }
-const BIG = "relative isolate flex min-h-[min(560px,70dvh)] flex-col justify-end overflow-hidden rounded-[26px] bg-surface p-6 lg:min-h-[min(720px,82dvh)] lg:p-9";
+const BIG = "relative isolate flex min-h-[min(520px,56dvh)] flex-col justify-end overflow-hidden rounded-[26px] bg-surface p-6 lg:min-h-[min(720px,82dvh)] lg:p-9";
