@@ -1,0 +1,99 @@
+{
+  "title": "Interview coming up?",
+  "promise": "Ready by the night before.",
+  "ask": "When is it?",
+  "none": "Later, or no day yet",
+  "steps": [
+    { "id": "ad", "title": "Read the ad like the boss", "min": 10, "line": "Find the four things they’re worried about." },
+    { "id": "stories", "title": "Build three stories", "min": 20, "line": "Most questions are the same three, in different clothes." },
+    { "id": "aloud", "title": "Say it out loud", "min": 15, "line": "They ask. You answer. The clock runs." },
+    { "id": "push", "title": "Let them push back", "min": 5, "line": "The money, the gap, the long silence." },
+    { "id": "day", "title": "The day itself", "min": 3, "line": "One card, to read in the parking lot." }
+  ],
+  "ad": {
+    "do": [
+      "Open the ad. Ignore the first paragraph. It’s about them, and it’s always wonderful there.",
+      "Underline whatever they say twice. That’s what went wrong with the last person.",
+      "Pick four things you’d be hired to fix. Say each one in plain words.",
+      "Next to each, write the time you already did it. No story for one of them? Good. Now you know tonight, and not in the room.",
+      "Look up who’s interviewing you. One thing they’ve worked on, not where they went on vacation."
+    ],
+    "ai": {
+      "line": "This part, let AI do. It’s good at reading ads. It wasn’t there when you did the work.",
+      "prompt": "Here is a job ad and my résumé.\n\n1. What four problems is this person being hired to fix? Quote the words in the ad that tell you.\n2. For each one, write the question an American hiring manager would ask me about it.\n3. Which of the four does my résumé not answer?\n\nDon’t write my answers. Don’t invent anything about me. If something is missing, ask me.\n\nTHE AD:\n\nMY RÉSUMÉ:"
+    },
+    "note": "The form may ask whether you’re authorized to work here, or need sponsorship. Answer exactly what it asks, and truthfully. Not sure how? Ask an immigration attorney, not the recruiter."
+  },
+  "stories": {
+    "intro": "Four parts. They call it STAR: situation, task, action, result. Two lines to set it up. The rest is what you did.",
+    "parts": [
+      { "label": "Situation", "hint": "Where, when, what was broken" },
+      { "label": "Task", "hint": "What was yours to fix" },
+      { "label": "Action", "hint": "What you did. “I”, not “we”" },
+      { "label": "Result", "hint": "What changed, with a number" }
+    ],
+    "list": [
+      { "id": "mess", "title": "The time I fixed a mess", "for": "“Tell me about a hard problem.” “What are you proud of?”", "eg": ["In March, 400 returns sat in our Ohio warehouse.", "My boss gave me a month to clear them.", "I moved two people to mornings, and I called the three worst stores myself.", "Three weeks later it was zero. It’s stayed under ten."] },
+      { "id": "clash", "title": "The time I disagreed", "for": "“Tell me about a conflict.” “A time you pushed back?”", "eg": ["Sales wanted to launch in October.", "I ran quality, and we had 12 open defects.", "I showed the sales lead the two that would come back as returns, and offered November 5.", "We launched on the 5th, with two defects. She asked for me on the next one."] },
+      { "id": "miss", "title": "The time I got it wrong", "for": "“Tell me about a failure.” “What’s your weakness?”", "eg": ["Last year I ran our move to a new system.", "The training plan was mine.", "I trained the managers and forgot the night shift. I told my boss that morning, and I stayed three nights.", "We lost two days. Now the night shift goes first."] }
+    ],
+    "checks": {
+      "empty": "Start with the result. What changed?",
+      "we": "You say “we” more than “I”. Which part was yours?",
+      "weOk": "They can hear what you did.",
+      "number": "No number yet. How many, how fast, how much?",
+      "numberOk": "There’s a number in the result.",
+      "setup": "The setup is longer than what you did. Cut it to two lines.",
+      "setupOk": "Short setup.",
+      "long": "That’s about {s} seconds out loud. Get it under 90.",
+      "longOk": "About {s} seconds out loud. Good."
+    },
+    "ai": {
+      "line": "Stuck? Make AI ask, not write. The story has to be yours, because they’ll ask a second question about it.",
+      "prompt": "I’m preparing a STAR story for a job interview: situation, task, action, result.\n\nInterview me. One question at a time. Push me for what I did myself, and for a number. If I say “we”, ask which part was mine.\n\nDon’t write it for me and don’t add anything I didn’t say. When you have enough, give me back my own words, under 200 of them.\n\nThe story is about:"
+    }
+  },
+  "aloud": {
+    "intro": "Answer first. Then I’ll tell you what they were really asking.",
+    "mic": "Your voice stays on this device and is gone when you leave.",
+    "off": "The microphone is off for this site. Say it out loud anyway. I’ll keep the time.",
+    "quiet": "I couldn’t hear you. Try closer to the microphone.",
+    "short": "Too short. They’ll think there’s no more to it. Give them one real day.",
+    "good": "Good length. You stopped while they still wanted more.",
+    "long": "A bit long. They stopped listening before you got to the good part.",
+    "checks": ["I said what I did, not “we”", "There was a number in it", "I finished, and then I stopped talking"],
+    "questions": [
+      { "id": "about", "face": "face-f2", "ask": "So, tell me about yourself.", "max": 90, "real": "Can you do this job, and can you be brief?", "often": "Starting with where you were born, or the degree. That’s the end of the story, not the beginning.", "shape": ["What you do now, with one number", "What you did before that got you here", "Why this job, in one line"] },
+      { "id": "hard", "face": "face-m3", "ask": "Tell me about a time something went wrong, and you fixed it.", "max": 120, "real": "What do you do when nobody tells you what to do?", "often": "Explaining the problem for two minutes, because it was interesting. They want the part where you walk in.", "shape": ["Two lines on the mess", "What you did, step by step", "What changed, with a number"] },
+      { "id": "conflict", "face": "face-f3", "ask": "Tell me about a time you disagreed with your boss.", "max": 120, "real": "Will you tell me when I’m about to do something stupid? And will you be nice about it?", "often": "“I never disagree with my boss.” At home that may be respect. Here it sounds like you’d watch the bus come.", "shape": ["What they wanted, fairly told", "What you said, to them, in private", "What you did once it was decided"] },
+      { "id": "fail", "face": "face-m1", "ask": "What’s something you got wrong?", "max": 90, "real": "Will I hear bad news from you, or from somebody else?", "often": "“I work too hard.” Everybody in that chair works too hard.", "shape": ["A real mistake, small enough to survive", "How fast you said so", "What you do differently now"] },
+      { "id": "whyus", "face": "face-f1", "ask": "Why do you want to work here?", "max": 60, "real": "Do you want this job, or a job?", "often": "Praising the company. They’ve read their own website.", "shape": ["One thing they’re doing that you’ve looked at", "Where you’ve done something close", "What you’d like to start on"] }
+    ]
+  },
+  "push": { "intro": "This is where good interviews go bad. Pick what you’d say.", "right": ["Yes. That’s the one.", "Good. Then stop talking.", "That works here."], "instead": "Try this:", "done": "That’s the worst they’ve got." },
+  "day": {
+    "bring": ["Your three stories, each with a number", "The pay range for this job, from a few ads", "Two questions for them"],
+    "ask": ["What would make you say in a year, “good thing we hired them”?", "What happens next, and by when?"],
+    "avoid": ["AI open on the other screen. Many companies forbid it, and they can see you reading.", "Anything bad about your last boss", "Leaving without a day to hear back"],
+    "first": "They’ll ask how you are. “Great, thanks. How’s your day going?” That’s the whole answer.",
+    "leave": "What happens next, and by what day."
+  },
+  "after": {
+    "how": "How did it go?",
+    "well": "Good. Now the part most people skip.",
+    "mixed": "It often feels worse from inside. You still have one move left.",
+    "thanks": "Send this today. Three lines. Put one thing they really said in it.",
+    "note": "Hi [name],\n\nThank you for your time today. What you said about [one thing they told you] stayed with me. [One line: when you did something close.]\n\nI’d love to do this job. Looking forward to hearing from you by [the day they said].\n\n[Your name]",
+    "fix": "Went blank on a question? Add: “I’ve thought more about your question on [topic].” Then two lines.",
+    "hear": "When did they say you’d hear?",
+    "unsaid": "They didn’t say",
+    "wait": "I’ll come back to it {day}. Until then, silence means nothing. Somebody’s on vacation.",
+    "wrote": "Did you hear from them?",
+    "nudge": "Not yet? Send this. It’s not pushy. It’s Tuesday for them.",
+    "nudgeNote": "Hi [name],\n\nI’m checking in on the [job title] role. I’m still very interested. Is there anything else you need from me, and do you have a new date in mind?\n\nThank you,\n[Your name]",
+    "last": "You’ve asked, and you’ve asked again. Now act as if it’s a no, and put your next hour into another one. If they call, wonderful.",
+    "next": "Good. Tonight, write down every question they asked. They’ll ask the next version of it.",
+    "offer": "Congratulations! Say thank you, and ask for a day. Don’t say yes on the phone yet.",
+    "no": "That one hurts for a day. Write back one line: “Thank you. What would have made it a yes?” Some of them answer. Your three stories are still here."
+  }
+}
