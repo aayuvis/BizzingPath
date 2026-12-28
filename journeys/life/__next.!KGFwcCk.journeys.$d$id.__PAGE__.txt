@@ -1,39 +1,40 @@
 1:"$Sreact.fragment"
-2:"/_next/static/chunks/1-j742_r0p2vg.js"
-3:I[39756,["$2"],"default"]
-4:I[37457,["$2"],"default"]
-5:I[77282,["$2"],"UpdateBanner"]
-9:"/_next/static/chunks/3uy0y6zzgy-et.js"
-a:I[43472,["$2","$9"],"AppNav"]
-12:"/_next/static/chunks/2ycq938r1fez8.js"
-13:"/_next/static/chunks/08kykm_-6tghn.js"
-14:"/_next/static/chunks/2wvuemts6ne7j.js"
-15:"/_next/static/chunks/104b1ngck0ycn.js"
-16:"/_next/static/chunks/1vt3cqxmz9d37.js"
-17:I[74875,["$2","$9","$12","$13","$14","$15","$16"],"JourneyView"]
-18:I[97367,["$2"],"OutletBoundary"]
-19:"$Sreact.suspense"
-1c:"ViewportBoundary"
-1d:I[97367,["$2"],"$1c"]
-1e:"MetadataBoundary"
-1f:I[97367,["$2"],"$1e"]
-20:I[54500,["$2"],"IconMark"]
-:HL["/_next/static/chunks/39h6gj99iz2lv.css","style"]
-7:X
-e:X
-e:C
-11:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","main",null,{"className":"w-full pb-28 lg:pb-16","children":["$undefined",["$","div",null,{"className":"mx-auto w-full max-w-[1040px] px-5 pt-7 lg:px-10 lg:pt-10","children":["$undefined",["$","$L17",null,{"journey":{"id":"life","title":"Life around the job","line":"Speaking up when your visa hangs on it. Real friends. The partner who moved too. For anyone.","lessons":["H1","H2","H3","H4","H5","H6"],"cover":"H3"},"titles":{"H1":"Speak up when your visa hangs on your job","H2":"When speaking up costs you","H3":"Friendly is not friends","H4":"Two people moved","H5":"Warm and clear","H6":"When it crosses a line"}}]]}]]}],[["$","script","script-0",{"src":"/_next/static/chunks/2ycq938r1fez8.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/08kykm_-6tghn.js","async":true}],["$","script","script-2",{"src":"/_next/static/chunks/2wvuemts6ne7j.js","async":true}],["$","script","script-3",{"src":"/_next/static/chunks/104b1ngck0ycn.js","async":true}],["$","script","script-4",{"src":"/_next/static/chunks/1vt3cqxmz9d37.js","async":true}]],["$","$L18",null,{"children":["$","$19",null,{"name":"Next.MetadataOutlet","children":"$@1a"}]}]]}],"p":"$@1b","v":null,"s":"$7"}}]]
-f:[["children",{"s":{"n":"id","t":"d","k":"life","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@10","v":"$e","s":"$7"},"c":"$Q11"}]]
-c:[["children",{"s":"journeys","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@d","v":"$e","s":"$7"},"c":"$Qf"}]]
-8:[["children",{"s":"(app)","h":262240,"d":{"r":["$","$1","c",{"children":[[["$","script","script-0",{"src":"/_next/static/chunks/3uy0y6zzgy-et.js","async":true}]],["$","div",null,{"className":"min-h-dvh lg:pl-[232px]","children":[["$","$La",null,{}],["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:children:props:children:0:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$0:t:t:d:r:props:children:1:props:children:props:children:0:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:children:props:children:0:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$0:t:t:d:r:props:children:1:props:children:props:children:0:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],[]]}]]}]]}],"p":"$@b","v":null,"s":"$7"},"c":"$Qc"}]]
-0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/39h6gj99iz2lv.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/1-j742_r0p2vg.js","async":true}]],["$","html",null,{"lang":"en","className":"hwjeiq_variable HTqM2G_variable h-full antialiased","children":["$","body",null,{"className":"min-h-full bg-bg text-ink","children":[["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}],["$","$L5",null,{}]]}]}]]}],"p":"$@6","v":null,"s":"$7"},"c":"$Q8"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#0A0B0D"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$19",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Life around the job · Uprooters Club"}],["$","meta","1",{"name":"description","content":"The unwritten rules of American work nobody tells you."}],["$","meta","2",{"name":"application-name","content":"Uprooters Club"}],["$","link","3",{"rel":"manifest","href":"/manifest.webmanifest"}],["$","meta","4",{"name":"mobile-web-app-capable","content":"yes"}],["$","meta","5",{"name":"apple-mobile-web-app-title","content":"Uprooters Club"}],["$","meta","6",{"name":"apple-mobile-web-app-status-bar-style","content":"black-translucent"}],["$","link","7",{"rel":"icon","href":"/favicon.ico?favicon.0nri4xumafryk.ico","sizes":"48x48","type":"image/x-icon"}],["$","link","8",{"rel":"icon","href":"/icon.png?icon.3nl-0xkx4yt3n.png","sizes":"512x512","type":"image/png"}],["$","link","9",{"rel":"apple-touch-icon","href":"/apple-icon.png?apple-icon.369po47wzpdmx.png","sizes":"180x180","type":"image/png"}],["$","$L20","10",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@21","v":null,"s":"$7"}},"u":"$@22","b":"8G4MgaRrRBH6XCriGqy8H"}
-1a:null
-7:300
-22:true
-7:C
+2:"/_next/static/chunks/3d31ko1bzer5w.js"
+3:"/_next/static/chunks/08kykm_-6tghn.js"
+4:"/_next/static/chunks/2t43bti3vbc64.js"
+5:"/_next/static/chunks/104b1ngck0ycn.js"
+6:"/_next/static/chunks/2wvuemts6ne7j.js"
+7:"/_next/static/chunks/1vt3cqxmz9d37.js"
+8:I[71331,["$2","$3","$4","$5","$6","$7"],"Gate"]
+9:I[39756,["$2","$3","$4","$5","$6","$7"],"default"]
+a:I[37457,["$2","$3","$4","$5","$6","$7"],"default"]
+b:I[77282,["$2","$3","$4","$5","$6","$7"],"UpdateBanner"]
+f:I[43472,["$2","$3","$4","$5","$6","$7"],"AppNav"]
+17:"/_next/static/chunks/0dyndxuit-33p.js"
+18:I[74875,["$2","$3","$4","$5","$6","$7","$17"],"JourneyView"]
+19:I[97367,["$2","$3","$4","$5","$6","$7"],"OutletBoundary"]
+1a:"$Sreact.suspense"
+1d:"ViewportBoundary"
+1e:I[97367,["$2","$3","$4","$5","$6","$7"],"$1d"]
+1f:"MetadataBoundary"
+20:I[97367,["$2","$3","$4","$5","$6","$7"],"$1f"]
+21:I[54500,["$2","$3","$4","$5","$6","$7"],"IconMark"]
+:HL["/_next/static/chunks/2x6o9rf-h3eph.css","style"]
+d:X
+13:X
+13:C
+16:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","main",null,{"className":"w-full pb-28 lg:pb-16","children":["$undefined",["$","div",null,{"className":"mx-auto w-full max-w-[1040px] px-5 pt-7 lg:px-10 lg:pt-10","children":["$undefined",["$","$L18",null,{"journey":{"id":"life","title":"Life around the job","line":"Speaking up when your visa hangs on it. Real friends. The partner who moved too. For anyone.","lessons":["H1","H2","H3","H4","H5","H6"],"cover":"H3"},"titles":{"H1":"Speak up when your visa hangs on your job","H2":"When speaking up costs you","H3":"Friendly is not friends","H4":"Two people moved","H5":"Warm and clear","H6":"When it crosses a line"}}]]}]]}],[["$","script","script-0",{"src":"/_next/static/chunks/0dyndxuit-33p.js","async":true}]],["$","$L19",null,{"children":["$","$1a",null,{"name":"Next.MetadataOutlet","children":"$@1b"}]}]]}],"p":"$@1c","v":null,"s":"$d"}}]]
+14:[["children",{"s":{"n":"id","t":"d","k":"life","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L9",null,{"parallelRouterKey":"children","template":["$","$La",null,{}]}]]}],"p":"$@15","v":"$13","s":"$d"},"c":"$Q16"}]]
+11:[["children",{"s":"journeys","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L9",null,{"parallelRouterKey":"children","template":["$","$La",null,{}]}]]}],"p":"$@12","v":"$13","s":"$d"},"c":"$Q14"}]]
+e:[["children",{"s":"(app)","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","div",null,{"className":"min-h-dvh lg:pl-[232px]","children":[["$","$Lf",null,{}],["$","$L9",null,{"parallelRouterKey":"children","template":["$","$La",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:children:props:children:0:props:children:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$0:t:t:d:r:props:children:1:props:children:props:children:0:props:children:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:children:props:children:0:props:children:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$0:t:t:d:r:props:children:1:props:children:props:children:0:props:children:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],[]]}]]}]]}],"p":"$@10","v":null,"s":"$d"},"c":"$Q11"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/2x6o9rf-h3eph.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/3d31ko1bzer5w.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/08kykm_-6tghn.js","async":true}],["$","script","script-2",{"src":"/_next/static/chunks/2t43bti3vbc64.js","async":true}],["$","script","script-3",{"src":"/_next/static/chunks/104b1ngck0ycn.js","async":true}],["$","script","script-4",{"src":"/_next/static/chunks/2wvuemts6ne7j.js","async":true}],["$","script","script-5",{"src":"/_next/static/chunks/1vt3cqxmz9d37.js","async":true}]],["$","html",null,{"lang":"en","className":"hwjeiq_variable HTqM2G_variable h-full antialiased","children":["$","body",null,{"className":"min-h-full bg-bg text-ink","children":[["$","$L8",null,{"children":["$","$L9",null,{"parallelRouterKey":"children","template":["$","$La",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}],["$","$Lb",null,{}]]}]}]]}],"p":"$@c","v":null,"s":"$d"},"c":"$Qe"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1e",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#0A0B0D"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L20",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1a",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Life around the job · Uprooters Club"}],["$","meta","1",{"name":"description","content":"The unwritten rules of American work nobody tells you."}],["$","meta","2",{"name":"application-name","content":"Uprooters Club"}],["$","link","3",{"rel":"manifest","href":"/manifest.webmanifest"}],["$","meta","4",{"name":"mobile-web-app-capable","content":"yes"}],["$","meta","5",{"name":"apple-mobile-web-app-title","content":"Uprooters Club"}],["$","meta","6",{"name":"apple-mobile-web-app-status-bar-style","content":"black-translucent"}],["$","link","7",{"rel":"icon","href":"/favicon.ico?favicon.0nri4xumafryk.ico","sizes":"48x48","type":"image/x-icon"}],["$","link","8",{"rel":"icon","href":"/icon.png?icon.3nl-0xkx4yt3n.png","sizes":"512x512","type":"image/png"}],["$","link","9",{"rel":"apple-touch-icon","href":"/apple-icon.png?apple-icon.369po47wzpdmx.png","sizes":"180x180","type":"image/png"}],["$","$L21","10",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@22","v":null,"s":"$d"}},"u":"$@23","b":"YynCGWERBPJ6LYPWh7lkh"}
+1b:null
+d:300
+23:true
+d:C
+15:"$undefined"
+12:"$undefined"
 10:"$undefined"
-d:"$undefined"
-b:"$undefined"
-6:"$undefined"
-21:"$undefined"
-1b:"$undefined"
+c:"$undefined"
+22:"$undefined"
+1c:"$undefined"
