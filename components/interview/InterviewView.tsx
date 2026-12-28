@@ -48,6 +48,7 @@ function Start({ today, was }: { today: number; was: Interview | null }) {
       <ol className="mb-8 space-y-3">{PLAN.steps.map((s, i) => <li key={s.id} className="flex gap-4"><span aria-hidden className="stat w-6 shrink-0 text-[1.8rem] text-ink-muted">{i + 1}</span><span><span className="block font-semibold">{s.title}</span><span className="block text-ink-muted">{s.line}</span></span></li>)}</ol>
       <h2 className="text-[1.9rem]">{PLAN.ask}</h2>
       <Days today={today} none={PLAN.none} onPick={(d) => saveInterview(() => fresh(d, was))} />
+      <Link href="/jobs" className={`mt-6 inline-flex items-center ${small}`}>No interview yet? Find the job first</Link>
     </div>
   );
 }
@@ -93,7 +94,7 @@ function Steps({ p, today, open }: { p: Interview; today: number; open: (s: Step
 
 const Done = ({ onClick, label = "Done" }: { onClick: () => void; label?: string }) => <button type="button" onClick={onClick} className={buttonClass("primary", "mt-8 min-h-14 w-full")}>{label}</button>;
 /** What AI is good for here, and the words that keep it from writing the person out. */
-function AskAI({ ai }: { ai: { line: string; prompt: string } }) {
+export function AskAI({ ai }: { ai: { line: string; prompt: string } }) {
   return (
     <section aria-label="Let AI do this part" className="mt-6 rounded-card border-2 border-line p-5">
       <p className="mb-3 font-semibold">{ai.line}</p>

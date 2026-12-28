@@ -1,0 +1,121 @@
+{
+  "title": "Find the job",
+  "short": "No interview yet?",
+  "promise": "The ads are one door. Most of this is about the other doors.",
+  "steps": [
+    {
+      "id": "profile", "title": "Fix your LinkedIn first", "min": 30, "line": "They look you up before they answer you.",
+      "intro": "Everyone you write to in the next steps will open your profile first. So this comes first.",
+      "parts": [
+        { "h": "The photo", "do": ["Your face, good light, plain background, one person. Not the wedding, not the passport office.", "Wear what you’d wear to the interview."] },
+        { "h": "The line under your name", "do": ["Put the job you want, in the words the ads use. Recruiters search by those words.", "Then the one thing you’re good at. “Supply chain manager | I fix late deliveries”.", "Your old company’s internal title means nothing here. Translate it."] },
+        { "h": "About", "do": ["Two lines on what you fix. One result with a number. One line on what you want next.", "Read it out loud. If you wouldn’t say it over coffee, cut it.", "Nobody at home knows your company? Add half a line: “the second-largest carmaker in India”."] },
+        { "h": "Your jobs", "do": ["Three lines a job: what was broken, what you did, what changed.", "Fill in Skills with the ones the ads ask for, and only if they’re true."] },
+        { "h": "Open to Work", "do": ["You have two settings: everyone sees it, or only recruiters do.", "Still employed? Choose recruiters only. LinkedIn tries to hide it from your own company, and says it can’t promise that.", "Out of work? The green ring is your call. Some recruiters like it, some don’t."] }
+      ],
+      "say": [{ "h": "Copy this shape", "text": "[Job you want] | I [what you fix] for [who]\n\nI [what you do] for [kind of company]. At [company, and what it is], I [did what], and [number] changed.\n\nI’m looking for [job] in [city or remote]. Working on something like that? Send me a message." }],
+      "ai": { "line": "AI writes a profile that could be anyone’s. Make it ask, then use your own words.", "prompt": "Help me fix my LinkedIn headline and About section for the American market.\n\nFirst read the three job ads below and list the words they share. Then interview me, one question at a time, about what I did and what changed because of it. Push me for numbers.\n\nWrite only from my answers. Keep my words. No “passionate”, no “results-driven”, no “leverage”. If something is missing, ask. Don’t invent anything.\n\nTHE JOB I WANT:\n\nTHREE ADS:" },
+      "more": [{ "to": "/tools/profile", "label": "Check your profile line by line" }]
+    },
+    {
+      "id": "search", "title": "Search like a recruiter", "min": 10, "line": "New ads, every morning, ten minutes. Then stop.",
+      "intro": "Type the job once. Every button below opens a search that’s already filled in.",
+      "parts": [
+        { "h": "On LinkedIn", "do": ["Look at this week’s ads only. An old one may be filled, or was never real.", "Search three titles, not one. The same job is a “program manager” here and an “operations lead” next door.", "Like a search? Turn on its job alert, daily. Let it come to you.", "Search Posts too. Managers write “I’m hiring” there, with their name on it."] },
+        { "h": "Before you apply", "do": ["Find the same job on the company’s own site, and apply there.", "It isn’t on their site? Be careful. It may be gone, or fake.", "Then look for one person in that team. That’s the next step, and it matters more than the form."] },
+        { "h": "Smells wrong", "do": ["No honest employer sends you a check and asks for some of it back. None asks you to pay to get hired.", "An offer by text from someone you never wrote to? Look up the company and call the number on its own site.", "Give your Social Security number and bank details after a real offer, never on a form."] }
+      ],
+      "places": [
+        { "name": "Built In", "url": "https://builtin.com/jobs", "for": "Tech companies, by city" },
+        { "name": "Wellfound", "url": "https://wellfound.com/jobs", "for": "Startups, often with the pay shown" },
+        { "name": "Dice", "url": "https://www.dice.com", "for": "Tech, contract and permanent" },
+        { "name": "We Work Remotely", "url": "https://weworkremotely.com", "for": "Remote jobs" },
+        { "name": "CareerOneStop", "url": "https://www.careeronestop.org", "for": "The government’s free job help, with an office near you" },
+        { "name": "Glassdoor", "url": "https://www.glassdoor.com", "for": "Interview questions and pay, from people who were there" },
+        { "name": "Blind", "url": "https://www.teamblind.com", "for": "What employees say without their names" }
+      ],
+      "placesNote": "On the last two, read ten posts, not one. People mostly write on their worst day.",
+      "say": [], "more": []
+    },
+    {
+      "id": "person", "title": "Get a person inside", "min": 15, "line": "Not your best friend. Someone you barely know.",
+      "intro": "A study of 20 million LinkedIn members found that close friends weren’t the best way to a new job. Contacts they knew only a little were, with about ten connections in common.",
+      "source": { "label": "The study, in Science", "url": "https://pubmed.ncbi.nlm.nih.gov/36107999/" },
+      "parts": [
+        { "h": "Who", "do": ["Someone who does the job, or worked there. Not the CEO, not HR.", "Start with what you share: your college, your old company, your city.", "Pick five a week. Fifty is spam, and it reads like spam."] },
+        { "h": "Ask for", "do": ["Fifteen minutes and their opinion. Not a job.", "Do your homework, then ask what isn’t on the website.", "Let them talk. End on time, even if it’s going well."] },
+        { "h": "How to ask for the referral", "do": ["Only after they’ve talked to you, and only for a job you can name.", "Make it easy: the link, and three lines they can forward.", "Leave them a way out. They’re putting their name on you."] }
+      ],
+      "say": [
+        { "h": "The first message", "text": "Hi [name], I saw you moved from [old field] to [team] at [company]. I’m trying to make the same move. Could I ask you two questions, 15 minutes, any day next week? If it’s a bad time, no problem." },
+        { "h": "Asking for the referral", "text": "Hi [name], thank you again for last week. This job looks like what we talked about: [link]. Would you be comfortable passing my name on? Here are three lines you can forward. If you’d rather not, I completely understand.\n\n[Name] ran [what] at [company]. [One result with a number]. Based in [city]." },
+        { "h": "Nothing after a week", "text": "Hi [name], just putting this back on top. Still curious how you made that move. If now isn’t good, I’ll leave you in peace." }
+      ],
+      "more": [{ "to": "/tools/network", "label": "Keep a list of who you wrote to" }]
+    },
+    {
+      "id": "head", "title": "Talk to headhunters", "min": 15, "line": "They don’t find you a job. They fill one.",
+      "intro": "The company pays them, not you. So don’t ask for help. Tell them, in five lines, which problem you’d solve for their client.",
+      "parts": [
+        { "h": "Which kind", "do": ["Retained: hired to fill one senior job. They call you.", "Contingency: paid only if you’re hired. They’re fast, and you’re one of many.", "Staffing agencies: contract work, often a good first door.", "Nobody honest charges you. A “headhunter” who wants money isn’t one."] },
+        { "h": "Find the right three", "do": ["Look for your field and your level. The button below fills in that search.", "Ask people who hire in your field who called them last.", "Three who know your field beat thirty who don’t."] },
+        { "h": "Sounds desperate", "do": ["“I’m open to anything.” Then they have nothing to match.", "Your résumé to forty of them on a Sunday night.", "A call every two days. Once a month, with something new to say, is plenty."] },
+        { "h": "Sounds like someone they want", "do": ["The title, the pay range and the city, without being asked.", "“Not for me, but I know who’d be good.” They remember that one.", "Write to them while you still like your job. That’s the best time."] },
+        { "h": "Protect yourself", "do": ["They send your résumé nowhere without asking you first. Say so, in writing.", "Keep a list of who sent you where. Two agencies sending you to one company can end it for you.", "They may ask if you’re authorized to work here. Answer truthfully. Not sure how? Ask an immigration attorney, not the recruiter."] }
+      ],
+      "say": [
+        { "h": "The first message", "text": "Hi [name], I see you place [supply chain] leaders in [Chicago]. I run [what] at [company], and last year I [result with a number].\n\nI’m not in a hurry. For the right job I’d move: [title], [city], around [pay range].\n\nWorth ten minutes, so you know me when it comes up?" },
+        { "h": "They call with the wrong job", "text": "Thank you for thinking of me. This one isn’t for me, because [reason]. What I’d say yes to is [title] in [city]. For this one, may I ask someone who’d be a good fit whether you can call them?" },
+        { "h": "A month later", "text": "Hi [name], one new thing since we talked: [result, project or certificate]. Still looking at [title] jobs in [city]. Anything moving?" }
+      ],
+      "more": []
+    },
+    {
+      "id": "nets", "title": "Find your people", "min": 10, "line": "Pick your area. Pick one group. Go twice.",
+      "intro": "Once is a visit. The second time somebody says “oh, you’re back”, and that’s when it starts to work.",
+      "parts": [
+        { "h": "Which one", "do": ["The group for your job, not only the group from your country. Go to both.", "Small and regular beats big and once a year.", "Offer to help at the door. You meet everyone, and you have a reason to say hello."] },
+        { "h": "Two that aren’t on any list", "do": ["Your college’s alumni club in this city. Search the college’s name and the city.", "Your old employer’s alumni group on LinkedIn. They already know what your job was."] }
+      ],
+      "say": [], "more": []
+    },
+    {
+      "id": "room", "title": "Walk into the room", "min": 10, "line": "Two good talks, then you’re allowed to leave.",
+      "intro": "Nobody there is having as much fun as it looks. Half of them are holding a drink so they have something to do with their hands.",
+      "parts": [
+        { "h": "Before", "do": ["Come early. Ten people is easy. A hundred is a wall.", "Look at who’s speaking, and have one question ready.", "Phone away. LinkedIn code ready on it."] },
+        { "h": "The first line", "do": ["Someone standing alone will be glad you came over.", "“Hi, I’m [name]. What brought you here?” That’s enough. It works on everyone.", "Joining a group? Stand at the edge, listen, then ask about what they just said."] },
+        { "h": "Your turn", "do": ["What you do in one breath, without your title. Build it above.", "Then a question back. Twenty seconds, not two minutes.", "Don’t ask for a job. Ask who else you should talk to."] },
+        { "h": "Getting out", "do": ["“I’m glad we talked. I’ll let you meet some other people.” Smile, go.", "They looked over your shoulder? It isn’t about you. Everyone does it here."] },
+        { "h": "The next morning", "do": ["Write to two people, before lunch. Mention one thing they said.", "Without this part, last night was just a drink."] }
+      ],
+      "say": [{ "h": "The next morning", "text": "Hi [name], good to meet you at [event] last night. I keep thinking about what you said about [thing]. Could I buy you a coffee in the next two weeks and hear the rest?" }],
+      "more": []
+    },
+    {
+      "id": "apply", "title": "Apply, then follow up", "min": 20, "line": "Ten good ones beat two hundred quick ones.",
+      "intro": "Everyone can send two hundred applications now. So that isn’t special anymore. A résumé that answers this ad still is.",
+      "parts": [
+        { "h": "The résumé", "do": ["One page, or two if you have the years.", "No photo, no age, no marital status, no passport details. They don’t want to know, and here that’s a kindness.", "Put the job’s own words in it, where they’re true.", "Every line: what you did, then a number.", "Simple layout. Two columns and icons can confuse the software that reads it first."] },
+        { "h": "AI, and still you", "do": ["Let it compare the ad and your résumé, and tell you what’s missing.", "Don’t let it write your results. You’ll be asked about every line.", "Read it out loud. Take out every word you’d never say."] },
+        { "h": "After you press send", "do": ["Write down the day, the job and who you know there.", "Tell your person inside, the same day.", "A week with no answer: one short message to the recruiter or the manager. Ten more days: one more. Then let it go.", "“Under review” means nothing. Don’t look at it every hour. Send the next one."] }
+      ],
+      "say": [{ "h": "A week later", "text": "Hi [name], I applied for [job] on [day]. I’ve done this before: [one result with a number]. Is it still open, and is there anything else you’d like to see from me?" }],
+      "ai": { "line": "Good use of AI: let it be the strict recruiter.", "prompt": "Act as a strict American recruiter. Here is a job ad and my résumé.\n\n1. Which five things does this ad care about most?\n2. For each, quote the line in my résumé that proves it, or say “missing”.\n3. Which lines could belong to anyone? Quote them.\n4. For everything missing, ask me one question.\n\nDon’t rewrite my résumé. Don’t invent experience or numbers.\n\nTHE AD:\n\nMY RÉSUMÉ:" },
+      "more": [{ "to": "/interview", "label": "They called? Get ready for the interview" }]
+    }
+  ],
+  "line": {
+    "title": "Your one breath",
+    "parts": [
+      { "label": "I work with", "eg": "hospitals" },
+      { "label": "when they", "eg": "run out of things they need" },
+      { "label": "Now I’m looking at", "eg": "bigger ones, here in Texas" },
+      { "label": "And ask back", "eg": "What brought you here?" }
+    ]
+  },
+  "fields": [
+    { "id": "all", "label": "Any field" }, { "id": "product", "label": "Product" }, { "id": "tech", "label": "Engineering and tech" }, { "id": "data", "label": "Data and AI" }, { "id": "design", "label": "Design" }, { "id": "marketing", "label": "Marketing" }, { "id": "sales", "label": "Sales" }, { "id": "hr", "label": "HR" }, { "id": "finance", "label": "Finance and accounting" }, { "id": "supply", "label": "Supply chain" }, { "id": "projects", "label": "Project management" }, { "id": "operations", "label": "Operations and manufacturing" }, { "id": "health", "label": "Healthcare" }, { "id": "leaders", "label": "General management" }, { "id": "startups", "label": "Startups" }
+  ],
+  "checked": "We put this list together in December 2026 from what the groups say about themselves. We haven’t been to all of them, and links move. Look at their next event before you go. Nobody paid to be here."
+}

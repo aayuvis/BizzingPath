@@ -20,7 +20,7 @@ export function InterviewNext({ p, today }: { p: Interview | null; today: number
   return (
     <Link href="/interview" className="flex min-h-[112px] items-center gap-4 overflow-hidden rounded-card bg-surface pr-5 hover:bg-surface-muted">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={asset(`/art/${PUSH.photo}.webp`)} alt="" className="h-[112px] w-[104px] shrink-0 object-cover" style={{ objectPosition: PUSH.pos ?? "50% 25%" }} />
+      <img src={asset(`/art/${PUSH.photo}.webp`)} alt="" className="min-h-[112px] w-[104px] shrink-0 self-stretch object-cover" style={{ objectPosition: PUSH.pos ?? "50% 25%" }} />
       <span className="min-w-0 flex-1 py-3">
         <span className="block font-display text-[1.6rem] font-bold uppercase leading-[0.95]">{title}</span>
         <span className="mt-1.5 block font-semibold text-accent">{sub}</span>

@@ -15,6 +15,7 @@
  *   bp_ref, bp_speak, bp_clips, bp_replies   the same, for the rounds inside Speak, Watch and Coach
  *   bp_moments     Coach: which moment is coming, the taps, the day to ask, how it went (never a word typed)
  *   bp_interview   the interview plan: the day, steps done, seconds spoken, how it went (never a recording or a word typed)
+ *   bp_jobs        finding the job (lib/jobs.ts): which steps are done. The job and the area they type are never kept
  *   bp_reps        hard things done at work, tapped by hand: the day and the kind
  *   bp_watched     films seen to the end
  *   bp_used        films seen: when, and whether the line was used at work (a tap)
@@ -32,6 +33,7 @@ import { useSyncExternalStore } from "react";
 import { EMPTY, type AccentLog } from "../accent/plan";
 import { EMPTY_FEED, type FeedLog } from "../feed";
 import type { Entry } from "../coach/moments";
+import type { HuntLog } from "@/lib/jobs";
 import type { Interview } from "../interview";
 import type { Tap } from "../reps";
 import { answer, NO_LOOP, type Answers, type Loop } from "../skills";
@@ -39,7 +41,7 @@ import { dayNumber } from "../today";
 import { EMPTY_CHECK, type CheckLog } from "../check";
 
 const EVT = "bp-store";
-export const KEYS = ["bp_lens", "bp_at", "bp_lessons", "bp_phrases", "bp_challenges", "bp_checkpoints", "bp_drills", "bp_hooks", "bp_activity", "bp_profile", "bp_skip", "bp_heard", "bp_daily", "bp_feed", "bp_ref", "bp_speak", "bp_clips", "bp_replies", "bp_answers", "bp_loop", "bp_moments", "bp_watched", "bp_used", "bp_toons", "bp_check", "bp_accent", "bp_coach", "bp_dress", "bp_journeys", "bp_interview", "bp_reps"] as const;
+export const KEYS = ["bp_lens", "bp_at", "bp_lessons", "bp_phrases", "bp_challenges", "bp_checkpoints", "bp_drills", "bp_hooks", "bp_activity", "bp_profile", "bp_skip", "bp_heard", "bp_daily", "bp_feed", "bp_ref", "bp_speak", "bp_clips", "bp_replies", "bp_answers", "bp_loop", "bp_moments", "bp_watched", "bp_used", "bp_toons", "bp_check", "bp_accent", "bp_coach", "bp_dress", "bp_journeys", "bp_interview", "bp_reps", "bp_jobs"] as const;
 
 const raw = (k: string) => {
   try {
@@ -144,6 +146,7 @@ export const saveMoments = (f: (l: Entry[]) => Entry[]) => write("bp_moments", f
 /** The interview plan (lib/interview.ts); null puts it away. */
 export const saveInterview = (f: (p: Interview | null) => Interview | null) => write("bp_interview", f(read<Interview | null>("bp_interview", null)));
 /** Reps tapped by hand (lib/reps.ts). */
+export const saveHunt = (f: (l: HuntLog) => HuntLog) => write("bp_jobs", f(read<HuntLog>("bp_jobs", [])));
 export const saveReps = (f: (l: Tap[]) => Tap[]) => write("bp_reps", f(read<Tap[]>("bp_reps", [])).slice(-400));
 /** The full check (lib/check.ts). */
 export const saveCheck = (f: (l: CheckLog) => CheckLog) => write("bp_check", f(read<CheckLog>("bp_check", EMPTY_CHECK)));

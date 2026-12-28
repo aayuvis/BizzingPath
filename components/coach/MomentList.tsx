@@ -5,6 +5,7 @@ import { asset } from "@/lib/base";
 import { CHAT, current, dayName, GROUPS, isOver, momentOf, MOMENTS, NO_ENTRIES, open, type Entry, type Moment } from "@/lib/coach/moments";
 import { useKey } from "@/lib/lesson/state";
 import { dayNumber } from "@/lib/today";
+import { JobsDoor } from "@/components/jobs/JobsDoor";
 import { InterviewDoor } from "@/components/interview/InterviewNext";
 import { After, Bubble, Pick, Picks } from "./bits";
 
@@ -33,7 +34,7 @@ export function MomentList() {
   const still = open(all), over = still.find((e) => isOver(e, today)), ahead = still.filter((e) => !isOver(e, today));
   return (
     <div className="space-y-3">
-      <div className="mb-6 max-w-[640px]"><InterviewDoor today={today} /></div>
+      <div className="mb-6 grid gap-2.5 lg:grid-cols-2 lg:gap-4"><JobsDoor /><InterviewDoor today={today} /></div>
       {over && <div className="mb-8"><After key={over.id + over.at} m={momentOf(over.id)!} e={over} today={today} /></div>}
       {ahead.length > 0 && <ul aria-label="Your next talks" className={`mb-6 ${grid}`}>{ahead.map((e) => <li key={e.id}><Tile m={momentOf(e.id)!} e={e} today={today} /></li>)}</ul>}
       <div className="max-w-[640px] space-y-3">
