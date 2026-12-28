@@ -14,7 +14,10 @@ export interface Env {
   /** Most sign-in emails in a day, for everyone together: the email service's own limit. */
   CODES_PER_DAY?: string;
 }
-const ORIGIN = /^(https:\/\/(www\.)?uprootersclub\.com|http:\/\/localhost(:\d+)?)$/;
+const ORIGIN = /^(https:\/\/(www\.)?uprootersclub\.com|http:\/\/localhost(:\d+)?|capacitor:\/\/localhost|https:\/\/localhost)$/;
+/** The iPhone and Android apps. Stripe opens in the phone's browser and can't return into them, so it ends on our website. */
+const IN_APP = ["capacitor://localhost", "https://localhost"];
+const SITE = "https://uprootersclub.com";
 const EMAIL = /^[^\s@"'<>(),;:\\]{1,64}@[a-z0-9-]+(\.[a-z0-9-]+)+$/;
 const EVENTS = ["checkout.session.completed", "customer.subscription.created", "customer.subscription.updated", "customer.subscription.deleted", "invoice.paid", "invoice.payment_failed"];
 
@@ -185,7 +188,7 @@ export async function handle(req: Request, env: Env, go: Fetch = (u, i) => fetch
       if (code && !promo) throw new Say(404, "offer");
       await pay.closeOpen(cus);
       const consentAt = new Date(now).toISOString();
-      const url = await pay.checkout({ customer: cus, userId: user.id, plan: b.plan, trialDays: trial ? TRIAL_DAYS : 0, promo: promo?.id, origin, consentAt, consent: CONSENT, now });
+      const url = await pay.checkout({ customer: cus, userId: user.id, plan: b.plan, trialDays: trial ? TRIAL_DAYS : 0, promo: promo?.id, ...(IN_APP.includes(origin) ? { origin: SITE, app: true } : { origin }), consentAt, consent: CONSENT, now });
       await db.save(user.id, { consent_at: consentAt });
       return say(200, { url });
     }
@@ -194,7 +197,7 @@ export async function handle(req: Request, env: Env, go: Fetch = (u, i) => fetch
       if (!row.stripe_customer_id) throw new Say(404, "none");
       await limit("portal", user.id, 3600, 20);
       const cancel = b.to === "cancel" && row.stripe_subscription_id && ["trialing", "active", "past_due"].includes(row.status) && !row.ends_at ? row.stripe_subscription_id : null;
-      return say(200, { url: await pay.portal(row.stripe_customer_id, origin, cancel) });
+      return say(200, { url: await pay.portal(row.stripe_customer_id, IN_APP.includes(origin) ? `${SITE}/join/?app=done` : `${origin}/me/?member=1`, cancel) });
     }
 
     // /delete: stop the payments first. If that fails the account stays, so nobody is charged for one they can't open.

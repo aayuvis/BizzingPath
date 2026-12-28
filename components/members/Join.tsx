@@ -5,6 +5,8 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "rea
 import { Check } from "lucide-react";
 import { Brand } from "@/components/brand/Mark";
 import { buttonClass } from "@/components/ui/Button";
+import { APP } from "@/lib/base";
+import { useCanBuy } from "@/lib/native";
 import { check, checkout, day, go, MembersError, offer, openNow, plans, said, sendCode, setTry, signOut, tester, useMember, useMembersOn, verify, type Offer, type Saved } from "@/lib/members/client";
 import { CONSENT, less, money, PLANS, SELLER, SUPPORT, TRIAL_DAYS, type Plan, type Prices } from "@/lib/members/plans";
 
@@ -18,7 +20,7 @@ const safe = (x: string | null) => (x && /^\/[a-z][\w./-]*$/i.test(x) && !x.star
 /** Sign in, choose a plan, pay at Stripe, come back. One thing at a time. */
 export function Join() {
   const s = useMember(), on = useMembersOn();
-  const [q, setQ] = useState<{ to: string; paid: boolean; back: boolean; signIn: boolean } | null>(null);
+  const [q, setQ] = useState<{ to: string; paid: boolean; back: boolean; signIn: boolean; app: string | null } | null>(null);
   useEffect(() => {
     const p = new URLSearchParams(location.search);
     setTry(p.get("try"));
@@ -28,7 +30,7 @@ export function Join() {
       else to = safe(sessionStorage.getItem(TO));
     } catch {}
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the address is only known in the browser
-    setQ({ to: to ?? "/today", paid: p.has("paid"), back: p.has("back"), signIn: p.has("in") });
+    setQ({ to: to ?? "/today", paid: p.has("paid"), back: p.has("back"), signIn: p.has("in"), app: p.get("app") });
   }, []);
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-[560px] flex-col px-5 pb-12 pt-8">
@@ -36,6 +38,7 @@ export function Join() {
         <Link href="/today" aria-label="Uprooters Club, Today"><Brand size={30} /></Link>
       </div>
       {!q || s === undefined ? <div className="min-h-[50dvh]" aria-busy="true" />
+        : q.app && !APP ? <BackToApp how={q.app} />
         : !on ? <div><h1 className="mb-4 text-[2.8rem]">Not open yet</h1><p className="mb-8 text-[1.05rem] text-ink-muted">Membership is on its way. Until then, everything is open.</p><Link href="/today" className={buttonClass("primary", "w-full")}>Go to Today</Link></div>
         : !s ? <SignIn signIn={q.signIn} paid={q.paid} />
         : s.member.open && openNow(s, s.at) ? <Ready to={q.to} s={s} />
@@ -49,13 +52,24 @@ export function Join() {
   );
 }
 
-function SignIn({ signIn, paid }: { signIn: boolean; paid: boolean }) {
+/** Stripe opened in the phone's browser from our app: this is where it ends. */
+function BackToApp({ how }: { how: string }) {
+  return (
+    <div>
+      <h1 className="mb-4 text-[2.8rem]">{how === "paid" ? "Thank you" : how === "back" ? "Nothing was charged" : "All done"}</h1>
+      <p className="text-[1.05rem] text-ink-muted">Go back to the Uprooters Club app to carry on. You can close this page.</p>
+    </div>
+  );
+}
+
+function SignIn({ signIn: only, paid }: { signIn: boolean; paid: boolean }) {
+  const buy = useCanBuy(), signIn = only || !buy;
   const [email, setEmail] = useState(""), [code, setCode] = useState("");
   const [sent, setSent] = useState(false), [busy, setBusy] = useState(false), [err, setErr] = useState("");
   const [again, setAgain] = useState(0);
   const [prices, setPrices] = useState<Prices | null>(null);
   const box = useRef<HTMLInputElement>(null);
-  useEffect(() => { plans().then(setPrices, () => {}); }, []);
+  useEffect(() => { if (buy) plans().then(setPrices, () => {}); }, [buy]);
   useEffect(() => { if (sent) box.current?.focus(); }, [sent]);
   useEffect(() => {
     if (!again) return;
@@ -104,6 +118,8 @@ function SignIn({ signIn, paid }: { signIn: boolean; paid: boolean }) {
 }
 
 function Choose({ s, back }: { s: Saved; back: boolean }) {
+  const buy = useCanBuy();
+  const [away, setAway] = useState(false);
   const [plan, setPlan] = useState<Plan>("yearly");
   const [prices, setPrices] = useState<Prices | null>(null);
   const [trial, setTrial] = useState(s.member.trial);
@@ -112,7 +128,7 @@ function Choose({ s, back }: { s: Saved; back: boolean }) {
   const [err, setErr] = useState(""), [codeErr, setCodeErr] = useState("");
   const [now, setNow] = useState(() => Date.now());
   const load = () => plans().then((p) => { setPrices(p); setErr(""); }, (e) => setErr(said(e)));
-  useEffect(() => { load(); }, []);
+  useEffect(() => { if (buy) load(); }, [buy]);
   // The dates below are for a payment made today: keep "today" true if the page is left open overnight.
   useEffect(() => { const t = setInterval(() => setNow(Date.now()), 60_000); return () => clearInterval(t); }, []);
   const cut = deal?.kind === "percent" ? deal : null;
@@ -121,13 +137,14 @@ function Choose({ s, back }: { s: Saved; back: boolean }) {
 
   const apply = async () => {
     setBusy(true); setCodeErr("");
-    try { setDeal({ ...(await offer(code)), code: code.trim() }); setYes(false); } catch (e) { setCodeErr(said(e)); setDeal(null); } finally { setBusy(false); }
+    try { const o = await offer(code); if (!buy && o.kind !== "tester") throw new MembersError("offer"); setDeal({ ...o, code: code.trim() }); setYes(false); } catch (e) { setCodeErr(said(e)); setDeal(null); } finally { setBusy(false); }
   };
   const start = async () => {
     setBusy(true); setErr("");
     try {
       if (deal?.kind === "tester") return await tester(deal.code);
       go((await checkout({ plan, cents: prices![plan], trial, code: deal?.code, consent: CONSENT })).url);
+      if (APP) { setAway(true); setBusy(false); }
       return; // stay busy: the page is changing
     } catch (e) {
       setErr(said(e));
@@ -164,6 +181,16 @@ function Choose({ s, back }: { s: Saved; back: boolean }) {
       </div>
     );
   }
+  if (!buy)
+    return (
+      <div>
+        <h1 className="mb-4 text-[2.8rem]">No membership on this email</h1>
+        <p className="text-ink-muted">If you joined with a different one, use that.</p>
+        {codeBox}
+        {who}
+      </div>
+    );
+  if (away) return <Paid away={() => setAway(false)} />;
   if (!prices) return err ? <div><Oops>{err}</Oops><button type="button" onClick={load} className={buttonClass("secondary", "mt-5 w-full")}>Try again</button>{who}</div> : <div className="min-h-[50dvh]" aria-busy="true" />;
   const per = PLANS[plan].per, full = money(prices[plan]), one = money(pays(plan));
   const then = !cut ? `${one} a ${per}` : plan === "yearly" ? `${one} for the first year, then ${full} a year` : `${one} a month for the first ${cut.months} months, then ${full} a month`;
@@ -205,11 +232,19 @@ function Choose({ s, back }: { s: Saved; back: boolean }) {
   );
 }
 
-/** Back from Stripe: its message can take a few seconds. */
-function Paid() {
+/** Back from Stripe: its message can take a few seconds. `away`: in the apps, Stripe is open in the browser and they may yet come back without paying. */
+function Paid({ away }: { away?: () => void }) {
+  const [back, setBack] = useState(!away);
   const [late, setLate] = useState(false);
   const [round, setRound] = useState(0);
   useEffect(() => {
+    if (back) return;
+    const look = () => { if (document.visibilityState === "visible") setBack(true); };
+    document.addEventListener("visibilitychange", look);
+    return () => document.removeEventListener("visibilitychange", look);
+  }, [back]);
+  useEffect(() => {
+    if (!back) return;
     let live = true;
     (async () => {
       for (let i = 0; live && i < 8; i++) {
@@ -220,12 +255,22 @@ function Paid() {
       if (live) setLate(true);
     })();
     return () => { live = false; };
-  }, [round]);
+  }, [round, back]);
+  if (!back)
+    return (
+      <div>
+        <h1 className="mb-4 text-[2.8rem]">Finish at Stripe</h1>
+        <p className="text-ink-muted">Its page is open in your browser. Come back here when you’re done.</p>
+        <button type="button" onClick={() => setBack(true)} className={buttonClass("primary", "mt-6 w-full")}>I’m done</button>
+        <button type="button" onClick={away} className={buttonClass("ghost", "mt-2 w-full")}>Back to the plans</button>
+      </div>
+    );
   return (
     <div role="status">
       <h1 className="mb-4 text-[2.8rem]">{late ? "Almost there" : "Opening everything"}</h1>
       <p className="text-ink-muted">{late ? <>We haven’t heard from Stripe yet. You don’t need to pay again. Try once more in a minute, or write to {SUPPORT}.</> : "This takes a few seconds."}</p>
       {late && <button type="button" onClick={() => { setLate(false); setRound(round + 1); }} className={buttonClass("primary", "mt-6 w-full")}>Look again</button>}
+      {late && away && <button type="button" onClick={away} className={buttonClass("ghost", "mt-2 w-full")}>I didn’t pay: back to the plans</button>}
     </div>
   );
 }

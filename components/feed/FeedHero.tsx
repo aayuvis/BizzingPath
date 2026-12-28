@@ -1,12 +1,14 @@
 "use client";
 import Link from "next/link";
 import { ArrowUp, CalendarPlus } from "lucide-react";
-import { asset } from "@/lib/base";
+import { APP, asset } from "@/lib/base";
 import type { LessonPack } from "@/lib/content/schemas";
 import { daysPlayed, EMPTY_FEED, ROUND, ROUNDS, type Card, type FeedFilm, type FeedLog } from "@/lib/feed";
 import { saveLoop, useKey } from "@/lib/lesson/state";
 import { AXES } from "@/lib/onboarding/config";
 import { axisOf, GOAL, lessonItem, NO_LOOP, type Loop } from "@/lib/skills";
+import { AppRemind } from "@/components/me/AppRemind";
+import { useReminder } from "@/lib/native";
 import { buttonClass } from "@/components/ui/Button";
 import { Edge } from "./Edge";
 import { useFeed } from "./useFeed";
@@ -71,6 +73,8 @@ export function DaysIn() {
 /** Offered in the first days only, and gone once tapped. A plain calendar file: nothing is sent, nobody signs up. */
 function Remind() {
   const loop = useKey<Loop>("bp_loop", NO_LOOP), n = daysPlayed(useKey<FeedLog>("bp_feed", EMPTY_FEED));
+  const set = useReminder();
   if (!loop || loop.cal || n > 3) return null;
+  if (APP) return set ? null : <div className="mt-6"><p className="mb-2 font-semibold">Same time tomorrow?</p><AppRemind /></div>;
   return <a href={asset("/remind.ics")} onClick={() => saveLoop((l) => ({ ...l, cal: 1 }))} className="mt-4 flex min-h-12 items-center gap-3 font-semibold hover:underline underline-offset-4"><CalendarPlus size={20} aria-hidden className="text-accent" />Put it in my calendar, 8 every morning</a>;
 }

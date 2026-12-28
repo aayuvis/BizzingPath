@@ -103,7 +103,7 @@ export function stripe(key: string, prices: Prices, go: Fetch) {
       if (s.metadata?.app === APP) await call("POST", `checkout/sessions/${s.id}/expire`).catch((e) => { if (!(e instanceof StripeError) || e.status >= 500) throw e; });
   }
 
-  async function checkout(o: { customer: string; userId: string; plan: Plan; trialDays: number; promo?: string; origin: string; consentAt: string; consent: string; now: number }): Promise<string> {
+  async function checkout(o: { customer: string; userId: string; plan: Plan; trialDays: number; promo?: string; origin: string; app?: boolean; consentAt: string; consent: string; now: number }): Promise<string> {
     const s = await call<{ url: string }>("POST", "checkout/sessions", {
       mode: "subscription",
       customer: o.customer,
@@ -114,13 +114,13 @@ export function stripe(key: string, prices: Prices, go: Fetch) {
       ...(o.promo ? { discounts: [{ promotion_code: o.promo }] } : {}),
       metadata: { app: APP },
       expires_at: Math.floor(o.now / 1000) + 3600, // the date shown for the first payment stays true
-      success_url: `${o.origin}/join/?paid=1`,
-      cancel_url: `${o.origin}/join/?back=1`,
+      success_url: `${o.origin}/join/?${o.app ? "app=paid" : "paid=1"}`,
+      cancel_url: `${o.origin}/join/?${o.app ? "app=back" : "back=1"}`,
     });
     return s.url;
   }
 
-  async function portal(cus: string, origin: string, cancel: string | null): Promise<string> {
+  async function portal(cus: string, back: string, cancel: string | null): Promise<string> {
     const conf = (await list<{ id: string; metadata?: { app?: string } }>("billing_portal/configurations", { active: true })).find((c) => c.metadata?.app === APP)
       ?? (await call<{ id: string }>("POST", "billing_portal/configurations", {
         business_profile: { headline: `Uprooters Club, sold by ${SELLER}`, privacy_policy_url: "https://uprootersclub.com/privacy/", terms_of_service_url: "https://uprootersclub.com/terms/" },
@@ -128,8 +128,8 @@ export function stripe(key: string, prices: Prices, go: Fetch) {
         metadata: { app: APP },
       }, "portal-1"));
     const s = await call<{ url: string }>("POST", "billing_portal/sessions", {
-      customer: cus, configuration: conf.id, return_url: `${origin}/me/?member=1`,
-      ...(cancel ? { flow_data: { type: "subscription_cancel", subscription_cancel: { subscription: cancel }, after_completion: { type: "redirect", redirect: { return_url: `${origin}/me/?member=1` } } } } : {}),
+      customer: cus, configuration: conf.id, return_url: back,
+      ...(cancel ? { flow_data: { type: "subscription_cancel", subscription_cancel: { subscription: cancel }, after_completion: { type: "redirect", redirect: { return_url: back } } } } : {}),
     });
     return s.url;
   }

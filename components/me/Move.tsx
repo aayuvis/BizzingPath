@@ -4,14 +4,16 @@ import { useRouter } from "next/navigation";
 import { useState, useSyncExternalStore } from "react";
 import { Brand } from "@/components/brand/Mark";
 import { buttonClass } from "@/components/ui/Button";
-import { asset } from "@/lib/base";
+import { APP, shareUrl } from "@/lib/base";
+import { shareLink } from "@/lib/native";
 import { exportCode, importCode } from "@/lib/lesson/state";
 
 /** On the old device: a link that carries your place. The part after # never reaches a server. */
 export function MoveLink() {
   const [said, setSaid] = useState("");
   const share = async () => {
-    const url = `${location.origin}${asset("/move/")}#${exportCode()}`;
+    const url = shareUrl(`/move/#${exportCode()}`);
+    if (APP) return void (await shareLink(url));
     try {
       if (navigator.share && matchMedia("(pointer: coarse)").matches) await navigator.share({ title: "Uprooters Club", url });
       else {
@@ -26,7 +28,21 @@ export function MoveLink() {
     <>
       <button type="button" onClick={share} className={buttonClass("secondary", "w-full sm:w-auto")}>Get my link</button>
       <p role="status" className="mt-2 min-h-6 text-[0.9rem] text-ink-muted">{said}</p>
+      {APP && <PasteLink />}
     </>
+  );
+}
+
+/** In the apps a link opens the website, so the way in from another device is to paste it here. */
+function PasteLink() {
+  const router = useRouter();
+  const [text, setText] = useState("");
+  const code = text.split("#")[1]?.trim();
+  return (
+    <form className="mt-2 flex gap-2" onSubmit={(e) => { e.preventDefault(); if (code) router.push(`/move/#${code}`); }}>
+      <input aria-label="Paste your link" placeholder="Paste your link" value={text} onChange={(e) => setText(e.target.value)} autoComplete="off" autoCapitalize="none" className="min-h-12 min-w-0 flex-1 rounded-control border border-line bg-surface px-4 placeholder:text-ink-muted" />
+      <button type="submit" disabled={!code} className={buttonClass("secondary")}>Open</button>
+    </form>
   );
 }
 

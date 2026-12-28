@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Card } from "@/components/shell/Page";
 import { ButtonLink, buttonClass } from "@/components/ui/Button";
+import { useCanBuy } from "@/lib/native";
 import { check, day, go, openNow, portal, removeAccount, said, signOut, useMember, useMembersOn } from "@/lib/members/client";
 import type { Member } from "@/lib/members/plans";
 
@@ -23,6 +24,7 @@ export function MemberCard() {
 
 function Membership() {
   const s = useMember();
+  const buy = useCanBuy();
   const [now] = useState(() => Date.now());
   const [busy, setBusy] = useState(false), [err, setErr] = useState(""), [sure, setSure] = useState(false), [gone, setGone] = useState(false);
   useEffect(() => { if (new URLSearchParams(location.search).has("member")) check(true).catch(() => {}); }, []);
@@ -41,7 +43,7 @@ function Membership() {
         <>
           <p className="mb-4 text-ink-muted">{gone ? "Your account is deleted. Your progress is still on this device." : "You’re not signed in."}</p>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-            <ButtonLink href="/join?to=/me" className="w-full">Join</ButtonLink>
+            {buy && <ButtonLink href="/join?to=/me" className="w-full">Join</ButtonLink>}
             <ButtonLink href="/join?to=/me&in=1" variant="secondary" className="w-full">Sign in</ButtonLink>
           </div>
         </>
@@ -51,8 +53,8 @@ function Membership() {
           {m.plan && <p className="mt-3 text-[1.1rem] font-semibold">{NAME[m.plan]}</p>}
           <p className="mb-4 mt-1">{how(m, open)}</p>
           <div className="flex flex-col gap-2">
-            {!open && <ButtonLink href="/join?to=/me" className="w-full">Choose a plan</ButtonLink>}
-            {paid && <button type="button" disabled={busy} onClick={() => act(async () => go((await portal()).url))} className={buttonClass("secondary", "w-full")}>Card and receipts</button>}
+            {!open && buy && <ButtonLink href="/join?to=/me" className="w-full">Choose a plan</ButtonLink>}
+            {paid && buy && <button type="button" disabled={busy} onClick={() => act(async () => go((await portal()).url))} className={buttonClass("secondary", "w-full")}>Card and receipts</button>}
             {paid && open && !m.ends && <button type="button" disabled={busy} onClick={() => act(async () => go((await portal("cancel")).url))} className={buttonClass("secondary", "w-full")}>Cancel membership</button>}
             <button type="button" disabled={busy} onClick={signOut} className={buttonClass("secondary", "w-full")}>Sign out</button>
             {sure ? (

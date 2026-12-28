@@ -4,6 +4,7 @@
  * One key, not one of the bp_ ones ("uc_member"): erasing or moving your progress doesn't touch your membership.
  */
 import { useSyncExternalStore } from "react";
+import { APP } from "../base";
 import { itemOf, type Lessons } from "../lesson/state";
 import { MEMBERS_ON, TRIAL_RUN, type Member, type Plan, type Prices } from "./plans";
 
@@ -160,6 +161,12 @@ export async function removeAccount() { await mine("/delete", { sure: true }); p
 /** Off to Stripe: only ever to a secure page. */
 export function go(url: string) {
   if (!url.startsWith("https://")) throw new MembersError("bad");
+  // In the apps the page opens in the phone's browser, so look again when they come back.
+  if (APP) document.addEventListener("visibilitychange", function back() {
+    if (document.visibilityState !== "visible") return;
+    document.removeEventListener("visibilitychange", back);
+    check(true).catch(() => {});
+  });
   location.assign(url);
 }
 export const day = (d: string | number | Date) => new Date(d).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });

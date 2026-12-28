@@ -2,14 +2,16 @@
 /** A short clip of the film, sent through the phone's own share sheet; where there is none, it downloads. */
 import { useState } from "react";
 import { Share2 } from "lucide-react";
-import { asset } from "@/lib/base";
+import { APP, asset, shareUrl } from "@/lib/base";
+import { shareLink } from "@/lib/native";
 import type { FilmInfo } from "./Film";
 
 export function Share({ film, label: idle = "Share a clip" }: { film: Pick<FilmInfo, "id" | "line">; label?: string }) {
   const [state, setState] = useState<"idle" | "busy" | "ready" | "saved" | "off">("idle");
   const [file, setFile] = useState<File | null>(null);
-  const link = () => `${location.origin}${asset("/watch/")}?film=${film.id}`;
+  const link = () => shareUrl(`/watch/?film=${film.id}`);
   const send = async () => {
+    if (APP) return void (await shareLink(link(), film.line));
     try {
       let f = file;
       if (!f) {

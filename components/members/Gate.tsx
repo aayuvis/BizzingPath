@@ -6,6 +6,7 @@ import { AppNav } from "@/components/shell/AppNav";
 import { ButtonLink } from "@/components/ui/Button";
 import { NAV } from "@/components/shell/nav";
 import { useKey, type Lessons } from "@/lib/lesson/state";
+import { useCanBuy } from "@/lib/native";
 import { check, freeItem, isFree, openNow, useMember, useMembersOn } from "@/lib/members/client";
 
 const HOURS = 6 * 3600_000;
@@ -39,6 +40,7 @@ function Door({ children }: { children: ReactNode }) {
 
 function Lock({ path, known, ended, done }: { path: string; known: boolean; ended: boolean; done: boolean }) {
   const tabs = NAV.some((n) => path.startsWith(n.href)) || /^\/(reference|dress|usa|tools|practice|journeys)(\/|$)/.test(path);
+  const buy = useCanBuy();
   const to = `/join?to=${encodeURIComponent(path)}`;
   return (
     <div className={tabs ? "min-h-dvh lg:pl-[232px]" : "min-h-dvh"}>
@@ -47,10 +49,10 @@ function Lock({ path, known, ended, done }: { path: string; known: boolean; ende
         {!tabs && <div className="mb-10"><Brand size={30} /></div>}
         <p className="tag mb-3 text-accent">Members</p>
         <h1 className="mb-4 text-[2.8rem] lg:text-[3.4rem]">{ended ? "Your membership has ended" : done ? "Your first lesson was free" : "This part is for members"}</h1>
-        <p className="mb-8 text-[1.05rem] text-ink-muted">{ended ? "Your progress is still here. Join again to go on." : "Every lesson, the coach, the tools and the daily cards. The first 7 days are free."}</p>
+        <p className="mb-8 text-[1.05rem] text-ink-muted">{ended ? "Your progress is still here." : `Every lesson, the coach, the tools and the daily cards.${buy ? " The first 7 days are free." : ""}`}</p>
         <div className="flex flex-col gap-2.5">
-          <ButtonLink href={to} className="w-full">{ended ? "Join again" : known ? "Choose a plan" : "Start 7 days free"}</ButtonLink>
-          {!known && <ButtonLink href={`${to}&in=1`} variant="secondary" className="w-full">I’m a member: sign in</ButtonLink>}
+          {buy && <ButtonLink href={to} className="w-full">{ended ? "Join again" : known ? "Choose a plan" : "Start 7 days free"}</ButtonLink>}
+          {(!known || !buy) && <ButtonLink href={`${to}&in=1`} variant={buy ? "secondary" : "primary"} className="w-full">{known ? "Your membership" : "I’m a member: sign in"}</ButtonLink>}
           <ButtonLink href="/watch" variant="ghost" className="w-full">Watch the free videos</ButtonLink>
         </div>
       </main>

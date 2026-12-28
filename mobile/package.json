@@ -1,0 +1,14 @@
+{
+  "name": "uprooters-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The iPhone and Android apps: the same site, packed in, with a daily reminder. See README.md.",
+  "dependencies": {
+    "@capacitor/android": "9.2.1",
+    "@capacitor/cli": "9.2.1",
+    "@capacitor/core": "9.2.1",
+    "@capacitor/ios": "9.2.1",
+    "@capacitor/local-notifications": "9.0.1",
+    "@capacitor/share": "9.0.3"
+  }
+}

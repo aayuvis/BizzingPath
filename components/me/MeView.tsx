@@ -9,6 +9,7 @@ import { Card } from "@/components/shell/Page";
 import { MemberCard } from "@/components/members/MemberCard";
 import { NoteCard } from "@/components/founders/NotesView";
 import { buttonClass } from "@/components/ui/Button";
+import { APP } from "@/lib/base";
 import { eraseAll, togglePhrase, useKey, type SavedPhrase } from "@/lib/lesson/state";
 import { useProfile } from "@/lib/profile";
 import { useMembersOn } from "@/lib/members/client";
@@ -16,6 +17,7 @@ import { NO_LOOP, wins, type Loop } from "@/lib/skills";
 import { plain, speak } from "@/lib/speech/device";
 import { usePath } from "@/lib/usePath";
 import { LensPicker } from "./LensPicker";
+import { AppRemind } from "./AppRemind";
 import { MoveLink } from "./Move";
 
 /** Lines they took from the cards and used at work. */
@@ -70,6 +72,12 @@ export function MeView() {
           <MoveLink />
         </Card>
         <MemberCard />
+        {APP && (
+          <Card>
+            <h2 className="mb-4 text-[1.7rem]">Daily reminder</h2>
+            <AppRemind />
+          </Card>
+        )}
         <NoteCard />
         <Card>
           <h2 className="mb-1 text-[1.7rem]">Your data</h2>
