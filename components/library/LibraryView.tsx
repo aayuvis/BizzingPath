@@ -19,7 +19,7 @@ import { useLibrary } from "./useLibrary";
 export function LibraryView() {
   const l = useLibrary(), profile = useProfile(), rating = useRating(), answers = useKey<Answers>("bp_answers", {});
   const [text, setText] = useState<string | null>(null);
-  const head = <><h1 className="sr-only">Courses</h1><div className="mb-5"><LibraryHead at="/library" text={text} onText={setText} /></div></>;
+  const head = <LibraryHead at="/library" text={text} onText={setText} />;
   if (!l || profile === undefined || !rating || !answers) return <>{head}<div className="min-h-[80dvh]" aria-busy="true" /></>;
   const { plan, lens, done } = l;
   if (text?.trim()) {

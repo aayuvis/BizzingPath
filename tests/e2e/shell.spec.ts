@@ -43,6 +43,29 @@ test("the tabs, in order, each opening its screen", async ({ page }) => {
   expect(third).toEqual([]);
 });
 
+test("the name and the sections of a tab sit in one place, whatever the tab", async ({ page }) => {
+  const at = async (path: string, nav?: string) => {
+    await page.goto(path);
+    const h = await page.locator("main h1").boundingBox(), n = nav && await page.getByRole("navigation", { name: nav, exact: true }).boundingBox();
+    return { title: [h!.x, h!.y, h!.height].map(Math.round), ...(n && { nav: [n.x, n.y, n.width, n.height].map(Math.round) }) };
+  };
+  for (const w of test.info().project.name === "desktop" ? [820, 1180, 1600] : [390]) {
+    await page.setViewportSize({ width: w, height: 844 });
+    const want = await at("/library", "Library");
+    for (const [path, nav] of [["/watch", "Library"], ["/accent", "Speak"], ["/americanisms", "Speak"], ["/reference", "Speak"], ["/coach", "Coach"], ["/coach/rehearsals", "Coach"], ["/coach/ready", "Coach"], ["/path"], ["/me"]] as const) {
+      const got = await at(path, nav);
+      expect(got, `${path} at ${w}`).toEqual(nav ? want : { title: want.title });
+    }
+    // opening the search moves nothing either
+    for (const path of ["/library", "/watch"]) {
+      await page.goto(path);
+      await page.getByRole("button", { name: /^Search/ }).click();
+      const n = await page.getByRole("navigation", { name: "Library", exact: true }).boundingBox();
+      expect([n!.x, n!.y, n!.width, n!.height].map(Math.round), `${path} searching at ${w}`).toEqual(want.nav);
+    }
+  }
+});
+
 test("the Path shows what is next, then every level; held lessons are named but closed", async ({ page }) => {
   await page.goto("/path");
   for (const name of [

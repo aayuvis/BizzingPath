@@ -47,6 +47,7 @@
 html {
   font-size: 17px; /* §10: body ≥ 17px on mobile */
   -webkit-text-size-adjust: 100%;
+  scrollbar-gutter: stable; /* a short page and a long one start in the same place */
 }
 body {
   background: var(--bg);

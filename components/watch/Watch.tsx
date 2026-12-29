@@ -2,6 +2,7 @@
 /** The films' home: one big film to play now, then a row for each chapter. */
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Check, Play } from "lucide-react";
+import { Page } from "@/components/shell/Page";
 import type { ToonInfo } from "@/lib/feed";
 import { SKILL_FILMS, TOONS, Toons, type LessonOf } from "./Toon";
 import { Film, type FilmData, type FilmInfo } from "./Film";
@@ -10,7 +11,7 @@ type Src = { audio: (id: string) => string; whole?: (id: string) => Promise<stri
 const slug = (c: string) => c.toLowerCase().replace(/[^a-z]+/g, "-");
 const mins = (s: number) => `${Math.round(s / 60)} min`;
 
-export function Watch({ films, toons = [], load, src, poster, seen = [], onSeen, seenToons, onToon, lesson, top, below, save }: { /** right under it */ below?: ReactNode; /** laid over the first picture */ top?: ReactNode; /** a button beside a video's length */ save?: (v: { id: string; title: string }) => ReactNode; films: FilmInfo[]; toons?: ToonInfo[]; load: (f: FilmInfo) => Promise<FilmData>; src: Src; poster: Record<string, string>; seen?: string[]; onSeen?: (id: string) => void; seenToons?: Record<string, number>; onToon?: (id: string) => void; lesson?: LessonOf }) {
+export function Watch({ films, toons = [], load, src, poster, seen = [], onSeen, seenToons, onToon, lesson, top, below, save }: { /** right under it */ below?: ReactNode; /** the tab's name and sections */ top?: ReactNode; /** a button beside a video's length */ save?: (v: { id: string; title: string }) => ReactNode; films: FilmInfo[]; toons?: ToonInfo[]; load: (f: FilmInfo) => Promise<FilmData>; src: Src; poster: Record<string, string>; seen?: string[]; onSeen?: (id: string) => void; seenToons?: Record<string, number>; onToon?: (id: string) => void; lesson?: LessonOf }) {
   const [toon, setToon] = useState<string>();
   const [film, setFilm] = useState<FilmData | null>(null);
   const setOpen = (i: number) => void load(films[i]).then(setFilm, () => {}); // no signal: stay on the list
@@ -28,28 +29,28 @@ export function Watch({ films, toons = [], load, src, poster, seen = [], onSeen,
   const lead = films[at];
   const chapters = [...new Set(films.map((f) => f.chapter))];
   return (
-    <main className="min-h-dvh bg-bg pb-28 lg:pb-16 text-ink">
-      <section className="relative flex min-h-[74dvh] flex-col justify-end overflow-hidden px-5 pb-8 pt-24 lg:px-14">
+    <Page>
+      {top}
+      <div className="-mx-5 lg:mx-0">
+      <section aria-label="Watch now" className="relative flex min-h-[min(520px,66dvh)] flex-col justify-end overflow-hidden p-5 lg:min-h-[500px] lg:rounded-[28px] lg:bg-surface lg:p-10">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={src.img(poster[lead.id])} alt="" className="film-pan absolute inset-0 h-full w-full object-cover object-[50%_18%] lg:left-auto lg:right-0 lg:w-3/5 lg:[mask-image:linear-gradient(90deg,transparent,#000_40%)]" />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-bg via-bg/50 to-bg/10" />
-        {top && <div aria-hidden className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-bg/85 to-transparent" />}
-        {top && <div className="absolute inset-x-5 top-7 z-10 lg:inset-x-14">{top}</div>}
         <div className="relative max-w-[760px]">
-          <h1 className="font-display text-[4.2rem] font-bold uppercase leading-[0.88] lg:text-[8rem]">{lead.title}</h1>
+          <h2 className="font-display text-[4.2rem] font-bold uppercase leading-[0.88] lg:text-[6rem]">{lead.title}</h2>
           <p className="mb-6 mt-4 max-w-[32ch] text-[1.2rem] font-semibold leading-snug lg:text-[1.5rem]">{lead.line}</p>
           <button type="button" onClick={() => setOpen(at)} className="inline-flex min-h-14 items-center gap-3 rounded-control bg-accent px-7 text-[1.1rem] font-bold text-accent-ink"><Play size={22} fill="currentColor" aria-hidden />Play {lead.title}</button>
         </div>
       </section>
       {below}
-      <nav aria-label="Topics" className="no-bar sticky top-0 z-10 flex gap-2 overflow-x-auto bg-bg/95 px-5 py-3 lg:px-14">
+      <nav aria-label="Topics" className="no-bar sticky top-0 z-10 flex gap-2 overflow-x-auto bg-bg/95 px-5 py-3 lg:px-0">
         {[...(toons.length ? [SKILL_FILMS, TOONS] : []), ...chapters].map((c) => <button key={c} type="button" onClick={() => document.getElementById(slug(c))?.scrollIntoView({ behavior: "smooth" })} className="min-h-11 shrink-0 rounded-control bg-surface-muted px-4 text-[0.95rem] font-semibold">{c}</button>)}
       </nav>
       {[true, false].map((six) => { const list = toons.filter((t) => !!t.skill === six); return list.length > 0 && <Toons key={`${six}${toon}`} title={six ? SKILL_FILMS : TOONS} toons={list} first={toon} seen={seenToons} onSeen={onToon} lesson={lesson} save={save} />; })}
       {chapters.map((c) => (
         <section key={c} id={slug(c)} aria-label={c} className="scroll-mt-14 pt-7">
-          <h2 className="mb-3 px-5 font-display text-[1.9rem] font-bold uppercase leading-none lg:px-14 lg:text-[2.4rem]">{c}</h2>
-          <ul className="no-bar flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 lg:scroll-px-14 lg:gap-5 lg:px-14">
+          <h2 className="mb-3 px-5 font-display text-[1.9rem] font-bold uppercase leading-none lg:px-0 lg:text-[2.4rem]">{c}</h2>
+          <ul className="no-bar flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 lg:scroll-px-0 lg:gap-5 lg:px-0">
             {films.map((f, i) => f.chapter === c && (
               <li key={f.id} className="w-[62vw] max-w-[290px] shrink-0 snap-start">
                 <button type="button" onClick={() => setOpen(i)} className="group block w-full text-left">
@@ -68,8 +69,9 @@ export function Watch({ films, toons = [], load, src, poster, seen = [], onSeen,
           </ul>
         </section>
       ))}
-      <p className="mt-10 px-5 text-[0.85rem] text-ink-muted lg:px-14">Pictures and voices are made with AI. Scenes from history are dramatized, and the people in the stories are made up.</p>
+      <p className="mt-10 px-5 text-[0.85rem] text-ink-muted lg:px-0">Pictures and voices are made with AI. Scenes from history are dramatized, and the people in the stories are made up.</p>
       {film && <Film key={film.id} film={film} next={films[films.findIndex((f) => f.id === film.id) + 1]} src={src} lesson={lesson?.(film.id)} onClose={() => setFilm(null)} onSeen={() => onSeen?.(film.id)} onNext={() => setOpen(films.findIndex((f) => f.id === film.id) + 1)} />}
-    </main>
+      </div>
+    </Page>
   );
 }

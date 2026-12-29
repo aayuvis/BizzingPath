@@ -14,6 +14,12 @@ const [id, out] = process.argv.slice(2), FPS = 24, here = __dirname;
   for (const f of ["draw.js", `${id}.js`]) await p.addScriptTag({ content: fs.readFileSync(path.join(here, f), "utf8") });
   await p.evaluate(async () => { await document.fonts.load('700 60px "Barlow Condensed"').catch(() => {}); g = document.querySelector("canvas").getContext("2d"); });
   const shot = (t) => p.evaluate((x) => { frame(x); return document.querySelector("canvas").toDataURL("image/jpeg", 0.93).slice(23); }, t).then((s) => Buffer.from(s, "base64"));
+  // Short, and quick to the joke. The ones already in the app were made before this rule.
+  if (!fs.existsSync(path.join(here, `../../public/watch/clip/toon-${id}.mp4`))) {
+    const [len, laugh, punch] = await p.evaluate(() => [LEN, typeof LAUGH === "undefined" ? null : LAUGH, typeof PUNCH === "undefined" ? null : PUNCH]);
+    const bad = [len > 35 && `${len.toFixed(1)} s long, 35 at most`, laugh === null ? "no `laugh` marked" : laugh > 5 && `first laugh at ${laugh.toFixed(1)} s, by 5`, punch === null ? "no `punch` marked" : punch > 20 && `punch line at ${punch.toFixed(1)} s, by 20`].filter(Boolean);
+    if (bad.length) { console.log(`${id}: ${bad.join("; ")}`); if (!process.env.STILLS) { await b.close(); process.exit(1); } }
+  }
   if (process.env.STILLS) { for (const t of process.env.STILLS.split(",")) fs.writeFileSync(`${out}/${id}-${t.padStart(5, "0")}.jpg`, await shot(+t)); return b.close(); }
   const { LEN, TRACK } = await p.evaluate(() => ({ LEN, TRACK }));
   fs.writeFileSync(`${out}/${id}.track.json`, JSON.stringify(TRACK)); execFileSync("python3", [path.join(here, "toon.py"), `${out}/${id}.track.json`, String(LEN), `${out}/${id}.wav`]);

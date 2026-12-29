@@ -21,8 +21,8 @@ export function Toons({ title = TOONS, toons, first, seen = {}, onSeen, lesson, 
   const close = () => { const card = cards.current[open]; setOpen(-1); requestAnimationFrame(() => card?.focus()); }; // once the page behind is live again
   return (
     <section id={title.toLowerCase().replace(/[^a-z]+/g, "-")} aria-label={title} className="scroll-mt-14 pt-7">
-      <h2 className="mb-3 px-5 font-display text-[1.9rem] font-bold uppercase leading-none lg:px-14 lg:text-[2.4rem]">{title}</h2>
-      <ul className="no-bar flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 lg:scroll-px-14 lg:gap-5 lg:px-14">
+      <h2 className="mb-3 px-5 font-display text-[1.9rem] font-bold uppercase leading-none lg:px-0 lg:text-[2.4rem]">{title}</h2>
+      <ul className="no-bar flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 lg:scroll-px-0 lg:gap-5 lg:px-0">
         {toons.map((t, i) => (
           <li key={t.id} className="w-[62vw] max-w-[290px] shrink-0 snap-start">
             <button ref={(b) => { cards.current[i] = b; }} type="button" onClick={() => setOpen(i)} className="group block w-full text-left">

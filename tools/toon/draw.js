@@ -130,7 +130,9 @@ function play(id, scenes) {
     s.draw(u);
     for (const [, a, d, text] of s.say ?? []) if (text && u > a - .05 && u < a + d + .25) caption(text);
   };
-  return { LEN: at + READ, TRACK, frame };
+  // A new comedy marks two moments, in seconds into their scene: laugh (the first funny thing) and punch (the punch line). toon.cjs checks them.
+  const mark = (k) => { const s = scenes.find((x) => x[k] !== undefined); return s ? s.at + s[k] : null; };
+  return { LEN: at + READ, TRACK, frame, LAUGH: mark("laugh"), PUNCH: mark("punch") };
 }
 let says;
 /** Lines one after another: lay(start, [clip, pause before it, narrator's words?], …) → { say, at: when each starts, end }. SEC: how long each recording is (from toon.cjs). */

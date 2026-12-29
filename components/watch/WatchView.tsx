@@ -40,8 +40,7 @@ export function WatchView({ films, toons, packs }: { films: FilmInfo[]; toons: T
     const found = l ? search(text, l.lens).filter((s) => s.kind === "video") : [];
     return (
       <Page>
-        <h1 className="sr-only">Videos</h1>
-        <div className="mb-5">{head}</div>
+        {head}
         {text.trim() && (
           <section aria-label="Found">
             <p role="status" className="mb-3 text-ink-muted">{found.length ? `${found.length} found` : "Nothing with that word. Try a shorter one."}</p>
@@ -54,8 +53,8 @@ export function WatchView({ films, toons, packs }: { films: FilmInfo[]; toons: T
   const list = l ? [...(l.plan.next ? [l.plan.next] : []), ...l.plan.later].filter((r) => kindOf(r) === "video").flatMap((r) => sessionOf(r, l.lens) ?? []) : [];
   const below = (
     <>
-      <NextStrip className="mx-5 mb-4 max-w-[640px] lg:mx-14" />
-      {list.length > 0 && <div className="mb-6 px-5 lg:px-14"><Shelf title="Your list">{list.map((s) => <Poster key={s.ref} s={s} onOpen={() => play(s.ref)} foot={<DoNext s={s} on={s.ref === l!.plan.next} next={l!.next} />} />)}</Shelf></div>}
+      <NextStrip className="mx-5 mb-4 mt-4 max-w-[640px] lg:mx-0" />
+      {list.length > 0 && <div className="mb-6 mt-4 px-5 lg:px-0"><Shelf title="Your list">{list.map((s) => <Poster key={s.ref} s={s} onOpen={() => play(s.ref)} foot={<DoNext s={s} on={s.ref === l!.plan.next} next={l!.next} />} />)}</Shelf></div>}
     </>
   );
   return <Watch key={turn} top={head} below={below} save={(v) => <Save s={{ ref: `v:${v.id}`, title: v.title }} />} films={films} toons={toons} load={loadFilm} src={srcOf(films)} poster={Object.fromEntries(films.map((f) => [f.id, f.poster!]))} seen={seen} onSeen={markWatched} seenToons={seenToons} onToon={markToon} lesson={lesson} />;
