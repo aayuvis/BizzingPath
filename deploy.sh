@@ -32,6 +32,8 @@ DOMAIN="${DOMAIN-uprootersclub.com}"
 # Login and payment. Open to everyone since 29 Dec 2026. TRIAL=1 hides them again: only a device that opened /join/?try=1 sees them.
 export NEXT_PUBLIC_MEMBERS_URL="${NEXT_PUBLIC_MEMBERS_URL-https://uprooters-members.bizzing.workers.dev}"
 export NEXT_PUBLIC_MEMBERS_TRIAL="${NEXT_PUBLIC_MEMBERS_TRIAL-0}"
+# Films and cartoons come from Cloudflare R2 (server/members/media.ts). NEXT_PUBLIC_MEDIA_URL= ./deploy.sh plays the site's own again.
+export NEXT_PUBLIC_MEDIA_URL="${NEXT_PUBLIC_MEDIA_URL-https://uprooters-members.bizzing.workers.dev/media}"
 if [ -n "${DOMAIN:-}" ]; then BASE_PATH="" ADMIN_BUILD=0 npm run build; echo "$DOMAIN" > out/CNAME
 else BASE_PATH=/BizzingPath ADMIN_BUILD=0 npm run build; fi
 [ -d out/admin ] && { echo "REFUSING TO DEPLOY: the admin browser is in the build." >&2; exit 1; }
