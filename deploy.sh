@@ -29,9 +29,9 @@ export NEXT_PUBLIC_BUILD_ID="${SHA:0:7}-$(date +%s)"
 # The site lives at the root of our own domain (DNS at GoDaddy points at GitHub Pages; the CNAME file claims it).
 # DOMAIN= ./deploy.sh goes back to the old address, /BizzingPath.
 DOMAIN="${DOMAIN-uprootersclub.com}"
-# Login and payment. TRIAL=1: only a device that opened /join/?try=1 sees them. Launch: change the 1 to 0.
+# Login and payment. Open to everyone since 29 Dec 2026. TRIAL=1 hides them again: only a device that opened /join/?try=1 sees them.
 export NEXT_PUBLIC_MEMBERS_URL="${NEXT_PUBLIC_MEMBERS_URL-https://uprooters-members.bizzing.workers.dev}"
-export NEXT_PUBLIC_MEMBERS_TRIAL="${NEXT_PUBLIC_MEMBERS_TRIAL-1}"
+export NEXT_PUBLIC_MEMBERS_TRIAL="${NEXT_PUBLIC_MEMBERS_TRIAL-0}"
 if [ -n "${DOMAIN:-}" ]; then BASE_PATH="" ADMIN_BUILD=0 npm run build; echo "$DOMAIN" > out/CNAME
 else BASE_PATH=/BizzingPath ADMIN_BUILD=0 npm run build; fi
 [ -d out/admin ] && { echo "REFUSING TO DEPLOY: the admin browser is in the build." >&2; exit 1; }
