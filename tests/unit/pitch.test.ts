@@ -24,7 +24,7 @@ describe("the invitation", () => {
     expect(due({ ...at, shown: at.now - AGAIN })).toBe(true);
   });
   it("never to a member, never on top of something, never as a page opens", () => {
-    for (const o of [{ member: true }, { busy: true }, { here: 2 }, { path: "/" }, { path: "/lesson/IN-L0-0.1/" }, { path: "/join/" }, { path: "/start/" }, { path: "/terms/" }]) expect(due({ ...at, ...o }), JSON.stringify(o)).toBe(false);
+    for (const o of [{ member: true }, { busy: true }, { here: 0.5 }, { path: "/" }, { path: "/lesson/IN-L0-0.1/" }, { path: "/join/" }, { path: "/start/" }, { path: "/terms/" }]) expect(due({ ...at, ...o }), JSON.stringify(o)).toBe(false);
     for (const path of ["/library/", "/watch/", "/coach/", "/me/"]) expect(due({ ...at, path }), path).toBe(true);
   });
 });

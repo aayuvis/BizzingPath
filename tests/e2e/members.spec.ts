@@ -249,6 +249,21 @@ test("after half a minute, one invitation: every benefit and the button in view,
   await expect(card).toHaveCount(0);
 });
 
+test("someone who keeps tapping and moving between pages is invited too", async ({ page }) => {
+  await world(page);
+  await page.addInitScript(() => { if (!sessionStorage.getItem("uc_secs")) sessionStorage.setItem("uc_secs", "22"); });
+  await page.goto("/library/");
+  const nav = page.getByRole("navigation", { name: "Main" }).locator("visible=true"), card = page.getByRole("dialog", { name: /You’re good at this/ });
+  const stop = Date.now() + 20_000;
+  // A new page every 1.7 seconds: before, the wait began again on each one.
+  for (let i = 0; Date.now() < stop && !(await card.isVisible()); i++) {
+    await nav.getByRole("link", { name: ["Me", "Today", "Library", "Path"][i % 4], exact: true }).click({ timeout: 1500 }).catch(() => {});
+    await page.mouse.wheel(0, 300);
+    await page.waitForTimeout(1700);
+  }
+  await expect(card).toBeVisible();
+});
+
 test("a member is never invited", async ({ page }) => {
   await world(page);
   await join(page);

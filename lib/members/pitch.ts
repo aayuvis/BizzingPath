@@ -16,9 +16,9 @@ export const WAIT = 30; // seconds the site has been open and looked at
 export const AGAIN = 7 * 86400_000; // then not for a week
 /** Never in the middle of something: a lesson, the opening questions, the plain pages, or joining itself. */
 const QUIET = ["lesson", "start", "check", "move", "join", "terms", "privacy", "session"];
-/** `here`: seconds on this page, so it never lands with the page. `busy`: a film, a sound, an open window or typing. */
+/** `here`: seconds on this page: one is enough, so someone moving fast sees it too. `busy`: a film, a sound, an open window or typing. */
 export function due(o: { path: string; secs: number; here: number; shown: number | null; member: boolean; busy: boolean; now: number }): boolean {
-  if (o.member || o.busy || o.secs < WAIT || o.here < 3) return false;
+  if (o.member || o.busy || o.secs < WAIT || o.here < 1) return false;
   if (o.shown !== null && o.now - o.shown < AGAIN) return false;
   const top = o.path.split("/").filter(Boolean)[0] ?? "";
   return top !== "" && !QUIET.includes(top);
