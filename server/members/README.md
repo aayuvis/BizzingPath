@@ -75,3 +75,7 @@ Limits: a code a minute and 5 an hour for an email, 20 an hour for an internet a
 Every Stripe message leads to one question, "how does this customer stand now?", and that answer is saved. So messages can repeat or arrive in any order. If one never comes, the date passing or the person returning from paying asks again. Access lasts 2 days past a renewal date in case a message is slow, 7 days after a failed card, and to the exact day after cancelling.
 
 Tests: `npx vitest run members`, `npm run e2e:members`.
+
+## Films and cartoons (Cloudflare R2)
+
+`/media/watch/…` hands out the films in `data/watch/media.json` from the bucket `uprooters-media` (binding `MEDIA` in `wrangler.toml`; the bucket stays private). One that isn't there yet is copied once from the repository. After adding or changing a film: `npx tsx scripts/media.ts`, commit, push, then open it once. A changed film gets a new version, so nobody is left with the old one for more than a day.

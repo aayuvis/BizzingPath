@@ -9,7 +9,13 @@ observability = { enabled = false }
 
 # Secrets, set in the dashboard, never here:
 # SUPABASE_URL, SUPABASE_SERVICE_KEY, STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, TESTER_CODE
+[[r2_buckets]] # the films and cartoons (media.ts)
+binding = "MEDIA"
+bucket_name = "uprooters-media"
+
 [vars]
+# Where a film that isn't in the bucket yet is copied from, once.
+MEDIA_SOURCE = "https://raw.githubusercontent.com/aayuvis/BizzingPath/claude/admiring-albattani-55w28j/public"
 # Resend's free plan sends 100 emails a day. Raise this when you move to a paid one.
 CODES_PER_DAY = "90"
 # What a plan costs, in cents (US dollars). A change here is the whole change: Stripe and the screens follow. Members keep the price they joined at.
