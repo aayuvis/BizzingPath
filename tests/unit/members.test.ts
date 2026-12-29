@@ -23,7 +23,7 @@ async function join(email = "ana@example.com", ip = "1.1.1.1") {
   expect(r.status).toBe(200);
   return r.access;
 }
-const buy = (token: string, more: object = {}) => ask("/checkout", { plan: "yearly", consent: CONSENT, trial: true, cents: "plan" in more && more.plan === "monthly" ? 499 : 3900, ...more }, { token });
+const buy = (token: string, more: object = {}) => ask("/checkout", { plan: "yearly", consent: CONSENT, trial: true, cents: "plan" in more && more.plan === "monthly" ? 690 : 6900, ...more }, { token });
 async function hook(type: string, object: object, o: { sig?: string; env?: object } = {}) {
   const raw = JSON.stringify({ type, data: { object } });
   return (await handle(new Request("https://w.test/stripe", { method: "POST", body: raw, headers: { "stripe-signature": o.sig ?? sign(raw, now / 1000) } }), { ...ENV, ...o.env }, f.fetch, now)).status;
@@ -113,7 +113,7 @@ describe("members: paying", () => {
     const t2 = await join("bo@example.com");
     expect((await buy(t2)).status).toBe(200);
     expect((await buy(t2, { plan: "monthly" })).status).toBe(200);
-    expect(f.things.prices.map((p) => [p.lookup_key, p.unit_amount])).toEqual([["uprooters_yearly", 3900], ["uprooters_monthly", 499]]);
+    expect(f.things.prices.map((p) => [p.lookup_key, p.unit_amount])).toEqual([["uprooters_yearly", 6900], ["uprooters_monthly", 690]]);
     expect(f.things.products).toHaveLength(1);
     expect(f.log.filter((l) => l.url.includes("api.stripe.com")).every((l) => l.headers["stripe-version"])).toBe(true);
   });
@@ -138,12 +138,12 @@ describe("members: paying", () => {
   });
   it("the price shown is the price charged, and a new one in the settings is followed", async () => {
     const token = await join();
-    expect(await ask("/plans")).toMatchObject({ prices: { yearly: 3900, monthly: 499 } });
-    expect(await buy(token, { cents: 100 })).toMatchObject({ error: "changed", prices: { yearly: 3900 } });
+    expect(await ask("/plans")).toMatchObject({ prices: { yearly: 6900, monthly: 690 } });
+    expect(await buy(token, { cents: 100 })).toMatchObject({ error: "changed", prices: { yearly: 6900 } });
     await buy(token);
     const up = await ask("/checkout", { plan: "yearly", consent: CONSENT, trial: true, cents: 12900 }, { token, env: { YEARLY_CENTS: "12900" } });
     expect(up.status).toBe(200);
-    expect(f.things.prices.map((p) => p.unit_amount)).toEqual([3900, 12900]);
+    expect(f.things.prices.map((p) => p.unit_amount)).toEqual([6900, 12900]);
     expect((await ask("/plans", {}, { env: { YEARLY_CENTS: "" } })).status).toBe(503);
   });
   it("an older payment page is closed when a new one opens", async () => {

@@ -3,7 +3,7 @@ import { createHmac } from "node:crypto";
 import type { Fetch, Sub } from "../../server/members/stripe";
 import type { Row } from "../../server/members/supabase";
 
-export const ENV = { SUPABASE_URL: "https://db.test", SUPABASE_SERVICE_KEY: "sb_secret_test", STRIPE_SECRET_KEY: "sk_test_x", STRIPE_WEBHOOK_SECRET: "whsec_test", TESTER_CODE: "GREEN-DOOR-77", CODES_PER_DAY: "90", MONTHLY_CENTS: "499", YEARLY_CENTS: "3900" };
+export const ENV = { SUPABASE_URL: "https://db.test", SUPABASE_SERVICE_KEY: "sb_secret_test", STRIPE_SECRET_KEY: "sk_test_x", STRIPE_WEBHOOK_SECRET: "whsec_test", TESTER_CODE: "GREEN-DOOR-77", CODES_PER_DAY: "90", MONTHLY_CENTS: "690", YEARLY_CENTS: "6900" };
 export const CODE = "123456";
 const DAY = 86400;
 type Obj = Record<string, unknown> & { id: string };

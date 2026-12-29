@@ -1,6 +1,6 @@
 # Members: login and payment
 
-Seller: Bizzing LLC. $39 a year or $4.99 a month, 7 days free, card first.
+Seller: Bizzing LLC. $69 a year or $6.90 a month, 7 days free, card first.
 The app talks only to this Worker; the Worker talks to Supabase (sign-in codes, one small table) and Stripe.
 It is off until the site is built with `NEXT_PUBLIC_MEMBERS_URL`.
 

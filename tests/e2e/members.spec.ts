@@ -92,7 +92,7 @@ test("sign in, choose, agree, pay, and carry on where you were; progress is kept
   const w = await world(page, { bp_lessons: lessons, bp_answers: { secret: 1 } });
   await page.goto("/coach/");
   await lock(page).click();
-  await expect(page.getByText("Then $39 a year or $4.99 a month.", { exact: false })).toBeVisible();
+  await expect(page.getByText("Then $69 a year or $6.90 a month.", { exact: false })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Lived, not generated." })).toBeVisible();
   await tidy(page);
   await page.getByLabel("Email").fill("nope");
@@ -111,7 +111,7 @@ test("sign in, choose, agree, pay, and carry on where you were; progress is kept
   await box.check();
   await page.getByRole("radio", { name: /Monthly/ }).check({ force: true });
   await expect(box).not.toBeChecked(); // a yes to one price is not a yes to another
-  await expect(page.getByText(`will charge my card $4.99 a month, starting on ${first}`, { exact: false })).toBeVisible();
+  await expect(page.getByText(`will charge my card $6.90 a month, starting on ${first}`, { exact: false })).toBeVisible();
   await box.check();
   await tidy(page);
   await start.click();

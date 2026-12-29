@@ -13,5 +13,5 @@ observability = { enabled = false }
 # Resend's free plan sends 100 emails a day. Raise this when you move to a paid one.
 CODES_PER_DAY = "90"
 # What a plan costs, in cents (US dollars). A change here is the whole change: Stripe and the screens follow. Members keep the price they joined at.
-MONTHLY_CENTS = "499"
-YEARLY_CENTS = "3900"
+MONTHLY_CENTS = "690"
+YEARLY_CENTS = "6900"
