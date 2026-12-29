@@ -13,7 +13,7 @@ test("Get the reference: found in Speak; guess a saying, answer the small talk, 
   await game.getByRole("button", { name: "Next one" }).click();
   await expect(game.getByRole("heading")).not.toHaveText(first!);
   await page.getByRole("button", { name: /^Skip it/ }).click();
-  await page.getByText("Open the kimono").click();
+  await page.getByText("Open the kimono", { exact: true }).click();
   await expect(page.getByText("“Let me show you the full numbers.”")).toBeVisible();
   await page.getByRole("button", { name: "Small talk" }).click();
   await page.getByRole("button", { name: "Show me a good one" }).click();

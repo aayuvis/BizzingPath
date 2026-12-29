@@ -1,17 +1,16 @@
 "use client";
-/** The interview plan's doors: on Today while it presses, and at the top of Coach. */
+/** The interview plan's door on Today, while it presses. */
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { asset } from "@/lib/base";
 import { dayName } from "@/lib/coach/moments";
 import { nextStep, phaseOf, PLAN, PUSH, type Interview } from "@/lib/interview";
-import { useKey } from "@/lib/lesson/state";
 
 const cap = (s: string) => s.replace(/^./, (c) => c.toUpperCase());
 
-export function InterviewNext({ p, today }: { p: Interview | null; today: number }) {
-  const ph = p && phaseOf(p, today), step = p && PLAN.steps.find((s) => s.id === nextStep(p));
-  const [title, sub] = !p || ph === "end" ? [PLAN.title, PLAN.promise]
+export function InterviewNext({ p, today }: { p: Interview; today: number }) {
+  const ph = phaseOf(p, today), step = PLAN.steps.find((s) => s.id === nextStep(p));
+  const [title, sub] = ph === "end" ? [PLAN.title, PLAN.promise]
     : ph === "prep" ? [p.due === null ? PUSH.short : `Interview ${dayName(p.due, today)}`, step ? `Next: ${step.title}` : "You’re ready"]
     : ph === "how" ? [PLAN.after.how, PUSH.short]
     : ph === "thanks" ? ["Say thank you", "Three lines, today"]
@@ -29,4 +28,3 @@ export function InterviewNext({ p, today }: { p: Interview | null; today: number
     </Link>
   );
 }
-export const InterviewDoor = ({ today }: { today: number }) => <InterviewNext p={useKey<Interview | null>("bp_interview", null)} today={today} />;

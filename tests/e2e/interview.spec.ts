@@ -14,7 +14,7 @@ test("An interview on Thursday: five steps, then the thank-you, and the silence"
   await page.clock.setSystemTime(new Date("2027-01-05T09:00:00")); // a Tuesday
   await start(page);
   await page.goto("/coach");
-  await page.getByRole("link", { name: /Interview coming up/ }).click();
+  await page.getByRole("link", { name: "Preparing for an interview" }).click();
   await tap(page, "Thursday");
   await expect(page.getByRole("heading", { name: "Interview Thursday" })).toBeVisible();
   await tap(page, /Read the ad/);

@@ -1,6 +1,7 @@
 "use client";
+import Link from "next/link";
 import { useState } from "react";
-import { Volume2 } from "lucide-react";
+import { ChevronRight, Volume2 } from "lucide-react";
 import { Mark } from "@/components/brand/Mark";
 import { asset } from "@/lib/base";
 import { CHAT, daysFrom, isScene, notYet, parts, spoken, wentHow, type Entry, type How, type Moment } from "@/lib/coach/moments";
@@ -46,6 +47,7 @@ export function Bubble({ m, face }: { m: Msg; face?: string }) {
 export const Picks = ({ children }: { children: React.ReactNode }) => <div role="group" aria-label="Pick one" className="rise flex flex-col items-end gap-2 pt-2">{children}</div>;
 export const pick = "min-h-12 max-w-[88%] rounded-[20px] rounded-br-[6px] border-2 border-accent px-4 py-2.5 text-left text-[1.08rem] font-semibold leading-snug hover:bg-accent hover:text-accent-ink";
 export const Pick = ({ text, onClick }: { text: string; onClick: () => void }) => <button type="button" onClick={onClick} className={`${pick} ${isScene(text) ? "italic" : ""}`}>{spoken(plain(text))}</button>;
+export const PickLink = ({ text, href }: { text: string; href: string }) => <Link href={href} className={`${pick} inline-flex items-center gap-2`}>{text}<ChevronRight size={18} aria-hidden className="-mr-1 shrink-0" /></Link>;
 export const DayPicks = ({ today, onPick }: { today: number; onPick: (d: number | null, name: string) => void }) => (
   <div role="group" aria-label="Which day" className="rise flex flex-wrap justify-end gap-2 pt-2">
     {[...daysFrom(today), [null, "No day yet"] as const].map(([d, name]) => <button key={name} type="button" onClick={() => onPick(d, name)} className="min-h-12 rounded-full border-2 border-accent px-4 font-semibold hover:bg-accent hover:text-accent-ink">{name}</button>)}

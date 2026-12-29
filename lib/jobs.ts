@@ -7,7 +7,7 @@ const t = z.string().min(2), url = z.string().regex(/^https:\/\//), ai = z.stric
 export const HUNT_IDS = ["profile", "search", "person", "head", "nets", "room", "apply"] as const;
 export type HuntId = (typeof HUNT_IDS)[number];
 const Hunt = z.strictObject({
-  title: t, short: t, promise: t, checked: t,
+  title: t, promise: t, checked: t,
   steps: z.array(z.strictObject({
     id: z.enum(HUNT_IDS), title: t, min: z.number(), line: t, intro: t, source: z.strictObject({ label: t, url }).optional(),
     parts: z.array(z.strictObject({ h: t, do: z.array(t).min(2) })).min(2),

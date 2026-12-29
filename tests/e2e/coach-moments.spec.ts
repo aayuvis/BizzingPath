@@ -65,6 +65,14 @@ test("The raise, as a chat: you pick, they push back, the coach answers, and the
   expect(bad).toEqual([]);
 });
 
+test("Coach opens on the question; the job and the interview are its last two answers", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("bp_skip", "1"));
+  await page.goto("/coach");
+  const picks = page.getByRole("group", { name: "Pick one" });
+  await expect(picks.locator(":scope > *")).toHaveCount(8);
+  expect(await picks.getByRole("link").evaluateAll((a) => a.map((x) => x.getAttribute("href")!.replace(/\/$/, "")))).toEqual(["/jobs", "/interview"]);
+});
+
 test("The six rooms open on every talk", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("bp_skip", "1"));
   await page.goto("/coach");
