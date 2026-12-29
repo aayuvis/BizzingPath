@@ -59,7 +59,7 @@ export function InviteCard({ path, onClose }: { path: string; onClose: () => voi
         <div className="border-t border-line bg-surface px-5 pb-[max(env(safe-area-inset-bottom),6px)] pt-3 lg:col-start-2 lg:row-start-2 lg:px-8 lg:pb-4">
           {(free || cost) && <p className="text-[0.98rem] font-bold leading-snug tracking-tight lg:text-[1.05rem]">{free ? `${TRIAL_DAYS} days free${cost ? `, then ${cost}.` : "."}` : `${cost}.`}</p>}
           <p className="mt-1 text-[0.86rem] leading-snug text-ink-muted">{prices && prices.monthly <= 1000 ? `${PITCH.worth} ` : ""}{PITCH.safe}</p>
-          <ButtonLink href={to} className="mt-3 min-h-14 w-full">{free ? `Start ${TRIAL_DAYS} days free` : member?.status === "ended" ? "Join again" : "Choose a plan"}</ButtonLink>
+          <ButtonLink href={to} onClick={() => count(["done", "invite"])} className="mt-3 min-h-14 w-full">{free ? `Start ${TRIAL_DAYS} days free` : member?.status === "ended" ? "Join again" : "Choose a plan"}</ButtonLink>
           <div className="mt-1 flex justify-between text-[0.95rem]">
             {member ? <span /> : <ButtonLink href={`${to}&in=1`} variant="ghost" className="!px-1">I’m a member</ButtonLink>}
             <button type="button" onClick={onClose} className="min-h-12 px-1 text-ink-muted underline-offset-4 hover:underline">Not now</button>

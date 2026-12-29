@@ -37,6 +37,8 @@ export NEXT_PUBLIC_MEDIA_URL="${NEXT_PUBLIC_MEDIA_URL-https://uprooters-members.
 if [ -n "${DOMAIN:-}" ]; then BASE_PATH="" ADMIN_BUILD=0 npm run build; echo "$DOMAIN" > out/CNAME
 else BASE_PATH=/BizzingPath ADMIN_BUILD=0 npm run build; fi
 [ -d out/admin ] && { echo "REFUSING TO DEPLOY: the admin browser is in the build." >&2; exit 1; }
+# The films are handed out from R2, so the site doesn't carry them too. Only the ones the server knows are left out.
+if [ -n "$NEXT_PUBLIC_MEDIA_URL" ]; then node -e 'let n=0;for(const f of Object.keys(require("./data/watch/media.json"))){require("fs").rmSync("out/"+f,{force:true});n++}console.log("left out",n,"films, on R2")'; fi
 touch out/.nojekyll   # Jekyll would drop _next/
 
 if [ "${1:-}" = "--dry" ]; then echo "would publish:"; find out -type f | sed "s|out/|  |"; exit 0; fi

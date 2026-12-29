@@ -15,14 +15,16 @@ export function ButtonLink({
   children,
   variant = "primary",
   className = "",
+  onClick,
 }: {
   href: string;
+  onClick?: () => void;
   children: ReactNode;
   variant?: keyof typeof styles;
   className?: string;
 }) {
   return (
-    <Link href={href} className={`${base} ${styles[variant]} ${className}`}>
+    <Link href={href} onClick={onClick} className={`${base} ${styles[variant]} ${className}`}>
       {children}
     </Link>
   );
