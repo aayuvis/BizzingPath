@@ -221,3 +221,39 @@ test("an ended membership locks at the next look, and a server that is down says
   await page.getByRole("button", { name: "Join", exact: true }).click();
   await expect(page.getByRole("alert").filter({ hasText: "Nothing was charged" })).toBeVisible();
 });
+
+test("after half a minute, one invitation: every benefit and the button in view, then quiet for a week", async ({ page }) => {
+  await world(page);
+  await page.addInitScript(() => { if (!sessionStorage.getItem("uc_secs")) sessionStorage.setItem("uc_secs", "26"); });
+  await page.goto("/library/");
+  const card = page.getByRole("dialog", { name: /You’re good at this/ });
+  await expect(card).toHaveCount(0);
+  await expect(card).toBeVisible({ timeout: 12_000 });
+  await expect(card.getByText("$6.90 a month or $69 a year")).toBeVisible();
+  for (const t of ["Accent training", "A coach for the hard talks", "US work culture, decoded", "Interviews and promotions"]) await expect(card.getByText(t)).toBeInViewport({ ratio: 1 });
+  await expect(card.getByRole("link", { name: "Start 7 days free" })).toBeInViewport({ ratio: 1 });
+  if (page.viewportSize()!.width < 600) {
+    await page.setViewportSize({ width: 390, height: 664 }); // a phone with the browser's bars showing
+    for (const t of ["Accent training", "Interviews and promotions"]) await expect(card.getByText(t)).toBeInViewport({ ratio: 1 });
+  }
+  await tidy(page);
+  await page.keyboard.press("Escape");
+  await expect(card).toHaveCount(0);
+  await page.goto("/watch/");
+  await page.waitForTimeout(5000);
+  await expect(card).toHaveCount(0);
+  await page.evaluate(() => localStorage.setItem("uc_invite", String(Date.now() - 8 * 86400_000)));
+  await card.getByRole("link", { name: "Start 7 days free" }).click();
+  await expect(page).toHaveURL(/\/join\/?\?to=/);
+  await page.waitForTimeout(4500);
+  await expect(card).toHaveCount(0);
+});
+
+test("a member is never invited", async ({ page }) => {
+  await world(page);
+  await join(page);
+  await page.evaluate(() => sessionStorage.setItem("uc_secs", "99"));
+  await page.goto("/today/");
+  await page.waitForTimeout(5000);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});

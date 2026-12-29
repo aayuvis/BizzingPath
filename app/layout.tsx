@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Barlow_Condensed, Inter_Tight } from "next/font/google";
 import "./globals.css";
 import { Gate } from "@/components/members/Gate";
+import { Invite } from "@/components/members/Invite";
 import { Counter } from "@/components/shell/Counter";
 import { UpdateBanner } from "@/components/shell/UpdateBanner";
 
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-full bg-bg text-ink">
         <Gate>{children}</Gate>
         <UpdateBanner />
+        <Invite />
         <Counter />
       </body>
     </html>
