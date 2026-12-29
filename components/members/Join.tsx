@@ -112,7 +112,7 @@ function SignIn({ signIn: only, paid }: { signIn: boolean; paid: boolean }) {
       <input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" inputMode="email" maxLength={254} className={BOX} />
       {err && <Oops>{err}</Oops>}
       <button type="submit" disabled={busy || !email.trim()} className={buttonClass("primary", "mt-5 w-full")}>{busy ? "Sending" : "Email me a code"}</button>
-      <p className="mt-4 text-[0.92rem] text-ink-muted">Your lessons and answers stay on this device. We only keep your email and your plan.</p>
+      <p className="mt-4 text-[0.92rem] text-ink-muted">Your lessons and answers stay on this device. We only keep your email and your plan. We may email you about our books and other things we make; you can stop those any time.</p>
       {!signIn && !paid && (
         <section className="mt-10 border-l-4 border-accent pl-5">
           <h2 className="text-[1.8rem]">{PROMISE.title}</h2>

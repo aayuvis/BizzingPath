@@ -92,6 +92,7 @@ test("sign in, choose, agree, pay, and carry on where you were; progress is kept
   const w = await world(page, { bp_lessons: lessons, bp_answers: { secret: 1 } });
   await page.goto("/coach/");
   await lock(page).click();
+  await expect(page.getByText("We may email you about our books", { exact: false })).toBeVisible(); // said where the email is asked for, not only in the terms
   await expect(page.getByText("Then $69 a year or $6.90 a month.", { exact: false })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Lived, not generated." })).toBeVisible();
   await tidy(page);

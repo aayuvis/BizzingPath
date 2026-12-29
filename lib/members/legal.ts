@@ -4,7 +4,7 @@
  */
 import { SELLER, SUPPORT, TRIAL_DAYS } from "./plans";
 
-export const UPDATED = "December 28, 2026";
+export const UPDATED = "December 29, 2026";
 
 // CHECK: the company's state and postal address, and which state's law applies.
 export const TERMS = [
@@ -17,17 +17,20 @@ export const TERMS = [
   { h: "Codes", p: ["A code works once for each member, while places last, and can’t be sold or joined with another. A tester’s free months need no card and end by themselves."] },
   { h: "Fair use", p: ["Please don’t share your account, copy the lessons in bulk, or sell them. If someone does, we may close the account. We refund the time left unless it was closed for that."] },
   { h: "Our responsibility", p: ["We work to keep everything correct and open, but we can’t promise it never fails. As far as the law allows, the most we owe you is what you paid us in the last 12 months.", "Nothing here takes away rights the law gives you."] },
+  // News by email: decided by the owner, 29 Dec 2026. CHECK: whether a tick box is needed at sign-up for members outside the US, and the postal address each of these emails must carry.
+  { h: "News from us", p: [`When you sign in with your email, ${SELLER} may use it to tell you about its books, apps and other things it makes. Every one of those emails has a way to stop them, and stopping never affects your membership. Where the law says we must ask you first, we ask first.`, "Emails you need, like sign-in codes and notes about your payments, still come."] },
   { h: "Changes", p: ["If these terms change in a way that matters, we email members before it happens."] },
 ];
 
 export const PRIVACY = [
-  { h: "The short version", p: ["Your lessons, answers and notes stay on your device. We keep your email and your plan. We count visits and which lessons get used, without knowing whose. We don’t sell anything about you, and there are no ads."] },
+  { h: "The short version", p: ["Your lessons, answers and notes stay on your device. We keep your email and your plan. We count visits and which lessons get used, without knowing whose. We may email you about our own books and other things we make, until you tell us to stop. We don’t sell anything about you, and there are no ads in the app."] },
   { h: "On your device", p: ["Your progress, answers, saved phrases and anything you type into a tool are kept in your browser. We can’t see them. Erase them any time on the Me page.", "When you practise speaking, your recording stays on your device and is deleted when you move on.", ...(process.env.NEXT_PUBLIC_COACH_URL ? ["The rehearsal coach is different, and off until you turn it on: your recorded answer goes to our server and an AI service to be scored. We don’t keep it."] : [])] },
   { h: "What we keep, if you join", p: ["Your email, your plan, whether it is active, its dates, the day you agreed to renewal, and the ids Stripe gives your payments. That is all.", "To stop misuse we count sign-in tries for up to two days, and remember that a tester code was used. Both are kept as scrambled marks, not as your email or address."] },
+  { h: "News by email", p: [`We may use your email to tell you about books, apps and other things made by ${SELLER}, the company behind Uprooters Club. Where the law says we must ask you first, we ask first.`, `To stop, use the link in any of those emails or write to ${SUPPORT}. We then keep a note not to send you more. We never give or sell your email to another company for its own marketing, and we never use your lessons or answers to choose what to send.`] },
   { h: "Counting visits", p: ["We count how many visits we get, the country and kind of device they come from, the kind of site that sent them, and which pages, lessons and videos are opened and finished. We keep only totals for each day: “lesson 1.4 was finished 12 times”. No name, email, internet address or id is kept with them, so we can’t tell which visit was yours, and nothing you type or say is counted.", "To count a device once a day, your browser keeps one date. We use no cookies and no other company’s counter. If your browser sends “Do Not Track” or Global Privacy Control, we don’t count it at all."] },
   { h: "What we never ask", p: ["Your visa or immigration status, religion, caste, health, age or family plans."] },
-  { h: "Who helps us", p: ["Stripe takes payments and keeps your card details; we never see your card number. Supabase keeps the member list. Cloudflare runs our server. Resend sends the sign-in emails. GitHub serves this website. Each may see your internet address, as any website does, and handles data under its own privacy policy."] },
-  { h: "Deleting your account", p: ["Me, then Delete my account. Your email and plan are deleted from our member list straight away and any payment stops. Stripe keeps payment records for as long as tax and payment law requires."] },
+  { h: "Who helps us", p: ["Stripe takes payments and keeps your card details; we never see your card number. Supabase keeps the member list. Cloudflare runs our server. Resend sends our emails. GitHub serves this website. Each may see your internet address, as any website does, and handles data under its own privacy policy."] },
+  { h: "Deleting your account", p: ["Me, then Delete my account. Your email and plan are deleted from our member list straight away, any payment stops, and we stop sending you news. Stripe keeps payment records for as long as tax and payment law requires."] },
   { h: "Your rights", p: [`Ask us what we hold, correct it, or have it deleted: ${SUPPORT}. We answer within 30 days.`] }, // CHECK: California, EU and UK wording
   { h: "Who this is for", p: ["Uprooters Club is for adults at work. It isn’t for anyone under 18."] },
   { h: "Changes", p: ["If we start keeping anything new, this page changes first, and we email members."] },

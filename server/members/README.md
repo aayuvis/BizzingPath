@@ -47,6 +47,7 @@ Before step 8: a lawyer reads `lib/members/legal.ts` (points marked CHECK), and 
 **Worth knowing:** Supabase's free plan pauses a project after a quiet week, and then nobody can sign in. Its paid plan doesn't.
 
 ## Changing things
+- **News by email** (books and other Bizzing LLC work): the terms and privacy page allow it; nothing sends it yet. Each one needs a working way to stop, Bizzing LLC’s postal address, and nobody who said stop. Outside the US, ask for a yes first.
 - **Price:** `MONTHLY_CENTS` / `YEARLY_CENTS` in `wrangler.toml`. Screens and Stripe follow. Members keep the price they joined at.
 - **Refund:** Stripe → the payment → Refund. Refunding doesn't end the membership: cancel it there too.
 
