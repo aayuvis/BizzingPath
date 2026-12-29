@@ -3,7 +3,7 @@
  * It knows an email, a plan, dates and Stripe's ids. The app never sends lessons, answers or progress.
  * Nothing personal is logged.
  */
-import { CONSENT, isPlan, TESTER, TRIAL_DAYS, type Member, type Prices } from "../../lib/members/plans";
+import { CONSENT, isPlan, NEWS, TESTER, TRIAL_DAYS, type Member, type Prices } from "../../lib/members/plans";
 import { isCount } from "../../lib/usage";
 import { best, idOf, isLive, rowOf, signed, stripe, StripeError, type Fetch } from "./stripe";
 import { supabase, SupabaseError, type Row } from "./supabase";
@@ -142,7 +142,8 @@ export async function handle(req: Request, env: Env, go: Fetch = (u, i) => fetch
       return say(200, { ok: true }); // the same answer for a new email and a known one
     }
 
-    const signedIn = async (get: () => ReturnType<typeof db.verify>, bad: string) => {
+    const yes = () => ({ news_at: new Date(now).toISOString(), news_words: NEWS });
+    const signedIn = async (get: () => ReturnType<typeof db.verify>, bad: string, news = false) => {
       let s;
       try { s = await get(); } catch (x) {
         if (x instanceof SupabaseError && x.status === 429) throw new Say(429, "slow");
@@ -150,6 +151,8 @@ export async function handle(req: Request, env: Env, go: Fetch = (u, i) => fetch
         throw x;
       }
       await db.add(s.user.id, s.user.email.toLowerCase());
+      // A yes to news is saved only here, after the code: nobody can say it for someone else’s email. It never stops a sign-in.
+      if (news) await db.save(s.user.id, yes()).catch(() => console.error("news not saved"));
       const row = await db.row(s.user.id);
       if (!row) throw new Say(503, "down");
       return say(200, { access: s.access, refresh: s.refresh, expires: s.expires, member: view(row, now) });
@@ -159,7 +162,7 @@ export async function handle(req: Request, env: Env, go: Fetch = (u, i) => fetch
       if (!/^\d{6}$/.test(code)) throw new Say(400, "code");
       await limit("try-ip", ip, 3600, 40);
       await limit("try-email", e, 900, 8); // six digits can't be guessed in eight tries
-      return await signedIn(() => db.verify(e, code), "code");
+      return await signedIn(() => db.verify(e, code), "code", b.news === true);
     }
     if (path === "/refresh") {
       const r = str("refresh");
@@ -168,7 +171,7 @@ export async function handle(req: Request, env: Env, go: Fetch = (u, i) => fetch
     }
 
     // From here on, only for someone signed in.
-    if (!["/me", "/offer", "/checkout", "/portal", "/delete"].includes(path)) throw new Say(404, "bad");
+    if (!["/me", "/news", "/offer", "/checkout", "/portal", "/delete"].includes(path)) throw new Say(404, "bad");
     const token = /^Bearer ([\w.-]{10,4000})$/.exec(req.headers.get("authorization") ?? "")?.[1];
     if (!token) throw new Say(401, "signin");
     let user: { id: string; email: string };
@@ -187,6 +190,13 @@ export async function handle(req: Request, env: Env, go: Fetch = (u, i) => fetch
         row = await sync(row);
       }
       return say(200, { member: view(row, now) });
+    }
+
+    if (path === "/news") {
+      if (typeof b.news !== "boolean") throw new Say(400, "bad");
+      await limit("news", user.id, 3600, 30);
+      await db.save(user.id, b.news ? yes() : { news_at: null, news_words: null });
+      return say(200, { member: view((await db.row(user.id))!, now) });
     }
 
     const isTester = async (code: string) => {
@@ -254,5 +264,5 @@ export async function handle(req: Request, env: Env, go: Fetch = (u, i) => fetch
 export function view(r: Row, now: number): Member {
   const open = !!r.access_until && Date.parse(r.access_until) > now;
   const status = (!open && ["trialing", "active", "past_due", "tester"].includes(r.status) ? "ended" : r.status) as Member["status"];
-  return { email: r.email, plan: r.plan as Member["plan"], status, open, until: r.access_until, renews: r.renews_at, ends: r.ends_at, trial: !r.stripe_subscription_id };
+  return { email: r.email, plan: r.plan as Member["plan"], status, open, until: r.access_until, renews: r.renews_at, ends: r.ends_at, trial: !r.stripe_subscription_id, news: r.news_at === undefined ? null : !!r.news_at };
 }

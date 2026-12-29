@@ -8,7 +8,7 @@ import { buttonClass } from "@/components/ui/Button";
 import { APP } from "@/lib/base";
 import { useCanBuy } from "@/lib/native";
 import { check, checkout, day, go, MembersError, offer, openNow, plans, said, sendCode, setTry, signOut, tester, useMember, useMembersOn, verify, type Offer, type Saved } from "@/lib/members/client";
-import { CONSENT, money, PLANS, PROMISE, SELLER, SUPPORT, TRIAL_DAYS, type Plan, type Prices } from "@/lib/members/plans";
+import { CONSENT, money, NEWS, PLANS, PROMISE, SELLER, SUPPORT, TRIAL_DAYS, type Plan, type Prices } from "@/lib/members/plans";
 
 const BOX = "w-full rounded-control border border-line bg-surface px-4 py-3 text-[1.05rem] text-ink placeholder:text-ink-muted";
 const Oops = ({ children }: { children: ReactNode }) => <p role="alert" className="mt-3 text-danger">{children}</p>;
@@ -66,7 +66,7 @@ function SignIn({ signIn: only, paid }: { signIn: boolean; paid: boolean }) {
   const buy = useCanBuy(), signIn = only || !buy;
   const [email, setEmail] = useState(""), [code, setCode] = useState("");
   const [sent, setSent] = useState(false), [busy, setBusy] = useState(false), [err, setErr] = useState("");
-  const [again, setAgain] = useState(0);
+  const [again, setAgain] = useState(0), [news, setNews] = useState(false);
   const [prices, setPrices] = useState<Prices | null>(null);
   const box = useRef<HTMLInputElement>(null);
   useEffect(() => { if (buy) plans().then(setPrices, () => {}); }, [buy]);
@@ -81,7 +81,7 @@ function SignIn({ signIn: only, paid }: { signIn: boolean; paid: boolean }) {
     try { await f(); } catch (e) { setErr(said(e)); } finally { setBusy(false); }
   };
   const send = () => act(async () => { await sendCode(email); setSent(true); setCode(""); setAgain(60); });
-  const enter = (c: string) => act(() => verify(email, c));
+  const enter = (c: string) => act(() => verify(email, c, news && !signIn && !paid));
   if (sent)
     return (
       <form onSubmit={(e: FormEvent) => { e.preventDefault(); if (code.length === 6) enter(code); }}>
@@ -110,9 +110,15 @@ function SignIn({ signIn: only, paid }: { signIn: boolean; paid: boolean }) {
       </p>
       <label htmlFor="email" className="tag mb-2 block">Email</label>
       <input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" inputMode="email" maxLength={254} className={BOX} />
+      {!signIn && !paid && (
+        <label className="mt-4 flex min-h-11 cursor-pointer items-start gap-3">
+          <input type="checkbox" checked={news} onChange={(e) => setNews(e.target.checked)} className="mt-0.5 size-6 shrink-0 accent-[var(--accent)]" />
+          <span>{NEWS}</span>
+        </label>
+      )}
       {err && <Oops>{err}</Oops>}
       <button type="submit" disabled={busy || !email.trim()} className={buttonClass("primary", "mt-5 w-full")}>{busy ? "Sending" : "Email me a code"}</button>
-      <p className="mt-4 text-[0.92rem] text-ink-muted">Your lessons and answers stay on this device. We only keep your email and your plan. We may email you about our books and other things we make; you can stop those any time.</p>
+      <p className="mt-4 text-[0.92rem] text-ink-muted">Your lessons and answers stay on this device. We only keep your email and your plan{!signIn && !paid ? ", and whether you ticked the box" : ""}.</p>
       {!signIn && !paid && (
         <section className="mt-10 border-l-4 border-accent pl-5">
           <h2 className="text-[1.8rem]">{PROMISE.title}</h2>

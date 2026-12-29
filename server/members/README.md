@@ -47,7 +47,7 @@ Before step 8: a lawyer reads `lib/members/legal.ts` (points marked CHECK), and 
 **Worth knowing:** Supabase's free plan pauses a project after a quiet week, and then nobody can sign in. Its paid plan doesn't.
 
 ## Changing things
-- **News by email** (books and other Bizzing LLC work): the terms and privacy page allow it; nothing sends it yet. Each one needs a working way to stop, Bizzing LLC’s postal address, and nobody who said stop. Outside the US, ask for a yes first.
+- **News by email** (books and other Bizzing LLC work): only to those who ticked the box, at sign-up or on Me. Run `supabase/migrations/0004_news.sql` once. The list: `select email from public.members where news_at is not null;` Read it fresh before every send, so a no is respected. Each email needs a working way to stop and Bizzing LLC’s postal address; when someone stops there, clear their `news_at` too.
 - **Price:** `MONTHLY_CENTS` / `YEARLY_CENTS` in `wrangler.toml`. Screens and Stripe follow. Members keep the price they joined at.
 - **Refund:** Stripe → the payment → Refund. Refunding doesn't end the membership: cancel it there too.
 
@@ -58,6 +58,7 @@ Totals for a day, nothing about a person (`lib/usage.ts`). Setting it up: paste 
 | Path | Signed in | Body → answer |
 |---|---|---|
 | `/plans` | | → prices |
+| `/news` | news: true or false (signed in) | → member |
 | `/code` | | email → a code is sent |
 | `/verify` | | email, code → sign-in, member |
 | `/refresh` | | refresh → sign-in, member |

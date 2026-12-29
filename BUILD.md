@@ -306,7 +306,7 @@ Everything else ships as generic template tools.
 - **Coach marks:** three only (Today, Path, Tomorrow).
 
 ### 6.9 Paywall
-News by email about Bizzing LLC’s books and other work is allowed by the terms (owner, 29 Dec 2026): said at sign-in, one tap to stop, never chosen from lessons or answers.
+News by email about Bizzing LLC’s books and other work goes only to those who tick the box (owner, 29 Dec 2026): never ticked for them, on or off on Me, never chosen from lessons or answers.
 
 After the first completed lesson, never before value. Copy: "You just did what most people take a year to learn. Keep going." Plans from Stripe price IDs in env. Alumni coupon codes supported.
 

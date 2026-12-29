@@ -117,7 +117,8 @@ const update = (member: Member) => { const s = saved(); if (s) put({ ...s, membe
 
 export const plans = async () => (await post<{ prices: Prices }>("/plans", {})).prices;
 export const sendCode = (email: string) => post("/code", { email });
-export async function verify(email: string, code: string) { keep(await post<SignIn>("/verify", { email, code })); }
+export async function verify(email: string, code: string, news = false) { keep(await post<SignIn>("/verify", { email, code, ...(news ? { news } : {}) })); }
+export async function setNews(news: boolean) { update((await mine<{ member: Member }>("/news", { news })).member); }
 export const signOut = () => put(null);
 
 /** One renewal at a time, across tabs: the key that renews a sign-in works once. */

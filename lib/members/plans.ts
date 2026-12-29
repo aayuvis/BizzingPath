@@ -13,6 +13,8 @@ export const TRIAL_DAYS = 7;
 export const TESTER = { months: 3, max: 25 } as const;
 /** Changes whenever the words beside the tick box change: it is saved with each yes. */
 export const CONSENT = "2026-12-27";
+/** The box for news by email. Never ticked for them. Its words are saved with each yes, so change them only for a reason. */
+export const NEWS = "Email me about new books and tools from Bizzing LLC. I can stop any time.";
 
 /** Keep it true: the notes in lib/founders.ts are the founders' own words. The lessons are not part of this promise. */
 export const PROMISE = {
@@ -40,6 +42,8 @@ export interface Member {
   ends: string | null;
   /** Can still have the free week. */
   trial: boolean;
+  /** Said yes to news by email. Null until 0004_news.sql has been run. */
+  news?: boolean | null;
 }
 
 /** Set at build time. Unset, the app has no login, no lock and no price. */

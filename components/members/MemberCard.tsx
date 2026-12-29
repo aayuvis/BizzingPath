@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import { Card } from "@/components/shell/Page";
 import { ButtonLink, buttonClass } from "@/components/ui/Button";
 import { useCanBuy } from "@/lib/native";
-import { check, day, go, openNow, portal, removeAccount, said, signOut, useMember, useMembersOn } from "@/lib/members/client";
-import type { Member } from "@/lib/members/plans";
+import { check, day, go, openNow, portal, removeAccount, said, setNews, signOut, useMember, useMembersOn } from "@/lib/members/client";
+import { NEWS, type Member } from "@/lib/members/plans";
 
 const NAME = { yearly: "Yearly", monthly: "Monthly", tester: "Tester" };
 function how(m: Member, open: boolean): string {
@@ -52,6 +52,12 @@ function Membership() {
           <p className="break-all text-[0.92rem] text-ink-muted">{m.email}</p>
           {m.plan && <p className="mt-3 text-[1.1rem] font-semibold">{NAME[m.plan]}</p>}
           <p className="mb-4 mt-1">{how(m, open)}</p>
+          {typeof m.news === "boolean" && (
+            <label className="mb-4 flex min-h-11 cursor-pointer items-start gap-3">
+              <input type="checkbox" checked={m.news} onChange={(e) => { const on = e.target.checked; act(() => setNews(on)); }} className="mt-0.5 size-6 shrink-0 accent-[var(--accent)]" />
+              <span>{NEWS}</span>
+            </label>
+          )}
           <div className="flex flex-col gap-2">
             {!open && buy && <ButtonLink href="/join?to=/me" className="w-full">Choose a plan</ButtonLink>}
             {paid && buy && <button type="button" disabled={busy} onClick={() => act(async () => go((await portal()).url))} className={buttonClass("secondary", "w-full")}>Card and receipts</button>}

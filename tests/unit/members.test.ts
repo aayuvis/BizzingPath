@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { beforeEach, describe, expect, it } from "vitest";
 import { handle } from "../../server/members/handler";
 import { best, rowOf, signed, type Sub } from "../../server/members/stripe";
-import { CONSENT, type Member } from "../../lib/members/plans";
+import { CONSENT, NEWS, type Member } from "../../lib/members/plans";
 import { CODE, ENV, Fake, sign } from "../members/fake";
 
 const DAY = 86400_000, NOW = Date.parse("2027-01-05T12:00:00Z"), HOME = "https://uprootersclub.com";
@@ -45,7 +45,7 @@ describe("members: the door", () => {
     expect((await ask("/me", {}, { origin: "http://localhost:3100" })).head.get("access-control-allow-origin")).toBe("http://localhost:3100");
   });
   it("needs a real sign-in for everything that belongs to someone", async () => {
-    for (const p of ["/me", "/offer", "/checkout", "/portal", "/delete"]) for (const token of [undefined, "access.someoneelse"]) expect((await ask(p, { sure: true }, { token })).status, p).toBe(401);
+    for (const p of ["/me", "/news", "/offer", "/checkout", "/portal", "/delete"]) for (const token of [undefined, "access.someoneelse"]) expect((await ask(p, { sure: true }, { token })).status, p).toBe(401);
     expect(f.log.some((l) => l.url.includes("api.stripe.com"))).toBe(false);
   });
   it("sends a code, refuses a wrong one, and says nothing about who is known", async () => {
@@ -59,6 +59,24 @@ describe("members: the door", () => {
     now += 2 * 60_000; f.hits.clear();
     const b = await ask("/code", { email: "ana@example.com" });
     expect([a.status, a.ok]).toEqual([b.status, b.ok]);
+  });
+  it("news by email: only a real yes, only after the code, and off again just as easily", async () => {
+    await ask("/code", { email: "ana@example.com", news: true });
+    expect((await ask("/verify", { email: "ana@example.com", code: "000000", news: true })).error).toBe("code");
+    expect(f.rows.size).toBe(0);
+    const row = () => [...f.rows.values()][0];
+    for (const news of [undefined, false, "true", 1]) expect((await ask("/verify", { email: "ana@example.com", code: CODE, news })).member.news, String(news)).toBe(false);
+    const v = await ask("/verify", { email: "ana@example.com", code: CODE, news: true });
+    expect(v.member.news).toBe(true); expect(row()).toMatchObject({ news_at: new Date(NOW).toISOString(), news_words: NEWS });
+    expect((await ask("/verify", { email: "ana@example.com", code: CODE })).member.news).toBe(true); // signing in again is not a no
+    expect((await ask("/news", { news: false }, { token: v.access })).member.news).toBe(false); expect(row()).toMatchObject({ news_at: null, news_words: null });
+    expect((await ask("/news", { news: true }, { token: v.access })).member.news).toBe(true);
+    expect((await ask("/news", { news: "yes" }, { token: v.access })).status).toBe(400);
+  });
+  it("signing in works before the news column is there, and nothing is claimed", async () => {
+    f.newsReady = false; await ask("/code", { email: "ana@example.com" });
+    const v = await ask("/verify", { email: "ana@example.com", code: CODE, news: true });
+    expect([v.status, v.member.news]).toEqual([200, null]);
   });
   it("stops floods: one a minute, five an hour for an email, twenty for an address, ninety a day for all", async () => {
     expect((await ask("/code", { email: "a@a.com" })).status).toBe(200);

@@ -30,6 +30,8 @@ export class Fake {
   counts: [string, string][] = [];
   /** has 0003_usage.sql been run */
   counting = true;
+  /** has 0004_news.sql been run */
+  newsReady = true;
   things = { products: [] as Obj[], prices: [] as Obj[], customers: [] as Obj[], sessions: [] as Obj[], portals: [] as Obj[] };
   subs: (Sub & { discount?: string })[] = [];
   /** every request, to check what was sent */
@@ -86,12 +88,13 @@ export class Fake {
     }
     if (p === "/rest/v1/members") {
       if (method === "POST") {
-        if (!this.rows.has(b.user_id)) this.rows.set(b.user_id, { plan: null, status: "none", access_until: null, renews_at: null, ends_at: null, consent_at: null, synced_at: null, stripe_customer_id: null, stripe_subscription_id: null, ...b });
+        if (!this.rows.has(b.user_id)) this.rows.set(b.user_id, { plan: null, status: "none", access_until: null, renews_at: null, ends_at: null, consent_at: null, synced_at: null, stripe_customer_id: null, stripe_subscription_id: null, ...(this.newsReady ? { news_at: null, news_words: null } : {}), ...b });
         return [201, null];
       }
       const by = (k: "user_id" | "stripe_customer_id") => u.searchParams.get(k)?.replace("eq.", "");
       const row = [...this.rows.values()].find((r) => (by("user_id") ? r.user_id === by("user_id") : r.stripe_customer_id === by("stripe_customer_id")));
       if (method === "GET") return [200, row ? [{ ...row }] : []];
+      if (!this.newsReady && "news_at" in b) return [400, { code: "PGRST204" }];
       const at = /lte\."([^"]+)"/.exec(u.searchParams.get("or") ?? "")?.[1];
       if (row && !(at && row.synced_at && row.synced_at > at)) Object.assign(row, b);
       return [204, null];

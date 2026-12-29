@@ -6,6 +6,7 @@ export interface Row {
   user_id: string; email: string; plan: string | null; status: string;
   access_until: string | null; renews_at: string | null; ends_at: string | null; consent_at: string | null; synced_at: string | null;
   stripe_customer_id: string | null; stripe_subscription_id: string | null;
+  news_at?: string | null; news_words?: string | null;
 }
 export interface Session { access: string; refresh: string; expires: number; user: { id: string; email: string } }
 export class SupabaseError extends Error {

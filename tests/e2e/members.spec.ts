@@ -33,7 +33,7 @@ async function world(page: Page, seed: Record<string, unknown> = {}): Promise<Wo
   return w;
 }
 async function signIn(page: Page, email = "ana@example.com") {
-  await page.getByLabel("Email").fill(email);
+  await page.getByLabel("Email", { exact: true }).fill(email);
   await page.getByRole("button", { name: "Email me a code" }).click();
   await page.getByLabel("Your code").fill(CODE);
 }
@@ -92,14 +92,14 @@ test("sign in, choose, agree, pay, and carry on where you were; progress is kept
   const w = await world(page, { bp_lessons: lessons, bp_answers: { secret: 1 } });
   await page.goto("/coach/");
   await lock(page).click();
-  await expect(page.getByText("We may email you about our books", { exact: false })).toBeVisible(); // said where the email is asked for, not only in the terms
+  await expect(page.getByRole("checkbox", { name: /Email me about new books/ })).not.toBeChecked(); // never ticked for them
   await expect(page.getByText("Then $69 a year or $6.90 a month.", { exact: false })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Lived, not generated." })).toBeVisible();
   await tidy(page);
-  await page.getByLabel("Email").fill("nope");
+  await page.getByLabel("Email", { exact: true }).fill("nope");
   await page.keyboard.press("Enter");
   await expect(page.getByRole("alert").filter({ hasText: "doesn’t look right" })).toBeVisible();
-  await page.getByLabel("Email").fill("Ana@Example.com");
+  await page.getByLabel("Email", { exact: true }).fill("Ana@Example.com");
   await page.keyboard.press("Enter");
   await expect(page.getByLabel("Your code")).toBeFocused();
   await page.keyboard.type("000000");
@@ -128,7 +128,18 @@ test("sign in, choose, agree, pay, and carry on where you were; progress is kept
   await expect(page.getByRole("heading", { name: "Coach", exact: true })).toBeVisible();
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem("bp_lessons")!))).toEqual(lessons);
   expect(JSON.stringify(w.sent)).not.toMatch(/secret|bp_|IN-L/);
-  for (const s of w.sent) for (const k of Object.keys(JSON.parse(s.body || "{}"))) expect(["email", "code", "plan", "cents", "trial", "consent", "fresh", "refresh"]).toContain(k);
+  for (const s of w.sent) for (const k of Object.keys(JSON.parse(s.body || "{}"))) expect(["email", "code", "plan", "cents", "trial", "consent", "fresh", "refresh", "news"]).toContain(k);
+});
+
+test("news by email: ticked at sign-up, off and on again on Me, and not offered to someone only signing in", async ({ page }) => {
+  const w = await world(page), row = () => [...w.f.rows.values()][0], box = page.getByRole("checkbox", { name: /Email me about new books/ });
+  await page.goto("/join/?in=1"); await expect(page.getByLabel("Email", { exact: true })).toBeVisible(); await expect(box).toHaveCount(0);
+  await page.goto("/join/"); await expect(box).not.toBeChecked(); await box.focus(); await page.keyboard.press("Space"); await expect(box).toBeChecked();
+  await signIn(page); await expect(page.getByRole("button", { name: "Start my 7 days free" })).toBeVisible();
+  expect(row().news_at).toBeTruthy();
+  await page.goto("/me/"); await expect(box).toBeChecked(); await tidy(page);
+  await box.click(); await expect(box).not.toBeChecked(); expect(row().news_at).toBeNull();
+  await box.click(); await expect(box).toBeChecked(); expect(row().news_at).toBeTruthy();
 });
 
 test("Stripe's message is late: the page asks by itself", async ({ page }) => {
