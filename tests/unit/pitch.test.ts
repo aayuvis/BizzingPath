@@ -17,7 +17,8 @@ describe("the invitation", () => {
     expect(work).toContain("60+ lessons");
     expect(least).toBeGreaterThanOrEqual(60);
   });
-  it("comes after half a minute, once a week", () => {
+  it("comes after 20 seconds, once a week", () => {
+    expect(WAIT).toBe(20);
     expect(due(at)).toBe(true);
     expect(due({ ...at, secs: WAIT - 1 })).toBe(false);
     expect(due({ ...at, shown: at.now - AGAIN + 1 })).toBe(false);

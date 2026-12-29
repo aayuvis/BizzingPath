@@ -1,4 +1,4 @@
-/** The invitation after half a minute: what membership is worth. Every number is checked against the app in tests/unit/pitch.test.ts. */
+/** The invitation after 20 seconds: what membership is worth. Every number is checked against the app in tests/unit/pitch.test.ts. */
 export const PITCH = {
   title: "You’re good at this. Make sure they know it.",
   line: "Nobody explains how work in America really runs. This does, a few minutes a day.",
@@ -12,7 +12,7 @@ export const PITCH = {
   safe: "Renews until you cancel. Full refund within 14 days of paying.",
 } as const;
 
-export const WAIT = 30; // seconds the site has been open and looked at
+export const WAIT = 20; // seconds the site has been open and looked at
 export const AGAIN = 7 * 86400_000; // then not for a week
 /** Never in the middle of something: a lesson, the opening questions, the plain pages, or joining itself. */
 const QUIET = ["lesson", "start", "check", "move", "join", "terms", "privacy", "session"];

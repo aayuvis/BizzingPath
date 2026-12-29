@@ -222,9 +222,9 @@ test("an ended membership locks at the next look, and a server that is down says
   await expect(page.getByRole("alert").filter({ hasText: "Nothing was charged" })).toBeVisible();
 });
 
-test("after half a minute, one invitation: every benefit and the button in view, then quiet for a week", async ({ page }) => {
+test("after 20 seconds, one invitation: every benefit and the button in view, then quiet for a week", async ({ page }) => {
   await world(page);
-  await page.addInitScript(() => { if (!sessionStorage.getItem("uc_secs")) sessionStorage.setItem("uc_secs", "26"); });
+  await page.addInitScript(() => { if (!sessionStorage.getItem("uc_secs")) sessionStorage.setItem("uc_secs", "16"); });
   await page.goto("/library/");
   const card = page.getByRole("dialog", { name: /You’re good at this/ });
   await expect(card).toHaveCount(0);
@@ -251,7 +251,7 @@ test("after half a minute, one invitation: every benefit and the button in view,
 
 test("someone who keeps tapping and moving between pages is invited too", async ({ page }) => {
   await world(page);
-  await page.addInitScript(() => { if (!sessionStorage.getItem("uc_secs")) sessionStorage.setItem("uc_secs", "22"); });
+  await page.addInitScript(() => { if (!sessionStorage.getItem("uc_secs")) sessionStorage.setItem("uc_secs", "12"); });
   await page.goto("/library/");
   const nav = page.getByRole("navigation", { name: "Main" }).locator("visible=true"), card = page.getByRole("dialog", { name: /You’re good at this/ });
   const stop = Date.now() + 20_000;
