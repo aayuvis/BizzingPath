@@ -11,7 +11,7 @@ test("a visitor sees no login, lock or price; a device that opened the try link 
   const me = async (n: number) => { await page.goto("/me/"); await expect(page.getByRole("heading", { name: "Your data" })).toBeVisible(); await expect(page.getByRole("heading", { name: "Membership" })).toHaveCount(n); };
 
   await page.goto("/coach/"); await expect(coach).toBeVisible();
-  await me(0); await expect(page.getByText("Nothing is sent anywhere.")).toBeVisible();
+  await me(0); await expect(page.getByText("Your lessons and answers are kept on this device only.")).toBeVisible();
   await page.goto("/join/"); await expect(page.getByRole("heading", { name: "Not open yet" })).toBeVisible();
   expect(asked).toEqual([]);
 

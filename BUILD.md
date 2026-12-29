@@ -427,6 +427,8 @@ Spec is in `docs/01-framework.md` → "The Word Lab". Build: level banks + lens 
 
 ---
 
+**Levels have names, not numbers, on screen (owner, 28 Dec 2026).** Someone new must not read that they are a 0 next to an executive’s 4. A person sees their own level’s name and how far they are in its lessons, never the others beside it.
+
 ## 12. Analytics events (PostHog, from day one)
 **Built instead (owner, 28 Dec 2026): our own totals, no PostHog.** `lib/usage.ts` lists what may be counted (visits, source, country, device, pages, things opened and finished); the app sends them to the members’ Worker (`/count`), Supabase keeps a total per day (`0003_usage.sql`), and Uprooters Studio reads them with a code (`/report`). No ids, so nothing below that follows one person (retention, a funnel per user) can be measured, on purpose.
 `onboarding_step_completed{step}` · `diagnostic_completed{mode}` · `placement_assigned{level,item}` · `lesson_started{packId}` · `lesson_step_viewed{packId,step}` · `lesson_completed{packId}` · `quiz_answered{packId,correct}` · `roleplay_started{roleplayId,mode}` · `roleplay_scored{roleplayId,overall}` · `roleplay_retried` · `challenge_committed` · `challenge_outcome` · `mastery_changed{itemId,state}` · `tomorrow_prep_used{type}` · `rewrite_used` · `tool_used{toolId}` · `word_session_completed` · `paywall_viewed` · `trial_started` · `subscribed{plan}` · `churned`.

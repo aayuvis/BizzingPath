@@ -1,12 +1,13 @@
 /** Display labels — no file access, safe in client components. */
 import type { LevelKey } from "./schemas";
 
+/** Names, never numbers: nobody should read that they are a zero. */
 export const LEVEL_LABEL: Record<LevelKey, string> = {
-  L0: "Level 0 · Landing",
-  L1: "Level 1 · Contributor",
-  L2: "Level 2 · Career",
-  L3: "Level 3 · Manager",
-  L4: "Level 4 · Executive",
+  L0: "Landing",
+  L1: "Contributor",
+  L2: "Career",
+  L3: "Manager",
+  L4: "Executive",
   AD: "American door",
 };
 

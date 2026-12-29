@@ -71,6 +71,8 @@ describe("the counter's door", () => {
     const code = "A1".repeat(12);
     expect(await ask("/report", { code, days: 7 }, { origin: STUDIO })).toMatchObject({ status: 200, json: { days: 7 } });
     expect((await ask("/report", { code: ` ${code.toLowerCase()} `, days: 999 }, { origin: STUDIO })).json).toEqual({ days: 30 });
+    // copied by eye: a code has only 0–9 and A–F, so an O is a zero and an l is a one
+    expect(await ask("/report", { code: "Al".repeat(12), days: 1 }, { origin: STUDIO })).toMatchObject({ status: 200, json: { days: 1 } });
     for (const c of ["", "B1".repeat(12), "x", 5, null]) expect((await ask("/report", { code: c }, { origin: STUDIO })).status).toBe(401);
     expect((await ask("/report", "", { origin: STUDIO, method: "OPTIONS" })).status).toBe(204);
     for (const p of ["/plans", "/me", "/count", "/code"]) expect((await ask(p, {}, { origin: STUDIO })).status, p).toBe(403);

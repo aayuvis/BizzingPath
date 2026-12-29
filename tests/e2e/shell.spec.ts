@@ -66,6 +66,18 @@ test("the name and the sections of a tab sit in one place, whatever the tab", as
   }
 });
 
+test("nobody is told they are a zero: a level is a name, and only your own", async ({ page }) => {
+  const order = ["0.1", "0.2", "1.1", "2.1", "3.1", "4.1"];
+  await page.addInitScript((order) => localStorage.getItem("bp_profile") ?? localStorage.setItem("bp_profile", JSON.stringify({ v: 3, answers: { time: "lt6m", role: "ic", issues: [], goal: "land", scenarios: {} }, startLevel: 0, leaders: false, reasons: {}, order, start: { clarity: 50, voice: 50, ownership: 50, tone: 50, visibility: 50, career: 50 } })), order);
+  await page.goto("/me");
+  await expect(page.getByRole("heading", { name: "You’re at the Landing level" })).toBeVisible();
+  await expect(page.locator("main")).not.toContainText(/Level \d|Executive|Manager/i);
+  await noSideScroll(page);
+  await page.goto("/path");
+  await expect(page.getByRole("heading", { name: "All lessons" })).toBeVisible();
+  await expect(page.locator("main")).not.toContainText(/Level \d/i);
+});
+
 test("the Path shows what is next, then every level; held lessons are named but closed", async ({ page }) => {
   await page.goto("/path");
   for (const name of [

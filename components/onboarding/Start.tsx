@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ArrowLeft, Check } from "lucide-react";
 import { Brand } from "@/components/brand/Mark";
-import { PresenceMap, LevelLadder, rungName } from "@/components/presence/PresenceMap";
+import { PresenceMap, YourLevel, rungName } from "@/components/presence/PresenceMap";
 import { buttonClass } from "@/components/ui/Button";
 import { LENS_LABEL } from "@/lib/content/labels";
 import { LENSES, type Lens, type LessonPack } from "@/lib/content/schemas";
@@ -175,21 +175,21 @@ function Reveal({ answers, lens, path, level, setLevel, onBack }: { answers: Ans
         <button type="button" onClick={onBack} aria-label="Back" className="-ml-2 grid size-11 place-items-center rounded-control text-ink-muted hover:text-ink"><ArrowLeft size={22} aria-hidden /></button>
       </header>
       <p className="tag mb-2 text-accent">Your start</p>
-      <h1 className="mb-6 text-[3rem] lg:text-[4.4rem]">Level {rung}. {rungName(rung, answers.role)}.</h1>
+      <h1 className="mb-6 text-[3rem] lg:text-[4.4rem]">Built around you.</h1>
       <div className="grid gap-4 lg:grid-cols-2">
         <section className="rounded-card bg-surface p-5">
           <PresenceMap start={pr.start} />
           <p className="mb-6 mt-2 text-center text-[0.85rem] text-ink-muted">An estimate from your answers. Lessons and real use move it.</p>
-          <LevelLadder start={rung} now={rung} role={answers.role} items={pr.order} />
-          {starts.length > 1 && <div className="mt-5" role="group" aria-label="Where your lessons start">
-            <p className="tag mb-2">Lessons start at</p>
-            <div className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${starts.length}, minmax(0, 1fr))` }}>
+          <YourLevel level={rung} role={answers.role} items={pr.order} />
+          {starts.length > 1 && <details className="mt-4">
+            <summary className="flex min-h-11 cursor-pointer items-center font-semibold underline underline-offset-4">Start my lessons somewhere else</summary>
+            <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="Where your lessons start">
               {starts.map((l) => (
                 <button key={l} type="button" aria-pressed={l === base} onClick={() => setLevel(l)}
-                  className={`min-h-12 rounded-control text-[0.82rem] font-bold ${l === base ? "ring-2 ring-accent" : "bg-surface-muted hover:bg-line"}`}>Level {l}</button>
+                  className={`min-h-12 rounded-control px-4 text-[0.95rem] font-bold ${l === base ? "ring-2 ring-accent" : "bg-surface-muted hover:bg-line"}`}>{l === 0 ? "Ground rules" : rungName(l, "manager")}</button>
               ))}
             </div>
-          </div>}
+          </details>}
         </section>
         <section>
           <h2 className="mb-3 text-[1.7rem]">Your first three</h2>

@@ -83,7 +83,7 @@ export function MeView() {
         <NoteCard />
         <Card>
           <h2 className="mb-1 text-[1.7rem]">Your data</h2>
-          <p className="mb-4 text-[0.92rem] text-ink-muted">{membersOn ? "Your lessons and answers are kept on this device only. Erasing them doesn’t touch your membership." : "Kept on this device only. Nothing is sent anywhere."}</p>
+          <p className="mb-4 text-[0.92rem] text-ink-muted">{membersOn ? "Your lessons and answers are kept on this device only. Erasing them doesn’t touch your membership." : "Your lessons and answers are kept on this device only."}</p>
           {sure ? (
             <div className="grid grid-cols-2 gap-2">
               <button type="button" onClick={() => { eraseAll(); location.reload(); }} className={buttonClass("secondary", "!text-danger")}>Erase it all</button>

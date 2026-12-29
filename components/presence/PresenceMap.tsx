@@ -55,34 +55,22 @@ export function PresenceMap({ start, now }: { start: Shape; now?: Shape }) {
 const RUNGS = ["Landing", "Contributor", "Career", "Manager", "Executive"];
 export const rungName = (rung: number, role: RoleId) => (rung === 3 && role === "director" ? "Director" : RUNGS[rung]);
 
-/**
- * Where you are in your career (the outlined bar), and how much of each level's
- * lessons you have finished (how far each bar is filled). Two different things.
- */
-export function LevelLadder({ start, now, role, items }: { start: number; now: number; role: RoleId; items: string[] }) {
+/** Said to the person, about the work in front of them. Never about who is above or below. */
+const ABOUT = ["You’re new to work here, not new to work.", "You know how the office runs. Now it’s about being heard.", "The work is good. Now it’s about being seen for it.", "You lead people. Now it’s about how you come across to them.", "You lead leaders. Now it’s about how you hold the room."];
+
+/** Their level, by name, and how far they are in its lessons. No number and no other level: a scale puts people on it (the owner, 28 Dec 2026). */
+export function YourLevel({ level, role, items }: { level: number; role: RoleId; items: string[] }) {
   const ev = useEvidence();
-  const at = (i: number) => {
-    const its = items.filter((id) => id.startsWith(`${i}.`));
-    return { n: its.length, done: its.filter((id) => ev[id]?.learned).length };
-  };
+  const its = items.filter((id) => id.startsWith(`${level}.`)), done = its.filter((id) => ev[id]?.learned).length;
   return (
-    <ol className="flex items-end gap-1.5" aria-label={start === now ? `Your level: ${now}, ${rungName(now, role)}` : `Started at Level ${start}, now Level ${now}`}>
-      {RUNGS.map((name, i) => {
-        const { n, done } = at(i);
-        const you = i === now;
-        return (
-          <li key={name} className="min-w-0 flex-1 text-center">
-            <p className={`tag mb-1.5 h-3 !text-[0.58rem] leading-none !tracking-[0.06em] ${you ? "text-accent" : "text-ink"}`}>{you ? (start === now ? "You" : "Now") : i === start ? "Start" : ""}</p>
-            <div className={`relative flex items-end justify-center overflow-hidden rounded-[6px] bg-surface-muted pb-2 ${you ? "ring-2 ring-accent" : i === start ? "outline-2 -outline-offset-2 outline-dashed outline-ink" : ""}`} style={{ height: 40 + i * 14 }}>
-              <span aria-hidden className="absolute inset-x-0 bottom-0 bg-accent/40" style={{ height: `${n ? (done / n) * 100 : 0}%` }} />
-              <span className={`stat relative text-[1.35rem] ${you ? "text-accent" : "text-ink-muted"}`}>{i}</span>
-            </div>
-            <p className={`mt-1.5 truncate text-[0.62rem] font-semibold ${you ? "text-ink" : "text-ink-muted"}`}>{you ? rungName(i, role) : name}</p>
-            <p className="tnum text-[0.62rem] text-ink-muted">{n ? `${done}/${n}` : "Soon"}</p>
-          </li>
-        );
-      })}
-    </ol>
+    <section aria-labelledby="your-level" className="rounded-card bg-surface-muted p-5">
+      <h3 id="your-level" className="text-[1.6rem] leading-tight">You’re at the <span className="text-accent">{rungName(level, role)}</span> level</h3>
+      <p className="mt-1.5 text-ink-muted">{ABOUT[level]}</p>
+      {its.length > 0 && <>
+        <span aria-hidden className="mt-4 block h-2 overflow-hidden rounded-full bg-line"><span className="block h-full rounded-full bg-accent" style={{ width: `${(done / its.length) * 100}%` }} /></span>
+        <p className="tnum mt-2 text-[0.92rem]">{done} of {its.length} lessons done</p>
+      </>}
+    </section>
   );
 }
 
@@ -120,7 +108,7 @@ export function PresencePanel({ items, className = "" }: { items: string[]; clas
         <span className="inline-flex items-center gap-2"><span aria-hidden className="h-2.5 w-5 rounded-sm border-2 border-accent bg-accent/25" /> Now</span>
       </p>
       <p className="mb-6 text-center text-[0.86rem] text-ink-muted">Your answers and lessons move this. It shows what you’d do, not how your boss sees you.</p>
-      {profile && <LevelLadder start={rung} now={Math.max(rung, levelNow(profile.startLevel, ev, items))} role={profile.answers.role} items={items} />}
+      {profile && <YourLevel level={Math.max(rung, levelNow(profile.startLevel, ev, items))} role={profile.answers.role} items={items} />}
     </section>
   );
 }

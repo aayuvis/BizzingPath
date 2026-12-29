@@ -18,7 +18,7 @@ type Level = Framework["levels"][number] & { live: boolean; photo: string | null
 type Item = Framework["items"][number];
 const mastery = (e?: Evidence): MasteryState => (!e?.learned ? null : e.proved ? "prove" : e.applied ? "apply" : "learn");
 
-/** Your plan first (in your order, with why), then every level. Locked levels still show their lessons (§6.1). */
+/** Your plan first (in your order, with why), then every lesson. Locked sets still show their lessons (§6.1). */
 export function PathView({ levels, items }: { levels: Level[]; items: Item[] }) {
   const s = usePath();
   const ev = useEvidence();
@@ -52,7 +52,7 @@ export function PathView({ levels, items }: { levels: Level[]; items: Item[] }) 
       <AtWork byId={Object.fromEntries(path.map((p) => [p.id, p]))} day={day} />
       <Minutes path={path} at={at} day={day} />
       <section aria-labelledby="levels" className="flex flex-col gap-3">
-        <h2 id="levels" className="text-[1.7rem]">Every level</h2>
+        <h2 id="levels" className="text-[1.7rem]">All lessons</h2>
         {levels.map((lv) => {
           const its = items.filter((x) => x.levelKey === lv.key).sort((a, b) => a.order - b.order);
           const open = its.filter((x) => path.some((p) => p.itemId === x.id)).length;
@@ -66,8 +66,8 @@ export function PathView({ levels, items }: { levels: Level[]; items: Item[] }) 
                 )}
                 <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-surface from-35% via-surface/80 to-surface/20" />
                 <span className="flex w-full items-end gap-4 p-4">
-                  <span className={`stat w-12 shrink-0 !leading-[0.8] ${lv.key === "AD" ? "text-[2.6rem]" : "text-[4rem]"}`} style={{ color: levelAccent[lv.key] }}>{lv.key === "AD" ? "US" : lv.level}</span>
                   <span className="min-w-0 flex-1">
+                    <span className="tag mb-1.5 block" style={{ color: levelAccent[lv.key] }}>{lv.name}</span>
                     <span className="block font-display text-[1.35rem] font-bold uppercase leading-none">{lv.frameworkName}</span>
                     <span className="tag mt-1.5 block">{lv.live && open ? `${done} of ${open} done` : "Coming soon"}</span>
                   </span>

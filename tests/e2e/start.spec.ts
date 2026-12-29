@@ -25,7 +25,7 @@ test("a first visit finds the start by tap, and the plan answers what was picked
     await expect(page.getByText("Works best.")).toHaveCount(1);
     await page.getByRole("button", { name: "Continue" }).click();
   }
-  await expect(page.getByRole("heading", { name: "Level 2. Career." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "You’re at the Career level" })).toBeVisible();
   const first = await page.locator("main ol li .font-display").first().innerText();
   await page.getByRole("button", { name: "Start lesson 1" }).click();
   await page.waitForURL(/\/lesson\/CN-/);
@@ -58,11 +58,13 @@ test("the start works by keyboard, and another level can be chosen", async ({ pa
     await expect(page.getByRole("button", { name: "Continue" })).toBeFocused();
     await page.keyboard.press("Enter");
   }
-  await expect(page.getByRole("heading", { name: "Level 3. Manager." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "You’re at the Manager level" })).toBeVisible();
   // Where lessons start is a separate choice, and it never demotes the person.
-  await press("Level 1");
-  await expect(page.getByRole("button", { name: "Level 1", exact: true })).toHaveAttribute("aria-pressed", "true");
-  await expect(page.getByRole("heading", { name: "Level 3. Manager." })).toBeVisible();
+  await page.getByText("Start my lessons somewhere else").focus();
+  await page.keyboard.press("Enter");
+  await press("Contributor");
+  await expect(page.getByRole("button", { name: "Contributor", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("heading", { name: "You’re at the Manager level" })).toBeVisible();
 });
 
 test("skipping is remembered, and Today still offers the start", async ({ page }) => {
@@ -80,7 +82,7 @@ test("a director new to the US is Level 3, also when an earlier version saved th
   await page.evaluate((order) => localStorage.setItem("bp_profile", JSON.stringify({ v: 1, answers: { time: "lt6m", role: "director", issues: [], goal: "land", scenarios: {} }, startLevel: 0, leaders: false, reasons: {}, order, createdAt: 1,
     start: { clarity: 50, voice: 50, ownership: 50, tone: 50, visibility: 50, career: 50 } })), order);
   await page.goto("/me");
-  await expect(page.getByRole("list", { name: "Your level: 3, Director" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "You’re at the Director level" })).toBeVisible();
   await page.goto("/today");
   // Levels 3–4 are open: their plan is rebuilt, once, and Today offers a leader's lesson.
   await expect.poll(async () => (await store(page, "bp_profile")).v).toBe(3);
@@ -109,8 +111,9 @@ test("someone who grew up here: the United States lessons, and nothing that assu
   }
   await expect(page.getByText("56 lessons on your path")).toBeVisible();
   await expect(page.getByText(/is being written/)).toHaveCount(0);
+  await page.getByText("Start my lessons somewhere else").click();
   const starts = page.getByRole("group", { name: "Where your lessons start" }).getByRole("button");
-  await expect(starts).toHaveText(["Level 0", "Level 1", "Level 2", "Level 3", "Level 4"]);
+  await expect(starts).toHaveText(["Ground rules", "Contributor", "Career", "Manager", "Executive"]);
   await expect(starts.nth(3)).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("link", { name: "See my day first" }).click();
   await page.waitForURL(/\/today/);

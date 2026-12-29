@@ -100,7 +100,7 @@ export async function handle(req: Request, env: Env, go: Fetch = (u, i) => fetch
         await db.count(items);
         return say(200, { ok: true });
       }
-      const code = typeof b?.code === "string" ? b.code.trim().toUpperCase() : "", days = [7, 30, 90].find((d) => d === b?.days) ?? 30;
+      const code = typeof b?.code === "string" ? b.code.trim().toUpperCase().replace(/O/g, "0").replace(/[IL]/g, "1") : "", days = [1, 7, 30, 90].find((d) => d === b?.days) ?? 30;
       const r = /^[0-9A-F]{24}$/.test(code) ? await db.report(code, days) : null;
       return r ? say(200, r) : say(401, { error: "code" });
     } catch (e) {
