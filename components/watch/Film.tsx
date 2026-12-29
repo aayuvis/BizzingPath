@@ -3,6 +3,7 @@
  * One audio film: a recorded track, and pictures, charts and words drawn in time with it.
  * Every beat carries its own start, so scrubbing and speed never lose the sync. No text lives here.
  */
+import { count } from "@/lib/count";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { Pause, Play, RotateCcw, RotateCw, X } from "lucide-react";
@@ -27,6 +28,7 @@ const SAYS_IT = new Set(["say", "title", "law"]);
 
 export function Film({ film, next, src, back = "All films", lesson, onClose, onNext, onSeen }: { film: FilmData; lesson?: { href: string; title: string }; next?: FilmInfo; src: Src; back?: string; onClose: () => void; onNext?: () => void; onSeen?: () => void }) {
   const el = useRef<HTMLAudioElement>(null);
+  useEffect(() => count(["open", `v:${film.id}`]), [film.id]);
   const [t, setT] = useState(0);
   const [on, setOn] = useState(false);
   const [rate, setRate] = useState(1);

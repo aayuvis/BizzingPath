@@ -33,11 +33,12 @@
  *                  code that moves progress to another one, and never for the "hard days" tools.
  * plus bp_lens and bp_at (lib/store.ts). No other free text is ever stored.
  */
+import { count } from "@/lib/count";
 import { useMemo, useSyncExternalStore } from "react";
 import { EMPTY, type AccentLog } from "../accent/plan";
 import { NO_STYLE, type StyleLog } from "../style-log";
 import { finishDay, NO_COURSE, type CourseId, type CourseLog } from "../course-log";
-import { EMPTY_FEED, type FeedLog } from "../feed";
+import { EMPTY_FEED, ROUND, type FeedLog } from "../feed";
 import type { Entry } from "../coach/moments";
 import type { HuntLog } from "@/lib/jobs";
 import type { Interview } from "../interview";
@@ -141,7 +142,7 @@ export const saveCoach = (code: string) => write("bp_coach", code);
 /** Accent coach. */
 export const saveAccent = (f: (l: AccentLog) => AccentLog) => write("bp_accent", f(read<AccentLog>("bp_accent", EMPTY)));
 /** The daily courses (lib/course.ts): a finished day also closes today's ring. */
-export const saveDay = (c: CourseId, id: string, today: number) => { ringToday(); write("bp_course", finishDay(read<CourseLog>("bp_course", NO_COURSE), c, id, today)); };
+export const saveDay = (c: CourseId, id: string, today: number) => { count(["done", `${c}:${id}`]); ringToday(); write("bp_course", finishDay(read<CourseLog>("bp_course", NO_COURSE), c, id, today)); };
 /** Your work style (lib/style.ts): taps only. Whoever they read is never kept. */
 export const saveStyle = (f: (l: StyleLog) => StyleLog) => write("bp_style", f(read<StyleLog>("bp_style", NO_STYLE)));
 /** Dress Sharp: only the best score is kept. */
@@ -156,8 +157,8 @@ export const markToon = (id: string) => { finished(`v:${id}`); const all = read<
 /** Coach, "Coming up" (lib/coach/moments.ts): taps and days only. */
 export const saveMoments = (f: (l: Entry[]) => Entry[]) => write("bp_moments", f(read<Entry[]>("bp_moments", [])));
 /** The interview plan (lib/interview.ts); null puts it away. */
-export const saveInterview = (f: (p: Interview | null) => Interview | null) => { const was = read<Interview | null>("bp_interview", null), now = f(was); if ((now?.done.length ?? 0) > (was?.done.length ?? 0)) ringToday(); write("bp_interview", now); };
-export const saveHunt = (f: (l: HuntLog) => HuntLog) => { const was = read<HuntLog>("bp_jobs", []), now = f(was); if (now.length > was.length) ringToday(); write("bp_jobs", now); };
+export const saveInterview = (f: (p: Interview | null) => Interview | null) => { const was = read<Interview | null>("bp_interview", null), now = f(was); if ((now?.done.length ?? 0) > (was?.done.length ?? 0)) { count(["done", `interview:${now!.done.find((x) => !was?.done.includes(x))}`]); ringToday(); } write("bp_interview", now); };
+export const saveHunt = (f: (l: HuntLog) => HuntLog) => { const was = read<HuntLog>("bp_jobs", []), now = f(was); if (now.length > was.length) { count(["done", `jobs:${now.find((x) => !was.includes(x))}`]); ringToday(); } write("bp_jobs", now); };
 /** The full check (lib/check.ts). */
 export const saveCheck = (f: (l: CheckLog) => CheckLog) => write("bp_check", f(read<CheckLog>("bp_check", EMPTY_CHECK)));
 /** Films seen, and when. `said`: an earlier version asked whether the line was used; those answers still count. */
@@ -173,6 +174,7 @@ export type FeedKey = "bp_feed" | "bp_ref" | "bp_speak" | "bp_clips" | "bp_repli
 export const saveFeed = (f: (l: FeedLog) => FeedLog, key: FeedKey = "bp_feed") => {
   const was = read<FeedLog>(key, EMPTY_FEED), now = f(was);
   if (now !== was) write(key, now);
+  for (const [d, x] of Object.entries(now.days)) if (x.at >= ROUND && (was.days[Number(d)]?.at ?? 0) < ROUND) count(["done", `cards:${key.slice(3)}`]);
 };
 
 /** A lesson card answered, wherever it was dealt. */
@@ -269,7 +271,7 @@ export function exportCode(): string {
 const plan = (): Plan => read<Plan | null>("bp_plan", null) ?? fromJourneys(read<string[]>("bp_journeys", []));
 export const savePlan = (f: (p: Plan) => Plan) => { const was = plan(), now = f(was); if (now !== was) write("bp_plan", now); };
 /** A single thing done leaves the list by itself. */
-function finished(ref: string) { savePlan((p) => drop(p, ref)); ringToday(); }
+function finished(ref: string) { count(["done", ref]); savePlan((p) => drop(p, ref)); ringToday(); }
 const ringToday = () => write("bp_ring", dayNumber());
 /** Null until the device is read. */
 export function usePlan(): Plan | null {

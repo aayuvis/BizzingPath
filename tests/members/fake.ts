@@ -27,6 +27,9 @@ export class Fake {
   hits = new Map<string, number>();
   revoked = new Set<string>();
   mails: string[] = [];
+  counts: [string, string][] = [];
+  /** has 0003_usage.sql been run */
+  counting = true;
   things = { products: [] as Obj[], prices: [] as Obj[], customers: [] as Obj[], sessions: [] as Obj[], portals: [] as Obj[] };
   subs: (Sub & { discount?: string })[] = [];
   /** every request, to check what was sent */
@@ -70,6 +73,8 @@ export class Fake {
     }
     if (p.startsWith("/auth/v1/admin/users/")) { const id = p.split("/").pop()!; this.users.delete(id); this.rows.delete(id); return [200, {}]; }
     if (p === "/rest/v1/rpc/members_hit") { const n = (this.hits.get(b.k) ?? 0) + 1; this.hits.set(b.k, n); return [200, n <= b.most]; }
+    if (p === "/rest/v1/rpc/usage_add") { if (!this.counting) return [404, {}]; this.counts.push(...b.p_items); return [204, null]; }
+    if (p === "/rest/v1/rpc/usage_report") return [200, b.p_code === "A1".repeat(12) ? { days: b.p_days } : null];
     if (p === "/rest/v1/rpc/members_take_tester") {
       const key = `${b.p_code}|${b.p_email}`;
       if (this.testers.has(key)) return [200, "used"];

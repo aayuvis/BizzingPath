@@ -50,6 +50,9 @@ Before step 8: a lawyer reads `lib/members/legal.ts` (points marked CHECK), and 
 - **Price:** `MONTHLY_CENTS` / `YEARLY_CENTS` in `wrangler.toml`. Screens and Stripe follow. Members keep the price they joined at.
 - **Refund:** Stripe → the payment → Refund. Refunding doesn't end the membership: cancel it there too.
 
+## Counting visits
+Totals for a day, nothing about a person (`lib/usage.ts`). Setting it up: paste `supabase/migrations/0003_usage.sql` into Supabase → SQL Editor → Run, and put the code it shows into Uprooters Studio. Until then `/count` answers 503 and the app carries on. `/count`: items → ok. `/report`: code, days (7, 30, 90) → the totals; also answers the Studio’s address.
+
 ## Endpoints (POST, JSON, only from uprootersclub.com and localhost)
 | Path | Signed in | Body → answer |
 |---|---|---|

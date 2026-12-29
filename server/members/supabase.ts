@@ -1,4 +1,5 @@
 /** The one place that talks to Supabase: sign-in codes, and one small table. */
+import type { Count } from "../../lib/usage";
 import type { Fetch } from "./stripe";
 
 export interface Row {
@@ -39,6 +40,10 @@ export function supabase(url: string, key: string, go: Fetch) {
     saveSynced: (user_id: string, v: Partial<Row>, at: string) => call("save", "PATCH", `/rest/v1/members?user_id=eq.${enc(user_id)}&or=(synced_at.is.null,synced_at.lte.%22${enc(at)}%22)`, { ...v, synced_at: at }, { prefer: "return=minimal" }),
     /** Count one try; false when there have been too many in this window. */
     hit: async (k: string, secs: number, most: number): Promise<boolean> => (await call("hit", "POST", "/rest/v1/rpc/members_hit", { k, secs, most })) === true,
+    /** Totals for a day (0003_usage.sql). */
+    count: (p_items: Count[]) => call("count", "POST", "/rest/v1/rpc/usage_add", { p_items }, { prefer: "return=minimal" }),
+    /** Null when the code is wrong. */
+    report: (p_code: string, p_days: number) => call("report", "POST", "/rest/v1/rpc/usage_report", { p_code, p_days }),
     tester: async (o: { p_user: string; p_code: string; p_email: string; p_max: number; p_months: number }): Promise<string> => call("tester", "POST", "/rest/v1/rpc/members_take_tester", o),
   };
 }

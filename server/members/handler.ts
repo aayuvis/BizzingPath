@@ -4,6 +4,7 @@
  * Nothing personal is logged.
  */
 import { CONSENT, isPlan, TESTER, TRIAL_DAYS, type Member, type Prices } from "../../lib/members/plans";
+import { isCount } from "../../lib/usage";
 import { best, idOf, isLive, rowOf, signed, stripe, StripeError, type Fetch } from "./stripe";
 import { supabase, SupabaseError, type Row } from "./supabase";
 
@@ -17,9 +18,22 @@ export interface Env {
 const ORIGIN = /^(https:\/\/(www\.)?uprootersclub\.com|http:\/\/localhost(:\d+)?|capacitor:\/\/localhost|https:\/\/localhost)$/;
 /** The iPhone and Android apps. Stripe opens in the phone's browser and can't return into them, so it ends on our website. */
 const IN_APP = ["capacitor://localhost", "https://localhost"];
+/** The owner's own tool. It may read the totals, with the code, and nothing else here. */
+const STUDIO = "https://aayuvis.github.io";
 const SITE = "https://uprootersclub.com";
 const EMAIL = /^[^\s@"'<>(),;:\\]{1,64}@[a-z0-9-]+(\.[a-z0-9-]+)+$/;
 const EVENTS = ["checkout.session.completed", "customer.subscription.created", "customer.subscription.updated", "customer.subscription.deleted", "invoice.paid", "invoice.payment_failed"];
+
+/** A plain brake on floods of counts, in this machine's memory for a minute: no address is ever written down. */
+let minute = 0;
+const seen = new Map<string, number>();
+function often(ip: string, now: number, most: number) {
+  const m = Math.floor(now / 60_000);
+  if (m !== minute || seen.size > 20_000) { minute = m; seen.clear(); }
+  const n = (seen.get(ip) ?? 0) + 1;
+  seen.set(ip, n);
+  return n > most;
+}
 
 class Say extends Error {
   constructor(public status: number, public error: string) { super(error); }
@@ -65,11 +79,35 @@ export async function handle(req: Request, env: Env, go: Fetch = (u, i) => fetch
   }
 
   const origin = req.headers.get("origin") ?? "";
-  if (!ORIGIN.test(origin)) return new Response(null, { status: 403 });
+  if (!ORIGIN.test(origin) && !(origin === STUDIO && path === "/report")) return new Response(null, { status: 403 });
   const head = { "access-control-allow-origin": origin, vary: "origin", "cache-control": "no-store", "content-type": "application/json" };
   const say = (status: number, body: object) => new Response(JSON.stringify(body), { status, headers: head });
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: { ...head, "access-control-allow-headers": "content-type, authorization", "access-control-allow-methods": "POST", "access-control-max-age": "86400" } });
   if (req.method !== "POST") return say(405, { error: "bad" });
+
+  // How much the site is used: totals only (lib/usage.ts). It must never get in the way of signing in, so it stands apart.
+  if (path === "/count" || path === "/report") {
+    try {
+      if (often(req.headers.get("cf-connecting-ip") ?? "none", now, 60)) return say(429, { error: "slow" });
+      const text = await req.text();
+      if (text.length > 4000) return say(413, { error: "bad" });
+      const b = JSON.parse(text) as { items?: unknown; code?: unknown; days?: unknown } | null;
+      if (path === "/count") {
+        const items = Array.isArray(b?.items) ? b.items.slice(0, 40).filter(isCount) : [];
+        if (!items.length) return say(400, { error: "bad" });
+        const land = (req as { cf?: { country?: string } }).cf?.country ?? "";
+        if (items.some(([k, n]) => k === "visit" && n === "day")) items.push(["land", /^[A-Z]{2}$/.test(land) && land !== "XX" ? land : "other"]);
+        await db.count(items);
+        return say(200, { ok: true });
+      }
+      const code = typeof b?.code === "string" ? b.code.trim().toUpperCase() : "", days = [7, 30, 90].find((d) => d === b?.days) ?? 30;
+      const r = /^[0-9A-F]{24}$/.test(code) ? await db.report(code, days) : null;
+      return r ? say(200, r) : say(401, { error: "code" });
+    } catch (e) {
+      const why = e instanceof SupabaseError ? e.message : "error";
+      return e instanceof SyntaxError ? say(400, { error: "bad" }) : say(503, { error: e instanceof SupabaseError && e.status === 404 ? "setup" : "down", why });
+    }
+  }
 
   try {
     if (!env.SUPABASE_URL || !env.SUPABASE_SERVICE_KEY || !env.STRIPE_SECRET_KEY || !(prices.yearly > 0) || !(prices.monthly > 0)) throw new Say(503, "down");

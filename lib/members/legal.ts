@@ -4,7 +4,7 @@
  */
 import { SELLER, SUPPORT, TRIAL_DAYS } from "./plans";
 
-export const UPDATED = "December 27, 2026";
+export const UPDATED = "December 28, 2026";
 
 // CHECK: the company's state and postal address, and which state's law applies.
 export const TERMS = [
@@ -21,9 +21,10 @@ export const TERMS = [
 ];
 
 export const PRIVACY = [
-  { h: "The short version", p: ["Your lessons, answers and notes stay on your device. We keep your email and your plan. We don’t sell anything about you, and there are no ads or trackers."] },
+  { h: "The short version", p: ["Your lessons, answers and notes stay on your device. We keep your email and your plan. We count visits and which lessons get used, without knowing whose. We don’t sell anything about you, and there are no ads."] },
   { h: "On your device", p: ["Your progress, answers, saved phrases and anything you type into a tool are kept in your browser. We can’t see them. Erase them any time on the Me page.", "When you practise speaking, your recording stays on your device and is deleted when you move on.", ...(process.env.NEXT_PUBLIC_COACH_URL ? ["The rehearsal coach is different, and off until you turn it on: your recorded answer goes to our server and an AI service to be scored. We don’t keep it."] : [])] },
   { h: "What we keep, if you join", p: ["Your email, your plan, whether it is active, its dates, the day you agreed to renewal, and the ids Stripe gives your payments. That is all.", "To stop misuse we count sign-in tries for up to two days, and remember that a tester code was used. Both are kept as scrambled marks, not as your email or address."] },
+  { h: "Counting visits", p: ["We count how many visits we get, the country and kind of device they come from, the kind of site that sent them, and which pages, lessons and videos are opened and finished. We keep only totals for each day: “lesson 1.4 was finished 12 times”. No name, email, internet address or id is kept with them, so we can’t tell which visit was yours, and nothing you type or say is counted.", "To count a device once a day, your browser keeps one date. We use no cookies and no other company’s counter. If your browser sends “Do Not Track” or Global Privacy Control, we don’t count it at all."] },
   { h: "What we never ask", p: ["Your visa or immigration status, religion, caste, health, age or family plans."] },
   { h: "Who helps us", p: ["Stripe takes payments and keeps your card details; we never see your card number. Supabase keeps the member list. Cloudflare runs our server. Resend sends the sign-in emails. GitHub serves this website. Each may see your internet address, as any website does, and handles data under its own privacy policy."] },
   { h: "Deleting your account", p: ["Me, then Delete my account. Your email and plan are deleted from our member list straight away and any payment stops. Stripe keeps payment records for as long as tax and payment law requires."] },

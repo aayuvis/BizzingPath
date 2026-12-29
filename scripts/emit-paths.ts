@@ -4,7 +4,7 @@
  * And data/library/titles.json: what a Library card says.
  * Run before every build (package.json "prebuild").
  */
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { LENSES } from "../lib/content/schemas";
 import { titles } from "../lib/library-titles";
 import { loadJourneyPacks, loadPath } from "../lib/content/load";
@@ -18,5 +18,13 @@ for (const lens of LENSES) {
 writeFileSync("public/data/journeys.json", JSON.stringify(loadJourneyPacks()));
 console.log(`journeys.json: ${loadJourneyPacks().length} packs`);
 const list = titles();
+// What each short name in the counts is called, for Uprooters Studio (lib/usage.ts).
+const names: Record<string, string> = Object.fromEntries(Object.entries(list).map(([k, v]) => [k, v.t]));
+const json = <T,>(f: string) => JSON.parse(readFileSync(f, "utf8")) as T;
+type Named = { id: string; title: string };
+for (const j of [...json<{ programs: Named[] }>("data/library/programs.json").programs, ...json<{ journeys: Named[] }>("data/journeys/journeys.json").journeys]) names[`program:${j.id}`] ??= j.title;
+for (const x of json<Named[]>("data/tools/tools.json")) names[`tool:${x.id}`] = x.title;
+for (const m of json<{ id: string; name: string }[]>("data/coach/moments.json")) names[`talk:${m.id}`] = m.name;
+writeFileSync("public/data/names.json", JSON.stringify(names));
 writeFileSync("data/library/titles.json", `{\n${Object.entries(list).map(([k, v]) => `  ${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(",\n")}\n}\n`);
 console.log(`titles.json: ${Object.keys(list).length} in the Library`);

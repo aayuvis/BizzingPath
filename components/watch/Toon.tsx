@@ -1,5 +1,6 @@
 "use client";
 /** The cartoons: a row of them, and one played on the whole screen. Made by tools/toon. */
+import { count } from "@/lib/count";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { Check, Play, X } from "lucide-react";
@@ -43,6 +44,7 @@ export function Toons({ title = TOONS, toons, first, seen = {}, onSeen, lesson, 
 
 export function ToonPlayer({ toon, next, back, lesson, onNext, onSeen, onClose }: { toon: ToonInfo; next?: ToonInfo; /** a button that says where closing leads */ back?: string; lesson?: LessonLink; onNext?: () => void; onSeen?: () => void; onClose: () => void }) {
   const box = useRef<HTMLDialogElement>(null);
+  useEffect(() => count(["open", `v:${toon.id}`]), [toon.id]);
   useEffect(() => {
     const d = box.current!;
     d.showModal(); // the browser keeps focus inside, and Escape closes it
