@@ -2,6 +2,8 @@
 export const WHAT = {
   title: "Excel at work in America",
   line: "Your language coach and career coach.",
+  /** Who made it, without names (the owner confirmed it is true and asked for it, 29 Dec 2026). One line to take out if an employer objects. */
+  by: "Built by an IIT graduate and US executives who made the move themselves.",
   language: { name: "Language coach", text: "Speak clear American English, five minutes a day." },
   career: { name: "Career coach", text: "Stand out and move up. 12 tailor-made courses, 140+ chapters and real stories." },
 } as const;

@@ -148,6 +148,7 @@ function List<T extends string>({ first, title, options, value, onPick }: { firs
               </li>
             ))}
           </ul>
+          <p className="-mt-3 mb-6 text-[0.98rem] font-semibold leading-snug">{WHAT.by}</p>
           <h2 className="mb-4 !font-sans text-[1.15rem] !font-semibold !normal-case !leading-[1.3] !tracking-normal lg:text-[1.3rem]">{title}</h2>
         </>
       ) : <h1 className="mb-6 text-[2.4rem] lg:text-[3rem]">{title}</h1>}

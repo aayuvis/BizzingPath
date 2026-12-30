@@ -3,7 +3,7 @@ import { WHAT } from "@/lib/what";
 /** The invitation after 20 seconds: what membership is worth. Every number is checked against the app in tests/unit/pitch.test.ts. */
 export const PITCH = {
   title: `${WHAT.title}.`,
-  line: WHAT.line,
+  line: WHAT.by,
   points: [
     { icon: "mic", title: WHAT.language.name, text: "Clear American English, five minutes a day." },
     { icon: "talk", title: WHAT.career.name, text: "32 hard talks, plus interviews and promotions." },
