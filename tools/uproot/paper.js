@@ -50,3 +50,21 @@ function page(x, y, s, head, col, { inn = -9, tilt = 0, from = [0, 900], bars, o
   }); g.restore();
 }
 function finish() { g.fillStyle = g.createPattern(GRAIN, "repeat"); g.fillRect(0, 0, W, H); }
+/* The pieces every story shares. */
+
+/** What is being said, by line id: { a: ["WORDS", "*THE LIME ONES"] }. */
+const says = (o, y = 140, size = 80) => { for (const id in o) say(id, o[id].map((l) => (l[0] === "*" ? [l.slice(1), 1] : [l, 0])), y, size); };
+const rays = (col = LIME, dark = "#B7DE2C", y = 760) => { ground(col); g.fillStyle = dark; for (let i = 0; i < 7; i++) { const a = -2.9 + i * .45; g.beginPath(); g.moveTo(360, y); g.lineTo(360 + Math.cos(a) * 1300, y + Math.sin(a) * 1300); g.lineTo(360 + Math.cos(a + .2) * 1300, y + Math.sin(a + .2) * 1300); g.fill(); } };
+const room = (wall = "#E3DFD2", floor = "#C9C4B4", y = 1130) => { ground(wall); g.fillStyle = floor; g.fillRect(0, y, W, H - y); };
+const year = (t, x, y, inn, col = INK, ink = LIME, tilt = -.08) => strip(t, x, y, 74, { inn, col, ink, tilt });
+/** "Your turn": numbered things to do. rows: [number, line, second line or "", y, when]. */
+function turn(inn, rows, last, lastAt, lastY = 585) {
+  strip("YOUR TURN", 360, 120, 104, { inn, col: LIME, tilt: -.015 });
+  for (const [n, a, b, y, at] of rows) { if (T < at) continue; strip(a, 402, y, 60, { inn: at, tilt: .006 }); if (b) strip(b, 402, y + 66, 60, { inn: at + .15, tilt: -.006 }); strip(String(n), 50, y + (b ? 33 : 0), 74, { inn: at, col: INK, ink: LIME, tilt: -.06 }); }
+  strip(last, 360, lastY, 66, { inn: lastAt, col: LIME, tilt: .01 });
+}
+function endcard(u, name, when, who, h, note = "From published histories. Pictures are illustrations.") {
+  ground(INK); g.save(); g.fillStyle = LIME; g.beginPath(); g.moveTo(0, 0); g.lineTo(W, 0); g.lineTo(W, 640); g.lineTo(0, 700); g.fill(); g.restore(); pic(who, 360, 672, h, { inn: u - .05, from: "up", wob: .004 });
+  strip(name, 360, 760, 104, { inn: u + .15, tilt: -.012 }); strip(when, 360, 860, 66, { inn: u + .3, col: LIME, tilt: .012 });
+  type(44, 600); g.textAlign = "center"; g.fillStyle = CREAM; g.fillText("Continue learning more at", 360, 1000); type(68); g.fillStyle = LIME; g.fillText("uprootersclub.com", 360, 1068); type(28, 500); g.fillStyle = "#A9ACB2"; g.fillText(note, 360, 1150);
+}

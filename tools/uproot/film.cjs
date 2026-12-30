@@ -16,7 +16,7 @@ async function stage(b) {
 }
 (async () => {
   const b = await chromium.launch(), one = await stage(b), { LEN: len, AT: at, FX: fx } = await one.p.evaluate(() => ({ LEN, AT, FX }));
-  if (process.env.STILLS) { console.log(len.toFixed(1), JSON.stringify(at)); for (const t of process.env.STILLS.split(",")) fs.writeFileSync(`${out}/${id}-${t.padStart(5, "0")}.jpg`, await one.shot(+t)); return b.close(); }
+  if (process.env.STILLS) { if (process.env.STILLS === "all") process.env.STILLS = Object.keys(at).map((k) => (at[k] + secs[k] * .93).toFixed(2)).concat((len - 1).toFixed(2)).join(","); console.log(len.toFixed(1), JSON.stringify(at)); for (const t of process.env.STILLS.split(",")) fs.writeFileSync(`${out}/${id}-${t.padStart(5, "0")}.jpg`, await one.shot(+t)); return b.close(); }
   fs.writeFileSync(`${out}/${id}.track.json`, JSON.stringify({ voices: Object.keys(at).map((k) => [`${id}-${k}`, at[k], secs[k]]), s: fx }));
   execFileSync("python3", [path.join(root, "tools/toon/toon.py"), `${out}/${id}.track.json`, String(len), `${out}/${id}.wav`], { env: { ...process.env, TOON_VOICE: `${priv}/voice`, TOON_SHELF: "uprooters", TOON_BAND: "26" }, stdio: "inherit" });
   // Twelve drawings a second, each held for two: drawn four pages at a time.

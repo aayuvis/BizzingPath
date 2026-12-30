@@ -87,7 +87,11 @@
   "speak-last": "hands"
  },
  "uprooters": {
-  "schurz": "folk"
+  "schurz": "folk",
+  "subbarow": "piano",
+  "yungwing": "hands",
+  "noguchi": "noir",
+  "ahn": "folk"
  },
  "toons": {
   "orgchart": "piano",
