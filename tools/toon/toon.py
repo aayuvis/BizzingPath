@@ -9,7 +9,7 @@ mix = np.zeros(int((secs + .5) * SR))
 def add(x, at, g=1.):
     i = int(at * SR); x = x[:max(0, len(mix) - i)]; mix[i:i + len(x)] += x * g
 import os, subprocess
-VOICE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../docs/private/toons/voice')
+VOICE = os.environ.get('TOON_VOICE') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../docs/private/toons/voice')
 for clip, at, d in track['voices']:
     r = subprocess.run(['ffmpeg', '-v', 'error', '-i', f'{VOICE}/{clip}.mp3', '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True)
     add(np.frombuffer(r.stdout, np.float32).astype(float), at, 1.15)
@@ -34,12 +34,12 @@ for s in track['s']:
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../watch'))
 from score import MUSIC, play
 name = os.path.basename(sys.argv[1]).split('.')[0]; keep = mix.copy()
-song = play(MUSIC['toons'][name], secs + .5, len(name), 0., secs - 1.2, 1.06).mean(1)
+song = play(MUSIC[os.environ.get('TOON_SHELF', 'toons')][name], secs + .5, len(name), 0., secs - 1.2, 1.06).mean(1)
 hush = [(s[1] - .05, s[1] + 2.4) for s in track['s'] if s[0] == 'record'] + [(a - .2, b) for a, b in track.get('quiet', [])]   # the band stops dead for the joke
 gate = np.ones(len(song))
 for a, b in hush: gate[max(0, int(a * SR)):int(b * SR)] = 0
 mix[:] = 0; mix[:len(song)] = (song * np.convolve(gate, np.ones(900) / 900, 'same'))[:len(mix)] * .75
 level = np.convolve(np.abs(keep), np.ones(4000) / 4000, 'same'); mix *= np.convolve(np.where(level > .01, .4, 1.), np.ones(3000) / 3000, 'same')
-said = level > .01; power = lambda v: np.sqrt((v[said] ** 2).mean()); mix = keep + mix * power(keep) / power(mix) * 10 ** (-22 / 20)   # 22 dB under the voices
+said = level > .01; power = lambda v: np.sqrt((v[said] ** 2).mean()); mix = keep + mix * power(keep) / power(mix) * 10 ** (-float(os.environ.get('TOON_BAND', 22)) / 20)   # 22 dB under the voices, unless asked
 mix *= np.clip((secs - np.arange(len(mix)) / SR) / 1.2, 0, 1); mix = np.tanh(mix * 1.5) * .8
 w = wave.open(out, 'wb'); w.setparams((1, 2, SR, 0, 'NONE', '')); w.writeframes((mix[:int(secs * SR)] * 32000).astype('<i2').tobytes())
