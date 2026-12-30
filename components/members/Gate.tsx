@@ -32,10 +32,10 @@ function Door({ children }: { children: ReactNode }) {
     document.addEventListener("visibilitychange", look);
     return () => document.removeEventListener("visibilitychange", look);
   }, [s, path]);
-  if (!path.startsWith("/lesson") && isFree(path, {})) return children;
+  if (!path.startsWith("/lesson/") && isFree(path, {})) return children;
   if (s === undefined || !lessons || !now) return <div className="min-h-dvh bg-bg" aria-busy="true" />;
   if (openNow(s, now) || isFree(path, lessons)) return children;
-  return <Lock path={path} known={!!s} ended={s?.member.status === "ended"} done={path.startsWith("/lesson") || freeItem(lessons) !== null} />;
+  return <Lock path={path} known={!!s} ended={s?.member.status === "ended"} done={path.startsWith("/lesson/") || freeItem(lessons) !== null} />;
 }
 
 function Lock({ path, known, ended, done }: { path: string; known: boolean; ended: boolean; done: boolean }) {
