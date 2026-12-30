@@ -7,6 +7,7 @@ test("a first visit finds the start by tap, and the plan answers what was picked
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("response", (r) => void (r.status() >= 400 && errors.push(`${r.status()} ${r.url()}`)));
   await page.goto("/");
+  await page.getByRole("main").getByRole("link", { name: "Start free" }).first().click(); // the front page is for reading; the start is one tap away
   await page.waitForURL(/\/start/);
   await expect(page.getByRole("heading", { level: 1, name: "Excel at work in America" })).toBeInViewport();
   await expect(page.getByRole("button", { name: "United States" })).toBeInViewport();

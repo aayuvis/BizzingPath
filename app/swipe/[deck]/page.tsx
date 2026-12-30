@@ -1,8 +1,9 @@
+import { HIDDEN } from "@/lib/ld";
 import { DeckFeed } from "@/components/feed/Feed";
 import { DECKS, type DeckId } from "@/lib/feed";
 import { feedFilms } from "@/lib/films";
 
-export const metadata = { title: "Swipe" };
+export const metadata = { title: "Swipe", robots: HIDDEN };
 export const dynamicParams = false;
 export const generateStaticParams = () => Object.keys(DECKS).map((deck) => ({ deck }));
 

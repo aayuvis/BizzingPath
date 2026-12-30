@@ -1,3 +1,4 @@
+import { existsSync, readdirSync } from "node:fs";
 import type { NextConfig } from "next";
 
 /**
@@ -12,13 +13,17 @@ import type { NextConfig } from "next";
 const basePath = process.env.BASE_PATH ?? "";
 const admin = process.env.ADMIN_BUILD === "1" || process.env.NODE_ENV !== "production";
 
+/** The guides (*.guides.tsx) are built only when there is one to show: a static site cannot have a room with nothing in it. */
+const dir = process.env.GUIDES ?? "data/guides";
+const guides = existsSync(dir) && readdirSync(dir).some((f) => f.endsWith(".json"));
+
 const nextConfig: NextConfig = {
   output: "export",
   basePath,
   trailingSlash: true,
   images: { unoptimized: true },
   env: { NEXT_PUBLIC_BASE_PATH: basePath },
-  pageExtensions: admin ? ["admin.tsx", "tsx", "ts"] : ["tsx", "ts"],
+  pageExtensions: [...(admin ? ["admin.tsx"] : []), ...(guides ? ["guides.tsx"] : []), "tsx", "ts"],
   turbopack: {
     rules: {
       "*.css": {

@@ -4,8 +4,8 @@
  */
 export type Count = [kind: string, name: string];
 /** The first part of an address, and nothing else, may be a page. */
-export const PAGES = ["today", "path", "library", "accent", "americanisms", "coach", "me", "watch", "lesson", "journeys", "session", "daily", "swipe", "reference", "reference-cards", "tools", "practice", "dress", "style", "usa", "interview", "jobs", "notes", "check", "move", "start", "join", "terms", "privacy"];
-export const SOURCES = ["youtube", "google", "search", "linkedin", "instagram", "facebook", "whatsapp", "x", "reddit", "other", "direct"] as const;
+export const PAGES = ["home", "guides", "lessons", "videos", "today", "path", "library", "accent", "americanisms", "coach", "me", "watch", "lesson", "journeys", "session", "daily", "swipe", "reference", "reference-cards", "tools", "practice", "dress", "style", "usa", "interview", "jobs", "notes", "check", "move", "start", "join", "terms", "privacy"];
+export const SOURCES = ["youtube", "google", "search", "linkedin", "instagram", "facebook", "whatsapp", "x", "reddit", "chatgpt", "claude", "gemini", "perplexity", "copilot", "other", "direct"] as const;
 const FIXED: Record<string, readonly string[]> = { visit: ["day", "week", "month", "new"], from: SOURCES, on: ["phone", "tablet", "computer"], page: PAGES };
 /** A lesson, a video, a talk: the app's own short names ("1.4", "v:toon-tone", "talk:raise"). */
 const REF = /^[A-Za-z0-9][A-Za-z0-9 .:_-]{0,47}$/;
@@ -14,18 +14,20 @@ export const isCount = (x: unknown): x is Count =>
 
 /** An address → the page, and the thing it opened. A lesson's country is left out: it would say something about the reader. */
 export function pageOf(path: string): Count[] {
-  const [top, a, b] = path.split("/").filter(Boolean);
+  const [top = "home", a, b] = path.split("/").filter(Boolean);
   if (!PAGES.includes(top)) return [];
-  const ref = top === "lesson" ? a?.split("-")[2] : top === "journeys" && a ? `program:${a}` : top === "coach" ? (a === "up" ? b && `talk:${b}` : a && `coach:${a}`) : top === "me" && a === "skills" && b ? `skill:${b}` : top === "tools" && a ? `tool:${a}` : top === "session" && a ? `session:${a}` : top === "swipe" && a ? `swipe:${a}` : null;
+  const ref = ["guides", "lessons", "videos"].includes(top) ? a && `read:${a}`.slice(0, 48) : top === "lesson" ? a?.split("-")[2] : top === "journeys" && a ? `program:${a}` : top === "coach" ? (a === "up" ? b && `talk:${b}` : a && `coach:${a}`) : top === "me" && a === "skills" && b ? `skill:${b}` : top === "tools" && a ? `tool:${a}` : top === "session" && a ? `session:${a}` : top === "swipe" && a ? `swipe:${a}` : null;
   return [["page", top], ...(ref && REF.test(ref) ? [["open", ref] as Count] : [])];
 }
 const HOSTS: [RegExp, (typeof SOURCES)[number]][] = [
+  // the AI apps first: two of them live at Google's and Bing's addresses
+  [/(^|\.)(chatgpt\.com|chat\.openai\.com)$/, "chatgpt"], [/(^|\.)claude\.ai$/, "claude"], [/^(gemini|bard)\.google\.com$/, "gemini"], [/(^|\.)perplexity\.ai$/, "perplexity"], [/^copilot\.microsoft\.com$/, "copilot"],
   [/(^|\.)(youtube\.com|youtu\.be)$/, "youtube"], [/(^|\.)google\.[a-z.]+$|quicksearchbox/, "google"], [/(^|\.)(bing|duckduckgo|yahoo|ecosia|baidu|naver|yandex)\./, "search"], [/(^|\.)(linkedin\.com|lnkd\.in)$/, "linkedin"],
   [/(^|\.)instagram\.com$/, "instagram"], [/(^|\.)(facebook\.com|fb\.com)$/, "facebook"], [/(^|\.)(whatsapp\.com|wa\.me)$/, "whatsapp"], [/(^|\.)(twitter\.com|x\.com|t\.co)$/, "x"], [/(^|\.)(reddit\.com|redd\.it)$/, "reddit"],
 ];
 /** Where they came from, as one of a dozen words. The address itself is never sent. `tag`: ?from=youtube on a link of ours. */
 export function sourceOf(referrer: string, here: string, tag: string | null): (typeof SOURCES)[number] {
-  const t = SOURCES.find((s) => s === tag);
+  const t = SOURCES.find((s) => s === (tag === "chatgpt.com" ? "chatgpt" : tag)); // ChatGPT adds its own utm_source
   if (t) return t;
   let host = "";
   try { host = new URL(referrer).hostname; } catch { return "direct"; }

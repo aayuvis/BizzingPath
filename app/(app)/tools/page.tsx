@@ -1,8 +1,9 @@
+import { HIDDEN } from "@/lib/ld";
 import Link from "next/link";
 import { Page } from "@/components/shell/Page";
 import { GROUPS, SHOWN } from "@/lib/tools";
 
-export const metadata = { title: "Tools" };
+export const metadata = { title: "Tools", robots: HIDDEN };
 
 export default function ToolsScreen() {
   return (

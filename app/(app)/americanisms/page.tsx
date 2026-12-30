@@ -1,10 +1,11 @@
+import { HIDDEN } from "@/lib/ld";
 import { UsView } from "@/components/course/UsView";
 import { SPEAK } from "@/components/course/nav";
 import { Page } from "@/components/shell/Page";
 import { SubNav } from "@/components/shell/SubNav";
 import { Photo } from "@/components/shell/Hero";
 
-export const metadata = { title: "Speak like it’s from here" };
+export const metadata = { title: "Speak like it’s from here", robots: HIDDEN };
 
 export default function AmericanismsScreen() {
   return (

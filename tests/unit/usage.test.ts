@@ -22,7 +22,7 @@ describe("what is counted", () => {
     expect(pageOf("/coach/up/raise")).toEqual([["page", "coach"], ["open", "talk:raise"]]);
     expect(pageOf("/coach/up")).toEqual([["page", "coach"]]);
     expect(pageOf("/me/skills/tone/")).toEqual([["page", "me"], ["open", "skill:tone"]]);
-    expect(pageOf("/")).toEqual([]);
+    expect(pageOf("/")).toEqual([["page", "home"]]);
     expect(pageOf("/someone@example.com")).toEqual([]);
   });
   it("only known words get through", () => {

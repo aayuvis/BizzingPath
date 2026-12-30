@@ -1,9 +1,10 @@
+import { HIDDEN } from "@/lib/ld";
 import { MomentList } from "@/components/coach/MomentList";
 import { COACH } from "@/components/coach/nav";
 import { Page } from "@/components/shell/Page";
 import { SubNav } from "@/components/shell/SubNav";
 
-export const metadata = { title: "Coach" };
+export const metadata = { title: "Coach", robots: HIDDEN };
 
 export default function CoachScreen() {
   return (

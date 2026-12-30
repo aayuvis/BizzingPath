@@ -1,3 +1,4 @@
+import { SITE } from "@/lib/base";
 import { WHAT } from "@/lib/what";
 import type { Metadata, Viewport } from "next";
 import { Barlow_Condensed, Inter_Tight } from "next/font/google";
@@ -13,9 +14,10 @@ const display = Barlow_Condensed({ variable: "--font-display-face", subsets: ["l
 
 const ABOUT = `${WHAT.line} ${WHAT.language.text} ${WHAT.career.text}`;
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE),
   title: { default: `Uprooters Club: ${WHAT.title.charAt(0).toLowerCase()}${WHAT.title.slice(1)}`, template: "%s · Uprooters Club" },
   description: ABOUT,
-  openGraph: { siteName: "Uprooters Club", title: WHAT.title, description: ABOUT },
+  openGraph: { siteName: "Uprooters Club", title: WHAT.title, description: ABOUT, images: ["/brand/share.png"] },
   applicationName: "Uprooters Club",
   appleWebApp: { capable: true, title: "Uprooters Club", statusBarStyle: "black-translucent" },
 };

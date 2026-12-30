@@ -17,7 +17,7 @@ function on(): boolean {
   return /^(www\.)?uprootersclub\.com$/.test(location.hostname) && !n.webdriver && !n.globalPrivacyControl && n.doNotTrack !== "1" && !/bot|crawl|spider|preview|headless/i.test(n.userAgent);
 }
 /** ?from=youtube on a link of ours, read before the page moves on. */
-const tag = typeof window === "undefined" ? null : new URLSearchParams(location.search).get("from");
+const tag = typeof window === "undefined" ? null : new URLSearchParams(location.search).get("from") ?? new URLSearchParams(location.search).get("utm_source");
 /** told: the day already counted, or on its way. */
 let queue: Count[] = [], timer: ReturnType<typeof setTimeout> | undefined, told = "", listening = false;
 

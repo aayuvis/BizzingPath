@@ -2,6 +2,7 @@ import { LessonPlayer } from "@/components/lesson/LessonPlayer";
 import { LEVEL_LABEL, loadFramework, loadJourneyPacks, loadPack, loadPath } from "@/lib/content/load";
 import { films, toons } from "@/lib/films";
 import { videosFor } from "@/lib/watch";
+import { HIDDEN } from "@/lib/ld";
 import { LENSES } from "@/lib/content/schemas";
 
 export const dynamicParams = false;
@@ -12,7 +13,7 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ packId: string }> }) {
-  return { title: loadPack((await params).packId)?.title ?? "Lesson" };
+  return { title: loadPack((await params).packId)?.title ?? "Lesson", robots: HIDDEN };
 }
 
 export default async function LessonPage({ params }: { params: Promise<{ packId: string }> }) {
