@@ -13,7 +13,8 @@ export interface LessonLink { href: string; title: string }
 export type LessonOf = (video: string) => LessonLink | undefined;
 
 /** What the sections are called. Never "cartoons" on screen. */
-export const TOONS = "Well, That Was Awkward", SKILL_FILMS = "The Six Skills";
+export const shelfOf = (t: ToonInfo) => (t.real ? REAL_FILMS : t.skill ? SKILL_FILMS : TOONS);
+export const TOONS = "Well, That Was Awkward", SKILL_FILMS = "The Six Skills", REAL_FILMS = "They Uprooted First";
 
 export function Toons({ title = TOONS, toons, first, seen = {}, onSeen, lesson, save }: { title?: string; save?: (v: { id: string; title: string }) => ReactNode; toons: ToonInfo[]; /** the one a shared link opens */ first?: string; seen?: Record<string, number>; onSeen?: (id: string) => void; lesson?: LessonOf }) {
   const [open, setOpen] = useState(() => toons.findIndex((t) => t.id === first));
@@ -28,7 +29,7 @@ export function Toons({ title = TOONS, toons, first, seen = {}, onSeen, lesson, 
             <button ref={(b) => { cards.current[i] = b; }} type="button" onClick={() => setOpen(i)} className="group block w-full text-left">
               <span className="relative block aspect-[2/3] overflow-hidden rounded-card bg-surface">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={asset(`/watch/img/${t.poster}.webp`)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover object-[50%_60%] transition-transform duration-500 group-hover:scale-105" />
+                <img src={asset(`/watch/img/${t.poster}.webp`)} alt="" loading="lazy" className={`absolute inset-0 h-full w-full object-cover ${t.real ? "object-bottom" : "object-[50%_60%]"} transition-transform duration-500 group-hover:scale-105`} />
                 <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-night via-night/10 to-transparent" />
                 <span className="absolute inset-x-4 bottom-4 block font-display text-[1.75rem] font-bold uppercase leading-[0.95]">{t.title}</span>
               </span>

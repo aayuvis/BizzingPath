@@ -102,3 +102,13 @@ test("the cartoons' chip takes you to their row, by its name", async ({ page }) 
   await expect(page.getByRole("heading", { name: "Well, That Was Awkward" })).toBeInViewport();
   await expect(page.getByText(/cartoons?/i)).toHaveCount(0);
 });
+
+test("the real lives have their own shelf, and say they were real", async ({ page }) => {
+  const real = toons.filter((t) => "real" in t);
+  await page.goto("/watch/");
+  const row = page.getByRole("region", { name: "They Uprooted First" });
+  await expect(row.locator("li")).toHaveCount(real.length);
+  await expect(page.getByText(/were real: their stories come from public records/)).toBeVisible();
+  await row.getByRole("button", { name: "The other half of the credit" }).first().click();
+  await expect(page.getByRole("dialog", { name: "The other half of the credit" }).locator("video")).toHaveAttribute("src", /\/watch\/clip\/up-subbarow\.mp4$/);
+});

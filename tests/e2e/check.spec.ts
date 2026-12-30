@@ -101,3 +101,16 @@ test("a lesson shows its videos and their question; a film plays inside it and i
   await expect(see).toBeVisible();
   await expect(page.getByRole("button", { name: /^Answer First/i }).getByLabel("Seen")).toBeVisible();
 });
+
+test("a real life plays inside its lesson, beside the funny one", async ({ page }) => {
+  const pack = (JSON.parse(readFileSync("public/data/path-IN.json", "utf8")) as { id: string; beforeAfter: unknown[] }[]).find((p) => p.id === "IN-L1-1.6")!;
+  await seed(page, { bp_lessons: { "IN-L1-1.6": { step: 0, steps: 1, order: 3, answers: Object.fromEntries(pack.beforeAfter.map((_, i) => [`pair${i}`, 1])), beats: 99, revealed: 99 } } });
+  await page.goto("/lesson/IN-L1-1.6");
+  const see = page.getByRole("heading", { name: "See it happen" });
+  for (let i = 0; i < 30 && !(await see.isVisible()); i++) await page.getByRole("button", { name: /^(Continue|Next row|Go on)$/ }).click();
+  await page.getByRole("button", { name: /^The other half of the credit/i }).click();
+  const film = page.getByRole("dialog", { name: "The other half of the credit" });
+  await expect(film.locator("video")).toHaveAttribute("src", /up-subbarow\.mp4$/);
+  await film.getByRole("button", { name: "Back to the lesson" }).click();
+  await expect(see).toBeVisible();
+});

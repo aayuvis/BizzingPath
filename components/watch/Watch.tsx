@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Check, Play } from "lucide-react";
 import { Page } from "@/components/shell/Page";
 import type { ToonInfo } from "@/lib/feed";
-import { SKILL_FILMS, TOONS, Toons, type LessonOf } from "./Toon";
+import { REAL_FILMS, SKILL_FILMS, TOONS, Toons, shelfOf, type LessonOf } from "./Toon";
 import { Film, type FilmData, type FilmInfo } from "./Film";
 
 type Src = { audio: (id: string) => string; whole?: (id: string) => Promise<string>; img: (key: string) => string; map?: (key: string) => string };
@@ -27,6 +27,7 @@ export function Watch({ films, toons = [], load, src, poster, seen = [], onSeen,
   }, [films, toons, load]);
   const at = Math.max(0, films.findIndex((f) => !seen.includes(f.id)));
   const lead = films[at];
+  const shelves = [REAL_FILMS, SKILL_FILMS, TOONS].map((title) => ({ title, list: toons.filter((t) => shelfOf(t) === title) })).filter((s) => s.list.length > 0);
   const chapters = [...new Set(films.map((f) => f.chapter))];
   return (
     <Page>
@@ -44,9 +45,9 @@ export function Watch({ films, toons = [], load, src, poster, seen = [], onSeen,
       </section>
       {below}
       <nav aria-label="Topics" className="no-bar sticky top-0 z-10 flex gap-2 overflow-x-auto bg-bg/95 px-5 py-3 lg:px-0">
-        {[...(toons.length ? [SKILL_FILMS, TOONS] : []), ...chapters].map((c) => <button key={c} type="button" onClick={() => document.getElementById(slug(c))?.scrollIntoView({ behavior: "smooth" })} className="min-h-11 shrink-0 rounded-control bg-surface-muted px-4 text-[0.95rem] font-semibold">{c}</button>)}
+        {[...shelves.map((s) => s.title), ...chapters].map((c) => <button key={c} type="button" onClick={() => document.getElementById(slug(c))?.scrollIntoView({ behavior: "smooth" })} className="min-h-11 shrink-0 rounded-control bg-surface-muted px-4 text-[0.95rem] font-semibold">{c}</button>)}
       </nav>
-      {[true, false].map((six) => { const list = toons.filter((t) => !!t.skill === six); return list.length > 0 && <Toons key={`${six}${toon}`} title={six ? SKILL_FILMS : TOONS} toons={list} first={toon} seen={seenToons} onSeen={onToon} lesson={lesson} save={save} />; })}
+      {shelves.map(({ title, list }) => <Toons key={`${title}${toon}`} title={title} toons={list} first={toon} seen={seenToons} onSeen={onToon} lesson={lesson} save={save} />)}
       {chapters.map((c) => (
         <section key={c} id={slug(c)} aria-label={c} className="scroll-mt-14 pt-7">
           <h2 className="mb-3 px-5 font-display text-[1.9rem] font-bold uppercase leading-none lg:px-0 lg:text-[2.4rem]">{c}</h2>
@@ -69,7 +70,7 @@ export function Watch({ films, toons = [], load, src, poster, seen = [], onSeen,
           </ul>
         </section>
       ))}
-      <p className="mt-10 px-5 text-[0.85rem] text-ink-muted lg:px-0">Pictures and voices are made with AI. Scenes from history are dramatized, and the people in the stories are made up.</p>
+      <p className="mt-10 px-5 text-[0.85rem] text-ink-muted lg:px-0">Pictures and voices are made with AI. Scenes from history are dramatized, and the people in the stories are made up. The people in {REAL_FILMS} were real: their stories come from public records, and their faces are illustrations.</p>
       {film && <Film key={film.id} film={film} next={films[films.findIndex((f) => f.id === film.id) + 1]} src={src} lesson={lesson?.(film.id)} onClose={() => setFilm(null)} onSeen={() => onSeen?.(film.id)} onNext={() => setOpen(films.findIndex((f) => f.id === film.id) + 1)} />}
       </div>
     </Page>

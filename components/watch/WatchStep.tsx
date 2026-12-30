@@ -18,14 +18,14 @@ export function WatchStep({ videos: { films, toons }, onPlaying }: { videos: Les
   const [off, setOff] = useState(false);
   const watched = useKey<string[]>("bp_watched", []) ?? [];
   const seenToons = useKey<Record<string, number>>("bp_toons", {}) ?? {};
-  const all = [...toons.slice(0, 1).map((t) => ({ v: t, toon: t as ToonInfo | null })), ...films.slice(0, 3).map((f) => ({ v: f, toon: null }))];
+  const all = [...[toons.find((t) => !t.real), toons.find((t) => t.real)].flatMap((t) => t ?? []).map((t) => ({ v: t, toon: t as ToonInfo | null })), ...films.slice(0, 3).map((f) => ({ v: f, toon: null }))];
   const close = () => { setFilm(null); setToon(null); onPlaying(false); };
   const open = (x: (typeof all)[number]) => {
     onPlaying(true);
     if (x.toon) return setToon(x.toon);
     loadFilm(x.v as FilmInfo).then((f) => { setOff(false); setFilm(f); }, () => { setOff(true); onPlaying(false); });
   };
-  const ask = toons[0]?.ask; // about the first video in the list
+  const ask = all[0]?.toon?.ask; // about the first video in the list
   return (
     <article>
       <h1 className="mb-5 text-[2.5rem] lg:text-[3.2rem]">See it happen</h1>

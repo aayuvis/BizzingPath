@@ -24,7 +24,7 @@ export const BACK_AFTER = 3; // days until a missed card returns
 
 export interface FeedFilm { id: string; title: string; line: string; poster: string; dur: number; clip: boolean; ask: { q: string; ans: number; opts: [string, string][] } | null }
 /** A cartoon (public/watch/toons.json): dealt as a clip, with its own question after it. */
-export interface ToonInfo { id: string; title: string; line: string; poster: string; dur: number; /** one of the six: what the skill is and three ways to raise it */ skill?: string; ask: NonNullable<FeedFilm["ask"]> }
+export interface ToonInfo { id: string; title: string; line: string; poster: string; dur: number; /** one of the six: what the skill is and three ways to raise it */ skill?: string; /** a real life, from public records (tools/uproot), and not a joke */ real?: true; ask: NonNullable<FeedFilm["ask"]> }
 export interface Option { text: string; note?: string }
 interface Base { id: string }
 export type Card =
