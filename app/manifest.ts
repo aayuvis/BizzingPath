@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { BASE } from "@/lib/base";
+import { WHAT } from "@/lib/what";
 
 export const dynamic = "force-static";
 
@@ -7,7 +8,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Uprooters Club",
     short_name: "Uprooters",
-    description: "The unwritten rules of American work nobody tells you.",
+    description: WHAT.line,
     start_url: `${BASE}/today/`,
     scope: `${BASE}/`,
     display: "standalone",

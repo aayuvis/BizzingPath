@@ -158,6 +158,15 @@ const TOLD: FounderNote[] = [
     href: { to: "/tools/two-minutes", label: "The two-minute check" },
   },
   {
+    id: "say-exactly-what-you-want",
+    photo: "/art/founder-car.webp",
+    lead: 1,
+    title: "Nobody read between my lines",
+    quote: ["For me, the hardest thing was to be direct and tell someone exactly what I wanted, what I didn’t like, and how I’d want them to proceed.", "When I started, I was more indirect. I was giving hints, using a red pen, but a little bit more delicately. I learned over time to be direct and very specific. By being that, I’m not hurting anyone’s feelings.", "It doesn’t mean that everyone is the same. Some people like a softer hand. Some people like it more direct. But you have to communicate the why of the feedback very well, and what exactly you need.", "I still sometimes fall back to my old ways of being indirect. People here are not as good at reading between the lines as they would be in an Indian culture."],
+    tryThis: "Before your next feedback talk, finish two lines: “What I need is…” and “The reason is…”. Say both out loud.",
+    item: "0.4",
+  },
+  {
     id: "everyone-can-use-help",
     title: "Everyone can use help, at every level",
     quote: ["It’s really important to consistently look for help, even at manager, director, VP, president level.", "Everyone can use help, especially in different parts of their career."],

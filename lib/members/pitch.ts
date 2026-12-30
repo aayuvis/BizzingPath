@@ -1,12 +1,14 @@
+import { WHAT } from "@/lib/what";
+
 /** The invitation after 20 seconds: what membership is worth. Every number is checked against the app in tests/unit/pitch.test.ts. */
 export const PITCH = {
-  title: "You’re good at this. Make sure they know it.",
-  line: "Nobody explains how work in America really runs. This does, a few minutes a day.",
+  title: `${WHAT.title}.`,
+  line: WHAT.line,
   points: [
-    { icon: "mic", title: "Accent training", text: "30 days, five minutes a day." },
-    { icon: "talk", title: "A coach for the hard talks", text: "32 situations, from a raise to a no." },
-    { icon: "map", title: "US work culture, decoded", text: "60+ lessons, tuned to your country." },
-    { icon: "up", title: "Interviews and promotions", text: "Tell your story. Get to the next level." },
+    { icon: "mic", title: WHAT.language.name, text: "Clear American English, five minutes a day." },
+    { icon: "talk", title: WHAT.career.name, text: "32 hard talks, plus interviews and promotions." },
+    { icon: "map", title: "12 tailor-made courses", text: "140+ chapters, from first US job to leader." },
+    { icon: "story", title: "Real stories", text: "From people who moved here, and from history." },
   ],
   worth: "Less than one lunch a month.",
   safe: "Renews until you cancel. Full refund within 14 days of paying.",

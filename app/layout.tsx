@@ -1,3 +1,4 @@
+import { WHAT } from "@/lib/what";
 import type { Metadata, Viewport } from "next";
 import { Barlow_Condensed, Inter_Tight } from "next/font/google";
 import "./globals.css";
@@ -10,9 +11,11 @@ import { UpdateBanner } from "@/components/shell/UpdateBanner";
 const sans = Inter_Tight({ variable: "--font-sans-face", subsets: ["latin"], display: "swap" });
 const display = Barlow_Condensed({ variable: "--font-display-face", subsets: ["latin"], weight: ["600", "700", "800"], display: "swap" });
 
+const ABOUT = `${WHAT.line} ${WHAT.language.text} ${WHAT.career.text}`;
 export const metadata: Metadata = {
-  title: { default: "Uprooters Club", template: "%s · Uprooters Club" },
-  description: "The unwritten rules of American work nobody tells you.",
+  title: { default: `Uprooters Club: ${WHAT.title.charAt(0).toLowerCase()}${WHAT.title.slice(1)}`, template: "%s · Uprooters Club" },
+  description: ABOUT,
+  openGraph: { siteName: "Uprooters Club", title: WHAT.title, description: ABOUT },
   applicationName: "Uprooters Club",
   appleWebApp: { capable: true, title: "Uprooters Club", statusBarStyle: "black-translucent" },
 };

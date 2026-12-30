@@ -1,21 +1,27 @@
-import { readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import accent from "@/data/accent/days.json";
 import { MOMENTS } from "@/lib/coach/moments";
 import { MINUTES } from "@/lib/course";
+import { PROGRAMS } from "@/lib/library";
+import { NOTES } from "@/lib/founders";
+import { WHAT } from "@/lib/what";
 import { AGAIN, due, PITCH, WAIT } from "@/lib/members/pitch";
 
 const at = { path: "/today/", secs: WAIT, here: 5, shown: null, member: false, busy: false, now: 1e12 };
 describe("the invitation", () => {
   it("promises only what the app has", () => {
     const [acc, coach, work] = PITCH.points.map((p) => p.text);
-    expect(acc).toContain(`${Object.keys(accent).length} days, five minutes`);
-    expect(MINUTES).toBe(5);
-    expect(coach).toContain(`${MOMENTS.length} situations`);
+    expect(acc).toContain("five minutes a day");
+    expect([Object.keys(accent).length, MINUTES]).toEqual([30, 5]);
+    expect(coach).toContain(`${MOMENTS.length} hard talks`);
     expect(MOMENTS.map((m) => m.id)).toEqual(expect.arrayContaining(["raise", "no"]));
-    const least = Math.min(...["IN", "CN", "DE", "JP", "KR", "US"].map((l) => readdirSync(`content/packs/${l}`, { recursive: true }).filter((f) => String(f).endsWith(".json")).length)) + readdirSync("content/journeys").length;
-    expect(work).toContain("60+ lessons");
-    expect(least).toBeGreaterThanOrEqual(60);
+    for (const t of [PITCH.points[2].title, WHAT.career.text]) expect(t).toContain(`${PROGRAMS.length} tailor-made courses`);
+    for (const t of [work, WHAT.career.text]) expect(t).toContain("140+ chapters");
+    expect(new Set(PROGRAMS.flatMap((p) => p.sessions)).size).toBeGreaterThanOrEqual(140);
+    expect(coach).toContain("interviews and promotions");
+    expect(PROGRAMS.map((p) => p.id)).toEqual(expect.arrayContaining(["ready", "promoted"]));
+    expect(NOTES.length).toBeGreaterThan(10); // the real stories: our own notes, and history in the films
+    expect(new Set(PROGRAMS.map((p) => p.level)).size).toBeGreaterThanOrEqual(3); // "every level"
   });
   it("comes after 20 seconds, once a week", () => {
     expect(WAIT).toBe(20);

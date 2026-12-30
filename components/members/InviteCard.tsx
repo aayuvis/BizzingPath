@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { Compass, MessagesSquare, Mic, TrendingUp, X } from "lucide-react";
+import { BookOpen, Compass, MessagesSquare, Mic, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Brand } from "@/components/brand/Mark";
 import { ButtonLink } from "@/components/ui/Button";
@@ -10,7 +10,7 @@ import { plans, saved } from "@/lib/members/client";
 import { PITCH } from "@/lib/members/pitch";
 import { money, TRIAL_DAYS, type Prices } from "@/lib/members/plans";
 
-const ICON = { mic: Mic, talk: MessagesSquare, map: Compass, up: TrendingUp } as const;
+const ICON = { mic: Mic, talk: MessagesSquare, map: Compass, story: BookOpen } as const;
 
 export function InviteCard({ path, onClose }: { path: string; onClose: () => void }) {
   const box = useRef<HTMLDialogElement>(null);
@@ -43,7 +43,7 @@ export function InviteCard({ path, onClose }: { path: string; onClose: () => voi
             <p className="mt-2 text-[0.95rem] leading-snug lg:mt-3 lg:text-[1.1rem]">{PITCH.line}</p>
           </div>
           <div className="px-5 pb-3 pt-1 lg:min-h-0 lg:overflow-y-auto lg:px-8 lg:pb-5 lg:pt-16">
-            <ul className="flex flex-col gap-2.5 max-lg:[@media(max-height:720px)]:gap-2 lg:gap-6">
+            <ul className="flex flex-col gap-2.5 max-lg:[@media(max-height:720px)]:gap-2 lg:gap-5">
               {PITCH.points.map((p) => {
                 const Icon = ICON[p.icon];
                 return (

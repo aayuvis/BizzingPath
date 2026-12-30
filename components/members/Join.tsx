@@ -9,6 +9,7 @@ import { APP } from "@/lib/base";
 import { useCanBuy } from "@/lib/native";
 import { check, checkout, day, go, MembersError, offer, openNow, plans, said, sendCode, setTry, signOut, tester, useMember, useMembersOn, verify, type Offer, type Saved } from "@/lib/members/client";
 import { CONSENT, money, NEWS, PLANS, PROMISE, SELLER, SUPPORT, TRIAL_DAYS, type Plan, type Prices } from "@/lib/members/plans";
+import { WHAT } from "@/lib/what";
 
 const BOX = "w-full rounded-control border border-line bg-surface px-4 py-3 text-[1.05rem] text-ink placeholder:text-ink-muted";
 const Oops = ({ children }: { children: ReactNode }) => <p role="alert" className="mt-3 text-danger">{children}</p>;
@@ -102,6 +103,7 @@ function SignIn({ signIn: only, paid }: { signIn: boolean; paid: boolean }) {
   return (
     <form noValidate onSubmit={(e: FormEvent) => { e.preventDefault(); send(); }}>
       <h1 className="mb-4 text-[2.8rem]">{signIn || paid ? "Sign in" : `Start ${TRIAL_DAYS} days free`}</h1>
+      {!signIn && !paid && <p className="mb-3 text-[1.15rem] font-semibold">{WHAT.line}</p>}
       <p className="mb-6 text-ink-muted">
         {paid ? "Thank you. Sign in with the email you used, and everything opens."
           : signIn ? "No password. We email you a code."

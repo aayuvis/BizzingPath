@@ -226,15 +226,16 @@ test("after 20 seconds, one invitation: every benefit and the button in view, th
   await world(page);
   await page.addInitScript(() => { if (!sessionStorage.getItem("uc_secs")) sessionStorage.setItem("uc_secs", "16"); });
   await page.goto("/library/");
-  const card = page.getByRole("dialog", { name: /You’re good at this/ });
+  const card = page.getByRole("dialog", { name: /Excel at work in America/ });
   await expect(card).toHaveCount(0);
   await expect(card).toBeVisible({ timeout: 12_000 });
   await expect(card.getByText("$6.90 a month or $69 a year")).toBeVisible();
-  for (const t of ["Accent training", "A coach for the hard talks", "US work culture, decoded", "Interviews and promotions"]) await expect(card.getByText(t)).toBeInViewport({ ratio: 1 });
+  for (const t of ["Language coach", "Career coach", "12 tailor-made courses", "Real stories"]) await expect(card.getByText(t, { exact: true })).toBeInViewport({ ratio: 1 });
+  await expect(card.getByText("From people who moved here, and from history.")).toBeInViewport({ ratio: 1 }); // the last line, whole
   await expect(card.getByRole("link", { name: "Start 7 days free" })).toBeInViewport({ ratio: 1 });
   if (page.viewportSize()!.width < 600) {
     await page.setViewportSize({ width: 390, height: 664 }); // a phone with the browser's bars showing
-    for (const t of ["Accent training", "Interviews and promotions"]) await expect(card.getByText(t)).toBeInViewport({ ratio: 1 });
+    for (const t of ["Language coach", "Real stories"]) await expect(card.getByText(t, { exact: true })).toBeInViewport({ ratio: 1 });
   }
   await tidy(page);
   await page.keyboard.press("Escape");
@@ -253,7 +254,7 @@ test("someone who keeps tapping and moving between pages is invited too", async 
   await world(page);
   await page.addInitScript(() => { if (!sessionStorage.getItem("uc_secs")) sessionStorage.setItem("uc_secs", "12"); });
   await page.goto("/library/");
-  const nav = page.getByRole("navigation", { name: "Main" }).locator("visible=true"), card = page.getByRole("dialog", { name: /You’re good at this/ });
+  const nav = page.getByRole("navigation", { name: "Main" }).locator("visible=true"), card = page.getByRole("dialog", { name: /Excel at work in America/ });
   const stop = Date.now() + 20_000;
   // A new page every 1.7 seconds: before, the wait began again on each one.
   for (let i = 0; Date.now() < stop && !(await card.isVisible()); i++) {

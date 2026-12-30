@@ -429,6 +429,8 @@ Spec is in `docs/01-framework.md` → "The Word Lab". Build: level banks + lens 
 
 ---
 
+**Say what it is (owner, 29 Dec 2026).** The first screen, the invitation, the join page and search results all say the same plain thing, from `lib/what.ts`: a language coach and a career coach for working in America.
+
 **One invitation to join (owner, 29 Dec 2026).** After 20 seconds on the site, a visitor who isn’t a member sees one card with what membership gives them (`lib/members/pitch.ts`, `components/members/Invite.tsx`). Never during a lesson, a film, the opening questions or joining; once closed, not for a week. Every number on it is checked against the app.
 
 **Levels have names, not numbers, on screen (owner, 28 Dec 2026).** Someone new must not read that they are a 0 next to an executive’s 4. A person sees their own level’s name and how far they are in its lessons, never the others beside it.
