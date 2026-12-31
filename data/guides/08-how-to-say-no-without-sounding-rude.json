@@ -1,0 +1,93 @@
+{
+ "slug": "how-to-say-no-without-sounding-rude",
+ "q": "How do you say no at work without sounding rude?",
+ "description": "How to say no in an American office: three clean answers, what to say when your boss adds more work, and why “I’ll try” gets you in trouble.",
+ "answer": "Say the no, give a short reason, and offer what you can do: “I can’t take that on this week. I can start Monday.” In America a clear no isn’t rude. Saying yes and missing the date is. And “I’ll try” is heard as yes.",
+ "sections": [
+  {
+   "h": "The “I’ll try” problem",
+   "p": [
+    "Where you grew up, “I’ll try” may be a kind no, and everybody in the room knows it. Here your boss hears a promise and tells the client. On Friday you both feel let down, and you were both telling the truth."
+   ]
+  },
+  {
+   "h": "Three clean answers",
+   "table": {
+    "head": [
+     "The answer",
+     "It sounds like"
+    ],
+    "rows": [
+     [
+      "Yes, with a date",
+      "“Yes, by Friday at three.”"
+     ],
+     [
+      "No, with a reason",
+      "“No, not before the audit is done.”"
+     ],
+     [
+      "Yes, if",
+      "“Yes, if we move the report to next week.”"
+     ]
+    ]
+   },
+   "p": [
+    "Anything else will be heard as yes."
+   ]
+  },
+  {
+   "h": "When your boss adds one more thing",
+   "p": [
+    "You don’t have to refuse. Let them choose."
+   ],
+   "say": [
+    "Happy to. Which of these should move down the list?",
+    "I can do this or the Denver report by Friday. Which one matters more?"
+   ]
+  },
+  {
+   "h": "When a colleague asks",
+   "p": [
+    "You can be warm about the person and clear about the answer. One reason is enough. If you give five, they’ll start solving them."
+   ],
+   "say": [
+    "I can’t this week, but Raj knows that system well.",
+    "Not this time. Ask me again in March, and I mean it."
+   ]
+  },
+  {
+   "h": "When you should think twice",
+   "p": [
+    "Saying no all the time gets you a name as well. If it’s small, if it helps someone who’s stuck, or if it puts you in front of people you never meet, consider yes. Say no to the work that nobody will remember."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can I say no to my boss?",
+   "a": "You can say what it will cost. “I can, and the audit slips to Tuesday. Is that okay?” That isn’t a refusal. It’s what they pay you to notice. If you think something is unsafe or against the rules, say so plainly and take it to HR."
+  },
+  {
+   "q": "Is “maybe” okay?",
+   "a": "Only with a date: “I’ll know by noon tomorrow.” Then tell them by noon."
+  },
+  {
+   "q": "How do I say no in an email?",
+   "a": "Put it in the first line. “I can’t take this on before May.” Then the reason, then what you can do. Don’t hide it in the third paragraph."
+  }
+ ],
+ "lessons": [
+  "0.3",
+  "1.7",
+  "1.3"
+ ],
+ "videos": [
+  "ill-try",
+  "toon-cleanno",
+  "toon-asap"
+ ],
+ "img": "/art/scene-0.3.webp",
+ "date": "2026-12-30",
+ "updated": "2026-12-30"
+}

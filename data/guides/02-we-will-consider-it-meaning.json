@@ -1,0 +1,100 @@
+{
+ "slug": "we-will-consider-it-meaning",
+ "q": "What does “We’ll consider it” mean in American business?",
+ "description": "What Americans mean by “We’ll consider it”, “Let’s circle back” and “Interesting”, and the one question that gets you a real answer.",
+ "answer": "Often it’s a polite no, or a “not now”. Without a name and a date, nothing is going to happen. Don’t wait, and don’t push. Ask one easy question: “Great. What would you need to see to decide, and when should I check back?” A real maybe gets a real answer.",
+ "sections": [
+  {
+   "h": "Americans say no with a smile",
+   "p": [
+    "People will tell you Americans are direct. They are, about facts and deadlines. About saying no to your idea, many of them are as careful as anyone you grew up with. They just do it cheerfully, and that’s why you miss it."
+   ]
+  },
+  {
+   "h": "The phrases, one level down",
+   "p": [
+    "None of these always means no. Look for a name and a date. If there isn’t one, use the second column."
+   ],
+   "table": {
+    "head": [
+     "They say",
+     "It often means"
+    ],
+    "rows": [
+     [
+      "“We’ll consider it.”",
+      "Not now, and maybe not ever"
+     ],
+     [
+      "“Let’s circle back.”",
+      "I don’t want to decide this today"
+     ],
+     [
+      "“That’s interesting.”",
+      "I’m not convinced"
+     ],
+     [
+      "“Let’s take this offline.”",
+      "Not in front of everyone"
+     ],
+     [
+      "“It’s on our radar.”",
+      "Nobody is working on it"
+     ],
+     [
+      "“Send me something.”",
+      "I’d like this conversation to end"
+     ],
+     [
+      "“I love it. Who owns it?”",
+      "A real yes is close. Say a name"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "How to get a real answer",
+   "p": [
+    "You aren’t being rude by asking. You’re making it easy for them to be honest."
+   ],
+   "say": [
+    "What would you need to see to say yes?",
+    "Who else has to agree?",
+    "Should I check back on the 15th, or is this a no for this year? Either is fine."
+   ]
+  },
+  {
+   "h": "When the answer is no",
+   "p": [
+    "Say thank you and mean it. You’ve just saved three months of hoping. Then ask what would change it. Sometimes it’s the budget, sometimes it’s the timing, and sometimes nobody understood what you were asking for."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Is “We’ll consider it” always a no?",
+   "a": "No. If it comes with a date, a name or a question about details, they may mean it. If it comes with a smile and nothing else, treat it as a no until you hear more."
+  },
+  {
+   "q": "How long should I wait before I follow up?",
+   "a": "Ask them, in the room. If you forgot, a week is fine for most things. Follow up once with something new in it, not only “any update?”"
+  },
+  {
+   "q": "How do I say no politely in return?",
+   "a": "Give the no, a short reason and a date or another option: “I can’t this week. I can start Monday.” “I’ll try” sounds like yes here."
+  }
+ ],
+ "lessons": [
+  "0.3",
+  "1.8"
+ ],
+ "videos": [
+  "we-will-consider",
+  "toon-circle",
+  "toon-interesting",
+  "ill-try"
+ ],
+ "img": "/art/scene-0.3.webp",
+ "date": "2026-12-30",
+ "updated": "2026-12-30"
+}

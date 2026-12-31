@@ -1,0 +1,90 @@
+{
+ "slug": "you-need-more-presence-meaning",
+ "q": "What does “You need more presence” mean?",
+ "description": "“You need more executive presence” is vague feedback. What American managers often mean by it, how to find out, and four things to change first.",
+ "answer": "It usually means people don’t yet feel sure when you talk. It’s rarely about your English or your clothes alone. Ask for two examples, because the word means something different to every boss: “When you say presence, can you think of a moment where I had it, and one where I didn’t?”",
+ "sections": [
+  {
+   "h": "Don’t guess",
+   "p": [
+    "It’s a vague word, and sometimes it hides something your boss finds hard to say. If you go home and buy a jacket, you may be fixing the wrong thing. Get the example first."
+   ],
+   "say": [
+    "Can you give me two moments when you noticed it?",
+    "Who here does it well? What do they do?",
+    "If I fixed one thing, which one would you notice?"
+   ]
+  },
+  {
+   "h": "What they often mean",
+   "table": {
+    "head": [
+     "What they saw",
+     "What to change"
+    ],
+    "rows": [
+     [
+      "You give the background first",
+      "Say the answer first, then up to three reasons"
+     ],
+     [
+      "You go silent in big meetings",
+      "One point in the first ten minutes"
+     ],
+     [
+      "Your voice goes up at the end",
+      "Come down on the last word, then stop"
+     ],
+     [
+      "You explain too long",
+      "Stop when you’ve said it. Let them ask"
+     ],
+     [
+      "You say “just” and “sorry” a lot",
+      "Take them out and say the sentence again"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Your accent isn’t the problem",
+   "p": [
+    "You don’t have to sound American to sound sure. You have to be easy to follow. Slow down for names and numbers, finish your sentences, and leave a gap. The gap is what people call presence, more often than not."
+   ]
+  },
+  {
+   "h": "Is it fair?",
+   "p": [
+    "Not always. People tend to see “presence” in someone who reminds them of themselves. So ask for examples, write them down, and check after a month: “You mentioned two things. What have you noticed?” If there’s never an example, talk to someone else you trust in the company about what’s behind it."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can you learn executive presence?",
+   "a": "Most of it, yes, because most of it is habits: when you speak, how you start, when you stop. Record one meeting answer on your phone, with nobody else on it, and listen once."
+  },
+  {
+   "q": "Does it mean I should be louder?",
+   "a": "No. Quiet people have plenty of it. They say less, they say it early, and they don’t take it back."
+  },
+  {
+   "q": "How long before my boss notices?",
+   "a": "Pick one habit and tell your boss which one. “I’m working on answering first.” People see what they’ve been told to look for."
+  }
+ ],
+ "lessons": [
+  "2.7",
+  "1.1",
+  "1.5"
+ ],
+ "videos": [
+  "performance-image-exposure",
+  "answer-first",
+  "toon-clarity",
+  "manage-your-signal"
+ ],
+ "img": "/art/scene-4.1.webp",
+ "date": "2026-12-30",
+ "updated": "2026-12-30"
+}

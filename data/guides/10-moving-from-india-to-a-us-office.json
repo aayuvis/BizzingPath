@@ -1,0 +1,140 @@
+{
+ "slug": "moving-from-india-to-a-us-office",
+ "q": "What changes when you move from an office in India to one in the US?",
+ "description": "What changes when you move from an Indian office to an American one: hierarchy, saying no, taking credit, email phrases, and what to do in month one.",
+ "answer": "The work is the same. What changes is how people read you. In the US you’re expected to say no clearly, disagree before the decision, name your own part, and speak in meetings even when the boss is there. If you stay quiet and modest, many people will think you have nothing to say.",
+ "sections": [
+  {
+   "h": "The same behavior, read two ways",
+   "p": [
+    "Every line on the left is good manners somewhere. It just gets read differently here. And India is many offices, not one, so take what fits you."
+   ],
+   "table": {
+    "head": [
+     "What you may do",
+     "How it’s often read here"
+    ],
+    "rows": [
+     [
+      "“I will try”",
+      "A yes"
+     ],
+     [
+      "“The team did it”",
+      "You didn’t do much"
+     ],
+     [
+      "Waiting to be asked",
+      "Nothing to add"
+     ],
+     [
+      "“Sir” or “ma’am”",
+      "Stiff, or a little distant"
+     ],
+     [
+      "Staying late",
+      "Can’t finish on time"
+     ],
+     [
+      "Telling the boss about the problem once it’s fixed",
+      "You hid it"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Words that don’t travel",
+   "p": [
+    "They’re correct at home. Here people stop and wonder what you want."
+   ],
+   "table": {
+    "head": [
+     "At home",
+     "Here"
+    ],
+    "rows": [
+     [
+      "“Do the needful”",
+      "“Please send it by Friday”"
+     ],
+     [
+      "“Please revert”",
+      "“Please reply”"
+     ],
+     [
+      "“I have a doubt”",
+      "“I have a question”"
+     ],
+     [
+      "“Let’s prepone it”",
+      "“Let’s move it up”"
+     ],
+     [
+      "“He is out of station”",
+      "“He’s traveling”"
+     ],
+     [
+      "“Passed out in 2015”",
+      "“Graduated in 2015”"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Your boss isn’t the only one who decides",
+   "p": [
+    "First names and jokes make it look flat. It isn’t. But your boss’s good opinion is no longer enough. Other managers will be asked about you too, so work with a few of them on purpose.",
+    "And your boss doesn’t always know what you’re good at. Nobody is being unfair. They’re waiting for you to say."
+   ]
+  },
+  {
+   "h": "What to do in the first month",
+   "list": [
+    "Ask your boss: “How do you like to get updates, and how often?”",
+    "Send three lines every Friday: done, next, stuck.",
+    "Say one thing in every meeting, early.",
+    "Have coffee with one person a week who isn’t from your team, and not only with people from home.",
+    "Teach people your name. Say how it sounds, once, with a smile."
+   ],
+   "say": [
+    "It’s Raghav, like RAH-guv.",
+    "I can own this. You’ll have it Thursday."
+   ]
+  },
+  {
+   "h": "What to keep",
+   "p": [
+    "You’ve worked with less, across languages, with people who don’t agree. You can bargain. You know what to do when the plan falls apart by lunch. A lot of American offices need exactly that. Don’t hide it. Say it in plain words."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Do I need to change my accent?",
+   "a": "No. You need to be easy to follow. Slow down a little, finish your words, and practice the few sounds that people here mishear."
+  },
+  {
+   "q": "Is it rude to call my boss by their first name?",
+   "a": "No. In most US offices it’s expected. Follow what the others do, especially in hospitals, universities, courts and the military."
+  },
+  {
+   "q": "How long does it take to feel at home?",
+   "a": "It’s different for everyone. The work part often gets easier once two or three people know what you’re good at. That’s something you can start this week."
+  }
+ ],
+ "lessons": [
+  "0.3",
+  "1.6",
+  "0.9",
+  "0.5"
+ ],
+ "videos": [
+  "moving-from-india",
+  "toon-visibility",
+  "calling-him-sir",
+  "up-subbarow"
+ ],
+ "img": "/art/scene-0.1.webp",
+ "date": "2026-12-30",
+ "updated": "2026-12-30"
+}

@@ -1,0 +1,93 @@
+{
+ "slug": "disagree-with-your-american-boss",
+ "q": "How do you disagree with your boss in America?",
+ "description": "How to disagree with an American boss without hurting the relationship: when to say it, the words to use, and what to do after the decision.",
+ "answer": "Say it before the decision, in one calm sentence, about the work and not the person. Bring one fact and one other way to do it: “I see it differently. Last December we had half the staff. Could we start in January?” If your boss still says no, back the decision and do it well.",
+ "sections": [
+  {
+   "h": "Why silence costs you",
+   "p": [
+    "In many countries, staying quiet when the boss is wrong is good manners. You protect their face, and maybe you say something later, to one person, in private.",
+    "In most American offices, silence is read as yes. Then the plan fails, somebody asks who saw it coming, and you say you did. The next question is the hard one: why didn’t you tell us?"
+   ]
+  },
+  {
+   "h": "What to say",
+   "p": [
+    "Four steps. The whole thing takes thirty seconds."
+   ],
+   "list": [
+    "Say what’s good, if you mean it. If nothing is good, skip this.",
+    "Say you see it differently. One sentence.",
+    "Give one fact. A fact beats three feelings.",
+    "Offer another way."
+   ],
+   "say": [
+    "I like that it’s fast. I’m worried about the holidays.",
+    "I see it differently. Can we look at the numbers?",
+    "One concern before we lock this."
+   ]
+  },
+  {
+   "h": "In the room, or alone?",
+   "table": {
+    "head": [
+     "Say it in the meeting",
+     "Say it in private"
+    ],
+    "rows": [
+     [
+      "The team is still deciding",
+      "The boss has already announced it"
+     ],
+     [
+      "Your point is about facts or risk",
+      "Your point is about how the boss handled something"
+     ],
+     [
+      "Others need to hear it",
+      "It would embarrass someone"
+     ]
+    ]
+   },
+   "p": [
+    "Not sure? Ask your boss once, on a quiet day: “When I see a problem with a plan, do you want it in the meeting or before?” Most will tell you, and they’ll remember that you asked."
+   ]
+  },
+  {
+   "h": "After the decision",
+   "p": [
+    "You said it. They heard it. They chose the other way. Now help it work.",
+    "Americans call this “disagree and commit”. What hurts you isn’t disagreeing. It’s agreeing in the room and complaining in the hallway."
+   ],
+   "say": [
+    "I’d have gone the other way, but I’m in. What do you need from me first?"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Will I get in trouble for disagreeing with my boss?",
+   "a": "Usually not, if you do it early, calmly and about the work. Bosses differ, though. Watch how yours reacts when a colleague does it, and start with something small."
+  },
+  {
+   "q": "What if my boss gets defensive?",
+   "a": "Stop pushing. Say, “Okay. I wanted you to have it before you decide.” Then send the one fact in a short note. You’ve said it, and they can come back to it without losing face."
+  },
+  {
+   "q": "Is it better to disagree by email?",
+   "a": "For facts and numbers, a short email works well. For anything that may sting, talk. People read a written disagreement in the worst possible tone."
+  }
+ ],
+ "lessons": [
+  "1.4",
+  "4.6",
+  "0.4"
+ ],
+ "videos": [
+  "toon-no"
+ ],
+ "img": "/art/scene-1.4.webp",
+ "date": "2026-12-30",
+ "updated": "2026-12-30"
+}

@@ -1,0 +1,75 @@
+{
+ "slug": "what-to-say-when-interrupted-at-work",
+ "q": "What do you say when someone interrupts you at work?",
+ "description": "What to say when a coworker interrupts you or takes your point in an American meeting, how to say it calmly, and how to help someone else.",
+ "answer": "Keep the same volume, use their name and finish: “Mike, let me finish this thought.” Then give the floor back: “Okay, go ahead.” Don’t get louder, and don’t go quiet. Most people who interrupt here don’t mean it as an insult, and most of them will stop.",
+ "sections": [
+  {
+   "h": "Is it rude?",
+   "p": [
+    "It depends on who you ask. In some American offices, and in some families, people talk over each other because they’re interested. In others it’s rude. And sometimes it’s one person who does it to everyone, or only to some people.",
+    "You don’t need to decide which it is while it’s happening. The same sentence works for all of them."
+   ]
+  },
+  {
+   "h": "In the moment",
+   "say": [
+    "Mike, let me finish this thought.",
+    "One second. The number matters here.",
+    "Hold that. I’m almost done."
+   ],
+   "p": [
+    "Short, and with a warm face. If you explain why interrupting is wrong, the meeting is now about that."
+   ]
+  },
+  {
+   "h": "When they take your point",
+   "p": [
+    "You say it, and nothing happens. Ten minutes later someone else says it, and it’s brilliant. Don’t sulk. Pick it up and add to it."
+   ],
+   "say": [
+    "I’m glad that landed. When I raised it earlier, I was thinking of the Denver office. Here’s how it would work."
+   ]
+  },
+  {
+   "h": "When it keeps happening",
+   "p": [
+    "Talk to the person alone. Say what happened, what it caused, and what you’d like: “In the last three reviews I didn’t get to finish. The client missed the risk part. Can you let me get to the end?”",
+    "If nothing changes, ask the person who runs the meeting for help before the next one. If it’s aimed at who you are, write down dates and words, and talk to HR."
+   ]
+  },
+  {
+   "h": "Do it for somebody else",
+   "p": [
+    "This is the easiest way to make a friend at work. “Hold on, I want to hear the end of what Mei was saying.” It costs you nothing, and she’ll remember it."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Is it okay to interrupt people in American meetings?",
+   "a": "Sometimes, if you do it politely and briefly: “Can I jump in for a second?” In a fast meeting, waiting for a silence can mean waiting forever."
+  },
+  {
+   "q": "What if my boss interrupts me?",
+   "a": "Let them finish, then go back: “That helps. The one thing I still need from you is the date.” Bosses often interrupt because they want the answer first, so start with it next time."
+  },
+  {
+   "q": "How do I interrupt politely?",
+   "a": "Use a name and a small sentence: “Lauren, before we leave that, one number.” Then say it in under twenty seconds."
+  }
+ ],
+ "lessons": [
+  "0.6",
+  "1.6",
+  "0.4"
+ ],
+ "videos": [
+  "toon-interrupt",
+  "credit-stolen-politely",
+  "toon-voice"
+ ],
+ "img": "/art/scene-1.5.webp",
+ "date": "2026-12-30",
+ "updated": "2026-12-30"
+}

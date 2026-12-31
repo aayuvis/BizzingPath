@@ -1,0 +1,88 @@
+{
+ "slug": "how-to-answer-how-are-you-at-work",
+ "q": "How do you answer “How are you?” at work in America?",
+ "description": "“How are you?” is mostly a hello in American offices. What to answer in the hallway, on a call and with your boss, and when people really want to know.",
+ "answer": "Say “Good, thanks. You?” and keep walking. At work, “How are you?” is mostly a hello, not a question about your health or your week. If you want to be a little warmer, add one small true thing: “Good, thanks. I finally tried that taco place. You?”",
+ "sections": [
+  {
+   "h": "Why it feels cold",
+   "p": [
+    "If you come from a place where people ask only when they have time to listen, this feels fake. They ask, and they’re already past you.",
+    "Nobody is being fake. It’s a wave, with words in it. You wouldn’t stop someone in the hallway to explain your wave."
+   ]
+  },
+  {
+   "h": "What to say, and where",
+   "table": {
+    "head": [
+     "Where",
+     "Try"
+    ],
+    "rows": [
+     [
+      "The hallway",
+      "“Good, thanks. You?”"
+     ],
+     [
+      "The start of a call",
+      "“Doing well. How was your weekend?”"
+     ],
+     [
+      "With your boss",
+      "“Good. The Hartley account is back on track.”"
+     ],
+     [
+      "On a bad day",
+      "“Hanging in there. You?”"
+     ]
+    ]
+   },
+   "p": [
+    "Look at the one for your boss. It’s ten seconds with someone who’s busy. One piece of good news fits."
+   ]
+  },
+  {
+   "h": "Going one step further",
+   "p": [
+    "The next step is small talk, and it’s where people decide whether they trust you. It isn’t a waste of time, even if it feels like one. Ask something easy, share one sentence, and ask about their answer."
+   ],
+   "say": [
+    "How was your weekend?",
+    "I went to my first baseball game. I understood nothing.",
+    "What did you end up doing?"
+   ]
+  },
+  {
+   "h": "What to leave out",
+   "p": [
+    "Your medical news. Your salary. Politics and religion. Anything about someone’s body, age or weight, even as a compliment. If somebody shares something heavy, you don’t have to fix it. “I’m sorry. That sounds hard” is enough."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Is it rude not to ask back?",
+   "a": "A little. “You?” is one word, and it’s expected."
+  },
+  {
+   "q": "What if I’m really not fine?",
+   "a": "With a colleague you trust, say so, somewhere private. “Do you have ten minutes? It’s been a rough week.” The hallway hello isn’t the place."
+  },
+  {
+   "q": "Should I say “I am fine”?",
+   "a": "You can. To many Americans “I’m fine” sounds a bit flat, as if something is wrong. “Good, thanks” is safer."
+  }
+ ],
+ "lessons": [
+  "0.8",
+  "0.6"
+ ],
+ "videos": [
+  "toon-how-are-you",
+  "toon-monday",
+  "toon-coffee"
+ ],
+ "img": "/art/scene-0.8.webp",
+ "date": "2026-12-30",
+ "updated": "2026-12-30"
+}

@@ -34,6 +34,14 @@ test.describe("without JavaScript", () => {
     expect(of(g, "LearningResource").isAccessibleForFree).toBe(true);
     expect(of(g, "BreadcrumbList")).toBeTruthy();
   });
+  test("a guide gives the whole answer, and says when it was written", async ({ page }) => {
+    await page.goto("/guides/disagree-with-your-american-boss/");
+    await head(page, "/guides/disagree-with-your-american-boss/");
+    const g = await graph(page), text = await words(page);
+    expect(text.split(" ").length).toBeGreaterThan(400);
+    expect(of(g, "Article").datePublished).toMatch(/^202\d-/);
+    for (const q of of(g, "FAQPage").mainEntity as { acceptedAnswer: { text: string } }[]) expect(text).toContain(q.acceptedAnswer.text);
+  });
   test("a video page has its video, its words and what a search engine needs", async ({ page }) => {
     for (const id of ["up-subbarow", "ill-try", "toon-how-are-you"]) {
       await page.goto(`/videos/${id}/`);
@@ -46,7 +54,7 @@ test.describe("without JavaScript", () => {
   });
   test("the lists reach every page, and the site map does too", async ({ page, request }) => {
     const map = await (await request.get("/sitemap.xml")).text(), urls = [...map.matchAll(/<loc>https:\/\/uprootersclub\.com(.*?)<\/loc>/g)].map((m) => m[1]);
-    for (const room of ["lessons", "videos"]) {
+    for (const room of ["guides", "lessons", "videos"]) {
       await page.goto(`/${room}/`);
       const links = await page.locator(`main a[href^="/${room}/"]`).evaluateAll((a) => a.map((x) => x.getAttribute("href")!));
       expect([...new Set(links)].sort()).toEqual(urls.filter((u) => new RegExp(`^/${room}/.`).test(u)).sort());
@@ -73,7 +81,7 @@ test("the reading pages fit, and none throws", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
-  for (const path of ["/", "/lessons/", "/videos/", "/lessons/how-to-network-in-america/", "/videos/up-ahn/", "/videos/process-fast/"]) {
+  for (const path of ["/", "/guides/", "/guides/moving-from-india-to-a-us-office/", "/lessons/", "/videos/", "/lessons/how-to-network-in-america/", "/videos/up-ahn/", "/videos/process-fast/"]) {
     await page.goto(path);
     await expect(page.locator("h1")).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), path).toBeLessThanOrEqual(0);

@@ -1,0 +1,75 @@
+{
+ "slug": "speak-up-when-everyone-talks-fast",
+ "q": "How do you speak up in a meeting when everyone talks fast?",
+ "description": "How to get into a fast American meeting when English isn’t your first language: prepare one point, say it early, and three ways to get in.",
+ "answer": "Bring one sentence with you, and say it in the first ten minutes. Get in by using somebody’s name: “Sam, can I add to that?” You don’t need perfect English or the full answer. An okay sentence on time beats a perfect one that nobody hears.",
+ "sections": [
+  {
+   "h": "What’s really happening",
+   "p": [
+    "You’re listening, translating, forming an answer and checking the grammar. All at once. By the time the sentence is ready, they’re two topics ahead.",
+    "They don’t see any of that. They see someone quiet, and many Americans read quiet as “nothing to add”. It isn’t fair. It’s still how you’ll be read."
+   ]
+  },
+  {
+   "h": "Before the meeting",
+   "list": [
+    "Write one sentence. What do you know that they don’t?",
+    "Make it about money, customers, risk or time.",
+    "Say it out loud twice. Your mouth needs the practice, not your brain.",
+    "If the meeting matters, tell the person running it: “I’d like two minutes on returns.”"
+   ]
+  },
+  {
+   "h": "Three ways in",
+   "p": [
+    "On video, unmute first, then start with one word. The first word gets you the floor."
+   ],
+   "say": [
+    "Sam, can I add to that?",
+    "Going back to what Lauren said about returns…",
+    "Quick thought before we move on."
+   ]
+  },
+  {
+   "h": "If you lose your words",
+   "p": [
+    "Stop. Breathe. “Let me say that again, more simply.” Nobody minds. They mind when you apologize for your English for a full minute.",
+    "If you miss what they said, ask about the exact piece: “Sorry, the last part. Which date?” It’s better than “Can you repeat?”, and much better than nodding."
+   ]
+  },
+  {
+   "h": "If the moment passes",
+   "p": [
+    "Send three lines within the hour: “One thing I didn’t get to say.” It counts. Just don’t let it become the only way they hear from you."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "How often should I speak in a meeting?",
+   "a": "Once, early, is a good start. In a small meeting, twice. You’re not trying to talk a lot. You’re trying not to be absent."
+  },
+  {
+   "q": "What if someone interrupts me?",
+   "a": "Keep your voice level and finish: “Let me finish this one thought.” Then hand it back: “Go ahead, Mike.”"
+  },
+  {
+   "q": "Should I apologize for my accent?",
+   "a": "No. Slow down a little at names and numbers, and stop at the end of a sentence. Being easy to follow is what counts."
+  }
+ ],
+ "lessons": [
+  "0.6",
+  "1.5"
+ ],
+ "videos": [
+  "toon-voice",
+  "toon-interrupt",
+  "toon-mute",
+  "up-schurz"
+ ],
+ "img": "/art/scene-0.6.webp",
+ "date": "2026-12-30",
+ "updated": "2026-12-30"
+}
