@@ -5,10 +5,11 @@
  */
 import { CONSENT, isPlan, NEWS, TESTER, TRIAL_DAYS, type Member, type Prices } from "../../lib/members/plans";
 import { isCount } from "../../lib/usage";
+import { laws, type LawsEnv } from "./laws";
 import { best, idOf, isLive, rowOf, signed, stripe, StripeError, type Fetch } from "./stripe";
 import { supabase, SupabaseError, type Row } from "./supabase";
 
-export interface Env {
+export interface Env extends LawsEnv {
   SUPABASE_URL: string; SUPABASE_SERVICE_KEY: string; STRIPE_SECRET_KEY: string; STRIPE_WEBHOOK_SECRET: string; TESTER_CODE?: string;
   /** What a plan costs, in cents. */
   MONTHLY_CENTS?: string; YEARLY_CENTS?: string;
@@ -171,7 +172,7 @@ export async function handle(req: Request, env: Env, go: Fetch = (u, i) => fetch
     }
 
     // From here on, only for someone signed in.
-    if (!["/me", "/news", "/offer", "/checkout", "/portal", "/delete"].includes(path)) throw new Say(404, "bad");
+    if (!["/me", "/laws", "/news", "/offer", "/checkout", "/portal", "/delete"].includes(path)) throw new Say(404, "bad");
     const token = /^Bearer ([\w.-]{10,4000})$/.exec(req.headers.get("authorization") ?? "")?.[1];
     if (!token) throw new Say(401, "signin");
     let user: { id: string; email: string };
@@ -190,6 +191,13 @@ export async function handle(req: Request, env: Env, go: Fetch = (u, i) => fetch
         row = await sync(row);
       }
       return say(200, { member: view(row, now) });
+    }
+
+    // The course itself. Nothing of it goes to someone whose membership isn't open.
+    if (path === "/laws") {
+      if (!view(row, now).open) throw new Say(403, "members");
+      await limit("laws", user.id, 3600, 60);
+      try { return new Response(await laws(env, go), { headers: { ...head, "content-type": "application/octet-stream" } }); } catch { throw new Say(503, "down"); }
     }
 
     if (path === "/news") {
