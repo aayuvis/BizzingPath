@@ -27,6 +27,7 @@ export class Fake {
   hits = new Map<string, number>();
   revoked = new Set<string>();
   mails: string[] = [];
+  links = new Set<string>();
   counts: [string, string][] = [];
   /** has 0003_usage.sql been run */
   counting = true;
@@ -59,6 +60,14 @@ export class Fake {
     if (h.apikey !== ENV.SUPABASE_SERVICE_KEY) return [401, {}];
     const b = body ? JSON.parse(body) : {}, p = u.pathname;
     if (p === "/auth/v1/otp") { this.mails.push(b.email); return [200, {}]; }
+    if (p === "/auth/v1/admin/users") {
+      if ([...this.users.values()].some((x) => x.email === b.email)) return [422, { error_code: "email_exists" }];
+      const u2 = { id: `00000000-0000-4000-8000-${String(++this.n).padStart(12, "0")}`, email: b.email };
+      this.users.set(u2.id, u2);
+      return [200, u2];
+    }
+    if (p === "/auth/v1/admin/generate_link") { this.links.add(b.email); return [200, { email_otp: "778899" }]; }
+    if (p === "/auth/v1/verify" && b.token === "778899" && this.links.delete(b.email)) return [200, this.session([...this.users.values()].find((x) => x.email === b.email)!)];
     if (p === "/auth/v1/verify") {
       if (b.token !== CODE || b.type !== "email" || !this.mails.includes(b.email)) return [403, { error_code: "otp_expired" }];
       const have = [...this.users.values()].find((x) => x.email === b.email) ?? { id: `00000000-0000-4000-8000-${String(++this.n).padStart(12, "0")}`, email: b.email };

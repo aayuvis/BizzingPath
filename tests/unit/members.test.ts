@@ -219,6 +219,38 @@ describe("members: the tester code", () => {
   });
 });
 
+describe("members: the stores' reviewers", () => {
+  const email = "maple-harbor@uprootersclub.com", env = { REVIEW_LOGIN: `${email} 314159` };
+  it("signs them in with a fixed code, sends no email and opens the lessons for 30 days", async () => {
+    expect((await ask("/code", { email }, { env })).ok).toBe(true);
+    expect(f.mails).toEqual([]);
+    expect((await ask("/verify", { email, code: "000000" }, { env })).error).toBe("code");
+    expect(f.users.size).toBe(0);
+    const a = await ask("/verify", { email: ` ${email.toUpperCase()}`, code: "314159" }, { env });
+    expect(a.member).toMatchObject({ email, status: "tester", open: true, until: new Date(NOW + 30 * DAY).toISOString() });
+    expect((await me(a.access)).open).toBe(true);
+    now += 31 * DAY; f.hits.clear();
+    expect((await me(a.access)).open).toBe(false);
+    expect((await ask("/verify", { email, code: "314159" }, { env })).member.open).toBe(true); // a second review, much later
+  });
+  it("they can delete the account, and come back", async () => {
+    const a = await ask("/verify", { email, code: "314159" }, { env });
+    expect((await ask("/delete", { sure: true }, { token: a.access })).status).toBe(200);
+    expect(f.users.size).toBe(0);
+    expect((await ask("/verify", { email, code: "314159" }, { env })).member.open).toBe(true);
+  });
+  it("is no door without the secret, with a careless one, or for anyone else", async () => {
+    for (const REVIEW_LOGIN of [undefined, "", "314159", "review@uprootersclub.com 314159", `${email} 3141`, "ana.example@gmail.com 314159", "maple-harbor@uprootersclub.com.evil.com 314159"]) {
+      f.hits.clear();
+      for (const e of [email, "ana.example@gmail.com"]) expect((await ask("/verify", { email: e, code: "314159" }, { env: { REVIEW_LOGIN } })).status, String(REVIEW_LOGIN)).toBe(401);
+    }
+    f.hits.clear();
+    expect((await ask("/verify", { email: "ana@example.com", code: "314159" }, { env })).status).toBe(401);
+    for (let i = 0; i < 8; i++) await ask("/verify", { email, code: "000000" }, { env });
+    expect((await ask("/verify", { email, code: "314159" }, { env })).error).toBe("slow"); // guessing is slowed here too
+  });
+});
+
 describe("members: messages from Stripe", () => {
   it("only signed ones, and not old ones", async () => {
     const raw = '{"a":1}', t = NOW / 1000;

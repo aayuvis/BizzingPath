@@ -36,6 +36,7 @@ Do it all in Stripe's **test mode** first (step 7), then once more with the live
    | `STRIPE_SECRET_KEY` | the secret key |
    | `STRIPE_WEBHOOK_SECRET` | from step 5 |
    | `TESTER_CODE` | any code of 8 letters or more, hard to guess. A new one starts a new 25 places |
+   | `REVIEW_LOGIN` | only while Apple or Google review the apps: an address and six digits with a space between, `some-hard-word@uprootersclub.com 000000`. At least 8 letters before the @. It opens a member account for 30 days from each sign-in, and no email is sent. Put the same two in the stores' forms. Delete it when the review is over |
 
 5. **Stripe webhook.** *Developers → Webhooks → Add endpoint*: the Worker's address followed by `/stripe`. Events: `checkout.session.completed`, `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`, `invoice.paid`, `invoice.payment_failed`. Copy its signing secret into step 4.
 6. **Stripe settings.** *Settings → Billing → Subscriptions and emails*: turn on the email before a free trial ends, the email before a renewal, failed-card emails, and receipts. Failed payments: try again for up to 1 week, then **cancel the subscription**. (Card rules and California's renewal law ask for these notices.) *Settings → Business*: name Uprooters Club, support email, links to `/terms/` and `/privacy/`.

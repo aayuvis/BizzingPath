@@ -8,7 +8,7 @@ keep_vars = true
 observability = { enabled = false }
 
 # Secrets, set in the dashboard, never here:
-# SUPABASE_URL, SUPABASE_SERVICE_KEY, STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, TESTER_CODE
+# SUPABASE_URL, SUPABASE_SERVICE_KEY, STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, TESTER_CODE, and REVIEW_LOGIN while a store reviews the apps
 [[r2_buckets]] # the films and cartoons (media.ts)
 binding = "MEDIA"
 bucket_name = "uprooters-media"

@@ -11,6 +11,8 @@ import { supabase, SupabaseError, type Row } from "./supabase";
 
 export interface Env extends LawsEnv {
   SUPABASE_URL: string; SUPABASE_SERVICE_KEY: string; STRIPE_SECRET_KEY: string; STRIPE_WEBHOOK_SECRET: string; TESTER_CODE?: string;
+  /** "email code": how Apple's and Google's reviewers get in, since they can't read our mail. Remove it and the door is gone. */
+  REVIEW_LOGIN?: string;
   /** What a plan costs, in cents. */
   MONTHLY_CENTS?: string; YEARLY_CENTS?: string;
   /** Most sign-in emails in a day, for everyone together: the email service's own limit. */
@@ -35,6 +37,13 @@ function often(ip: string, now: number, most: number) {
   seen.set(ip, n);
   return n > most;
 }
+
+/** A hard-to-guess address of our own and six digits, or nothing: a badly typed secret opens no door, and never somebody else's. */
+export function reviewer(env: Env) {
+  const m = /^([a-z0-9-]{8,40}@uprootersclub\.com)[\s,]+(\d{6})$/.exec((env.REVIEW_LOGIN ?? "").trim().toLowerCase());
+  return m ? { email: m[1], code: m[2] } : null;
+}
+const REVIEW_DAYS = 30;
 
 class Say extends Error {
   constructor(public status: number, public error: string) { super(error); }
@@ -132,6 +141,7 @@ export async function handle(req: Request, env: Env, go: Fetch = (u, i) => fetch
     if (path === "/code") {
       const e = email();
       await limit("code-ip", ip, 3600, 20);
+      if (e === reviewer(env)?.email) return say(200, { ok: true }); // nothing to send
       await limit("code-minute", e, 60, 1);
       await limit("code-email", e, 3600, 5);
       await limit("code-all", "", 86400, Number(env.CODES_PER_DAY) || 90);
@@ -144,7 +154,7 @@ export async function handle(req: Request, env: Env, go: Fetch = (u, i) => fetch
     }
 
     const yes = () => ({ news_at: new Date(now).toISOString(), news_words: NEWS });
-    const signedIn = async (get: () => ReturnType<typeof db.verify>, bad: string, news = false) => {
+    const signedIn = async (get: () => ReturnType<typeof db.verify>, bad: string, news = false, review = false) => {
       let s;
       try { s = await get(); } catch (x) {
         if (x instanceof SupabaseError && x.status === 429) throw new Say(429, "slow");
@@ -154,6 +164,7 @@ export async function handle(req: Request, env: Env, go: Fetch = (u, i) => fetch
       await db.add(s.user.id, s.user.email.toLowerCase());
       // A yes to news is saved only here, after the code: nobody can say it for someone else’s email. It never stops a sign-in.
       if (news) await db.save(s.user.id, yes()).catch(() => console.error("news not saved"));
+      if (review) await db.save(s.user.id, { plan: "tester", status: "tester", access_until: new Date(now + REVIEW_DAYS * 86400_000).toISOString(), renews_at: null, ends_at: null });
       const row = await db.row(s.user.id);
       if (!row) throw new Say(503, "down");
       return say(200, { access: s.access, refresh: s.refresh, expires: s.expires, member: view(row, now) });
@@ -163,6 +174,11 @@ export async function handle(req: Request, env: Env, go: Fetch = (u, i) => fetch
       if (!/^\d{6}$/.test(code)) throw new Say(400, "code");
       await limit("try-ip", ip, 3600, 40);
       await limit("try-email", e, 900, 8); // six digits can't be guessed in eight tries
+      const review = reviewer(env);
+      if (review && e === review.email) {
+        if ((await hash(review.code, code)) !== (await hash(review.code, review.code))) throw new Say(401, "code");
+        return await signedIn(() => db.enter(e), "code", false, true);
+      }
       return await signedIn(() => db.verify(e, code), "code", b.news === true);
     }
     if (path === "/refresh") {

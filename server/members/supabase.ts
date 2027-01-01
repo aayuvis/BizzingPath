@@ -30,6 +30,12 @@ export function supabase(url: string, key: string, go: Fetch) {
   return {
     sendCode: (email: string) => call("otp", "POST", "/auth/v1/otp", { email, create_user: true, data: {} }),
     verify: async (email: string, token: string) => session(await call("verify", "POST", "/auth/v1/verify", { email, token, type: "email" })),
+    /** Signs in one known address without an email: makes the account if it isn't there, then uses a fresh code itself. */
+    enter: async (email: string) => {
+      await call("user", "POST", "/auth/v1/admin/users", { email, email_confirm: true }).catch((e) => { if (!(e instanceof SupabaseError && (e.status === 422 || e.status === 409))) throw e; }); // it exists
+      const { email_otp } = await call("link", "POST", "/auth/v1/admin/generate_link", { type: "magiclink", email });
+      return session(await call("verify", "POST", "/auth/v1/verify", { email, token: email_otp, type: "email" }));
+    },
     refresh: async (refresh_token: string) => session(await call("refresh", "POST", "/auth/v1/token?grant_type=refresh_token", { refresh_token })),
     user: async (token: string): Promise<{ id: string; email: string }> => call("user", "GET", "/auth/v1/user", undefined, { token }),
     remove: (id: string) => call("delete", "DELETE", `/auth/v1/admin/users/${enc(id)}`, { should_soft_delete: false }),
