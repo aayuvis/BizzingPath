@@ -1,7 +1,7 @@
 :HL["/_next/static/chunks/23_wsg1wf471f.css","style"]
-:HL["/_next/static/chunks/0o55dm55_dk_l.css","style"]
+:HL["/_next/static/chunks/16sp2qi5wki-s.css","style"]
 :HL["/brand/mark.svg","image"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"moving-from-india-to-a-us-office","s":[]},"h":131168,"c":"$Q3"}]]
 1:[["children",{"s":"guides","h":262240,"c":"$Q2"}]]
-0:{"b":"ZzYC9E6oEjn6ftcl-HMNT","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"u40alN7-wkyvs_AL-5OXs","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
