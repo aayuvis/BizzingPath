@@ -47,6 +47,10 @@ export function useLens(): Lens | null {
     () => null,
   );
 }
+/** Only what they told us: null when they never did. For pages before sign-up, where nothing is assumed. */
+export function useToldLens(): Lens | null {
+  return useSyncExternalStore(subscribe, () => { const v = read(LENS_KEY); return (LENSES as readonly string[]).includes(v ?? "") ? (v as Lens) : null; }, () => null);
+}
 export const setLens = (l: Lens) => write(LENS_KEY, l);
 
 export function useRawPosition(): string | null {

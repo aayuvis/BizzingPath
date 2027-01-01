@@ -6,14 +6,14 @@ import type { Word } from "@/lib/accent/data";
 import { FREE_WORDS } from "@/lib/accent/free";
 import { EMPTY, known, said, type AccentLog } from "@/lib/accent/plan";
 import { saveAccent, useKey } from "@/lib/lesson/state";
-import { useLens } from "@/lib/store";
+import { useToldLens } from "@/lib/store";
 import { dayNumber } from "@/lib/today";
 import { Beats } from "./Beats";
 import { WordRun } from "./WordRun";
 
 /** Ten words to say, for someone who hasn't joined. What they get right counts in the app later, on the same device. */
 export function TenWords() {
-  const lens = useLens() ?? "US"; // no need to ask: without an answer, nothing is assumed
+  const lens = useToldLens() ?? "US"; // no need to ask: without an answer, nothing is assumed
   const [run, setRun] = useState<Word[] | null>(null);
   const log = useKey<AccentLog>("bp_accent", EMPTY) ?? EMPTY;
   const close = useCallback(() => setRun(null), []);
