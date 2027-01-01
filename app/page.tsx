@@ -8,7 +8,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { cents, guidePath, guides, lessonPath, lessons, videoPath, videos } from "@/lib/free";
 import { app, faq, meta } from "@/lib/ld";
 import { money, TRIAL_DAYS } from "@/lib/members/plans";
-import { WHAT } from "@/lib/what";
+import { LAWS, WHAT } from "@/lib/what";
 
 const ABOUT = "A language coach and a career coach for professionals who moved to the US. Speak clear American English, stand out at work and move up.";
 export const metadata = { ...meta({ title: "Uprooters Club: excel at work in America", path: "/", description: ABOUT }), title: { absolute: "Uprooters Club: excel at work in America" } };
@@ -19,7 +19,7 @@ const SHOW = ["up-subbarow", "toon-how-are-you", "up-schurz", "ill-try"];
 export default function Home() {
   const c = cents(), all = lessons(), clips = videos();
   const QA = [
-    { q: "What is Uprooters Club?", a: `Uprooters Club is an app for professionals who moved to the United States. It coaches two things: speaking clear American English, and getting ahead in an American workplace. It has ${all.length} lessons, 12 courses, 32 hard talks to rehearse and more than 150 short videos.` },
+    { q: "What is Uprooters Club?", a: `Uprooters Club is an app for professionals who moved to the United States. It coaches two things: speaking clear American English, and getting ahead in an American workplace. It has ${all.length} lessons, 12 courses and the long course ${LAWS.title}, 32 hard talks to rehearse and more than 150 short videos.` },
     { q: "Who is it for?", a: "People with a career, who grew up somewhere else and now work in America or with Americans. The lessons change with the country you come from: India, China, Germany, Japan or South Korea. There is also a version for people who grew up in the US." },
     { q: "Who made it?", a: `${WHAT.by} The founders’ notes in the app are their own words. The pictures and voices are made with AI.` },
     { q: "Can’t I just ask ChatGPT or Claude?", a: "You can, and you should. They’re good when you already know what to ask. Uprooters Club is for the things nobody tells you to ask about: what your boss meant by “great start”, or why you weren’t in the room when the promotion was decided. Then it makes you practice, a few minutes a day." },
@@ -43,7 +43,8 @@ export default function Home() {
         {[
           [WHAT.language.name, "Speak clear American English, five minutes a day. Thirty days of sounds, the sayings Americans use without noticing, and the words that land wrong in an email."],
           [WHAT.career.name, "Stand out and move up. 12 courses and more than 140 chapters: your first months here, being heard, getting promoted, leading an American team."],
-        ].map(([h, p]) => <section key={h} className="rounded-card bg-surface p-6"><h2 className="mb-3 text-[1.9rem]">{h}</h2><p>{p}</p></section>)}
+          [LAWS.title, `${LAWS.line} ${LAWS.size}`],
+        ].map(([h, p]) => <section key={h} className="rounded-card bg-surface p-6 md:last:col-span-2"><h2 className="mb-3 text-[1.9rem]">{h}</h2><p>{p}</p></section>)}
       </div>
       <Section title="Say it out loud">
         <p className="mb-5 max-w-[60ch]">Ten words you need at work. Hear each one, watch the mouth, say it and compare. They’re free, with no login.</p>

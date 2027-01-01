@@ -5,6 +5,8 @@ import { useState } from "react";
 import { buttonClass } from "@/components/ui/Button";
 import { asset } from "@/lib/base";
 import { countIn, forSkill, minutesIn, nextSession, pickFor, programById, SHELVES, kindOf, search, sessionOf, time, type Program } from "@/lib/library";
+import { NO_LAWS, type LawsLog } from "@/lib/laws";
+import { LAWS } from "@/lib/what";
 import { ALL_ITEMS, AXES, GOALS, ISSUES } from "@/lib/onboarding/config";
 import { useProfile } from "@/lib/profile";
 import { useKey } from "@/lib/lesson/state";
@@ -48,6 +50,7 @@ export function LibraryView() {
       {head}
       <div className="flex flex-col gap-10 lg:gap-14">
         {hero && <Hero p={hero} n={countIn(hero, done)} tag={on ? "On now" : "Picked for you"} line={on ? hero.line : pick!.why} next={on && sessionOf(nextSession(on, done)!, lens)!} />}
+        <LawsCard />
         {list.length > 0 && (
           <Shelf title="Your list">
             {list.map((s) => <Poster key={s.ref} s={s} foot={<DoNext s={s} on={s.ref === plan.next} next={l.next} />} />)}
@@ -61,6 +64,24 @@ export function LibraryView() {
         ))}
       </div>
     </>
+  );
+}
+
+/** The long one: it isn't made of lessons, so it has its own place. */
+function LawsCard() {
+  const log = useKey<LawsLog>("bp_laws", NO_LAWS), n = log?.done.length ?? 0;
+  return (
+    <Link href={log?.last && log.at[log.last] ? `/laws${log.at[log.last]}` : "/laws"} aria-label={LAWS.title} className="group grid overflow-hidden rounded-[24px] bg-surface hover:bg-surface-muted sm:grid-cols-[2fr_3fr]">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={asset("/laws/st-ruthless-clarity.webp")} alt="" loading="lazy" className="h-52 w-full object-cover object-[50%_28%] sm:h-full sm:max-h-[340px]" />
+      <span className="flex flex-col justify-center gap-2.5 p-5 lg:p-8">
+        <span className="font-semibold text-accent">{n ? "Your long course" : "New: the long course"}</span>
+        <span className="font-display text-[2.3rem] font-bold uppercase leading-[0.92] lg:text-[3rem]">{LAWS.title}</span>
+        <span>{LAWS.line}</span>
+        <span className="text-ink-muted">{LAWS.size}</span>
+        <span className="mt-1 font-bold text-accent">{log?.last ? "Continue" : "Start"}</span>
+      </span>
+    </Link>
   );
 }
 

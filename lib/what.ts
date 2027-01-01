@@ -7,3 +7,6 @@ export const WHAT = {
   language: { name: "Language coach", text: "Speak clear American English, five minutes a day." },
   career: { name: "Career coach", text: "Stand out and move up. 12 tailor-made courses, 140+ chapters and real stories." },
 } as const;
+
+/** The long course: what anyone may read about it. The course itself is only on the members' server. */
+export const LAWS = { title: "24 Laws of Leadership", line: "Real stories, one clear method for each law, and practice until you can do it without notes.", size: "Twelve weeks, two laws a week, 20 minutes each." } as const;

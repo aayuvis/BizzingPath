@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Brand } from "@/components/brand/Mark";
 import { AppNav } from "@/components/shell/AppNav";
 import { ButtonLink } from "@/components/ui/Button";
+import { LAWS } from "@/lib/what";
 import { NAV } from "@/components/shell/nav";
 import { useKey, type Lessons } from "@/lib/lesson/state";
 import { useCanBuy } from "@/lib/native";
@@ -39,8 +40,8 @@ function Door({ children }: { children: ReactNode }) {
 }
 
 function Lock({ path, known, ended, done }: { path: string; known: boolean; ended: boolean; done: boolean }) {
-  const tabs = NAV.some((n) => path.startsWith(n.href)) || /^\/(watch|reference|dress|usa|tools|practice|journeys|interview|jobs)(\/|$)/.test(path);
-  const buy = useCanBuy();
+  const tabs = NAV.some((n) => path.startsWith(n.href)) || /^\/(watch|reference|dress|usa|tools|practice|journeys|interview|jobs|laws)(\/|$)/.test(path);
+  const buy = useCanBuy(), laws = path.startsWith("/laws");
   const to = `/join?to=${encodeURIComponent(path)}`;
   return (
     <div className={tabs ? "min-h-dvh lg:pl-[232px]" : "min-h-dvh"}>
@@ -48,8 +49,8 @@ function Lock({ path, known, ended, done }: { path: string; known: boolean; ende
       <main className="mx-auto flex min-h-dvh w-full max-w-[560px] flex-col justify-center px-5 pb-28 pt-10">
         {!tabs && <div className="mb-10"><Brand size={30} /></div>}
         <p className="tag mb-3 text-accent">Members</p>
-        <h1 className="mb-4 text-[2.8rem] lg:text-[3.4rem]">{ended ? "Your membership has ended" : done ? "Your first lesson was free" : "This part is for members"}</h1>
-        <p className="mb-8 text-[1.05rem] text-ink-muted">{ended ? "Your progress is still here." : `Every lesson, the coach, the tools and the daily cards.${buy ? " The first 7 days are free." : ""}`}</p>
+        <h1 className="mb-4 text-[2.8rem] lg:text-[3.4rem]">{ended ? "Your membership has ended" : laws ? LAWS.title : done ? "Your first lesson was free" : "This part is for members"}</h1>
+        <p className="mb-8 text-[1.05rem] text-ink-muted">{laws && !ended ? `${LAWS.line} ${LAWS.size} It’s part of membership.${buy ? " The first 7 days are free." : ""}` : ended ? "Your progress is still here." : `Every lesson, the coach, the tools and the daily cards.${buy ? " The first 7 days are free." : ""}`}</p>
         <div className="flex flex-col gap-2.5">
           {buy && <ButtonLink href={to} className="w-full">{ended ? "Join again" : known ? "Choose a plan" : "Start 7 days free"}</ButtonLink>}
           {(!known || !buy) && <ButtonLink href={`${to}&in=1`} variant={buy ? "secondary" : "primary"} className="w-full">{known ? "Your membership" : "I’m a member: sign in"}</ButtonLink>}

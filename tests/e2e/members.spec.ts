@@ -1,5 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 import { handle } from "../../server/members/handler";
+import { lawsBox, SAMPLE } from "../members/laws-sample";
 import { CODE, ENV, Fake, sign } from "../members/fake";
 
 /** Only for a build with members on: npm run e2e:members. The real server code answers, over stand-ins for Supabase and Stripe. */
@@ -16,8 +17,8 @@ async function world(page: Page, seed: Record<string, unknown> = {}): Promise<Wo
     if (w.down) return r.abort();
     w.sent.push({ path: new URL(q.url()).pathname, body: q.postData() ?? "" });
     const h = await q.allHeaders();
-    const res = await handle(new Request(q.url(), { method: q.method(), body: q.postData(), headers: { origin: h.origin ?? "http://localhost:3100", ...(h.authorization ? { authorization: h.authorization } : {}) } }), ENV, w.f.fetch);
-    return r.fulfill({ status: res.status, headers: Object.fromEntries(res.headers), body: await res.text() });
+    const res = await handle(new Request(q.url(), { method: q.method(), body: q.postData(), headers: { origin: h.origin ?? "http://localhost:3100", ...(h.authorization ? { authorization: h.authorization } : {}) } }), { ...ENV, MEDIA: await lawsBox() } as typeof ENV, w.f.fetch);
+    return r.fulfill({ status: res.status, headers: Object.fromEntries(res.headers), body: Buffer.from(await res.arrayBuffer()) });
   });
   // Stripe's own pages: pay, or press back.
   await page.route("https://pay.test/**", async (r) => {
@@ -63,7 +64,7 @@ test("free without a login: the videos, the opening questions, the check, the li
 
 test("everything else is locked, and the way back is one tap", async ({ page }) => {
   await world(page);
-  for (const p of ["/coach/", "/accent/", "/swipe/speak/", "/daily/", "/tools/", "/dress/", "/usa/", "/practice/", "/reference/", "/journeys/calls/", "/session/coffee/", "/reference-cards/"]) {
+  for (const p of ["/coach/", "/accent/", "/swipe/speak/", "/daily/", "/tools/", "/dress/", "/usa/", "/practice/", "/reference/", "/journeys/calls/", "/session/coffee/", "/reference-cards/", "/laws/"]) {
     expect((await page.goto(p))!.status(), p).toBe(200);
     await expect(lock(page), p).toBeVisible();
     await tidy(page);
@@ -274,4 +275,47 @@ test("a member is never invited", async ({ page }) => {
   await page.goto("/today/");
   await page.waitForTimeout(5000);
   await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("the 24 Laws: shut for a visitor, and a step at a time for a member", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  const w = await world(page);
+  await page.goto("/library/");
+  await page.getByRole("link", { name: "24 Laws of Leadership" }).click();
+  await expect(page.getByRole("heading", { name: "24 Laws of Leadership" })).toBeVisible();
+  await expect(lock(page)).toBeVisible();
+  expect(w.sent.some((x) => x.path === "/laws")).toBe(false);
+  await join(page);
+  await page.goto("/laws/");
+  await page.getByRole("link", { name: "Start: Before you begin" }).click();
+  const box = page.getByRole("dialog");
+  await expect(box.getByText("Welcome to the sample.")).toBeVisible();
+  await page.goto("/laws/#sample-law");
+  await expect(box.getByRole("heading", { name: "The sample law" })).toBeVisible();
+  await box.getByRole("link", { name: "Start" }).click();
+  await expect(box.getByText("Because it matters.")).toBeVisible();
+  await page.keyboard.press("ArrowRight");
+  await expect(box.getByRole("progressbar", { name: "Steps" })).toHaveAttribute("aria-valuemax", "1"); // on to What
+  await box.getByRole("link", { name: "Practice" }).click();
+  await expect(box.getByRole("link", { name: "Skip" })).toBeVisible();
+  await box.getByRole("button", { name: "The good line" }).click();
+  await expect(box.getByText("This is the one.")).toBeVisible();
+  await box.getByRole("link", { name: "Next" }).click();
+  await box.getByLabel("What happened?").fill("my own secret case");
+  await page.reload(); // the place and the note are kept
+  await expect(box.getByLabel("What happened?")).toHaveValue("my own secret case");
+  await box.getByRole("link", { name: "Next" }).click();
+  await box.getByRole("button", { name: "Yes, with my notes" }).click();
+  await box.getByRole("link", { name: "Finish" }).click();
+  await expect(box.getByRole("heading", { name: "The sample law, done" })).toBeVisible();
+  await tidy(page);
+  await page.keyboard.press("Escape");
+  await expect(box).toHaveCount(0);
+  await expect(page.getByText("1 of 1 done.")).toBeVisible();
+  const kept = await page.evaluate(() => JSON.stringify(Object.entries(localStorage)));
+  expect(kept).not.toContain("Because it matters"); // the course isn't written down on the device
+  expect(JSON.stringify(w.sent)).not.toContain("secret case");
+  expect(SAMPLE.pages).toHaveLength(2);
+  expect(errors).toEqual([]);
 });

@@ -7,6 +7,8 @@ import { seal } from "@/scripts/seal-laws";
 import { handle } from "@/server/members/handler";
 import { laws, lawsKey, sha } from "@/server/members/laws";
 import { media } from "@/server/members/media";
+import { steps, whereAt } from "@/lib/laws";
+import { SAMPLE } from "../members/laws-sample";
 import { FakeBox } from "../members/box";
 import { CODE, ENV, Fake } from "../members/fake";
 
@@ -45,5 +47,15 @@ describe("the 24 Laws, for members only", () => {
     if (!existsSync("public/members/laws.bin")) return;
     const bin = readFileSync("public/members/laws.bin");
     expect(await sha(new Uint8Array(bin).buffer)).toBe(sealed.id);
+  });
+});
+describe("the way through the laws", () => {
+  it("goes through every screen, and a broken address still opens something", () => {
+    const law = SAMPLE.pages[1], all = steps(law);
+    expect(all.map((s) => s.href)).toEqual(["#sample-law", "#sample-law/why/2", "#sample-law/what/1", "#sample-law/how/1", "#sample-law/practice/1", "#sample-law/practice/2", "#sample-law/practice/3"]);
+    for (const [i, s] of all.entries()) expect(whereAt(SAMPLE, s.href)).toMatchObject({ i, view: "step" });
+    expect(whereAt(SAMPLE, "#sample-law/how/99")!.i).toBe(0);
+    expect(whereAt(SAMPLE, "#nobody")).toBeNull();
+    expect(whereAt(SAMPLE, "#start/extras")!.view).toBe("step");
   });
 });

@@ -5,6 +5,7 @@
  */
 import { useSyncExternalStore } from "react";
 import { APP } from "../base";
+import type { Course } from "../laws";
 import { itemOf, type Lessons } from "../lesson/state";
 import { MEMBERS_ON, TRIAL_RUN, type Member, type Plan, type Prices } from "./plans";
 
@@ -77,7 +78,7 @@ export const useMembersOn = (): boolean => useSyncExternalStore(subscribe, () =>
 /** undefined until the page is awake; null when signed out. */
 export const useMember = (): Saved | null | undefined => useSyncExternalStore(subscribe, saved, () => undefined);
 
-export type Why = "offline" | "down" | "slow" | "email" | "code" | "signin" | "offer" | "full" | "used" | "already" | "changed" | "consent" | "none" | "bad";
+export type Why = "offline" | "down" | "slow" | "email" | "code" | "signin" | "members" | "offer" | "full" | "used" | "already" | "changed" | "consent" | "none" | "bad";
 /** What went wrong, in words. */
 export const SAID: Record<Why, string> = {
   offline: "You’re offline. Connect and try again.",
@@ -86,6 +87,7 @@ export const SAID: Record<Why, string> = {
   email: "That email doesn’t look right. Please check it.",
   code: "That code didn’t work. Check the newest email, or send a new code.",
   signin: "Please sign in again.",
+  members: "This part is for members.",
   offer: "That code isn’t one we can use. Check the spelling, or it may have run out.",
   full: "All the places on this code are taken.",
   used: "You’ve already used this code.",
@@ -107,10 +109,14 @@ async function post<T>(path: string, body: object, token?: string): Promise<T> {
   } catch {
     throw new MembersError(navigator.onLine ? "down" : "offline");
   }
+  if (r.ok && r.headers.get("content-type") === "application/octet-stream") return new Response(r.body!.pipeThrough(new DecompressionStream("gzip"))).json() as Promise<T>;
   const j = await r.json().catch(() => ({ error: "down" }));
   if (!r.ok) throw new MembersError(j.error ?? "down", j);
   return j as T;
 }
+/** The 24 Laws, from the members' server. Kept in memory only: it isn't written down on the device. */
+let course: Promise<Course> | null = null;
+export const laws = () => (course ??= mine<Course>("/laws").catch((e) => { course = null; throw e; }));
 type SignIn = { access: string; refresh: string; expires: number; member: Member };
 const keep = (s: SignIn) => put({ access: s.access, refresh: s.refresh, exp: Date.now() + s.expires * 1000, at: Date.now(), member: s.member });
 const update = (member: Member) => { const s = saved(); if (s) put({ ...s, member, at: Date.now() }); };
@@ -119,7 +125,7 @@ export const plans = async () => (await post<{ prices: Prices }>("/plans", {})).
 export const sendCode = (email: string) => post("/code", { email });
 export async function verify(email: string, code: string, news = false) { keep(await post<SignIn>("/verify", { email, code, ...(news ? { news } : {}) })); }
 export async function setNews(news: boolean) { update((await mine<{ member: Member }>("/news", { news })).member); }
-export const signOut = () => put(null);
+export const signOut = () => { course = null; put(null); };
 
 /** One renewal at a time, across tabs: the key that renews a sign-in works once. */
 async function token(force = false): Promise<string> {
