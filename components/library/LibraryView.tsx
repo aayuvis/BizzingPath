@@ -73,7 +73,7 @@ function LawsCard() {
   return (
     <Link href={log?.last && log.at[log.last] ? `/laws${log.at[log.last]}` : "/laws"} aria-label={LAWS.title} className="group grid overflow-hidden rounded-[24px] bg-surface hover:bg-surface-muted sm:grid-cols-[2fr_3fr]">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={asset("/laws/st-ruthless-clarity.webp")} alt="" loading="lazy" className="h-52 w-full object-cover object-[50%_28%] sm:h-full sm:max-h-[340px]" />
+      <img src={asset("/laws/st-case1.webp")} alt="" loading="lazy" className="h-52 w-full object-cover object-[50%_22%] sm:h-full sm:max-h-[340px]" />
       <span className="flex flex-col justify-center gap-2.5 p-5 lg:p-8">
         <span className="font-semibold text-accent">{n ? "Your long course" : "New: the long course"}</span>
         <span className="font-display text-[2.3rem] font-bold uppercase leading-[0.92] lg:text-[3rem]">{LAWS.title}</span>
