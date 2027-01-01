@@ -2,6 +2,7 @@ import { Back } from "@/components/free/Home";
 import { Faq, Free, Section, Tiles, WayIn } from "@/components/free/Shell";
 import Image from "next/image";
 import Link from "next/link";
+import { FREE_WORDS } from "@/lib/accent/free";
 import { asset } from "@/lib/base";
 import { ButtonLink } from "@/components/ui/Button";
 import { cents, guidePath, guides, lessonPath, lessons, videoPath, videos } from "@/lib/free";
@@ -23,7 +24,7 @@ export default function Home() {
     { q: "Who made it?", a: `${WHAT.by} The founders’ notes in the app are their own words. The pictures and voices are made with AI.` },
     { q: "Can’t I just ask ChatGPT or Claude?", a: "You can, and you should. They’re good when you already know what to ask. Uprooters Club is for the things nobody tells you to ask about: what your boss meant by “great start”, or why you weren’t in the room when the promotion was decided. Then it makes you practice, a few minutes a day." },
     { q: "Will it change my accent?", a: "It helps people understand you the first time. You practice the sounds that Americans mishear, five minutes a day. Keep your accent. It’s yours." },
-    { q: "What does it cost?", a: `The first lesson, the videos and the first check are free, with no card. Membership is ${money(c.monthly)} a month or ${money(c.yearly)} a year, and starts with ${TRIAL_DAYS} free days. You can cancel any time, and there’s a full refund within 14 days of paying.` },
+    { q: "What does it cost?", a: `The first lesson, the first ten words, the videos and the first check are free, with no card. Membership is ${money(c.monthly)} a month or ${money(c.yearly)} a year, and starts with ${TRIAL_DAYS} free days. You can cancel any time, and there’s a full refund within 14 days of paying.` },
     { q: "Does it give immigration or legal advice?", a: "No. For questions about your visa, a contract or a dispute at work, talk to an attorney or your HR team." },
   ];
   return (
@@ -44,6 +45,11 @@ export default function Home() {
           [WHAT.career.name, "Stand out and move up. 12 courses and more than 140 chapters: your first months here, being heard, getting promoted, leading an American team."],
         ].map(([h, p]) => <section key={h} className="rounded-card bg-surface p-6"><h2 className="mb-3 text-[1.9rem]">{h}</h2><p>{p}</p></section>)}
       </div>
+      <Section title="Say it out loud">
+        <p className="mb-5 max-w-[60ch]">Ten words you need at work. Hear each one, watch the mouth, say it and compare. They’re free, with no login.</p>
+        <ul className="mb-6 flex flex-wrap gap-2">{FREE_WORDS.map((w) => <li key={w.word} className="rounded-full bg-surface px-4 py-2 font-semibold">{w.word}</li>)}</ul>
+        <ButtonLink href="/speak/">Say ten words</ButtonLink>
+      </Section>
       <Section title="How it works">
         <ol className="list-decimal pl-5 marker:font-bold marker:text-accent">
           <li className="mb-2">Tell us where you moved from, what you do and what’s bothering you at work. It takes about two minutes.</li>

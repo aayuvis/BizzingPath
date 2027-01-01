@@ -9,7 +9,7 @@ import { SELLER, SUPPORT, TRIAL_DAYS } from "@/lib/members/plans";
 import { guides } from "@/lib/free";
 
 const link = "underline decoration-line decoration-2 underline-offset-4 hover:decoration-accent";
-const rooms = () => [...(guides().length ? [["/guides/", "Guides"]] : []), ["/lessons/", "Lessons"], ["/videos/", "Videos"]];
+const rooms = () => [["/speak/", "Speak"], ...(guides().length ? [["/guides/", "Guides"]] : []), ["/lessons/", "Lessons"], ["/videos/", "Videos"]];
 
 /** Around every page anyone can read without joining: plain HTML first, so a reader without JavaScript loses nothing. */
 export function Free({ ld, trail, children, wide }: { ld: Ld[]; trail?: [string, string?][]; children: ReactNode; wide?: boolean }) {
@@ -20,8 +20,8 @@ export function Free({ ld, trail, children, wide }: { ld: Ld[]; trail?: [string,
       <header className="border-b border-line">
         <div className="mx-auto flex min-h-16 w-full max-w-[1100px] flex-wrap items-center gap-x-2 px-5 py-2 sm:gap-x-6">
           <Link href="/" aria-label="Uprooters Club, home" className="mr-auto"><Brand size={28} /></Link>
-          <nav aria-label="Read" className="flex gap-1 max-sm:order-3 max-sm:-ml-3 max-sm:w-full">
-            {rooms().map(([href, name]) => <Link key={href} href={href} className="grid min-h-12 place-items-center px-3 font-semibold text-ink-muted hover:text-ink">{name}</Link>)}
+          <nav aria-label="Read" className="flex gap-1 max-sm:order-3 max-sm:-mx-2 max-sm:w-[calc(100%+1rem)] max-sm:justify-between max-sm:gap-0">
+            {rooms().map(([href, name]) => <Link key={href} href={href} className="grid min-h-12 place-items-center px-3 font-semibold max-sm:px-2 text-ink-muted hover:text-ink">{name}</Link>)}
           </nav>
           <Link href="/start/" className={buttonClass("primary", "!min-h-11 !px-4 !text-[0.82rem]")}>Start free</Link>
         </div>

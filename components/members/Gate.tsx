@@ -53,6 +53,7 @@ function Lock({ path, known, ended, done }: { path: string; known: boolean; ende
         <div className="flex flex-col gap-2.5">
           {buy && <ButtonLink href={to} className="w-full">{ended ? "Join again" : known ? "Choose a plan" : "Start 7 days free"}</ButtonLink>}
           {(!known || !buy) && <ButtonLink href={`${to}&in=1`} variant={buy ? "secondary" : "primary"} className="w-full">{known ? "Your membership" : "I’m a member: sign in"}</ButtonLink>}
+          {path.startsWith("/accent") && <ButtonLink href="/speak/" variant="secondary" className="w-full">Say ten words free</ButtonLink>}
           <ButtonLink href="/watch" variant="ghost" className="w-full">Watch the free videos</ButtonLink>
         </div>
       </main>

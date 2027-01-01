@@ -9,7 +9,7 @@ export const UPDATED = "December 29, 2026";
 // CHECK: the company's state and postal address, and which state's law applies.
 export const TERMS = [
   { h: "Who we are", p: [`Uprooters Club is sold by ${SELLER}. Write to us at ${SUPPORT}.`] },
-  { h: "What you get", p: ["Lessons, videos and practice tools about work in the United States. The videos, the opening questions and your first lesson are free. The rest is for members.", "It is education. It is not legal, immigration, tax or medical advice, and it can’t promise you a job, a raise or a promotion."] },
+  { h: "What you get", p: ["Lessons, videos and practice tools about work in the United States. The videos, the opening questions, ten words to pronounce and your first lesson are free. The rest is for members.", "It is education. It is not legal, immigration, tax or medical advice, and it can’t promise you a job, a raise or a promotion."] },
   { h: "Joining", p: ["You must be 18 or older and use your own email. A membership is for one professional.", `New members get ${TRIAL_DAYS} days free, once each. You add a card to start. If you don’t cancel in those ${TRIAL_DAYS} days, the first payment is taken on the date shown when you joined.`] },
   { h: "Renewal", p: ["A membership renews by itself, every month or every year, at the price shown when you joined, until you cancel.", "If the price is going to change, we email you before it does, in time to cancel."] }, // CHECK: the notice period
   { h: "Cancelling", p: ["Cancel any time on the Me page, in two taps, or write to us. You don’t have to give a reason.", "Cancel in the free days and you pay nothing. Cancel later and it stays open until the end of the time you’ve paid for. Nothing more is charged."] },

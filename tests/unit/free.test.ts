@@ -49,7 +49,7 @@ describe("the pages anyone can read", () => {
     }
   });
   it("are open to everyone, and nothing covers them", () => {
-    for (const path of ["/lessons/mentor-vs-sponsor/", "/videos/up-ahn/", "/guides/x/", "/"]) {
+    for (const path of ["/lessons/mentor-vs-sponsor/", "/videos/up-ahn/", "/guides/x/", "/speak/", "/"]) {
       expect(isFree(path, {}), path).toBe(true);
       expect(due({ path, secs: WAIT + 5, here: 5, shown: null, member: false, busy: false, now: 1e12 }), path).toBe(false);
     }

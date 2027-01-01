@@ -70,6 +70,8 @@ test("everything else is locked, and the way back is one tap", async ({ page }) 
   }
   await page.goto("/coach/");
   await expect(page.getByRole("navigation", { name: "Main" }).locator("visible=true")).toHaveCount(1);
+  await page.goto("/accent/");
+  await expect(page.getByRole("link", { name: "Say ten words free" })).toBeVisible();
   await page.getByRole("link", { name: "Watch the free videos" }).click();
   await expect(page).toHaveURL(/\/watch/);
 });
