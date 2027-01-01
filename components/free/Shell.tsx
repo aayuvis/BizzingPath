@@ -3,7 +3,8 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Brand } from "@/components/brand/Mark";
 import { ButtonLink, buttonClass } from "@/components/ui/Button";
-import { asset } from "@/lib/base";
+import { AppNav } from "@/components/shell/AppNav";
+import { APP, asset } from "@/lib/base";
 import { graph, type Ld } from "@/lib/ld";
 import { SELLER, SUPPORT, TRIAL_DAYS } from "@/lib/members/plans";
 import { guides } from "@/lib/free";
@@ -11,13 +12,14 @@ import { guides } from "@/lib/free";
 const link = "underline decoration-line decoration-2 underline-offset-4 hover:decoration-accent";
 const rooms = () => [["/speak/", "Speak"], ...(guides().length ? [["/guides/", "Guides"]] : []), ["/lessons/", "Lessons"], ["/videos/", "Videos"]];
 
-/** Around every page anyone can read without joining: plain HTML first, so a reader without JavaScript loses nothing. */
+/** Around every page anyone can read without joining: plain HTML first, so a reader without JavaScript loses nothing. In the phone apps it is a screen like the others. */
 export function Free({ ld, trail, children, wide }: { ld: Ld[]; trail?: [string, string?][]; children: ReactNode; wide?: boolean }) {
   const width = wide ? "max-w-[1100px]" : "max-w-[760px]";
+  if (APP) return <div className="min-h-dvh pt-[env(safe-area-inset-top)] lg:pl-[232px]"><AppNav /><main className={`mx-auto w-full px-5 pb-28 pt-7 ${width}`}>{children}</main></div>;
   return (
     <div className="min-h-dvh">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(graph(...ld)).replace(/</g, "\\u003c") }} />
-      <header className="border-b border-line">
+      <header className="border-b border-line pt-[env(safe-area-inset-top)]">
         <div className="mx-auto flex min-h-16 w-full max-w-[1100px] flex-wrap items-center gap-x-2 px-5 py-2 sm:gap-x-6">
           <Link href="/" aria-label="Uprooters Club, home" className="mr-auto"><Brand size={28} /></Link>
           <nav aria-label="Read" className="flex gap-1 max-sm:order-3 max-sm:-mx-2 max-sm:w-[calc(100%+1rem)] max-sm:justify-between max-sm:gap-0">
@@ -82,6 +84,7 @@ export function Tiles({ items, tall }: { items: Tile[]; tall?: boolean }) {
 }
 /** One way in, at the end of a page. */
 export function WayIn({ title, text, cta = "Start free", href = "/start/" }: { title: string; text: string; cta?: string; href?: string }) {
+  if (APP) return null; // they are in already, and the Android app may not speak of joining
   return (
     <section className="mt-12 rounded-card bg-lens-tint p-6 lg:p-8">
       <h2 className="mb-3 text-[2rem]">{title}</h2>

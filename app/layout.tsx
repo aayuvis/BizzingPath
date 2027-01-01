@@ -35,6 +35,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${sans.variable} ${display.variable} h-full antialiased`}>
       <body className="min-h-full bg-bg text-ink">
         <Gate>{children}</Gate>
+        {/* On a phone with a notch, the page scrolls under this and not under the clock. */}
+        <div aria-hidden className="pointer-events-none fixed inset-x-0 top-0 z-30 h-[env(safe-area-inset-top)] bg-bg" />
         <UpdateBanner />
         <Invite />
         <Counter />

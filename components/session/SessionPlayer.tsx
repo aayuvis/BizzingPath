@@ -90,7 +90,7 @@ export function SessionPlayer({ session, packs, next: nextAt }: { session: Sessi
   const kind = !unit ? "finish" : unit.kind === "phrase" ? "phrases" : unit.kind === "roleplay" || unit.kind === "drill" ? "practice" : unit.kind;
   return (
     <Stage pack={packs[unit?.packId ?? session.packIds[0]]} kind={kind} at={step}>
-      <header className="absolute inset-x-0 top-0 z-10 lg:sticky lg:bg-bg/95">
+      <header className="absolute inset-x-0 top-[env(safe-area-inset-top)] z-10 lg:sticky lg:bg-bg/95">
         <div className="mx-auto flex max-w-[760px] items-center gap-3 px-5 py-3">
           <Link href="/today" aria-label="Leave — your place is kept" className="-ml-2 rounded-control p-2 text-ink-muted hover:text-ink">
             <X size={22} aria-hidden />

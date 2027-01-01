@@ -46,7 +46,7 @@ function Lock({ path, known, ended, done }: { path: string; known: boolean; ende
   return (
     <div className={tabs ? "min-h-dvh lg:pl-[232px]" : "min-h-dvh"}>
       {tabs && <AppNav />}
-      <main className="mx-auto flex min-h-dvh w-full max-w-[560px] flex-col justify-center px-5 pb-28 pt-10">
+      <main className="mx-auto flex min-h-dvh w-full max-w-[560px] flex-col justify-center px-5 pb-28 pt-[calc(env(safe-area-inset-top)+40px)]">
         {!tabs && <div className="mb-10"><Brand size={30} /></div>}
         <p className="tag mb-3 text-accent">Members</p>
         <h1 className="mb-4 text-[2.8rem] lg:text-[3.4rem]">{ended ? "Your membership has ended" : laws ? LAWS.title : done ? "Your first lesson was free" : "This part is for members"}</h1>

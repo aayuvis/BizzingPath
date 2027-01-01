@@ -34,7 +34,7 @@ export function Join() {
     setQ({ to: to ?? "/today", paid: p.has("paid"), back: p.has("back"), signIn: p.has("in"), app: p.get("app") });
   }, []);
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-[560px] flex-col px-5 pb-12 pt-8">
+    <main className="mx-auto flex min-h-dvh w-full max-w-[560px] flex-col px-5 pb-12 pt-[calc(env(safe-area-inset-top)+32px)]">
       <div className="mb-10 flex items-center justify-between gap-4">
         <Link href="/today" aria-label="Uprooters Club, Today"><Brand size={30} /></Link>
       </div>

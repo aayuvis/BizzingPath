@@ -187,7 +187,7 @@ export function LessonPlayer({ pack, meta, videos }: { pack: LessonPack; meta: L
 
   return (
     <Stage pack={pack} kind={step.kind} at={p.step}>
-      <header className="absolute inset-x-0 top-0 z-10 lg:sticky lg:bg-bg/95">
+      <header className="absolute inset-x-0 top-[env(safe-area-inset-top)] z-10 lg:sticky lg:bg-bg/95">
         <div className="mx-auto flex max-w-[760px] items-center gap-3 px-5 pb-2 pt-3">
           <Link href="/today" aria-label="Leave — your place is kept" className="-ml-2 grid size-11 place-items-center rounded-full bg-bg/50 hover:bg-surface-muted">
             <X size={22} aria-hidden />

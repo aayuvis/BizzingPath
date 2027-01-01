@@ -56,7 +56,7 @@ export function Start() {
   const scene = d.role ? scenesFor(d.role)[step - 5] : undefined;
 
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-[640px] flex-col px-5 pb-6">
+    <main className="mx-auto flex min-h-dvh w-full max-w-[640px] flex-col px-5 pb-6 pt-[env(safe-area-inset-top)]">
       <header className="flex h-16 items-center justify-between">
         {step === 0 ? <Brand size={28} /> : (
           <button type="button" onClick={() => setStep((s) => s - 1)} aria-label="Back" className="-ml-2 grid size-11 place-items-center rounded-control text-ink-muted hover:text-ink"><ArrowLeft size={22} aria-hidden /></button>
@@ -180,7 +180,7 @@ function Reveal({ answers, lens, path, level, setLevel, onBack }: { answers: Ans
   const first = pr.order.slice(0, 3).map((id) => path.find((p) => p.itemId === id)!);
   const save = () => saveProfile(pr, lens, (item) => path.find((p) => p.itemId === item)?.id);
   return (
-    <main className="mx-auto w-full max-w-[1040px] px-5 pb-8 lg:px-10">
+    <main className="mx-auto w-full max-w-[1040px] px-5 pb-8 pt-[env(safe-area-inset-top)] lg:px-10">
       <header className="flex h-16 items-center">
         <button type="button" onClick={onBack} aria-label="Back" className="-ml-2 grid size-11 place-items-center rounded-control text-ink-muted hover:text-ink"><ArrowLeft size={22} aria-hidden /></button>
       </header>

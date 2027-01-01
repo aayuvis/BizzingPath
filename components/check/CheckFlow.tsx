@@ -56,7 +56,7 @@ export function CheckFlow() {
     const begun = Object.keys(draft).length;
     const fixing = !begun && canFix(log, now);
     return (
-      <main className="mx-auto flex min-h-dvh w-full max-w-[640px] flex-col px-5 pb-6">
+      <main className="mx-auto flex min-h-dvh w-full max-w-[640px] flex-col px-5 pb-6 pt-[env(safe-area-inset-top)]">
         <header className="flex h-16 items-center justify-end"><Link href="/me" aria-label="Close" className="-mr-2 grid size-11 place-items-center rounded-full text-ink-muted hover:text-ink"><X size={22} aria-hidden /></Link></header>
         <div className="flex flex-1 flex-col justify-center">
           <h1 className="mb-6 text-[3.4rem] !leading-[0.9] lg:text-[4.6rem]">The full check</h1>
@@ -76,7 +76,7 @@ export function CheckFlow() {
 
   const skill = AXES.find((a) => a.id === ask.sub.axis)!;
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-[640px] flex-col px-5 pb-6">
+    <main className="mx-auto flex min-h-dvh w-full max-w-[640px] flex-col px-5 pb-6 pt-[env(safe-area-inset-top)]">
       <header className="flex h-16 items-center justify-between">
         <button type="button" onClick={back} aria-label="Back" className="-ml-2 grid size-11 place-items-center rounded-control text-ink-muted hover:text-ink"><ArrowLeft size={22} aria-hidden /></button>
         <Link href="/me" className="flex min-h-11 items-center px-2 text-[0.9rem] font-semibold text-ink-muted hover:text-ink">Finish later</Link>

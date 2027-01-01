@@ -33,7 +33,7 @@ export function Stage({ pack, kind, at, children }: { pack: LessonPack; kind: Ki
   const accent = levelAccent[pack.level];
   const vars = { "--accent": accent, "--lens-tint": `color-mix(in srgb, ${accent} 15%, #0E1013)` } as CSSProperties;
   return (
-    <div style={vars} className="relative isolate min-h-dvh bg-bg lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+    <div style={vars} className="relative isolate min-h-dvh bg-bg pt-[env(safe-area-inset-top)] lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
       <div aria-hidden className={`absolute inset-x-0 top-0 -z-10 overflow-hidden transition-[height,opacity] duration-500 lg:sticky lg:z-0 lg:h-dvh lg:opacity-100 ${tall}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img key={face ?? "scene"} src={asset(`/art/${face ?? `scene-${pack.itemId}`}.webp`)} alt="" onError={(e) => (e.currentTarget.style.display = "none")} className="drift h-full w-full object-cover transition-[object-position] duration-1000" style={{ objectPosition: face ? "50% 25%" : PAN[at % PAN.length] }} />
