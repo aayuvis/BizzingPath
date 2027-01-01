@@ -54,8 +54,8 @@ test.describe("without JavaScript", () => {
   });
   test("the lists reach every page, and the site map does too", async ({ page, request }) => {
     const map = await (await request.get("/sitemap.xml")).text(), urls = [...map.matchAll(/<loc>https:\/\/uprootersclub\.com(.*?)<\/loc>/g)].map((m) => m[1]);
-    for (const room of ["guides", "lessons", "videos"]) {
-      await page.goto(`/${room}/`);
+    for (const [room, at] of [["guides", "learn"], ["lessons", "learn"], ["videos", "videos"]]) {
+      await page.goto(`/${at}/`);
       const links = await page.locator(`main a[href^="/${room}/"]`).evaluateAll((a) => a.map((x) => x.getAttribute("href")!));
       expect([...new Set(links)].sort()).toEqual(urls.filter((u) => new RegExp(`^/${room}/.`).test(u)).sort());
     }
@@ -81,7 +81,7 @@ test("the reading pages fit, and none throws", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
-  for (const path of ["/", "/guides/", "/guides/moving-from-india-to-a-us-office/", "/lessons/", "/videos/", "/speak/", "/lessons/how-to-network-in-america/", "/videos/up-ahn/", "/videos/process-fast/"]) {
+  for (const path of ["/", "/learn/", "/guides/moving-from-india-to-a-us-office/", "/videos/", "/speak/", "/lessons/how-to-network-in-america/", "/videos/up-ahn/", "/videos/process-fast/"]) {
     await page.goto(path);
     await expect(page.locator("h1")).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), path).toBeLessThanOrEqual(0);
@@ -102,4 +102,14 @@ test("ten words are free: a tab on the front page, no login, and no eleventh", a
   await say.getByRole("button", { name: "Close" }).click();
   await page.getByRole("button", { name: "Say all ten" }).click();
   await expect(say.getByRole("progressbar", { name: "Words" })).toHaveAttribute("aria-valuemax", "10");
+});
+
+test("guides and lessons are one tab, and their old addresses lead to it", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("navigation", { name: "Read" }).getByRole("link")).toHaveText(["Speak", "Learn", "Videos"]);
+  for (const old of ["guides", "lessons"]) {
+    await page.goto(`/${old}/`);
+    await page.waitForURL(/\/learn\/$/);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  }
 });

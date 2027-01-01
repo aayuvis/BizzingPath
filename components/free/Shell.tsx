@@ -8,10 +8,9 @@ import { AppNav } from "@/components/shell/AppNav";
 import { APP, asset } from "@/lib/base";
 import { graph, type Ld } from "@/lib/ld";
 import { SELLER, SUPPORT, TRIAL_DAYS } from "@/lib/members/plans";
-import { guides } from "@/lib/free";
 
 const link = "underline decoration-line decoration-2 underline-offset-4 hover:decoration-accent";
-const rooms = () => [["/speak/", "Speak"], ...(guides().length ? [["/guides/", "Guides"]] : []), ["/lessons/", "Lessons"], ["/videos/", "Videos"]];
+const rooms = () => [["/speak/", "Speak"], ["/learn/", "Learn"], ["/videos/", "Videos"]];
 
 /** Around every page anyone can read without joining: plain HTML first, so a reader without JavaScript loses nothing. In the phone apps it is a screen like the others. */
 export function Free({ ld, trail, children, wide }: { ld: Ld[]; trail?: [string, string?][]; children: ReactNode; wide?: boolean }) {

@@ -21,12 +21,12 @@ export default async function LessonFront({ params }: Props) {
   return (
     <Free
       ld={[
-        crumbs(["Home", "/"], ["Lessons", "/lessons/"], [l.title, path]),
+        crumbs(["Home", "/"], ["Learn", "/learn/"], [l.title, path]),
         // One question and its answer; the rest of the page is the lesson it comes from.
         { "@type": ["Article", "LearningResource"], "@id": `${page}#lesson`, headline: l.q, name: l.title, description: short(l.a), abstract: l.a, image: [url(l.img)], url: page, mainEntityOfPage: page, learningResourceType: "Lesson", educationalUse: "Professional development", teaches: l.inside, ...by },
         { "@type": "FAQPage", mainEntity: [{ "@type": "Question", name: l.q, acceptedAnswer: { "@type": "Answer", text: l.a } }] },
       ]}
-      trail={[["Home", "/"], ["Lessons", "/lessons/"], [l.title]]}
+      trail={[["Home", "/"], ["Learn", "/learn/"], [l.title]]}
     >
       <article>
         <h1 className="mb-6 text-[2.5rem] lg:text-[3.4rem]">{l.q}</h1>

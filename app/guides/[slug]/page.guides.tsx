@@ -21,11 +21,11 @@ export default async function GuidePage({ params }: Props) {
   return (
     <Free
       ld={[
-        crumbs(["Home", "/"], ["Guides", "/guides/"], [g.q, path]),
+        crumbs(["Home", "/"], ["Learn", "/learn/"], [g.q, path]),
         { "@type": "Article", "@id": `${page}#guide`, headline: g.q, description: g.description, abstract: g.answer, image: [url(g.img)], datePublished: g.date, dateModified: g.updated, url: page, mainEntityOfPage: page, ...by },
         faq([{ q: g.q, a: g.answer }, ...g.faq]),
       ]}
-      trail={[["Home", "/"], ["Guides", "/guides/"], [g.q]]}
+      trail={[["Home", "/"], ["Learn", "/learn/"], [g.q]]}
     >
       <article>
         <h1 className="mb-3 text-[2.5rem] lg:text-[3.4rem]">{g.q}</h1>

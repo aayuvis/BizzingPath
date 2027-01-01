@@ -10,7 +10,7 @@ const ICON = { "/today": Sunrise, "/path": Route, "/library": LibraryBig, "/acce
 /** Bottom tab bar on phones, left rail on desktop (≥1024px). Same items. */
 export function AppNav() {
   const path = usePathname();
-  const active = (href: string) => path === href || path.startsWith(href + "/") || (href === "/accent" && /^\/(reference|americanisms|speak)/.test(path)) || (href === "/library" && /^\/(watch|journeys|laws|lessons|videos)/.test(path)) || (href === "/me" && path.startsWith("/style")) || (href === "/coach" && /^\/(dress|usa|tools|practice|interview|jobs)/.test(path));
+  const active = (href: string) => path === href || path.startsWith(href + "/") || (href === "/accent" && /^\/(reference|americanisms|speak)/.test(path)) || (href === "/library" && /^\/(watch|journeys|laws|learn|guides|lessons|videos)/.test(path)) || (href === "/me" && path.startsWith("/style")) || (href === "/coach" && /^\/(dress|usa|tools|practice|interview|jobs)/.test(path));
   return (
     <>
       <nav aria-label="Main" className="hidden lg:flex fixed inset-y-0 left-0 w-[232px] flex-col bg-night px-4 py-6">

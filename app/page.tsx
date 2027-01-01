@@ -59,7 +59,7 @@ export default function Home() {
         </ol>
       </Section>
       {guides().length > 0 && <Section title="Read a guide"><Tiles items={guides().slice(0, 4).map(guideTile)} /></Section>}
-      <Section title="What people ask us first"><Tiles items={FIRST.map((i) => lessonTile(all.find((l) => l.item === i)!))} /><p className="mt-5"><Link href="/lessons/" className="font-bold text-accent underline-offset-4 hover:underline">All {all.length} questions</Link></p></Section>
+      <Section title="What people ask us first"><Tiles items={FIRST.map((i) => lessonTile(all.find((l) => l.item === i)!))} /><p className="mt-5"><Link href="/learn/" className="font-bold text-accent underline-offset-4 hover:underline">All {all.length} questions</Link></p></Section>
       <Section title="Watch for a minute"><Tiles tall items={SHOW.map((i) => videoTile(clips.find((v) => v.id === i)!))} /></Section>
       <Faq items={QA} />
       <WayIn title="You moved once. That was the hard part." text="Now learn the part nobody explained." />

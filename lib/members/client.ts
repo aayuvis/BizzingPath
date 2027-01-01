@@ -32,7 +32,7 @@ export function freeItem(lessons: Lessons): string | null {
 }
 
 /** Free for everyone, to the letter; anything not here, now or later, is for members. */
-const FREE = ["", "today", "path", "start", "check", "move", "library", "watch", "me", "notes", "join", "terms", "privacy", "delete", "guides", "lessons", "videos", "speak"];
+const FREE = ["", "today", "path", "start", "check", "move", "library", "watch", "me", "notes", "join", "terms", "privacy", "delete", "learn", "guides", "lessons", "videos", "speak"];
 export function isFree(path: string, lessons: Lessons): boolean {
   const [top, id] = path.split("/").filter(Boolean);
   if (top === "lesson" && id) {
