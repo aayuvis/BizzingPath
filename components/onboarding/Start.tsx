@@ -5,25 +5,28 @@ import { useEffect, useState } from "react";
 import { ArrowLeft, Check, Mic, TrendingUp } from "lucide-react";
 import { Brand } from "@/components/brand/Mark";
 import { PresenceMap, YourLevel, rungName } from "@/components/presence/PresenceMap";
+import { NextPicker } from "@/components/coach/NextPicker";
+import { inOrder, MAX_NEXT, type Next } from "@/lib/coach/next";
+import { dayNumber } from "@/lib/today";
 import { buttonClass } from "@/components/ui/Button";
 import { LENS_LABEL } from "@/lib/content/labels";
 import { LENSES, type Lens, type LessonPack } from "@/lib/content/schemas";
-import { atHome, goalLabel, GOALS, ISSUES, MAX_ISSUES, ROLES, TIMES, type GoalId, type IssueId, type RoleId, type TimeId } from "@/lib/onboarding/config";
+import { atHome, goalLabel, GOALS, ISSUES, MAX_ISSUES, ROLES, TIMES, type IssueId, type RoleId, type TimeId } from "@/lib/onboarding/config";
 import { scenesFor, type Scene } from "@/lib/onboarding/scenes";
 import { baseLevel, rungOf, type Answers, type StartLevel } from "@/lib/onboarding/placement";
 import { makeProfile, saveProfile } from "@/lib/profile";
 import { WHAT } from "@/lib/what";
-import { skipStart } from "@/lib/lesson/state";
+import { saveNext, skipStart } from "@/lib/lesson/state";
 import { fetchPath } from "@/lib/store";
 
-type Draft = { lens?: Lens; time?: TimeId; role?: RoleId; issues: IssueId[]; goal?: GoalId; scenarios: Record<string, boolean>; picks: Record<string, number> };
+type Draft = { lens?: Lens; time?: TimeId; role?: RoleId; issues: IssueId[]; next: Next[]; scenarios: Record<string, boolean>; picks: Record<string, number> };
 const STEPS = 8;
 
 /** Where you are today, in taps: five lists, three scenarios, then your map and plan. */
 export function Start() {
   const router = useRouter();
-  const [step, setStep] = useState(0);
-  const [d, setD] = useState<Draft>({ issues: [], scenarios: {}, picks: {} });
+  const [step, setStep] = useState(0), [today] = useState(() => dayNumber());
+  const [d, setD] = useState<Draft>({ issues: [], next: [], scenarios: {}, picks: {} });
   const [loaded, setLoaded] = useState<{ lens: Lens; path: LessonPack[] } | null>(null);
   const [failed, setFailed] = useState(false);
   const [level, setLevel] = useState<StartLevel | undefined>();
@@ -49,8 +52,8 @@ export function Start() {
   };
 
   if (step >= STEPS && path) {
-    const answers: Answers = { time: d.time!, role: d.role!, issues: d.issues, goal: d.goal!, scenarios: d.scenarios };
-    return <Reveal answers={answers} lens={d.lens!} path={path} level={level} setLevel={setLevel} onBack={() => setStep(STEPS - 1)} />;
+    const answers: Answers = { time: d.time!, role: d.role!, issues: d.issues, goal: (inOrder(d.next)[0]?.id ?? (atHome(d.time!) ? undefined : "land")), scenarios: d.scenarios };
+    return <Reveal answers={answers} next={d.next} lens={d.lens!} path={path} level={level} setLevel={setLevel} onBack={() => setStep(STEPS - 1)} />;
   }
 
   const scene = d.role ? scenesFor(d.role)[step - 5] : undefined;
@@ -68,7 +71,7 @@ export function Start() {
       </div>
       <div key={step} className="flex flex-1 flex-col">
         {step === 0 && <List first title="Which country’s work culture do you know best?" options={LENSES.map((l) => ({ id: l, label: LENS_LABEL[l] }))} value={d.lens} onPick={(lens) => { setFailed(false); go({ lens, time: undefined, issues: [], scenarios: {}, picks: {} }); }} />}
-        {step === 1 && <List title="How long have you worked in the US?" options={d.lens === "US" ? TIMES.filter((t) => t.id !== "none") : TIMES} value={d.time} onPick={(time) => go({ time, goal: undefined })} />}
+        {step === 1 && <List title="How long have you worked in the US?" options={d.lens === "US" ? TIMES.filter((t) => t.id !== "none") : TIMES} value={d.time} onPick={(time) => go({ time, next: [] })} />}
         {step === 2 && <List title="Your role today" options={ROLES} value={d.role} onPick={(role) => go({ role, scenarios: {}, picks: {} })} />}
         {step === 3 && (
           <>
@@ -93,7 +96,16 @@ export function Start() {
             </div>
           </>
         )}
-        {step === 4 && <List title="What do you want next?" options={GOALS.filter((g) => g.id !== "land" || !atHome(d.time!)).map((g) => ({ id: g.id, label: goalLabel(g, d.role!) }))} value={d.goal} onPick={(goal) => go({ goal })} />}
+        {step === 4 && (
+          <>
+            <h1 className="mb-2 text-[2.4rem] lg:text-[3rem]">What’s next for you at work?</h1>
+            <p className="tag mb-5" aria-live="polite">Pick up to {MAX_NEXT}, and by when</p>
+            <NextPicker today={today} value={d.next} onChange={(next) => setD((x) => ({ ...x, next }))} options={GOALS.filter((g) => g.id !== "land" || !atHome(d.time!)).map((g) => ({ id: g.id, label: goalLabel(g, d.role!) }))} />
+            <div className="sticky bottom-0 mt-auto bg-gradient-to-t from-bg via-bg to-transparent pb-2 pt-5">
+              <button type="button" onClick={() => go({})} className={buttonClass("primary", "w-full")}>{d.next.length ? "Continue" : "Nothing yet"}</button>
+            </div>
+          </>
+        )}
         {scene && (
           <Situation n={step - 4} scene={scene} picked={d.picks[scene.item]}
             onPick={(i) => setD((x) => ({ ...x, picks: { ...x.picks, [scene.item]: i }, scenarios: { ...x.scenarios, [scene.item]: i === scene.best } }))}
@@ -171,14 +183,14 @@ function Options<T extends string>({ options, value, onPick, two }: { two?: bool
   );
 }
 
-function Reveal({ answers, lens, path, level, setLevel, onBack }: { answers: Answers; lens: Lens; path: LessonPack[]; level?: StartLevel; setLevel: (l: StartLevel) => void; onBack: () => void }) {
+function Reveal({ answers, next, lens, path, level, setLevel, onBack }: { answers: Answers; next: Next[]; lens: Lens; path: LessonPack[]; level?: StartLevel; setLevel: (l: StartLevel) => void; onBack: () => void }) {
   const router = useRouter();
   const pr = makeProfile(answers, path.map((p) => p.itemId), level);
   const rung = rungOf(answers, pr.startLevel);
   const starts = ([0, 1, 2, 3, 4] as const).filter((l) => path.some((p) => p.level === `L${l}`));
   const base = baseLevel(path.map((p) => p.itemId), pr.startLevel);
   const first = pr.order.slice(0, 3).map((id) => path.find((p) => p.itemId === id)!);
-  const save = () => saveProfile(pr, lens, (item) => path.find((p) => p.itemId === item)?.id);
+  const save = () => { saveNext(next); saveProfile(pr, lens, (item) => path.find((p) => p.itemId === item)?.id); };
   return (
     <main className="mx-auto w-full max-w-[1040px] px-5 pb-8 pt-[env(safe-area-inset-top)] lg:px-10">
       <header className="flex h-16 items-center">

@@ -16,6 +16,7 @@ await Promise.all([["phone", { width: 390, height: 844 }, true], ["desktop", { w
   await shot("2-issues");
   await p.getByRole("button", { name: "Continue" }).click();
   await p.getByRole("button", { name: "Get promoted" }).click();
+  await p.getByRole("button", { name: "Continue" }).click();
   await p.getByText("Situation 1").waitFor();
   await shot("3-scenario");
   for (let i = 1; i <= 3; i++) { await p.getByText(`Situation ${i}`).waitFor(); await p.locator("main ul button").nth(i === 2 ? 1 : 0).click(); }

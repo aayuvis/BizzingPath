@@ -4,6 +4,7 @@
  * And data/library/titles.json: what a Library card says.
  * Run before every build (package.json "prebuild").
  */
+import { SITUATIONS } from "../lib/coach/guide";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { LENSES } from "../lib/content/schemas";
 import { guides, lessons, videos } from "../lib/free";
@@ -31,6 +32,7 @@ for (const l of lessons()) names[`read:${l.slug}`.slice(0, 48)] = l.q;
 for (const v of videos()) names[`read:${v.id}`] = v.title;
 for (const g of guides()) names[`read:${g.slug}`.slice(0, 48)] = g.q;
 writeFileSync("public/data/search.json", JSON.stringify(searchIndex()));
+for (const s of SITUATIONS) names[`ask:${s.at.replace("/", "-")}`] = s.pill;
 writeFileSync("public/data/names.json", JSON.stringify(names));
 writeFileSync("data/library/titles.json", `{\n${Object.entries(list).map(([k, v]) => `  ${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(",\n")}\n}\n`);
 console.log(`titles.json: ${Object.keys(list).length} in the Library`);

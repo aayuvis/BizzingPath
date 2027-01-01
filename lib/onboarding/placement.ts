@@ -6,7 +6,7 @@ export interface Answers {
   time: TimeId;
   role: RoleId;
   issues: IssueId[];
-  goal: GoalId;
+  goal?: GoalId;
   /** scenario item id → answered the way it is read here */
   scenarios: Record<string, boolean>;
 }

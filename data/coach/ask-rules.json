@@ -1,0 +1,15 @@
+{
+  "skip": ["the","an","and","of","to","in","for","on","is","it","at","as","be","by","with","that","this","are","was","were","am","my","me","we","you","your","our","or","so","do","does","did","has","have","had","can","could","would","should","will","how","what","when","if","from","about","his","her","she","he","their","them","its","im","ive","just","very","really","been","being","than","then","there","also","some","any","because","which","who","us","ll","ve","re"],
+  "same": [
+    ["\\b(1:1|one[- ]on[- ]one)s?\\b", "oneonone weekly manager"],
+    ["\\b(got|was|been|being|get|getting) (fired|let go)\\b", "laidoff layoffs unemployed"],
+    ["\\bthey (fired|let) me( go)?\\b", "laidoff layoffs unemployed"],
+    ["\\blaid off\\b", "layoffs unemployed"],
+    ["\\b(say|saying|said) no\\b", "refuse decline"],
+    ["\\b(to|must|should) fire\\b|\\bfiring\\b|\\blet (someone|somebody|an employee|him|her|them) go\\b", "terminate dismiss employee"],
+    ["\\bpassed (me )?over\\b", "overlooked promotion"],
+    ["\\bburn(ed|t|ing)? out\\b", "burnout exhausted"],
+    ["\\bsmall talk\\b", "chatting conversation"],
+    ["\\bspeak(ing)? up\\b", "speak assertive meeting"]
+  ]
+}

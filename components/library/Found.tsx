@@ -1,19 +1,13 @@
 "use client";
 /** What a search finds: this tab's own things first, then the other tab's, so nothing has to be searched for twice. */
-import { useEffect, useState } from "react";
-import { asset } from "@/lib/base";
 import type { Session } from "@/lib/library";
-import { search, type Index } from "@/lib/search";
+import { search } from "@/lib/search";
 import { Row } from "./bits";
+import { useIndex } from "./useIndex";
 import type { useLibrary } from "./useLibrary";
 
-let asked: Promise<Index> | undefined;
-/** Asked for once; if it fails (offline), titles are searched and the next search asks again. */
-const load = () => (asked ??= fetch(asset("/data/search.json")).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<Index>; }).catch((e) => { asked = undefined; throw e; }));
-
 export function Found({ text, at, l, onOpen }: { text: string; at: "/library" | "/watch"; l: NonNullable<ReturnType<typeof useLibrary>>; /** a video, on the Videos tab, opens in place */ onOpen?: (ref: string) => void }) {
-  const [index, setIndex] = useState<Index | null>();
-  useEffect(() => { let on = true; load().then((x) => on && setIndex(x), () => on && setIndex(null)); return () => { on = false; }; }, []);
+  const index = useIndex();
   if (index === undefined) return <p role="status" className="text-ink-muted">Searching</p>;
   const all = search(text, l.lens, index ?? undefined), videos = all.filter((s) => s.kind === "video"), courses = all.filter((s) => s.kind !== "video");
   const [own, other, name] = at === "/watch" ? [videos, courses, "In Courses"] : [courses, videos, "In Videos"];

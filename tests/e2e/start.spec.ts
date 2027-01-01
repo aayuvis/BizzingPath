@@ -20,6 +20,8 @@ test("a first visit finds the start by tap, and the plan answers what was picked
   await expect(page.getByRole("button", { name: "I was passed over" })).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("button", { name: "Continue" }).click();
   await page.getByRole("button", { name: "Get promoted" }).click();
+  await page.getByRole("group", { name: "Get promoted: by when?" }).getByRole("button", { name: "In 6 months" }).click();
+  await page.getByRole("button", { name: "Continue" }).click();
   for (let i = 1; i <= 3; i++) {
     await expect(page.getByText(`Situation ${i} of 3`)).toBeVisible();
     await page.locator("main ul button").first().click();
@@ -35,6 +37,8 @@ test("a first visit finds the start by tap, and the plan answers what was picked
   expect(pr.order).toHaveLength(56);
   expect(pr.order.indexOf("2.7")).toBeLessThan(8);
   expect(Object.values(pr.reasons)).toContain("“I was passed over”");
+  const next = await store(page, "bp_next"), today = await page.evaluate(() => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60_000) / 86_400_000));
+  expect(next).toEqual([{ id: "promoted", due: today + 182 }]);
   // Only the taps are kept: nothing about visas, age, religion, health or family (§9).
   expect(Object.keys(pr.answers).sort()).toEqual(["goal", "issues", "role", "scenarios", "time"]);
   // The next visit opens on Today, with the map.
@@ -51,7 +55,7 @@ test("the start works by keyboard, and another level can be chosen", async ({ pa
     await page.getByRole("button", { name, exact: true }).focus();
     await page.keyboard.press("Enter");
   };
-  for (const t of ["Germany", "Under 6 months", "Manager", "None of these", "Settle in fast"]) await press(t);
+  for (const t of ["Germany", "Under 6 months", "Manager", "None of these", "Settle in fast", "Continue"]) await press(t);
   for (let i = 1; i <= 3; i++) {
     await expect(page.getByText(`Situation ${i} of 3`)).toBeVisible();
     await page.locator("main ul button").first().focus();
@@ -105,6 +109,7 @@ test("someone who grew up here: the United States lessons, and nothing that assu
   await tap("Continue");
   await expect(page.getByRole("button", { name: "Settle in fast" })).toHaveCount(0);
   await tap("Get promoted");
+  await tap("Continue");
   for (let i = 0; i < 3; i++) {
     await expect(page.getByText(`Situation ${i + 1} of 3`)).toBeVisible();
     await page.locator("main ul li button").first().click();

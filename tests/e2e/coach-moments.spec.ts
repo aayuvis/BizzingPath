@@ -13,7 +13,8 @@ test("The raise, as a chat: you pick, they push back, the coach answers, and the
   await page.clock.setFixedTime(new Date("2027-01-05T09:00:00")); // a Tuesday
   await page.addInitScript(() => { localStorage.setItem("bp_skip", "1"); localStorage.setItem("bp_lens", "IN"); });
   await page.goto("/coach");
-  await tap(page, "With your boss");
+  await tap(page, "A hard talk is coming");
+  await tap(page, "My boss");
   await page.getByRole("link", { name: "Ask for a raise" }).click();
   const log = page.getByRole("log");
   await tap(page, "A strong year");
@@ -65,12 +66,16 @@ test("The raise, as a chat: you pick, they push back, the coach answers, and the
   expect(bad).toEqual([]);
 });
 
-test("Coach opens on the question; the job and the interview are its last two answers", async ({ page }) => {
+test("the job plan and the interview plan are two taps from Coach", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("bp_skip", "1"));
   await page.goto("/coach");
-  const picks = page.getByRole("group", { name: "Pick one" });
-  await expect(picks.locator(":scope > *")).toHaveCount(8);
-  expect(await picks.getByRole("link").evaluateAll((a) => a.map((x) => x.getAttribute("href")!.replace(/\/$/, "")))).toEqual(["/jobs", "/interview"]);
+  for (const [say, to] of [["Just starting", /\/jobs/], ["I have an interview", /\/interview/]] as const) {
+    await tap(page, "I’m looking for a job");
+    await tap(page, say);
+    const hrefs = await page.getByRole("region", { name: "For you" }).getByRole("link").evaluateAll((a) => a.map((x) => x.getAttribute("href")!));
+    expect(hrefs.some((h) => to.test(h)), hrefs.join()).toBe(true);
+    await tap(page, "Something else");
+  }
 });
 
 test("The six rooms open on every talk", async ({ page }) => {
@@ -78,6 +83,7 @@ test("The six rooms open on every talk", async ({ page }) => {
   await page.goto("/coach");
   const found: string[] = [];
   for (let i = 0; i < 6; i++) {
+    await tap(page, "A hard talk is coming");
     await page.getByRole("group", { name: "Pick one" }).getByRole("button").nth(i).click();
     await noSideways(page);
     found.push(...(await page.getByRole("main").locator("li a").evaluateAll((a) => a.map((x) => x.getAttribute("href")!.split("/")[3] || "interview"))));

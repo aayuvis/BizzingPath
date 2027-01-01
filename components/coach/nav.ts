@@ -1,2 +1,2 @@
 /** The Coach tab. */
-export const COACH = [["/coach", "Coming up"], ["/coach/rehearsals", "Rehearsals"], ["/coach/ready", "Get ready"]] as const;
+export const COACH = [["/coach", "Ask"], ["/coach/rehearsals", "Rehearsals"], ["/coach/ready", "Get ready"]] as const;

@@ -8,7 +8,7 @@ import { savePlan, usePlan } from "@/lib/lesson/state";
 import { drop, saveLater, whereIs } from "@/lib/plan";
 import { useLibrary } from "./useLibrary";
 
-const KIND = { program: "Program", lesson: "Lesson", video: "Video", step: "Guide" };
+const KIND = { program: "Program", lesson: "Lesson", video: "Video", step: "Guide", talk: "Practice talk" };
 export const meta = (s: Session) => [KIND[s.kind], s.min && `${s.min} min`].filter(Boolean).join(" · ");
 
 /** Save for later, on anything single: one tap on, one tap off. */

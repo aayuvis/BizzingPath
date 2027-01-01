@@ -4,7 +4,7 @@
  */
 import { SELLER, SUPPORT, TRIAL_DAYS } from "./plans";
 
-export const UPDATED = "December 29, 2026";
+export const UPDATED = "January 1, 2027";
 
 // CHECK: the company's state and postal address, and which state's law applies.
 export const TERMS = [
@@ -24,7 +24,7 @@ export const TERMS = [
 
 export const PRIVACY = [
   { h: "The short version", p: ["Your lessons, answers and notes stay on your device. We keep your email and your plan. We count visits and which lessons get used, without knowing whose. We email you about our own books and other things we make only if you say yes. We don’t sell anything about you, and there are no ads in the app."] },
-  { h: "On your device", p: ["Your progress, answers, saved phrases and anything you type into a tool are kept in your browser. We can’t see them. Erase them any time on the Me page.", "When you practise speaking, your recording stays on your device and is deleted when you move on.", ...(process.env.NEXT_PUBLIC_COACH_URL ? ["The rehearsal coach is different, and off until you turn it on: your recorded answer goes to our server and an AI service to be scored. We don’t keep it."] : [])] },
+  { h: "On your device", p: ["Your progress, answers, saved phrases and anything you type into a tool are kept in your browser. We can’t see them. Erase them any time on the Me page.", "That includes what you say is next for you at work, its date, and what you open in Coach: they decide what the coach shows you first. When you type to the coach, a small language model inside the app reads it on your device. The words are not kept and not sent.", "When you practise speaking, your recording stays on your device and is deleted when you move on.", ...(process.env.NEXT_PUBLIC_COACH_URL ? ["The rehearsal coach is different, and off until you turn it on: your recorded answer goes to our server and an AI service to be scored. We don’t keep it."] : [])] },
   { h: "What we keep, if you join", p: ["Your email, your plan, whether it is active, its dates, the day you agreed to renewal, whether you want news by email, and the ids Stripe gives your payments. That is all.", "To stop misuse we count sign-in tries for up to two days, and remember that a tester code was used. Both are kept as scrambled marks, not as your email or address."] },
   { h: "News by email", p: [`If you tick the box, we use your email to tell you about books, apps and other things made by ${SELLER}, the company behind Uprooters Club. We keep the day you said yes and the words you said yes to.`, `To stop, untick it on the Me page, use the link in any of those emails, or write to ${SUPPORT}. We never give or sell your email to another company for its own marketing, and we never use your lessons or answers to choose what to send.`] },
   { h: "Counting visits", p: ["We count how many visits we get, the country and kind of device they come from, the kind of site that sent them, and which pages, lessons and videos are opened and finished. We keep only totals for each day: “lesson 1.4 was finished 12 times”. No name, email, internet address or id is kept with them, so we can’t tell which visit was yours, and nothing you type or say is counted.", "To count a device once a day, your browser keeps one date. We use no cookies and no other company’s counter. If your browser sends “Do Not Track” or Global Privacy Control, we don’t count it at all."] },

@@ -39,15 +39,21 @@ export const ISSUES = [
   { id: "zones", label: "Late-night calls with my home country", items: ["1.11", "1.10"], lead: ["3.11", "3.9"] },
 ] as const;
 /** The ground rule closest to each situation or goal, for a path that has only the ground rules so far. */
-export const GROUND: Record<string, string> = { credit: "0.2", "passed-over": "0.1", ramble: "0.9", promoted: "0.1", lead: "0.2", pay: "0.10" };
+export const GROUND: Record<string, string> = { credit: "0.2", "passed-over": "0.1", ramble: "0.9", promoted: "0.1", lead: "0.2", pay: "0.10", change: "0.10", interview: "0.3", review: "0.10", stage: "0.6", english: "0.9" };
 export type IssueId = (typeof ISSUES)[number]["id"];
 export const MAX_ISSUES = 3;
 
+/** What is next at work, and nothing about life outside it: no family, health or visa questions (BUILD.md §9). Each can have a day (lib/coach/next.ts). */
 export const GOALS = [
   { id: "land", label: "Settle in fast", items: ["0.1", "0.5", "0.8"], lead: ["3.1", "3.7"] },
   { id: "promoted", label: "Get promoted", items: ["2.7", "2.2", "2.4"], lead: ["3.5", "4.2"] },
+  { id: "change", label: "Change jobs", items: ["2.9", "2.3", "2.6"], lead: ["4.5", "4.12"] },
+  { id: "pay", label: "Get a raise", items: ["2.5", "2.4"], lead: ["4.2"] },
+  { id: "interview", label: "A job interview", items: ["2.3", "1.1", "2.9"], lead: ["4.5", "4.2"] },
+  { id: "review", label: "My yearly review", items: ["2.4", "1.8", "2.7"], lead: ["3.5", "4.2"] },
+  { id: "stage", label: "A big presentation", items: ["1.5", "1.1", "2.1"], lead: ["4.1", "3.2"] },
   { id: "lead", label: "Lead a team", leadLabel: "Lead my team better", items: ["1.10", "1.3", "2.2"], lead: ["3.8", "3.9"] },
-  { id: "pay", label: "Negotiate pay", items: ["2.5", "2.4"], lead: ["4.2"] },
+  { id: "english", label: "Sound better in English", items: ["0.3", "1.1", "0.9"], lead: ["3.7", "3.1"] },
 ] as const;
 export const goalLabel = (g: (typeof GOALS)[number], role: RoleId): string => ("leadLabel" in g && role !== "ic" ? g.leadLabel : g.label);
 export type GoalId = (typeof GOALS)[number]["id"];

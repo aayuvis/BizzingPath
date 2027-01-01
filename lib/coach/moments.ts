@@ -1,4 +1,4 @@
-/** Coach, "Coming up": a hard talk on a real day. The words are in data/coach/moments.json. */
+/** Coach: a hard talk on a real day. The words are in data/coach/moments.json. */
 import { z } from "zod";
 import chat from "@/data/coach/chat.json";
 import raw from "@/data/coach/moments.json";

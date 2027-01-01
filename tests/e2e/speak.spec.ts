@@ -24,10 +24,10 @@ test("Speak: a sentence from home, fast talk, a number", async ({ page }) => {
 test("Coach: rehearsals folded by room, one opens its lesson; the old address still works", async ({ page }) => {
   await page.goto("/practice");
   await expect(page).toHaveURL(/\/coach\/?$/);
-  await expect(page.getByText("What’s coming up?")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "What do you need?" })).toBeVisible();
   await page.getByRole("navigation", { name: "Coach" }).getByRole("link", { name: "Rehearsals" }).click();
   await expect(page).toHaveURL(/\/coach\/rehearsals\/?$/);
-  await expect(page.getByText("What’s coming up?")).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "What do you need?" })).toHaveCount(0);
   await page.getByText("With your boss").click();
   await page.locator("details[open] a").first().click();
   await expect(page).toHaveURL(/\/lesson\/.*at=practice/);

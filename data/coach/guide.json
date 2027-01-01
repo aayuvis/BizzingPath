@@ -1,0 +1,811 @@
+{
+ "ask": "What do you need help with?",
+ "hint": "Say it in your own words",
+ "likely": "Most likely for you",
+ "any": "What do you need?",
+ "areas": "Or start with an area",
+ "all": "Show all {}",
+ "then": "Also in the app",
+ "found": "This is the closest I have:",
+ "more_": "Is it one of these?",
+ "closest": "Which one is closest?",
+ "none": "None of these",
+ "nothing": "I have nothing on that yet. Pick the closest one:",
+ "crisis": "If you’re thinking about hurting yourself, call or text 988 now. It’s free, and somebody answers day and night.",
+ "needs": [
+  {
+   "id": "talk",
+   "label": "A hard talk is coming",
+   "q": "Who is it with?",
+   "opts": [
+    {
+     "id": "boss",
+     "label": "My boss",
+     "group": "With your boss"
+    },
+    {
+     "id": "team",
+     "label": "My team or a coworker",
+     "group": "Your team and peers"
+    },
+    {
+     "id": "meeting",
+     "label": "A whole meeting",
+     "group": "In the room"
+    },
+    {
+     "id": "client",
+     "label": "A client, or someone new",
+     "group": "Clients and new people"
+    },
+    {
+     "id": "career",
+     "label": "Someone who decides about my job",
+     "group": "Your career"
+    },
+    {
+     "id": "hard",
+     "label": "It’s already gone bad",
+     "group": "When it gets hard"
+    }
+   ]
+  },
+  {
+   "id": "meetings",
+   "label": "I want to be heard in meetings",
+   "q": "What happens now?",
+   "opts": [
+    {
+     "id": "gap",
+     "label": "I can’t find a gap",
+     "line": "Nobody here will stop and ask you. One point, early, is enough.",
+     "refs": [
+      "t:speak",
+      "1.5",
+      "v:toon-interrupt"
+     ],
+     "pill": "Speak up in meetings",
+     "for": "i:speak-up k:voice w:say.a e:english l:away"
+    },
+    {
+     "id": "credit",
+     "label": "Somebody took my idea",
+     "line": "You can take it back in one sentence, and stay friendly.",
+     "refs": [
+      "t:credit",
+      "U6",
+      "v:credit-stolen-politely"
+     ],
+     "pill": "Get credit for my idea",
+     "for": "i:credit k:visibility w:first.a"
+    },
+    {
+     "id": "explain",
+     "label": "I lose people when I explain",
+     "line": "You’re giving them the story first. Give them the answer first.",
+     "refs": [
+      "1.1",
+      "v:answer-first",
+      "v:toon-slides"
+     ],
+     "pill": "Get to the point",
+     "for": "i:ramble k:clarity e:interview e:stage w:decide.a"
+    },
+    {
+     "id": "seniors",
+     "label": "I present to senior leaders",
+     "line": "They’ll cut in on slide two. Let’s be ready for it.",
+     "refs": [
+      "t:seniors",
+      "4.1",
+      "v:own-the-stage"
+     ],
+     "pill": "Present to leaders",
+     "for": "e:stage e:promoted k:voice r:lead"
+    },
+    {
+     "id": "freeze",
+     "label": "I freeze when they ask me something",
+     "line": "“I don’t know, you’ll have it by four” is a good answer.",
+     "refs": [
+      "t:dontknow",
+      "1.1",
+      "v:silence-after-questions"
+     ],
+     "pill": "Answer a hard question",
+     "for": "e:stage e:interview k:voice w:decide.a"
+    },
+    {
+     "id": "nodecision",
+     "label": "Nobody decides anything",
+     "line": "Walk in with the decision written down. Ask for that one thing.",
+     "refs": [
+      "t:nodecision",
+      "1.10",
+      "3.4"
+     ],
+     "pill": "Get a decision",
+     "for": "r:lead k:voice e:lead w:decide.b"
+    }
+   ]
+  },
+  {
+   "id": "grow",
+   "label": "I want a raise or a promotion",
+   "q": "Where are you with it?",
+   "opts": [
+    {
+     "id": "money",
+     "label": "I want more money",
+     "line": "Know your number before you sit down. Then say it, and stop.",
+     "refs": [
+      "t:raise",
+      "2.5",
+      "v:brag-file"
+     ],
+     "pill": "Ask for a raise",
+     "for": "e:pay e:review k:career"
+    },
+    {
+     "id": "title",
+     "label": "I want the next title",
+     "line": "They decide it in a room you’re not in. So we start with that room.",
+     "refs": [
+      "p:promoted",
+      "2.7",
+      "v:how-promotions-get-decided"
+     ],
+     "pill": "Get promoted",
+     "for": "e:promoted e:lead k:career"
+    },
+    {
+     "id": "passed",
+     "label": "They passed me over",
+     "line": "That hurts. Don’t talk to them today. Get ready first.",
+     "refs": [
+      "v:passed-over",
+      "t:notready",
+      "2.8"
+     ],
+     "pill": "They passed me over",
+     "for": "i:passed-over e:promoted k:career"
+    },
+    {
+     "id": "unseen",
+     "label": "Nobody sees my work",
+     "line": "Good work doesn’t speak. Somebody has to say it, and it can be you.",
+     "refs": [
+      "2.1",
+      "v:performance-image-exposure",
+      "v:brag-file"
+     ],
+     "pill": "Make my work visible",
+     "for": "e:promoted e:review i:credit k:visibility"
+    },
+    {
+     "id": "sponsor",
+     "label": "Nobody senior speaks for me",
+     "line": "A mentor talks to you. A sponsor talks about you. You need the second one.",
+     "refs": [
+      "t:backing",
+      "2.2",
+      "v:mentor-sponsor-coach"
+     ],
+     "pill": "Find a sponsor",
+     "for": "e:promoted e:change k:career i:passed-over"
+    },
+    {
+     "id": "review",
+     "label": "My review is coming",
+     "line": "Most of it is decided before you walk in. Send your side early.",
+     "refs": [
+      "t:review",
+      "v:self-review",
+      "2.4"
+     ],
+     "pill": "My review",
+     "for": "e:review e:pay e:promoted k:visibility"
+    }
+   ]
+  },
+  {
+   "id": "job",
+   "label": "I’m looking for a job",
+   "q": "How far are you?",
+   "opts": [
+    {
+     "id": "start",
+     "label": "Just starting",
+     "line": "Let’s go in order, so you don’t send a hundred applications into nowhere.",
+     "refs": [
+      "p:ready",
+      "jobs:search",
+      "jobs:profile"
+     ],
+     "pill": "Find a new job",
+     "for": "e:change k:career"
+    },
+    {
+     "id": "silence",
+     "label": "I apply and hear nothing",
+     "line": "The button alone won’t do it. Get a person inside.",
+     "refs": [
+      "jobs:person",
+      "jobs:apply",
+      "v:weak-ties"
+     ],
+     "pill": "No reply to applications",
+     "for": "e:change k:career"
+    },
+    {
+     "id": "interview",
+     "label": "I have an interview",
+     "line": "Read the ad first. It tells you what they’ll ask.",
+     "refs": [
+      "interview:ad",
+      "interview:stories",
+      "t:interview"
+     ],
+     "pill": "Job interview",
+     "for": "e:interview e:change"
+    },
+    {
+     "id": "offer",
+     "label": "I have an offer",
+     "line": "Say thank you. Don’t say yes yet.",
+     "refs": [
+      "t:offer",
+      "2.5",
+      "H10"
+     ],
+     "pill": "Negotiate an offer",
+     "for": "e:change e:interview e:pay k:career"
+    },
+    {
+     "id": "laidoff",
+     "label": "I was laid off",
+     "line": "I’m sorry. Before you sign anything, read this.",
+     "refs": [
+      "t:laidoff",
+      "H10",
+      "jobs:profile"
+     ],
+     "pill": "Laid off",
+     "for": "e:change"
+    },
+    {
+     "id": "leave",
+     "label": "I want to leave well",
+     "line": "You’ll meet these people again. Leave so they’re glad when you do.",
+     "refs": [
+      "t:resign",
+      "2.9",
+      "v:toon-goodbye"
+     ],
+     "pill": "Resign well",
+     "for": "e:change"
+    }
+   ]
+  },
+  {
+   "id": "lead",
+   "label": "I lead people",
+   "q": "What’s the hard part?",
+   "opts": [
+    {
+     "id": "feedback",
+     "label": "Giving hard feedback",
+     "line": "Sixty seconds. What you saw, what it did, what you want next time.",
+     "refs": [
+      "t:feedback",
+      "v:feedback-sixty-seconds",
+      "1.7"
+     ],
+     "pill": "Give hard feedback",
+     "for": "r:lead e:lead k:tone w:first.a i:blunt"
+    },
+    {
+     "id": "delegate",
+     "label": "I do too much myself",
+     "line": "Hand over the result, not the steps.",
+     "refs": [
+      "v:delegate-the-outcome",
+      "3.9",
+      "3.8"
+     ],
+     "pill": "Delegate",
+     "for": "r:lead e:lead k:ownership w:plan.b"
+    },
+    {
+     "id": "peers",
+     "label": "They used to be my peers",
+     "line": "Say it out loud once, in week one. Then it’s not in the room anymore.",
+     "refs": [
+      "t:peers",
+      "v:managing-a-former-peer",
+      "v:managing-someone-older"
+     ],
+     "pill": "Lead former peers",
+     "for": "e:lead e:promoted r:lead"
+    },
+    {
+     "id": "yesdate",
+     "label": "They say yes, and miss the date",
+     "line": "It may not have been a yes. Learn to hear the difference.",
+     "refs": [
+      "t:yesdate",
+      "v:ill-try",
+      "v:deadline-would-slip"
+     ],
+     "pill": "Missed deadlines",
+     "for": "r:lead i:zones k:ownership w:plan.b"
+    },
+    {
+     "id": "letgo",
+     "label": "I may have to let someone go",
+     "line": "Talk to HR before you say a word. Then read this.",
+     "refs": [
+      "H8",
+      "3.10",
+      "H9"
+     ],
+     "pill": "Let someone go",
+     "for": "r:lead"
+    },
+    {
+     "id": "better",
+     "label": "I want to be a better leader",
+     "line": "This is the long one. Two laws a week, twenty minutes each.",
+     "refs": [
+      "c:laws",
+      "3.1",
+      "v:one-on-one"
+     ],
+     "pill": "Be a better leader",
+     "for": "r:lead e:lead e:promoted"
+    }
+   ]
+  },
+  {
+   "id": "english",
+   "label": "I want to sound better in English",
+   "q": "Where does it get stuck?",
+   "opts": [
+    {
+     "id": "repeat",
+     "label": "They ask me to repeat",
+     "line": "Keep the accent. Fix the few sounds that cost you.",
+     "refs": [
+      "p:pronounce",
+      "M2",
+      "v:price-of-an-accent"
+     ],
+     "pill": "Be understood",
+     "for": "e:english l:away k:clarity"
+    },
+    {
+     "id": "sayings",
+     "label": "I don’t get the sayings",
+     "line": "Five minutes a day. What they say, what it means, what to say back.",
+     "refs": [
+      "p:fromhere",
+      "v:toon-baseball",
+      "v:toon-acronym"
+     ],
+     "pill": "American sayings",
+     "for": "e:english l:away t:new"
+    },
+    {
+     "id": "emails",
+     "label": "My emails land badly",
+     "line": "Shorter, and the ask in the first line.",
+     "refs": [
+      "0.9",
+      "1.9",
+      "v:toon-email"
+     ],
+     "pill": "Write better emails",
+     "for": "i:emails e:english k:clarity"
+    },
+    {
+     "id": "blunt",
+     "label": "They say I’m too blunt",
+     "line": "Stay honest about the work. Be softer with the person.",
+     "refs": [
+      "1.7",
+      "0.4",
+      "v:that-is-wrong"
+     ],
+     "pill": "Too blunt",
+     "for": "i:blunt w:say.b k:tone"
+    },
+    {
+     "id": "soft",
+     "label": "They say I’m too soft",
+     "line": "You said it. So politely that nobody heard it.",
+     "refs": [
+      "0.3",
+      "v:needs-more-presence",
+      "t:disagree"
+     ],
+     "pill": "Sound more confident",
+     "for": "i:yes w:say.a k:voice e:interview e:stage"
+    },
+    {
+     "id": "smalltalk",
+     "label": "Small talk is hard work",
+     "line": "You need two questions and one small thing about you. That’s all.",
+     "refs": [
+      "0.8",
+      "v:toon-monday",
+      "v:how-are-you"
+     ],
+     "pill": "Small talk",
+     "for": "i:small-talk t:new e:land e:english w:first.b k:tone l:away"
+    }
+   ]
+  },
+  {
+   "id": "culture",
+   "label": "I can’t read how it works here",
+   "q": "What’s the puzzle?",
+   "opts": [
+    {
+     "id": "feedback",
+     "label": "What did that feedback mean?",
+     "line": "“Maybe consider” is not a maybe.",
+     "refs": [
+      "t:greatjob",
+      "1.8",
+      "v:toon-sandwich"
+     ],
+     "pill": "What did they mean?",
+     "for": "i:feedback t:new e:review k:tone l:away"
+    },
+    {
+     "id": "decides",
+     "label": "Who really decides?",
+     "line": "Everybody uses first names. There’s still a boss.",
+     "refs": [
+      "0.5",
+      "v:toon-orgchart",
+      "v:meeting-after-meeting"
+     ],
+     "pill": "Who really decides?",
+     "for": "e:land t:new k:visibility l:away"
+    },
+    {
+     "id": "yes",
+     "label": "They heard yes. I meant maybe",
+     "line": "Here, “I’ll try” sounds like a yes.",
+     "refs": [
+      "0.3",
+      "v:ill-try",
+      "t:no"
+     ],
+     "pill": "My maybe became a yes",
+     "for": "i:yes w:say.a k:clarity l:away"
+    },
+    {
+     "id": "friends",
+     "label": "Friendly, but not my friends",
+     "line": "It isn’t you. Friendly comes first here, and friends take longer.",
+     "refs": [
+      "H3",
+      "v:toon-sometime",
+      "v:liking-gap"
+     ],
+     "pill": "Make friends here",
+     "for": "t:new i:small-talk l:away"
+    },
+    {
+     "id": "new",
+     "label": "I just started",
+     "line": "First thirty days: ask, listen, and one small thing done.",
+     "refs": [
+      "t:firstweek",
+      "v:first-ninety-days",
+      "0.1"
+     ],
+     "pill": "First weeks in a job",
+     "for": "e:land t:new"
+    },
+    {
+     "id": "wear",
+     "label": "What do I wear?",
+     "line": "Not sure? Dress like the person one level above you.",
+     "refs": [
+      "0.7",
+      "v:dress-sharp",
+      "v:toon-casual"
+     ],
+     "pill": "What to wear",
+     "for": "t:new e:interview e:land e:stage k:tone"
+    }
+   ]
+  },
+  {
+   "id": "trouble",
+   "label": "Something went wrong",
+   "q": "What happened?",
+   "opts": [
+    {
+     "id": "badnews",
+     "label": "I have to give bad news",
+     "line": "Today beats Friday. Say it first, then the plan.",
+     "refs": [
+      "t:badnews",
+      "1.3",
+      "4.3"
+     ],
+     "pill": "Give bad news",
+     "for": "k:ownership w:say.a"
+    },
+    {
+     "id": "warning",
+     "label": "I got a warning",
+     "line": "Stay calm in the room, and ask for it in writing.",
+     "refs": [
+      "t:warning",
+      "2.8",
+      "0.10"
+     ],
+     "pill": "I got a warning",
+     "for": "k:career"
+    },
+    {
+     "id": "unhappy",
+     "label": "Somebody senior isn’t happy",
+     "line": "Find out what they saw, before you explain anything.",
+     "refs": [
+      "t:secondhand",
+      "1.8",
+      "4.6"
+     ],
+     "pill": "A senior is unhappy",
+     "for": "i:feedback k:visibility"
+    },
+    {
+     "id": "remark",
+     "label": "A comment about where I’m from",
+     "line": "You’re allowed to say something. You’re allowed to wait a day, too.",
+     "refs": [
+      "t:remark",
+      "H6",
+      "H2"
+     ],
+     "pill": "A comment about my origin",
+     "for": "l:away"
+    },
+    {
+     "id": "tired",
+     "label": "I’m worn out",
+     "line": "You can’t win this by staying later.",
+     "refs": [
+      "v:maintain-stamina",
+      "t:latenight",
+      "v:leaving-at-five"
+     ],
+     "pill": "I’m worn out",
+     "for": "i:zones w:plan.b"
+    },
+    {
+     "id": "fight",
+     "label": "A fight with a coworker",
+     "line": "Get off the email. Ten minutes, face to face or by phone.",
+     "refs": [
+      "t:thread",
+      "1.4",
+      "v:why-they-push-back"
+     ],
+     "pill": "A fight with a coworker",
+     "for": "i:emails k:tone w:say.b"
+    }
+   ]
+  }
+ ],
+ "more": [
+  {
+   "id": "oneonone",
+   "label": "My 1:1 goes nowhere",
+   "pill": "A better 1:1",
+   "line": "It’s your meeting, not theirs. Bring one decision, and the rest follows.",
+   "refs": [
+    "t:oneonone",
+    "1.2",
+    "v:one-on-one"
+   ],
+   "for": "k:ownership e:promoted e:land"
+  },
+  {
+   "id": "no",
+   "label": "I have too much on my plate",
+   "pill": "Say no",
+   "line": "Don’t say no to the person. Ask which one comes off the list.",
+   "refs": [
+    "t:no",
+    "p:no",
+    "v:toon-cleanno"
+   ],
+   "for": "i:yes w:say.a w:first.a k:voice"
+  },
+  {
+   "id": "disagree",
+   "label": "I think my boss has it wrong",
+   "pill": "Disagree with my boss",
+   "line": "Disagree about the work, early, and with a second option.",
+   "refs": [
+    "t:disagree",
+    "1.4",
+    "v:correcting-a-senior"
+   ],
+   "for": "k:voice w:say.a l:away"
+  },
+  {
+   "id": "hearing",
+   "label": "The feedback hurt",
+   "pill": "Hear hard feedback",
+   "line": "Say thank you, write it down, and answer tomorrow.",
+   "refs": [
+    "t:hearing",
+    "1.8",
+    "2.8"
+   ],
+   "for": "i:feedback e:review k:tone w:say.b"
+  },
+  {
+   "id": "notes",
+   "label": "It’s always me who takes the notes",
+   "pill": "Always the note-taker",
+   "line": "Once is helping. Every time is a job nobody gave you.",
+   "refs": [
+    "t:notes",
+    "M4",
+    "U4"
+   ],
+   "for": "k:visibility"
+  },
+  {
+   "id": "peer",
+   "label": "A colleague isn’t delivering",
+   "pill": "A colleague won’t deliver",
+   "line": "One name, one date, in writing. Then it isn’t personal.",
+   "refs": [
+    "t:peer",
+    "0.2",
+    "v:toon-ownership"
+   ],
+   "for": "k:ownership w:first.b"
+  },
+  {
+   "id": "dinner",
+   "label": "I have dinner with a client",
+   "pill": "Client dinner",
+   "line": "Order last, talk about them first, and let work come by itself.",
+   "refs": [
+    "t:dinner",
+    "0.8",
+    "v:dinner-first"
+   ],
+   "for": "k:tone l:away"
+  },
+  {
+   "id": "angryclient",
+   "label": "A client is angry",
+   "pill": "An angry client",
+   "line": "Let them finish. Then one thing you’ll do, and by when.",
+   "refs": [
+    "t:angryclient",
+    "1.3",
+    "v:calmest-person"
+   ],
+   "for": "k:tone k:ownership"
+  },
+  {
+   "id": "latenight",
+   "label": "They write to me at night",
+   "pill": "Messages at night",
+   "line": "Say once when you answer. Then keep to it.",
+   "refs": [
+    "t:latenight",
+    "v:leaving-at-five",
+    "1.11"
+   ],
+   "for": "i:zones"
+  },
+  {
+   "id": "line",
+   "label": "Somebody crossed a line",
+   "pill": "Somebody crossed a line",
+   "line": "This one isn’t yours to carry alone. Write down what happened, and when.",
+   "refs": [
+    "H6",
+    "H2",
+    "0.10"
+   ],
+   "for": ""
+  },
+  {
+   "id": "visa",
+   "label": "My visa hangs on this job",
+   "pill": "Speak up on a visa",
+   "line": "Many people here are in the same place. You can still speak up.",
+   "refs": [
+    "H1",
+    "H2",
+    "0.10"
+   ],
+   "for": ""
+  },
+  {
+   "id": "kids",
+   "label": "No help with the children",
+   "pill": "Work and small children",
+   "line": "No grandmother down the street. So it has to be a plan.",
+   "refs": [
+    "M9",
+    "v:leaving-at-five"
+   ],
+   "for": ""
+  },
+  {
+   "id": "home",
+   "label": "My family back home needs me",
+   "pill": "The call from home",
+   "line": "Tell your boss early, and say what you need.",
+   "refs": [
+    "M10",
+    "v:money-home"
+   ],
+   "for": ""
+  },
+  {
+   "id": "zones",
+   "label": "My team is in another time zone",
+   "pill": "Work across time zones",
+   "line": "Somebody is always tired. Take turns, and write things down.",
+   "refs": [
+    "1.11",
+    "v:toon-timezone",
+    "3.11"
+   ],
+   "for": "i:zones"
+  },
+  {
+   "id": "replaced",
+   "label": "Will AI take my job?",
+   "pill": "Will AI take my job?",
+   "line": "It can do a part of it. Know which part.",
+   "refs": [
+    "W10",
+    "W6",
+    "p:ai"
+   ],
+   "for": "k:career"
+  },
+  {
+   "id": "ai",
+   "label": "I want to use AI at work",
+   "pill": "Use AI at work",
+   "line": "Use it in the open, and check every line.",
+   "refs": [
+    "1.12",
+    "W3",
+    "v:use-ai"
+   ],
+   "for": "k:ownership e:change"
+  },
+  {
+   "id": "network",
+   "label": "I don’t know enough people",
+   "pill": "Build my network",
+   "line": "Start with the people who nearly know you.",
+   "refs": [
+    "2.6",
+    "v:weak-ties",
+    "v:toon-network"
+   ],
+   "for": "e:change e:promoted k:career i:small-talk"
+  }
+ ]
+}

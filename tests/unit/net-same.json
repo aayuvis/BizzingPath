@@ -1,0 +1,307 @@
+{
+"my teammates never let me finish a sentence": [
+"s:meetings/gap",
+"s:grow/money",
+"s:culture/friends"
+],
+"i am invisible on zoom calls": [
+"s:meetings/gap",
+"s:culture/decides",
+"s:job/silence"
+],
+"a guy on my team pretends my analysis was his": [
+"s:meetings/credit",
+"t:peer",
+"s:trouble/remark"
+],
+"my stories have no point and folks zone out": [
+"s:english/smalltalk",
+"s:meetings/explain",
+"s:culture/new"
+],
+"i demo our product to the chief executive on friday": [
+"s:meetings/seniors",
+"s:trouble/unhappy",
+"s:grow/sponsor"
+],
+"a director grilled me and i had nothing": [
+"t:oneonone",
+"s:english/smalltalk",
+"s:trouble/unhappy"
+],
+"our weekly sync is a waste of time": [
+"t:oneonone",
+"s:meetings/nodecision",
+"1.11"
+],
+"my paycheck has not changed since 2024": [
+"s:grow/money",
+"s:trouble/remark",
+"s:grow/passed"
+],
+"rent is up and my wage is not": [
+"s:grow/money",
+"H1",
+"s:job/offer"
+],
+"i have been an analyst for six years": [
+"s:job/start",
+"s:grow/title",
+"s:grow/passed"
+],
+"my friend became vp and i did not": [
+"s:lead/peers",
+"s:trouble/unhappy",
+"s:grow/passed"
+],
+"no one appreciates what i contribute": [
+"s:grow/money",
+"s:grow/unseen",
+"t:notes"
+],
+"who can open doors for me": [
+"s:grow/sponsor",
+"s:job/start",
+"s:trouble/unhappy"
+],
+"i must fill out my self appraisal": [
+"s:grow/review",
+"s:trouble/badnews",
+"s:lead/feedback"
+],
+"i am bored and want a different employer": [
+"s:job/start",
+"s:job/interview",
+"s:job/offer"
+],
+"recruiters ghost me": [
+"s:job/silence",
+"H1",
+"s:grow/unseen"
+],
+"google wants to interview me": [
+"s:job/interview",
+"s:job/offer",
+"1.12"
+],
+"they proposed 120k and i wanted 140k": [
+"s:meetings/explain",
+"s:english/blunt",
+"t:notes"
+],
+"my department got cut and i am out": [
+"s:job/laidoff",
+"t:hearing",
+"s:meetings/credit"
+],
+"i found something better and have to tell my manager": [
+"t:disagree",
+"s:job/leave",
+"s:trouble/badnews"
+],
+"one of my reports writes sloppy code": [
+"s:lead/feedback",
+"1.12",
+"t:peer"
+],
+"i check every email my team sends": [
+"s:lead/delegate",
+"t:latenight",
+"s:english/emails"
+],
+"i supervise people older than my father": [
+"s:lead/peers",
+"s:lead/feedback",
+"s:lead/better"
+],
+"the developers promised friday and it is tuesday": [
+"s:lead/yesdate",
+"s:lead/peers",
+"s:lead/better"
+],
+"we need to remove a person from the team": [
+"s:lead/letgo",
+"s:job/leave",
+"s:lead/feedback"
+],
+"how can i inspire others": [
+"s:lead/better",
+"s:english/soft",
+"1.12"
+],
+"the waiter never understands my order": [
+"t:dinner",
+"s:culture/feedback",
+"t:notes"
+],
+"what is a home run in business": [
+"s:english/sayings",
+"t:dinner",
+"s:culture/wear"
+],
+"is dear sir okay in a letter": [
+"s:culture/yes",
+"s:english/emails",
+"s:trouble/warning"
+],
+"my colleagues find me brutal": [
+"s:english/blunt",
+"s:grow/money",
+"s:culture/friends"
+],
+"i sound like a child in negotiations": [
+"s:english/soft",
+"M9",
+"s:english/blunt"
+],
+"i hide in the kitchen because i have nothing to say": [
+"t:hearing",
+"s:meetings/freeze",
+"s:english/smalltalk"
+],
+"she called my report fascinating": [
+"s:culture/feedback",
+"s:culture/friends",
+"s:trouble/badnews"
+],
+"who is the actual decision maker": [
+"s:culture/decides",
+"s:meetings/nodecision",
+"s:trouble/badnews"
+],
+"i nodded and now they think i will do it": [
+"s:culture/yes",
+"s:english/blunt",
+"s:meetings/credit"
+],
+"saturdays are empty since i came to chicago": [
+"s:culture/friends",
+"s:meetings/freeze",
+"s:english/blunt"
+],
+"tomorrow i meet my new supervisor": [
+"s:culture/new",
+"s:trouble/warning",
+"s:lead/peers"
+],
+"are sneakers allowed": [
+"s:culture/wear",
+"1.12",
+"s:job/interview"
+],
+"i deleted the wrong database": [
+"s:trouble/badnews",
+"s:meetings/freeze",
+"t:peer"
+],
+"human resources sent me a strict letter": [
+"s:trouble/warning",
+"s:job/silence",
+"s:job/leave"
+],
+"the senior vp rolls his eyes at me": [
+"s:trouble/unhappy",
+"s:lead/peers",
+"s:grow/sponsor"
+],
+"they joke about indians in front of me": [
+"s:trouble/remark",
+"s:english/sayings",
+"s:job/laidoff"
+],
+"i fall asleep at my desk": [
+"s:trouble/tired",
+"t:no",
+"M9"
+],
+"me and the designer are not speaking": [
+"s:grow/passed",
+"s:lead/feedback",
+"s:english/repeat"
+],
+"my supervisor skips our weekly chat": [
+"t:oneonone",
+"s:english/smalltalk",
+"t:latenight"
+],
+"i am drowning in assignments": [
+"t:no",
+"s:lead/delegate",
+"s:lead/feedback"
+],
+"my manager's strategy makes no sense": [
+"t:disagree",
+"s:culture/decides",
+"s:culture/feedback"
+],
+"the comments on my work hurt": [
+"s:english/blunt",
+"t:hearing",
+"s:lead/feedback"
+],
+"why am i always the one booking the cake": [
+"t:notes",
+"s:meetings/nodecision",
+"t:no"
+],
+"the guy next to me does nothing all day": [
+"s:grow/passed",
+"s:culture/feedback",
+"s:grow/title"
+],
+"taking buyers out for steak": [
+"t:dinner",
+"s:job/start",
+"s:grow/money"
+],
+"the buyer is screaming about the invoice": [
+"t:angryclient",
+"t:dinner",
+"s:english/sayings"
+],
+"my phone buzzes with work at 1 am": [
+"t:latenight",
+"s:job/silence",
+"1.11"
+],
+"my manager put his hand on my leg": [
+"s:english/sayings",
+"s:trouble/warning",
+"t:hearing"
+],
+"will i lose my h1b": [
+"s:trouble/warning",
+"s:meetings/explain",
+"t:disagree"
+],
+"daycare closes at five": [
+"M9",
+"s:grow/review",
+"M10"
+],
+"my dad is in hospital in seoul": [
+"M10",
+"1.11",
+"s:culture/friends"
+],
+"calls with tokyo and london the same day": [
+"1.11",
+"t:latenight",
+"s:trouble/warning"
+],
+"machines will do my accounting job": [
+"W10",
+"2.6",
+"s:job/start"
+],
+"which chatbot helps with reports": [
+"s:lead/better",
+"s:lead/peers",
+"s:lead/feedback"
+],
+"i want to know more people in finance": [
+"2.6",
+"s:english/blunt",
+"s:grow/money"
+]
+}

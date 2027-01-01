@@ -34,7 +34,7 @@ export function forSkill(id: AxisId, order: readonly string[], open: readonly st
   return [...all.filter((r) => !done(r)), ...all.filter(done)];
 }
 
-export type Kind = "program" | "lesson" | "video" | "step";
+export type Kind = "program" | "lesson" | "video" | "step" | "talk";
 export const kindOf = (ref: string): Kind => (ref.startsWith("p:") ? "program" : ref.startsWith("v:") ? "video" : ref.includes(":") ? "step" : "lesson");
 export interface Session { ref: string; kind: Kind; title: string; img: string; min?: number; href: string }
 export function sessionOf(ref: string, lens: Lens): Session | null {
@@ -82,7 +82,7 @@ export function upNext(plan: Plan, done: (ref: string) => boolean): { ref: strin
 }
 
 const FOR_ISSUE: Record<string, string> = { "speak-up": "speak", credit: "speak", ramble: "speak", yes: "no", blunt: "no", "passed-over": "promoted" };
-const FOR_GOAL: Record<string, string> = { promoted: "promoted", pay: "promoted", lead: "calls" };
+const FOR_GOAL: Record<string, string> = { promoted: "promoted", pay: "promoted", lead: "calls", change: "ready", interview: "ready", review: "promoted", stage: "speak", english: "pronounce" };
 const FOR_SKILL: Partial<Record<AxisId, string>> = { voice: "speak", clarity: "speak", visibility: "promoted", career: "promoted", tone: "no" };
 /**
  * One program to begin with, and why, from what they told us: an interview, the situations they picked, their goal, their
