@@ -6,7 +6,7 @@ export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
   const g = guides();
   return [
-    ...["/", "/speak/", "/lessons/", "/videos/", ...(g.length ? ["/guides/"] : []), "/notes/", "/join/", "/start/", "/terms/", "/privacy/"].map((p) => ({ url: url(p) })),
+    ...["/", "/speak/", "/lessons/", "/videos/", ...(g.length ? ["/guides/"] : []), "/notes/", "/join/", "/start/", "/terms/", "/privacy/", "/delete/"].map((p) => ({ url: url(p) })),
     ...g.map((x) => ({ url: url(guidePath(x.slug)), lastModified: x.updated })),
     ...lessons().map((l) => ({ url: url(lessonPath(l.item)) })),
     ...videos().map((v) => ({ url: url(videoPath(v.id)), lastModified: v.date })),

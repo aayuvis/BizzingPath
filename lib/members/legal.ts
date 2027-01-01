@@ -35,3 +35,11 @@ export const PRIVACY = [
   { h: "Who this is for", p: ["Uprooters Club is for adults at work. It isn’t for anyone under 18."] },
   { h: "Changes", p: ["If we start keeping anything new, this page changes first, and we email members."] },
 ];
+
+/** A page of its own because Google Play asks for a web address where anyone can ask to be deleted, with or without the app. */
+export const DELETE = [
+  { h: "In the app or on the website", p: ["Open Me and go to Membership. Tap Delete my account, then confirm. It happens straight away. If you aren’t signed in, sign in first: we email you a code."] },
+  { h: "By email", p: [`Write to ${SUPPORT} from the address you joined with and say “Delete my Uprooters Club account”. We do it within 30 days and write back when it’s done.`] },
+  { h: "What is deleted", p: ["Your email, your plan and its dates, and your choice about news by email. Any payment stops and your membership closes the same day."] },
+  { h: "What is kept", p: ["Stripe, which takes our payments, keeps payment records for as long as tax and payment law requires. Your lessons and answers were only ever on your own device. Erase them on the Me page, or delete the app."] },
+];

@@ -38,7 +38,7 @@ export function Free({ ld, trail, children, wide }: { ld: Ld[]; trail?: [string,
       </main>
       <footer className="border-t border-line">
         <div className="mx-auto flex w-full max-w-[1100px] flex-wrap gap-x-6 gap-y-3 px-5 py-8 text-[0.9rem] text-ink-muted">
-          {[...rooms(), ["/notes/", "Founders’ notes"], ["/join/", "Join"], ["/terms/", "Terms"], ["/privacy/", "Privacy"]].map(([href, name]) => <Link key={href} href={href} className={link}>{name}</Link>)}
+          {[...rooms(), ["/notes/", "Founders’ notes"], ["/join/", "Join"], ["/terms/", "Terms"], ["/privacy/", "Privacy"], ["/delete/", "Delete your account"]].map(([href, name]) => <Link key={href} href={href} className={link}>{name}</Link>)}
           <a href={`mailto:${SUPPORT}`} className={link}>{SUPPORT}</a>
           <span className="w-full">Uprooters Club is made by {SELLER}. Pictures and voices are made with AI.</span>
         </div>
