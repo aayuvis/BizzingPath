@@ -58,6 +58,12 @@ export const lessons = cache((): FreeLesson[] => loadFramework().items.filter((i
 }));
 /** Every lesson someone can open has its page, and no other. */
 export const openItems = () => new Set(LENSES.flatMap((l) => loadPath(l)).map((p) => p.itemId));
+/** The same facts on every tile: free or not, how long, for whom. */
+const mins = (text: string) => Math.max(1, Math.ceil(text.split(/\s+/).length / 220));
+const TITLES = cache(() => read<Record<string, { min: number }>>("data/library/titles.json"));
+export const lessonTile = (l: FreeLesson) => ({ href: lessonPath(l.item), title: l.q, img: l.img, facts: { free: "Free to read", level: l.level, time: `${mins([l.a, ...l.phrases, ...l.countries.flatMap((c) => [c.title, c.text]), ...l.inside].join(" "))} min read`, after: `Practice it in the app, ${TITLES()[l.item].min} min` } });
+export const guideTile = (g: Guide) => ({ href: guidePath(g.slug), title: g.q, line: g.description, img: g.img, facts: { free: "Free to read", time: `${mins([g.answer, JSON.stringify(g.sections), ...g.faq.flatMap((f) => [f.q, f.a])].join(" "))} min read` } });
+export const videoTile = (v: FreeVideo) => ({ href: videoPath(v.id), title: v.title, line: v.line, img: v.img, facts: { free: "Free", level: { film: "Learn", real: "True story", funny: "Comedy" }[v.kind], time: v.dur < 90 ? `${Math.round(v.dur / 5) * 5} sec` : `${Math.round(v.dur / 60)} min` } });
 export const videosOf = (item: string) => videosFor(item, videos());
 
 const P = z.array(z.string().min(1));

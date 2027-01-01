@@ -69,3 +69,19 @@ test("the mouth moves with the coach, and holds any sound that is tapped", async
   await expect(page.getByText(/Tip behind the top teeth/)).toBeVisible();
   await expect(sounds.nth(1)).toHaveAttribute("aria-pressed", "true");
 });
+
+test("any business word or phrase can be found, heard and said", async ({ page }) => {
+  await page.goto("/accent");
+  await page.getByRole("button", { name: "Find a word or phrase" }).click();
+  const box = page.getByRole("textbox", { name: "Find a word" });
+  await expect(box).toBeFocused();
+  await box.fill("needle");
+  await expect(page.getByRole("status")).toHaveText("1 found");
+  await page.getByRole("list", { name: "Words" }).getByRole("button").click();
+  const say = page.getByRole("dialog", { name: "Say the word" });
+  await expect(say.getByRole("heading", { name: "move the needle" })).toBeVisible();
+  await expect(say.getByText("Make a real difference")).toBeVisible();
+  await say.getByRole("button", { name: "Close" }).click();
+  await box.fill("zzzz");
+  await expect(page.getByRole("status")).toContainText("Not here yet");
+});

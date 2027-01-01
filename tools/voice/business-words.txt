@@ -1,0 +1,723 @@
+# word | a line to say it in | what it means (only where it helps). Built into data/accent/library.json by tools/voice/library.py
+[Strategy]
+ambition|Our ambition is bigger than our budget.
+approach|Let's try a different approach.
+assumption|That assumption needs a test.
+benchmark|We need a benchmark first.|a number you compare yourself to
+breakthrough|This could be a breakthrough.
+clarity|The team wants clarity.
+collaboration|Good collaboration saves time.
+commitment|This is a three-year commitment.
+complexity|We have to cut the complexity.
+concept|I like the concept.
+constraint|Time is the real constraint.|what holds you back
+coordinate|Who will coordinate the launch?
+criteria|What are the criteria?
+critical|The next month is critical.
+differentiate|How do we differentiate?|stand apart from the others
+direction|We need a clear direction.
+disruption|Expect some disruption in spring.
+diversify|We should diversify next year.|not depend on one thing
+economy|The economy is slowing down.
+ecosystem|They built a whole ecosystem.
+effective|The simple plan was more effective.
+efficient|This way is more efficient.
+emerging|It's an emerging market.
+enterprise|We sell to enterprise customers.|very large companies
+evaluate|Let's evaluate both options.
+evidence|Show me the evidence.
+evolve|The plan will evolve.
+expansion|The expansion starts in Texas.
+feasible|Is that feasible by June?|possible in real life
+flexibility|We need some flexibility here.
+framework|Here's a simple framework.
+fundamental|It's a fundamental change.
+headwind|Higher rates are a headwind.|something slowing you down
+tailwind|Low fuel prices are a tailwind.|something helping you along
+impact|What's the impact on sales?
+implement|We implement it in May.
+implication|What's the implication for us?
+incremental|The gains are incremental.|small, step by step
+industry|The whole industry is changing.
+insight|That's a useful insight.
+integrate|We have to integrate two teams.
+intention|What's the intention behind it?
+landscape|The landscape has changed.|who is out there, and doing what
+long-term|We need a long*-term plan.
+maximize|We want to maximize reach.
+methodology|Explain the methodology.
+mission|Our mission fits in one line.
+objectives|We missed two objectives.
+obstacle|The main obstacle is time.
+optimize|Let's optimize the process.
+organization|It's a large organization.
+outcome|Focus on the outcome.
+paradigm|It's a new paradigm.|a whole way of thinking
+pipeline|The pipeline looks healthy.|deals or work on the way
+pivot|We had to pivot fast.|change direction
+portfolio|We cut the portfolio in half.
+potential|This market has potential.
+principle|I agree in principle.
+prioritize|Help me prioritize these.
+process|Trust the process.
+progress|We made real progress.
+project|The project is on track.
+purpose|What's the purpose of this?
+rationale|Walk me through the rationale.|the reason behind it
+resilience|The team showed resilience.
+resource|We're short one resource.
+saturated|That market is saturated.|full, with no room left
+scalable|Is the model scalable?|able to grow without breaking
+scope|That's out of scope.|what the work includes
+segment|Which segment grows fastest?
+short-term|It's a short*-term fix.
+significant|That's a significant change.
+strategic|This is a strategic hire.
+synergy|Where's the synergy?|two things worth more together
+tactical|That's a tactical question.
+target|We hit the target.
+timeline|The timeline is tight.
+trajectory|I like the trajectory.|the line it's moving along
+transparency|We owe them transparency.
+trend|The trend is clear.
+viable|Is it commercially viable?|able to work and last
+ubiquitous|The app is ubiquitous now.|everywhere
+moat|Our data is the moat.|what keeps rivals out
+inertia|Inertia is our biggest rival.|the pull to stay the same
+bandwidth|I don't have the bandwidth.|time and energy to take it on
+cadence|What's the meeting cadence?|how often something happens
+catalyst|The new law was a catalyst.|what makes change start
+contingency|What's the contingency plan?|in case it goes wrong
+granular|Let's get more granular.|into the small details
+holistic|Take a holistic view.|the whole picture
+nascent|The market is still nascent.|just beginning
+niche|We own a small niche.|a small, special market
+pragmatic|Let's be pragmatic.|what works, not what's perfect
+robust|We need a robust plan.|strong enough to take a hit
+roadblock|Tell me about any roadblock.
+turnaround|It was a two-year turnaround.
+white space|There's white* space in Canada.|a market nobody serves yet
+[Meetings]
+adjourn|Let's adjourn until Monday.|end the meeting
+announce|We announce it on Friday.
+approval|I need your approval.
+approve|Who can approve this?
+articulate|Can you articulate the risk?|say it clearly
+attendee|Every attendee gets the notes.
+brainstorm|Let's brainstorm for ten minutes.
+briefing|The briefing starts at nine.
+confirm|Please confirm by Friday.
+confidential|Please keep this confidential.
+context|Let me give you some context.
+convene|We'll convene after lunch.|come together
+correct|Is that correct?
+debrief|Let's debrief after the call.|talk about how it went
+delegate|Delegate the small things.
+discussion|Good discussion today.
+distribute|I'll distribute the notes.
+document|I'll share the document.
+elaborate|Could you elaborate on that?|say more
+facilitate|Who can facilitate?|run the meeting
+handout|There's a handout by the door.
+highlight|Let me highlight one point.
+icebreaker|We start with an icebreaker.|a light question to open
+interrupt|Sorry to interrupt.
+invitation|Did you get the invitation?
+itinerary|I'll send the itinerary.|the plan for a trip
+logistics|Who handles the logistics?
+minutes|Who's taking minutes?|written notes of a meeting
+moderator|The moderator took questions.
+objection|Any objection?
+opinion|What's your opinion?
+participant|Every participant has a mic.
+preliminary|These numbers are preliminary.|early, and may change
+prepare|Let's prepare together.
+present|I present on Tuesday.
+proceed|Shall we proceed?
+recap|Quick recap before we go.|the short version, again
+reconvene|We'll reconvene at two.|meet again after a break
+remote|Half the team is remote.
+reschedule|Can we reschedule?
+resolution|We need a resolution today.
+respond|I'll respond tonight.
+slide|Go back one slide.
+suggestion|Can I make a suggestion?
+summarize|Let me summarize.
+tentative|The date is tentative.|not fixed yet
+topic|That's a good topic for Monday.
+unanimous|The vote was unanimous.|everyone agreed
+workshop|The workshop runs all day.
+whiteboard|Draw it on the whiteboard.
+webinar|I'm joining a webinar.
+breakout|We split into breakout rooms.
+quorum|We don't have a quorum.|enough people to decide
+succinct|Keep it succinct.|short and clear
+verbatim|That's her quote, verbatim.|word for word
+caveat|One caveat before we start.|a warning that goes with a yes
+[Numbers and money]
+accounting|Ask accounting first.
+accrual|The accrual was too low.|a cost counted before it's paid
+allocate|We allocate funds in March.
+amortize|We amortize it over five years.|spread a cost over time
+annual|The annual report is out.
+appreciation|The appreciation was eight percent.
+asset|The brand is our biggest asset.
+balance|What's the balance?
+bankruptcy|They filed for bankruptcy.
+baseline|Last year is our baseline.|the starting number
+bonus|The bonus pays in February.
+bookkeeping|Her bookkeeping is perfect.
+cash|Cash is tight this month.
+collateral|The bank wants collateral.|something you could lose if you don't pay
+cost|What does it cost?
+credit|They gave us credit.
+currency|The currency moved against us.
+deduct|You can deduct the travel.
+deduction|That's a fair deduction.
+deficit|We closed the deficit.
+depreciation|That's before depreciation.|an asset losing value over time
+dividend|They raised the dividend.|profit paid to owners
+equity|The offer includes equity.|a share of the company
+exceed|We may exceed the budget.
+financial|The financial review is Monday.
+fraction|It costs a fraction of that.
+funding|The funding came through.
+gross|That's gross, not net.
+income|Net income went up.
+increase|We saw a small increase.
+inflation|Inflation is eating our margin.
+interest|Interest rates went up.
+investment|It's a smart investment.
+investor|The investor call is at ten.
+liability|That's a serious liability.
+liquidity|We have enough liquidity.|cash you can use now
+loss|We took a small loss.
+mortgage|The mortgage is due.
+net|What's the net number?
+overhead|Overhead is too high.|costs you pay no matter what
+ownership|She took ownership of it.
+payable|The invoice is payable now.
+payment|The payment is late.
+payroll|Payroll runs on Thursday.|paying everyone their wages
+percentage|What percentage is that?
+price|The price is final.
+profit|Profit is up again.
+profitability|We track profitability by store.
+projection|The projection looks high.
+quarterly|We have a quarterly review.
+quota|She beat her quota.|the amount you must sell
+ratio|The ratio is two to one.
+receivable|Each receivable is tracked.|money customers owe you
+reconcile|We reconcile every month.|make two sets of numbers agree
+reduction|We need a cost reduction.
+refund|They want a refund.
+reimburse|We reimburse your travel.|pay you back
+reserve|We keep a cash reserve.
+return|The return was nine percent.
+run rate|The run* rate is ten million.|this month's pace, for a year
+solvent|The company is solvent.|able to pay what it owes
+spreadsheet|The spreadsheet is wrong.
+statistics|The statistics tell a story.
+subsidy|The subsidy ends in June.|money that helps pay for something
+surplus|We ended with a surplus.|more than you need
+tax|That's before tax.
+threshold|We crossed the threshold.|the line where something starts
+transaction|The transaction went through.
+treasury|Treasury needs to sign.
+valuation|The valuation was too high.
+variance|Explain the variance.|the gap between plan and actual
+volatile|Prices are volatile.|going up and down fast
+volume|Volume is down in March.
+wage|The wage went up in June.
+write-off|That was a write*-off.|a loss you accept and move on
+yield|The yield is improving.
+quadruple|We want to quadruple output.|four times as much
+fiduciary|I have a fiduciary duty.|you must act in someone else's interest
+[Tech and data]
+access|I lost my access.
+analytics|Analytics can answer that.
+application|The application crashed.
+artificial|It uses artificial intelligence.
+automation|Automation saved us a week.
+backlog|The backlog is growing.|work waiting to be done
+backup|Do we have a backup?
+browser|Try another browser.
+compatible|Is it compatible with ours?
+component|One component failed.
+computer|My computer froze.
+configure|Can you configure it for me?
+connectivity|We lost connectivity.
+dashboard|It's on the dashboard.
+debug|Let's debug it together.|find what's broken, and fix it
+default|Keep the default setting.
+deploy|We deploy on Tuesdays.|put it live
+deployment|The deployment went well.
+device|Use your own device.
+digital|We need a digital plan.
+documentation|Read the documentation.
+download|Download the file first.
+encrypt|We encrypt everything.|lock data so others can't read it
+encryption|Encryption is on.
+feature|That feature ships in May.
+firewall|The firewall blocked it.
+functionality|The functionality is limited.
+glitch|It's just a glitch.|a small, short problem
+integration|The integration took a month.
+iteration|This is the third iteration.|one more version
+latency|Latency is the problem.|the delay before something answers
+legacy|It's a legacy system.|old, and still in use
+maintenance|The site is down for maintenance.
+metadata|Check the metadata.
+metric|Which metric matters most?
+migrate|We migrate this weekend.|move to a new system
+migration|The migration is done.
+module|Each module works alone.
+network|The network is slow.
+outage|The outage lasted an hour.|when a system is down
+password|Change your password.
+patch|We released a patch.|a quick fix
+platform|It runs on one platform.
+privacy|Privacy comes first.
+processor|The processor is fast.
+programming|She teaches programming.
+protocol|Follow the protocol.
+redundancy|We built in redundancy.|a spare, in case one fails
+reliable|The old system was reliable.
+repository|The code is in the repository.
+requirement|That's a hard requirement.
+scalability|Scalability is the issue.
+script|The script runs at night.
+simulation|We ran a simulation.
+source|What's the source?
+specification|Send me the specification.
+storage|We're out of storage.
+synchronize|Synchronize your files.
+template|Use the template.
+terminal|Open the terminal.
+troubleshoot|Let me troubleshoot it.
+upgrade|The upgrade is free.
+upload|Upload it here.
+usability|Usability got better.|how easy it is to use
+user|Every user sees it.
+validate|We need to validate the data.
+visualization|That's a clear visualization.
+workflow|It fits our workflow.
+wireframe|Show me the wireframe.|a rough drawing of a screen
+agnostic|The tool is device agnostic.|works with any of them
+anomaly|The system flagged an anomaly.|something that doesn't fit the pattern
+heuristic|It's only a heuristic.|a good rule of thumb
+[People]
+absence|We covered her absence.
+accomplish|What did you accomplish?
+accomplishment|That's a real accomplishment.
+achievement|Write down each achievement.
+acknowledge|Acknowledge it and move on.
+adaptable|Be adaptable.
+advocate|I'll advocate for you.|speak up for someone
+aptitude|He has an aptitude for numbers.|a natural ability
+assertive|Be assertive, not loud.
+assistant|Her assistant booked it.
+attitude|Attitude matters here.
+authority|Do you have the authority?
+autonomy|She gives us autonomy.|freedom to decide for yourself
+background|Tell me about your background.
+benefits|The benefits start on day one.
+capable|He's more than capable.
+charisma|She has quiet charisma.
+coaching|Coaching changed my year.
+compassion|Lead with compassion.
+competence|Nobody doubts her competence.
+compliment|Take the compliment.
+conflict|They avoid conflict.
+consultant|We hired a consultant.
+contractor|He's a contractor.
+contribution|Thanks for your contribution.
+coworker|My coworker covered for me.
+credentials|Her credentials are strong.|proof that you're qualified
+credibility|It costs you credibility.
+department|Which department are you in?
+dependable|She's the most dependable person here.
+develop|We develop our own people.
+diligent|He's diligent and quiet.|careful and hardworking
+diversity|Diversity helped the team.
+eligible|Are you eligible for the bonus?
+empathy|Show some empathy.
+empower|Empower the team.|give people the power to act
+encourage|I encourage you to apply.
+engagement|Engagement went up.
+enthusiasm|I love the enthusiasm.
+evaluation|My evaluation is next week.
+expertise|We need your expertise.
+freelancer|We use a freelancer.
+furlough|They got a two-week furlough.|time off without pay
+headcount|Headcount is frozen.|how many people you employ
+hire|We hire in January.
+human resources|Talk to human re*sources.
+humble|She's humble about it.
+inclusive|Keep the meeting inclusive.
+incentive|What's the incentive?
+individual|It's an individual decision.
+influence|She has real influence.
+initiate|Who will initiate the talk?
+inspire|The story will inspire people.
+integrity|Integrity is the whole job.
+intern|Our intern found the bug.
+introvert|I'm an introvert.
+layoff|There was a layoff last year.
+loyalty|Loyalty goes both ways.
+maternity|She's on maternity leave.
+mediator|We need a mediator.|a neutral person who helps two sides agree
+merit|It's based on merit.
+micromanage|Please don't micromanage.|control every small step
+morale|Morale is low.|how the team feels
+motivate|What does motivate you?
+motivation|My motivation is simple.
+negotiable|The start date is negotiable.
+nepotism|They were accused of nepotism.|giving jobs to family
+onboarding|Onboarding takes two weeks.|the first weeks of a new job
+orientation|Orientation is on Monday.
+overtime|He worked overtime.
+passionate|She's passionate about design.
+patience|Thanks for your patience.
+peer|Ask a peer to read it.
+pension|They still offer a pension.
+probation|Probation lasts ninety days.|a trial period in a new job
+productive|I'm most productive early.
+productivity|Productivity went up.
+qualification|What qualification do you need?
+qualified|You're more than qualified.
+recruit|We recruit on campus.
+recruiter|A recruiter called me.
+reference|Can you be my reference?
+reorganization|The reorganization is over.
+reputation|Protect your reputation.
+resign|He decided to resign.
+resignation|Her resignation surprised us.
+retention|Retention is our problem.|keeping the people you have
+retire|He'll retire in June.
+retirement|Save for retirement.
+role|It's a new role.
+seniority|Seniority doesn't matter here.
+severance|The severance was fair.|money you get when a job ends
+skill|That's a useful skill.
+specialist|We need a specialist.
+staff|The staff meeting is at nine.
+succession|Who's in the succession plan?
+talent|We lost good talent.
+teamwork|That was great teamwork.
+tenure|My tenure was six years.|how long you've held a job
+termination|Termination needs a reason.
+training|The training is online.
+turnover|Turnover is high.|how often people leave
+underperform|Why did we underperform?
+workload|My workload doubled.
+workplace|It's a calm workplace.
+meritocracy|They call it a meritocracy.|where the best work wins
+sabbatical|She's on a sabbatical.|a long break from work
+protégé|He was her protégé.|someone a senior person teaches
+tactful|That was a tactful answer.|honest without hurting
+candid|Can I be candid?|honest and direct
+amicable|The split was amicable.|friendly
+[Selling]
+acquire|We acquire customers online.
+advertise|We advertise on radio.
+advertising|Advertising is expensive.
+affordable|Keep it affordable.
+bargain|It was a bargain.
+bid|Our bid was the lowest.
+broker|The broker takes two percent.
+buyer|The buyer said yes.
+catalog|It's in the catalog.
+channel|Which channel sells most?
+churn|Churn is down.|customers leaving
+commission|He earns commission.|pay for each sale
+commodity|Don't become a commodity.|something people buy only on price
+competition|The competition is fierce.
+complaint|We got one complaint.
+consumer|The consumer decides.
+conversion|Conversion doubled.|visitors who become buyers
+deal|The deal closed on Friday.
+dealer|The dealer wants a discount.
+demand|Demand is strong.
+demographic|Who's the demographic?|the kind of people you sell to
+demonstration|Book a demonstration.
+endorsement|We got an endorsement.|public support from someone trusted
+exclusive|It's an exclusive offer.
+flagship|It's our flagship product.|the best-known one
+franchise|They run a franchise.
+impression|First impression matters.
+lead|That's a warm lead.|someone who may buy
+loyal|They're loyal customers.
+market|The market is ready.
+marketing|Marketing wrote the headline.
+merchandise|The merchandise arrived.
+monopoly|They had a monopoly.
+newsletter|The newsletter goes out today.
+offer|They made an offer.
+order|The order shipped.
+packaging|The packaging looks cheap.
+persuade|You can't persuade everyone.
+persuasive|It's a persuasive story.
+pitch|Nice pitch.
+positioning|The positioning is off.|the place you hold in a buyer's mind
+promote|We promote it in spring.
+publicity|The publicity helped.
+quote|Can you send me a quote?
+rebate|There's a ten percent rebate.|money back after you buy
+renewal|The renewal is in May.
+representative|Ask your representative.
+reseller|They're a reseller.
+sample|Send them a sample.
+satisfaction|Satisfaction is up.
+seller|We're the top seller.
+showroom|Visit the showroom.
+slogan|The slogan stuck.
+sponsor|We need a sponsor.
+storefront|The storefront looks great.
+subscriber|Every subscriber gets it.
+subscription|The subscription renews monthly.
+testimonial|Ask for a testimonial.|a happy customer's words
+traffic|Traffic is up.
+upsell|Don't upsell on day one.|offer something more expensive
+wholesale|We buy wholesale.
+counteroffer|They made a counteroffer.|an answer with different terms
+lucrative|It's a lucrative market.|it makes a lot of money
+[Operations]
+assembly|Assembly takes an hour.
+bottleneck|Shipping is the bottleneck.|the slowest step, which slows everything
+capacity|We're at capacity.
+cargo|The cargo is stuck.
+certification|Certification takes six weeks.
+checklist|Use the checklist.
+compliance|Compliance has to sign.|following the rules
+construction|Construction starts in May.
+consumption|Consumption went down.
+defect|We found a defect.
+dispatch|Dispatch has the address.
+downtime|Downtime costs us money.|when nothing runs
+durable|It has to be durable.
+efficiency|Efficiency is up five percent.
+equipment|The equipment is old.
+facility|The facility is in Ohio.
+factory|I visited the factory.
+fleet|The fleet has forty trucks.
+freight|Freight is expensive.|goods being moved
+fulfillment|Fulfillment is our weak spot.|getting orders to customers
+handoff|The handoff was messy.|passing work to someone else
+hazard|That cable is a hazard.
+improvement|I see an improvement.
+inspection|The inspection is tomorrow.
+inspector|The inspector found nothing.
+installation|Installation is included.
+lead time|The lead* time is six weeks.|the wait between order and delivery
+manual|It's in the manual.
+manufacture|We manufacture in Mexico.
+manufacturer|Call the manufacturer.
+manufacturing|Manufacturing is running late.
+material|The material costs more now.
+operate|We operate in nine states.
+operation|It's a small operation.
+operations|Operations will handle it.
+outsource|We outsource the packing.|pay another company to do it
+pallet|Put it on a pallet.
+procedure|Follow the procedure.
+procurement|Procurement wants three quotes.|the team that buys
+production|Production starts Monday.
+recall|They had to recall it.
+rework|We can't afford the rework.
+safety|Safety comes first.
+shipment|The shipment is late.
+shipping|Shipping is free.
+shortage|There's a shortage of parts.
+standard|That's the standard.
+standardize|We should standardize this.
+supply|Supply is tight.
+throughput|Throughput is up.|how much gets through in a day
+transport|Transport adds two days.
+utilization|Utilization is at eighty percent.|how much of it is in use
+warehouse|It's in the warehouse.
+waste|That's a lot of waste.
+turnkey|It's a turnkey system.|ready to use on day one
+ergonomic|Get an ergonomic chair.|shaped to be easy on the body
+[Legal and risk]
+agreement|We signed the agreement.
+amendment|Send the amendment.|a change to a contract
+arbitration|It went to arbitration.|a private judge, not a court
+attorney|Ask the attorney.
+authorize|Who can authorize this?
+breach|That's a breach of contract.|breaking a rule or a deal
+clause|Read the last clause.
+confidentiality|We signed for confidentiality.
+copyright|Who owns the copyright?
+counsel|Counsel has to review it.|the company's lawyer
+deposition|The deposition is Thursday.|answers given under oath
+disclaimer|Add a disclaimer.
+disclose|You must disclose that.
+disclosure|The disclosure was late.
+discrimination|The law bans discrimination.
+dispute|We settled the dispute.
+enforce|They don't enforce it.
+ethical|Is it ethical?
+ethics|We take ethics training.
+exposure|What's our exposure?|how much you could lose
+fraud|They found fraud.
+harassment|Report any harassment.
+indemnity|The indemnity is standard.|a promise to cover someone's loss
+infringement|It's a patent infringement.|using what someone else owns
+insurance|Insurance covers it.
+jurisdiction|Which jurisdiction applies?|whose law counts
+lawsuit|The lawsuit was dropped.
+lawyer|Call our lawyer.
+lease|The lease ends in May.
+legal|Run it by legal.
+legislation|The legislation passed.
+liable|Who's liable?|responsible in law
+license|The license expired.
+litigation|We want to avoid litigation.|fighting in court
+mandatory|The training is mandatory.
+mitigate|How do we mitigate that?|make a risk smaller
+negligence|It was plain negligence.|not taking care
+obligation|There's no obligation.
+patent|The patent is ours.
+penalty|There's a late penalty.
+permit|We need a permit.
+policy|That's company policy.
+precaution|It's only a precaution.
+precedent|It sets a precedent.|an example others will follow
+regulation|The regulation changed.
+settlement|They reached a settlement.
+signature|I need your signature.
+statute|The statute is clear.|a written law
+subpoena|They got a subpoena.|an order to appear or hand over papers
+trademark|Check the trademark.
+uncertainty|There's too much uncertainty.
+violation|That's a violation.
+void|The contract is void.
+waiver|Please sign the waiver.|giving up a right
+whistleblower|The law protects a whistleblower.|someone who reports wrongdoing inside
+due diligence|We finished due dil*igence.|checking everything before you buy
+[Writing and email]
+abbreviation|Spell out the abbreviation.
+apologize|I apologize for the delay.
+apology|She sent an apology.
+appendix|It's in the appendix.
+attached|The file is attached.
+attachment|I forgot the attachment.
+bullet|Keep each bullet short.
+concise|Be concise.|short, with nothing missing
+correspondence|Keep all correspondence.
+draft|Here's a rough draft.
+edit|I have one small edit.
+forward|I'll forward it to you.
+grammar|The grammar is fine.
+headline|The headline does the work.
+inquiry|Thanks for your inquiry.
+memo|Did you read the memo?
+paragraph|Cut the last paragraph.
+proofread|Can you proofread this?|check for small mistakes
+recipient|Check the recipient.
+reply|Please don't reply all.
+request|I have a request.
+revise|Please revise page two.
+revision|This is the final revision.
+sincerely|Sincerely, Maya.
+spelling|Check the spelling.
+subject|Change the subject line.
+acronym|What's that acronym?|a word made of first letters
+ambiguous|The email was ambiguous.|it could mean two things
+jargon|Cut the jargon.|words only insiders know
+[Uncommon words]
+acumen|She has business acumen.|sharp judgment
+aggregate|Look at the aggregate number.|all added together
+alleviate|This will alleviate the pressure.|make lighter
+ameliorate|We tried to ameliorate it.|make better
+anecdotal|The evidence is anecdotal.|from stories, not numbers
+arbitrary|The deadline is arbitrary.|with no real reason
+attrition|We shrank through attrition.|people leaving and not being replaced
+augment|Tools augment the team.|add to
+bespoke|It's a bespoke solution.|made for one customer
+bureaucracy|Cut the bureaucracy.|Too many rules and forms.
+capitulate|They won't capitulate.|give in
+circumvent|Don't circumvent the process.|find a way around
+cognizant|I'm cognizant of the cost.|aware
+commensurate|Pay is commensurate with experience.|in proportion to
+concession|We made one concession.|something you give up in a deal
+conglomerate|It's a huge conglomerate.|one company that owns many
+conundrum|That's the conundrum.|a hard puzzle
+corroborate|Can you corroborate that?|back up with proof
+counterintuitive|It's counterintuitive, but it works.|not what you'd expect
+culminate|It will culminate in a launch.|end, at its highest point
+debacle|The launch was a debacle.|a complete failure
+deleterious|The effect was deleterious.|harmful
+dichotomy|It's a false dichotomy.|a split into two
+discrepancy|I found a discrepancy.|two things that should match and don't
+disparate|They're disparate systems.|very different from each other
+divest|They plan to divest.|sell part of a business
+egregious|That's an egregious error.|shockingly bad
+empirical|Is there empirical proof?|from tests, not theory
+entrepreneur|She's an entrepreneur.|Someone who starts a business.
+entrepreneurial|We like entrepreneurial people.|Good at starting things and taking risks.
+exacerbate|That would exacerbate it.|make worse
+exorbitant|The fee is exorbitant.|far too high
+expedite|Can you expedite the order?|make it go faster
+extrapolate|Don't extrapolate from one month.|stretch the line past your data
+facetious|I was being facetious.|joking when you shouldn't
+fortuitous|The timing was fortuitous.|lucky
+fungible|Budgets are fungible.|easy to swap one for another
+hegemony|Their hegemony is ending.|one power over all others
+idiosyncratic|His style is idiosyncratic.|odd in a way that's all your own
+impasse|We've hit an impasse.|nobody can move
+imperative|Speed is imperative.|it has to happen
+incumbent|We beat the incumbent.|whoever holds the place now
+innocuous|The question was innocuous.|harmless
+intermediary|They act as an intermediary.|someone in the middle
+juxtapose|Juxtapose the two charts.|put side by side
+lackluster|Sales were lackluster.|weak and dull
+leeway|Give me some leeway.|room to move
+liaison|She's our liaison in Ohio.|the link between two groups
+magnanimous|That was magnanimous of her.|big-hearted when you've won
+malleable|The plan is still malleable.|easy to shape
+meticulous|He's meticulous.|careful with every detail
+mnemonic|I use a mnemonic.|a trick to help you remember
+moratorium|There's a hiring moratorium.|an official pause
+myopic|That's a myopic view.|seeing only what's near
+nebulous|The goal is nebulous.|not clear at all
+nuance|You missed the nuance.|a small difference that matters
+obsolete|That part is obsolete.|no longer used
+onerous|The terms are onerous.|heavy and hard
+paucity|There's a paucity of data.|not enough
+perfunctory|It was a perfunctory review.|done only for show
+peripheral|That's a peripheral issue.|at the edge, not the center
+pernicious|It's a pernicious habit.|harmful in a slow, quiet way
+plausible|It's a plausible story.|could be true
+precarious|Our position is precarious.|could fall at any time
+precipitous|We saw a precipitous drop.|sudden and steep
+prerogative|That's her prerogative.|a right that's yours alone
+prevalent|The problem is prevalent.|found everywhere
+proactive|Be proactive.|act before you're asked
+proprietary|That's proprietary.|owned, and not for sharing
+prudent|It's prudent to wait.|careful and wise
+quandary|I'm in a quandary.|not sure what to do
+quintessential|He's the quintessential salesman.|the perfect example
+recalcitrant|The vendor is recalcitrant.|refusing to go along
+reciprocity|It runs on reciprocity.|I help you, you help me
+redundant|That slide is redundant.|not needed twice
+remuneration|We discussed remuneration.|pay
+repercussion|There was one repercussion.|a result you didn't want
+salient|Give me the salient points.|the ones that matter most
+scrutiny|We're under scrutiny.|being watched closely
+serendipity|It was pure serendipity.|a happy accident
+spurious|That's a spurious link.|looks true and isn't
+stalwart|She's a stalwart of the team.|loyal and solid for years
+stringent|The rules are stringent.|very strict
+superfluous|That step is superfluous.|more than you need
+tangible|Show a tangible result.|one you can see or count
+tangential|That's tangential.|off to the side of the topic
+tenacious|She's tenacious.|never lets go
+tenuous|The link is tenuous.|weak
+unprecedented|It's an unprecedented year.|never happened before
+untenable|The position is untenable.|impossible to defend
+vicarious|I get a vicarious thrill.|felt through someone else
+vociferous|He was vociferous about it.|loud and strong
+volition|She left of her own volition.|by choice
+zealous|He's a little zealous.|too eager

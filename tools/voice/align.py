@@ -16,6 +16,9 @@ phones = {}
 for f in ('words', 'accent'):
     bank = json.load(open(os.path.join(ROOT, f'data/accent/{f}.json')))
     phones |= {w['word']: sum(w['phones'], []) for w in bank['words']} | bank['pairPhones']
+if '--library' in sys.argv:  # the words tools/voice/library.py --all --lines printed, given after the flag
+    OUT = os.path.join(ROOT, 'data/accent/library-timing.json')
+    phones = {w['word']: sum(w['phones'], []) for w in json.load(open(sys.argv[sys.argv.index('--library') + 1]))}
 PLAIN = {'AX': 'AH', 'DX': 'D'}
 dec = None
 
@@ -24,7 +27,7 @@ def one(c):
     global dec
     dec = dec or Decoder(samprate=16000, loglevel='FATAL')
     want = [PLAIN.get(p, p) for p in phones[c['text']]]
-    pcm = subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(ROOT, 'public/audio', c['id'] + '.mp3'), '-ac', '1', '-ar', '16000', '-f', 's16le', '-'], capture_output=True, check=True).stdout
+    pcm = subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(ROOT, os.environ.get('VOICE_OUT', 'public/audio'), c['id'] + '.mp3'), '-ac', '1', '-ar', '16000', '-f', 's16le', '-'], capture_output=True, check=True).stdout
     name = 'zzq' + re.sub(r'\W', '', c['text'])
     dec.add_word(name, ' '.join(want), True) if dec.lookup_word(name) is None else None
     got = []
@@ -42,7 +45,7 @@ def one(c):
 
 
 if __name__ == '__main__':
-    out = {} if '--all' in sys.argv else {k: v for k, v in json.load(open(OUT)).items() if k in phones}
+    out = {} if '--all' in sys.argv else {k: v for k, v in (json.load(open(OUT)) if os.path.exists(OUT) else {}).items() if k in phones}
     todo = list({c['text']: c for c in json.load(open(sys.argv[1])) if c['text'] in phones and c['text'] not in out}.values())
     with ProcessPoolExecutor(3) as ex:
         done = list(ex.map(one, todo, chunksize=8))

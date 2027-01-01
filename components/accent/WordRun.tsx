@@ -61,7 +61,8 @@ function Card({ w, lens, onNext }: { w: Word; lens: Lens; onNext: (ok: boolean) 
   const mouth = useMouth(w.word, watchIn(w.phones, w.stress, w.watch ?? (h.as ? BANK.watch[h.sound] : []), !!w.last || (!!h.as && h.sound === "end")));
   return (
     <div className="rise flex flex-1 flex-col">
-      <h1 className="mb-4 break-words text-[2.5rem]">{w.word}</h1>
+      <h1 className={`break-words text-[2.5rem] ${w.means ? "mb-2" : "mb-4"}`}>{w.word}</h1>
+      {w.means && <p className="mb-4 text-[1.1rem]">{w.means}</p>}
       {w.say.length > 1 && <Beats say={w.say} stress={w.stress} />}
       {h.as && <p className="mt-3 text-[1rem] text-ink-muted">Often heard from {LENS_LABEL[lens]}: <strong className="whitespace-nowrap text-ink">{h.as}</strong></p>}
       <MouthStage mouth={mouth} phones={w.phones} onStop={stopSpeaking} />

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Lock } from "lucide-react";
 import type { ReactNode } from "react";
 import { Brand } from "@/components/brand/Mark";
 import { ButtonLink, buttonClass } from "@/components/ui/Button";
@@ -66,16 +67,30 @@ export function Table({ head, rows }: { head: readonly string[]; rows: readonly 
 export function Faq({ items, title = "Questions people ask" }: { items: { q: string; a: string }[]; title?: string }) {
   return <Section title={title}>{items.map((x) => <div key={x.q} className="mb-6"><h3 className="mb-2 !font-sans text-[1.1rem] !normal-case !leading-snug !tracking-normal">{x.q}</h3><p>{x.a}</p></div>)}</Section>;
 }
-export interface Tile { href: string; title: string; line?: string; img: string }
+export interface Tile {
+  href: string; title: string; line?: string; img: string;
+  /** what it takes, before the tap: whether it is free, how long, for whom; and what members do with it after */
+  facts?: { free?: string; time: string; level?: string; after?: string };
+}
+const pill = "rounded-full px-2.5 py-1 text-[0.82rem] font-bold leading-none";
 /** Pictures that link on. `tall`: video covers. */
-export function Tiles({ items, tall }: { items: Tile[]; tall?: boolean }) {
+export function Tiles({ items, tall, label }: { items: Tile[]; tall?: boolean; label?: string }) {
+  const small = tall || items.some((x) => x.facts?.after);
   return (
-    <ul className={`grid gap-4 ${tall ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-4" : "sm:grid-cols-2"}`}>
+    <ul aria-label={label} className={`grid ${small ? "grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4" : "gap-4 sm:grid-cols-2"}`}>
       {items.map((x) => (
         <li key={x.href}>
           <Link href={x.href} prefetch={false} className="group flex h-full flex-col overflow-hidden rounded-card bg-surface hover:bg-surface-muted">
-            <span className={`relative block w-full ${tall ? "aspect-[4/5]" : "aspect-[16/9]"}`}><Image src={asset(x.img)} alt="" fill unoptimized loading="lazy" className="object-cover" /></span>
-            <span className="flex flex-1 flex-col p-4"><span className="font-semibold leading-snug">{x.title}</span>{x.line && <span className="mt-1 text-[0.9rem] text-ink-muted">{x.line}</span>}</span>
+            <span className={`relative block w-full ${tall ? "aspect-[4/5]" : small ? "aspect-[4/3]" : "aspect-[16/9]"}`}>
+              <Image src={asset(x.img)} alt="" fill unoptimized loading="lazy" className={tall ? "object-cover" : "object-cover object-[50%_22%]"} />
+              {x.facts?.free && !APP && <span className={`absolute left-2.5 top-2.5 bg-accent text-accent-ink ${pill}`}>{x.facts.free}</span>}
+            </span>
+            <span className={`flex flex-1 flex-col ${small ? "p-3 sm:p-4" : "p-4"}`}>
+              <span className="font-semibold leading-snug">{x.title}</span>
+              {x.line && <span className="mt-1 text-[0.9rem] text-ink-muted">{x.line}</span>}
+              {x.facts && <span className="mt-auto flex flex-wrap gap-1.5 pt-3">{[x.facts.level, x.facts.time].filter(Boolean).map((f) => <span key={f} className={`bg-surface-muted text-ink group-hover:bg-line ${pill}`}>{f}</span>)}</span>}
+              {x.facts?.after && <span className="mt-3 border-t border-line pt-2.5 text-[0.84rem] leading-snug text-ink-muted">{x.facts.after}{!APP && <span className="mt-0.5 flex items-center gap-1 font-semibold text-ink"><Lock size={13} aria-hidden />Members</span>}</span>}
+            </span>
           </Link>
         </li>
       ))}

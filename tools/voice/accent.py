@@ -17,6 +17,8 @@ except ImportError:
 # The day about the T that goes missing: written the way it is said, or the voice puts the T back.
 SPOKEN = {'twenty': 'twenny', 'internet': 'innernet', 'center': 'senner', 'plenty': 'plenny', 'wanted': 'wonnid', 'winter': 'winner', 'printer': 'prinner', 'county': 'cowny'}
 
+SMALL = set('a an the of to and for your our in on it at is me by my'.split())
+
 VOICE = os.environ.get('COACH_VOICE', 'Vindemiatrix')
 votes = cf.ThreadPoolExecutor(64)
 
@@ -46,6 +48,14 @@ def grade(c, wav):
         return difflib.SequenceMatcher(None, r.words(c['text']), r.words(hear(wav)), autojunk=False).ratio()
     if c['kind'] == 'pair':
         return sum(votes.map(lambda _: ask(wav, 'Judging only by sound, which word is said in this clip?', [c['text'], c['other']]) == c['text'], range(6))) / 6
+    if c['kind'] == 'phrase':  # which word carries it; the little words are never in the running
+        ws = re.split(r'[\s-]+', c['text'])
+        if difflib.SequenceMatcher(None, r.words(c['text']), r.words(hear(wav)), autojunk=False).ratio() < .88:
+            return 0
+        opts = [' '.join(w.upper() if i == k else w.lower() for i, w in enumerate(ws)) for k in range(len(ws)) if k == c['star'] or ws[k].lower() not in SMALL]
+        if len(opts) < 2:
+            return 1
+        return sum(votes.map(lambda _: ask(wav, f'The phrase "{c["text"]}" is said in this clip. Judging only by sound, which word (in capitals) is the strongest?', opts) == ' '.join(w.upper() if i == c['star'] else w.lower() for i, w in enumerate(ws)), range(6))) / 6
     beats = [b.lower() for b in c['say']]
     if len(beats) == 1:
         return 1 if alike(hear(wav), c['text']) else 0
@@ -53,14 +63,22 @@ def grade(c, wav):
     return sum(votes.map(lambda _: ask(wav, f'The word "{c["text"]}" is said in this clip. Judging only by sound, which syllable (in capitals) is the strongest?', opts) == opts[c['stress']], range(6))) / 6
 
 
+def lean(c):
+    """What the voice is given. LEAN=1, for a second try: the word that carries a phrase is written in capitals."""
+    if c['kind'] != 'phrase' or not os.environ.get('LEAN'):
+        return SPOKEN.get(c['text'], c['text'])
+    i = iter(range(99))
+    return re.sub(r'[^\s-]+', lambda m: m[0].upper() if next(i) == c['star'] else m[0], c['text'])
+
+
 def one(c):
     out = os.path.join(r.OUT, c['id'] + '.mp3')
     best = (-1, b'')
     for turn in range(7):
         try:
-            wav = r.riff(r.samples(r.speak(c['text'], VOICE))) if c['kind'] == 'sentence' else r.last_word(r.speak(f"The word is... {SPOKEN.get(c['text'], c['text'])}.", VOICE))
+            wav = r.riff(r.samples(r.speak(c['text'], VOICE))) if c['kind'] == 'sentence' else r.last_word(r.speak(f"The {'phrase' if c['kind'] == 'phrase' else 'word'} is... {lean(c)}.", VOICE))
             secs = len(wav) / 48000
-            if c['kind'] != 'sentence' and not .25 < secs < 2.2:
+            if c['kind'] != 'sentence' and not .25 < secs < (3.6 if c['kind'] == 'phrase' else 2.2):
                 continue
             best = max(best, (grade(c, wav), wav), key=lambda t: t[0])
         except Exception as e:

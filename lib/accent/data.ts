@@ -28,7 +28,7 @@ const Word = z
   .refine((w) => w.stress < w.say.length, "stress outside the word");
 type Heard = { sound: SoundKey; as?: string };
 /** `watch`: an everyday word opens on its day's sound; its `fix` is the day's, so it has none of its own. */
-export type Word = Omit<z.infer<typeof Word>, "heard"> & { heard: Record<Lens, Heard>; watch?: string[]; last?: boolean };
+export type Word = Omit<z.infer<typeof Word>, "heard"> & { heard: Record<Lens, Heard>; watch?: string[]; last?: boolean; /** what it means, when the word doesn’t say so itself */ means?: string };
 const Everyday = z.object({
   /** day → its eight words */
   plan: z.record(z.string(), z.array(z.string()).length(8)),
@@ -78,8 +78,14 @@ export type Pose = z.infer<typeof Pose>;
 export const Mouths = z.record(z.string(), z.object({ label: z.string(), tip: z.string(), voice: z.boolean(), poses: z.array(Pose).min(1).max(2) }));
 export const MOUTH = Mouths.parse(mouth);
 /** The start of every sound in the coach's clip, and the end of the last, in ms (tools/voice/align.py). */
-export const TIMING: Record<string, number[]> = timing;
-export const phonesOf = (w: string) => BANK.words.find((x) => x.word === w)?.phones.flat() ?? BANK.pairPhones[w];
+export const TIMING: Record<string, number[]> = { ...timing };
+const learned = new Map<string, Word>();
+/** The library's words join in when they are loaded (library.ts), so the mouth can say them too. */
+export const learn = (words: Word[], at: Record<string, number[]>) => { for (const w of words) learned.set(w.word, w); Object.assign(TIMING, at); };
+export const phonesOf = (w: string) => BANK.words.find((x) => x.word === w)?.phones.flat() ?? learned.get(w)?.phones.flat() ?? BANK.pairPhones[w];
+/** The first of BANK.words are work words; the everyday ones follow. */
+export const COACH_WORDS = bank.words.length;
+export const EVERYDAY_GROUPS = new Set(["Everyday", ...more.words.map((w) => w.group)]);
 export const COACH = "coach";
 /** Everything the coach says, for the recorder. */
 export const coachLines = () => [

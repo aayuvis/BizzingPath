@@ -1,8 +1,7 @@
 import Image from "next/image";
-import Link from "next/link";
 import { Faq, Free, Say, Section, Short, Table, Tiles, WayIn } from "@/components/free/Shell";
 import { asset } from "@/lib/base";
-import { guidePath, guides, lessonPath, lessons, videoPath, videos } from "@/lib/free";
+import { guidePath, guides, lessons, lessonTile, videos, videoTile } from "@/lib/free";
 import { by, crumbs, faq, meta, url } from "@/lib/ld";
 
 export const dynamicParams = false;
@@ -44,8 +43,8 @@ export default async function GuidePage({ params }: Props) {
         <Faq items={g.faq} />
       </article>
       <WayIn title="Now practice it" text="Reading helps. Saying it out loud once, before the real conversation, helps more. That’s what the app is for." />
-      <Section title="Go deeper"><ul className="flex flex-col gap-2">{deeper.map((l) => <li key={l.item}><Link href={lessonPath(l.item)} className="font-semibold underline decoration-line decoration-2 underline-offset-4 hover:decoration-accent">{l.q}</Link></li>)}</ul></Section>
-      {clips.length > 0 && <Section title="See it happen"><Tiles tall items={clips.map((v) => ({ href: videoPath(v.id), title: v.title, line: v.line, img: v.img }))} /></Section>}
+      <Section title="Go deeper"><Tiles items={deeper.map(lessonTile)} /></Section>
+      {clips.length > 0 && <Section title="See it happen"><Tiles tall items={clips.map(videoTile)} /></Section>}
     </Free>
   );
 }

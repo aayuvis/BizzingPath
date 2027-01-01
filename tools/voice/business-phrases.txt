@@ -1,0 +1,270 @@
+# phrase, a * after the beat that carries it | a line to say it in | what it means
+[Phrases: meetings]
+circle back|Let's circle back* on Thursday.|talk about it again later
+touch base|Let's touch base* next week.|have a quick talk
+loop in|Can you loop in* Maya?|add someone to the conversation
+take it offline|Let's take it off*line.|talk about it after the meeting
+put a pin in it|Let's put a pin* in it.|stop here, and come back to it
+table it|Should we table* it?|leave it for another day
+on the same page|Are we on the same page*?|agreeing, with the same facts
+get the ball rolling|Let's get the ball roll*ing.|start
+kick it off|I'll kick it off*.|start the meeting
+wrap it up|Let's wrap it up*.|finish
+cut to the chase|Let me cut to the chase*.|get to the point
+long story short|Long story short*, we won.|here's the end of the story
+at the end of the day|At the end of the day*, it's price.|when everything is counted
+off the top of my head|Off the top of my head*, ten.|a guess, without checking
+play devil's advocate|Let me play dev*il's advocate.|argue the other side to test the idea
+elephant in the room|Price is the el*ephant in the room.|the big thing nobody will say
+read the room|He didn't read the room*.|notice how people feel
+chime in|Please chime in*.|add a word
+weigh in|Can legal weigh in*?|give an opinion
+deep dive|We need a deep* dive.|a long, careful look
+high level|Just the high lev*el, please.|only the main points
+in the weeds|We're in the weeds*.|lost in small details
+big picture|Here's the big pic*ture.|the whole thing, not the details
+next steps|What are the next* steps?|who does what now
+action item|That's your ac*tion item.|one thing one person will do
+parking lot|Put it in the park*ing lot.|a list of things to talk about later
+hard stop|I have a hard stop* at noon.|I must leave then
+quick question|Quick quest*ion before you go.|small and easy to answer
+heads up|Just a heads* up.|an early warning
+food for thought|That's food for thought*.|something to think about
+double-click on that|Let's double*-click on that.|look at it more closely
+open the floor|Let's open the floor* to questions.|let anyone speak
+piggyback on that|Let me pig*gyback on that.|add to what someone said
+ping me|Just ping* me.|send a short message
+run it by me|Run it by* me first.|tell me before you do it
+walk me through it|Can you walk me through* it?|explain it step by step
+keep me posted|Keep me post*ed.|tell me what happens
+in the loop|Keep me in the loop*.|told about what's going on
+out of the loop|I'm out of the loop*.|not told what's going on
+on my radar|It's on my ra*dar.|I know about it
+fall through the cracks|Don't let it fall through the cracks*.|get forgotten
+sidebar|Can we have a side*bar?|a short private talk
+straw man|It's only a straw* man.|a rough first version to argue with
+[Phrases: strategy]
+move the needle|Will it move the nee*dle?|make a real difference
+low-hanging fruit|Start with the low-hanging fruit*.|the easy wins
+boil the ocean|Don't boil the o*cean.|try to do far too much
+game changer|It's a game* changer.|something that changes everything
+win-win|It's a win-win*.|good for both sides
+think outside the box|We need to think outside the box*.|think in a new way
+back to the drawing board|It's back to the draw*ing board.|start again
+ahead of the curve|We're ahead of the curve*.|doing it before others
+behind the curve|We're behind the curve*.|later than others
+first mover|We were the first mov*er.|the first one in a market
+level playing field|We want a level play*ing field.|the same rules for everyone
+raise the bar|This will raise the bar*.|set a higher standard
+double down|Let's double down* on email.|put in even more
+go to market|What's the go-to-mar*ket plan?|how you'll reach buyers
+north star|Retention is our north star*.|the one goal that guides you
+pain point|What's their pain* point?|a problem that hurts
+sweet spot|Forty dollars is the sweet* spot.|the point that works best
+trade-off|It's a fair trade*-off.|you give up one thing to get another
+value proposition|Say the value proposi*tion in one line.|why someone should choose you
+competitive edge|Speed is our competitive edge*.|what makes you better than rivals
+core competency|Service is our core com*petency.|what you do best
+proof of concept|It's only a proof of con*cept.|a small test to show it can work
+best practice|That's a best prac*tice.|a way that's known to work
+plan B|What's plan B*?|what you'll do if the first plan fails
+change of heart|They had a change of heart*.|changed their mind
+bird's-eye view|Give me the bird's*-eye view.|from high above
+tip of the iceberg|That's the tip of the ice*berg.|a small part of a big problem
+uphill battle|It's an uphill bat*tle.|hard all the way
+long shot|It's a long* shot.|not likely
+moving target|The date is a moving tar*get.|it keeps changing
+perfect storm|It was a perfect storm*.|many bad things at once
+reinvent the wheel|Don't reinvent the wheel*.|make again what already exists
+silver bullet|There's no silver bul*let.|one easy answer to everything
+skin in the game|They have skin* in the game.|something to lose
+slippery slope|That's a slippery slope*.|one small step that leads to worse
+test the waters|Let's test the wa*ters.|try a little first
+tipping point|We're at the tip*ping point.|the moment when it all changes
+Trojan horse|The free app is a Trojan horse*.|a gift that hides a plan
+blue sky|It's blue* sky thinking.|ideas with no limits
+quick win|We need a quick win*.|a fast, easy success
+stay the course|Let's stay the course*.|don't change the plan
+change the game|It could change the game*.|make old rules useless
+across the board|Prices rose across the board*.|for everyone, everywhere
+[Phrases: money]
+bottom line|What's the bottom line*?|the final number, or the main point
+top line|The top line* grew.|sales, before any costs
+break even|We break e*ven in June.|no profit and no loss
+in the black|We're in the black*.|making money
+in the red|We're in the red*.|losing money
+burn rate|What's the burn* rate?|how fast you spend cash
+cash flow|Cash* flow is fine.|money coming in and going out
+cash cow|It's our cash* cow.|a product that always makes money
+ballpark figure|Give me a ball*park figure.|a rough number
+back of the envelope|It's back-of-the-en*velope math.|quick and rough
+cost an arm and a leg|It cost an arm and a leg*.|very expensive
+cut corners|We don't cut cor*ners.|do it badly to save money
+cut costs|We have to cut costs*.|spend less
+foot the bill|Who will foot the bill*?|pay
+on the house|Lunch is on the house*.|free
+on the table|We left money on the ta*ble.|didn't get all we could have
+price point|It's the right price* point.|where the price sits
+profit margin|The profit* margin is thin.|what's left of each dollar
+return on investment|What's the return on invest*ment?|what you get back for what you put in
+rule of thumb|It's a good rule of thumb*.|a simple guide
+sunk cost|It's a sunk* cost.|money that's gone either way
+tighten our belts|We have to tighten our belts*.|spend less for a while
+net worth|Her net worth* doubled.|what you own, less what you owe
+year over year|We're up year over year*.|compared with last year
+year to date|That's year to date*.|since January first
+quarter over quarter|It fell quarter over quar*ter.|compared with the last three months
+line item|It's one line* item.|a single row in a budget
+blank check|That's not a blank check*.|permission to spend anything
+deep pockets|They have deep pock*ets.|a lot of money
+nickel and dime|They nickel-and-dime* you.|charge for every small thing
+penny wise, pound foolish|That's penny wise, pound fool*ish.|saves a little, costs a lot
+worth every penny|It's worth every pen*ny.|expensive, and right
+go belly up|They may go belly up*.|fail as a business
+pick up the tab|I'll pick up the tab*.|pay for everyone
+petty cash|Use petty cash*.|small money kept for small things
+balance sheet|Look at the bal*ance sheet.|what a company owns and owes
+economies of scale|We get economies of scale*.|bigger makes each one cheaper
+[Phrases: people]
+go the extra mile|She'll go the extra mile*.|do more than asked
+pull your weight|Everyone must pull their weight*.|do your fair share
+team player|He's a team* player.|someone who helps the group
+learning curve|It's a steep learn*ing curve.|how long it takes to learn
+hit the ground running|She hit the ground run*ning.|started fast, and well
+wear many hats|We all wear many hats*.|do many different jobs
+step up|Someone has to step up*.|take on more
+step on toes|I don't want to step on toes*.|do someone else's job by mistake
+throw under the bus|He threw me under the bus*.|blamed me to save himself
+have your back|I have your back*.|I'll support you
+hold accountable|We hold each other account*able.|make sure people do what they said
+constructive criticism|I welcome constructive crit*icism.|comments meant to help
+performance review|My perform*ance review is Friday.|the yearly talk about your work
+direct report|She's my direct report*.|someone who works for you
+dotted line|He's a dotted line* to finance.|a second, lighter boss
+open-door policy|I have an open-door* policy.|come and talk any time
+thick skin|You need a thick skin*.|not easily hurt
+burn bridges|Don't burn brid*ges.|leave in a way you can't come back from
+break the ice|A joke can break the ice*.|make strangers relax
+call it a day|Let's call it a day*.|stop work now
+get up to speed|I need to get up to speed*.|learn what others already know
+give credit|Give credit* to the team.|say who did the work
+in good hands|You're in good hands*.|with someone you can trust
+learn the ropes|I'm learning the ropes*.|finding out how it works
+new blood|We need new blood*.|new people with new ideas
+on the fence|I'm on the fence*.|can't decide
+on thin ice|He's on thin ice*.|close to trouble
+pass the buck|Don't pass the buck*.|make it someone else's problem
+pass the torch|It's time to pass the torch*.|hand over to the next person
+pecking order|What's the peck*ing order?|who ranks above whom
+rising star|She's a rising star*.|someone going up fast
+rub the wrong way|He rubs me the wrong way*.|annoys me
+see eye to eye|We don't see eye to eye*.|agree
+soft skills|Soft* skills get you promoted.|how you deal with people
+think on your feet|You have to think on your feet*.|answer fast, without time to prepare
+work-life balance|I need work-life bal*ance.|time for work and time for you
+glass ceiling|She broke the glass ceil*ing.|a limit nobody admits is there
+golden handcuffs|It's golden hand*cuffs.|pay so good you can't leave
+golden parachute|He left with a golden par*achute.|a lot of money for leaving
+headhunter|A headhunter called.|someone who finds people for jobs
+paid time off|Do I get paid time off*?|days off with pay
+stretch assignment|Ask for a stretch* assignment.|a job a little too big for you
+two weeks' notice|He gave two weeks' no*tice.|telling them before you leave
+exit interview|My ex*it interview is today.|the talk when you leave
+chain of command|Follow the chain of command*.|who reports to whom
+elevator pitch|What's your el*evator pitch?|you or your idea in thirty seconds
+[Phrases: getting it done]
+on track|We're on track*.|going to plan
+back on track|Let's get back on track*.|going to plan again
+off track|We're off track*.|not going to plan
+in the pipeline|Two deals are in the pipe*line.|on the way
+on the back burner|Put it on the back burn*er.|not now
+up in the air|It's still up in the air*.|not decided
+up and running|The site is up and run*ning.|working
+down the road|That's a year down the road*.|later
+down to the wire|It went down to the wire*.|until the last minute
+around the clock|They work around the clock*.|day and night
+ASAP|I need it ASAP*.|as soon as possible
+by the book|We do it by the book*.|exactly to the rules
+crunch time|It's crunch* time.|the last, busiest days
+drop the ball|I dropped the ball*.|failed to do my part
+get it over the line|Help me get it over the line*.|finish it
+get the green light|We got the green light*.|permission to go
+give it a shot|Give it a shot*.|try
+go back to square one|We're back to square one*.|at the start again
+hands-on|She's a hands*-on boss.|does it, not just talks about it
+hands-off|He's a hands*-off boss.|lets you get on with it
+in a nutshell|That's it in a nut*shell.|in a few words
+in full swing|The launch is in full swing*.|at its busiest
+in the works|A deal is in the works*.|being prepared
+iron out the details|Let's iron out the de*tails.|fix the last small things
+juggling act|It's a jug*gling act.|many things at once
+jump the gun|Don't jump the gun*.|start too early
+jump through hoops|We had to jump through hoops*.|do many silly steps
+keep the lights on|It just keeps the lights on*.|covers the basics
+kill two birds|We can kill two birds* with one stone.|fix two things in one go
+knock it out of the park|You knocked it out of the park*.|did it very well
+last resort|That's the last resort*.|when nothing else works
+loose ends|I have a few loose ends*.|small things left to finish
+make it happen|Let's make it hap*pen.|get it done
+make or break|This quarter is make or break*.|we win or fail here
+miss the boat|We missed the boat*.|were too late
+miss the mark|The ad missed the mark*.|didn't do what it should
+no-brainer|It's a no-brain*er.|so easy you don't have to think
+nuts and bolts|Show me the nuts and bolts*.|the practical details
+on the same wavelength|We're on the same wave*length.|thinking alike
+play it by ear|Let's play it by ear*.|decide as we go
+pull the plug|They pulled the plug*.|stopped it
+pull the trigger|Time to pull the trig*ger.|decide and do it
+push the envelope|They push the en*velope.|go past the usual limits
+put out fires|I put out fires* all day.|deal with sudden problems
+red flag|That's a red* flag.|a sign of trouble
+red tape|There's too much red tape*.|slow official rules
+roll out|We roll out* in March.|launch in steps
+scope creep|Watch for scope* creep.|a job that quietly grows
+smooth sailing|It was smooth sail*ing.|easy, with no problems
+spread too thin|I'm spread too thin*.|doing too many things
+take a rain check|Can I take a rain* check?|not today, but ask me again
+take the lead|Who will take the lead*?|be in charge
+take the reins|She'll take the reins*.|take control
+the ball is in your court|The ball is in your court*.|it's your move
+the devil is in the details|The devil is in the de*tails.|small things cause the trouble
+time is of the essence|Time is of the es*sence.|we must be quick
+touch and go|It was touch and go*.|it could have failed
+trial and error|It took trial and er*ror.|trying until it works
+under the radar|We kept it under the ra*dar.|unnoticed
+under the weather|I'm under the weath*er.|a little sick
+under the wire|We got in under the wire*.|just in time
+up to par|It's not up to par*.|good enough
+weather the storm|We'll weather the storm*.|get through a bad time
+work in progress|It's a work in prog*ress.|not finished yet
+write it off|Let's write it off*.|accept it's lost
+state of the art|The lab is state of the art*.|the newest and best
+single point of failure|He's a single point of fail*ure.|if it breaks, everything stops
+track record|She has a great track* record.|what you've done so far
+turnaround time|What's the turn*around time?|how long until it comes back
+win over|We have to win over* the board.|get someone on your side
+[Phrases: selling]
+close the deal|Let's close the deal*.|get the yes
+cold call|I hate cold* calls.|calling a stranger to sell
+warm introduction|Can I get a warm introduc*tion?|through someone we both know
+foot in the door|It gets our foot in the door*.|a small start
+hard sell|I don't like the hard sell*.|pushing too much
+soft launch|We did a soft* launch.|a quiet start, to test
+word of mouth|It grew by word of mouth*.|people telling people
+customer journey|Map the cus*tomer journey.|every step a buyer takes
+customer base|Our cus*tomer base is loyal.|all the people who buy from you
+market share|We gained mar*ket share.|your part of all sales
+meet in the middle|Can we meet in the mid*dle?|each side gives a little
+drive a hard bargain|You drive a hard bar*gain.|you don't give much away
+the fine print|Read the fine print*.|the small text with the catch
+no strings attached|It's free, no strings attached*.|with nothing asked in return
+sell like hotcakes|They're selling like hot*cakes.|very fast
+sales funnel|The sales* funnel is narrow.|from first look to purchase
+target audience|Who's the tar*get audience?|the people you want to reach
+unique selling point|What's our unique sell*ing point?|what only you have
+call to action|The page needs a call to ac*tion.|what you want people to do
+deal breaker|Is that a deal* breaker?|one thing that ends it
+letter of intent|We signed a letter of intent*.|we plan to do this deal
+memorandum of understanding|It's a memorandum of understand*ing.|a written plan, before a contract
+non-disclosure agreement|Sign the non-disclo*sure agreement.|a promise to keep it secret
+terms and conditions|Read the terms and condi*tions.|the rules of the deal

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { FREE_WORDS } from "@/lib/accent/free";
 import { asset } from "@/lib/base";
 import { ButtonLink } from "@/components/ui/Button";
-import { cents, guidePath, guides, lessonPath, lessons, videoPath, videos } from "@/lib/free";
+import { cents, guides, guideTile, lessons, lessonTile, videos, videoTile } from "@/lib/free";
 import { app, faq, meta } from "@/lib/ld";
 import { money, TRIAL_DAYS } from "@/lib/members/plans";
 import { LAWS, WHAT } from "@/lib/what";
@@ -14,7 +14,7 @@ const ABOUT = "A language coach and a career coach for professionals who moved t
 export const metadata = { ...meta({ title: "Uprooters Club: excel at work in America", path: "/", description: ABOUT }), title: { absolute: "Uprooters Club: excel at work in America" } };
 
 const FIRST = ["0.6", "0.3", "1.4", "1.8", "2.7", "2.5"];
-const SHOW = ["up-subbarow", "toon-how-are-you", "up-schurz", "ill-try"];
+const SHOW = ["answer-first", "toon-how-are-you", "how-promotions-get-decided", "toon-quick", "ill-try", "toon-sandwich", "up-subbarow", "toon-mute"];
 
 export default function Home() {
   const c = cents(), all = lessons(), clips = videos();
@@ -54,13 +54,13 @@ export default function Home() {
       <Section title="How it works">
         <ol className="list-decimal pl-5 marker:font-bold marker:text-accent">
           <li className="mb-2">Tell us where you moved from, what you do and what’s bothering you at work. It takes about two minutes.</li>
-          <li className="mb-2">Get a plan: the lessons that matter for you, in order. Each takes about ten minutes.</li>
+          <li className="mb-2">Get a plan: the lessons that matter for you, in order. Each takes five to ten minutes.</li>
           <li className="mb-2">Practice the hard talks out loud before the real one: a raise, a no, a promotion, an interview.</li>
         </ol>
       </Section>
-      {guides().length > 0 && <Section title="Read a guide"><Tiles items={guides().slice(0, 4).map((g) => ({ href: guidePath(g.slug), title: g.q, line: g.description, img: g.img }))} /></Section>}
-      <Section title="What people ask us first"><ul className="grid gap-x-8 gap-y-3 md:grid-cols-2">{FIRST.map((i) => all.find((l) => l.item === i)!).map((l) => <li key={l.item}><Link href={lessonPath(l.item)} className="font-semibold underline decoration-line decoration-2 underline-offset-4 hover:decoration-accent">{l.q}</Link></li>)}</ul><p className="mt-5"><Link href="/lessons/" className="font-bold text-accent underline-offset-4 hover:underline">All {all.length} questions</Link></p></Section>
-      <Section title="Watch for a minute"><Tiles tall items={SHOW.map((i) => clips.find((v) => v.id === i)!).map((v) => ({ href: videoPath(v.id), title: v.title, line: v.line, img: v.img }))} /></Section>
+      {guides().length > 0 && <Section title="Read a guide"><Tiles items={guides().slice(0, 4).map(guideTile)} /></Section>}
+      <Section title="What people ask us first"><Tiles items={FIRST.map((i) => lessonTile(all.find((l) => l.item === i)!))} /><p className="mt-5"><Link href="/lessons/" className="font-bold text-accent underline-offset-4 hover:underline">All {all.length} questions</Link></p></Section>
+      <Section title="Watch for a minute"><Tiles tall items={SHOW.map((i) => videoTile(clips.find((v) => v.id === i)!))} /></Section>
       <Faq items={QA} />
       <WayIn title="You moved once. That was the hard part." text="Now learn the part nobody explained." />
     </Free>

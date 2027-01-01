@@ -94,11 +94,11 @@ test("ten words are free: a tab on the front page, no login, and no eleventh", a
   await expect(page).toHaveURL(/\/speak\//);
   const list = page.getByRole("list", { name: "Ten free words" });
   await expect(list.getByRole("button")).toHaveCount(10);
-  await page.getByRole("button", { name: "China", exact: true }).click();
+  await expect(page.getByText("I learned English in")).toHaveCount(0); // never asked here
   await list.getByRole("button").first().click();
   const say = page.getByRole("dialog", { name: "Say the word" });
   await expect(say.getByRole("heading", { name: "development" })).toBeVisible();
-  await expect(say.getByText("Often heard from China")).toBeVisible();
+  await expect(say.getByText("Often heard from")).toHaveCount(0);
   await say.getByRole("button", { name: "Close" }).click();
   await page.getByRole("button", { name: "Say all ten" }).click();
   await expect(say.getByRole("progressbar", { name: "Words" })).toHaveAttribute("aria-valuemax", "10");

@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { Free, Section, WayIn } from "@/components/free/Shell";
-import { lessonPath, lessons } from "@/lib/free";
+import { Free, Tiles, WayIn } from "@/components/free/Shell";
+import { guides, lessonPath, lessonTile, lessons } from "@/lib/free";
 import { crumbs, list, meta } from "@/lib/ld";
 
 const TITLE = "Working in America: the questions, answered";
@@ -14,11 +14,11 @@ export default function Lessons() {
   return (
     <Free wide ld={[crumbs(["Home", "/"], ["Lessons", "/lessons/"]), list(TITLE, all.map((l) => ({ name: l.q, path: lessonPath(l.item) })))]} trail={[["Home", "/"], ["Lessons"]]}>
       <h1 className="mb-4 text-[2.8rem] lg:text-[3.8rem]">{TITLE}</h1>
-      <p className="max-w-[60ch] text-[1.1rem]">Each page gives you the short answer, words you can use, and how it differs if you grew up in India, China, Germany, Japan or South Korea.</p>
+      <p className="max-w-[60ch] text-[1.1rem]">One question, one skill. Read the short answer free: what to do, words you can use, and how it differs if you grew up in India, China, Germany, Japan or South Korea. Then practice it in the app.</p>
+      {guides().length > 0 && <p className="mt-3 max-w-[60ch] text-ink-muted">Want a whole situation, start to finish? <Link href="/guides/" className="font-semibold text-ink underline decoration-line decoration-2 underline-offset-4 hover:decoration-accent">Read a guide</Link>.</p>}
+      <nav aria-label="Levels" className="no-bar -mx-5 mt-7 flex gap-2 overflow-x-auto px-5">{LEVELS.map(([level]) => <a key={level} href={`#${level.toLowerCase()}`} className="grid min-h-11 shrink-0 place-items-center rounded-full bg-surface-muted px-4 font-bold hover:bg-line">{level}</a>)}</nav>
       {LEVELS.map(([level, title]) => (
-        <Section key={level} title={title}>
-          <ul className="grid gap-x-8 gap-y-3 md:grid-cols-2">{all.filter((l) => l.level === level).map((l) => <li key={l.item}><Link href={lessonPath(l.item)} prefetch={false} className="font-semibold underline decoration-line decoration-2 underline-offset-4 hover:decoration-accent">{l.q}</Link></li>)}</ul>
-        </Section>
+        <section key={level} id={level.toLowerCase()} className="mt-10 scroll-mt-6"><h2 className="mb-4 text-[1.9rem]">{title}</h2><Tiles items={all.filter((l) => l.level === level).map(lessonTile)} /></section>
       ))}
       <WayIn title="Reading it won’t change Monday" text="In the app you practice each one, out loud, in about ten minutes." />
     </Free>

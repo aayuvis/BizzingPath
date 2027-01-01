@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Free, Say, Section, Short, Table, Tiles, WayIn } from "@/components/free/Shell";
 import { asset } from "@/lib/base";
-import { lessonPath, lessons, videoPath, videosOf } from "@/lib/free";
+import { lessonPath, lessons, lessonTile, videosOf, videoTile } from "@/lib/free";
 import { by, crumbs, meta, short, url } from "@/lib/ld";
 
 export const dynamicParams = false;
@@ -40,14 +40,14 @@ export default async function LessonFront({ params }: Props) {
           {us && <div className="mb-6"><h3 className="mb-2 text-[1.3rem]">If you grew up here: {us.title.replace(/\.$/, "")}</h3><p>{us.text}</p></div>}
           <p className="text-[0.92rem] text-ink-muted">These are patterns many people describe, not rules about anyone. You know your own office best.</p>
         </Section>
-        {clips.length > 0 && <Section title="See it happen"><Tiles tall items={clips.map((v) => ({ href: videoPath(v.id), title: v.title, line: v.line, img: v.img }))} /></Section>}
+        {clips.length > 0 && <Section title="See it happen"><Tiles tall items={clips.map(videoTile)} /></Section>}
         <Section title="What’s in the full lesson">
           <ul className="list-disc pl-5 marker:text-accent">{l.inside.map((x) => <li key={x} className="mb-1.5">{x}</li>)}</ul>
           {l.practice && <p className="mt-4"><b>Then you practice:</b> {l.practice}</p>}
         </Section>
       </article>
       <WayIn title="Practice it before you need it" text={`“${l.title}” is one of ${lessons().length} lessons. Tell us where you are today and we’ll put them in the right order for you.`} />
-      <Section title="Read next"><Tiles items={next.map((x) => ({ href: lessonPath(x.item), title: x.q, img: x.img }))} /></Section>
+      <Section title="Read next"><Tiles items={next.map(lessonTile)} /></Section>
     </Free>
   );
 }
