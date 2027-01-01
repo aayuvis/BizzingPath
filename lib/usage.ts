@@ -4,7 +4,7 @@
  */
 export type Count = [kind: string, name: string];
 /** The first part of an address, and nothing else, may be a page. */
-export const PAGES = ["home", "guides", "lessons", "videos", "speak", "today", "path", "library", "accent", "americanisms", "coach", "me", "watch", "lesson", "journeys", "session", "daily", "swipe", "reference", "reference-cards", "tools", "practice", "dress", "style", "usa", "interview", "jobs", "laws", "notes", "check", "move", "start", "join", "terms", "privacy"];
+export const PAGES = ["home", "guides", "lessons", "videos", "speak", "today", "path", "library", "accent", "americanisms", "coach", "me", "watch", "lesson", "journeys", "session", "daily", "swipe", "reference", "reference-cards", "tools", "practice", "dress", "style", "usa", "interview", "jobs", "laws", "notes", "check", "move", "start", "join", "terms", "privacy", "delete"];
 export const SOURCES = ["youtube", "google", "search", "linkedin", "instagram", "facebook", "whatsapp", "x", "reddit", "chatgpt", "claude", "gemini", "perplexity", "copilot", "other", "direct"] as const;
 const FIXED: Record<string, readonly string[]> = { visit: ["day", "week", "month", "new"], from: SOURCES, on: ["phone", "tablet", "computer"], page: PAGES };
 /** A lesson, a video, a talk: the app's own short names ("1.4", "v:toon-tone", "talk:raise"). */
