@@ -4,5 +4,13 @@
   "webDir": "www",
   "backgroundColor": "#0A0B0D",
   "loggingBehavior": "debug",
-  "ios": { "contentInset": "never" }
+  "ios": {
+    "contentInset": "never"
+  },
+  "plugins": {
+    "SystemBars": {
+      "style": "DARK",
+      "initialViewportFitValueHint": "cover"
+    }
+  }
 }
