@@ -12,7 +12,7 @@ export const SAMPLE: Course = {
     { id: "sample-law", name: "The sample law", line: "A line", ch: 1, week: 1, law: 1, alt: "A sample", parts: {
       why: [{ cover: 1, b: [] }, { b: [["h", "Why"], ["big", "Because it matters."]] }],
       what: [{ b: [["h", "A frame"], ["box", "A case", "It worked.", 1]] }],
-      how: [{ b: [["way", [["Look", "1 min"]]], ["ul", ["One"]]] }],
+      how: [{ b: [["way", [["Look", "1 min"]]], ["ul", ["One"]], ["prompts", [["Try it", "Ask me about [my case]."]], "The decision."]] }],
       practice: [{ b: [["q", "Which one?"], ["ask", "q1", [["The poor line", "No.", 0], ["The good line", "Clear.", 1]]]] }, { b: [["h", "Yours"], ["write", 0, "What happened?"]] }, { b: [["h", "Can you do it?"], ["level"]] }],
     }, extras: [{ h: "More", p: "", items: [{ t: "One more", b: [["p", "Extra."]] }] }] },
   ],

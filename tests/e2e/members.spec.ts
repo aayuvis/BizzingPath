@@ -297,6 +297,10 @@ test("the 24 Laws: shut for a visitor, and a step at a time for a member", async
   await expect(box.getByText("Because it matters.")).toBeVisible();
   await page.keyboard.press("ArrowRight");
   await expect(box.getByRole("progressbar", { name: "Steps" })).toHaveAttribute("aria-valuemax", "1"); // on to What
+  await box.getByRole("link", { name: "How" }).click();
+  await box.getByText("Try it").click();
+  await expect(box.getByText("Ask me about [my case].")).toBeVisible();
+  await expect(box.getByText("The decision.")).toBeVisible();
   await box.getByRole("link", { name: "Practice" }).click();
   await expect(box.getByRole("link", { name: "Skip" })).toBeVisible();
   await box.getByRole("button", { name: "The good line" }).click();

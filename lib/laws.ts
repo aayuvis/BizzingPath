@@ -11,6 +11,7 @@ export type Block =
   | ["clock", [name: string, minutes: number][]]
   | ["film", string, number]
   | ["link", string, string]
+  | ["prompts", [title: string, prompt: string][], string]
   | ["level"];
 export interface Step { b: Block[]; /** the story's painting beside it */ pic?: 1; cover?: 1 }
 export interface LawPage {

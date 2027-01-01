@@ -107,3 +107,16 @@ test("it picks one first, and says why; a journey added before is still on", asy
   await expect(page.getByRole("region", { name: "On now" })).toContainText("The hard calls");
   await expect(page.getByRole("region", { name: "Your list" })).toContainText("Working next to AI");
 });
+
+test("a course says what to use AI for, with prompts to copy", async ({ page, context, browserName }) => {
+  if (browserName === "chromium") await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.addInitScript(() => localStorage.setItem("bp_skip", "1"));
+  await page.goto("/journeys/no/");
+  await page.getByText("Use AI for").click();
+  await page.getByText("Practice the second push").click();
+  await page.getByRole("button", { name: "Copy the prompt" }).click();
+  await expect(page.getByText("Copied")).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("I’m saying no");
+  await expect(page.getByText("Keep this for yourself")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+});

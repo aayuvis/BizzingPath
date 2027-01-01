@@ -9,6 +9,21 @@ import { doNext, drop, fromJourneys, NO_PLAN, saveLater, whereIs, type Plan } fr
 
 const none = () => false;
 
+describe("Use AI for", () => {
+  const AI = JSON.parse(readFileSync("data/library/ai.json", "utf8")) as Record<string, { keep: string; prompts: [string, string][] }>;
+  it("every course has its prompts: each asks for the person's own facts, and none asks for advice that needs an attorney", () => {
+    expect(Object.keys(AI).sort()).toEqual(PROGRAMS.map((p) => p.id).sort());
+    for (const [id, a] of Object.entries(AI)) {
+      expect(a.keep.length, id).toBeGreaterThan(40);
+      expect(a.prompts.length, id).toBeGreaterThanOrEqual(4);
+      for (const [t, p] of a.prompts) { expect(p.length, t).toBeLessThan(430); expect(p.split(" ").length, t).toBeGreaterThan(30); }
+    }
+    const all = JSON.stringify(AI), own = Object.values(AI).flatMap((a) => a.prompts.filter(([, p]) => p.includes("["))).length;
+    expect(own).toBeGreaterThan(40);
+    expect(new Set(Object.values(AI).flatMap((a) => a.prompts.map(([t]) => t))).size).toBe(Object.values(AI).flatMap((a) => a.prompts).length);
+    expect(all).not.toMatch(/visa|\blaw \d|—|streak|cartoon|ChatGPT|Claude|Gemini|Copilot|is (this|it) legal/i);
+  });
+});
 describe("the Library", () => {
   it("titles.json says what the lessons, films and steps say today (npx tsx scripts/emit-paths.ts)", () => {
     expect(LISTED).toEqual(titles());

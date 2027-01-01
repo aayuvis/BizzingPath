@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { Prompts } from "@/components/ai/Prompts";
 import { buttonClass } from "@/components/ui/Button";
 import type { Block, Option } from "@/lib/laws";
 import { saveLaws, saveTool, useKey, type ToolNotes } from "@/lib/lesson/state";
@@ -32,6 +33,7 @@ function One({ x, id, picks, onPick }: { x: Block; id: string; picks: Record<str
     case "ask": return <Ask options={x[2]} pick={picks[x[1]]} onPick={(i) => onPick(x[1], i)} />;
     case "write": return <Write id={id} i={x[1]} label={x[2]} />;
     case "clock": return <Clock steps={x[1]} />;
+    case "prompts": return <Prompts prompts={x[1]} keep={x[2]} />;
     case "level": return <Level id={id} />;
   }
 }

@@ -2,7 +2,9 @@
 /** One program: its sessions in order, and the two choices, do it next or save it for later. */
 import Link from "next/link";
 import { useState } from "react";
-import { Check } from "lucide-react";
+import { Check, ChevronDown } from "lucide-react";
+import AI from "@/data/library/ai.json";
+import { Prompts, type AiFor } from "@/components/ai/Prompts";
 import { buttonClass } from "@/components/ui/Button";
 import { asset } from "@/lib/base";
 import { savePlan } from "@/lib/lesson/state";
@@ -14,6 +16,7 @@ import { useLibrary } from "./useLibrary";
 export function ProgramView({ program: p }: { program: Program }) {
   const l = useLibrary(), [said, setSaid] = useState("");
   if (!l) return <div className="min-h-[80dvh]" aria-busy="true" />;
+  const ai = (AI as unknown as Record<string, AiFor>)[p.id];
   const ref = programRef(p.id), at = whereIs(l.plan, ref), n = countIn(p, l.done), over = n === p.sessions.length;
   const nxt = nextSession(p, l.done), go = sessionOf(nxt ?? p.sessions[0], l.lens)!;
   const waiting = l.plan.later.flatMap((r) => (r.startsWith("p:") && r !== ref && !l.over(r.slice(2)) ? programById(r.slice(2)) ?? [] : []))[0];
@@ -48,9 +51,15 @@ export function ProgramView({ program: p }: { program: Program }) {
         </div>
         <p role="status" className="mt-3 font-semibold empty:hidden">{said}</p>
       </section>
+      <div>
+      <details className="group mb-3 rounded-card bg-surface px-5">
+        <summary className="flex min-h-[72px] cursor-pointer list-none items-center justify-between gap-3 py-3 [&::-webkit-details-marker]:hidden"><span><h2 className="text-[1.6rem]">Use AI for</h2><span className="text-ink-muted">{ai.prompts.length} prompts for this course, ready to copy</span></span><ChevronDown size={24} aria-hidden className="shrink-0 text-accent group-open:rotate-180" /></summary>
+        <div className="pb-5"><Prompts {...ai} /></div>
+      </details>
       <ol className="space-y-2">
         {p.sessions.map((r) => { const s = sessionOf(r, l.lens)!; return <li key={r}><Row s={s} done={l.done(r)} now={at === "on" && r === nxt} /></li>; })}
       </ol>
+      </div>
     </div>
   );
 }
