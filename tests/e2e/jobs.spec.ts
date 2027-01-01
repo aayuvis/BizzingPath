@@ -9,7 +9,11 @@ test("Find the job: every step opens and fits, searches fill in, groups narrow, 
   page.on("request", (r) => { if (!r.url().includes("localhost") && !r.url().includes("members.test") && !/^(data|blob):/.test(r.url())) out.push(r.url()); });
   await page.addInitScript(() => localStorage.setItem("bp_skip", "1"));
   await page.goto("/coach");
-  await page.getByRole("link", { name: "Looking for a new job" }).click();
+  await page.getByRole("button", { name: "I’m looking for a job" }).click();
+  await page.getByRole("button", { name: "Just starting" }).click();
+  await page.getByRole("link", { name: /Search like a recruiter/ }).click();
+  await expect(page.getByLabel("The job")).toBeVisible(); // straight to that step
+  await page.goto("/jobs");
   await expect(page.getByRole("heading", { name: "Find the job" })).toBeVisible();
   const open = (n: RegExp) => page.getByRole("button", { name: n }).click();
   const done = () => page.getByRole("button", { name: "Done", exact: true }).click();

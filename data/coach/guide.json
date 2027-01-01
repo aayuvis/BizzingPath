@@ -240,11 +240,11 @@
     {
      "id": "interview",
      "label": "I have an interview",
-     "line": "Read the ad first. It tells you what they’ll ask.",
+     "line": "Tell me the day. Then we get ready, one step at a time.",
      "refs": [
+      "t:interview",
       "interview:ad",
-      "interview:stories",
-      "t:interview"
+      "interview:stories"
      ],
      "pill": "Job interview",
      "for": "e:interview e:change"
