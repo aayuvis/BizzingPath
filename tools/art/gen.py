@@ -89,6 +89,21 @@ JOBS = {
                        "Latino and East Asian background — standing in a loose circle in an open-plan Detroit engineering office with "
                        "bare brick walls and no whiteboards, no screens and no paper in view. He listens while a "
                        "younger colleague speaks. Wide composition.", LIGHT_L), '16:9'),
+    # the cover of 24 Laws of Leadership: three ideas, one is chosen after looking
+    'photo-laws-a': (photo("Low camera at table height, looking down the length of a long dark walnut boardroom table. At the far "
+                           "end, in sharp focus and in the centre of the frame, an Indian woman in her forties in a sharp black suit "
+                           "stands with both hands planted on the table, leaning slightly forward, calm and certain, eyes straight into "
+                           "the lens. Three colleagues on each side are seated, out of focus, all turned toward her. Behind her, floor-to-ceiling "
+                           "glass and a storm-dark city at dusk with one band of warm light breaking under the clouds. Dramatic, cinematic contrast, "
+                           "deep blacks. Her whole head and both hands are well inside the middle half of the frame."), '4:3'),
+    'photo-laws-b': (photo("Seen from behind, from the back of the stage: an Indian man in his forties in a dark suit stands alone at the "
+                           "centre of the frame, feet planted, facing a huge dark auditorium of hundreds of seated professionals who are all looking up "
+                           "at him. One hard white spotlight from above outlines his shoulders and hair with a bright rim; dust hangs in the beam. "
+                           "No screen and no lectern. Dramatic, cinematic contrast, deep blacks. Head and shoulders well inside the middle of the frame."), '4:3'),
+    'photo-laws-c': (photo("Waist-up portrait of an Indian man in his late forties with a little grey at the temples, in a charcoal suit and open collar, "
+                           "at the front of a team of five that stands behind him in a dark glass lobby, out of focus. He looks straight into the lens, "
+                           "still and certain, a hint of warmth in the eyes, hands relaxed at his sides. Strong side light carves one half of his face; "
+                           "night city lights behind as large round bokeh. Dramatic, cinematic contrast, deep blacks. His face is in the centre of the frame."), '4:3'),
     'photo-l4': (photo("An Indian executive woman in her fifties at the head of a long walnut boardroom table in a "
                        "high-floor New York office at dusk, directors seated along the table, she speaks calmly with "
                        "authority, city lights in bokeh through the windows. Wide composition."), '16:9'),
