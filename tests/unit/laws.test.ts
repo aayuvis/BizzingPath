@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import sealed from "@/data/laws/sealed.json";
 import { seal } from "@/scripts/seal-laws";
 import { handle } from "@/server/members/handler";
-import { laws, lawsKey, sha } from "@/server/members/laws";
+import { laws, lawsKey, lawsOk, sha } from "@/server/members/laws";
 import { media } from "@/server/members/media";
 import { steps, whereAt } from "@/lib/laws";
 import { SAMPLE } from "../members/laws-sample";
@@ -40,6 +40,8 @@ describe("the 24 Laws, for members only", () => {
     await laws(env, go, id);
     expect(asked).toBe(1);
     await expect(laws(env, go, "another")).rejects.toThrow();
+    const look = await lawsOk(env, go); // the bucket holds another course than the one in the repository
+    expect([look.status, await look.json()]).toEqual([503, { ok: false, id: sealed.id }]);
     for (const k of box.all.keys()) expect((await media(new Request(`https://w.test/media/${k}`), { MEDIA: box } as never)).status).toBe(404); // the films' door never hands out the key
   });
   it("is nowhere in the repository to read", async () => {

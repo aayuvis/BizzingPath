@@ -60,3 +60,8 @@ export async function laws(env: LawsEnv, go: (u: string) => Promise<Response>, i
   return data;
 }
 export const sha = async (b: ArrayBuffer) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", b))].slice(0, 8).map((x) => x.toString(16).padStart(2, "0")).join("");
+/** For the release script: can this server open the course it is meant to have? Its version and nothing of what is in it. */
+export async function lawsOk(env: LawsEnv, go: (u: string) => Promise<Response> = (u) => fetch(u)): Promise<Response> {
+  const ok = await laws(env, go).then(() => true, () => false);
+  return Response.json({ ok, id: sealed.id }, { status: ok ? 200 : 503, headers: { "cache-control": "no-store" } });
+}
