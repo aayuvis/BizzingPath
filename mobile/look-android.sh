@@ -3,6 +3,8 @@
 set -uo pipefail
 mkdir -p look; A=com.uprootersclub.app
 adb install -r mobile/android/app/build/outputs/apk/debug/app-debug.apk || exit 1
+# The pretend phone is slow, and says so over our screens when its own home screen hangs. Ours stopping or hanging is checked at the end.
+adb shell settings put global hide_error_dialogs 1
 shot() { sleep "$2"; adb exec-out screencap -p > "look/$1.png"; }
 # Taps what it says on the screen, found the way a screen reader finds it.
 tap() {
@@ -28,5 +30,6 @@ tap Speak; shot 4-speak 5
 tap Me; shot 5-me 5
 rm -f look/u.xml
 adb logcat -d | grep -iE "Capacitor|chromium|AndroidRuntime" | tail -300 > look/log.txt
+adb logcat -d | grep -E "ANR in $A|FATAL EXCEPTION" -A3 | grep "$A" && { echo "the app hung or crashed"; exit 1; }
 adb shell pidof $A || { echo "the app stopped"; exit 1; }
 exit $MISSED
