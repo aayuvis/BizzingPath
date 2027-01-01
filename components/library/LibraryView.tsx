@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { buttonClass } from "@/components/ui/Button";
 import { asset } from "@/lib/base";
-import { countIn, forSkill, minutesIn, nextSession, pickFor, programById, SHELVES, kindOf, search, sessionOf, time, type Program } from "@/lib/library";
+import { countIn, forSkill, minutesIn, nextSession, pickFor, programById, SHELVES, kindOf, sessionOf, time, type Program } from "@/lib/library";
 import { NO_LAWS, type LawsLog } from "@/lib/laws";
 import { LAWS } from "@/lib/what";
 import { ALL_ITEMS, AXES, GOALS, ISSUES } from "@/lib/onboarding/config";
@@ -13,7 +13,7 @@ import { useKey } from "@/lib/lesson/state";
 import { isKnown } from "@/lib/score";
 import type { Answers } from "@/lib/skills";
 import { useRating } from "@/lib/useRating";
-import { Row } from "./bits";
+import { Found } from "./Found";
 import { LibraryHead } from "./Head";
 import { DoNext, Poster, ProgramPoster, Shelf } from "./Poster";
 import { useLibrary } from "./useLibrary";
@@ -24,18 +24,7 @@ export function LibraryView() {
   const head = <LibraryHead at="/library" text={text} onText={setText} />;
   if (!l || profile === undefined || !rating || !answers) return <>{head}<div className="min-h-[80dvh]" aria-busy="true" /></>;
   const { plan, lens, done } = l;
-  if (text?.trim()) {
-    const found = search(text, lens).filter((s) => s.kind !== "video");
-    return (
-      <>
-        {head}
-        <section aria-label="Found">
-          <p role="status" className="mb-3 text-ink-muted">{found.length ? `${found.length} found` : "Nothing with that word. Try a shorter one."}</p>
-          <ul className="grid gap-2 lg:grid-cols-2">{found.slice(0, 40).map((s) => <li key={s.ref}><Row s={s} done={s.kind === "program" ? l.over(s.ref.slice(2)) : done(s.ref)} /></li>)}</ul>
-        </section>
-      </>
-    );
-  }
+  if (text?.trim()) return <>{head}<Found text={text} at="/library" l={l} /></>;
   const on = l.over(plan.on) ? undefined : programById(plan.on);
   const known = isKnown(profile, rating, answers);
   const skills = known ? [...AXES].sort((a, b) => rating.now[a.id] - rating.now[b.id]) : [...AXES];

@@ -7,6 +7,7 @@ import { AXES, type AxisId } from "./onboarding/config";
 import type { Plan } from "./plan";
 import type { CourseLog } from "./course-log";
 import { LINKED } from "./watch";
+import { LAWS } from "./what";
 
 export interface Program { id: string; title: string; line: string; /** the lesson whose picture it wears */ cover: string; /** who it is for, on the app's own ladder (or "Any level") */ level: string; sessions: string[] }
 export const PROGRAMS: Program[] = [
@@ -37,6 +38,7 @@ export type Kind = "program" | "lesson" | "video" | "step";
 export const kindOf = (ref: string): Kind => (ref.startsWith("p:") ? "program" : ref.startsWith("v:") ? "video" : ref.includes(":") ? "step" : "lesson");
 export interface Session { ref: string; kind: Kind; title: string; img: string; min?: number; href: string }
 export function sessionOf(ref: string, lens: Lens): Session | null {
+  if (ref === "c:laws") return { ref, kind: "program", title: LAWS.title, img: "/art/photo-laws.webp", href: "/laws" };
   const kind = kindOf(ref);
   if (kind === "program") { const p = programById(ref.slice(2)); return p ? { ref, kind, title: p.title, img: `/art/scene-${p.cover}.webp`, href: `/journeys/${p.id}` } : null; }
   const x = LISTED[ref];
@@ -97,13 +99,3 @@ export function pickFor(x: { interview: boolean; issues: { id: string; label: st
   return hit ? { program: programById(hit[0]!)!, why: hit[1] } : null;
 }
 
-const plain = (s: string) => s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^\p{L}\p{N} ]+/gu, "").toLowerCase();
-/** Every word has to be in the title (or, for a program, in what it's about). Programs, then lessons, then videos. */
-export function search(text: string, lens: Lens): Session[] {
-  const words = plain(text).split(/\s+/).filter(Boolean);
-  if (!words.length) return [];
-  const has = (hay: string) => { const h = plain(hay); return words.every((w) => h.includes(w)); };
-  const refs = [...PROGRAMS.filter((p) => has(`${p.title} ${p.line}`)).map((p) => `p:${p.id}`), ...Object.keys(LISTED).filter((r) => has(LISTED[r].by?.[lens] ?? LISTED[r].t))];
-  const order: Kind[] = ["program", "step", "lesson", "video"];
-  return refs.map((r) => sessionOf(r, lens)!).sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind));
-}

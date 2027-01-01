@@ -11,11 +11,11 @@ import { Watch } from "./Watch";
 import { NextStrip, Save } from "@/components/library/bits";
 import { useState } from "react";
 import { LibraryHead } from "@/components/library/Head";
-import { Row } from "@/components/library/bits";
+import { Found } from "@/components/library/Found";
 import { DoNext, Poster, Shelf } from "@/components/library/Poster";
 import { useLibrary } from "@/components/library/useLibrary";
 import { Page } from "@/components/shell/Page";
-import { kindOf, search, sessionOf } from "@/lib/library";
+import { kindOf, sessionOf } from "@/lib/library";
 
 /** Depth, people and the world, for films that move (Stage). */
 const map = (k: string) => asset(`/watch/map/${k.includes(".") ? k : `${k}.webp`}`);
@@ -36,20 +36,7 @@ export function WatchView({ films, toons, packs }: { films: FilmInfo[]; toons: T
   // A video picked from the list or the search opens here, the way a shared link does.
   const play = (ref: string) => { history.replaceState(null, "", `?film=${ref.slice(2)}`); setText(null); setTurn(turn + 1); };
   const head = <LibraryHead at="/watch" text={text} onText={setText} />;
-  if (text !== null) {
-    const found = l ? search(text, l.lens).filter((s) => s.kind === "video") : [];
-    return (
-      <Page>
-        {head}
-        {text.trim() && (
-          <section aria-label="Found">
-            <p role="status" className="mb-3 text-ink-muted">{found.length ? `${found.length} found` : "Nothing with that word. Try a shorter one."}</p>
-            <ul className="grid gap-2 lg:grid-cols-2">{found.slice(0, 40).map((s) => <li key={s.ref}><Row s={s} done={l!.done(s.ref)} onOpen={() => play(s.ref)} /></li>)}</ul>
-          </section>
-        )}
-      </Page>
-    );
-  }
+  if (text !== null) return <Page>{head}{l && text.trim() && <Found text={text} at="/watch" l={l} onOpen={play} />}</Page>;
   const list = l ? [...(l.plan.next ? [l.plan.next] : []), ...l.plan.later].filter((r) => kindOf(r) === "video").flatMap((r) => sessionOf(r, l.lens) ?? []) : [];
   const below = (
     <>

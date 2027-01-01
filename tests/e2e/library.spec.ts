@@ -36,6 +36,10 @@ test("one lesson: found by a word, saved, done next, and it leaves the list when
   await page.getByRole("button", { name: "Search courses" }).click();
   await page.getByRole("searchbox", { name: "Search courses" }).fill("negotiate");
   await expect(page.getByRole("link", { name: /Ask, and negotiate/ })).toBeVisible();
+  await page.getByRole("searchbox", { name: "Search courses" }).fill("leadership");
+  await expect(page.getByRole("region", { name: "Found" }).getByRole("link").first()).toHaveAttribute("href", /\/laws/);
+  await expect(page.getByRole("region", { name: "Found" }).getByRole("link", { name: /Lead by outcomes/ })).toBeVisible();
+  await expect(page.getByRole("region", { name: "In Videos" }).getByRole("link", { name: /Delegate the Outcome/ })).toBeVisible();
   await fits(page);
   await page.getByRole("button", { name: "Close search" }).click();
   const mark = page.getByRole("region", { name: "Career" }).getByRole("button", { name: "Save for later: Ask, and negotiate" });

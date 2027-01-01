@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { loadPack } from "../../lib/content/load";
 import { LENSES } from "../../lib/content/schemas";
-import { countIn, doneIn, LISTED, minutesIn, nextSession, pickFor, programById, programFor, PROGRAMS, search, sessionOf, time, upNext } from "../../lib/library";
+import { countIn, doneIn, LISTED, minutesIn, nextSession, pickFor, programById, programFor, PROGRAMS, sessionOf, time, upNext } from "../../lib/library";
 import { titles } from "../../lib/library-titles";
 import { ALL_ITEMS } from "../../lib/onboarding/config";
 import { doNext, drop, fromJourneys, NO_PLAN, saveLater, whereIs, type Plan } from "../../lib/plan";
@@ -76,12 +76,6 @@ describe("the Library", () => {
     expect(programFor("1.4", null)).toBeUndefined();
     expect(programFor("H2", "grew")?.id).toBe("grew");
     expect(programFor("W2", "no")?.id).toBe("ai");
-  });
-  it("finds things by any word, accents and capitals aside", () => {
-    expect(search("RESUME", "US").some((s) => s.ref === "v:same-resume-twice")).toBe(true);
-    expect(search("promoted", "US")[0].ref).toBe("p:promoted");
-    expect(search("  ", "US")).toEqual([]);
-    expect(search("zzzz", "US")).toEqual([]);
   });
 });
 
