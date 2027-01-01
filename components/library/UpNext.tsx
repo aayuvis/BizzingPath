@@ -13,9 +13,9 @@ import { meta } from "./bits";
 export function UpNext({ up, lens, className, lesson }: { up: { ref: string; program?: Program }; lens: Lens; className: string; /** the lesson it stands in front of */ lesson: { id: string; itemId: string; title: string } }) {
   const s = sessionOf(up.ref, lens)!, p = up.program;
   return (
-    <section className={s.kind === "video" ? "flex flex-col overflow-hidden rounded-[26px] bg-surface p-6 lg:p-9" : className}>
+    <section className={s.kind === "video" ? "flex flex-col overflow-hidden rounded-[26px] bg-surface p-6 lg:p-8" : className}>
       {s.kind === "video" ? (
-        <Link href={s.href} tabIndex={-1} aria-hidden className="relative -mx-6 -mt-6 mb-6 block aspect-video overflow-hidden lg:-mx-9 lg:-mt-9">
+        <Link href={s.href} tabIndex={-1} aria-hidden className="relative -mx-6 -mt-6 mb-6 block aspect-video overflow-hidden lg:-mx-8 lg:-mt-8">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={asset(s.img)} alt="" className="h-full w-full object-cover" />
           <span className="absolute inset-0 m-auto grid size-16 place-items-center rounded-full bg-night/75"><Play size={26} fill="currentColor" /></span>
@@ -26,7 +26,7 @@ export function UpNext({ up, lens, className, lesson }: { up: { ref: string; pro
       <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-surface from-28% via-surface/85 via-52% to-transparent to-80%" />
       </>)}
       {p ? <Link href={`/journeys/${p.id}`} className="tag mb-3 self-start text-accent underline-offset-4 hover:underline">{p.title} · {p.sessions.indexOf(up.ref) + 1} of {p.sessions.length}</Link> : <p className="tag mb-3 text-accent">From your list</p>}
-      <h1 className="text-[3.4rem] !leading-[0.88] lg:text-[4.8rem]">{s.title}</h1>
+      <h1 className="text-[3.4rem] !leading-[0.88] xl:text-[4rem]">{s.title}</h1>
       <p className="mt-4 text-[1.15rem] font-semibold">{meta(s)}</p>
       <ButtonLink href={s.href} className="mt-6 min-h-16 w-full">Start</ButtonLink>
       <div className="mt-2 flex flex-wrap items-center justify-between gap-x-5">

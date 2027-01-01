@@ -31,14 +31,14 @@ export function TodayRing({ day }: { day: number }) {
   const line = loop.moves.find((m) => m.day === day && !m.said);
   const todo: [string, string, boolean][] = [["One lesson", "or a video or course", lesson], [`${ROUND} cards`, seen > 0 && !cards ? `${seen} done, ${ROUND - seen} to go` : "in Swipe", cards]];
   return (
-    <section aria-label="Today’s ring" className="flex flex-col justify-center rounded-[26px] bg-surface p-4 lg:p-7">
-      <div className="flex items-center gap-4 lg:gap-8">
-        <Ring parts={[lesson ? 1 : 0, seen / ROUND]} className="size-[108px] lg:size-[172px]">
-          <span className="block text-center"><span className="stat block text-[2.5rem] !leading-none lg:text-[4rem]">{n}<span className="text-ink-muted">/2</span></span><span className="block text-[0.8rem] font-semibold text-ink-muted lg:text-[0.95rem]">today</span></span>
+    <section aria-label="Today’s ring" className="flex flex-col justify-center rounded-[26px] bg-surface p-4 lg:p-5">
+      <div className="flex items-center gap-4 lg:gap-6">
+        <Ring parts={[lesson ? 1 : 0, seen / ROUND]} className="size-[88px] lg:size-[104px]">
+          <span className="block text-center"><span className="stat block text-[2rem] !leading-none lg:text-[2.4rem]">{n}<span className="text-ink-muted">/2</span></span><span className="block text-[0.78rem] font-semibold text-ink-muted">today</span></span>
         </Ring>
         <div className="min-w-0 flex-1">
-          <h2 className="text-[1.4rem] !leading-[0.95] lg:text-[2.1rem]">{n === 2 ? "Ring closed" : "Two things a day"}</h2>
-          <ul className="mt-2 space-y-1.5 lg:mt-4 lg:space-y-3">
+          <h2 className="text-[1.4rem] !leading-[0.95] lg:text-[1.9rem]">{n === 2 ? "Ring closed" : "Two things a day"}</h2>
+          <ul className="mt-2 space-y-1.5 lg:mt-3 lg:space-y-2">
             {todo.map(([name, how, done]) => (
               <li key={name} className="flex items-start gap-2.5 leading-tight">
                 <span aria-hidden className={`grid size-[22px] shrink-0 place-items-center rounded-full ${done ? "bg-accent text-accent-ink" : "border-2 border-line"}`}>{done && <Check size={14} strokeWidth={3} />}</span>
@@ -59,13 +59,13 @@ export function ScoreCard({ items, day }: { items: string[]; day: number }) {
   const { now, was, known, score, up, goal } = s;
   const low = [...AXES].sort((a, b) => now.now[a.id] - now.now[b.id])[0].id;
   return (
-    <section aria-label="Your score" className="flex h-full flex-col justify-center rounded-[26px] bg-surface p-5 lg:p-6">
+    <section aria-label="Your score" className="flex flex-col justify-center rounded-[26px] bg-surface p-5 lg:p-6">
       <div className="flex items-end justify-between gap-4">
         <div><h2 className="text-[1.5rem] !leading-[0.95] lg:text-[1.9rem]">Your score</h2><p className="mt-1.5 text-[0.92rem] leading-snug text-ink-muted">{known ? "The average of your six skills" : "Eight taps, and you have one to beat."}</p></div>
         {known && <p className="shrink-0 text-right"><span className="stat text-[3.4rem] !leading-[0.8]" aria-label={`Your score: ${score} of 100`}>{score}</span><span className="mt-1.5 block text-[0.86rem] text-ink-muted">{up !== 0 && <span className={up > 0 ? "font-bold text-accent" : "font-bold"}>{signed(up)} this week</span>}{up !== 0 && goal && " · "}{goal && `${goal - score} to reach ${goal}`}</span></p>}
       </div>
       {known ? (
-      <ul aria-label="Your six skills" className="mt-4 grid grid-cols-3 gap-2">
+      <ul aria-label="Your six skills" className="mt-4 grid grid-cols-[repeat(auto-fit,minmax(88px,1fr))] gap-2">
         {AXES.map((a) => {
           const v = now.now[a.id], n = gain(now, was, a.id);
           return (

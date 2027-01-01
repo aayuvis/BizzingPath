@@ -112,6 +112,16 @@ test("Today is four things; a session for every moment is on Path", async ({ pag
     const start = await y(page.getByRole("link", { name: /Start · \d+ min/ })), nav = await y(page.getByRole("navigation").last());
     expect(start.y + start.height).toBeLessThanOrEqual(nav.y);
     expect((await y(page.getByRole("region", { name: "Your score" }))).y).toBeGreaterThan((await y(page.getByRole("link", { name: /12 cards/ }))).y);
+  } else {
+    // two columns that end together, and the lesson can be started without scrolling: no stretched card, no hole under one
+    for (const [width, height] of [[1376, 895], [1180, 700], [1032, 1200], [1920, 1000]]) {
+      await page.setViewportSize({ width, height });
+      const all = await Promise.all((await page.locator("main section").all()).map(y)), end = (left: boolean) => Math.max(...all.filter((b) => (b.x === Math.min(...all.map((c) => c.x))) === left).map((b) => b.y + b.height));
+      expect(Math.abs(end(true) - end(false)), `${width}`).toBeLessThan(2);
+      const start = await y(page.getByRole("link", { name: /Start · \d+ min/ }));
+      expect(start.y + start.height, `${width}`).toBeLessThanOrEqual(height);
+      expect((await y(page.getByRole("region", { name: "Today’s ring" }))).height).toBeLessThan(220);
+    }
   }
   await noSideScroll(page);
   await page.goto("/path");

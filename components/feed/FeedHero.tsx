@@ -21,7 +21,7 @@ export function FeedHero({ path, day, films, lesson }: { path: LessonPack[]; day
   const full = over && today.rounds.length >= ROUNDS;
   if (over)
     return (
-      <section className="relative rounded-[26px] bg-surface p-7">
+      <section className="relative rounded-[26px] bg-surface p-7 lg:flex lg:flex-col lg:justify-center">
         <Edge ids={cards.map((c) => c.id)} marks={today.marks} at={today.at} radius={22} />
         <div className="mb-5 flex items-end justify-between gap-4">
           <h2 className="text-[2.2rem]">{full ? "That’s all for today" : "Done. Want more?"}</h2>
@@ -34,10 +34,10 @@ export function FeedHero({ path, day, films, lesson }: { path: LessonPack[]; day
     );
   const film = cards.slice(today.at).concat(cards).find((c) => c.kind === "clip" || c.kind === "film") as (Card & { film: FeedFilm }) | undefined;
   return (
-    <section className="relative px-3 pt-5">
+    <section className="relative px-3 pt-5 lg:flex lg:flex-col">
       <span aria-hidden className="absolute inset-x-10 top-0 h-20 rounded-[24px] bg-accent" />
       <span aria-hidden className="absolute inset-x-6 top-2.5 h-20 rounded-[25px] bg-ink" />
-      <Link href="/daily" className="group relative isolate -mx-3 flex min-h-[250px] flex-col justify-end overflow-hidden rounded-[26px] bg-surface p-5 lg:p-6">
+      <Link href="/daily" className="group relative isolate -mx-3 flex min-h-[250px] flex-col justify-end lg:flex-1 overflow-hidden rounded-[26px] bg-surface p-5 lg:p-6">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         {film && <img src={asset(`/watch/img/${film.film.poster}.webp`)} alt="" className="absolute inset-y-0 right-0 -z-10 h-full w-[44%] object-cover object-[50%_40%] transition-transform duration-700 group-hover:scale-105" />}
         <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-surface from-56% to-transparent to-80%" />

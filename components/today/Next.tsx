@@ -64,13 +64,13 @@ export function TheLesson({ path, at, day }: { path: LessonPack[]; at: Position;
       <img src={asset(`/art/scene-${cur.itemId}.webp`)} alt="" className="absolute inset-x-0 top-0 -z-10 h-[78%] w-full object-cover object-[50%_22%]" />
       <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-surface from-24% via-surface/60 via-48% to-transparent to-75%" />
       <p className="tag mb-3 text-accent">{allDone ? (path[0].lens === "US" ? "Every open lesson done" : "Path complete") : `Today’s lesson${pct > 0 ? ` · ${pct}% done` : ""}`}</p>
-      <h1 className="text-[3.4rem] !leading-[0.88] lg:text-[4.8rem]">{cur.title}</h1>
+      <h1 className="text-[3.4rem] !leading-[0.88] xl:text-[4rem]">{cur.title}</h1>
       {skill && <p className="mt-4 text-[1.15rem] font-semibold">Builds your {skill.label.toLowerCase()}{known && `. You’re at ${rating.now[skill.id]}`}.</p>}
       {why && !why.toLowerCase().includes(cur.title.toLowerCase()) && <p className="mt-1 text-ink-muted">{why}</p>}
-      <ButtonLink href={`/lesson/${cur.id}`} className="mt-6 min-h-16 w-full">
+      <ButtonLink href={`/lesson/${cur.id}`} className="mt-6 min-h-16 w-full lg:mt-5">
         {allDone ? "Do it again" : pct > 0 ? "Pick up where you left off" : `Start · ${Math.max(1, Math.ceil(compose("commute", path, { packId: cur.id, cardsDone: 0, quizDone: 0 }, day).seconds / 60))} min`}
       </ButtonLink>
     </section>
   );
 }
-const BIG = "relative isolate flex min-h-[min(520px,56dvh)] flex-col justify-end overflow-hidden rounded-[26px] bg-surface p-6 lg:min-h-[min(720px,82dvh)] lg:p-9";
+const BIG = "relative isolate flex min-h-[min(520px,56dvh)] flex-col justify-end overflow-hidden rounded-[26px] bg-surface p-6 lg:min-h-[440px] lg:p-8";
