@@ -81,8 +81,8 @@ function First({ l, pick }: { l: Lib; pick: (to: string) => void }) {
     return likely({
       today, next: [...due, ...next], issues: a?.issues ?? [], leads: a && a.role !== "ic", fresh: a && !settled(a.time), away: a ? !atHome(a.time) || l.lens !== "US" : undefined,
       low: isKnown(profile, rating, answers) ? [...AXES].sort((x, y) => rating.now[x.id] - rating.now[y.id])[0].id : undefined,
-      style: Object.keys(style.a).length >= 20 ? Object.fromEntries(leans(style.a).map((x) => [`${x.scale.id}.${x.side}`, !x.close])) : {},
-      taps, done: (r) => (r.startsWith("p:") ? l.over(r.slice(2)) : l.done(r)),
+      style: Object.keys(style.a ?? {}).length >= 20 ? Object.fromEntries(leans(style.a).map((x) => [`${x.scale.id}.${x.side}`, !x.close])) : {},
+      taps: Object.fromEntries(Object.entries(taps).filter(([, x]) => x?.n > 0 && x.day > 0)), done: (r) => (r.startsWith("p:") ? l.over(r.slice(2)) : l.done(r)),
     });
   }, [l, profile, rating, answers, taps, style, kept, next, a, today]);
   if (!list) return <div className="min-h-[70dvh]" aria-busy="true" />;

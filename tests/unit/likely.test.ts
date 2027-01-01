@@ -3,6 +3,7 @@ import { SITUATIONS } from "@/lib/coach/guide";
 import { likely, type Me } from "@/lib/coach/likely";
 import { byWhen, inOrder, sound } from "@/lib/coach/next";
 import { AXES, GOALS, ISSUES } from "@/lib/onboarding/config";
+import { lately } from "@/lib/skills";
 import { STYLE } from "@/lib/style";
 
 const me = (x: Partial<Me> = {}): Me => ({ today: 20454, next: [], issues: [], style: {}, taps: {}, done: () => false, ...x });
@@ -51,4 +52,8 @@ describe("what is next, and by when", () => {
   });
   it("a damaged value counts as none", () => expect([sound("x"), sound([{ id: "visa", due: 3 }, null, { id: "pay", due: "soon" }])]).toEqual([[], []]));
   it("never asks about life outside work", () => { for (const g of GOALS) expect(g.label).not.toMatch(/visa|green card|marri|baby|child|family|health|pregnan|age\b|church/i); });
+});
+
+it("a damaged answer is left out, not a crash", () => {
+  expect(Object.values(lately({ secret: 1, "quiz:IN-L1-1.4-q2": [3, 1] } as never)).flat()).toEqual([1]);
 });

@@ -30,10 +30,10 @@ export function answer(log: Answers, day: number, id: string, right: 0 | 1): Ans
   return { ...log, [id]: [day, right] };
 }
 
-/** What each skill has had lately; `before` leaves out that day and everything after it. */
+/** What each skill has had lately, a damaged entry left out; `before` leaves out that day and everything after it. */
 export function lately(log: Answers, before = Infinity): Record<AxisId, (0 | 1)[]> {
   const out = Object.fromEntries(AXES.map((a) => [a.id, []])) as unknown as Record<AxisId, (0 | 1)[]>;
-  for (const [id, [day, right]] of Object.entries(log).sort((a, b) => b[1][0] - a[1][0])) {
+  for (const [id, [day, right]] of Object.entries(log).filter(([, a]) => Array.isArray(a)).sort((a, b) => b[1][0] - a[1][0])) {
     const ax = axisOf(lessonItem(id));
     if (ax && day < before && out[ax].length < LATELY) out[ax].push(right);
   }
