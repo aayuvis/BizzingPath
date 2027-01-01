@@ -26,7 +26,7 @@ test("five words: hear, say, compare, judge; nothing leaves the device and the m
     await page.getByRole("button", { name: i < 4 ? "Got it" : "Not yet" }).click();
   }
   await expect(page.getByText("4/5")).toBeVisible();
-  await page.getByRole("button", { name: "Done" }).click();
+  await page.getByRole("button", { name: "Done", exact: true }).click();
   const kept = await page.evaluate(() => localStorage.getItem("bp_accent")!);
   expect(Object.keys(JSON.parse(kept).words)).toHaveLength(4);
   expect(sent).toEqual([]);
@@ -41,7 +41,7 @@ test("the ear drill scores what was picked, and shows the answer", async ({ page
     await page.getByRole("dialog").locator(".grid-cols-2 button").first().click();
     await page.getByRole("button", { name: "Next" }).click();
   }
-  await page.getByRole("button", { name: "Done" }).click();
+  await page.getByRole("button", { name: "Done", exact: true }).click();
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem("bp_accent")!).ear.vw)).toBeGreaterThanOrEqual(0);
 });
 
